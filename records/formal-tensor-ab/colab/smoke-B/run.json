@@ -1,0 +1,40 @@
+{
+  "variant": "B",
+  "base": "HuggingFaceTB/SmolLM2-135M",
+  "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+  "device": "cuda",
+  "model_dtype": "float32",
+  "trainable_parameters": 14224560,
+  "extra_numeric": 63600,
+  "training_examples": 12,
+  "initial_step": 0,
+  "config": {
+    "seed": 741,
+    "steps": 80,
+    "batch": 4,
+    "eval_batch": 16,
+    "layers": 4,
+    "lr": 0.001,
+    "numeric_lr": 0.002,
+    "eval_tokens": 72,
+    "checkpoint_every": 20,
+    "group_limit": 1,
+    "profile": "core",
+    "phase": "smoke",
+    "max_seconds": 1800
+  },
+  "train_prompt_tokens": [
+    226,
+    323
+  ],
+  "torch": "2.6.0+cu124",
+  "manifest_sha256": "e9f1837480836facdb826d3c621adc25396dd9e97ed1c45d3185cb463533effe",
+  "first_numeric_gradient_l1": 20.977598823606968,
+  "step": 80,
+  "train_seconds": 25.50868937200005,
+  "eval_split": "in_sample",
+  "eval_seconds": 1.7016939019999882,
+  "total_seconds": 28.26416761300004,
+  "n_eval": 12,
+  "peak_allocated_bytes": 2307297792
+}

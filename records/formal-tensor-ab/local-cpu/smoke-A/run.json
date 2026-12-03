@@ -1,0 +1,39 @@
+{
+  "variant": "A",
+  "base": "HuggingFaceTB/SmolLM2-135M",
+  "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+  "device": "cpu",
+  "model_dtype": "float32",
+  "trainable_parameters": 14160960,
+  "extra_numeric": 0,
+  "training_examples": 12,
+  "initial_step": 0,
+  "config": {
+    "seed": 741,
+    "steps": 80,
+    "batch": 4,
+    "eval_batch": 16,
+    "layers": 4,
+    "lr": 0.001,
+    "numeric_lr": 0.002,
+    "eval_tokens": 72,
+    "checkpoint_every": 20,
+    "group_limit": 1,
+    "profile": "core",
+    "phase": "smoke",
+    "max_seconds": 1800
+  },
+  "train_prompt_tokens": [
+    233,
+    350
+  ],
+  "torch": "2.6.0+cpu",
+  "manifest_sha256": "e9f1837480836facdb826d3c621adc25396dd9e97ed1c45d3185cb463533effe",
+  "step": 80,
+  "train_seconds": 474.6939996000001,
+  "eval_split": "in_sample",
+  "eval_seconds": 27.014172499999404,
+  "total_seconds": 503.71711770000184,
+  "n_eval": 12,
+  "peak_allocated_bytes": null
+}

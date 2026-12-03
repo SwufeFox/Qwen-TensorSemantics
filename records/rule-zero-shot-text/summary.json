@@ -1,0 +1,2294 @@
+{
+  "status": "complete",
+  "from_row_sha256": "baa875e866e673b257ffa2ca3e12e0e5ea1e6e79ce9d013fe383d193cc039496",
+  "previous_readouts_sha256": "9197fc451279eb0a679c279bb30a999c6d8ca0b027b02917a210cd6b86c8135b",
+  "num_threads": 4,
+  "max_new_tokens": 20,
+  "batch_size": 24,
+  "torch": "2.6.0+cpu",
+  "references": {
+    "trained_free": {
+      "overall": {
+        "n": 128,
+        "json": 128,
+        "answer": 71
+      },
+      "groups": {
+        "n": 16,
+        "correct": 0
+      },
+      "definition_pairs": {
+        "observed": {
+          "n": 32,
+          "both_correct": 17,
+          "same_answer": 29,
+          "flipped": 3,
+          "flipped_both_wrong": 0,
+          "invalid": 0
+        },
+        "target": {
+          "n": 32,
+          "both_correct": 10,
+          "same_answer": 14,
+          "flipped": 18,
+          "flipped_both_wrong": 8,
+          "invalid": 0
+        }
+      },
+      "sha256": "d02143902260fcaab46b6dfd2748cf463138cedeff41b8f2a17f6687dcf0a2f7"
+    },
+    "previous_program_xor": {
+      "overall": {
+        "n": 128,
+        "json": 128,
+        "answer": 108
+      },
+      "groups": {
+        "n": 16,
+        "correct": 6
+      },
+      "definition_pairs": {
+        "observed": {
+          "n": 32,
+          "both_correct": 28,
+          "same_answer": 30,
+          "flipped": 2,
+          "flipped_both_wrong": 0,
+          "invalid": 0
+        },
+        "target": {
+          "n": 32,
+          "both_correct": 19,
+          "same_answer": 12,
+          "flipped": 20,
+          "flipped_both_wrong": 1,
+          "invalid": 0
+        }
+      },
+      "readouts_sha256": "9197fc451279eb0a679c279bb30a999c6d8ca0b027b02917a210cd6b86c8135b"
+    }
+  },
+  "models": {
+    "base-135m": {
+      "model_spec": {
+        "base": "HuggingFaceTB/SmolLM2-135M",
+        "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2"
+      },
+      "prompt_format": "plain_completion",
+      "conditions": {
+        "original": {
+          "free": {
+            "overall": {
+              "n": 128,
+              "json": 0,
+              "answer": 0
+            },
+            "groups": {
+              "n": 16,
+              "correct": 0
+            },
+            "flips": {
+              "definition_flip": {
+                "n": 32,
+                "correct": 0
+              },
+              "numeric_flip": {
+                "n": 32,
+                "correct": 0
+              },
+              "question_flip": {
+                "n": 32,
+                "correct": 0
+              }
+            },
+            "definition_pairs": {
+              "observed": {
+                "n": 32,
+                "both_correct": 0,
+                "same_answer": 0,
+                "flipped": 0,
+                "flipped_both_wrong": 0,
+                "invalid": 32
+              },
+              "target": {
+                "n": 32,
+                "both_correct": 0,
+                "same_answer": 0,
+                "flipped": 0,
+                "flipped_both_wrong": 0,
+                "invalid": 32
+              }
+            }
+          },
+          "forced": {
+            "overall": {
+              "n": 128,
+              "json": 128,
+              "answer": 64
+            },
+            "groups": {
+              "n": 16,
+              "correct": 0
+            },
+            "flips": {
+              "definition_flip": {
+                "n": 32,
+                "correct": 0
+              },
+              "numeric_flip": {
+                "n": 32,
+                "correct": 0
+              },
+              "question_flip": {
+                "n": 32,
+                "correct": 0
+              }
+            },
+            "definition_pairs": {
+              "observed": {
+                "n": 32,
+                "both_correct": 16,
+                "same_answer": 32,
+                "flipped": 0,
+                "flipped_both_wrong": 0,
+                "invalid": 0
+              },
+              "target": {
+                "n": 32,
+                "both_correct": 0,
+                "same_answer": 32,
+                "flipped": 0,
+                "flipped_both_wrong": 0,
+                "invalid": 0
+              }
+            }
+          },
+          "predictions_sha256": "af0f115a4a0bb6bb28d8c0104a0a5ecd69cd7686fc55f1d1097e449391af63c9"
+        },
+        "original_with_rule": {
+          "free": {
+            "overall": {
+              "n": 128,
+              "json": 0,
+              "answer": 0
+            },
+            "groups": {
+              "n": 16,
+              "correct": 0
+            },
+            "flips": {
+              "definition_flip": {
+                "n": 32,
+                "correct": 0
+              },
+              "numeric_flip": {
+                "n": 32,
+                "correct": 0
+              },
+              "question_flip": {
+                "n": 32,
+                "correct": 0
+              }
+            },
+            "definition_pairs": {
+              "observed": {
+                "n": 32,
+                "both_correct": 0,
+                "same_answer": 0,
+                "flipped": 0,
+                "flipped_both_wrong": 0,
+                "invalid": 32
+              },
+              "target": {
+                "n": 32,
+                "both_correct": 0,
+                "same_answer": 0,
+                "flipped": 0,
+                "flipped_both_wrong": 0,
+                "invalid": 32
+              }
+            }
+          },
+          "forced": {
+            "overall": {
+              "n": 128,
+              "json": 128,
+              "answer": 64
+            },
+            "groups": {
+              "n": 16,
+              "correct": 0
+            },
+            "flips": {
+              "definition_flip": {
+                "n": 32,
+                "correct": 0
+              },
+              "numeric_flip": {
+                "n": 32,
+                "correct": 0
+              },
+              "question_flip": {
+                "n": 32,
+                "correct": 0
+              }
+            },
+            "definition_pairs": {
+              "observed": {
+                "n": 32,
+                "both_correct": 16,
+                "same_answer": 32,
+                "flipped": 0,
+                "flipped_both_wrong": 0,
+                "invalid": 0
+              },
+              "target": {
+                "n": 32,
+                "both_correct": 0,
+                "same_answer": 32,
+                "flipped": 0,
+                "flipped_both_wrong": 0,
+                "invalid": 0
+              }
+            }
+          },
+          "predictions_sha256": "553e8d316cdab6d6ae3b26e6b52f2e250a1a9b5c00727c940ad67507d161f27d"
+        },
+        "numeric": {
+          "free": {
+            "overall": {
+              "n": 128,
+              "json": 0,
+              "answer": 0
+            },
+            "groups": {
+              "n": 16,
+              "correct": 0
+            },
+            "flips": {
+              "definition_flip": {
+                "n": 32,
+                "correct": 0
+              },
+              "numeric_flip": {
+                "n": 32,
+                "correct": 0
+              },
+              "question_flip": {
+                "n": 32,
+                "correct": 0
+              }
+            },
+            "definition_pairs": {
+              "observed": {
+                "n": 32,
+                "both_correct": 0,
+                "same_answer": 0,
+                "flipped": 0,
+                "flipped_both_wrong": 0,
+                "invalid": 32
+              },
+              "target": {
+                "n": 32,
+                "both_correct": 0,
+                "same_answer": 0,
+                "flipped": 0,
+                "flipped_both_wrong": 0,
+                "invalid": 32
+              }
+            }
+          },
+          "forced": {
+            "overall": {
+              "n": 128,
+              "json": 128,
+              "answer": 64
+            },
+            "groups": {
+              "n": 16,
+              "correct": 0
+            },
+            "flips": {
+              "definition_flip": {
+                "n": 32,
+                "correct": 1
+              },
+              "numeric_flip": {
+                "n": 32,
+                "correct": 0
+              },
+              "question_flip": {
+                "n": 32,
+                "correct": 1
+              }
+            },
+            "definition_pairs": {
+              "observed": {
+                "n": 32,
+                "both_correct": 16,
+                "same_answer": 32,
+                "flipped": 0,
+                "flipped_both_wrong": 0,
+                "invalid": 0
+              },
+              "target": {
+                "n": 32,
+                "both_correct": 1,
+                "same_answer": 30,
+                "flipped": 2,
+                "flipped_both_wrong": 1,
+                "invalid": 0
+              }
+            }
+          },
+          "predictions_sha256": "a89ae87f7b48dfb34da589c2cc103b31524707982b8efe5d214591df8094a75c"
+        },
+        "numeric_with_rule": {
+          "free": {
+            "overall": {
+              "n": 128,
+              "json": 0,
+              "answer": 0
+            },
+            "groups": {
+              "n": 16,
+              "correct": 0
+            },
+            "flips": {
+              "definition_flip": {
+                "n": 32,
+                "correct": 0
+              },
+              "numeric_flip": {
+                "n": 32,
+                "correct": 0
+              },
+              "question_flip": {
+                "n": 32,
+                "correct": 0
+              }
+            },
+            "definition_pairs": {
+              "observed": {
+                "n": 32,
+                "both_correct": 0,
+                "same_answer": 0,
+                "flipped": 0,
+                "flipped_both_wrong": 0,
+                "invalid": 32
+              },
+              "target": {
+                "n": 32,
+                "both_correct": 0,
+                "same_answer": 0,
+                "flipped": 0,
+                "flipped_both_wrong": 0,
+                "invalid": 32
+              }
+            }
+          },
+          "forced": {
+            "overall": {
+              "n": 128,
+              "json": 128,
+              "answer": 64
+            },
+            "groups": {
+              "n": 16,
+              "correct": 0
+            },
+            "flips": {
+              "definition_flip": {
+                "n": 32,
+                "correct": 0
+              },
+              "numeric_flip": {
+                "n": 32,
+                "correct": 0
+              },
+              "question_flip": {
+                "n": 32,
+                "correct": 0
+              }
+            },
+            "definition_pairs": {
+              "observed": {
+                "n": 32,
+                "both_correct": 16,
+                "same_answer": 32,
+                "flipped": 0,
+                "flipped_both_wrong": 0,
+                "invalid": 0
+              },
+              "target": {
+                "n": 32,
+                "both_correct": 0,
+                "same_answer": 32,
+                "flipped": 0,
+                "flipped_both_wrong": 0,
+                "invalid": 0
+              }
+            }
+          },
+          "predictions_sha256": "f0b30d07be580c8a6eac0f674e4010f196f71295758ab327d06219358af7bd9f"
+        }
+      },
+      "decision_formats": {
+        "booleans": {
+          "four_distinct_prompts": {
+            "n": 4,
+            "free_json": 0,
+            "free_correct": 0,
+            "forced_correct": 2
+          },
+          "correct_bits": {
+            "free": {
+              "overall": {
+                "n": 128,
+                "json": 0,
+                "answer": 0
+              },
+              "groups": {
+                "n": 16,
+                "correct": 0
+              },
+              "flips": {
+                "definition_flip": {
+                  "n": 32,
+                  "correct": 0
+                },
+                "numeric_flip": {
+                  "n": 32,
+                  "correct": 0
+                },
+                "question_flip": {
+                  "n": 32,
+                  "correct": 0
+                }
+              },
+              "definition_pairs": {
+                "observed": {
+                  "n": 32,
+                  "both_correct": 0,
+                  "same_answer": 0,
+                  "flipped": 0,
+                  "flipped_both_wrong": 0,
+                  "invalid": 32
+                },
+                "target": {
+                  "n": 32,
+                  "both_correct": 0,
+                  "same_answer": 0,
+                  "flipped": 0,
+                  "flipped_both_wrong": 0,
+                  "invalid": 32
+                }
+              }
+            },
+            "forced": {
+              "overall": {
+                "n": 128,
+                "json": 128,
+                "answer": 64
+              },
+              "groups": {
+                "n": 16,
+                "correct": 0
+              },
+              "flips": {
+                "definition_flip": {
+                  "n": 32,
+                  "correct": 0
+                },
+                "numeric_flip": {
+                  "n": 32,
+                  "correct": 0
+                },
+                "question_flip": {
+                  "n": 32,
+                  "correct": 0
+                }
+              },
+              "definition_pairs": {
+                "observed": {
+                  "n": 32,
+                  "both_correct": 16,
+                  "same_answer": 32,
+                  "flipped": 0,
+                  "flipped_both_wrong": 0,
+                  "invalid": 0
+                },
+                "target": {
+                  "n": 32,
+                  "both_correct": 0,
+                  "same_answer": 32,
+                  "flipped": 0,
+                  "flipped_both_wrong": 0,
+                  "invalid": 0
+                }
+              }
+            }
+          },
+          "previous_heads": {
+            "free": {
+              "overall": {
+                "n": 128,
+                "json": 0,
+                "answer": 0
+              },
+              "groups": {
+                "n": 16,
+                "correct": 0
+              },
+              "flips": {
+                "definition_flip": {
+                  "n": 32,
+                  "correct": 0
+                },
+                "numeric_flip": {
+                  "n": 32,
+                  "correct": 0
+                },
+                "question_flip": {
+                  "n": 32,
+                  "correct": 0
+                }
+              },
+              "definition_pairs": {
+                "observed": {
+                  "n": 32,
+                  "both_correct": 0,
+                  "same_answer": 0,
+                  "flipped": 0,
+                  "flipped_both_wrong": 0,
+                  "invalid": 32
+                },
+                "target": {
+                  "n": 32,
+                  "both_correct": 0,
+                  "same_answer": 0,
+                  "flipped": 0,
+                  "flipped_both_wrong": 0,
+                  "invalid": 32
+                }
+              }
+            },
+            "forced": {
+              "overall": {
+                "n": 128,
+                "json": 128,
+                "answer": 64
+              },
+              "groups": {
+                "n": 16,
+                "correct": 0
+              },
+              "flips": {
+                "definition_flip": {
+                  "n": 32,
+                  "correct": 0
+                },
+                "numeric_flip": {
+                  "n": 32,
+                  "correct": 0
+                },
+                "question_flip": {
+                  "n": 32,
+                  "correct": 0
+                }
+              },
+              "definition_pairs": {
+                "observed": {
+                  "n": 32,
+                  "both_correct": 16,
+                  "same_answer": 32,
+                  "flipped": 0,
+                  "flipped_both_wrong": 0,
+                  "invalid": 0
+                },
+                "target": {
+                  "n": 32,
+                  "both_correct": 0,
+                  "same_answer": 32,
+                  "flipped": 0,
+                  "flipped_both_wrong": 0,
+                  "invalid": 0
+                }
+              }
+            }
+          },
+          "truth_table_sha256": "c3750d1d8f6902b915667ce9ef3030d817675fef0571bef9d40fd4aba55acf27"
+        },
+        "keep_reverse": {
+          "four_distinct_prompts": {
+            "n": 4,
+            "free_json": 0,
+            "free_correct": 0,
+            "forced_correct": 2
+          },
+          "correct_bits": {
+            "free": {
+              "overall": {
+                "n": 128,
+                "json": 0,
+                "answer": 0
+              },
+              "groups": {
+                "n": 16,
+                "correct": 0
+              },
+              "flips": {
+                "definition_flip": {
+                  "n": 32,
+                  "correct": 0
+                },
+                "numeric_flip": {
+                  "n": 32,
+                  "correct": 0
+                },
+                "question_flip": {
+                  "n": 32,
+                  "correct": 0
+                }
+              },
+              "definition_pairs": {
+                "observed": {
+                  "n": 32,
+                  "both_correct": 0,
+                  "same_answer": 0,
+                  "flipped": 0,
+                  "flipped_both_wrong": 0,
+                  "invalid": 32
+                },
+                "target": {
+                  "n": 32,
+                  "both_correct": 0,
+                  "same_answer": 0,
+                  "flipped": 0,
+                  "flipped_both_wrong": 0,
+                  "invalid": 32
+                }
+              }
+            },
+            "forced": {
+              "overall": {
+                "n": 128,
+                "json": 128,
+                "answer": 64
+              },
+              "groups": {
+                "n": 16,
+                "correct": 0
+              },
+              "flips": {
+                "definition_flip": {
+                  "n": 32,
+                  "correct": 0
+                },
+                "numeric_flip": {
+                  "n": 32,
+                  "correct": 0
+                },
+                "question_flip": {
+                  "n": 32,
+                  "correct": 0
+                }
+              },
+              "definition_pairs": {
+                "observed": {
+                  "n": 32,
+                  "both_correct": 16,
+                  "same_answer": 32,
+                  "flipped": 0,
+                  "flipped_both_wrong": 0,
+                  "invalid": 0
+                },
+                "target": {
+                  "n": 32,
+                  "both_correct": 0,
+                  "same_answer": 32,
+                  "flipped": 0,
+                  "flipped_both_wrong": 0,
+                  "invalid": 0
+                }
+              }
+            }
+          },
+          "previous_heads": {
+            "free": {
+              "overall": {
+                "n": 128,
+                "json": 0,
+                "answer": 0
+              },
+              "groups": {
+                "n": 16,
+                "correct": 0
+              },
+              "flips": {
+                "definition_flip": {
+                  "n": 32,
+                  "correct": 0
+                },
+                "numeric_flip": {
+                  "n": 32,
+                  "correct": 0
+                },
+                "question_flip": {
+                  "n": 32,
+                  "correct": 0
+                }
+              },
+              "definition_pairs": {
+                "observed": {
+                  "n": 32,
+                  "both_correct": 0,
+                  "same_answer": 0,
+                  "flipped": 0,
+                  "flipped_both_wrong": 0,
+                  "invalid": 32
+                },
+                "target": {
+                  "n": 32,
+                  "both_correct": 0,
+                  "same_answer": 0,
+                  "flipped": 0,
+                  "flipped_both_wrong": 0,
+                  "invalid": 32
+                }
+              }
+            },
+            "forced": {
+              "overall": {
+                "n": 128,
+                "json": 128,
+                "answer": 64
+              },
+              "groups": {
+                "n": 16,
+                "correct": 0
+              },
+              "flips": {
+                "definition_flip": {
+                  "n": 32,
+                  "correct": 0
+                },
+                "numeric_flip": {
+                  "n": 32,
+                  "correct": 0
+                },
+                "question_flip": {
+                  "n": 32,
+                  "correct": 0
+                }
+              },
+              "definition_pairs": {
+                "observed": {
+                  "n": 32,
+                  "both_correct": 16,
+                  "same_answer": 32,
+                  "flipped": 0,
+                  "flipped_both_wrong": 0,
+                  "invalid": 0
+                },
+                "target": {
+                  "n": 32,
+                  "both_correct": 0,
+                  "same_answer": 32,
+                  "flipped": 0,
+                  "flipped_both_wrong": 0,
+                  "invalid": 0
+                }
+              }
+            }
+          },
+          "truth_table_sha256": "3d6f0f27ddf6a23d584aebf038c4c3994966b700a4edd9be931c0243607f3562"
+        }
+      }
+    },
+    "instruct-135m": {
+      "model_spec": {
+        "base": "HuggingFaceTB/SmolLM2-135M-Instruct",
+        "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac"
+      },
+      "prompt_format": "native_user_chat",
+      "conditions": {
+        "original": {
+          "free": {
+            "overall": {
+              "n": 128,
+              "json": 0,
+              "answer": 0
+            },
+            "groups": {
+              "n": 16,
+              "correct": 0
+            },
+            "flips": {
+              "definition_flip": {
+                "n": 32,
+                "correct": 0
+              },
+              "numeric_flip": {
+                "n": 32,
+                "correct": 0
+              },
+              "question_flip": {
+                "n": 32,
+                "correct": 0
+              }
+            },
+            "definition_pairs": {
+              "observed": {
+                "n": 32,
+                "both_correct": 0,
+                "same_answer": 0,
+                "flipped": 0,
+                "flipped_both_wrong": 0,
+                "invalid": 32
+              },
+              "target": {
+                "n": 32,
+                "both_correct": 0,
+                "same_answer": 0,
+                "flipped": 0,
+                "flipped_both_wrong": 0,
+                "invalid": 32
+              }
+            }
+          },
+          "forced": {
+            "overall": {
+              "n": 128,
+              "json": 128,
+              "answer": 64
+            },
+            "groups": {
+              "n": 16,
+              "correct": 0
+            },
+            "flips": {
+              "definition_flip": {
+                "n": 32,
+                "correct": 0
+              },
+              "numeric_flip": {
+                "n": 32,
+                "correct": 0
+              },
+              "question_flip": {
+                "n": 32,
+                "correct": 0
+              }
+            },
+            "definition_pairs": {
+              "observed": {
+                "n": 32,
+                "both_correct": 16,
+                "same_answer": 32,
+                "flipped": 0,
+                "flipped_both_wrong": 0,
+                "invalid": 0
+              },
+              "target": {
+                "n": 32,
+                "both_correct": 0,
+                "same_answer": 32,
+                "flipped": 0,
+                "flipped_both_wrong": 0,
+                "invalid": 0
+              }
+            }
+          },
+          "predictions_sha256": "f829154f5d69ba740b3a160c300c6db5f4899c7282c31211873749a994b784e9"
+        },
+        "original_with_rule": {
+          "free": {
+            "overall": {
+              "n": 128,
+              "json": 0,
+              "answer": 0
+            },
+            "groups": {
+              "n": 16,
+              "correct": 0
+            },
+            "flips": {
+              "definition_flip": {
+                "n": 32,
+                "correct": 0
+              },
+              "numeric_flip": {
+                "n": 32,
+                "correct": 0
+              },
+              "question_flip": {
+                "n": 32,
+                "correct": 0
+              }
+            },
+            "definition_pairs": {
+              "observed": {
+                "n": 32,
+                "both_correct": 0,
+                "same_answer": 0,
+                "flipped": 0,
+                "flipped_both_wrong": 0,
+                "invalid": 32
+              },
+              "target": {
+                "n": 32,
+                "both_correct": 0,
+                "same_answer": 0,
+                "flipped": 0,
+                "flipped_both_wrong": 0,
+                "invalid": 32
+              }
+            }
+          },
+          "forced": {
+            "overall": {
+              "n": 128,
+              "json": 128,
+              "answer": 64
+            },
+            "groups": {
+              "n": 16,
+              "correct": 0
+            },
+            "flips": {
+              "definition_flip": {
+                "n": 32,
+                "correct": 0
+              },
+              "numeric_flip": {
+                "n": 32,
+                "correct": 0
+              },
+              "question_flip": {
+                "n": 32,
+                "correct": 0
+              }
+            },
+            "definition_pairs": {
+              "observed": {
+                "n": 32,
+                "both_correct": 16,
+                "same_answer": 32,
+                "flipped": 0,
+                "flipped_both_wrong": 0,
+                "invalid": 0
+              },
+              "target": {
+                "n": 32,
+                "both_correct": 0,
+                "same_answer": 32,
+                "flipped": 0,
+                "flipped_both_wrong": 0,
+                "invalid": 0
+              }
+            }
+          },
+          "predictions_sha256": "04a2db84d163f31931740dea7fc2ce2b5e81cba54df5fa86205724b6f04350b2"
+        },
+        "numeric": {
+          "free": {
+            "overall": {
+              "n": 128,
+              "json": 0,
+              "answer": 0
+            },
+            "groups": {
+              "n": 16,
+              "correct": 0
+            },
+            "flips": {
+              "definition_flip": {
+                "n": 32,
+                "correct": 0
+              },
+              "numeric_flip": {
+                "n": 32,
+                "correct": 0
+              },
+              "question_flip": {
+                "n": 32,
+                "correct": 0
+              }
+            },
+            "definition_pairs": {
+              "observed": {
+                "n": 32,
+                "both_correct": 0,
+                "same_answer": 0,
+                "flipped": 0,
+                "flipped_both_wrong": 0,
+                "invalid": 32
+              },
+              "target": {
+                "n": 32,
+                "both_correct": 0,
+                "same_answer": 0,
+                "flipped": 0,
+                "flipped_both_wrong": 0,
+                "invalid": 32
+              }
+            }
+          },
+          "forced": {
+            "overall": {
+              "n": 128,
+              "json": 128,
+              "answer": 64
+            },
+            "groups": {
+              "n": 16,
+              "correct": 0
+            },
+            "flips": {
+              "definition_flip": {
+                "n": 32,
+                "correct": 0
+              },
+              "numeric_flip": {
+                "n": 32,
+                "correct": 0
+              },
+              "question_flip": {
+                "n": 32,
+                "correct": 0
+              }
+            },
+            "definition_pairs": {
+              "observed": {
+                "n": 32,
+                "both_correct": 16,
+                "same_answer": 32,
+                "flipped": 0,
+                "flipped_both_wrong": 0,
+                "invalid": 0
+              },
+              "target": {
+                "n": 32,
+                "both_correct": 0,
+                "same_answer": 32,
+                "flipped": 0,
+                "flipped_both_wrong": 0,
+                "invalid": 0
+              }
+            }
+          },
+          "predictions_sha256": "89908f2f60357481241ad311999e573da13f534c4c3d9331c62a291d90b41619"
+        },
+        "numeric_with_rule": {
+          "free": {
+            "overall": {
+              "n": 128,
+              "json": 0,
+              "answer": 0
+            },
+            "groups": {
+              "n": 16,
+              "correct": 0
+            },
+            "flips": {
+              "definition_flip": {
+                "n": 32,
+                "correct": 0
+              },
+              "numeric_flip": {
+                "n": 32,
+                "correct": 0
+              },
+              "question_flip": {
+                "n": 32,
+                "correct": 0
+              }
+            },
+            "definition_pairs": {
+              "observed": {
+                "n": 32,
+                "both_correct": 0,
+                "same_answer": 0,
+                "flipped": 0,
+                "flipped_both_wrong": 0,
+                "invalid": 32
+              },
+              "target": {
+                "n": 32,
+                "both_correct": 0,
+                "same_answer": 0,
+                "flipped": 0,
+                "flipped_both_wrong": 0,
+                "invalid": 32
+              }
+            }
+          },
+          "forced": {
+            "overall": {
+              "n": 128,
+              "json": 128,
+              "answer": 64
+            },
+            "groups": {
+              "n": 16,
+              "correct": 0
+            },
+            "flips": {
+              "definition_flip": {
+                "n": 32,
+                "correct": 0
+              },
+              "numeric_flip": {
+                "n": 32,
+                "correct": 0
+              },
+              "question_flip": {
+                "n": 32,
+                "correct": 0
+              }
+            },
+            "definition_pairs": {
+              "observed": {
+                "n": 32,
+                "both_correct": 16,
+                "same_answer": 32,
+                "flipped": 0,
+                "flipped_both_wrong": 0,
+                "invalid": 0
+              },
+              "target": {
+                "n": 32,
+                "both_correct": 0,
+                "same_answer": 32,
+                "flipped": 0,
+                "flipped_both_wrong": 0,
+                "invalid": 0
+              }
+            }
+          },
+          "predictions_sha256": "53ea4eaa70e808c38e0bf3b5a924090a1379f4ba1f0ccf16382e2255c9ab7433"
+        }
+      },
+      "decision_formats": {
+        "booleans": {
+          "four_distinct_prompts": {
+            "n": 4,
+            "free_json": 0,
+            "free_correct": 0,
+            "forced_correct": 2
+          },
+          "correct_bits": {
+            "free": {
+              "overall": {
+                "n": 128,
+                "json": 0,
+                "answer": 0
+              },
+              "groups": {
+                "n": 16,
+                "correct": 0
+              },
+              "flips": {
+                "definition_flip": {
+                  "n": 32,
+                  "correct": 0
+                },
+                "numeric_flip": {
+                  "n": 32,
+                  "correct": 0
+                },
+                "question_flip": {
+                  "n": 32,
+                  "correct": 0
+                }
+              },
+              "definition_pairs": {
+                "observed": {
+                  "n": 32,
+                  "both_correct": 0,
+                  "same_answer": 0,
+                  "flipped": 0,
+                  "flipped_both_wrong": 0,
+                  "invalid": 32
+                },
+                "target": {
+                  "n": 32,
+                  "both_correct": 0,
+                  "same_answer": 0,
+                  "flipped": 0,
+                  "flipped_both_wrong": 0,
+                  "invalid": 32
+                }
+              }
+            },
+            "forced": {
+              "overall": {
+                "n": 128,
+                "json": 128,
+                "answer": 64
+              },
+              "groups": {
+                "n": 16,
+                "correct": 0
+              },
+              "flips": {
+                "definition_flip": {
+                  "n": 32,
+                  "correct": 0
+                },
+                "numeric_flip": {
+                  "n": 32,
+                  "correct": 0
+                },
+                "question_flip": {
+                  "n": 32,
+                  "correct": 0
+                }
+              },
+              "definition_pairs": {
+                "observed": {
+                  "n": 32,
+                  "both_correct": 16,
+                  "same_answer": 32,
+                  "flipped": 0,
+                  "flipped_both_wrong": 0,
+                  "invalid": 0
+                },
+                "target": {
+                  "n": 32,
+                  "both_correct": 0,
+                  "same_answer": 32,
+                  "flipped": 0,
+                  "flipped_both_wrong": 0,
+                  "invalid": 0
+                }
+              }
+            }
+          },
+          "previous_heads": {
+            "free": {
+              "overall": {
+                "n": 128,
+                "json": 0,
+                "answer": 0
+              },
+              "groups": {
+                "n": 16,
+                "correct": 0
+              },
+              "flips": {
+                "definition_flip": {
+                  "n": 32,
+                  "correct": 0
+                },
+                "numeric_flip": {
+                  "n": 32,
+                  "correct": 0
+                },
+                "question_flip": {
+                  "n": 32,
+                  "correct": 0
+                }
+              },
+              "definition_pairs": {
+                "observed": {
+                  "n": 32,
+                  "both_correct": 0,
+                  "same_answer": 0,
+                  "flipped": 0,
+                  "flipped_both_wrong": 0,
+                  "invalid": 32
+                },
+                "target": {
+                  "n": 32,
+                  "both_correct": 0,
+                  "same_answer": 0,
+                  "flipped": 0,
+                  "flipped_both_wrong": 0,
+                  "invalid": 32
+                }
+              }
+            },
+            "forced": {
+              "overall": {
+                "n": 128,
+                "json": 128,
+                "answer": 64
+              },
+              "groups": {
+                "n": 16,
+                "correct": 0
+              },
+              "flips": {
+                "definition_flip": {
+                  "n": 32,
+                  "correct": 0
+                },
+                "numeric_flip": {
+                  "n": 32,
+                  "correct": 0
+                },
+                "question_flip": {
+                  "n": 32,
+                  "correct": 0
+                }
+              },
+              "definition_pairs": {
+                "observed": {
+                  "n": 32,
+                  "both_correct": 16,
+                  "same_answer": 32,
+                  "flipped": 0,
+                  "flipped_both_wrong": 0,
+                  "invalid": 0
+                },
+                "target": {
+                  "n": 32,
+                  "both_correct": 0,
+                  "same_answer": 32,
+                  "flipped": 0,
+                  "flipped_both_wrong": 0,
+                  "invalid": 0
+                }
+              }
+            }
+          },
+          "truth_table_sha256": "75250a5ed05167ea185ddca63546b4d32ff27d50c2cc705e76277733df84ad71"
+        },
+        "keep_reverse": {
+          "four_distinct_prompts": {
+            "n": 4,
+            "free_json": 0,
+            "free_correct": 0,
+            "forced_correct": 2
+          },
+          "correct_bits": {
+            "free": {
+              "overall": {
+                "n": 128,
+                "json": 0,
+                "answer": 0
+              },
+              "groups": {
+                "n": 16,
+                "correct": 0
+              },
+              "flips": {
+                "definition_flip": {
+                  "n": 32,
+                  "correct": 0
+                },
+                "numeric_flip": {
+                  "n": 32,
+                  "correct": 0
+                },
+                "question_flip": {
+                  "n": 32,
+                  "correct": 0
+                }
+              },
+              "definition_pairs": {
+                "observed": {
+                  "n": 32,
+                  "both_correct": 0,
+                  "same_answer": 0,
+                  "flipped": 0,
+                  "flipped_both_wrong": 0,
+                  "invalid": 32
+                },
+                "target": {
+                  "n": 32,
+                  "both_correct": 0,
+                  "same_answer": 0,
+                  "flipped": 0,
+                  "flipped_both_wrong": 0,
+                  "invalid": 32
+                }
+              }
+            },
+            "forced": {
+              "overall": {
+                "n": 128,
+                "json": 128,
+                "answer": 64
+              },
+              "groups": {
+                "n": 16,
+                "correct": 0
+              },
+              "flips": {
+                "definition_flip": {
+                  "n": 32,
+                  "correct": 0
+                },
+                "numeric_flip": {
+                  "n": 32,
+                  "correct": 0
+                },
+                "question_flip": {
+                  "n": 32,
+                  "correct": 0
+                }
+              },
+              "definition_pairs": {
+                "observed": {
+                  "n": 32,
+                  "both_correct": 16,
+                  "same_answer": 32,
+                  "flipped": 0,
+                  "flipped_both_wrong": 0,
+                  "invalid": 0
+                },
+                "target": {
+                  "n": 32,
+                  "both_correct": 0,
+                  "same_answer": 32,
+                  "flipped": 0,
+                  "flipped_both_wrong": 0,
+                  "invalid": 0
+                }
+              }
+            }
+          },
+          "previous_heads": {
+            "free": {
+              "overall": {
+                "n": 128,
+                "json": 0,
+                "answer": 0
+              },
+              "groups": {
+                "n": 16,
+                "correct": 0
+              },
+              "flips": {
+                "definition_flip": {
+                  "n": 32,
+                  "correct": 0
+                },
+                "numeric_flip": {
+                  "n": 32,
+                  "correct": 0
+                },
+                "question_flip": {
+                  "n": 32,
+                  "correct": 0
+                }
+              },
+              "definition_pairs": {
+                "observed": {
+                  "n": 32,
+                  "both_correct": 0,
+                  "same_answer": 0,
+                  "flipped": 0,
+                  "flipped_both_wrong": 0,
+                  "invalid": 32
+                },
+                "target": {
+                  "n": 32,
+                  "both_correct": 0,
+                  "same_answer": 0,
+                  "flipped": 0,
+                  "flipped_both_wrong": 0,
+                  "invalid": 32
+                }
+              }
+            },
+            "forced": {
+              "overall": {
+                "n": 128,
+                "json": 128,
+                "answer": 64
+              },
+              "groups": {
+                "n": 16,
+                "correct": 0
+              },
+              "flips": {
+                "definition_flip": {
+                  "n": 32,
+                  "correct": 0
+                },
+                "numeric_flip": {
+                  "n": 32,
+                  "correct": 0
+                },
+                "question_flip": {
+                  "n": 32,
+                  "correct": 0
+                }
+              },
+              "definition_pairs": {
+                "observed": {
+                  "n": 32,
+                  "both_correct": 16,
+                  "same_answer": 32,
+                  "flipped": 0,
+                  "flipped_both_wrong": 0,
+                  "invalid": 0
+                },
+                "target": {
+                  "n": 32,
+                  "both_correct": 0,
+                  "same_answer": 32,
+                  "flipped": 0,
+                  "flipped_both_wrong": 0,
+                  "invalid": 0
+                }
+              }
+            }
+          },
+          "truth_table_sha256": "660bb9f58a031333eaee87ddfeec82519828c82acf29f8033f36b4716f0b2831"
+        }
+      }
+    },
+    "instruct-360m": {
+      "model_spec": {
+        "base": "HuggingFaceTB/SmolLM2-360M-Instruct",
+        "revision": "a10cc1512eabd3dde888204e902eca88bddb4951"
+      },
+      "prompt_format": "native_user_chat",
+      "conditions": {
+        "original": {
+          "free": {
+            "overall": {
+              "n": 128,
+              "json": 38,
+              "answer": 22
+            },
+            "groups": {
+              "n": 16,
+              "correct": 0
+            },
+            "flips": {
+              "definition_flip": {
+                "n": 32,
+                "correct": 0
+              },
+              "numeric_flip": {
+                "n": 32,
+                "correct": 0
+              },
+              "question_flip": {
+                "n": 32,
+                "correct": 0
+              }
+            },
+            "definition_pairs": {
+              "observed": {
+                "n": 32,
+                "both_correct": 4,
+                "same_answer": 7,
+                "flipped": 0,
+                "flipped_both_wrong": 0,
+                "invalid": 25
+              },
+              "target": {
+                "n": 32,
+                "both_correct": 0,
+                "same_answer": 7,
+                "flipped": 0,
+                "flipped_both_wrong": 0,
+                "invalid": 25
+              }
+            }
+          },
+          "forced": {
+            "overall": {
+              "n": 128,
+              "json": 128,
+              "answer": 64
+            },
+            "groups": {
+              "n": 16,
+              "correct": 0
+            },
+            "flips": {
+              "definition_flip": {
+                "n": 32,
+                "correct": 0
+              },
+              "numeric_flip": {
+                "n": 32,
+                "correct": 0
+              },
+              "question_flip": {
+                "n": 32,
+                "correct": 0
+              }
+            },
+            "definition_pairs": {
+              "observed": {
+                "n": 32,
+                "both_correct": 16,
+                "same_answer": 32,
+                "flipped": 0,
+                "flipped_both_wrong": 0,
+                "invalid": 0
+              },
+              "target": {
+                "n": 32,
+                "both_correct": 0,
+                "same_answer": 32,
+                "flipped": 0,
+                "flipped_both_wrong": 0,
+                "invalid": 0
+              }
+            }
+          },
+          "predictions_sha256": "ecb1dbc081c0f3a6aee323feb69a7cd2b45778674c7771185d532a8f3cb168ab"
+        },
+        "original_with_rule": {
+          "free": {
+            "overall": {
+              "n": 128,
+              "json": 128,
+              "answer": 64
+            },
+            "groups": {
+              "n": 16,
+              "correct": 0
+            },
+            "flips": {
+              "definition_flip": {
+                "n": 32,
+                "correct": 0
+              },
+              "numeric_flip": {
+                "n": 32,
+                "correct": 0
+              },
+              "question_flip": {
+                "n": 32,
+                "correct": 0
+              }
+            },
+            "definition_pairs": {
+              "observed": {
+                "n": 32,
+                "both_correct": 16,
+                "same_answer": 32,
+                "flipped": 0,
+                "flipped_both_wrong": 0,
+                "invalid": 0
+              },
+              "target": {
+                "n": 32,
+                "both_correct": 0,
+                "same_answer": 32,
+                "flipped": 0,
+                "flipped_both_wrong": 0,
+                "invalid": 0
+              }
+            }
+          },
+          "forced": {
+            "overall": {
+              "n": 128,
+              "json": 128,
+              "answer": 64
+            },
+            "groups": {
+              "n": 16,
+              "correct": 0
+            },
+            "flips": {
+              "definition_flip": {
+                "n": 32,
+                "correct": 0
+              },
+              "numeric_flip": {
+                "n": 32,
+                "correct": 0
+              },
+              "question_flip": {
+                "n": 32,
+                "correct": 0
+              }
+            },
+            "definition_pairs": {
+              "observed": {
+                "n": 32,
+                "both_correct": 16,
+                "same_answer": 32,
+                "flipped": 0,
+                "flipped_both_wrong": 0,
+                "invalid": 0
+              },
+              "target": {
+                "n": 32,
+                "both_correct": 0,
+                "same_answer": 32,
+                "flipped": 0,
+                "flipped_both_wrong": 0,
+                "invalid": 0
+              }
+            }
+          },
+          "predictions_sha256": "6bcbeed8d4af473ac35aa5e89fc48ed41cb4bdf4c58bc2d513128a15aaeb6d85"
+        },
+        "numeric": {
+          "free": {
+            "overall": {
+              "n": 128,
+              "json": 57,
+              "answer": 29
+            },
+            "groups": {
+              "n": 16,
+              "correct": 0
+            },
+            "flips": {
+              "definition_flip": {
+                "n": 32,
+                "correct": 0
+              },
+              "numeric_flip": {
+                "n": 32,
+                "correct": 0
+              },
+              "question_flip": {
+                "n": 32,
+                "correct": 0
+              }
+            },
+            "definition_pairs": {
+              "observed": {
+                "n": 32,
+                "both_correct": 5,
+                "same_answer": 10,
+                "flipped": 0,
+                "flipped_both_wrong": 0,
+                "invalid": 22
+              },
+              "target": {
+                "n": 32,
+                "both_correct": 0,
+                "same_answer": 5,
+                "flipped": 0,
+                "flipped_both_wrong": 0,
+                "invalid": 27
+              }
+            }
+          },
+          "forced": {
+            "overall": {
+              "n": 128,
+              "json": 128,
+              "answer": 64
+            },
+            "groups": {
+              "n": 16,
+              "correct": 0
+            },
+            "flips": {
+              "definition_flip": {
+                "n": 32,
+                "correct": 0
+              },
+              "numeric_flip": {
+                "n": 32,
+                "correct": 0
+              },
+              "question_flip": {
+                "n": 32,
+                "correct": 0
+              }
+            },
+            "definition_pairs": {
+              "observed": {
+                "n": 32,
+                "both_correct": 16,
+                "same_answer": 32,
+                "flipped": 0,
+                "flipped_both_wrong": 0,
+                "invalid": 0
+              },
+              "target": {
+                "n": 32,
+                "both_correct": 0,
+                "same_answer": 32,
+                "flipped": 0,
+                "flipped_both_wrong": 0,
+                "invalid": 0
+              }
+            }
+          },
+          "predictions_sha256": "0d307d0a7ae499559a1ca44af6a271b0343081cb389bac3e9e02ff158f474059"
+        },
+        "numeric_with_rule": {
+          "free": {
+            "overall": {
+              "n": 128,
+              "json": 128,
+              "answer": 64
+            },
+            "groups": {
+              "n": 16,
+              "correct": 0
+            },
+            "flips": {
+              "definition_flip": {
+                "n": 32,
+                "correct": 0
+              },
+              "numeric_flip": {
+                "n": 32,
+                "correct": 0
+              },
+              "question_flip": {
+                "n": 32,
+                "correct": 0
+              }
+            },
+            "definition_pairs": {
+              "observed": {
+                "n": 32,
+                "both_correct": 16,
+                "same_answer": 32,
+                "flipped": 0,
+                "flipped_both_wrong": 0,
+                "invalid": 0
+              },
+              "target": {
+                "n": 32,
+                "both_correct": 0,
+                "same_answer": 32,
+                "flipped": 0,
+                "flipped_both_wrong": 0,
+                "invalid": 0
+              }
+            }
+          },
+          "forced": {
+            "overall": {
+              "n": 128,
+              "json": 128,
+              "answer": 64
+            },
+            "groups": {
+              "n": 16,
+              "correct": 0
+            },
+            "flips": {
+              "definition_flip": {
+                "n": 32,
+                "correct": 0
+              },
+              "numeric_flip": {
+                "n": 32,
+                "correct": 0
+              },
+              "question_flip": {
+                "n": 32,
+                "correct": 0
+              }
+            },
+            "definition_pairs": {
+              "observed": {
+                "n": 32,
+                "both_correct": 16,
+                "same_answer": 32,
+                "flipped": 0,
+                "flipped_both_wrong": 0,
+                "invalid": 0
+              },
+              "target": {
+                "n": 32,
+                "both_correct": 0,
+                "same_answer": 32,
+                "flipped": 0,
+                "flipped_both_wrong": 0,
+                "invalid": 0
+              }
+            }
+          },
+          "predictions_sha256": "6a51013352b20a51e7560d78f7df5d9accdf61e017c01ce59e5855614234833e"
+        }
+      },
+      "decision_formats": {
+        "booleans": {
+          "four_distinct_prompts": {
+            "n": 4,
+            "free_json": 2,
+            "free_correct": 1,
+            "forced_correct": 2
+          },
+          "correct_bits": {
+            "free": {
+              "overall": {
+                "n": 128,
+                "json": 32,
+                "answer": 16
+              },
+              "groups": {
+                "n": 16,
+                "correct": 0
+              },
+              "flips": {
+                "definition_flip": {
+                  "n": 32,
+                  "correct": 0
+                },
+                "numeric_flip": {
+                  "n": 32,
+                  "correct": 0
+                },
+                "question_flip": {
+                  "n": 32,
+                  "correct": 0
+                }
+              },
+              "definition_pairs": {
+                "observed": {
+                  "n": 32,
+                  "both_correct": 0,
+                  "same_answer": 0,
+                  "flipped": 0,
+                  "flipped_both_wrong": 0,
+                  "invalid": 32
+                },
+                "target": {
+                  "n": 32,
+                  "both_correct": 0,
+                  "same_answer": 0,
+                  "flipped": 0,
+                  "flipped_both_wrong": 0,
+                  "invalid": 32
+                }
+              }
+            },
+            "forced": {
+              "overall": {
+                "n": 128,
+                "json": 128,
+                "answer": 64
+              },
+              "groups": {
+                "n": 16,
+                "correct": 0
+              },
+              "flips": {
+                "definition_flip": {
+                  "n": 32,
+                  "correct": 0
+                },
+                "numeric_flip": {
+                  "n": 32,
+                  "correct": 0
+                },
+                "question_flip": {
+                  "n": 32,
+                  "correct": 0
+                }
+              },
+              "definition_pairs": {
+                "observed": {
+                  "n": 32,
+                  "both_correct": 16,
+                  "same_answer": 32,
+                  "flipped": 0,
+                  "flipped_both_wrong": 0,
+                  "invalid": 0
+                },
+                "target": {
+                  "n": 32,
+                  "both_correct": 0,
+                  "same_answer": 32,
+                  "flipped": 0,
+                  "flipped_both_wrong": 0,
+                  "invalid": 0
+                }
+              }
+            }
+          },
+          "previous_heads": {
+            "free": {
+              "overall": {
+                "n": 128,
+                "json": 34,
+                "answer": 17
+              },
+              "groups": {
+                "n": 16,
+                "correct": 0
+              },
+              "flips": {
+                "definition_flip": {
+                  "n": 32,
+                  "correct": 0
+                },
+                "numeric_flip": {
+                  "n": 32,
+                  "correct": 0
+                },
+                "question_flip": {
+                  "n": 32,
+                  "correct": 0
+                }
+              },
+              "definition_pairs": {
+                "observed": {
+                  "n": 32,
+                  "both_correct": 0,
+                  "same_answer": 0,
+                  "flipped": 0,
+                  "flipped_both_wrong": 0,
+                  "invalid": 32
+                },
+                "target": {
+                  "n": 32,
+                  "both_correct": 0,
+                  "same_answer": 2,
+                  "flipped": 0,
+                  "flipped_both_wrong": 0,
+                  "invalid": 30
+                }
+              }
+            },
+            "forced": {
+              "overall": {
+                "n": 128,
+                "json": 128,
+                "answer": 64
+              },
+              "groups": {
+                "n": 16,
+                "correct": 0
+              },
+              "flips": {
+                "definition_flip": {
+                  "n": 32,
+                  "correct": 0
+                },
+                "numeric_flip": {
+                  "n": 32,
+                  "correct": 0
+                },
+                "question_flip": {
+                  "n": 32,
+                  "correct": 0
+                }
+              },
+              "definition_pairs": {
+                "observed": {
+                  "n": 32,
+                  "both_correct": 16,
+                  "same_answer": 32,
+                  "flipped": 0,
+                  "flipped_both_wrong": 0,
+                  "invalid": 0
+                },
+                "target": {
+                  "n": 32,
+                  "both_correct": 0,
+                  "same_answer": 32,
+                  "flipped": 0,
+                  "flipped_both_wrong": 0,
+                  "invalid": 0
+                }
+              }
+            }
+          },
+          "truth_table_sha256": "3e6878fda819e72e693362a2f12fa6882d4c787a26e6a3d464990d8fc8e1a522"
+        },
+        "keep_reverse": {
+          "four_distinct_prompts": {
+            "n": 4,
+            "free_json": 4,
+            "free_correct": 2,
+            "forced_correct": 2
+          },
+          "correct_bits": {
+            "free": {
+              "overall": {
+                "n": 128,
+                "json": 128,
+                "answer": 64
+              },
+              "groups": {
+                "n": 16,
+                "correct": 0
+              },
+              "flips": {
+                "definition_flip": {
+                  "n": 32,
+                  "correct": 0
+                },
+                "numeric_flip": {
+                  "n": 32,
+                  "correct": 0
+                },
+                "question_flip": {
+                  "n": 32,
+                  "correct": 0
+                }
+              },
+              "definition_pairs": {
+                "observed": {
+                  "n": 32,
+                  "both_correct": 16,
+                  "same_answer": 32,
+                  "flipped": 0,
+                  "flipped_both_wrong": 0,
+                  "invalid": 0
+                },
+                "target": {
+                  "n": 32,
+                  "both_correct": 0,
+                  "same_answer": 32,
+                  "flipped": 0,
+                  "flipped_both_wrong": 0,
+                  "invalid": 0
+                }
+              }
+            },
+            "forced": {
+              "overall": {
+                "n": 128,
+                "json": 128,
+                "answer": 64
+              },
+              "groups": {
+                "n": 16,
+                "correct": 0
+              },
+              "flips": {
+                "definition_flip": {
+                  "n": 32,
+                  "correct": 0
+                },
+                "numeric_flip": {
+                  "n": 32,
+                  "correct": 0
+                },
+                "question_flip": {
+                  "n": 32,
+                  "correct": 0
+                }
+              },
+              "definition_pairs": {
+                "observed": {
+                  "n": 32,
+                  "both_correct": 16,
+                  "same_answer": 32,
+                  "flipped": 0,
+                  "flipped_both_wrong": 0,
+                  "invalid": 0
+                },
+                "target": {
+                  "n": 32,
+                  "both_correct": 0,
+                  "same_answer": 32,
+                  "flipped": 0,
+                  "flipped_both_wrong": 0,
+                  "invalid": 0
+                }
+              }
+            }
+          },
+          "previous_heads": {
+            "free": {
+              "overall": {
+                "n": 128,
+                "json": 128,
+                "answer": 64
+              },
+              "groups": {
+                "n": 16,
+                "correct": 0
+              },
+              "flips": {
+                "definition_flip": {
+                  "n": 32,
+                  "correct": 0
+                },
+                "numeric_flip": {
+                  "n": 32,
+                  "correct": 0
+                },
+                "question_flip": {
+                  "n": 32,
+                  "correct": 0
+                }
+              },
+              "definition_pairs": {
+                "observed": {
+                  "n": 32,
+                  "both_correct": 16,
+                  "same_answer": 32,
+                  "flipped": 0,
+                  "flipped_both_wrong": 0,
+                  "invalid": 0
+                },
+                "target": {
+                  "n": 32,
+                  "both_correct": 0,
+                  "same_answer": 32,
+                  "flipped": 0,
+                  "flipped_both_wrong": 0,
+                  "invalid": 0
+                }
+              }
+            },
+            "forced": {
+              "overall": {
+                "n": 128,
+                "json": 128,
+                "answer": 64
+              },
+              "groups": {
+                "n": 16,
+                "correct": 0
+              },
+              "flips": {
+                "definition_flip": {
+                  "n": 32,
+                  "correct": 0
+                },
+                "numeric_flip": {
+                  "n": 32,
+                  "correct": 0
+                },
+                "question_flip": {
+                  "n": 32,
+                  "correct": 0
+                }
+              },
+              "definition_pairs": {
+                "observed": {
+                  "n": 32,
+                  "both_correct": 16,
+                  "same_answer": 32,
+                  "flipped": 0,
+                  "flipped_both_wrong": 0,
+                  "invalid": 0
+                },
+                "target": {
+                  "n": 32,
+                  "both_correct": 0,
+                  "same_answer": 32,
+                  "flipped": 0,
+                  "flipped_both_wrong": 0,
+                  "invalid": 0
+                }
+              }
+            }
+          },
+          "truth_table_sha256": "850de268cb92b9a76def9a35ce2187cbe17c41198c1288932cf634cb806c8e93"
+        }
+      }
+    }
+  },
+  "elapsed_seconds": 2114.4766640999997,
+  "execution": {
+    "first_process_seconds": 1800.05,
+    "completion_process_seconds": 314.42666409999947,
+    "reused_360m_conditions": [
+      "original",
+      "original_with_rule",
+      "numeric"
+    ]
+  }
+}

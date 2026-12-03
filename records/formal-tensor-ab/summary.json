@@ -1,0 +1,306 @@
+{
+  "dataset_manifest_sha256": "e9f1837480836facdb826d3c621adc25396dd9e97ed1c45d3185cb463533effe",
+  "dataset_splits": {
+    "train": {
+      "sha256": "f810f2d9a32cb9bfb0ce61483d41ea001efa8ae72077512f740f586f42440d60",
+      "rows": 3328,
+      "groups": 256,
+      "families": {
+        "joint": 1280,
+        "observed": 1024,
+        "metadata": 256,
+        "paired": 512,
+        "delta": 256
+      }
+    },
+    "dev": {
+      "sha256": "5aa8dcf3dcbfa8fe982228142412f8d5b3312047fe85e0f8d653f3162c120aa0",
+      "rows": 1296,
+      "groups": 48,
+      "families": {
+        "joint": 816,
+        "observed": 192,
+        "metadata": 48,
+        "paired": 192,
+        "delta": 48
+      }
+    },
+    "test": {
+      "sha256": "5fddbec5e8bd3254bf402e092db5e705d75f243bcfa7c69181aea7da36f2823c",
+      "rows": 6480,
+      "groups": 240,
+      "families": {
+        "joint": 4080,
+        "observed": 960,
+        "metadata": 240,
+        "paired": 960,
+        "delta": 240
+      }
+    }
+  },
+  "local_cpu": {
+    "variants": {
+      "A": {
+        "overall": {
+          "n": 12,
+          "json": 1,
+          "answer": 0.8333333333333334,
+          "evidence": 0.9166666666666666,
+          "joint": 0.75
+        },
+        "quad_all": {
+          "n": 1,
+          "joint_both": 0
+        },
+        "joint_questions": {
+          "n": 5,
+          "json": 1,
+          "answer": 0.6,
+          "evidence": 1,
+          "joint": 0.6
+        },
+        "steps": 80,
+        "train_seconds": 474.6939996000001,
+        "eval_seconds": 27.014172499999404,
+        "peak_allocated_bytes": null,
+        "device": "cpu",
+        "torch": "2.6.0+cpu",
+        "config": {
+          "seed": 741,
+          "steps": 80,
+          "batch": 4,
+          "eval_batch": 16,
+          "layers": 4,
+          "lr": 0.001,
+          "numeric_lr": 0.002,
+          "eval_tokens": 72,
+          "checkpoint_every": 20,
+          "group_limit": 1,
+          "profile": "core",
+          "phase": "smoke",
+          "max_seconds": 1800
+        },
+        "checkpoint_sha256": "511f6e61e00a1b9f6499343260de2305eb791c13a59916e25cbccc08f9ad45b3",
+        "smoke_gate": false
+      },
+      "B": {
+        "overall": {
+          "n": 12,
+          "json": 1,
+          "answer": 0.5,
+          "evidence": 0.3333333333333333,
+          "joint": 0.25
+        },
+        "quad_all": {
+          "n": 1,
+          "joint_both": 0
+        },
+        "joint_questions": {
+          "n": 5,
+          "json": 1,
+          "answer": 0.4,
+          "evidence": 0,
+          "joint": 0
+        },
+        "steps": 80,
+        "train_seconds": 839.2035956999971,
+        "eval_seconds": 16.327102899998863,
+        "peak_allocated_bytes": null,
+        "device": "cpu",
+        "torch": "2.6.0+cpu",
+        "config": {
+          "seed": 741,
+          "steps": 80,
+          "batch": 4,
+          "eval_batch": 16,
+          "layers": 4,
+          "lr": 0.001,
+          "numeric_lr": 0.002,
+          "eval_tokens": 72,
+          "checkpoint_every": 20,
+          "group_limit": 1,
+          "profile": "core",
+          "phase": "smoke",
+          "max_seconds": 1800
+        },
+        "checkpoint_sha256": "7a7508edaff735fdd80e2d7eb7f85e574ad62dd3474f2ed6eb44af751800543a",
+        "smoke_gate": false,
+        "first_numeric_gradient_l1": 20.977767504751682
+      }
+    },
+    "identical_sample_trace": true,
+    "paired": {
+      "groups": 1,
+      "draws": 2000,
+      "delta_b_minus_a": -0.5,
+      "ci95": [
+        -0.5,
+        -0.5
+      ],
+      "scope": "paired scenario bootstrap conditional on one training seed"
+    },
+    "scenes": 1
+  },
+  "local_cpu_status": "smoke_gate_failed",
+  "formal_t4": {
+    "controller": {
+      "name": "tsl-1e2503872756474f",
+      "allocated_seconds": 643.605,
+      "allocation": "confirmed",
+      "released": "confirmed",
+      "artifact": "verified",
+      "worker_status": "worker_completed",
+      "pilot_decision": "smoke_gate_failed"
+    },
+    "setup_attempt": {
+      "name": "tsl-5d13c108a9884363",
+      "allocated_seconds": 159.325,
+      "allocation": "confirmed",
+      "released": "confirmed",
+      "artifact": "verified",
+      "worker_status": "failed"
+    },
+    "dev": "not_run",
+    "test": "not_run",
+    "total_allocated_seconds": 802.9300000000001,
+    "smoke": {
+      "variants": {
+        "A": {
+          "overall": {
+            "n": 12,
+            "json": 1,
+            "answer": 0.8333333333333334,
+            "evidence": 0.9166666666666666,
+            "joint": 0.75
+          },
+          "quad_all": {
+            "n": 1,
+            "joint_both": 0
+          },
+          "joint_questions": {
+            "n": 5,
+            "json": 1,
+            "answer": 0.6,
+            "evidence": 1,
+            "joint": 0.6
+          },
+          "steps": 80,
+          "train_seconds": 16.33415157999997,
+          "eval_seconds": 2.429186558999959,
+          "peak_allocated_bytes": 1070868992,
+          "device": "cuda",
+          "torch": "2.6.0+cu124",
+          "config": {
+            "seed": 741,
+            "steps": 80,
+            "batch": 4,
+            "eval_batch": 16,
+            "layers": 4,
+            "lr": 0.001,
+            "numeric_lr": 0.002,
+            "eval_tokens": 72,
+            "checkpoint_every": 20,
+            "group_limit": 1,
+            "profile": "core",
+            "phase": "smoke",
+            "max_seconds": 1800
+          },
+          "checkpoint_sha256": "5b2b5454f69531b844506740bf68262ce6e32671289db54d303ee5afbcf0cce6",
+          "smoke_gate": false
+        },
+        "B": {
+          "overall": {
+            "n": 12,
+            "json": 1,
+            "answer": 0.5,
+            "evidence": 0.3333333333333333,
+            "joint": 0.25
+          },
+          "quad_all": {
+            "n": 1,
+            "joint_both": 0
+          },
+          "joint_questions": {
+            "n": 5,
+            "json": 1,
+            "answer": 0.4,
+            "evidence": 0,
+            "joint": 0
+          },
+          "steps": 80,
+          "train_seconds": 25.50868937200005,
+          "eval_seconds": 1.7016939019999882,
+          "peak_allocated_bytes": 2307297792,
+          "device": "cuda",
+          "torch": "2.6.0+cu124",
+          "config": {
+            "seed": 741,
+            "steps": 80,
+            "batch": 4,
+            "eval_batch": 16,
+            "layers": 4,
+            "lr": 0.001,
+            "numeric_lr": 0.002,
+            "eval_tokens": 72,
+            "checkpoint_every": 20,
+            "group_limit": 1,
+            "profile": "core",
+            "phase": "smoke",
+            "max_seconds": 1800
+          },
+          "checkpoint_sha256": "500456438cc1f5e611ae7f6b2455d7e6d46299a164984bac6d2873acf6df3aa5",
+          "smoke_gate": false,
+          "first_numeric_gradient_l1": 20.977598823606968
+        }
+      },
+      "identical_sample_trace": true,
+      "paired": {
+        "groups": 1,
+        "draws": 2000,
+        "delta_b_minus_a": -0.5,
+        "ci95": [
+          -0.5,
+          -0.5
+        ],
+        "scope": "paired scenario bootstrap conditional on one training seed"
+      },
+      "scenes": 1
+    },
+    "decision": {
+      "status": "smoke_gate_failed",
+      "variant": "A"
+    }
+  },
+  "archive_sha256": {
+    "colab-setup-attempt/controller.json": "d620b41ad69eb0a511dcf0c1a89c97c501019de6409ef92952091229be18de83",
+    "colab-setup-attempt/remote.log": "00e8652b9d8b4f1a659a35206bf0fcdef5ee2cf5e31c467e1266bda5cd6f2ac1",
+    "colab-setup-attempt/result.sha256": "01123d59a45978491f4093e598f0a6a101442169a11ca3912db173111808977d",
+    "colab-setup-attempt/worker.json": "57a9ede8239913c6f67ce670d1cb88088a680f2d5aead4048be159da02339263",
+    "colab/adc-probe.json": "8c28f95d2fc00afda833c48792179d0340076398e6238537aa8b876f28d19c38",
+    "colab/controller.json": "9fd68e9c47aeffe89225d58c9633312c7ceadd68af01de93cec2b1f68783f31c",
+    "colab/decision.json": "463d815fcb98a34694e1579c036119def334c1d3466675f2b7f1cf2deac70820",
+    "colab/hardware.json": "a998ec579160d2fe0b181f43372b26e121302240f96c8c0bec1cbf2d4bf48a77",
+    "colab/nvidia-smi.txt": "bda2c96953e9665e4630186e64243d343d9124bd94756ea07821c6e6a11e9edd",
+    "colab/oauth-probe.json": "c58e48734cf7cf8c51ccd7c43240aa032bf6d695b304499e234f6afe883de89a",
+    "colab/remote.log": "e7263d4a7f2bb2ccab9e17a877556579117ff2933bd7efb27d9c78fd2a87b7ba",
+    "colab/result.sha256": "dc86253d3ee8acf29960c9b91856236d4c5ba2d83496833c3b89d3d9f67bb1ce",
+    "colab/smoke-A/in_sample.metrics.json": "89ef1da631321a8d9afb6ce3e311e2dd344c4718a7f75c323dbd60b5dcd4918d",
+    "colab/smoke-A/in_sample.predictions.jsonl": "c2a8255a90328412ee0c55a7e11f22de62fcc7d82cd85621c4fc7c7a0c3960f9",
+    "colab/smoke-A/run.json": "024e1cffef8c64e75a22c8888bfb884bb2cd4f8be71dfb1071026a9b399291e1",
+    "colab/smoke-A/steps.jsonl": "69a1a8f589c55dfd2c87047a1d1d13d92d1af7473a65e2b00d75f6ac685aa9c0",
+    "colab/smoke-B/in_sample.metrics.json": "e2b7573a985937de2296f49f82dfd2eb3d7ca32bc31bdc225b29bc2926f234fd",
+    "colab/smoke-B/in_sample.predictions.jsonl": "c2ffd4ee6dcf4a906c8f5fdc9acba52c1bd78ee2d166b4986c7d2f93332bacb1",
+    "colab/smoke-B/run.json": "dac5c18264198cb9dbec79b608123a9cc03543b435442e69250b7e9367519cec",
+    "colab/smoke-B/steps.jsonl": "0d3483700a2df527c5d03b93009241a6343d10a1646c377cce6e640ee8f6e983",
+    "colab/worker.json": "a3ea55bad305f0d922457a4d88445201ea4fe0f73be6e3826b4a6dd60820dcb4",
+    "local-cpu/smoke-A/in_sample.metrics.json": "328332e2267fc4393da48271a78d004a6070502e31395d71cb52586817dcc7a5",
+    "local-cpu/smoke-A/in_sample.predictions.jsonl": "9708656d8efd69cfc95d9acb6725a0b3e07eb1ad3a6bbc5b14a1b077e6643010",
+    "local-cpu/smoke-A/run.json": "7289d2734ee75ad10064f8301d1e938d7e4270451766f19b1e2e0b19bc6adfa8",
+    "local-cpu/smoke-A/steps.jsonl": "808c8b835870ff23e2704075854cf21552c10f2338e3c095d0901c4630b4e1dd",
+    "local-cpu/smoke-B/in_sample.metrics.json": "e1512280d610c8be45eff26699323af8ad6ae4c0e0069ee5e7fea1bc0a781af2",
+    "local-cpu/smoke-B/in_sample.predictions.jsonl": "fee66f5da2680d8afa37a1ce86f2b1396b6db52a5bc8bf2f8bcc77abcc35d5b7",
+    "local-cpu/smoke-B/run.json": "0d61475179fb8c836f47eac864bb2c4fd329187ba5af05d30ffeb4394d2be639",
+    "local-cpu/smoke-B/steps.jsonl": "68907102276a39e5917e44c473a75b9a42e5cde1ec4cf8dba8e659bcea6c8e4a",
+    "local-cpu/status.json": "03a8c70ae11f6a79e80b9fb91b9d91250092df63f91f85d2702930f1db0fb853"
+  }
+}

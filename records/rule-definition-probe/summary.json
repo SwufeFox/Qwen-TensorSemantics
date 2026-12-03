@@ -1,0 +1,333 @@
+{
+  "status": "complete",
+  "original_manifest_sha256": "e7136dcbc89051afc85018b9f104f12b2453e24af91ad3a1b73fcec997157463",
+  "model_spec": {
+    "base": "HuggingFaceTB/SmolLM2-135M",
+    "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2"
+  },
+  "torch": "2.6.0+cpu",
+  "threads": 4,
+  "max_new_tokens": 14,
+  "canonical_definitions": {
+    "identity": "The target q equals x.",
+    "inverse": "The target q equals 1/x."
+  },
+  "groups": {
+    "all": [
+      "rule-dev-16",
+      "rule-dev-17",
+      "rule-dev-18",
+      "rule-dev-19",
+      "rule-dev-20",
+      "rule-dev-21",
+      "rule-dev-22",
+      "rule-dev-23",
+      "rule-dev-24",
+      "rule-dev-25",
+      "rule-dev-26",
+      "rule-dev-27",
+      "rule-dev-28",
+      "rule-dev-29",
+      "rule-dev-30",
+      "rule-dev-31"
+    ],
+    "unchanged_prompt": [
+      "rule-dev-23",
+      "rule-dev-28"
+    ],
+    "seen_after_replacement": {
+      "matched": [],
+      "recombined": [
+        "rule-dev-16",
+        "rule-dev-20",
+        "rule-dev-25",
+        "rule-dev-29"
+      ]
+    },
+    "changed_unseen": [
+      "rule-dev-17",
+      "rule-dev-18",
+      "rule-dev-19",
+      "rule-dev-21",
+      "rule-dev-22",
+      "rule-dev-24",
+      "rule-dev-26",
+      "rule-dev-27",
+      "rule-dev-30",
+      "rule-dev-31"
+    ]
+  },
+  "arms": {
+    "matched": {
+      "checkpoint_sha256": "a748e1f162da1023b09b46f2ade8db43eed814b08c802fcd2e063d2b1f1dcd2c",
+      "decodes": {
+        "known_recombinations": {
+          "overall": {
+            "n": 128,
+            "json": 128,
+            "answer": 71
+          },
+          "prediction_sha256": "9c5e6a14f7d749565f2d0114158be2ba6790e8bf4e4e9cb336ee705ec92d1ed8",
+          "original_run_exact_matches": 128
+        },
+        "canonical_definition": {
+          "overall": {
+            "n": 128,
+            "json": 128,
+            "answer": 70
+          },
+          "prediction_sha256": "30ee78c96892d1251510935ee20be384ec503e28e95d31b47a03185ada9c0dcf"
+        },
+        "canonical": {
+          "overall": {
+            "n": 8,
+            "json": 8,
+            "answer": 6
+          },
+          "prediction_sha256": "1ad1bab3b30a61a6383739cb1c5cad5c7893b1c11593d3a4282ce17243bcfa1f",
+          "original_run_exact_matches": 8
+        }
+      },
+      "definition_replacement": {
+        "all": {
+          "observed": {
+            "original": {
+              "n": 32,
+              "both_correct": 16,
+              "same_answer": 27,
+              "flipped": 5,
+              "flipped_both_wrong": 0,
+              "invalid": 0
+            },
+            "canonical_definition": {
+              "n": 32,
+              "both_correct": 14,
+              "same_answer": 24,
+              "flipped": 8,
+              "flipped_both_wrong": 0,
+              "invalid": 0
+            },
+            "pairs_gained": 2,
+            "pairs_lost": 4
+          },
+          "target": {
+            "original": {
+              "n": 32,
+              "both_correct": 4,
+              "same_answer": 26,
+              "flipped": 6,
+              "flipped_both_wrong": 2,
+              "invalid": 0
+            },
+            "canonical_definition": {
+              "n": 32,
+              "both_correct": 4,
+              "same_answer": 26,
+              "flipped": 6,
+              "flipped_both_wrong": 2,
+              "invalid": 0
+            },
+            "pairs_gained": 2,
+            "pairs_lost": 2
+          }
+        },
+        "changed_unseen": {
+          "observed": {
+            "original": {
+              "n": 20,
+              "both_correct": 11,
+              "same_answer": 17,
+              "flipped": 3,
+              "flipped_both_wrong": 0,
+              "invalid": 0
+            },
+            "canonical_definition": {
+              "n": 20,
+              "both_correct": 8,
+              "same_answer": 12,
+              "flipped": 8,
+              "flipped_both_wrong": 0,
+              "invalid": 0
+            },
+            "pairs_gained": 1,
+            "pairs_lost": 4
+          },
+          "target": {
+            "original": {
+              "n": 20,
+              "both_correct": 3,
+              "same_answer": 15,
+              "flipped": 5,
+              "flipped_both_wrong": 2,
+              "invalid": 0
+            },
+            "canonical_definition": {
+              "n": 20,
+              "both_correct": 4,
+              "same_answer": 14,
+              "flipped": 6,
+              "flipped_both_wrong": 2,
+              "invalid": 0
+            },
+            "pairs_gained": 2,
+            "pairs_lost": 1
+          }
+        }
+      },
+      "fully_canonical": {
+        "observed": {
+          "n": 2,
+          "both_correct": 1,
+          "same_answer": 1,
+          "flipped": 1,
+          "flipped_both_wrong": 0,
+          "invalid": 0
+        },
+        "target": {
+          "n": 2,
+          "both_correct": 1,
+          "same_answer": 1,
+          "flipped": 1,
+          "flipped_both_wrong": 0,
+          "invalid": 0
+        }
+      }
+    },
+    "recombined": {
+      "checkpoint_sha256": "0cdad75d8a0612492e22ae1efaf48dacc2f36261b176c100d5a0469817600aa0",
+      "decodes": {
+        "known_recombinations": {
+          "overall": {
+            "n": 128,
+            "json": 128,
+            "answer": 80
+          },
+          "prediction_sha256": "b4d574adc7a84f676653afd6868a6d6d77d680774c4db2138777a5e3b19320d6",
+          "original_run_exact_matches": 128
+        },
+        "canonical_definition": {
+          "overall": {
+            "n": 128,
+            "json": 128,
+            "answer": 80
+          },
+          "prediction_sha256": "7a779b5b719ca840589a0e398f914b485a5e03f01c1e10df7da22b446400f854"
+        },
+        "canonical": {
+          "overall": {
+            "n": 8,
+            "json": 8,
+            "answer": 7
+          },
+          "prediction_sha256": "71184790fc1fbe37c038093c79664bdd66620ecd0952f9c82a045fc6c462026f",
+          "original_run_exact_matches": 8
+        }
+      },
+      "definition_replacement": {
+        "all": {
+          "observed": {
+            "original": {
+              "n": 32,
+              "both_correct": 23,
+              "same_answer": 29,
+              "flipped": 3,
+              "flipped_both_wrong": 0,
+              "invalid": 0
+            },
+            "canonical_definition": {
+              "n": 32,
+              "both_correct": 24,
+              "same_answer": 31,
+              "flipped": 1,
+              "flipped_both_wrong": 0,
+              "invalid": 0
+            },
+            "pairs_gained": 2,
+            "pairs_lost": 1
+          },
+          "target": {
+            "original": {
+              "n": 32,
+              "both_correct": 0,
+              "same_answer": 31,
+              "flipped": 1,
+              "flipped_both_wrong": 1,
+              "invalid": 0
+            },
+            "canonical_definition": {
+              "n": 32,
+              "both_correct": 1,
+              "same_answer": 29,
+              "flipped": 3,
+              "flipped_both_wrong": 2,
+              "invalid": 0
+            },
+            "pairs_gained": 1,
+            "pairs_lost": 0
+          }
+        },
+        "changed_unseen": {
+          "observed": {
+            "original": {
+              "n": 20,
+              "both_correct": 15,
+              "same_answer": 18,
+              "flipped": 2,
+              "flipped_both_wrong": 0,
+              "invalid": 0
+            },
+            "canonical_definition": {
+              "n": 20,
+              "both_correct": 16,
+              "same_answer": 20,
+              "flipped": 0,
+              "flipped_both_wrong": 0,
+              "invalid": 0
+            },
+            "pairs_gained": 2,
+            "pairs_lost": 1
+          },
+          "target": {
+            "original": {
+              "n": 20,
+              "both_correct": 0,
+              "same_answer": 19,
+              "flipped": 1,
+              "flipped_both_wrong": 1,
+              "invalid": 0
+            },
+            "canonical_definition": {
+              "n": 20,
+              "both_correct": 1,
+              "same_answer": 18,
+              "flipped": 2,
+              "flipped_both_wrong": 1,
+              "invalid": 0
+            },
+            "pairs_gained": 1,
+            "pairs_lost": 0
+          }
+        }
+      },
+      "fully_canonical": {
+        "observed": {
+          "n": 2,
+          "both_correct": 2,
+          "same_answer": 2,
+          "flipped": 0,
+          "flipped_both_wrong": 0,
+          "invalid": 0
+        },
+        "target": {
+          "n": 2,
+          "both_correct": 1,
+          "same_answer": 1,
+          "flipped": 1,
+          "flipped_both_wrong": 0,
+          "invalid": 0
+        }
+      }
+    }
+  },
+  "elapsed_seconds": 118.63428639999984
+}

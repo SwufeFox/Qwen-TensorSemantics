@@ -1,0 +1,185 @@
+{
+  "verified": {
+    "original_split_hashes_match": true,
+    "checkpoints_match": true,
+    "raw_prediction_scores_match": true,
+    "steps_per_arm": 293,
+    "samples_per_arm": 2344,
+    "shared_warmup_steps": 104,
+    "changed_updates_per_arm": 136,
+    "identical_clause_exposure_each_eight_varied_updates": true
+  },
+  "environment": {
+    "transformers": "4.49.0",
+    "tokenizers": "0.21.4",
+    "numpy": "2.5.5",
+    "safetensors": "0.8.0"
+  },
+  "arms": {
+    "matched": {
+      "canonical": {
+        "overall": {
+          "n": 8,
+          "json": 8,
+          "answer": 6
+        },
+        "groups": {
+          "n": 1,
+          "correct": 0
+        },
+        "paired_flips": {
+          "definition_flip": {
+            "n": 2,
+            "correct": 1
+          },
+          "numeric_flip": {
+            "n": 2,
+            "correct": 1
+          },
+          "question_flip": {
+            "n": 2,
+            "correct": 0
+          }
+        },
+        "correct_by_role": {
+          "observed": 3,
+          "target": 3
+        },
+        "answer_histogram": {
+          "true": 6,
+          "false": 2
+        }
+      },
+      "known_recombinations": {
+        "overall": {
+          "n": 128,
+          "json": 128,
+          "answer": 71
+        },
+        "groups": {
+          "n": 16,
+          "correct": 0
+        },
+        "paired_flips": {
+          "definition_flip": {
+            "n": 32,
+            "correct": 4
+          },
+          "numeric_flip": {
+            "n": 32,
+            "correct": 3
+          },
+          "question_flip": {
+            "n": 32,
+            "correct": 1
+          }
+        },
+        "correct_by_role": {
+          "observed": 37,
+          "target": 34
+        },
+        "answer_histogram": {
+          "true": 113,
+          "false": 15
+        }
+      }
+    },
+    "recombined": {
+      "canonical": {
+        "overall": {
+          "n": 8,
+          "json": 8,
+          "answer": 7
+        },
+        "groups": {
+          "n": 1,
+          "correct": 0
+        },
+        "paired_flips": {
+          "definition_flip": {
+            "n": 2,
+            "correct": 1
+          },
+          "numeric_flip": {
+            "n": 2,
+            "correct": 1
+          },
+          "question_flip": {
+            "n": 2,
+            "correct": 1
+          }
+        },
+        "correct_by_role": {
+          "observed": 4,
+          "target": 3
+        },
+        "answer_histogram": {
+          "true": 3,
+          "false": 5
+        }
+      },
+      "known_recombinations": {
+        "overall": {
+          "n": 128,
+          "json": 128,
+          "answer": 80
+        },
+        "groups": {
+          "n": 16,
+          "correct": 0
+        },
+        "paired_flips": {
+          "definition_flip": {
+            "n": 32,
+            "correct": 0
+          },
+          "numeric_flip": {
+            "n": 32,
+            "correct": 4
+          },
+          "question_flip": {
+            "n": 32,
+            "correct": 3
+          }
+        },
+        "correct_by_role": {
+          "observed": 49,
+          "target": 31
+        },
+        "answer_histogram": {
+          "true": 80,
+          "false": 48
+        }
+      }
+    }
+  },
+  "paired_correctness": {
+    "canonical": {
+      "both_correct": 5,
+      "matched_only_correct": 1,
+      "recombined_only_correct": 2,
+      "both_incorrect": 0
+    },
+    "known_recombinations": {
+      "both_correct": 53,
+      "matched_only_correct": 18,
+      "recombined_only_correct": 27,
+      "both_incorrect": 30
+    }
+  },
+  "archived_baseline_output_agreement": {
+    "canonical": {
+      "n": 8,
+      "exact_matches": 6
+    }
+  },
+  "artifact_sha256": {
+    "manifest.json": "e7136dcbc89051afc85018b9f104f12b2453e24af91ad3a1b73fcec997157463",
+    "summary.json": "fa6b9d5831898a75ece55b2ba46f2dd8cbfbbd90180c79b40acf8eb85d2048c5",
+    "warmup/canonical.predictions.jsonl": "5e98555d40a2ecc1e5d57de0090c327ced056e844c6b2b549112cbde70aeb648",
+    "matched/canonical.predictions.jsonl": "1ad1bab3b30a61a6383739cb1c5cad5c7893b1c11593d3a4282ce17243bcfa1f",
+    "matched/known_recombinations.predictions.jsonl": "9c5e6a14f7d749565f2d0114158be2ba6790e8bf4e4e9cb336ee705ec92d1ed8",
+    "recombined/canonical.predictions.jsonl": "71184790fc1fbe37c038093c79664bdd66620ecd0952f9c82a045fc6c462026f",
+    "recombined/known_recombinations.predictions.jsonl": "b4d574adc7a84f676653afd6868a6d6d77d680774c4db2138777a5e3b19320d6"
+  }
+}

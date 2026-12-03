@@ -1,0 +1,207 @@
+{
+  "status": "complete",
+  "model_spec": {
+    "base": "HuggingFaceTB/SmolLM2-135M",
+    "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2"
+  },
+  "config": {
+    "seed": 741,
+    "layers": 4,
+    "lr": 0.001,
+    "answer_weight": 4.0,
+    "threads": 4,
+    "steps": 293,
+    "canonical_steps": 104,
+    "replay_every": 4,
+    "tail_steps": 8
+  },
+  "torch": "2.6.0+cpu",
+  "auxiliary_loss_weight": 0.25,
+  "auxiliary_positive_weight": 3.0,
+  "seeds": {
+    "741": {
+      "arms": {
+        "answer_only": {
+          "checkpoint_sha256": "9451636a2d7c9abfe3e1d0da561a2f1103939455b713186f1158da4702f5a7bb",
+          "trace_sha256": "4cd733d87d21285c1ab60c5ad4950661aed8f52e222cc54fae1b131f50c32c85",
+          "canonical": {
+            "overall": {
+              "n": 8,
+              "json": 8,
+              "answer": 7
+            },
+            "accuracy": 0.875,
+            "groups": {
+              "n": 1,
+              "correct": 0
+            },
+            "group_results": [
+              {
+                "group": "rule-train-00",
+                "n": 8,
+                "correct": 7,
+                "complete": false
+              }
+            ],
+            "flips": {
+              "definition_flip": {
+                "n": 2,
+                "correct": 1
+              },
+              "numeric_flip": {
+                "n": 2,
+                "correct": 1
+              },
+              "question_flip": {
+                "n": 2,
+                "correct": 1
+              }
+            },
+            "passed": false
+          },
+          "definition_pairs": {
+            "observed": {
+              "n": 32,
+              "both_correct": 23,
+              "same_answer": 29,
+              "flipped": 3,
+              "flipped_both_wrong": 0,
+              "invalid": 0
+            },
+            "target": {
+              "n": 32,
+              "both_correct": 0,
+              "same_answer": 31,
+              "flipped": 1,
+              "flipped_both_wrong": 1,
+              "invalid": 0
+            }
+          }
+        },
+        "auxiliary": {
+          "checkpoint_sha256": "fb2b257f3e4af8957466824ddd4287ce6b358e968b8d8cd7d28e5aa99690fac8",
+          "trace_sha256": "bb644e5f7359df60cf968d8b89cdf03c5df235ded7e82fdfd83f56fcb06e1e19",
+          "canonical": {
+            "overall": {
+              "n": 8,
+              "json": 8,
+              "answer": 6
+            },
+            "accuracy": 0.75,
+            "groups": {
+              "n": 1,
+              "correct": 0
+            },
+            "group_results": [
+              {
+                "group": "rule-train-00",
+                "n": 8,
+                "correct": 6,
+                "complete": false
+              }
+            ],
+            "flips": {
+              "definition_flip": {
+                "n": 2,
+                "correct": 0
+              },
+              "numeric_flip": {
+                "n": 2,
+                "correct": 1
+              },
+              "question_flip": {
+                "n": 2,
+                "correct": 0
+              }
+            },
+            "passed": false
+          },
+          "definition_pairs": {
+            "observed": {
+              "n": 32,
+              "both_correct": 17,
+              "same_answer": 29,
+              "flipped": 3,
+              "flipped_both_wrong": 0,
+              "invalid": 0
+            },
+            "target": {
+              "n": 32,
+              "both_correct": 10,
+              "same_answer": 14,
+              "flipped": 18,
+              "flipped_both_wrong": 8,
+              "invalid": 0
+            }
+          },
+          "head_sha256": "f76976e80ed7df7ee9e311d7acfe057cf6b8b6a040f6aba910af7e880032fd12",
+          "head": {
+            "by_expected_apply_inverse": {
+              "true": {
+                "n": 32,
+                "correct": 32
+              },
+              "false": {
+                "n": 96,
+                "correct": 94
+              }
+            },
+            "free_answer_errors": {
+              "head_correct": 56,
+              "target_inverse_head_correct": 18
+            },
+            "program_answer_with_known_direction": {
+              "n": 128,
+              "correct": 126
+            },
+            "prediction_sha256": "33d099aed50cba0768d2adc742a32190bb7bf1eace0002182c838550812540f0"
+          }
+        }
+      },
+      "pair_delta": {
+        "observed": -6,
+        "target": 10
+      },
+      "target_improved_and_observed_preserved": false,
+      "warmup_checkpoint_sha256": "93bcebc05e08a8b597b2d94aafd09acc4e003aca0a002ed9265088c5d3d086ae",
+      "warmup_canonical": {
+        "overall": {
+          "n": 8,
+          "json": 8,
+          "answer": 8
+        },
+        "accuracy": 1.0,
+        "groups": {
+          "n": 1,
+          "correct": 1
+        },
+        "group_results": [
+          {
+            "group": "rule-train-00",
+            "n": 8,
+            "correct": 8,
+            "complete": true
+          }
+        ],
+        "flips": {
+          "definition_flip": {
+            "n": 2,
+            "correct": 2
+          },
+          "numeric_flip": {
+            "n": 2,
+            "correct": 2
+          },
+          "question_flip": {
+            "n": 2,
+            "correct": 2
+          }
+        },
+        "passed": true
+      }
+    }
+  },
+  "replication_seed": 742,
+  "replication": "paired_criterion_not_met",
+  "elapsed_seconds": 736.5468772000004
+}

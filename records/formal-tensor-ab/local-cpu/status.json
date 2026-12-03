@@ -1,0 +1,73 @@
+{
+  "status": "complete",
+  "platform": "local_cpu",
+  "config": {
+    "seed": 741,
+    "steps": 80,
+    "batch": 4,
+    "eval_batch": 16,
+    "layers": 4,
+    "lr": 0.001,
+    "numeric_lr": 0.002,
+    "eval_tokens": 72,
+    "checkpoint_every": 20,
+    "group_limit": 1,
+    "profile": "core",
+    "phase": "smoke",
+    "max_seconds": 1800
+  },
+  "variants": {
+    "A": {
+      "smoke_gate": false,
+      "overall": {
+        "n": 12,
+        "json": 1,
+        "answer": 0.8333333333333334,
+        "evidence": 0.9166666666666666,
+        "joint": 0.75
+      },
+      "quad_all": {
+        "n": 1,
+        "joint_both": 0
+      },
+      "training_seconds": 474.6939996000001,
+      "evaluation_seconds": 27.014172499999404,
+      "checkpoint_sha256": "511f6e61e00a1b9f6499343260de2305eb791c13a59916e25cbccc08f9ad45b3",
+      "completed_updates": 80
+    },
+    "B": {
+      "smoke_gate": false,
+      "overall": {
+        "n": 12,
+        "json": 1,
+        "answer": 0.5,
+        "evidence": 0.3333333333333333,
+        "joint": 0.25
+      },
+      "quad_all": {
+        "n": 1,
+        "joint_both": 0
+      },
+      "training_seconds": 839.2035956999971,
+      "evaluation_seconds": 16.327102899998863,
+      "checkpoint_sha256": "7a7508edaff735fdd80e2d7eb7f85e574ad62dd3474f2ed6eb44af751800543a",
+      "completed_updates": 80,
+      "first_numeric_gradient_l1": 20.977767504751682
+    }
+  },
+  "identical_sample_trace": true,
+  "paired_in_sample": {
+    "groups": 1,
+    "draws": 2000,
+    "delta_b_minus_a": -0.5,
+    "ci95": [
+      -0.5,
+      -0.5
+    ],
+    "scope": "paired scenario bootstrap conditional on one training seed"
+  },
+  "decision": "smoke_gate_failed",
+  "dev": "not_run",
+  "test": "not_run",
+  "elapsed_seconds": 1362.5035476000012
+}

@@ -26,11 +26,12 @@ def main():
         with tarfile.open(archive) as tar:
             tar.extractall(a.root, filter="data")
         python = str(a.root / ".venv/bin/python")
+        pip = [sys.executable, "-m", "pip", "--python", python]
         with log.open("w") as f:
             for cmd in (
-                [sys.executable, "-m", "venv", str(a.root / ".venv")],
-                [python, "-m", "pip", "install", "--disable-pip-version-check", "-e", ".[train]"],
-                [python, "-m", "pip", "freeze", "--exclude-editable"],
+                [sys.executable, "-m", "venv", "--without-pip", str(a.root / ".venv")],
+                [*pip, "install", "--disable-pip-version-check", "-e", ".[train]"],
+                [*pip, "freeze", "--exclude-editable"],
                 [python, "scripts/remote_pilot.py", "--root", str(a.root),
                  "--deadline", str(a.work_deadline)],
             ):

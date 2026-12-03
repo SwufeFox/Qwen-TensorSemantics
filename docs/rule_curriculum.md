@@ -27,3 +27,117 @@
 未见 128 题中，模型全部回答 true，答对 64 题。16 个完整组全对为 0，三类配对均为 0/32。抽取分布在评估集首、中、尾部的三个完整组，逐条生成与原批量生成一致 24/24。热身与回放使模型拟合规范提示，未见措辞下仍无法稳定应用同一方向规则。 [完整逐阶段统计](../records/rule-curriculum/summary.json) · [未见措辞逐条预测](../records/rule-curriculum/canonical-tail/dev.predictions.jsonl)
 
 本轮未导出通过门槛的语言初始化，A/B 张量迁移、原张量开发集、正式测试和 Colab 均未运行。实测阻断检查在创建训练阶段之前拒绝了未通过的文本结果。43 项测试通过。 [拒绝状态](../records/rule-curriculum/blocked-transfer-selfcheck.json)
+
+## 等量措辞重组实验
+
+用同一个 SmolLM2-135M 规范热身检查点分出两组。热身 104 步后得 8/8。两组继续使用 45 次规范组回放和 8 次规范组收尾。其余 136 次更新中，原组合组将八个训练措辞组各重复 17 次，重组组交叉搭配已有方向描述、字段定义和问法，使用 136 个不同组合。每步包含完整八联组，两组的逐步条件顺序相同，每八次非回放更新的各条款曝光次数完全相同。
+
+熟悉条款重组诊断有 16 个完整八联组。两组都见过各个条款，重组组也见过每种两两搭配。诊断的三条款组合均未进入训练。
+
+| 自由生成指标 | 原组合训练 | 重组训练 |
+| --- | ---: | ---: |
+| 规范题 | 6/8 | 7/8 |
+| 熟悉条款的新组合 | 71/128 | 80/128 |
+| 其中观测量题 | 37/64 | 49/64 |
+| 其中目标量题 | 34/64 | 31/64 |
+| 完整八联组 | 0/16 | 0/16 |
+| 定义翻转配对 | 4/32 | 0/32 |
+| 方向翻转配对 | 3/32 | 4/32 |
+| 问题切换配对 | 1/32 | 3/32 |
+
+重组组在观测量题上多答对 12 道，在依赖方向与定义组合的目标量题上少答对 3 道。此结果来自一个训练种子。原组合组复用了存档的训练日程和数据摘要，在本次 Windows CPU 环境中有 6/8 条规范输出与早先全对的记录逐字相同。两组都触发规范题门槛，冻结未见措辞、单条款替换诊断和张量迁移均为 `not_run`。 [复算统计](../records/rule-wording-recombination/audit.json) · [实验配置与运行状态](../records/rule-wording-recombination/summary.json)
+
+本次训练与解码总墙钟为 859.1 秒。复核逐步样本记录、检查点摘要、冻结数据摘要和所有原始解码，与记录一致。课程相关的 13 项测试通过。 [原组合诊断预测](../records/rule-wording-recombination/matched/known_recombinations.predictions.jsonl) · [重组诊断预测](../records/rule-wording-recombination/recombined/known_recombinations.predictions.jsonl)
+
+```bash
+python scripts/rule_wording_recombination.py --source /path/to/base-snapshot --out runs/rule-wording-recombination
+```
+
+## 字段定义替换诊断
+
+复用措辞重组实验的两个最终检查点，在原有 16 个八联组上做 CPU 推理。每题仅把定义句换成规范写法 `The target q equals x.` 或 `The target q equals 1/x.`，保留方向描述、问法和解码设置。两组原提示和规范题的 272 条输出均逐条复现了存档。全规范对照使用八条不同的规范提示。
+
+按实际训练样本记录核对完整提示。2 组原本使用规范定义，另有 4 组替换后与重组训练提示重合。剩余 10 组都有实际替换，且替换后的完整提示对两组训练均未见过。表中的配对要求同一方向、同一所问量的直接和倒数两题都正确。目标量 `q` 应随定义翻转，观测量 `x` 应沿用原方向。
+
+| 定义配对 | 原组合检查点，替换前 → 后 | 重组检查点，替换前 → 后 |
+| --- | ---: | ---: |
+| 替换后仍未见的 10 组，目标量 `q` | 3/20 → 4/20 | 0/20 → 1/20 |
+| 替换后仍未见的 10 组，观测量 `x` | 11/20 → 8/20 | 15/20 → 16/20 |
+| 全部 16 组，目标量 `q` | 4/32 → 4/32 | 0/32 → 1/32 |
+| 全部 16 组，观测量 `x` | 16/32 → 14/32 | 23/32 → 24/32 |
+
+在替换后仍未见的 10 组中，重组检查点有 18/20 对目标量题给出相同答案。两个检查点在全规范提示下也都只答对 1/2 对目标量题，八道规范题分别答对 6/8 和 7/8。把定义换成训练时见过的句子只恢复了少量正确翻转，规范措辞下仍有规则组合错误。 [分组与逐项统计](../records/rule-definition-probe/summary.json)
+
+推理总墙钟 118.6 秒。独立复算了全部 528 条原始解码及成对结果，核验了检查点、提示变更和归档摘要。13 项方向课程测试通过。 [复核记录](../records/rule-definition-probe/audit.json) · [原组合替换预测](../records/rule-definition-probe/matched/canonical_definition.predictions.jsonl) · [重组替换预测](../records/rule-definition-probe/recombined/canonical_definition.predictions.jsonl)
+
+```bash
+python scripts/rule_definition_probe.py --run runs/rule-wording-recombination \
+  --source /path/to/base-snapshot --out runs/rule-definition-probe
+```
+
+## 规则应用辅助监督对照
+
+种子 741 的两组从同一个第 104 步热身检查点恢复语言参数、优化器和随机状态，后续 189 次更新的样本及顺序一致。对照组沿用答案损失。实验组从提示最后一个 token 的隐藏状态预测 `apply_inverse`，标签仅在问目标量且定义为倒数时为真。每个八联组的两类标签总权重相同，辅助损失乘以 0.25 后加到原答案损失。两组均自由生成原有的布尔 JSON。
+
+| 自由生成指标 | 仅答案监督 | 加辅助监督 |
+| --- | ---: | ---: |
+| 未见完整提示，目标量定义配对 | 0/32 | 10/32 |
+| 未见完整提示，观测量定义配对 | 23/32 | 17/32 |
+| 未见完整提示，逐题准确数 | 80/128 | 71/128 |
+| 规范题 | 7/8 | 6/8 |
+
+辅助组新增 10 对正确的目标量配对。观测量有 3 对由错转对、9 对由对转错，未达到预定的观测量持平条件。第二个种子和冻结未见措辞评估均为 `not_run`。这是单个种子的配对结果。 [训练配置和评估](../records/rule-application-supervision/summary.json)
+
+用无答案的提示读取辅助头，需翻转的 32 道题全部判对，不需翻转的 96 道题判对 94 道。32 道倒数目标量题中，自由生成仍有 18 道答错，其中 8 道在相同定义和方向下可以正确回答观测量问题。辅助头的正确判断可以从提示表示中读出，最终生成仍存在规则与方向的组合错误。 [辅助头输出](../records/rule-application-supervision/seed-741/auxiliary/apply-inverse.jsonl) · [自由生成输出](../records/rule-application-supervision/seed-741/auxiliary/known_recombinations.predictions.jsonl)
+
+本机 CPU 训练和评估用时 736.5 秒。对照组的 136 条解码逐条复现了旧重组运行。独立复算两组共 272 条自由解码、128 条辅助判断及配对指标，核验了训练顺序和检查点摘要。13 项方向课程测试通过。 [复核记录](../records/rule-application-supervision/audit.json)
+
+```bash
+python scripts/rule_application_supervision.py --from-run runs/rule-wording-recombination \
+  --source /path/to/base-snapshot --out runs/rule-application-supervision
+```
+
+## 冻结模型的方向读出与显式组合
+
+冻结种子 741 的辅助监督检查点及其 `apply_inverse` 头。从提示最后一个 token 的隐藏状态拟合一个带 L2 正则的线性方向头，判断 `x` 是否上升。拟合使用原训练日志中的 1,096 条不同提示，升降各 548 条。正则系数为 0.01，L-BFGS 达到 100 次迭代上限，训练方向读出正确 947/1,096 条。
+
+两个头各自读取同一条原始提示。用方向和翻转判断的异或作为程序组合答案。128 条诊断提示的完整三条款组合在训练中未出现，单个条款来自训练措辞。方向读出正确 110/128 条，翻转判断正确 126/128 条。最终 20 道错题中，18 道只错方向，2 道只错翻转。 [原始读出和组合答案](../records/rule-direction-readout/known_recombinations.readouts.jsonl)
+
+| 评估指标 | 自由生成 | 双头显式组合 |
+| --- | ---: | ---: |
+| 未见完整提示，逐题正确 | 71/128 | 108/128 |
+| 未见完整提示，目标量定义配对 | 10/32 | 19/32 |
+| 未见完整提示，观测量定义配对 | 17/32 | 28/32 |
+| 未见完整提示，八联组全对 | 0/16 | 6/16 |
+| 训练中的规范题 | 6/8 | 8/8 |
+
+在同一批诊断题上，显式组合把 50 道由错转对，也把 13 道由对转错。冻结表示可读出的两个判断经程序组合后，比该检查点的自由生成更准确。这个结果来自同一个检查点和一组熟悉条款的未见组合。冻结未见措辞集保持封存，自由生成规范门槛仍为 6/8。 [分角色与分标签统计](../records/rule-direction-readout/summary.json)
+
+CPU 拟合与评估用时 199.9 秒。136 条自由解码与此前存档逐条一致。128 条辅助头翻转判断及 logit 逐条一致。独立核验了训练提示来源、检查点摘要、方向和翻转读出、异或答案及成对分数。13 项方向课程测试通过。 [复核记录](../records/rule-direction-readout/audit.json)
+
+```bash
+python scripts/rule_direction_readout.py --from-run runs/rule-application-supervision \
+  --source /path/to/base-snapshot --out runs/rule-direction-readout
+```
+
+## 零样本文字输入对照
+
+固定 SmolLM2 的 135M 基座、135M Instruct 和 360M Instruct 发布权重。基座使用补全提示，Instruct 使用各自的聊天模板。在同一批 128 条未见组合上，将观测方向写成描述句或正数首末值，并交叉是否提供适用于全部题目的保留与倒数翻转规则。每个版本使用同一组标签、定义和问法。自由生成采用贪心解码，最多 20 个新 token。二选一对照补上 `{"answer":`，按下一 token 的 `true` 和 `false` logits 选答案。
+
+| 文字提示 | 135M 基座，自由生成正确 | 135M Instruct，自由生成正确 | 360M Instruct，自由生成正确 | 360M Instruct，合规 JSON |
+| --- | ---: | ---: | ---: | ---: |
+| 原方向描述 | 0/128 | 0/128 | 22/128 | 38/128 |
+| 原方向描述＋通用规则 | 0/128 | 0/128 | 64/128 | 128/128 |
+| 直接写首末数值 | 0/128 | 0/128 | 29/128 | 57/128 |
+| 首末数值＋通用规则 | 0/128 | 0/128 | 64/128 | 128/128 |
+
+两个 135M 模型的四种提示均未输出合格布尔 JSON。360M 在任一加规则条件下都返回 128 个 `true`。放宽格式要求，从 360M 原提示的输出开头读取明确的布尔值，可读出 119 条，其中 60 条正确。12 个模型与提示组合的二选一逐题正确数都是 64/128，11 个组合始终选择 `true`，另一个选择 `true` 126 次。全部组合的二选一完整八联组正确数为 0/16。 [原始预测及分组统计](../records/rule-zero-shot-text/summary.json) · [输出格式复核](../records/rule-zero-shot-text/audit.json)
+
+另将方向与翻转按四种状态直接提供给模型，分别写成两个布尔值或 `UP`／`DOWN` 加 `KEEP`／`REVERSE`。两种写法下三款模型的二选一均为 2/4。360M 自由生成分别答对 1/4 和 2/4。把上一轮双头的实际输出写成后一种格式时，360M 在 128 条题上答对 64 条，同一组双头输出用程序异或答对 108 条。四状态提示对照在每种写法下只有四个不同提示。 [四状态原始输出](../records/rule-zero-shot-text/instruct-360m/keep_reverse.truth-table.jsonl) · [双头与程序组合统计](../records/rule-direction-readout/summary.json)
+
+独立复算了 1,536 条成对题解码、24 条独立四状态解码和全部分组指标。首次 CPU 进程到达时限后，保留已完成的 11 个条件，仅补跑剩余条件。13 项方向课程测试通过。 [核验记录](../records/rule-zero-shot-text/audit.json)
+
+```bash
+python scripts/rule_zero_shot_text.py --readout-run runs/rule-direction-readout \
+  --snapshots runs --out runs/rule-zero-shot-text
+```

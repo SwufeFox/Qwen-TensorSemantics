@@ -1,0 +1,120 @@
+{
+  "verified_predictions": {
+    "base-135m": {
+      "paired_question_predictions": 512,
+      "distinct_writable_truth_table_predictions": 8
+    },
+    "instruct-135m": {
+      "paired_question_predictions": 512,
+      "distinct_writable_truth_table_predictions": 8
+    },
+    "instruct-360m": {
+      "paired_question_predictions": 512,
+      "distinct_writable_truth_table_predictions": 8
+    }
+  },
+  "matched_numeric_and_text_truth": true,
+  "verified_previous_program_reference": true,
+  "leading_boolean_diagnostic": {
+    "base-135m": {
+      "original": {
+        "n": 128,
+        "explicit_leading_boolean": 0,
+        "correct_leading_boolean": 0,
+        "forced_true": 128
+      },
+      "original_with_rule": {
+        "n": 128,
+        "explicit_leading_boolean": 56,
+        "correct_leading_boolean": 30,
+        "forced_true": 128
+      },
+      "numeric": {
+        "n": 128,
+        "explicit_leading_boolean": 0,
+        "correct_leading_boolean": 0,
+        "forced_true": 126
+      },
+      "numeric_with_rule": {
+        "n": 128,
+        "explicit_leading_boolean": 23,
+        "correct_leading_boolean": 11,
+        "forced_true": 128
+      }
+    },
+    "instruct-135m": {
+      "original": {
+        "n": 128,
+        "explicit_leading_boolean": 3,
+        "correct_leading_boolean": 3,
+        "forced_true": 128
+      },
+      "original_with_rule": {
+        "n": 128,
+        "explicit_leading_boolean": 0,
+        "correct_leading_boolean": 0,
+        "forced_true": 128
+      },
+      "numeric": {
+        "n": 128,
+        "explicit_leading_boolean": 5,
+        "correct_leading_boolean": 2,
+        "forced_true": 128
+      },
+      "numeric_with_rule": {
+        "n": 128,
+        "explicit_leading_boolean": 0,
+        "correct_leading_boolean": 0,
+        "forced_true": 128
+      }
+    },
+    "instruct-360m": {
+      "original": {
+        "n": 128,
+        "explicit_leading_boolean": 119,
+        "correct_leading_boolean": 60,
+        "forced_true": 128
+      },
+      "original_with_rule": {
+        "n": 128,
+        "explicit_leading_boolean": 128,
+        "correct_leading_boolean": 64,
+        "forced_true": 128
+      },
+      "numeric": {
+        "n": 128,
+        "explicit_leading_boolean": 117,
+        "correct_leading_boolean": 58,
+        "forced_true": 128
+      },
+      "numeric_with_rule": {
+        "n": 128,
+        "explicit_leading_boolean": 128,
+        "correct_leading_boolean": 64,
+        "forced_true": 128
+      }
+    }
+  },
+  "archived_sha256": {
+    "summary.json": "4cfcdf653a026e5bc872d2a66cc8faeae8a9c10716d41baa110d66675f79354c",
+    "manifest.json": "e247a82820eb8ba7237d5989fb885d856c631b6c65490b27aae1d964ebd1bac1",
+    "base-135m/original.predictions.jsonl": "af0f115a4a0bb6bb28d8c0104a0a5ecd69cd7686fc55f1d1097e449391af63c9",
+    "base-135m/original_with_rule.predictions.jsonl": "553e8d316cdab6d6ae3b26e6b52f2e250a1a9b5c00727c940ad67507d161f27d",
+    "base-135m/numeric.predictions.jsonl": "a89ae87f7b48dfb34da589c2cc103b31524707982b8efe5d214591df8094a75c",
+    "base-135m/numeric_with_rule.predictions.jsonl": "f0b30d07be580c8a6eac0f674e4010f196f71295758ab327d06219358af7bd9f",
+    "base-135m/booleans.truth-table.jsonl": "c3750d1d8f6902b915667ce9ef3030d817675fef0571bef9d40fd4aba55acf27",
+    "base-135m/keep_reverse.truth-table.jsonl": "3d6f0f27ddf6a23d584aebf038c4c3994966b700a4edd9be931c0243607f3562",
+    "instruct-135m/original.predictions.jsonl": "f829154f5d69ba740b3a160c300c6db5f4899c7282c31211873749a994b784e9",
+    "instruct-135m/original_with_rule.predictions.jsonl": "04a2db84d163f31931740dea7fc2ce2b5e81cba54df5fa86205724b6f04350b2",
+    "instruct-135m/numeric.predictions.jsonl": "89908f2f60357481241ad311999e573da13f534c4c3d9331c62a291d90b41619",
+    "instruct-135m/numeric_with_rule.predictions.jsonl": "53ea4eaa70e808c38e0bf3b5a924090a1379f4ba1f0ccf16382e2255c9ab7433",
+    "instruct-135m/booleans.truth-table.jsonl": "75250a5ed05167ea185ddca63546b4d32ff27d50c2cc705e76277733df84ad71",
+    "instruct-135m/keep_reverse.truth-table.jsonl": "660bb9f58a031333eaee87ddfeec82519828c82acf29f8033f36b4716f0b2831",
+    "instruct-360m/original.predictions.jsonl": "ecb1dbc081c0f3a6aee323feb69a7cd2b45778674c7771185d532a8f3cb168ab",
+    "instruct-360m/original_with_rule.predictions.jsonl": "6bcbeed8d4af473ac35aa5e89fc48ed41cb4bdf4c58bc2d513128a15aaeb6d85",
+    "instruct-360m/numeric.predictions.jsonl": "0d307d0a7ae499559a1ca44af6a271b0343081cb389bac3e9e02ff158f474059",
+    "instruct-360m/numeric_with_rule.predictions.jsonl": "6a51013352b20a51e7560d78f7df5d9accdf61e017c01ce59e5855614234833e",
+    "instruct-360m/booleans.truth-table.jsonl": "3e6878fda819e72e693362a2f12fa6882d4c787a26e6a3d464990d8fc8e1a522",
+    "instruct-360m/keep_reverse.truth-table.jsonl": "850de268cb92b9a76def9a35ce2187cbe17c41198c1288932cf634cb806c8e93"
+  }
+}
