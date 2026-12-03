@@ -1,0 +1,270 @@
+{
+  "predictions": 8,
+  "nontrend_ignored": 0,
+  "overall": {
+    "json": {
+      "n": 8,
+      "correct": 8
+    },
+    "endpoints": {
+      "n": 8,
+      "correct": 8
+    },
+    "mapping": {
+      "n": 8,
+      "correct": 6
+    },
+    "x_direction": {
+      "n": 8,
+      "correct": 8
+    },
+    "q_direction": {
+      "n": 4,
+      "correct": 1
+    },
+    "answer": {
+      "n": 8,
+      "correct": 6
+    },
+    "status": {
+      "n": 8,
+      "correct": 8
+    },
+    "strict_joint": {
+      "n": 8,
+      "correct": 3
+    }
+  },
+  "by_family": {
+    "joint": {
+      "json": {
+        "n": 4,
+        "correct": 4
+      },
+      "endpoints": {
+        "n": 4,
+        "correct": 4
+      },
+      "mapping": {
+        "n": 4,
+        "correct": 2
+      },
+      "x_direction": {
+        "n": 4,
+        "correct": 4
+      },
+      "q_direction": {
+        "n": 4,
+        "correct": 1
+      },
+      "answer": {
+        "n": 4,
+        "correct": 2
+      },
+      "status": {
+        "n": 4,
+        "correct": 4
+      },
+      "strict_joint": {
+        "n": 4,
+        "correct": 1
+      }
+    },
+    "observed": {
+      "json": {
+        "n": 4,
+        "correct": 4
+      },
+      "endpoints": {
+        "n": 4,
+        "correct": 4
+      },
+      "mapping": {
+        "n": 4,
+        "correct": 4
+      },
+      "x_direction": {
+        "n": 4,
+        "correct": 4
+      },
+      "q_direction": {
+        "n": 0,
+        "correct": 0
+      },
+      "answer": {
+        "n": 4,
+        "correct": 4
+      },
+      "status": {
+        "n": 4,
+        "correct": 4
+      },
+      "strict_joint": {
+        "n": 4,
+        "correct": 2
+      }
+    }
+  },
+  "flip_edges": {
+    "definition_flip": {
+      "n": 2,
+      "answers_flip": 0,
+      "answers_both_correct": 0,
+      "strict_joint_both_correct": 0
+    },
+    "numeric_flip": {
+      "n": 2,
+      "answers_flip": 2,
+      "answers_both_correct": 1,
+      "strict_joint_both_correct": 0
+    },
+    "question_flip": {
+      "n": 2,
+      "answers_flip": 0,
+      "answers_both_correct": 0,
+      "strict_joint_both_correct": 0
+    }
+  },
+  "wrong_answer_with_correct_endpoints_and_mapping": [
+    "core-train-0000/joint/quad_0_inverse"
+  ],
+  "wrong_answer_with_correct_trace": [],
+  "rows": [
+    {
+      "id": "core-train-0000/joint/quad_0_identity",
+      "group": "core-train-0000",
+      "family": "joint",
+      "condition": "quad_0_identity",
+      "json": true,
+      "endpoints": true,
+      "mapping": true,
+      "x_direction": true,
+      "q_direction": true,
+      "unexpected_q_direction": false,
+      "answer": true,
+      "status": true,
+      "strict_joint": true,
+      "predicted_answer": true,
+      "expected_answer": true
+    },
+    {
+      "id": "core-train-0000/observed/quad_0_identity",
+      "group": "core-train-0000",
+      "family": "observed",
+      "condition": "quad_0_identity",
+      "json": true,
+      "endpoints": true,
+      "mapping": true,
+      "x_direction": true,
+      "q_direction": null,
+      "unexpected_q_direction": true,
+      "answer": true,
+      "status": true,
+      "strict_joint": false,
+      "predicted_answer": true,
+      "expected_answer": true
+    },
+    {
+      "id": "core-train-0000/joint/quad_0_inverse",
+      "group": "core-train-0000",
+      "family": "joint",
+      "condition": "quad_0_inverse",
+      "json": true,
+      "endpoints": true,
+      "mapping": true,
+      "x_direction": true,
+      "q_direction": false,
+      "unexpected_q_direction": false,
+      "answer": false,
+      "status": true,
+      "strict_joint": false,
+      "predicted_answer": true,
+      "expected_answer": false
+    },
+    {
+      "id": "core-train-0000/observed/quad_0_inverse",
+      "group": "core-train-0000",
+      "family": "observed",
+      "condition": "quad_0_inverse",
+      "json": true,
+      "endpoints": true,
+      "mapping": true,
+      "x_direction": true,
+      "q_direction": null,
+      "unexpected_q_direction": true,
+      "answer": true,
+      "status": true,
+      "strict_joint": false,
+      "predicted_answer": true,
+      "expected_answer": true
+    },
+    {
+      "id": "core-train-0000/joint/quad_1_identity",
+      "group": "core-train-0000",
+      "family": "joint",
+      "condition": "quad_1_identity",
+      "json": true,
+      "endpoints": true,
+      "mapping": false,
+      "x_direction": true,
+      "q_direction": false,
+      "unexpected_q_direction": false,
+      "answer": true,
+      "status": true,
+      "strict_joint": false,
+      "predicted_answer": false,
+      "expected_answer": false
+    },
+    {
+      "id": "core-train-0000/observed/quad_1_identity",
+      "group": "core-train-0000",
+      "family": "observed",
+      "condition": "quad_1_identity",
+      "json": true,
+      "endpoints": true,
+      "mapping": true,
+      "x_direction": true,
+      "q_direction": null,
+      "unexpected_q_direction": false,
+      "answer": true,
+      "status": true,
+      "strict_joint": true,
+      "predicted_answer": false,
+      "expected_answer": false
+    },
+    {
+      "id": "core-train-0000/joint/quad_1_inverse",
+      "group": "core-train-0000",
+      "family": "joint",
+      "condition": "quad_1_inverse",
+      "json": true,
+      "endpoints": true,
+      "mapping": false,
+      "x_direction": true,
+      "q_direction": false,
+      "unexpected_q_direction": false,
+      "answer": false,
+      "status": true,
+      "strict_joint": false,
+      "predicted_answer": false,
+      "expected_answer": true
+    },
+    {
+      "id": "core-train-0000/observed/quad_1_inverse",
+      "group": "core-train-0000",
+      "family": "observed",
+      "condition": "quad_1_inverse",
+      "json": true,
+      "endpoints": true,
+      "mapping": true,
+      "x_direction": true,
+      "q_direction": null,
+      "unexpected_q_direction": false,
+      "answer": true,
+      "status": true,
+      "strict_joint": true,
+      "predicted_answer": false,
+      "expected_answer": false
+    }
+  ]
+}

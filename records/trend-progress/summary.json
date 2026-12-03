@@ -1,0 +1,517 @@
+{
+  "scope": "single fitted scenario, seed 741, CPU, raw self-generated predictions",
+  "per_run_updates": 80,
+  "per_run_exposures": 320,
+  "common_sample_trace_sha256": "2c4a4004b15e2dadf77f1935c737389f8bef28438e6655a4135b08b9d99e701a",
+  "training_elapsed_seconds": 2249.4818852470003,
+  "dev": "not_run",
+  "formal_test": "not_run",
+  "colab": "not_needed_for_current_gate",
+  "stages": [
+    {
+      "mode": "trend-trace-mini",
+      "label": "原位置，普通损失",
+      "elapsed_seconds": 570.8000690480001,
+      "decision": "blocked",
+      "variants": {
+        "A": {
+          "components": {
+            "json": {
+              "n": 8,
+              "correct": 8
+            },
+            "endpoints": {
+              "n": 8,
+              "correct": 8
+            },
+            "mapping": {
+              "n": 8,
+              "correct": 8
+            },
+            "x_direction": {
+              "n": 8,
+              "correct": 8
+            },
+            "q_direction": {
+              "n": 4,
+              "correct": 3
+            },
+            "answer": {
+              "n": 8,
+              "correct": 6
+            },
+            "status": {
+              "n": 8,
+              "correct": 8
+            },
+            "strict_joint": {
+              "n": 8,
+              "correct": 5
+            }
+          },
+          "flip_edges": {
+            "definition_flip": {
+              "n": 2,
+              "answers_flip": 0,
+              "answers_both_correct": 0,
+              "strict_joint_both_correct": 0
+            },
+            "numeric_flip": {
+              "n": 2,
+              "answers_flip": 0,
+              "answers_both_correct": 0,
+              "strict_joint_both_correct": 0
+            },
+            "question_flip": {
+              "n": 2,
+              "answers_flip": 1,
+              "answers_both_correct": 1,
+              "strict_joint_both_correct": 0
+            }
+          },
+          "wrong_answer_with_correct_trace": [
+            "core-train-0000/joint/quad_0_inverse",
+            "core-train-0000/joint/quad_1_identity"
+          ],
+          "predictions": "trace-mini/A-in_sample.predictions.jsonl"
+        },
+        "B": {
+          "components": {
+            "json": {
+              "n": 8,
+              "correct": 8
+            },
+            "endpoints": {
+              "n": 8,
+              "correct": 8
+            },
+            "mapping": {
+              "n": 8,
+              "correct": 6
+            },
+            "x_direction": {
+              "n": 8,
+              "correct": 8
+            },
+            "q_direction": {
+              "n": 4,
+              "correct": 1
+            },
+            "answer": {
+              "n": 8,
+              "correct": 6
+            },
+            "status": {
+              "n": 8,
+              "correct": 8
+            },
+            "strict_joint": {
+              "n": 8,
+              "correct": 3
+            }
+          },
+          "flip_edges": {
+            "definition_flip": {
+              "n": 2,
+              "answers_flip": 0,
+              "answers_both_correct": 0,
+              "strict_joint_both_correct": 0
+            },
+            "numeric_flip": {
+              "n": 2,
+              "answers_flip": 2,
+              "answers_both_correct": 1,
+              "strict_joint_both_correct": 0
+            },
+            "question_flip": {
+              "n": 2,
+              "answers_flip": 0,
+              "answers_both_correct": 0,
+              "strict_joint_both_correct": 0
+            }
+          },
+          "wrong_answer_with_correct_trace": [],
+          "predictions": "trace-mini/B-in_sample.predictions.jsonl"
+        }
+      }
+    },
+    {
+      "mode": "trend-trace-weighted-mini",
+      "label": "原位置，答案加权",
+      "elapsed_seconds": 557.771532077,
+      "decision": "blocked",
+      "variants": {
+        "A": {
+          "components": {
+            "json": {
+              "n": 8,
+              "correct": 8
+            },
+            "endpoints": {
+              "n": 8,
+              "correct": 8
+            },
+            "mapping": {
+              "n": 8,
+              "correct": 8
+            },
+            "x_direction": {
+              "n": 8,
+              "correct": 8
+            },
+            "q_direction": {
+              "n": 4,
+              "correct": 2
+            },
+            "answer": {
+              "n": 8,
+              "correct": 6
+            },
+            "status": {
+              "n": 8,
+              "correct": 8
+            },
+            "strict_joint": {
+              "n": 8,
+              "correct": 5
+            }
+          },
+          "flip_edges": {
+            "definition_flip": {
+              "n": 2,
+              "answers_flip": 0,
+              "answers_both_correct": 0,
+              "strict_joint_both_correct": 0
+            },
+            "numeric_flip": {
+              "n": 2,
+              "answers_flip": 2,
+              "answers_both_correct": 1,
+              "strict_joint_both_correct": 0
+            },
+            "question_flip": {
+              "n": 2,
+              "answers_flip": 0,
+              "answers_both_correct": 0,
+              "strict_joint_both_correct": 0
+            }
+          },
+          "wrong_answer_with_correct_trace": [
+            "core-train-0000/joint/quad_0_inverse"
+          ],
+          "predictions": "weighted-mini/A-in_sample.predictions.jsonl"
+        },
+        "B": {
+          "components": {
+            "json": {
+              "n": 8,
+              "correct": 8
+            },
+            "endpoints": {
+              "n": 8,
+              "correct": 4
+            },
+            "mapping": {
+              "n": 8,
+              "correct": 8
+            },
+            "x_direction": {
+              "n": 8,
+              "correct": 4
+            },
+            "q_direction": {
+              "n": 4,
+              "correct": 2
+            },
+            "answer": {
+              "n": 8,
+              "correct": 4
+            },
+            "status": {
+              "n": 8,
+              "correct": 8
+            },
+            "strict_joint": {
+              "n": 8,
+              "correct": 3
+            }
+          },
+          "flip_edges": {
+            "definition_flip": {
+              "n": 2,
+              "answers_flip": 0,
+              "answers_both_correct": 0,
+              "strict_joint_both_correct": 0
+            },
+            "numeric_flip": {
+              "n": 2,
+              "answers_flip": 0,
+              "answers_both_correct": 0,
+              "strict_joint_both_correct": 0
+            },
+            "question_flip": {
+              "n": 2,
+              "answers_flip": 0,
+              "answers_both_correct": 0,
+              "strict_joint_both_correct": 0
+            }
+          },
+          "wrong_answer_with_correct_trace": [],
+          "predictions": "weighted-mini/B-in_sample.predictions.jsonl"
+        }
+      }
+    },
+    {
+      "mode": "trend-trace-question-last-mini",
+      "label": "问题后置，答案加权",
+      "elapsed_seconds": 549.492804685,
+      "decision": "blocked",
+      "variants": {
+        "A": {
+          "components": {
+            "json": {
+              "n": 8,
+              "correct": 8
+            },
+            "endpoints": {
+              "n": 8,
+              "correct": 8
+            },
+            "mapping": {
+              "n": 8,
+              "correct": 8
+            },
+            "x_direction": {
+              "n": 8,
+              "correct": 8
+            },
+            "q_direction": {
+              "n": 4,
+              "correct": 2
+            },
+            "answer": {
+              "n": 8,
+              "correct": 6
+            },
+            "status": {
+              "n": 8,
+              "correct": 8
+            },
+            "strict_joint": {
+              "n": 8,
+              "correct": 6
+            }
+          },
+          "flip_edges": {
+            "definition_flip": {
+              "n": 2,
+              "answers_flip": 0,
+              "answers_both_correct": 0,
+              "strict_joint_both_correct": 0
+            },
+            "numeric_flip": {
+              "n": 2,
+              "answers_flip": 0,
+              "answers_both_correct": 0,
+              "strict_joint_both_correct": 0
+            },
+            "question_flip": {
+              "n": 2,
+              "answers_flip": 1,
+              "answers_both_correct": 1,
+              "strict_joint_both_correct": 1
+            }
+          },
+          "wrong_answer_with_correct_trace": [],
+          "predictions": "question-last-weighted-mini/A-in_sample.predictions.jsonl"
+        },
+        "B": {
+          "components": {
+            "json": {
+              "n": 8,
+              "correct": 8
+            },
+            "endpoints": {
+              "n": 8,
+              "correct": 4
+            },
+            "mapping": {
+              "n": 8,
+              "correct": 8
+            },
+            "x_direction": {
+              "n": 8,
+              "correct": 4
+            },
+            "q_direction": {
+              "n": 4,
+              "correct": 2
+            },
+            "answer": {
+              "n": 8,
+              "correct": 4
+            },
+            "status": {
+              "n": 8,
+              "correct": 8
+            },
+            "strict_joint": {
+              "n": 8,
+              "correct": 3
+            }
+          },
+          "flip_edges": {
+            "definition_flip": {
+              "n": 2,
+              "answers_flip": 0,
+              "answers_both_correct": 0,
+              "strict_joint_both_correct": 0
+            },
+            "numeric_flip": {
+              "n": 2,
+              "answers_flip": 0,
+              "answers_both_correct": 0,
+              "strict_joint_both_correct": 0
+            },
+            "question_flip": {
+              "n": 2,
+              "answers_flip": 0,
+              "answers_both_correct": 0,
+              "strict_joint_both_correct": 0
+            }
+          },
+          "wrong_answer_with_correct_trace": [],
+          "predictions": "question-last-weighted-mini/B-in_sample.predictions.jsonl"
+        }
+      }
+    },
+    {
+      "mode": "trend-trace-question-last-unweighted-mini",
+      "label": "问题后置，普通损失",
+      "elapsed_seconds": 571.4174794370001,
+      "decision": "blocked",
+      "variants": {
+        "A": {
+          "components": {
+            "json": {
+              "n": 8,
+              "correct": 8
+            },
+            "endpoints": {
+              "n": 8,
+              "correct": 8
+            },
+            "mapping": {
+              "n": 8,
+              "correct": 8
+            },
+            "x_direction": {
+              "n": 8,
+              "correct": 8
+            },
+            "q_direction": {
+              "n": 4,
+              "correct": 3
+            },
+            "answer": {
+              "n": 8,
+              "correct": 6
+            },
+            "status": {
+              "n": 8,
+              "correct": 8
+            },
+            "strict_joint": {
+              "n": 8,
+              "correct": 6
+            }
+          },
+          "flip_edges": {
+            "definition_flip": {
+              "n": 2,
+              "answers_flip": 0,
+              "answers_both_correct": 0,
+              "strict_joint_both_correct": 0
+            },
+            "numeric_flip": {
+              "n": 2,
+              "answers_flip": 2,
+              "answers_both_correct": 1,
+              "strict_joint_both_correct": 1
+            },
+            "question_flip": {
+              "n": 2,
+              "answers_flip": 0,
+              "answers_both_correct": 0,
+              "strict_joint_both_correct": 0
+            }
+          },
+          "wrong_answer_with_correct_trace": [
+            "core-train-0000/joint/quad_1_inverse"
+          ],
+          "predictions": "question-last-unweighted-mini/A-in_sample.predictions.jsonl"
+        },
+        "B": {
+          "components": {
+            "json": {
+              "n": 8,
+              "correct": 8
+            },
+            "endpoints": {
+              "n": 8,
+              "correct": 4
+            },
+            "mapping": {
+              "n": 8,
+              "correct": 8
+            },
+            "x_direction": {
+              "n": 8,
+              "correct": 4
+            },
+            "q_direction": {
+              "n": 4,
+              "correct": 2
+            },
+            "answer": {
+              "n": 8,
+              "correct": 4
+            },
+            "status": {
+              "n": 8,
+              "correct": 8
+            },
+            "strict_joint": {
+              "n": 8,
+              "correct": 2
+            }
+          },
+          "flip_edges": {
+            "definition_flip": {
+              "n": 2,
+              "answers_flip": 0,
+              "answers_both_correct": 0,
+              "strict_joint_both_correct": 0
+            },
+            "numeric_flip": {
+              "n": 2,
+              "answers_flip": 0,
+              "answers_both_correct": 0,
+              "strict_joint_both_correct": 0
+            },
+            "question_flip": {
+              "n": 2,
+              "answers_flip": 0,
+              "answers_both_correct": 0,
+              "strict_joint_both_correct": 0
+            }
+          },
+          "wrong_answer_with_correct_trace": [
+            "core-train-0000/joint/quad_1_inverse"
+          ],
+          "predictions": "question-last-unweighted-mini/B-in_sample.predictions.jsonl"
+        }
+      }
+    }
+  ]
+}

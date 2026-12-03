@@ -1,0 +1,56 @@
+{
+  "status": "complete",
+  "model_spec": {
+    "base": "HuggingFaceTB/SmolLM2-135M",
+    "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2"
+  },
+  "config": {
+    "seed": 741,
+    "layers": 4,
+    "lr": 0.001,
+    "answer_weight": 4.0,
+    "canonical_steps": 24,
+    "steps": 160
+  },
+  "gates": {
+    "canonical": {
+      "overall": {
+        "n": 8,
+        "json": 8,
+        "answer": 6
+      },
+      "accuracy": 0.75,
+      "groups": {
+        "n": 1,
+        "correct": 0
+      },
+      "group_results": [
+        {
+          "group": "rule-train-00",
+          "n": 8,
+          "correct": 6,
+          "complete": false
+        }
+      ],
+      "flips": {
+        "definition_flip": {
+          "n": 2,
+          "correct": 0
+        },
+        "numeric_flip": {
+          "n": 2,
+          "correct": 1
+        },
+        "question_flip": {
+          "n": 2,
+          "correct": 0
+        }
+      },
+      "passed": false
+    }
+  },
+  "budget_seconds": 1800,
+  "elapsed_seconds": 114.05337292100012,
+  "optimizer_checkpoint_sha256": "31fdca7a1fce57ac348979d50a1b240137f7575aca041032af076acd0c009739",
+  "decision": "blocked"
+}

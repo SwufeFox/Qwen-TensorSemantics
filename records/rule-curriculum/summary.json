@@ -1,0 +1,314 @@
+{
+  "scope": "CPU text-only autoregressive diagnostics with fixed seed 741",
+  "stages": [
+    {
+      "name": "base",
+      "label": "135M 基座",
+      "model_spec": {
+        "base": "HuggingFaceTB/SmolLM2-135M",
+        "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2"
+      },
+      "config": {
+        "seed": 741,
+        "layers": 4,
+        "lr": 0.001,
+        "answer_weight": 4.0,
+        "canonical_steps": 24,
+        "steps": 160
+      },
+      "decision": "blocked",
+      "canonical": {
+        "n": 8,
+        "json": 8,
+        "answer": 6
+      },
+      "heldout": null,
+      "elapsed_seconds": 114.05337292100012
+    },
+    {
+      "name": "instruct",
+      "label": "135M Instruct",
+      "model_spec": {
+        "base": "HuggingFaceTB/SmolLM2-135M-Instruct",
+        "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac"
+      },
+      "config": {
+        "seed": 741,
+        "layers": 4,
+        "lr": 0.001,
+        "answer_weight": 4.0,
+        "canonical_steps": 24,
+        "steps": 160
+      },
+      "decision": "blocked",
+      "canonical": {
+        "n": 8,
+        "json": 6,
+        "answer": 5
+      },
+      "heldout": null,
+      "elapsed_seconds": 109.11180310300006
+    },
+    {
+      "name": "instruct-360m",
+      "label": "360M Instruct",
+      "model_spec": {
+        "base": "HuggingFaceTB/SmolLM2-360M-Instruct",
+        "revision": "a10cc1512eabd3dde888204e902eca88bddb4951"
+      },
+      "config": {
+        "seed": 741,
+        "layers": 4,
+        "lr": 0.001,
+        "answer_weight": 4.0,
+        "canonical_steps": 24,
+        "steps": 160
+      },
+      "decision": "blocked",
+      "canonical": {
+        "n": 8,
+        "json": 8,
+        "answer": 6
+      },
+      "heldout": null,
+      "elapsed_seconds": 304.4899860549999
+    },
+    {
+      "name": "explicit",
+      "label": "135M + 通用规则说明",
+      "model_spec": {
+        "base": "HuggingFaceTB/SmolLM2-135M",
+        "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2"
+      },
+      "config": {
+        "seed": 741,
+        "layers": 4,
+        "lr": 0.001,
+        "answer_weight": 4.0,
+        "canonical_steps": 24,
+        "explicit_rule": true,
+        "steps": 160
+      },
+      "decision": "blocked",
+      "canonical": {
+        "n": 8,
+        "json": 8,
+        "answer": 6
+      },
+      "heldout": null,
+      "elapsed_seconds": 218.07208108899977
+    },
+    {
+      "name": "extended-warmup",
+      "label": "135M，延长规范热身",
+      "model_spec": {
+        "base": "HuggingFaceTB/SmolLM2-135M",
+        "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2"
+      },
+      "config": {
+        "seed": 741,
+        "layers": 4,
+        "lr": 0.001,
+        "answer_weight": 4.0,
+        "canonical_steps": 104,
+        "steps": 240
+      },
+      "decision": "blocked",
+      "canonical": {
+        "n": 8,
+        "json": 8,
+        "answer": 6
+      },
+      "heldout": null,
+      "elapsed_seconds": 168.35033578400044
+    },
+    {
+      "name": "canonical-replay",
+      "label": "135M，热身后穿插规范组",
+      "model_spec": {
+        "base": "HuggingFaceTB/SmolLM2-135M",
+        "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2"
+      },
+      "config": {
+        "seed": 741,
+        "layers": 4,
+        "lr": 0.001,
+        "answer_weight": 4.0,
+        "canonical_steps": 104,
+        "replay_every": 4,
+        "steps": 285
+      },
+      "decision": "blocked",
+      "canonical": {
+        "n": 8,
+        "json": 8,
+        "answer": 7
+      },
+      "heldout": null,
+      "elapsed_seconds": 203.51369044500007
+    },
+    {
+      "name": "canonical-tail",
+      "label": "从 7/8 检查点继续八步",
+      "model_spec": {
+        "base": "HuggingFaceTB/SmolLM2-135M",
+        "revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2"
+      },
+      "config": {
+        "seed": 741,
+        "layers": 4,
+        "lr": 0.001,
+        "answer_weight": 4.0,
+        "canonical_steps": 104,
+        "replay_every": 4,
+        "steps": 293,
+        "main_steps": 285,
+        "tail_steps": 8
+      },
+      "decision": "blocked",
+      "canonical": {
+        "n": 8,
+        "json": 8,
+        "answer": 8
+      },
+      "heldout": {
+        "overall": {
+          "n": 128,
+          "json": 128,
+          "answer": 64
+        },
+        "accuracy": 0.5,
+        "groups": {
+          "n": 16,
+          "correct": 0
+        },
+        "group_results": [
+          {
+            "group": "rule-dev-00",
+            "n": 8,
+            "correct": 4,
+            "complete": false
+          },
+          {
+            "group": "rule-dev-01",
+            "n": 8,
+            "correct": 4,
+            "complete": false
+          },
+          {
+            "group": "rule-dev-02",
+            "n": 8,
+            "correct": 4,
+            "complete": false
+          },
+          {
+            "group": "rule-dev-03",
+            "n": 8,
+            "correct": 4,
+            "complete": false
+          },
+          {
+            "group": "rule-dev-04",
+            "n": 8,
+            "correct": 4,
+            "complete": false
+          },
+          {
+            "group": "rule-dev-05",
+            "n": 8,
+            "correct": 4,
+            "complete": false
+          },
+          {
+            "group": "rule-dev-06",
+            "n": 8,
+            "correct": 4,
+            "complete": false
+          },
+          {
+            "group": "rule-dev-07",
+            "n": 8,
+            "correct": 4,
+            "complete": false
+          },
+          {
+            "group": "rule-dev-08",
+            "n": 8,
+            "correct": 4,
+            "complete": false
+          },
+          {
+            "group": "rule-dev-09",
+            "n": 8,
+            "correct": 4,
+            "complete": false
+          },
+          {
+            "group": "rule-dev-10",
+            "n": 8,
+            "correct": 4,
+            "complete": false
+          },
+          {
+            "group": "rule-dev-11",
+            "n": 8,
+            "correct": 4,
+            "complete": false
+          },
+          {
+            "group": "rule-dev-12",
+            "n": 8,
+            "correct": 4,
+            "complete": false
+          },
+          {
+            "group": "rule-dev-13",
+            "n": 8,
+            "correct": 4,
+            "complete": false
+          },
+          {
+            "group": "rule-dev-14",
+            "n": 8,
+            "correct": 4,
+            "complete": false
+          },
+          {
+            "group": "rule-dev-15",
+            "n": 8,
+            "correct": 4,
+            "complete": false
+          }
+        ],
+        "flips": {
+          "definition_flip": {
+            "n": 32,
+            "correct": 0
+          },
+          "numeric_flip": {
+            "n": 32,
+            "correct": 0
+          },
+          "question_flip": {
+            "n": 32,
+            "correct": 0
+          }
+        },
+        "passed": false
+      },
+      "elapsed_seconds": 18.975260609000543
+    }
+  ],
+  "tensor_transfer": "not_run_text_gate_failed",
+  "tensor_dev": "not_run",
+  "formal_test": "not_run",
+  "colab": "not_run",
+  "heldout_answer_histogram": {
+    "true": 128
+  },
+  "singleton_replay": {
+    "checked": 24,
+    "matching": 24
+  },
+  "cpu_elapsed_seconds_sum": 1136.566530006001
+}

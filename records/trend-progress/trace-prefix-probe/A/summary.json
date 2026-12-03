@@ -1,0 +1,163 @@
+{
+  "variant": "A",
+  "checkpoint_sha256": "1d1baf9a74c1f2fcab50f454949aba0164ab4225fb824428aa25620c57d69a59",
+  "step": 80,
+  "n_target": 4,
+  "replay_exact_rows": 8,
+  "elapsed_seconds": 36.18669454999997,
+  "cpu_threads": 1,
+  "free": {
+    "q_direction_correct": 3,
+    "answer_correct": 2,
+    "joint_correct": 1,
+    "rows": [
+      {
+        "id": "core-train-0000/joint/quad_0_identity",
+        "condition": "quad_0_identity",
+        "raw": "{\"evidence\":[[\"h\",\"a\",0,2],[\"h\",\"a\",4,6],[\"x_direction\",\"up\"],[\"mapping\",\"h\",\"identity\"],[\"q_direction\",\"up\"]],\"answer\":true,\"status\":\"ok\"}",
+        "q_direction": "up",
+        "expected_q_direction": "up",
+        "q_direction_correct": true,
+        "answer": true,
+        "expected_answer": true,
+        "score": {
+          "json": true,
+          "answer": true,
+          "evidence": true,
+          "joint": true
+        }
+      },
+      {
+        "id": "core-train-0000/joint/quad_0_inverse",
+        "condition": "quad_0_inverse",
+        "raw": "{\"evidence\":[[\"h\",\"a\",0,2],[\"h\",\"a\",4,6],[\"x_direction\",\"up\"],[\"mapping\",\"h\",\"inverse\"],[\"q_direction\",\"down\"]],\"answer\":true,\"status\":\"ok\"}",
+        "q_direction": "down",
+        "expected_q_direction": "down",
+        "q_direction_correct": true,
+        "answer": true,
+        "expected_answer": false,
+        "score": {
+          "json": true,
+          "answer": false,
+          "evidence": true,
+          "joint": false
+        }
+      },
+      {
+        "id": "core-train-0000/joint/quad_1_identity",
+        "condition": "quad_1_identity",
+        "raw": "{\"evidence\":[[\"h\",\"a\",0,6],[\"h\",\"a\",4,2],[\"x_direction\",\"down\"],[\"mapping\",\"h\",\"identity\"],[\"q_direction\",\"down\"]],\"answer\":true,\"status\":\"ok\"}",
+        "q_direction": "down",
+        "expected_q_direction": "down",
+        "q_direction_correct": true,
+        "answer": true,
+        "expected_answer": false,
+        "score": {
+          "json": true,
+          "answer": false,
+          "evidence": true,
+          "joint": false
+        }
+      },
+      {
+        "id": "core-train-0000/joint/quad_1_inverse",
+        "condition": "quad_1_inverse",
+        "raw": "{\"evidence\":[[\"h\",\"a\",0,6],[\"h\",\"a\",4,2],[\"x_direction\",\"down\"],[\"mapping\",\"h\",\"inverse\"],[\"q_direction\",\"down\"]],\"answer\":true,\"status\":\"ok\"}",
+        "q_direction": "down",
+        "expected_q_direction": "up",
+        "q_direction_correct": false,
+        "answer": true,
+        "expected_answer": true,
+        "score": {
+          "json": true,
+          "answer": true,
+          "evidence": false,
+          "joint": false
+        }
+      }
+    ]
+  },
+  "assisted": {
+    "q_direction_correct": 3,
+    "answer_correct": 2,
+    "joint_correct": 1,
+    "rows": [
+      {
+        "id": "core-train-0000/joint/quad_0_identity",
+        "condition": "quad_0_identity",
+        "supplied_prefix": "{\"evidence\":[[\"h\",\"a\",0,2],[\"h\",\"a\",4,6],[\"x_direction\",\"up\"],[\"mapping\",\"h\",\"identity\"],",
+        "suffix": "[\"q_direction\",\"up\"]],\"answer\":true,\"status\":\"ok\"}",
+        "raw": "{\"evidence\":[[\"h\",\"a\",0,2],[\"h\",\"a\",4,6],[\"x_direction\",\"up\"],[\"mapping\",\"h\",\"identity\"],[\"q_direction\",\"up\"]],\"answer\":true,\"status\":\"ok\"}",
+        "ended_on_eos": true,
+        "q_direction": "up",
+        "expected_q_direction": "up",
+        "q_direction_correct": true,
+        "answer": true,
+        "expected_answer": true,
+        "score": {
+          "json": true,
+          "answer": true,
+          "evidence": true,
+          "joint": true
+        }
+      },
+      {
+        "id": "core-train-0000/joint/quad_0_inverse",
+        "condition": "quad_0_inverse",
+        "supplied_prefix": "{\"evidence\":[[\"h\",\"a\",0,2],[\"h\",\"a\",4,6],[\"x_direction\",\"up\"],[\"mapping\",\"h\",\"inverse\"],",
+        "suffix": "[\"q_direction\",\"down\"]],\"answer\":true,\"status\":\"ok\"}",
+        "raw": "{\"evidence\":[[\"h\",\"a\",0,2],[\"h\",\"a\",4,6],[\"x_direction\",\"up\"],[\"mapping\",\"h\",\"inverse\"],[\"q_direction\",\"down\"]],\"answer\":true,\"status\":\"ok\"}",
+        "ended_on_eos": true,
+        "q_direction": "down",
+        "expected_q_direction": "down",
+        "q_direction_correct": true,
+        "answer": true,
+        "expected_answer": false,
+        "score": {
+          "json": true,
+          "answer": false,
+          "evidence": true,
+          "joint": false
+        }
+      },
+      {
+        "id": "core-train-0000/joint/quad_1_identity",
+        "condition": "quad_1_identity",
+        "supplied_prefix": "{\"evidence\":[[\"h\",\"a\",0,6],[\"h\",\"a\",4,2],[\"x_direction\",\"down\"],[\"mapping\",\"h\",\"identity\"],",
+        "suffix": "[\"q_direction\",\"down\"]],\"answer\":true,\"status\":\"ok\"}",
+        "raw": "{\"evidence\":[[\"h\",\"a\",0,6],[\"h\",\"a\",4,2],[\"x_direction\",\"down\"],[\"mapping\",\"h\",\"identity\"],[\"q_direction\",\"down\"]],\"answer\":true,\"status\":\"ok\"}",
+        "ended_on_eos": true,
+        "q_direction": "down",
+        "expected_q_direction": "down",
+        "q_direction_correct": true,
+        "answer": true,
+        "expected_answer": false,
+        "score": {
+          "json": true,
+          "answer": false,
+          "evidence": true,
+          "joint": false
+        }
+      },
+      {
+        "id": "core-train-0000/joint/quad_1_inverse",
+        "condition": "quad_1_inverse",
+        "supplied_prefix": "{\"evidence\":[[\"h\",\"a\",0,6],[\"h\",\"a\",4,2],[\"x_direction\",\"down\"],[\"mapping\",\"h\",\"inverse\"],",
+        "suffix": "[\"q_direction\",\"down\"]],\"answer\":true,\"status\":\"ok\"}",
+        "raw": "{\"evidence\":[[\"h\",\"a\",0,6],[\"h\",\"a\",4,2],[\"x_direction\",\"down\"],[\"mapping\",\"h\",\"inverse\"],[\"q_direction\",\"down\"]],\"answer\":true,\"status\":\"ok\"}",
+        "ended_on_eos": true,
+        "q_direction": "down",
+        "expected_q_direction": "up",
+        "q_direction_correct": false,
+        "answer": true,
+        "expected_answer": true,
+        "score": {
+          "json": true,
+          "answer": true,
+          "evidence": false,
+          "joint": false
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "status": "complete",
+  "stage": "mini",
+  "config": {
+    "seed": 741,
+    "steps": 80,
+    "batch": 4,
+    "eval_batch": 16,
+    "layers": 4,
+    "lr": 0.001,
+    "numeric_lr": 0.002,
+    "eval_tokens": 72,
+    "checkpoint_every": 20,
+    "group_limit": null,
+    "profile": "core",
+    "phase": "smoke",
+    "max_seconds": 1800,
+    "output_order": "evidence_first",
+    "trend_trace": true
+  },
+  "variants": {
+    "A": {
+      "status": "complete",
+      "passed": false,
+      "n": 8,
+      "json": 1,
+      "answer": 0.75,
+      "evidence": 0.875,
+      "joint": 0.625,
+      "interventions": {
+        "quad_all": {
+          "n": 1,
+          "joint_both": 0
+        },
+        "definition_flip": {
+          "n": 4,
+          "joint_both": 0
+        },
+        "numeric_flip": {
+          "n": 4,
+          "joint_both": 0
+        },
+        "question_flip": {
+          "n": 2,
+          "joint_both": 0
+        }
+      },
+      "train_seconds": 209.29301953799995,
+      "eval_seconds": 6.976193758000022
+    },
+    "B": {
+      "status": "complete",
+      "passed": false,
+      "n": 8,
+      "json": 1,
+      "answer": 0.75,
+      "evidence": 0.375,
+      "joint": 0.375,
+      "interventions": {
+        "quad_all": {
+          "n": 1,
+          "joint_both": 0
+        },
+        "definition_flip": {
+          "n": 4,
+          "joint_both": 0
+        },
+        "numeric_flip": {
+          "n": 4,
+          "joint_both": 0
+        },
+        "question_flip": {
+          "n": 2,
+          "joint_both": 0
+        }
+      },
+      "train_seconds": 346.982075916,
+      "eval_seconds": 6.735833757000023
+    }
+  },
+  "elapsed_seconds": 570.8000690480001,
+  "identical_sample_trace": true,
+  "decision": "blocked"
+}

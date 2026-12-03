@@ -1,0 +1,263 @@
+{
+  "metrics": {
+    "joint": {
+      "n": 4,
+      "json": 1,
+      "answer": 0.5,
+      "evidence": 0.5,
+      "joint": 0.25
+    },
+    "joint/quad_0_identity": {
+      "n": 1,
+      "json": 1,
+      "answer": 1,
+      "evidence": 1,
+      "joint": 1
+    },
+    "joint/quad_0_inverse": {
+      "n": 1,
+      "json": 1,
+      "answer": 0,
+      "evidence": 1,
+      "joint": 0
+    },
+    "joint/quad_1_identity": {
+      "n": 1,
+      "json": 1,
+      "answer": 1,
+      "evidence": 0,
+      "joint": 0
+    },
+    "joint/quad_1_inverse": {
+      "n": 1,
+      "json": 1,
+      "answer": 0,
+      "evidence": 0,
+      "joint": 0
+    },
+    "joint:in_region": {
+      "n": 4,
+      "json": 1,
+      "answer": 0.5,
+      "evidence": 0.5,
+      "joint": 0.25
+    },
+    "observed": {
+      "n": 4,
+      "json": 1,
+      "answer": 1,
+      "evidence": 0.75,
+      "joint": 0.75
+    },
+    "observed/quad_0_identity": {
+      "n": 1,
+      "json": 1,
+      "answer": 1,
+      "evidence": 1,
+      "joint": 1
+    },
+    "observed/quad_0_inverse": {
+      "n": 1,
+      "json": 1,
+      "answer": 1,
+      "evidence": 0,
+      "joint": 0
+    },
+    "observed/quad_1_identity": {
+      "n": 1,
+      "json": 1,
+      "answer": 1,
+      "evidence": 1,
+      "joint": 1
+    },
+    "observed/quad_1_inverse": {
+      "n": 1,
+      "json": 1,
+      "answer": 1,
+      "evidence": 1,
+      "joint": 1
+    },
+    "observed:in_region": {
+      "n": 4,
+      "json": 1,
+      "answer": 1,
+      "evidence": 0.75,
+      "joint": 0.75
+    },
+    "overall": {
+      "n": 8,
+      "json": 1,
+      "answer": 0.75,
+      "evidence": 0.625,
+      "joint": 0.5
+    }
+  },
+  "interventions": {
+    "quad_all": {
+      "n": 1,
+      "joint_both": 0
+    },
+    "definition_flip": {
+      "n": 4,
+      "joint_both": 0
+    },
+    "numeric_flip": {
+      "n": 4,
+      "joint_both": 0
+    },
+    "question_flip": {
+      "n": 2,
+      "joint_both": 0
+    }
+  },
+  "failures": [
+    {
+      "id": "core-train-0000/joint/quad_0_inverse",
+      "group": "core-train-0000",
+      "family": "joint",
+      "condition": "quad_0_inverse",
+      "region": "in_region",
+      "decoded": "{\"answer\":true,\"evidence\":[[\"h\",\"a\",0,2],[\"h\",\"a\",4,6],[\"mapping\",\"h\",\"inverse\"]],\"status\":\"ok\"}",
+      "score": {
+        "json": true,
+        "answer": false,
+        "evidence": true,
+        "joint": false
+      },
+      "target": {
+        "answer": false,
+        "evidence": [
+          [
+            "h",
+            "a",
+            0,
+            2
+          ],
+          [
+            "h",
+            "a",
+            4,
+            6
+          ],
+          [
+            "mapping",
+            "h",
+            "inverse"
+          ]
+        ],
+        "status": "ok"
+      },
+      "seconds": 0.6916593920000196
+    },
+    {
+      "id": "core-train-0000/observed/quad_0_inverse",
+      "group": "core-train-0000",
+      "family": "observed",
+      "condition": "quad_0_inverse",
+      "region": "in_region",
+      "decoded": "{\"answer\":true,\"evidence\":[[\"h\",\"a\",0,2],[\"h\",\"a\",4,6],[\"mapping\",\"h\",\"identity\"]],\"status\":\"ok\"}",
+      "score": {
+        "json": true,
+        "answer": true,
+        "evidence": false,
+        "joint": false
+      },
+      "target": {
+        "answer": true,
+        "evidence": [
+          [
+            "h",
+            "a",
+            0,
+            2
+          ],
+          [
+            "h",
+            "a",
+            4,
+            6
+          ]
+        ],
+        "status": "ok"
+      },
+      "seconds": 0.6916593920000196
+    },
+    {
+      "id": "core-train-0000/joint/quad_1_identity",
+      "group": "core-train-0000",
+      "family": "joint",
+      "condition": "quad_1_identity",
+      "region": "in_region",
+      "decoded": "{\"answer\":false,\"evidence\":[[\"h\",\"a\",0,6],[\"h\",\"a\",4,2]],\"status\":\"ok\"}",
+      "score": {
+        "json": true,
+        "answer": true,
+        "evidence": false,
+        "joint": false
+      },
+      "target": {
+        "answer": false,
+        "evidence": [
+          [
+            "h",
+            "a",
+            0,
+            6
+          ],
+          [
+            "h",
+            "a",
+            4,
+            2
+          ],
+          [
+            "mapping",
+            "h",
+            "identity"
+          ]
+        ],
+        "status": "ok"
+      },
+      "seconds": 0.6916593920000196
+    },
+    {
+      "id": "core-train-0000/joint/quad_1_inverse",
+      "group": "core-train-0000",
+      "family": "joint",
+      "condition": "quad_1_inverse",
+      "region": "in_region",
+      "decoded": "{\"answer\":false,\"evidence\":[[\"h\",\"a\",0,6],[\"h\",\"a\",4,2]],\"status\":\"ok\"}",
+      "score": {
+        "json": true,
+        "answer": false,
+        "evidence": false,
+        "joint": false
+      },
+      "target": {
+        "answer": true,
+        "evidence": [
+          [
+            "h",
+            "a",
+            0,
+            6
+          ],
+          [
+            "h",
+            "a",
+            4,
+            2
+          ],
+          [
+            "mapping",
+            "h",
+            "inverse"
+          ]
+        ],
+        "status": "ok"
+      },
+      "seconds": 0.6916593920000196
+    }
+  ],
+  "passed": false
+}

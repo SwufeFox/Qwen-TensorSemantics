@@ -1,0 +1,148 @@
+{
+  "status": "complete",
+  "budget_seconds": 3600,
+  "stages": {
+    "mini": {
+      "order": "answer_first",
+      "variants": {
+        "A": {
+          "status": "complete",
+          "passed": false,
+          "steps": 80,
+          "metrics": {
+            "n": 8,
+            "json": 1,
+            "answer": 0.5,
+            "evidence": 0.5,
+            "joint": 0.25
+          },
+          "interventions": {
+            "quad_all": {
+              "n": 1,
+              "joint_both": 0
+            },
+            "definition_flip": {
+              "n": 4,
+              "joint_both": 0
+            },
+            "numeric_flip": {
+              "n": 4,
+              "joint_both": 0
+            },
+            "question_flip": {
+              "n": 2,
+              "joint_both": 0
+            }
+          },
+          "train_seconds": 162.10155838499986,
+          "eval_seconds": 5.5540634200006025
+        },
+        "B": {
+          "status": "complete",
+          "passed": false,
+          "steps": 80,
+          "metrics": {
+            "n": 8,
+            "json": 1,
+            "answer": 0.75,
+            "evidence": 0.625,
+            "joint": 0.5
+          },
+          "interventions": {
+            "quad_all": {
+              "n": 1,
+              "joint_both": 0
+            },
+            "definition_flip": {
+              "n": 4,
+              "joint_both": 0
+            },
+            "numeric_flip": {
+              "n": 4,
+              "joint_both": 0
+            },
+            "question_flip": {
+              "n": 2,
+              "joint_both": 0
+            }
+          },
+          "train_seconds": 260.3573881050006,
+          "eval_seconds": 5.534807201000149
+        }
+      },
+      "identical_sample_trace": true
+    },
+    "ablation": {
+      "order": "evidence_first",
+      "variants": {
+        "A": {
+          "status": "complete",
+          "passed": false,
+          "steps": 80,
+          "metrics": {
+            "n": 8,
+            "json": 1,
+            "answer": 0.875,
+            "evidence": 0.75,
+            "joint": 0.625
+          },
+          "interventions": {
+            "quad_all": {
+              "n": 1,
+              "joint_both": 0
+            },
+            "definition_flip": {
+              "n": 4,
+              "joint_both": 0.5
+            },
+            "numeric_flip": {
+              "n": 4,
+              "joint_both": 0.5
+            },
+            "question_flip": {
+              "n": 2,
+              "joint_both": 0
+            }
+          },
+          "train_seconds": 143.63984263299972,
+          "eval_seconds": 4.576298609999867
+        },
+        "B": {
+          "status": "complete",
+          "passed": false,
+          "steps": 80,
+          "metrics": {
+            "n": 8,
+            "json": 1,
+            "answer": 0.75,
+            "evidence": 0.625,
+            "joint": 0.5
+          },
+          "interventions": {
+            "quad_all": {
+              "n": 1,
+              "joint_both": 0
+            },
+            "definition_flip": {
+              "n": 4,
+              "joint_both": 0
+            },
+            "numeric_flip": {
+              "n": 4,
+              "joint_both": 0
+            },
+            "question_flip": {
+              "n": 2,
+              "joint_both": 0
+            }
+          },
+          "train_seconds": 276.12470251600007,
+          "eval_seconds": 4.707680093999443
+        }
+      },
+      "identical_sample_trace": true
+    }
+  },
+  "elapsed_seconds": 864.8918227150002,
+  "decision": "in_sample_gate_failed"
+}

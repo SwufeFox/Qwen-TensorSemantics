@@ -1,0 +1,48 @@
+{
+  "protocol": 1,
+  "seed": 20261202,
+  "profile": "core",
+  "checks": {
+    "groups": 544,
+    "quad_groups": 544,
+    "balanced_views": 2176
+  },
+  "splits": {
+    "train": {
+      "sha256": "f810f2d9a32cb9bfb0ce61483d41ea001efa8ae72077512f740f586f42440d60",
+      "rows": 3328,
+      "groups": 256,
+      "families": {
+        "joint": 1280,
+        "observed": 1024,
+        "metadata": 256,
+        "paired": 512,
+        "delta": 256
+      }
+    },
+    "dev": {
+      "sha256": "5aa8dcf3dcbfa8fe982228142412f8d5b3312047fe85e0f8d653f3162c120aa0",
+      "rows": 1296,
+      "groups": 48,
+      "families": {
+        "joint": 816,
+        "observed": 192,
+        "metadata": 48,
+        "paired": 192,
+        "delta": 48
+      }
+    },
+    "test": {
+      "sha256": "5fddbec5e8bd3254bf402e092db5e705d75f243bcfa7c69181aea7da36f2823c",
+      "rows": 6480,
+      "groups": 240,
+      "families": {
+        "joint": 4080,
+        "observed": 960,
+        "metadata": 240,
+        "paired": 960,
+        "delta": 240
+      }
+    }
+  }
+}

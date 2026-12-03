@@ -1,0 +1,691 @@
+{
+  "cpu_threads": 1,
+  "rows": 8,
+  "variants": {
+    "A": {
+      "checkpoint_sha256": "8d128a3636570285cebc84ad2436b51f0a041e4c4a064e3b7fcaa3229432fca5",
+      "step": 80,
+      "replay_exact_rows": 8,
+      "free": {
+        "elapsed_seconds": 11.633421622000014,
+        "predictions": "A-free.jsonl",
+        "metrics": {
+          "joint": {
+            "n": 4,
+            "json": 1,
+            "answer": 0.75,
+            "evidence": 1,
+            "joint": 0.75
+          },
+          "joint/quad_0_identity": {
+            "n": 1,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "joint/quad_0_inverse": {
+            "n": 1,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "joint/quad_1_identity": {
+            "n": 1,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "joint/quad_1_inverse": {
+            "n": 1,
+            "json": 1,
+            "answer": 0,
+            "evidence": 1,
+            "joint": 0
+          },
+          "joint:in_region": {
+            "n": 4,
+            "json": 1,
+            "answer": 0.75,
+            "evidence": 1,
+            "joint": 0.75
+          },
+          "observed": {
+            "n": 4,
+            "json": 1,
+            "answer": 1,
+            "evidence": 0.5,
+            "joint": 0.5
+          },
+          "observed/quad_0_identity": {
+            "n": 1,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "observed/quad_0_inverse": {
+            "n": 1,
+            "json": 1,
+            "answer": 1,
+            "evidence": 0,
+            "joint": 0
+          },
+          "observed/quad_1_identity": {
+            "n": 1,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "observed/quad_1_inverse": {
+            "n": 1,
+            "json": 1,
+            "answer": 1,
+            "evidence": 0,
+            "joint": 0
+          },
+          "observed:in_region": {
+            "n": 4,
+            "json": 1,
+            "answer": 1,
+            "evidence": 0.5,
+            "joint": 0.5
+          },
+          "overall": {
+            "n": 8,
+            "json": 1,
+            "answer": 0.875,
+            "evidence": 0.75,
+            "joint": 0.625
+          }
+        },
+        "paired": {
+          "definition": {
+            "n": 2,
+            "both_answers_correct": 1,
+            "both_joint_correct": 1,
+            "cases": [
+              {
+                "rows": [
+                  "core-train-0000/joint/quad_0_identity",
+                  "core-train-0000/joint/quad_0_inverse"
+                ],
+                "both_answers_correct": true,
+                "both_joint_correct": true
+              },
+              {
+                "rows": [
+                  "core-train-0000/joint/quad_1_identity",
+                  "core-train-0000/joint/quad_1_inverse"
+                ],
+                "both_answers_correct": false,
+                "both_joint_correct": false
+              }
+            ]
+          },
+          "question": {
+            "n": 2,
+            "both_answers_correct": 1,
+            "both_joint_correct": 0,
+            "cases": [
+              {
+                "rows": [
+                  "core-train-0000/joint/quad_0_inverse",
+                  "core-train-0000/observed/quad_0_inverse"
+                ],
+                "both_answers_correct": true,
+                "both_joint_correct": false
+              },
+              {
+                "rows": [
+                  "core-train-0000/joint/quad_1_inverse",
+                  "core-train-0000/observed/quad_1_inverse"
+                ],
+                "both_answers_correct": false,
+                "both_joint_correct": false
+              }
+            ]
+          },
+          "numeric": {
+            "n": 2,
+            "both_answers_correct": 1,
+            "both_joint_correct": 1,
+            "cases": [
+              {
+                "rows": [
+                  "core-train-0000/joint/quad_0_identity",
+                  "core-train-0000/joint/quad_1_identity"
+                ],
+                "both_answers_correct": true,
+                "both_joint_correct": true
+              },
+              {
+                "rows": [
+                  "core-train-0000/joint/quad_0_inverse",
+                  "core-train-0000/joint/quad_1_inverse"
+                ],
+                "both_answers_correct": false,
+                "both_joint_correct": false
+              }
+            ]
+          }
+        }
+      },
+      "gold_evidence": {
+        "elapsed_seconds": 8.237774426000016,
+        "predictions": "A-gold_evidence.jsonl",
+        "metrics": {
+          "joint": {
+            "n": 4,
+            "json": 1,
+            "answer": 0.75,
+            "evidence": 1,
+            "joint": 0.75
+          },
+          "joint/quad_0_identity": {
+            "n": 1,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "joint/quad_0_inverse": {
+            "n": 1,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "joint/quad_1_identity": {
+            "n": 1,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "joint/quad_1_inverse": {
+            "n": 1,
+            "json": 1,
+            "answer": 0,
+            "evidence": 1,
+            "joint": 0
+          },
+          "joint:in_region": {
+            "n": 4,
+            "json": 1,
+            "answer": 0.75,
+            "evidence": 1,
+            "joint": 0.75
+          },
+          "observed": {
+            "n": 4,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "observed/quad_0_identity": {
+            "n": 1,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "observed/quad_0_inverse": {
+            "n": 1,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "observed/quad_1_identity": {
+            "n": 1,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "observed/quad_1_inverse": {
+            "n": 1,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "observed:in_region": {
+            "n": 4,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "overall": {
+            "n": 8,
+            "json": 1,
+            "answer": 0.875,
+            "evidence": 1,
+            "joint": 0.875
+          }
+        },
+        "paired": {
+          "definition": {
+            "n": 2,
+            "both_answers_correct": 1,
+            "both_joint_correct": 1,
+            "cases": [
+              {
+                "rows": [
+                  "core-train-0000/joint/quad_0_identity",
+                  "core-train-0000/joint/quad_0_inverse"
+                ],
+                "both_answers_correct": true,
+                "both_joint_correct": true
+              },
+              {
+                "rows": [
+                  "core-train-0000/joint/quad_1_identity",
+                  "core-train-0000/joint/quad_1_inverse"
+                ],
+                "both_answers_correct": false,
+                "both_joint_correct": false
+              }
+            ]
+          },
+          "question": {
+            "n": 2,
+            "both_answers_correct": 1,
+            "both_joint_correct": 1,
+            "cases": [
+              {
+                "rows": [
+                  "core-train-0000/joint/quad_0_inverse",
+                  "core-train-0000/observed/quad_0_inverse"
+                ],
+                "both_answers_correct": true,
+                "both_joint_correct": true
+              },
+              {
+                "rows": [
+                  "core-train-0000/joint/quad_1_inverse",
+                  "core-train-0000/observed/quad_1_inverse"
+                ],
+                "both_answers_correct": false,
+                "both_joint_correct": false
+              }
+            ]
+          },
+          "numeric": {
+            "n": 2,
+            "both_answers_correct": 1,
+            "both_joint_correct": 1,
+            "cases": [
+              {
+                "rows": [
+                  "core-train-0000/joint/quad_0_identity",
+                  "core-train-0000/joint/quad_1_identity"
+                ],
+                "both_answers_correct": true,
+                "both_joint_correct": true
+              },
+              {
+                "rows": [
+                  "core-train-0000/joint/quad_0_inverse",
+                  "core-train-0000/joint/quad_1_inverse"
+                ],
+                "both_answers_correct": false,
+                "both_joint_correct": false
+              }
+            ]
+          }
+        }
+      },
+      "elapsed_seconds": 20.558004619000002
+    },
+    "B": {
+      "checkpoint_sha256": "e2c77bc91908fa5499bb0500df69666a899c2ad5f246aabe1e86de0a4a0d7d76",
+      "step": 80,
+      "replay_exact_rows": 8,
+      "free": {
+        "elapsed_seconds": 11.739483695000018,
+        "predictions": "B-free.jsonl",
+        "metrics": {
+          "joint": {
+            "n": 4,
+            "json": 1,
+            "answer": 0.5,
+            "evidence": 0.5,
+            "joint": 0.25
+          },
+          "joint/quad_0_identity": {
+            "n": 1,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "joint/quad_0_inverse": {
+            "n": 1,
+            "json": 1,
+            "answer": 0,
+            "evidence": 1,
+            "joint": 0
+          },
+          "joint/quad_1_identity": {
+            "n": 1,
+            "json": 1,
+            "answer": 1,
+            "evidence": 0,
+            "joint": 0
+          },
+          "joint/quad_1_inverse": {
+            "n": 1,
+            "json": 1,
+            "answer": 0,
+            "evidence": 0,
+            "joint": 0
+          },
+          "joint:in_region": {
+            "n": 4,
+            "json": 1,
+            "answer": 0.5,
+            "evidence": 0.5,
+            "joint": 0.25
+          },
+          "observed": {
+            "n": 4,
+            "json": 1,
+            "answer": 1,
+            "evidence": 0.75,
+            "joint": 0.75
+          },
+          "observed/quad_0_identity": {
+            "n": 1,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "observed/quad_0_inverse": {
+            "n": 1,
+            "json": 1,
+            "answer": 1,
+            "evidence": 0,
+            "joint": 0
+          },
+          "observed/quad_1_identity": {
+            "n": 1,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "observed/quad_1_inverse": {
+            "n": 1,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "observed:in_region": {
+            "n": 4,
+            "json": 1,
+            "answer": 1,
+            "evidence": 0.75,
+            "joint": 0.75
+          },
+          "overall": {
+            "n": 8,
+            "json": 1,
+            "answer": 0.75,
+            "evidence": 0.625,
+            "joint": 0.5
+          }
+        },
+        "paired": {
+          "definition": {
+            "n": 2,
+            "both_answers_correct": 0,
+            "both_joint_correct": 0,
+            "cases": [
+              {
+                "rows": [
+                  "core-train-0000/joint/quad_0_identity",
+                  "core-train-0000/joint/quad_0_inverse"
+                ],
+                "both_answers_correct": false,
+                "both_joint_correct": false
+              },
+              {
+                "rows": [
+                  "core-train-0000/joint/quad_1_identity",
+                  "core-train-0000/joint/quad_1_inverse"
+                ],
+                "both_answers_correct": false,
+                "both_joint_correct": false
+              }
+            ]
+          },
+          "question": {
+            "n": 2,
+            "both_answers_correct": 0,
+            "both_joint_correct": 0,
+            "cases": [
+              {
+                "rows": [
+                  "core-train-0000/joint/quad_0_inverse",
+                  "core-train-0000/observed/quad_0_inverse"
+                ],
+                "both_answers_correct": false,
+                "both_joint_correct": false
+              },
+              {
+                "rows": [
+                  "core-train-0000/joint/quad_1_inverse",
+                  "core-train-0000/observed/quad_1_inverse"
+                ],
+                "both_answers_correct": false,
+                "both_joint_correct": false
+              }
+            ]
+          },
+          "numeric": {
+            "n": 2,
+            "both_answers_correct": 1,
+            "both_joint_correct": 0,
+            "cases": [
+              {
+                "rows": [
+                  "core-train-0000/joint/quad_0_identity",
+                  "core-train-0000/joint/quad_1_identity"
+                ],
+                "both_answers_correct": true,
+                "both_joint_correct": false
+              },
+              {
+                "rows": [
+                  "core-train-0000/joint/quad_0_inverse",
+                  "core-train-0000/joint/quad_1_inverse"
+                ],
+                "both_answers_correct": false,
+                "both_joint_correct": false
+              }
+            ]
+          }
+        }
+      },
+      "gold_evidence": {
+        "elapsed_seconds": 8.420062075000004,
+        "predictions": "B-gold_evidence.jsonl",
+        "metrics": {
+          "joint": {
+            "n": 4,
+            "json": 1,
+            "answer": 0.5,
+            "evidence": 1,
+            "joint": 0.5
+          },
+          "joint/quad_0_identity": {
+            "n": 1,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "joint/quad_0_inverse": {
+            "n": 1,
+            "json": 1,
+            "answer": 0,
+            "evidence": 1,
+            "joint": 0
+          },
+          "joint/quad_1_identity": {
+            "n": 1,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "joint/quad_1_inverse": {
+            "n": 1,
+            "json": 1,
+            "answer": 0,
+            "evidence": 1,
+            "joint": 0
+          },
+          "joint:in_region": {
+            "n": 4,
+            "json": 1,
+            "answer": 0.5,
+            "evidence": 1,
+            "joint": 0.5
+          },
+          "observed": {
+            "n": 4,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "observed/quad_0_identity": {
+            "n": 1,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "observed/quad_0_inverse": {
+            "n": 1,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "observed/quad_1_identity": {
+            "n": 1,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "observed/quad_1_inverse": {
+            "n": 1,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "observed:in_region": {
+            "n": 4,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "overall": {
+            "n": 8,
+            "json": 1,
+            "answer": 0.75,
+            "evidence": 1,
+            "joint": 0.75
+          }
+        },
+        "paired": {
+          "definition": {
+            "n": 2,
+            "both_answers_correct": 0,
+            "both_joint_correct": 0,
+            "cases": [
+              {
+                "rows": [
+                  "core-train-0000/joint/quad_0_identity",
+                  "core-train-0000/joint/quad_0_inverse"
+                ],
+                "both_answers_correct": false,
+                "both_joint_correct": false
+              },
+              {
+                "rows": [
+                  "core-train-0000/joint/quad_1_identity",
+                  "core-train-0000/joint/quad_1_inverse"
+                ],
+                "both_answers_correct": false,
+                "both_joint_correct": false
+              }
+            ]
+          },
+          "question": {
+            "n": 2,
+            "both_answers_correct": 0,
+            "both_joint_correct": 0,
+            "cases": [
+              {
+                "rows": [
+                  "core-train-0000/joint/quad_0_inverse",
+                  "core-train-0000/observed/quad_0_inverse"
+                ],
+                "both_answers_correct": false,
+                "both_joint_correct": false
+              },
+              {
+                "rows": [
+                  "core-train-0000/joint/quad_1_inverse",
+                  "core-train-0000/observed/quad_1_inverse"
+                ],
+                "both_answers_correct": false,
+                "both_joint_correct": false
+              }
+            ]
+          },
+          "numeric": {
+            "n": 2,
+            "both_answers_correct": 1,
+            "both_joint_correct": 1,
+            "cases": [
+              {
+                "rows": [
+                  "core-train-0000/joint/quad_0_identity",
+                  "core-train-0000/joint/quad_1_identity"
+                ],
+                "both_answers_correct": true,
+                "both_joint_correct": true
+              },
+              {
+                "rows": [
+                  "core-train-0000/joint/quad_0_inverse",
+                  "core-train-0000/joint/quad_1_inverse"
+                ],
+                "both_answers_correct": false,
+                "both_joint_correct": false
+              }
+            ]
+          }
+        }
+      },
+      "elapsed_seconds": 20.570965193000006
+    }
+  },
+  "elapsed_seconds": 41.15238660700001
+}
