@@ -1,0 +1,23 @@
+{
+  "base": "Qwen/Qwen3.5-4B",
+  "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "seed": 741,
+  "steps": 512,
+  "batch": 4,
+  "eval_batch": 12,
+  "layers": 4,
+  "lr": 0.00035,
+  "numeric_lr": 0.001,
+  "eval_tokens": 512,
+  "checkpoint_every": 50,
+  "profile": "qwen-evidence",
+  "phase": "pilot",
+  "group_limit": null,
+  "include_query": false,
+  "evidence_coordinates": true,
+  "sampling": "grouped",
+  "decision": {
+    "target_joint_min": 0.55,
+    "target_quad_min": 0.2
+  }
+}

@@ -31,8 +31,9 @@ class Example:
 
 
 class NumericEncoder(nn.Module):
-    def __init__(self, hidden):
+    def __init__(self, hidden, normalize_numeric=False):
         super().__init__()
+        self.normalize_numeric = normalize_numeric
         self.element = nn.Sequential(nn.Linear(5, 48), nn.SiLU(), nn.Linear(48, 48))
         self.project = nn.Sequential(nn.Linear(52, 96), nn.SiLU(), nn.Linear(96, hidden))
 
@@ -46,11 +47,13 @@ class NumericEncoder(nn.Module):
             else:
                 cells = [(v, mask)]
             offset, scale = norm["offset"], norm["scale"]
-            metadata.append([float(is_set), len(cells), offset, scale])
+            feature_offset, feature_scale = (0., 1.) if self.normalize_numeric else (offset, scale)
+            metadata.append([float(is_set), len(cells), feature_offset, feature_scale])
             for raw, bit in cells:
                 valid = visible(raw, bit)
-                elements.append([raw if valid else 0., (raw - offset) / scale if valid else 0.,
-                                 float(valid), offset, scale])
+                z = (raw - offset) / scale if valid else 0.
+                value = z if self.normalize_numeric else raw if valid else 0.
+                elements.append([value, z, float(valid), feature_offset, feature_scale])
                 indices.append(i)
         dev = self.project[0].weight.device
         pooled = torch.zeros((len(slots), 48), device=dev)
@@ -65,13 +68,16 @@ class NumericEncoder(nn.Module):
 class Model(nn.Module):
     def __init__(self, variant, device, source=None, layers=4, output_order="answer_first",
                  trend_trace=False, answer_weight=1.0, question_last=False, *, base=BASE,
-                 revision=REVISION, qwen_nf4=False):
+                 revision=REVISION, qwen_nf4=False, attention_lora=False, normalize_numeric=False,
+                 match_numeric_norm=False, evidence_coordinates=False, include_query=True):
         super().__init__()
         self.variant = variant
         self.output_order = output_order
         self.trend_trace = trend_trace
         self.answer_weight = answer_weight
         self.question_last = question_last
+        self.evidence_coordinates = evidence_coordinates
+        self.include_query = include_query
         if SUPPORTED_MODELS.get(base) != revision:
             raise ValueError("model and tokenizer revision must match a pinned base")
         self.model_spec = {"base": base, "revision": revision}
@@ -80,7 +86,7 @@ class Model(nn.Module):
         self.device = torch.device(device)
         self.chat = None
         if base == QWEN:
-            self.lm = load_qwen(repo, revision, self.device, layers, qwen_nf4)
+            self.lm = load_qwen(repo, revision, self.device, layers, qwen_nf4, attention_lora=attention_lora)
             self.chat = chat_frame(self.tokenizer)
         else:
             self.lm = AutoModelForCausalLM.from_pretrained(
@@ -92,15 +98,20 @@ class Model(nn.Module):
                 layer.requires_grad_(True)
             self.lm.model.norm.requires_grad_(True)
             self.lm.to(self.device)
-        self.numeric = NumericEncoder(self.lm.config.hidden_size).to(self.device) if variant == "B" else None
+        self.numeric = (NumericEncoder(self.lm.config.hidden_size, normalize_numeric=normalize_numeric).to(self.device)
+                        if variant == "B" else None)
         self.eos = self.tokenizer.eos_token_id
         self.pad = self.eos
         self.placeholder = self.tokenizer.encode("@", add_special_tokens=False)[0]
+        self.register_buffer("numeric_reference_norm",
+                             self._placeholder_norm() if self.numeric is not None and match_numeric_norm else None,
+                             persistent=False)
 
     def encode(self, r, supervised=False):
         slots, ids = [], []
         chunks = []
-        parts = prompt_parts(r, self.output_order, self.trend_trace, self.question_last)
+        parts = prompt_parts(r, self.output_order, self.trend_trace, self.question_last,
+                             evidence_coordinates=self.evidence_coordinates, include_query=self.include_query)
         if self.chat:
             before, after = self.chat
             parts = chain((before,), parts, (after,))
@@ -116,6 +127,10 @@ class Model(nn.Module):
         target_record = None
         if supervised:
             target_record = trace_target(r) if self.trend_trace else r["target"]
+            if self.evidence_coordinates:
+                from .evidence import coordinate_target
+
+                target_record = coordinate_target(target_record)
         output = ordered_target(target_record, self.output_order) if supervised else None
         return self._example(ids, slots, output)
 
@@ -139,6 +154,31 @@ class Model(nn.Module):
             raise ValueError("full example exceeds context limit")
         return Example(ids, slots, target, weights)
 
+    def _placeholder_norm(self):
+        weight = self.lm.get_input_embeddings().weight
+        return weight[self.placeholder].detach().float().norm()
+
+    def _match_numeric_norm(self, values):
+        if self.numeric_reference_norm is None:
+            return values
+        norms = values.norm(dim=-1, keepdim=True)
+        return values * (self.numeric_reference_norm / norms.masked_fill(norms == 0, 1))
+
+    @torch.no_grad()
+    def numeric_norm_stats(self, examples):
+        """Return per-slot L2 ratios before scaling and after casting for injection."""
+        slots = [values for ex in examples for _, values in ex.slots]
+        if not slots:
+            return {"before": [], "after": []}
+        reference = self.numeric_reference_norm
+        if reference is None:
+            reference = self._placeholder_norm()
+        values = self.numeric(slots)
+        dtype = self.lm.get_input_embeddings().weight.dtype
+        injected = self._match_numeric_norm(values).to(dtype)
+        return {"before": (values.float().norm(dim=-1) / reference).tolist(),
+                "after": (injected.float().norm(dim=-1) / reference).tolist()}
+
     def inputs(self, examples, training=False):
         sequences = [ex.ids + ex.target if training else ex.ids for ex in examples]
         width = max(map(len, sequences))
@@ -155,7 +195,7 @@ class Model(nn.Module):
         mask = torch.tensor(masks, device=self.device)
         emb = self.lm.get_input_embeddings()(torch.tensor(rows, device=self.device))
         if slots:
-            values = self.numeric(slots)
+            values = self._match_numeric_norm(self.numeric(slots))
             emb = emb.index_put((torch.tensor(batch, device=self.device), torch.tensor(pos, device=self.device)),
                                 values.to(emb.dtype))
         return emb, mask
@@ -176,11 +216,28 @@ class Model(nn.Module):
 
     @torch.inference_mode()
     def decode(self, examples, max_new_tokens):
+        return self.tokenizer.batch_decode(self._generate(examples, max_new_tokens), skip_special_tokens=True)
+
+    @torch.inference_mode()
+    def decode_with_stats(self, examples, max_new_tokens):
+        ids = self._generate(examples, max_new_tokens)
+        decoded = self.tokenizer.batch_decode(ids, skip_special_tokens=True)
+        results = []
+        for text, tokens in zip(decoded, ids.tolist(), strict=True):
+            if self.eos in tokens:
+                finish = "eos"
+                generated_tokens = tokens.index(self.eos) + 1
+            else:
+                finish = "length" if len(tokens) == max_new_tokens else "stopped"
+                generated_tokens = len(tokens)
+            results.append({"decoded": text, "finish": finish, "generated_tokens": generated_tokens})
+        return results
+
+    def _generate(self, examples, max_new_tokens):
         self.eval()
         emb, mask = self.inputs(examples)
-        ids = self.lm.generate(inputs_embeds=emb, attention_mask=mask, do_sample=False,
-                               pad_token_id=self.pad, eos_token_id=self.eos, max_new_tokens=max_new_tokens)
-        return self.tokenizer.batch_decode(ids, skip_special_tokens=True)
+        return self.lm.generate(inputs_embeds=emb, attention_mask=mask, do_sample=False,
+                                pad_token_id=self.pad, eos_token_id=self.eos, max_new_tokens=max_new_tokens)
 
     def trainable(self):
         return {k: v for k, v in self.named_parameters() if v.requires_grad}

@@ -1,0 +1,253 @@
+{
+  "input_sha256": "6fd5a6d0c3929561bb4633be2f17b13d0d6e8b21397f25f12bcd912f35fd7a75",
+  "result_sha256": "db5904b1606fd98b6f1581aa878d42c7b41ab1e4ff54ec3722edfaf28f3a9c04",
+  "manifest_sha256": "c955d9c55bf79542e11b20fa375632ddfa97aec84f908f67497e0beed6c32b09",
+  "arm_audits": {
+    "A": {
+      "verified_predictions": 1200,
+      "verified_updates": 512,
+      "target_joint": 0.3645833333333333,
+      "target_quad": 0,
+      "paired_cases": {
+        "base": {
+          "numeric_flip": {
+            "n": 96,
+            "answer": 0,
+            "joint": 0
+          },
+          "definition_flip": {
+            "n": 96,
+            "answer": 0,
+            "joint": 0
+          },
+          "question_flip": {
+            "n": 96,
+            "answer": 1,
+            "joint": 1
+          }
+        },
+        "unseen_wording": {
+          "numeric_flip": {
+            "n": 96,
+            "answer": 0,
+            "joint": 0
+          },
+          "definition_flip": {
+            "n": 96,
+            "answer": 0,
+            "joint": 0
+          },
+          "question_flip": {
+            "n": 96,
+            "answer": 0,
+            "joint": 0
+          }
+        },
+        "shifted": {
+          "numeric_flip": {
+            "n": 96,
+            "answer": 1,
+            "joint": 1
+          },
+          "definition_flip": {
+            "n": 96,
+            "answer": 1,
+            "joint": 0
+          },
+          "question_flip": {
+            "n": 96,
+            "answer": 0,
+            "joint": 0
+          }
+        }
+      }
+    },
+    "B": {
+      "verified_predictions": 1200,
+      "verified_updates": 512,
+      "target_joint": 0.4739583333333333,
+      "target_quad": 0,
+      "paired_cases": {
+        "base": {
+          "numeric_flip": {
+            "n": 96,
+            "answer": 0,
+            "joint": 0
+          },
+          "definition_flip": {
+            "n": 96,
+            "answer": 1,
+            "joint": 1
+          },
+          "question_flip": {
+            "n": 96,
+            "answer": 1,
+            "joint": 1
+          }
+        },
+        "unseen_wording": {
+          "numeric_flip": {
+            "n": 96,
+            "answer": 0,
+            "joint": 0
+          },
+          "definition_flip": {
+            "n": 96,
+            "answer": 0,
+            "joint": 0
+          },
+          "question_flip": {
+            "n": 96,
+            "answer": 0,
+            "joint": 0
+          }
+        },
+        "shifted": {
+          "numeric_flip": {
+            "n": 96,
+            "answer": 2,
+            "joint": 2
+          },
+          "definition_flip": {
+            "n": 96,
+            "answer": 2,
+            "joint": 2
+          },
+          "question_flip": {
+            "n": 96,
+            "answer": 2,
+            "joint": 2
+          }
+        }
+      }
+    },
+    "B-attention": {
+      "verified_predictions": 1200,
+      "verified_updates": 512,
+      "target_joint": 0.5052083333333334,
+      "target_quad": 0,
+      "paired_cases": {
+        "base": {
+          "numeric_flip": {
+            "n": 96,
+            "answer": 2,
+            "joint": 2
+          },
+          "definition_flip": {
+            "n": 96,
+            "answer": 2,
+            "joint": 2
+          },
+          "question_flip": {
+            "n": 96,
+            "answer": 3,
+            "joint": 3
+          }
+        },
+        "unseen_wording": {
+          "numeric_flip": {
+            "n": 96,
+            "answer": 0,
+            "joint": 0
+          },
+          "definition_flip": {
+            "n": 96,
+            "answer": 0,
+            "joint": 0
+          },
+          "question_flip": {
+            "n": 96,
+            "answer": 7,
+            "joint": 7
+          }
+        },
+        "shifted": {
+          "numeric_flip": {
+            "n": 96,
+            "answer": 7,
+            "joint": 7
+          },
+          "definition_flip": {
+            "n": 96,
+            "answer": 8,
+            "joint": 8
+          },
+          "question_flip": {
+            "n": 96,
+            "answer": 9,
+            "joint": 9
+          }
+        }
+      }
+    }
+  },
+  "paired": {
+    "B_minus_A": {
+      "target_joint": {
+        "groups": 48,
+        "draws": 2000,
+        "delta_b_minus_a": 0.109375,
+        "ci95": [
+          0.0625,
+          0.15625
+        ],
+        "scope": "paired scenario bootstrap conditional on one training seed"
+      },
+      "target_quad": {
+        "groups": 48,
+        "draws": 2000,
+        "delta_b_minus_a": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "scope": "paired scenario bootstrap conditional on one training seed"
+      }
+    },
+    "B-attention_minus_B": {
+      "target_joint": {
+        "groups": 48,
+        "draws": 2000,
+        "delta_b_minus_a": 0.03125,
+        "ci95": [
+          0.005208333333333333,
+          0.0625
+        ],
+        "scope": "paired scenario bootstrap conditional on one training seed"
+      },
+      "target_quad": {
+        "groups": 48,
+        "draws": 2000,
+        "delta_b_minus_a": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "scope": "paired scenario bootstrap conditional on one training seed"
+      }
+    }
+  },
+  "release": "confirmed",
+  "artifact_sha256": {
+    "A/dev.metrics.json": "041840a09270580ded8d0de73b99310f6a1352bfa61f1d3ba7ada87ab8adc999",
+    "A/dev.predictions.jsonl": "0e776fc581d36090cfa14066018442371aa33947206eeaf72d9a26f611d6bd3e",
+    "A/run.json": "99d011393e749fdb411db67c69cfd69197acfd84f2b4292fd064f401c575766b",
+    "A/steps.jsonl": "00b809215b0543aa5b6ac634092877f9090451cd53f91e0c85de7bc34d308f47",
+    "B-attention/dev.metrics.json": "1789212e4da75695460be4fedf1a8016cc7842ea0cd5f18c0949f41b07c8ce7c",
+    "B-attention/dev.predictions.jsonl": "2fd3b849886f9e29b1984f053a3c4830e0bc54fa4d67bae418a831e80b370de2",
+    "B-attention/run.json": "c8c93b224c3eff0fbb29e0ccffb5ec84b75b2e69097ed570f69c464c0c18d0db",
+    "B-attention/steps.jsonl": "5846f6ea8d9a6e34509a88a84bf0241814bd8e4e34be48467d78c7be403b6f6a",
+    "B/dev.metrics.json": "f159cb21d36ba220192f6e95dd93bc915b06207c806561489ffad3e0ecf9cefd",
+    "B/dev.predictions.jsonl": "9013ef16ece95811262f7053ab1f3eb9ce9db1c112ff02226a4e2d14f199d6b0",
+    "B/run.json": "5392c2583e2f248c0d54d9d4de790fee9b27f51acdad8a29253ebc1f28451728",
+    "B/steps.jsonl": "9374b8913d11c5a6e776678c83c281586856057597087babd4205772e62b8552",
+    "controller.json": "cba24547500ff98dd491d48829a9566792f0066e99e9f1f6f3cd051379b50e80",
+    "controller.log": "5cb12d1c59342a11dbd09e173389b12408cb482febbd5b5586f626f27ac4fc71",
+    "decision.json": "6d3daee8026fb05f788dc23a2e207cc3e12f5564c5d611466d8aa91a7e8087d2",
+    "manifest.json": "c955d9c55bf79542e11b20fa375632ddfa97aec84f908f67497e0beed6c32b09",
+    "remote.log": "9629e31a7e5cab6f9d7e343627e0643fe9179b7cc06446985471fdd28ac80032",
+    "result.sha256": "01fa1cbd69a39d9cda943f494a13bfda97c44d0f603755985fa818f36bed416f",
+    "settings.json": "81341c9b28b8b214ce968604c576414c106b2a7ee4e4ba590139e278530c9ad6",
+    "worker.json": "5f2dd165b6b0315245979f1e340297ac3be7b22cb8dd8e41e6cae6ee2ddb0d28"
+  }
+}

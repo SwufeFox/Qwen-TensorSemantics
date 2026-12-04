@@ -1,0 +1,31 @@
+{
+  "stage": "routing",
+  "shared_config": {
+    "base": "Qwen/Qwen3.5-4B",
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "seed": 741,
+    "steps": 512,
+    "batch": 4,
+    "eval_batch": 12,
+    "layers": 4,
+    "lr": 0.00035,
+    "numeric_lr": 0.001,
+    "eval_tokens": 512,
+    "checkpoint_every": 50,
+    "profile": "qwen-evidence",
+    "phase": "pilot",
+    "group_limit": null,
+    "include_query": false,
+    "evidence_coordinates": true,
+    "sampling": "grouped"
+  },
+  "thresholds": {
+    "target_joint_min": 0.55,
+    "target_quad_min": 0.2
+  },
+  "data_manifest_sha256": "c955d9c55bf79542e11b20fa375632ddfa97aec84f908f67497e0beed6c32b09",
+  "gpu": "NVIDIA L4",
+  "cuda": "13.0",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.3.0"
+}

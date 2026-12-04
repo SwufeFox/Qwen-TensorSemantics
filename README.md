@@ -94,6 +94,8 @@ python scripts/colab_controller.py --auth adc --gpu A100 --out runs/colab-pilot
 
 冻结检查点读出、thinking 零样本对照及复现命令见 [Qwen 张量理解瓶颈诊断](docs/qwen_bottlenecks.md)。
 
+下一轮 Matrix 趋势答证与适配范围对照见 [Qwen 趋势答证实验方案](docs/qwen_evidence_experiment.md)。其中的打包步骤可以在本地完成。
+
 ## API＋工具
 
 复制 configs/api.json，设置明确的 HTTPS Chat Completions 兼容 endpoint、model、用量单价、预算和请求上限。以环境变量 TSL_API_KEY 提供已配置凭据。缺一项时记录 not_run。适配器依赖供应商返回逐次 usage，以便据实估计金额。出现计费未知的响应时终止运行。

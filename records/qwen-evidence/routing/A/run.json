@@ -1,0 +1,63 @@
+{
+  "variant": "A",
+  "base": "Qwen/Qwen3.5-4B",
+  "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "device": "cuda",
+  "model_dtype": "bfloat16",
+  "trainable_parameters": 2260992,
+  "extra_numeric": 0,
+  "training_examples": 2048,
+  "initial_step": 0,
+  "config": {
+    "base": "Qwen/Qwen3.5-4B",
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "seed": 741,
+    "steps": 512,
+    "batch": 4,
+    "eval_batch": 12,
+    "layers": 4,
+    "lr": 0.00035,
+    "numeric_lr": 0.001,
+    "eval_tokens": 512,
+    "checkpoint_every": 50,
+    "profile": "qwen-evidence",
+    "phase": "pilot",
+    "group_limit": null,
+    "include_query": false,
+    "evidence_coordinates": true,
+    "sampling": "grouped"
+  },
+  "train_prompt_tokens": [
+    503,
+    558
+  ],
+  "torch": "2.14.1+cu130",
+  "manifest_sha256": "c955d9c55bf79542e11b20fa375632ddfa97aec84f908f67497e0beed6c32b09",
+  "language_adapter": {
+    "targets": {
+      "model.layers.28.mlp.gate_proj": 16,
+      "model.layers.28.mlp.up_proj": 16,
+      "model.layers.28.mlp.down_proj": 16,
+      "model.layers.29.mlp.gate_proj": 16,
+      "model.layers.29.mlp.up_proj": 16,
+      "model.layers.29.mlp.down_proj": 16,
+      "model.layers.30.mlp.gate_proj": 16,
+      "model.layers.30.mlp.up_proj": 16,
+      "model.layers.30.mlp.down_proj": 16,
+      "model.layers.31.mlp.gate_proj": 16,
+      "model.layers.31.mlp.up_proj": 16,
+      "model.layers.31.mlp.down_proj": 16
+    },
+    "trainable_parameters": 2260992,
+    "ffn_budget": 2260992,
+    "alpha_over_rank": 2.0,
+    "attention_lora": false
+  },
+  "step": 512,
+  "train_seconds": 2515.959122618,
+  "eval_split": "dev",
+  "eval_seconds": 719.6461051729998,
+  "total_seconds": 3280.0380679560003,
+  "n_eval": 1200,
+  "peak_allocated_bytes": 11017614336
+}

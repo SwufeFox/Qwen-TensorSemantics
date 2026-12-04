@@ -8,6 +8,8 @@ from pathlib import Path
 import torch
 
 from .dataset import CORE, compact, load_rows
+from .evidence import evaluate_certificate, study_report
+from .evidence_data import PROFILE as EVIDENCE_PROFILE, sample_order
 from .model import BASE, REVISION, Model
 from .scoring import report, score
 from .trend_trace import score_trace
@@ -82,6 +84,7 @@ def run(variant, cfg, data, out, device, source=None, resume=False, eval_split=N
     out.mkdir(parents=True, exist_ok=True)
     manifest_bytes = (Path(data) / "manifest.json").read_bytes()
     manifest_digest = hashlib.sha256(manifest_bytes).hexdigest()
+    evidence_study = cfg["profile"] == EVIDENCE_PROFILE
     if json.loads(manifest_bytes)["profile"] != cfg["profile"]:
         raise ValueError("config and data profiles differ")
     if cfg["steps"] < 1 or cfg["batch"] < 1:
@@ -96,7 +99,10 @@ def run(variant, cfg, data, out, device, source=None, resume=False, eval_split=N
                   trend_trace=cfg.get("trend_trace", False),
                   answer_weight=cfg.get("answer_weight", 1.0),
                   question_last=cfg.get("question_last", False), base=base, revision=revision,
-                  qwen_nf4=cfg.get("qwen_nf4", False))
+                  qwen_nf4=cfg.get("qwen_nf4", False), attention_lora=cfg.get("attention_lora", False),
+                  normalize_numeric=cfg.get("normalize_numeric", False),
+                  match_numeric_norm=cfg.get("match_numeric_norm", False),
+                  evidence_coordinates=cfg.get("evidence_coordinates", False), include_query=cfg.get("include_query", True))
     if language_init is not None:
         run_key["language_init_sha256"] = initialize_language(model, language_init, cfg["layers"])
     score_prediction = score_trace if cfg.get("trend_trace") else score
@@ -132,6 +138,9 @@ def run(variant, cfg, data, out, device, source=None, resume=False, eval_split=N
     if cfg["phase"] != "extension":
         train = [r for r in train if r["family"] in CORE]
     train = first_groups(train, cfg["group_limit"])
+    order = sample_order(train, cfg["seed"], cfg["sampling"]) if evidence_study else None
+    if order is not None and (cfg["batch"] != 4 or cfg["steps"] * cfg["batch"] != len(order)):
+        raise ValueError("the evidence experiment must cover the frozen training rows in one pass with batch size four")
     examples = [model.encode(r, supervised=True) for r in train]
     if not examples:
         raise ValueError("empty training input")
@@ -143,6 +152,10 @@ def run(variant, cfg, data, out, device, source=None, resume=False, eval_split=N
              "training_examples": len(examples), "initial_step": initial_step, "config": cfg,
              "train_prompt_tokens": [min(len(e.ids) for e in examples), max(len(e.ids) for e in examples)],
              "torch": torch.__version__, "manifest_sha256": manifest_digest}
+    if evidence_study:
+        stats["language_adapter"] = model.lm.tensor_semantics_lora
+        if model.numeric is not None:
+            stats["initial_numeric_norm_ratios"] = model.numeric_norm_stats(examples[:8])
     if getattr(model.lm, "is_loaded_in_4bit", False):
         stats["model_quantization"] = "nf4"
     if language_init is not None:
@@ -152,7 +165,9 @@ def run(variant, cfg, data, out, device, source=None, resume=False, eval_split=N
     model.train()
     train_start = time.monotonic()
     for i in range(step + 1, cfg["steps"] + 1):
-        sample = rng.choices(range(len(examples)), k=cfg["batch"])
+        offset = (i - 1) * cfg["batch"]
+        sample = (rng.choices(range(len(examples)), k=cfg["batch"]) if order is None
+                  else order[offset:offset + cfg["batch"]])
         opt.zero_grad(set_to_none=True)
         loss = model.loss([examples[j] for j in sample])
         if not torch.isfinite(loss):
@@ -179,6 +194,8 @@ def run(variant, cfg, data, out, device, source=None, resume=False, eval_split=N
     if step != initial_step:
         save(checkpoint, model, opt, step, rng, run_key)
     stats.update(step=step, train_seconds=time.monotonic() - train_start)
+    if evidence_study and model.numeric is not None:
+        stats["final_numeric_norm_ratios"] = model.numeric_norm_stats(examples[:8])
     dump(status_file, stats)
 
     if eval_split == "none":
@@ -198,11 +215,21 @@ def run(variant, cfg, data, out, device, source=None, resume=False, eval_split=N
     for start in range(0, len(eval_rows), cfg["eval_batch"]):
         batch = eval_rows[start:start + cfg["eval_batch"]]
         now = time.monotonic()
-        texts = model.decode([model.encode(r) for r in batch], cfg["eval_tokens"])
+        prompts = [model.encode(r) for r in batch]
+        if evidence_study:
+            generated = model.decode_with_stats(prompts, cfg["eval_tokens"])
+        else:
+            generated = [{"decoded": text} for text in model.decode(prompts, cfg["eval_tokens"])]
         latency = (time.monotonic() - now) / len(batch)
-        for r, text in zip(batch, texts, strict=True):
+        for r, generation in zip(batch, generated, strict=True):
             p = {k: r[k] for k in ("id", "group", "family", "condition", "region")}
-            p.update(decoded=text, score=score_prediction(r, text), target=r["target"], seconds=latency)
+            p.update(generation, target=r["target"], seconds=latency)
+            if evidence_study:
+                p["panel"] = r["panel"]
+                p.update(evaluate_certificate(r, generation["decoded"], coordinates=cfg["evidence_coordinates"],
+                                              trace=cfg.get("trend_trace", False)))
+            else:
+                p["score"] = score_prediction(r, generation["decoded"])
             preds.append(p)
             append(temporary, p)
         if max_seconds is not None and time.monotonic() - started > max_seconds:
@@ -212,5 +239,5 @@ def run(variant, cfg, data, out, device, source=None, resume=False, eval_split=N
                  total_seconds=time.monotonic() - started, n_eval=len(preds),
                  peak_allocated_bytes=torch.cuda.max_memory_allocated() if device == "cuda" else None)
     dump(status_file, stats)
-    dump(out / f"{eval_split}.metrics.json", report(preds))
+    dump(out / f"{eval_split}.metrics.json", study_report(preds) if evidence_study else report(preds))
     return stats

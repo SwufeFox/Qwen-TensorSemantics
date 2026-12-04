@@ -1,0 +1,871 @@
+Obtaining file:///content/tsl-94f94ef8900e43c6
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Collecting transformers==5.3.0
+  Downloading transformers-5.3.0-py3-none-any.whl.metadata (32 kB)
+Collecting accelerate==1.13.0
+  Downloading accelerate-1.13.0-py3-none-any.whl.metadata (19 kB)
+Collecting peft==0.18.1
+  Downloading peft-0.18.1-py3-none-any.whl.metadata (14 kB)
+Requirement already satisfied: huggingface-hub<2.0,>=1.3.0 in /usr/local/lib/python3.13/dist-packages (from transformers==5.3.0) (1.33.0)
+Requirement already satisfied: numpy>=1.17 in /usr/local/lib/python3.13/dist-packages (from transformers==5.3.0) (2.4.6)
+Requirement already satisfied: packaging>=20.0 in /usr/local/lib/python3.13/dist-packages (from transformers==5.3.0) (26.4)
+Requirement already satisfied: pyyaml>=5.1 in /usr/local/lib/python3.13/dist-packages (from transformers==5.3.0) (6.0.4)
+Requirement already satisfied: regex!=2019.12.17 in /usr/local/lib/python3.13/dist-packages (from transformers==5.3.0) (2025.11.3)
+Collecting tokenizers<=0.23.0,>=0.22.0 (from transformers==5.3.0)
+  Downloading tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (7.3 kB)
+Requirement already satisfied: typer in /usr/local/lib/python3.13/dist-packages (from transformers==5.3.0) (0.29.2)
+Requirement already satisfied: safetensors>=0.4.3 in /usr/local/lib/python3.13/dist-packages (from transformers==5.3.0) (0.8.0)
+Requirement already satisfied: tqdm>=4.27 in /usr/local/lib/python3.13/dist-packages (from transformers==5.3.0) (4.67.3)
+Requirement already satisfied: psutil in /usr/local/lib/python3.13/dist-packages (from accelerate==1.13.0) (5.9.5)
+Requirement already satisfied: torch>=2.0.0 in /usr/local/lib/python3.13/dist-packages (from accelerate==1.13.0) (2.14.1+cu130)
+Requirement already satisfied: click<9.0.0,>=8.4.2 in /usr/local/lib/python3.13/dist-packages (from huggingface-hub<2.0,>=1.3.0->transformers==5.3.0) (8.5.1)
+Requirement already satisfied: filelock>=3.10.0 in /usr/local/lib/python3.13/dist-packages (from huggingface-hub<2.0,>=1.3.0->transformers==5.3.0) (4.3.1)
+Requirement already satisfied: fsspec>=2023.5.0 in /usr/local/lib/python3.13/dist-packages (from huggingface-hub<2.0,>=1.3.0->transformers==5.3.0) (2025.12.0)
+Requirement already satisfied: hf-xet<2.0.0,>=1.6.0 in /usr/local/lib/python3.13/dist-packages (from huggingface-hub<2.0,>=1.3.0->transformers==5.3.0) (1.8.0)
+Requirement already satisfied: httpx<1,>=0.23.0 in /usr/local/lib/python3.13/dist-packages (from huggingface-hub<2.0,>=1.3.0->transformers==5.3.0) (0.28.1)
+Requirement already satisfied: typing-extensions>=4.1.0 in /usr/local/lib/python3.13/dist-packages (from huggingface-hub<2.0,>=1.3.0->transformers==5.3.0) (4.16.0)
+Requirement already satisfied: anyio in /usr/local/lib/python3.13/dist-packages (from httpx<1,>=0.23.0->huggingface-hub<2.0,>=1.3.0->transformers==5.3.0) (4.16.0)
+Requirement already satisfied: certifi in /usr/local/lib/python3.13/dist-packages (from httpx<1,>=0.23.0->huggingface-hub<2.0,>=1.3.0->transformers==5.3.0) (2026.11.20)
+Requirement already satisfied: httpcore==1.* in /usr/local/lib/python3.13/dist-packages (from httpx<1,>=0.23.0->huggingface-hub<2.0,>=1.3.0->transformers==5.3.0) (1.0.9)
+Requirement already satisfied: idna in /usr/local/lib/python3.13/dist-packages (from httpx<1,>=0.23.0->huggingface-hub<2.0,>=1.3.0->transformers==5.3.0) (3.20)
+Requirement already satisfied: h11>=0.16 in /usr/local/lib/python3.13/dist-packages (from httpcore==1.*->httpx<1,>=0.23.0->huggingface-hub<2.0,>=1.3.0->transformers==5.3.0) (0.16.0)
+Requirement already satisfied: setuptools>=77.0.3 in /usr/local/lib/python3.13/dist-packages (from torch>=2.0.0->accelerate==1.13.0) (80.10.2)
+Requirement already satisfied: sympy>=1.13.3 in /usr/local/lib/python3.13/dist-packages (from torch>=2.0.0->accelerate==1.13.0) (1.14.0)
+Requirement already satisfied: networkx>=2.5.1 in /usr/local/lib/python3.13/dist-packages (from torch>=2.0.0->accelerate==1.13.0) (3.7)
+Requirement already satisfied: jinja2 in /usr/local/lib/python3.13/dist-packages (from torch>=2.0.0->accelerate==1.13.0) (3.1.6)
+Requirement already satisfied: cuda-toolkit==13.0.3 in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch>=2.0.0->accelerate==1.13.0) (13.0.3.0)
+Requirement already satisfied: cuda-bindings<14,>=13.0.3 in /usr/local/lib/python3.13/dist-packages (from torch>=2.0.0->accelerate==1.13.0) (13.0.3)
+Requirement already satisfied: nvidia-cudnn-cu13==9.24.0.43 in /usr/local/lib/python3.13/dist-packages (from torch>=2.0.0->accelerate==1.13.0) (9.24.0.43)
+Requirement already satisfied: nvidia-cusparselt-cu13==0.8.1 in /usr/local/lib/python3.13/dist-packages (from torch>=2.0.0->accelerate==1.13.0) (0.8.1)
+Requirement already satisfied: nvidia-nccl-cu13==2.30.7 in /usr/local/lib/python3.13/dist-packages (from torch>=2.0.0->accelerate==1.13.0) (2.30.7)
+Requirement already satisfied: nvidia-nvshmem-cu13==3.4.5 in /usr/local/lib/python3.13/dist-packages (from torch>=2.0.0->accelerate==1.13.0) (3.4.5)
+Requirement already satisfied: triton~=3.8.0 in /usr/local/lib/python3.13/dist-packages (from torch>=2.0.0->accelerate==1.13.0) (3.8.0)
+Requirement already satisfied: nvidia-cublas==13.1.1.3.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch>=2.0.0->accelerate==1.13.0) (13.1.1.3)
+Requirement already satisfied: nvidia-cuda-nvrtc==13.0.88.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch>=2.0.0->accelerate==1.13.0) (13.0.88)
+Requirement already satisfied: nvidia-cuda-runtime==13.0.96.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch>=2.0.0->accelerate==1.13.0) (13.0.96)
+Requirement already satisfied: nvidia-cufft==12.0.0.61.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch>=2.0.0->accelerate==1.13.0) (12.0.0.61)
+Requirement already satisfied: nvidia-nvjitlink<14,>=13.0.88 in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch>=2.0.0->accelerate==1.13.0) (13.5.37)
+Requirement already satisfied: nvidia-cufile==1.15.1.6.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch>=2.0.0->accelerate==1.13.0) (1.15.1.6)
+Requirement already satisfied: nvidia-cuda-cupti==13.0.85.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch>=2.0.0->accelerate==1.13.0) (13.0.85)
+Requirement already satisfied: nvidia-curand==10.4.0.35.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch>=2.0.0->accelerate==1.13.0) (10.4.0.35)
+Requirement already satisfied: nvidia-cusolver==12.0.4.66.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch>=2.0.0->accelerate==1.13.0) (12.0.4.66)
+Requirement already satisfied: nvidia-cusparse==12.6.3.3.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch>=2.0.0->accelerate==1.13.0) (12.6.3.3)
+Requirement already satisfied: nvidia-nvtx==13.0.85.* in /usr/local/lib/python3.13/dist-packages (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.3; platform_system == "Linux"->torch>=2.0.0->accelerate==1.13.0) (13.0.85)
+Requirement already satisfied: cuda-pathfinder~=1.1 in /usr/local/lib/python3.13/dist-packages (from cuda-bindings<14,>=13.0.3->torch>=2.0.0->accelerate==1.13.0) (1.9.1)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /usr/local/lib/python3.13/dist-packages (from sympy>=1.13.3->torch>=2.0.0->accelerate==1.13.0) (1.3.0)
+Requirement already satisfied: MarkupSafe>=2.0 in /usr/local/lib/python3.13/dist-packages (from jinja2->torch>=2.0.0->accelerate==1.13.0) (3.0.4)
+Requirement already satisfied: pydantic>=2.5.3 in /usr/local/lib/python3.13/dist-packages (from typer->transformers==5.3.0) (2.14.4)
+Requirement already satisfied: shellingham>=1.3.0 in /usr/local/lib/python3.13/dist-packages (from typer->transformers==5.3.0) (1.5.4)
+Requirement already satisfied: rich>=13.8.0 in /usr/local/lib/python3.13/dist-packages (from typer->transformers==5.3.0) (13.9.4)
+Requirement already satisfied: annotated-doc>=0.0.2 in /usr/local/lib/python3.13/dist-packages (from typer->transformers==5.3.0) (0.0.7)
+Requirement already satisfied: annotated-types>=0.6.0 in /usr/local/lib/python3.13/dist-packages (from pydantic>=2.5.3->typer->transformers==5.3.0) (0.8.0)
+Requirement already satisfied: pydantic-core==2.50.5 in /usr/local/lib/python3.13/dist-packages (from pydantic>=2.5.3->typer->transformers==5.3.0) (2.50.5)
+Requirement already satisfied: typing-inspection>=0.4.4 in /usr/local/lib/python3.13/dist-packages (from pydantic>=2.5.3->typer->transformers==5.3.0) (0.4.5)
+Requirement already satisfied: markdown-it-py>=2.2.0 in /usr/local/lib/python3.13/dist-packages (from rich>=13.8.0->typer->transformers==5.3.0) (4.3.0)
+Requirement already satisfied: pygments<3.0.0,>=2.13.0 in /usr/local/lib/python3.13/dist-packages (from rich>=13.8.0->typer->transformers==5.3.0) (2.21.0)
+Requirement already satisfied: mdurl~=0.1 in /usr/local/lib/python3.13/dist-packages (from markdown-it-py>=2.2.0->rich>=13.8.0->typer->transformers==5.3.0) (0.1.2)
+Downloading transformers-5.3.0-py3-none-any.whl (10.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.7/10.7 MB 111.9 MB/s  0:00:00
+Downloading accelerate-1.13.0-py3-none-any.whl (383 kB)
+Downloading peft-0.18.1-py3-none-any.whl (556 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 557.0/557.0 kB 29.9 MB/s  0:00:00
+Downloading tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.3/3.3 MB 122.8 MB/s  0:00:00
+Building wheels for collected packages: tensor-semantics
+  Building editable for tensor-semantics (pyproject.toml): started
+  Building editable for tensor-semantics (pyproject.toml): finished with status 'done'
+  Created wheel for tensor-semantics: filename=tensor_semantics-0.1.0-0.editable-py3-none-any.whl size=3244 sha256=128a44edee077fc15e1a5f6e6130dd0e82267a9b11c076c5d002810f756147a5
+  Stored in directory: /tmp/pip-ephem-wheel-cache-7n4vqtxo/wheels/4c/5f/fb/111113879fef728c140c9fecc97112e6c8f5f608821e502e6e
+Successfully built tensor-semantics
+Installing collected packages: tensor-semantics, tokenizers, transformers, accelerate, peft
+  Attempting uninstall: tokenizers
+    Found existing installation: tokenizers 0.23.3
+    Not uninstalling tokenizers at /usr/local/lib/python3.13/dist-packages, outside environment /content/tsl-94f94ef8900e43c6/.venv
+    Can't uninstall 'tokenizers'. No files were found to uninstall.
+  Attempting uninstall: transformers
+    Found existing installation: transformers 5.24.0
+    Not uninstalling transformers at /usr/local/lib/python3.13/dist-packages, outside environment /content/tsl-94f94ef8900e43c6/.venv
+    Can't uninstall 'transformers'. No files were found to uninstall.
+  Attempting uninstall: accelerate
+    Found existing installation: accelerate 1.16.0
+    Not uninstalling accelerate at /usr/local/lib/python3.13/dist-packages, outside environment /content/tsl-94f94ef8900e43c6/.venv
+    Can't uninstall 'accelerate'. No files were found to uninstall.
+  Attempting uninstall: peft
+    Found existing installation: peft 0.22.0
+    Not uninstalling peft at /usr/local/lib/python3.13/dist-packages, outside environment /content/tsl-94f94ef8900e43c6/.venv
+    Can't uninstall 'peft'. No files were found to uninstall.
+
+Successfully installed accelerate-1.13.0 peft-0.18.1 tensor-semantics-0.1.0 tokenizers-0.22.2 transformers-5.3.0
+absl-py==2.0.0
+accelerate==1.13.0
+access==1.1.10.post3
+affine==3.0.1
+aiofiles==25.1.0
+aiohappyeyeballs==2.7.1
+aiohttp==3.14.5
+aiosignal==1.4.0
+aiosqlite==0.22.1
+alabaster==1.0.0
+albucore==0.0.24
+albumentations==2.0.8
+ale-py==0.12.1
+altair==6.3.0
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anyio==4.16.0
+anywidget==0.9.21
+apsw==3.54.1.0
+argon2-cffi==25.1.0
+argon2-cffi-bindings==26.2.0
+array_record==0.9.0
+arrow==1.4.0
+arviz==0.22.0
+astropy==7.2.4
+astropy-iers-data==0.2026.11.23.0.35.53
+astunparse==1.6.3
+atpublic==5.1
+attrs==26.1.0
+audioop-lts==0.2.2
+audioread==3.1.0
+Authlib==1.9.10
+autograd==1.9.1
+babel==2.18.0
+backcall==0.2.0
+beartype==0.23.1
+beautifulsoup4==4.13.5
+betterproto==2.0.0b7
+bigframes==2.52.0
+bigquery-magics==0.14.0
+bleach==6.4.0
+blinker==1.9.0
+blis==1.3.4
+blobfile==3.3.0
+blosc2==4.16.1
+bokeh==3.8.2
+Bottleneck==1.4.2
+bqplot==0.12.47
+branca==0.8.2
+brotli==1.2.1
+CacheControl==0.15.0
+cachetools==6.2.6
+catalogue==2.0.10
+certifi==2026.11.20
+cffi==2.1.1
+chardet==5.2.0
+charset-normalizer==3.4.9
+clarabel==0.11.1
+click==8.5.1
+cligj==0.7.2
+cloudpathlib==0.26.0
+cloudpickle==3.1.3
+cmake==3.31.10
+cmdstanpy==1.3.2
+colorcet==3.2.1
+colorlover==0.3.0
+community==1.0.0b1
+confection==1.3.4
+cons==0.4.7
+contourpy==1.4.0
+cpsat-logutils==1.0.0
+cramjam==2.14.0
+cryptography==50.0.2
+cucim-cu13==26.6.0
+cuda-bindings==13.0.3
+cuda-core==0.7.0
+cuda-pathfinder==1.9.1
+cuda-python==13.0.3
+cuda-toolkit==13.0.3.0
+cudf-cu13==26.6.0
+cudf-polars-cu13==26.6.0
+cufflinks==0.17.3
+cuml-cu13==26.6.0
+cupy-cuda13x==14.0.1
+curl_cffi==0.17.0
+cuvs-cu13==26.6.0
+cvxopt==1.3.2
+cvxpy==1.6.7
+cycler==0.12.1
+cyipopt==1.5.0
+cymem==2.0.16
+Cython==3.0.12
+dask==2026.1.1
+dask-cuda==26.6.0
+dask-cudf-cu13==26.6.0
+dataproc-spark-connect==1.1.0
+datasets==4.8.5
+db-dtypes==1.9.0
+dbus-python==1.3.2
+debugpy==1.8.15
+decorator==4.4.2
+defusedxml==0.7.1
+deprecation==2.1.0
+diffusers==0.43.0
+dill==0.4.1
+distributed==2026.1.1
+distributed-ucxx-cu13==0.50.1
+distro==1.9.0
+dlib==20.0.1
+dm-tree==0.1.10
+docstring_parser==0.18.0
+docutils==0.21.2
+dopamine_rl==4.1.2
+duckdb==1.3.2
+earthengine-api==1.7.39
+easydict==1.14
+editdistance==0.8.1
+eerepr==0.1.4
+einops==0.8.2
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl#sha256=1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85
+entrypoints==0.4.2
+esda==2.9.0
+et_xmlfile==2.0.0
+etils==1.15.0
+etuples==0.3.10
+Farama-Notifications==0.0.6
+fastai==2.8.12
+fastapi==0.141.1
+fastcore==2.2.46
+fastdownload==0.0.8
+fastjsonschema==2.22.3
+fastprogress==1.1.6
+fasttransform==0.0.5
+filelock==4.3.1
+firebase-admin==6.9.0
+Flask==3.1.3
+flatbuffers==25.12.19
+flax==0.11.2
+folium==0.20.0
+fonttools==4.68.0
+formulaic==1.2.2
+fqdn==1.6.0
+frozendict==2.5.1
+frozenlist==1.8.0
+fsspec==2025.12.0
+future==1.0.0
+gast==0.7.0
+gcsfs==2025.12.0
+GDAL==3.8.4
+gdown==5.2.2
+geemap==0.39.0
+geocoder==1.38.1
+geographiclib==2.1
+geopandas==1.2.0
+geopy==2.4.1
+giddy==2.3.9
+gin-config==0.5.0
+glob2==0.7
+google==3.0.0
+google-adk==2.7.1
+google-api-core==2.30.3
+google-api-python-client==2.202.0
+google-auth==2.49.0
+google-auth-httplib2==0.4.4
+google-auth-oauthlib==1.5.0
+google-cloud-bigquery==3.47.0
+google-cloud-bigquery-connection==1.23.0
+google-cloud-bigquery-storage==2.43.0
+google-cloud-core==2.8.0
+google-cloud-dataproc==5.32.0
+google-cloud-datastore==2.27.1
+google-cloud-firestore==2.34.1
+google-cloud-functions==1.25.0
+google-cloud-language==2.22.0
+google-cloud-monitoring==2.32.0
+google-cloud-resource-manager==1.19.0
+google-cloud-spanner==3.72.1
+google-cloud-storage==3.17.2
+google-cloud-storage-control==1.17.0
+google-cloud-translate==3.28.0
+google-colab @ file:///colabtools/dist/google_colab-1.0.0.tar.gz
+google-crc32c==1.9.0
+google-genai==2.12.1
+google-pasta==0.2.0
+google-resumable-media==2.11.0
+googleapis-common-protos==1.76.0
+googledrivedownloader==1.1.0
+gradio==6.32.0
+gradio_client==2.7.2
+grain==0.2.19
+graphviz==0.21
+groovy==0.1.2
+grpc-google-iam-v1==0.14.6
+grpc-interceptor==0.15.4
+grpcio==1.85.3
+grpcio-status==1.85.3
+grpclib==0.4.9
+gspread==6.2.1
+gspread-dataframe==4.0.0
+gym==0.25.2
+gym-notices==0.1.0
+gymnasium==1.4.0
+h11==0.16.0
+h2==4.4.1
+h5netcdf==1.8.3
+h5py==3.14.0
+hdbscan==0.8.44
+hf-gradio==0.4.1
+hf-xet==1.8.0
+highspy==1.16.0
+holidays==0.109
+holoviews==1.23.2
+hpack==4.2.0
+html5lib==1.1
+httpcore==1.0.9
+httpcore2==2.16.2
+httpimport==1.4.1
+httplib2==0.32.1
+httptools==0.9.0
+httpx==0.28.1
+httpx2==2.16.2
+huggingface_hub==1.33.0
+humanize==4.17.0
+hyperframe==6.1.0
+hyperopt==0.3.0
+ibis-framework==9.5.0
+idna==3.20
+ImageIO==2.38.2
+imageio-ffmpeg==0.8.1
+imagesize==2.0.1
+imbalanced-learn==0.14.2
+immutabledict==4.3.1
+importlib_metadata==10.2.0
+imutils==0.5.4
+inequality==1.1.2
+inflect==7.6.0
+iniconfig==2.3.1
+intel-cmplr-lib-ur==2025.3.3
+intel-openmp==2025.3.3
+interface_meta==2.0.1
+ipyevents==2.0.4
+ipyfilechooser==0.6.0
+ipykernel==6.17.1
+ipyleaflet==0.20.0
+ipyparallel==8.8.0
+ipython==7.34.0
+ipython-genutils==0.2.0
+ipython-sql==0.5.0
+ipywidgets==7.7.1
+isoduration==20.11.0
+itsdangerous==2.2.0
+jaraco.classes==3.4.0
+jaraco.context==6.1.2
+jaraco.functools==4.6.0
+jax==0.11.1
+jax-cuda13-pjrt==0.11.1
+jax-cuda13-plugin==0.11.1
+jaxlib==0.11.1
+jeepney==0.9.0
+jieba==0.42.1
+Jinja2==3.1.6
+jiter==0.19.0
+joblib==1.6.0
+joserfc==1.8.0
+jsonpatch==1.48
+jsonpickle==4.1.4
+jsonpointer==3.12
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+jupyter-console==6.6.3
+jupyter-events==0.12.1
+jupyter-leaflet==0.20.0
+jupyter_client==7.4.9
+jupyter_core==5.9.1
+jupyter_kernel_gateway @ git+https://github.com/googlecolab/kernel_gateway@b134e9945df25c2dcb98ade9129399be10788671
+jupyter_server==2.20.0
+jupyter_server_terminals==0.5.4
+jupyterlab_pygments==0.3.0
+jupyterlab_widgets==3.0.17
+jupytext==1.19.7
+kaggle==2.0.2
+kagglehub==1.0.3
+kagglesdk==0.1.38
+keras==3.13.2
+keras-hub==0.26.0
+keras-nlp==0.26.0
+keyring==25.7.0
+keyrings.google-artifactregistry-auth==1.1.2
+kiwisolver==1.5.1
+langchain==1.5.2
+langchain-core==1.8.4
+langchain-protocol==0.0.22
+langgraph==1.2.24
+langgraph-checkpoint==4.3.2
+langgraph-prebuilt==1.1.3
+langgraph-sdk==0.4.14
+langsmith==0.16.1
+lark==1.3.1
+launchpadlib==1.11.0
+lazr.restfulclient==0.14.6
+lazr.uri==1.0.6
+lazy-importer==0.1.0
+lazy-loader==0.6
+libclang==18.1.1
+libcudf-cu13==26.6.0
+libcugraph-cu13==26.6.0
+libcuml-cu13==26.6.0
+libcuvs-cu13==26.6.0
+libkvikio-cu13==26.6.0
+libnvforest-cu13==26.6.0
+libpysal==4.14.1
+libraft-cu13==26.6.0
+librapidsmpf-cu13==26.6.0
+librmm-cu13==26.6.0
+librosa==0.11.0
+libucx-cu13==1.20.1
+libucxx-cu13==0.50.0
+lightgbm==4.6.0
+linkify-it-py==2.2.0
+llvmlite==0.46.0
+locket==1.0.0
+logical-unification==0.4.7
+lxml==6.1.3
+lz4==4.4.5
+Mako==1.3.2.dev0
+mapclassify==2.10.0
+Markdown==3.11.3
+markdown-it-py==4.3.0
+MarkupSafe==3.0.4
+matplotlib==3.10.0
+matplotlib-inline==0.2.2
+matplotlib-venn==1.1.2
+mdit-py-plugins==0.7.0
+mdurl==0.1.2
+mgwr==2.2.1
+miniKanren==1.0.5
+missingno==0.5.2
+mistune==3.4.0
+mizani==0.13.5
+mkl==2025.3.1
+ml_dtypes==0.7.0
+mlxtend==0.23.4
+mmh3==5.3.1
+momepy==0.11.0
+more-itertools==10.8.0
+moviepy==1.0.3
+mpmath==1.3.0
+msgpack==1.2.4
+multidict==7.2.1
+multipledispatch==1.0.0
+multiprocess==0.70.19
+multitasking==0.0.13
+murmurhash==1.0.16
+music21==9.9.2
+namex==0.1.0
+narwhals==2.29.0
+natsort==8.4.0
+nbclassic==1.3.3
+nbclient==0.10.4
+nbconvert==7.17.2
+nbformat==5.11.1
+ndindex==1.10.1
+nest-asyncio==1.6.0
+networkx==3.7
+nh3==0.3.8
+nibabel==5.5.0
+nltk==3.9.1
+notebook==6.5.7
+notebook_shim==0.2.4
+numba==0.64.0
+numba-cuda==0.28.2
+numexpr==2.14.2
+numpy==2.4.6
+nvforest-cu13==26.6.0
+nvidia-cublas==13.1.1.3
+nvidia-cublas-cu12==12.9.3.13
+nvidia-cuda-cccl==13.0.85
+nvidia-cuda-crt==13.0.88
+nvidia-cuda-cupti==13.0.85
+nvidia-cuda-cupti-cu12==12.9.79
+nvidia-cuda-nvcc==13.0.88
+nvidia-cuda-nvcc-cu12==12.9.86
+nvidia-cuda-nvrtc==13.0.88
+nvidia-cuda-nvrtc-cu12==12.9.86
+nvidia-cuda-runtime==13.0.96
+nvidia-cuda-runtime-cu12==12.9.79
+nvidia-cudnn-cu12==9.28.1.4
+nvidia-cudnn-cu13==9.24.0.43
+nvidia-cufft==12.0.0.61
+nvidia-cufft-cu12==11.4.1.4
+nvidia-cufile==1.15.1.6
+nvidia-curand==10.4.0.35
+nvidia-curand-cu12==10.3.10.19
+nvidia-cusolver==12.0.4.66
+nvidia-cusolver-cu12==11.7.5.82
+nvidia-cusparse==12.6.3.3
+nvidia-cusparse-cu12==12.5.10.65
+nvidia-cusparselt-cu13==0.8.1
+nvidia-libnvcomp-cu13==5.2.0.13
+nvidia-ml-py==13.615.71
+nvidia-nccl-cu12==2.32.7
+nvidia-nccl-cu13==2.30.7
+nvidia-nvimgcodec-cu13==0.8.0.22
+nvidia-nvjitlink==13.5.37
+nvidia-nvjitlink-cu12==12.9.86
+nvidia-nvshmem-cu13==3.4.5
+nvidia-nvtx==13.0.85
+nvidia-nvvm==13.0.88
+nvtx==0.2.17
+nx-cugraph-cu13==26.6.0
+oauth2client==4.1.3
+oauthlib==3.3.1
+omegaconf==2.4.0
+onemkl-license==2025.3.1
+openai==2.54.0
+opencv-contrib-python==4.14.0.94
+opencv-python==5.1.0.95
+opencv-python-headless==5.1.0.95
+openpyxl==3.1.5
+opentelemetry-api==1.42.1
+opentelemetry-resourcedetector-gcp==1.14.0
+opentelemetry-sdk==1.42.1
+opentelemetry-semantic-conventions==0.63b1
+opt_einsum==3.4.0
+optax==0.2.9
+optree==0.20.0
+orbax-checkpoint==0.12.8
+orjson==3.13.0
+orloge==1.0.0
+ormsgpack==1.13.1
+osqp==1.1.3
+packaging==26.4
+pandas==2.2.3
+pandas-datareader==0.11.1
+pandas-gbq==0.30.0
+pandas-stubs==2.2.3.250527
+pandocfilters==1.5.1
+panel==1.9.5
+panel-material-ui==0.16.7
+param==2.4.2
+parso==0.8.7
+parsy==2.2
+partd==1.4.2
+patsy==1.0.3
+peewee==4.5.3
+peft==0.18.1
+pexpect==4.9.0
+pickleshare==0.7.5
+pillow==11.3.0
+platformdirs==4.14.8
+plotly==5.24.1
+plotnine==0.14.5
+pluggy==1.7.0
+plum-dispatch==2.9.0
+pointpats==2.5.5
+polars==1.35.2
+polars-runtime-32==1.35.2
+pooch==1.9.0
+portpicker==1.6.0
+preshed==3.0.15
+prettytable==3.19.0
+proglog==0.1.12
+progressbar2==4.5.0
+prometheus_client==0.26.0
+promise==2.3
+prompt_toolkit==3.0.53
+propcache==0.5.4
+prophet==1.5.0
+proto-plus==1.29.0
+protobuf==6.33.6
+psutil==5.9.5
+psycopg2==2.9.13
+psygnal==0.17.0
+ptyprocess==0.7.0
+PuLP==4.3.1
+py-cpuinfo==9.0.0
+py4j==0.10.9.9
+pyarrow==23.0.1
+pyasn1==0.6.5
+pyasn1_modules==0.4.2
+pycairo==1.29.2
+pycocotools==2.0.11
+pycparser==3.12
+pycryptodomex==3.24.2
+pydantic==2.14.4
+pydantic_core==2.50.5
+pydata-google-auth==1.9.1
+pydot==4.0.1
+pydotplus==2.0.2
+PyDrive2==1.21.1
+pydub==0.25.1
+pyerfa==2.0.1.5
+pygame==2.6.1
+pygit2==1.21.0
+Pygments==2.21.0
+PyGObject==3.48.2
+PyJWT==2.15.1
+pylibcudf-cu13==26.6.0
+pylibcugraph-cu13==26.6.0
+pylibraft-cu13==26.6.0
+pymc==5.28.5
+pynndescent==0.7.0
+pyogrio==0.13.0
+pyomo==6.11.0
+PyOpenGL==3.1.10
+pyOpenSSL==26.4.0
+pyparsing==3.3.3
+pyperclip==1.11.0
+pyproj==3.8.0
+pysal==25.7
+pyshp==3.1.9
+PySocks==1.7.1
+pyspark==4.0.5
+pytensor==2.38.3
+pytest==8.4.2
+python-apt==0.0.0
+python-box==8.0.1
+python-dateutil==2.9.0.post0
+python-dotenv==1.2.4
+python-fasthtml==0.14.30
+python-json-logger==4.2.0
+python-louvain==0.16
+python-multipart==0.0.34
+python-slugify==9.2.0
+python-snappy==0.7.3
+python-utils==4.2.2
+pytz==2025.2
+pyviz_comms==3.0.6
+PyWavelets==1.10.0
+PyYAML==6.0.4
+pyzmq==27.0.2
+quantecon==0.13.1
+raft-dask-cu13==26.6.0
+rapids-dask-dependency==26.6.0
+rapids-logger==0.2.3
+rapidsmpf-cu13==26.6.0
+rasterio==1.5.2
+rasterstats==0.21.0
+ratelim==0.1.6
+referencing==0.37.0
+regex==2025.11.3
+requests==2.32.4
+requests-oauthlib==2.0.0
+requests-toolbelt==1.0.0
+requirements-parser==0.9.0
+rfc3339-validator==0.1.4
+rfc3986-validator==0.1.1
+rfc3987-syntax==1.1.0
+rich==13.9.4
+rmm-cu13==26.6.0
+roman-numerals==4.1.0
+roman-numerals-py==4.1.0
+rpds-py==2026.9.1
+rpy2==3.5.17
+rsa==4.9.1
+rtree==1.4.1
+safehttpx==0.1.7
+safetensors==0.8.0
+scikit-image==0.25.2
+scikit-learn==1.6.1
+scipy==1.16.3
+scooby==0.12.1
+scs==3.3.2
+seaborn==0.13.2
+SecretStorage==3.5.0
+segregation==2.5.4
+semantic-version==2.10.0
+Send2Trash==2.2.0
+sentence-transformers==5.7.0
+sentencepiece==0.2.3
+sentry-sdk==3.0.0
+setuptools==80.10.2
+shap==0.54.1
+shapely==2.2.0
+shellingham==1.5.4
+simple-parsing==0.1.9
+simplejson==4.3.0
+simsimd==6.5.16
+six==1.17.0
+sklearn-compat==0.1.6
+sklearn-pandas==2.2.0
+slicer==0.0.8
+smart_open==10.0.0
+sniffio==1.3.1
+snowballstemmer==3.1.1
+sortedcontainers==2.4.0
+soundfile==0.14.0
+soupsieve==4.1.3
+soxr==1.1.0
+spacy==3.8.18
+spacy-legacy==3.0.12
+spacy-loggers==1.0.5
+spaghetti==1.7.6
+spanner-graph-notebook==1.1.11
+spglm==1.1.0
+Sphinx==8.2.3
+sphinxcontrib-applehelp==2.0.0
+sphinxcontrib-devhelp==2.0.0
+sphinxcontrib-htmlhelp==2.1.0
+sphinxcontrib-jsmath==2.0.0
+sphinxcontrib-qthelp==2.0.0
+sphinxcontrib-serializinghtml==2.0.0
+spint==1.1.0
+splot==1.1.7
+spopt==0.7.0
+spreg==1.9.0
+SQLAlchemy==2.1.9
+sqlglot==25.20.2
+sqlparse==0.6.1
+srsly==2.5.6
+standard-aifc==3.13.0
+standard-chunk==3.13.0
+standard-sunau==3.13.0
+stanio==0.5.1
+starlette==1.10.0
+statsmodels==0.15.0
+stringzilla==5.3.2
+stumpy==1.14.1
+sympy==1.14.0
+tables==3.10.2
+tabulate==0.9.0
+tbb==2022.3.1
+tblib==3.2.2
+tcmlib==1.6.0
+tenacity==9.1.4
+tensorboard==2.21.0
+tensorboard-data-server==0.7.2
+tensorflow==2.21.0
+tensorflow-datasets==4.9.10
+tensorflow-hub==0.16.1
+tensorflow-metadata==1.21.0
+tensorflow-probability==0.25.0
+tensorflow-text==2.21.1
+tensorstore==0.1.86
+termcolor==3.3.0
+terminado==0.18.1
+text-unidecode==1.3
+textblob==0.19.0
+tf-slim==1.1.0
+tf_keras==2.21.0
+thinc==8.3.14
+threadpoolctl==3.8.0
+tifffile==2026.11.16
+tiktoken==0.14.0
+timm==1.0.31
+tinycss2==1.5.1
+tobler==0.14.1
+tokenizers==0.22.2
+toml==0.10.2
+tomlkit==0.14.0
+toolz==0.12.1
+torch==2.14.1+cu130
+torchao==0.10.0
+torchaudio==2.11.0+cu130
+torchcodec==0.17.0+cu130
+torchdata==0.11.0
+torchsummary==1.5.1
+torchtune==0.6.1
+torchvision==0.29.1+cu130
+tornado==6.6
+tqdm==4.67.3
+traitlets==5.7.1
+traittypes==0.2.3
+transformers==5.3.0
+treelite==4.8.1
+treescope==0.1.11
+triton==3.8.0
+truststore==0.10.5
+tsfresh==0.21.2
+tweepy==4.17.0
+typeguard==4.6.1
+typer==0.29.2
+types-pytz==2026.6.0.20261122
+types-setuptools==84.0.0.20261006
+typing-inspection==0.4.5
+typing_extensions==4.16.0
+tzdata==2026.6
+tzlocal==5.4.5
+ucxx-cu13==0.50.0
+umap-learn==0.5.12
+umf==1.0.3
+uri-template==1.3.0
+uritemplate==4.2.0
+urllib3==2.5.0
+uuid_utils==0.19.0
+uvicorn==0.54.0
+uvloop==0.23.0
+vega-datasets==0.9.0
+wadllib==1.3.6
+wandb==0.28.1
+wasabi==1.1.3
+watchdog==6.0.0
+watchfiles==1.3.0
+wcwidth==0.9.5
+weasel==1.0.1
+webcolors==25.10.0
+webencodings==0.6.1
+websocket-client==1.9.2
+websockets==15.0.1
+Werkzeug==3.1.9
+wheel==0.48.0
+widgetsnbextension==3.6.10
+wordcloud==1.9.6
+wrapt==2.5.2
+xarray==2025.12.0
+xarray-einstats==0.11.0
+xee==0.1.2
+xgboost==3.4.1
+xlrd==2.0.2
+xxhash==4.1.0
+xyzservices==2026.9.1
+yarl==1.25.1
+ydf==0.15.0
+ydf_tf==2.21.0
+yellowbrick==1.5
+yfinance==0.2.66
+zict==3.0.0
+zipp==4.1.2
+zstandard==0.25.0
+Qwen evidence routing/A started
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:28<00:28, 28.31s/it]Fetching 2 files: 100%|██████████| 2/2 [00:28<00:00, 14.15s/it]
+The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<01:53,  3.76it/s]Loading weights:   6%|▋         | 27/426 [00:00<00:04, 87.82it/s]Loading weights:  12%|█▏        | 51/426 [00:00<00:02, 136.26it/s]Loading weights:  19%|█▊        | 79/426 [00:00<00:01, 178.61it/s]Loading weights:  24%|██▎       | 101/426 [00:00<00:01, 181.12it/s]Loading weights:  31%|███       | 132/426 [00:00<00:01, 211.88it/s]Loading weights:  36%|███▋      | 155/426 [00:00<00:01, 205.85it/s]Loading weights:  43%|████▎     | 184/426 [00:01<00:01, 222.59it/s]Loading weights:  49%|████▉     | 208/426 [00:01<00:01, 216.19it/s]Loading weights:  56%|█████▌    | 237/426 [00:01<00:00, 236.15it/s]Loading weights:  62%|██████▏   | 262/426 [00:01<00:00, 220.04it/s]Loading weights:  68%|██████▊   | 291/426 [00:01<00:00, 232.51it/s]Loading weights:  74%|███████▍  | 315/426 [00:01<00:00, 222.33it/s]Loading weights:  81%|████████  | 344/426 [00:01<00:00, 234.03it/s]Loading weights:  86%|████████▋ | 368/426 [00:01<00:00, 223.77it/s]Loading weights:  93%|█████████▎| 397/426 [00:01<00:00, 235.13it/s]Loading weights:  99%|█████████▉| 421/426 [00:02<00:00, 224.38it/s]Loading weights: 100%|██████████| 426/426 [00:02<00:00, 202.05it/s]
+A step 1: loss=0.4798
+A step 50: loss=0.0636
+A step 100: loss=0.0881
+A step 150: loss=0.0368
+A step 200: loss=0.0289
+A step 250: loss=0.0434
+A step 300: loss=0.0316
+A step 350: loss=0.0177
+A step 400: loss=0.0263
+A step 450: loss=0.0162
+A step 500: loss=0.1013
+Qwen evidence routing/A complete
+Qwen evidence routing/B started
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files: 100%|██████████| 2/2 [00:00<00:00, 1199.06it/s]
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   3%|▎         | 14/426 [00:00<00:03, 131.17it/s]Loading weights:  10%|▉         | 41/426 [00:00<00:01, 202.59it/s]Loading weights:  15%|█▌        | 65/426 [00:00<00:01, 215.06it/s]Loading weights:  21%|██        | 90/426 [00:00<00:01, 225.60it/s]Loading weights:  27%|██▋       | 113/426 [00:00<00:01, 215.74it/s]Loading weights:  32%|███▏      | 137/426 [00:00<00:01, 223.43it/s]Loading weights:  38%|███▊      | 160/426 [00:00<00:01, 214.81it/s]Loading weights:  44%|████▎     | 186/426 [00:00<00:01, 224.98it/s]Loading weights:  49%|████▉     | 209/426 [00:00<00:00, 221.62it/s]Loading weights:  56%|█████▌    | 238/426 [00:01<00:00, 233.99it/s]Loading weights:  62%|██████▏   | 262/426 [00:01<00:00, 221.18it/s]Loading weights:  68%|██████▊   | 291/426 [00:01<00:00, 234.27it/s]Loading weights:  74%|███████▍  | 315/426 [00:01<00:00, 224.05it/s]Loading weights:  81%|████████  | 344/426 [00:01<00:00, 235.83it/s]Loading weights:  86%|████████▋ | 368/426 [00:01<00:00, 223.33it/s]Loading weights:  93%|█████████▎| 397/426 [00:01<00:00, 233.86it/s]Loading weights:  99%|█████████▉| 421/426 [00:01<00:00, 220.51it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 222.43it/s]
+B step 1: loss=0.6146
+B step 50: loss=0.0455
+B step 100: loss=0.0392
+B step 150: loss=0.0439
+B step 200: loss=0.0319
+B step 250: loss=0.0278
+B step 300: loss=0.0255
+B step 350: loss=0.0162
+B step 400: loss=0.0185
+B step 450: loss=0.0169
+B step 500: loss=0.0158
+Qwen evidence routing/B complete
+Qwen evidence routing/B-attention started
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files: 100%|██████████| 2/2 [00:00<00:00, 1360.02it/s]
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<02:13,  3.18it/s]Loading weights:   6%|▋         | 27/426 [00:00<00:04, 82.39it/s]Loading weights:  11%|█         | 47/426 [00:00<00:03, 114.43it/s]Loading weights:  18%|█▊        | 78/426 [00:00<00:02, 170.72it/s]Loading weights:  23%|██▎       | 100/426 [00:00<00:01, 169.41it/s]Loading weights:  31%|███       | 132/426 [00:00<00:01, 205.94it/s]Loading weights:  37%|███▋      | 156/426 [00:00<00:01, 203.93it/s]Loading weights:  43%|████▎     | 185/426 [00:01<00:01, 221.84it/s]Loading weights:  49%|████▉     | 209/426 [00:01<00:01, 215.60it/s]Loading weights:  55%|█████▍    | 234/426 [00:01<00:00, 224.63it/s]Loading weights:  61%|██████    | 258/426 [00:01<00:00, 215.34it/s]Loading weights:  67%|██████▋   | 287/426 [00:01<00:00, 234.86it/s]Loading weights:  73%|███████▎  | 312/426 [00:01<00:00, 214.81it/s]Loading weights:  81%|████████  | 344/426 [00:01<00:00, 235.83it/s]Loading weights:  87%|████████▋ | 369/426 [00:01<00:00, 223.60it/s]Loading weights:  93%|█████████▎| 397/426 [00:02<00:00, 233.09it/s]Loading weights:  99%|█████████▉| 421/426 [00:02<00:00, 217.34it/s]Loading weights: 100%|██████████| 426/426 [00:02<00:00, 195.61it/s]
+B step 1: loss=0.5925
+B step 50: loss=0.0357
+B step 100: loss=0.0427
+B step 150: loss=0.0415
+B step 200: loss=0.0322
+B step 250: loss=0.0136
+B step 300: loss=0.0164
+B step 350: loss=0.0162
+B step 400: loss=0.0170
+B step 450: loss=0.0170
+B step 500: loss=0.0165
+Qwen evidence routing/B-attention complete

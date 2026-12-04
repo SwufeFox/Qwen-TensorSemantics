@@ -1,0 +1,77 @@
+{
+  "status": "experiment_complete",
+  "stage": "routing",
+  "test": "sealed",
+  "arms": {
+    "A": {
+      "target_joint": 0.3645833333333333,
+      "target_quad": 0,
+      "target_rows": 192,
+      "adapter_parameters": 2260992,
+      "checkpoint_sha256": "be7a28721370d840946dd6e05c36fe7fcb3d272ee4afcbd1bef727b404e026f4",
+      "passes_reference": false
+    },
+    "B": {
+      "target_joint": 0.4739583333333333,
+      "target_quad": 0,
+      "target_rows": 192,
+      "adapter_parameters": 2260992,
+      "checkpoint_sha256": "05ceff10e9d064f2a275986ecbb1f7ba34fb56c453c2b9a107d224bc1b750a10",
+      "passes_reference": false
+    },
+    "B-attention": {
+      "target_joint": 0.5052083333333334,
+      "target_quad": 0,
+      "target_rows": 192,
+      "adapter_parameters": 2260992,
+      "checkpoint_sha256": "8c58efee4a38a2532060b7215e9553878fd701d1bbd7f0581964ccb8d3bc80c3",
+      "passes_reference": false
+    }
+  },
+  "paired": {
+    "B_minus_A": {
+      "target_joint": {
+        "groups": 48,
+        "draws": 2000,
+        "delta_b_minus_a": 0.109375,
+        "ci95": [
+          0.0625,
+          0.15625
+        ],
+        "scope": "paired scenario bootstrap conditional on one training seed"
+      },
+      "target_quad": {
+        "groups": 48,
+        "draws": 2000,
+        "delta_b_minus_a": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "scope": "paired scenario bootstrap conditional on one training seed"
+      }
+    },
+    "B-attention_minus_B": {
+      "target_joint": {
+        "groups": 48,
+        "draws": 2000,
+        "delta_b_minus_a": 0.03125,
+        "ci95": [
+          0.005208333333333333,
+          0.0625
+        ],
+        "scope": "paired scenario bootstrap conditional on one training seed"
+      },
+      "target_quad": {
+        "groups": 48,
+        "draws": 2000,
+        "delta_b_minus_a": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "scope": "paired scenario bootstrap conditional on one training seed"
+      }
+    }
+  }
+}

@@ -29,14 +29,22 @@ def expression_guide(ast):
     return "Give expression result; evidence is " + evidence + ". Windows are [start,stop)."
 
 
-def prompt_parts(r, output_order="answer_first", trend_trace=False, question_last=False):
+def prompt_parts(r, output_order="answer_first", trend_trace=False, question_last=False, *,
+                 evidence_coordinates=False, include_query=True):
     inp, q = r["input"], r["query"]
     kind = q["kind"]
     # Program dispatch flags are withheld for observed/target: wording determines intent.
     public_q = {k: v for k, v in q.items() if k != "kind"}
+    trend = ("For a trend, answer true/false; evidence is two [field,asset,time,value] rows. "
+             'For a target trend also give ["mapping",field,"identity" or "inverse"].')
+    if not include_query or evidence_coordinates:
+        columns = "field,asset,time" if evidence_coordinates else "field,asset,time,value"
+        trend = (f"For a trend answer true/false or null if insufficient. Give exactly two [{columns}] rows. "
+                 'Use zero-based date indices for time. For a target trend also give exactly one '
+                 '["mapping",field,"identity" or "inverse"] row. Give no mapping row for an observed trend.')
     guide = {
-        "target": "For a trend, answer true/false; evidence is two [field,asset,time,value] rows. For a target trend also give [\"mapping\",field,\"identity\" or \"inverse\"].",
-        "observed": "For a trend, answer true/false; evidence is two [field,asset,time,value] rows. For a target trend also give [\"mapping\",field,\"identity\" or \"inverse\"].",
+        "target": trend,
+        "observed": trend,
         "unit": "Give stated unit; evidence [[\"unit\",field,unit]].",
         "paired": "Compare each aligned time in common units; evidence [[\"pairs\",[signs in time order]]], sign is -1/0/1 or null. Any missing pair blocks the count.",
         "expr": expression_guide(q.get("ast")),
@@ -45,7 +53,7 @@ def prompt_parts(r, output_order="answer_first", trend_trace=False, question_las
     if trace_guide:
         guide += " " + trace_guide
     keys = ",".join(JSON_ORDERS[output_order])
-    question = r["question"] + " " + compact(public_q) + "\n"
+    question = r["question"] + (" " + compact(public_q) if include_query else "") + "\n"
     yield (f"Return short JSON with {keys} (ok,insufficient,unsupported). "
            "Use null for unavailable values. " + guide + "\n"
            + ("" if question_last else question)

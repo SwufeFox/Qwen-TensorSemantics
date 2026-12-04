@@ -1,0 +1,51 @@
+{
+  "checks": {
+    "balanced_views": 1632,
+    "groups": 312,
+    "quad_groups": 408
+  },
+  "profile": "qwen-evidence",
+  "protocol": 1,
+  "seed": 20261204,
+  "splits": {
+    "calibration": {
+      "families": {
+        "joint": 32,
+        "observed": 32
+      },
+      "groups": 8,
+      "panels": {
+        "base": 64
+      },
+      "rows": 64,
+      "sha256": "d836e154fe9eedc2c8059a1e62469b5f05afde2c909ae448be4b73f665fa4441"
+    },
+    "dev": {
+      "families": {
+        "joint": 624,
+        "observed": 576
+      },
+      "groups": 48,
+      "panels": {
+        "base": 384,
+        "missing": 48,
+        "shifted": 384,
+        "unseen_wording": 384
+      },
+      "rows": 1200,
+      "sha256": "84a161805c9f7fffea933350b7900845c26d5322c0d4c5202116f51a907d57ba"
+    },
+    "train": {
+      "families": {
+        "joint": 1024,
+        "observed": 1024
+      },
+      "groups": 256,
+      "panels": {
+        "base": 2048
+      },
+      "rows": 2048,
+      "sha256": "1cb3f72412190ba38beaeaf62cb0d8aa2dac9f4fcc382ff1c8bbb33d51f9bc84"
+    }
+  }
+}
