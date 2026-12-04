@@ -4,7 +4,7 @@
 
 [研究规格](docs/experiment_spec.md) · [原始文献](docs/literature.md) · [实测报告](docs/results.md)
 
-## 本地复现
+## 历史实验的本地复现
 
 Python 3.11 或 3.12。数据和评分只需标准库。训练的直接依赖按版本锁定，实测依赖见 records。
 
@@ -79,16 +79,18 @@ python scripts/rule_tensor_transfer.py --data data/core --out runs/rule-tensor-t
 
 第一条命令评估规范八题，再检查未见措辞。另一命令校验两级通过记录与共享检查点摘要，才启动 A/B 张量训练。需要离线快照时统一通过 --source 提供。 [纯文本实测与门槛](docs/rule_curriculum.md)
 
-## Google Colab T4
+## Google Colab
+
+当前 Colab A/B 固定使用 Qwen3.5-4B 的文字主干，默认申请 A100。A100、H100 和 L4 使用 BF16 基座，T4 使用 NF4 权重和 FP32 计算。两组采用同精度、末四层 FFN 的 FP32 LoRA 和关闭思考模式的官方聊天模板。两组各训练 800 步并评估冻结的 48 个开发场景。样本内门槛以下的开发结果用于探索性比较。正式测试须通过样本内和开发门槛。 [固定模型版本](https://huggingface.co/Qwen/Qwen3.5-4B/tree/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a)
 
 ```bash
 python scripts/package_run.py --output runs/input.tar.gz
-python scripts/colab_controller.py --auth adc --out runs/colab-pilot
+python scripts/colab_controller.py --auth adc --gpu A100 --out runs/colab-pilot
 ```
 
 请在装有官方 google-colab-cli 0.8.0 的环境运行。可加 --probe-only 先查询会话与账户用量。凭据通过 Colab CLI 支持的 ADC 或 OAuth 提供。首次 OAuth 须由账户持有人完成。ADC 先按官方技能配置包含 colaboratory、userinfo.email、openid 和 cloud-platform 的权限范围，再验证 colab --auth=adc sessions。脚本不自动购买配额。手动运行入口是 [Colab notebook](notebooks/Tensor_Semantics_Lab.ipynb)。 [官方操作文档](https://github.com/googlecolab/google-colab-cli/blob/main/skills/colab-operator/SKILL.md)
 
-一旦分配成功，控制器只管理本次唯一命名的 T4，走安装、校验、样本内拟合、统一吞吐预算、开发门控和评估。最终下载归档、验证 SHA-256、停止并查询释放状态。超时后先查询服务器，未证实归属的后端分配保留为待查状态。正式模型扩展必须通过核心门控并单独安排预算。
+分配成功后，控制器安装依赖、校验输入、执行样本内验证与成对训练，并记录实测吞吐。本流程以固定步数和评估门槛控制实验规模。控制器下载并验证归档，终止本次会话，再查询释放状态。分配超时后查询服务器并记录尚未确认归属的分配。正式模型扩展须通过核心门槛并单独安排预算。
 
 ## API＋工具
 

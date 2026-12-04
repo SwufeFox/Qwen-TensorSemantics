@@ -1,0 +1,528 @@
+{
+  "controller": {
+    "name": "tsl-ecbb9f57f5674895",
+    "allocated_seconds": 7770.054,
+    "allocation": "confirmed",
+    "released": "confirmed",
+    "artifact": "verified",
+    "worker_status": "worker_completed",
+    "pilot_decision": "smoke_gate_failed"
+  },
+  "source_data_manifest_sha256": "e9f1837480836facdb826d3c621adc25396dd9e97ed1c45d3185cb463533effe",
+  "input_bundle_sha256": "f0ae33c088c1f4c5ad0eed32a12bc7dca3a02941fb8cc420affbd63e13a97f45",
+  "text": {
+    "canonical": {
+      "overall": {
+        "n": 8,
+        "json": 8,
+        "answer": 7
+      },
+      "accuracy": 0.875,
+      "groups": {
+        "n": 1,
+        "correct": 0
+      },
+      "group_results": [
+        {
+          "group": "rule-train-00",
+          "n": 8,
+          "correct": 7,
+          "complete": false
+        }
+      ],
+      "flips": {
+        "definition_flip": {
+          "n": 2,
+          "correct": 1
+        },
+        "numeric_flip": {
+          "n": 2,
+          "correct": 1
+        },
+        "question_flip": {
+          "n": 2,
+          "correct": 1
+        }
+      },
+      "passed": false
+    },
+    "known_recombinations": {
+      "overall": {
+        "n": 128,
+        "json": 128,
+        "answer": 99
+      },
+      "accuracy": 0.7734375,
+      "groups": {
+        "n": 16,
+        "correct": 0
+      },
+      "group_results": [
+        {
+          "group": "rule-dev-16",
+          "n": 8,
+          "correct": 7,
+          "complete": false
+        },
+        {
+          "group": "rule-dev-17",
+          "n": 8,
+          "correct": 6,
+          "complete": false
+        },
+        {
+          "group": "rule-dev-18",
+          "n": 8,
+          "correct": 7,
+          "complete": false
+        },
+        {
+          "group": "rule-dev-19",
+          "n": 8,
+          "correct": 7,
+          "complete": false
+        },
+        {
+          "group": "rule-dev-20",
+          "n": 8,
+          "correct": 7,
+          "complete": false
+        },
+        {
+          "group": "rule-dev-21",
+          "n": 8,
+          "correct": 7,
+          "complete": false
+        },
+        {
+          "group": "rule-dev-22",
+          "n": 8,
+          "correct": 6,
+          "complete": false
+        },
+        {
+          "group": "rule-dev-23",
+          "n": 8,
+          "correct": 4,
+          "complete": false
+        },
+        {
+          "group": "rule-dev-24",
+          "n": 8,
+          "correct": 6,
+          "complete": false
+        },
+        {
+          "group": "rule-dev-25",
+          "n": 8,
+          "correct": 6,
+          "complete": false
+        },
+        {
+          "group": "rule-dev-26",
+          "n": 8,
+          "correct": 5,
+          "complete": false
+        },
+        {
+          "group": "rule-dev-27",
+          "n": 8,
+          "correct": 7,
+          "complete": false
+        },
+        {
+          "group": "rule-dev-28",
+          "n": 8,
+          "correct": 6,
+          "complete": false
+        },
+        {
+          "group": "rule-dev-29",
+          "n": 8,
+          "correct": 7,
+          "complete": false
+        },
+        {
+          "group": "rule-dev-30",
+          "n": 8,
+          "correct": 7,
+          "complete": false
+        },
+        {
+          "group": "rule-dev-31",
+          "n": 8,
+          "correct": 4,
+          "complete": false
+        }
+      ],
+      "flips": {
+        "definition_flip": {
+          "n": 32,
+          "correct": 8
+        },
+        "numeric_flip": {
+          "n": 32,
+          "correct": 13
+        },
+        "question_flip": {
+          "n": 32,
+          "correct": 9
+        }
+      },
+      "passed": false
+    }
+  },
+  "stages": {
+    "smoke/in_sample": {
+      "arms": {
+        "A": {
+          "overall": {
+            "n": 12,
+            "json": 1,
+            "answer": 0.75,
+            "evidence": 0.9166666666666666,
+            "joint": 0.75
+          },
+          "joint": {
+            "n": 5,
+            "json": 1,
+            "answer": 0.6,
+            "evidence": 1,
+            "joint": 0.6
+          },
+          "groups": 1,
+          "quad_all": {
+            "n": 1,
+            "joint_both": 0
+          },
+          "run": {
+            "variant": "A",
+            "base": "Qwen/Qwen3.5-4B",
+            "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+            "device": "cuda",
+            "model_dtype": "bfloat16",
+            "trainable_parameters": 2260992,
+            "extra_numeric": 0,
+            "training_examples": 12,
+            "initial_step": 0,
+            "config": {
+              "base": "Qwen/Qwen3.5-4B",
+              "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+              "seed": 741,
+              "steps": 80,
+              "batch": 4,
+              "eval_batch": 4,
+              "layers": 4,
+              "lr": 0.001,
+              "numeric_lr": 0.002,
+              "eval_tokens": 72,
+              "checkpoint_every": 20,
+              "group_limit": 1,
+              "profile": "core",
+              "phase": "smoke",
+              "qwen_nf4": false
+            },
+            "train_prompt_tokens": [
+              224,
+              327
+            ],
+            "torch": "2.6.0+cu124",
+            "manifest_sha256": "e9f1837480836facdb826d3c621adc25396dd9e97ed1c45d3185cb463533effe",
+            "step": 80,
+            "train_seconds": 199.67797719400005,
+            "eval_split": "in_sample",
+            "eval_seconds": 9.096799115000067,
+            "total_seconds": 214.18491130699977,
+            "n_eval": 12,
+            "peak_allocated_bytes": 9769481216
+          },
+          "checkpoint_sha256": "6975cf7f25820b119f6488d7ce17203577a69e5dc676de173b8f6df8309e6772"
+        },
+        "B": {
+          "overall": {
+            "n": 12,
+            "json": 1,
+            "answer": 0.5,
+            "evidence": 0.5,
+            "joint": 0.3333333333333333
+          },
+          "joint": {
+            "n": 5,
+            "json": 1,
+            "answer": 0.4,
+            "evidence": 0,
+            "joint": 0
+          },
+          "groups": 1,
+          "quad_all": {
+            "n": 1,
+            "joint_both": 0
+          },
+          "run": {
+            "variant": "B",
+            "base": "Qwen/Qwen3.5-4B",
+            "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+            "device": "cuda",
+            "model_dtype": "bfloat16",
+            "trainable_parameters": 2517040,
+            "extra_numeric": 256048,
+            "training_examples": 12,
+            "initial_step": 0,
+            "config": {
+              "base": "Qwen/Qwen3.5-4B",
+              "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+              "seed": 741,
+              "steps": 80,
+              "batch": 4,
+              "eval_batch": 4,
+              "layers": 4,
+              "lr": 0.001,
+              "numeric_lr": 0.002,
+              "eval_tokens": 72,
+              "checkpoint_every": 20,
+              "group_limit": 1,
+              "profile": "core",
+              "phase": "smoke",
+              "qwen_nf4": false
+            },
+            "train_prompt_tokens": [
+              220,
+              306
+            ],
+            "torch": "2.6.0+cu124",
+            "manifest_sha256": "e9f1837480836facdb826d3c621adc25396dd9e97ed1c45d3185cb463533effe",
+            "first_numeric_gradient_l1": 202.50906015187502,
+            "step": 80,
+            "train_seconds": 200.1278952550001,
+            "eval_split": "in_sample",
+            "eval_seconds": 7.781996415000322,
+            "total_seconds": 213.17248108000013,
+            "n_eval": 12,
+            "peak_allocated_bytes": 9737271808
+          },
+          "checkpoint_sha256": "82d553c2a29816129e129d166d824235612772f4f213d7eddf0f28693ffb2102"
+        }
+      },
+      "identical_sample_order": true,
+      "paired": {
+        "groups": 1,
+        "draws": 2000,
+        "delta_b_minus_a": -0.4166666666666667,
+        "ci95": [
+          -0.4166666666666667,
+          -0.4166666666666667
+        ],
+        "scope": "paired scenario bootstrap conditional on one training seed"
+      }
+    },
+    "pilot/dev": {
+      "arms": {
+        "A": {
+          "overall": {
+            "n": 1296,
+            "json": 1,
+            "answer": 0.5208333333333334,
+            "evidence": 0.7175925925925926,
+            "joint": 0.4236111111111111
+          },
+          "joint": {
+            "n": 816,
+            "json": 1,
+            "answer": 0.5588235294117647,
+            "evidence": 0.7193627450980392,
+            "joint": 0.40441176470588236
+          },
+          "groups": 48,
+          "quad_all": {
+            "n": 48,
+            "joint_both": 0
+          },
+          "run": {
+            "variant": "A",
+            "base": "Qwen/Qwen3.5-4B",
+            "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+            "device": "cuda",
+            "model_dtype": "bfloat16",
+            "trainable_parameters": 2260992,
+            "extra_numeric": 0,
+            "training_examples": 3072,
+            "initial_step": 0,
+            "config": {
+              "base": "Qwen/Qwen3.5-4B",
+              "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+              "seed": 741,
+              "steps": 800,
+              "batch": 4,
+              "eval_batch": 24,
+              "layers": 4,
+              "lr": 0.00035,
+              "numeric_lr": 0.001,
+              "eval_tokens": 80,
+              "checkpoint_every": 50,
+              "group_limit": null,
+              "profile": "core",
+              "phase": "pilot",
+              "qwen_nf4": false
+            },
+            "train_prompt_tokens": [
+              221,
+              332
+            ],
+            "torch": "2.6.0+cu124",
+            "manifest_sha256": "e9f1837480836facdb826d3c621adc25396dd9e97ed1c45d3185cb463533effe",
+            "step": 800,
+            "train_seconds": 2048.104577208,
+            "eval_split": "dev",
+            "eval_seconds": 584.7724887499999,
+            "total_seconds": 2641.264616902,
+            "n_eval": 1296,
+            "peak_allocated_bytes": 11997179392
+          },
+          "checkpoint_sha256": "e978efb8e1fc6a4c7f7c9ba1a8a9efd3592be137c7585698d7a2fccca4b2baa7"
+        },
+        "B": {
+          "overall": {
+            "n": 1296,
+            "json": 1,
+            "answer": 0.5308641975308642,
+            "evidence": 0.18981481481481483,
+            "joint": 0.14583333333333334
+          },
+          "joint": {
+            "n": 816,
+            "json": 1,
+            "answer": 0.5392156862745098,
+            "evidence": 0.12377450980392157,
+            "joint": 0.07965686274509803
+          },
+          "groups": 48,
+          "quad_all": {
+            "n": 48,
+            "joint_both": 0
+          },
+          "run": {
+            "variant": "B",
+            "base": "Qwen/Qwen3.5-4B",
+            "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+            "device": "cuda",
+            "model_dtype": "bfloat16",
+            "trainable_parameters": 2517040,
+            "extra_numeric": 256048,
+            "training_examples": 3072,
+            "initial_step": 0,
+            "config": {
+              "base": "Qwen/Qwen3.5-4B",
+              "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+              "seed": 741,
+              "steps": 800,
+              "batch": 4,
+              "eval_batch": 24,
+              "layers": 4,
+              "lr": 0.00035,
+              "numeric_lr": 0.001,
+              "eval_tokens": 80,
+              "checkpoint_every": 50,
+              "group_limit": null,
+              "profile": "core",
+              "phase": "pilot",
+              "qwen_nf4": false
+            },
+            "train_prompt_tokens": [
+              218,
+              307
+            ],
+            "torch": "2.6.0+cu124",
+            "manifest_sha256": "e9f1837480836facdb826d3c621adc25396dd9e97ed1c45d3185cb463533effe",
+            "first_numeric_gradient_l1": 189.33674325793982,
+            "step": 800,
+            "train_seconds": 2016.1959841020007,
+            "eval_split": "dev",
+            "eval_seconds": 554.2792035009998,
+            "total_seconds": 2579.6293546960005,
+            "n_eval": 1296,
+            "peak_allocated_bytes": 11716589056
+          },
+          "checkpoint_sha256": "6535142ab2486d39c2f6d7955f63b4c37ff3975a4813da0f08ae3a8162773e2d"
+        }
+      },
+      "identical_sample_order": true,
+      "paired": {
+        "groups": 48,
+        "draws": 2000,
+        "delta_b_minus_a": -0.2777777777777778,
+        "ci95": [
+          -0.30246913580246915,
+          -0.2515432098765432
+        ],
+        "scope": "paired scenario bootstrap conditional on one training seed"
+      }
+    }
+  },
+  "earlier_attempts": [
+    {
+      "name": "tsl-ecc96beb8cf747bc",
+      "allocated_seconds": 0,
+      "allocation": "failed",
+      "released": "not_applicable",
+      "artifact": "not_available",
+      "error": "allocation did not yield a verified named session"
+    }
+  ],
+  "total_confirmed_allocated_seconds": 7770.054,
+  "hardware": {
+    "gpu": "NVIDIA L4",
+    "torch": "2.6.0+cu124",
+    "properties": "_CudaDeviceProperties(name='NVIDIA L4', major=8, minor=9, total_memory=22563MB, multi_processor_count=58, uuid=97f5ac69-a8de-e4ff-955b-31954d704af3, L2_cache_size=48MB)",
+    "backbone_precision": "bfloat16"
+  },
+  "decision": {
+    "status": "smoke_gate_failed",
+    "dev": "exploratory",
+    "dev_gate_passed": false,
+    "test": "not_run"
+  },
+  "scale": {
+    "common_steps": 800,
+    "eval_batch": 24,
+    "dev_rows": 1296,
+    "test_rows": 6480,
+    "smoke_passed": false,
+    "frozen_utc": 1796354827.5847962
+  },
+  "archive_sha256": {
+    "attempt-1/controller.json": "647628f7cb35125038bc0f242fdd5ffd30500144f139bca3893db4966080a4a3",
+    "attempt-1/controller.log": "0eb380ad117210b131e17c4d385906ed53f9575852ac75893b26a84fb0ac2394",
+    "controller.json": "dc87c214368996843c532940b5ec5b400e0f69bc1194e750ac4a694d6fe33845",
+    "controller.log": "4394b4bd7b4ce33038bd0f80fdf89d5c59f8a7712c1ff31593372688141f7403",
+    "decision.json": "3a9e667c1d977bbbb0ea6eabe23bf16800797ca0b58a678ef30e32753a5fa672",
+    "dev-paired.json": "90282fffab9f7305db8839ec349cb82d5bc6fb2c079f2ac2a8119fcf46693000",
+    "hardware.json": "7038a94f7f380d778a99b3f86b5066d63a6f58ac89656fa17c01c9b2d53d611e",
+    "nvidia-smi.txt": "0b4e4546eab7f057b229f95d302d75cd0b401021c3e7740ba001d5baaf799a92",
+    "pilot-A/dev.metrics.json": "290a9acd4c1a53abc5e0f96dc31bfe5d11e3266b53a64810ddb4fef84abadc22",
+    "pilot-A/dev.predictions.jsonl": "e0722006dcc83629a0550a02708e6cb6401a6c9b65c258b674d1769b2d39e321",
+    "pilot-A/run.json": "b2d2ae2110df8267b58633b77719d1a08c7ed2edb36ef47bcbe77039a77ca8b1",
+    "pilot-A/steps.jsonl": "362087d3fd2ed3ec34b7be080ab754c4170f2d49540822a11da35f8ad959c70a",
+    "pilot-B/dev.metrics.json": "57c0b3eb21cb680ef2993524696b6301d85c4d6f7c07997ad799aae241cd5cf9",
+    "pilot-B/dev.predictions.jsonl": "7bcdf7da74d632acfcbde4823d566f86ea493f1305b6403b8fb38951dade53c3",
+    "pilot-B/run.json": "2349e82181a9f21b7d7719b352d6947a79080fab15b4799f95a3c847507bcfc9",
+    "pilot-B/steps.jsonl": "b5176bded2c4333c7fa95065bfd755ed2cc9588b67b60d42cd818a4ca1352bff",
+    "remote.log": "2afa2bd1bee221af286e24dfc2d94f7d898f6297040f37398bf8166f6fa97786",
+    "result.sha256": "a7c8bc6ffb9527106bef7f5c1f7bd20da785e3f1edfe90054ccae917e947e72e",
+    "scale-freeze.json": "116ae1779099b943b92d9dc8e366ebf16fec1eefa6b5b9170e768f0efbbfee50",
+    "smoke-A/in_sample.metrics.json": "b96bb3066c5d4e889c81bf336ba1d913efc30ffa8bcf6f11c9cc381e9795865d",
+    "smoke-A/in_sample.predictions.jsonl": "e0feb9cb3cfbc071b772be12998bb10e2bc9b8f2d0552904c78c1c0d50a3df79",
+    "smoke-A/run.json": "e11a4f72b797f9e2adc1f9084ca823d01a4ef04265683747a26f782fa10a6490",
+    "smoke-A/steps.jsonl": "2eef383b60d3d79be73141aa93bfe9271c5bcf4aa999f9a0893f11c6c54b7d16",
+    "smoke-B/in_sample.metrics.json": "6ba466035533639128f423c8333dcdd172bcc7c6b9869a20f4891477a19f30dc",
+    "smoke-B/in_sample.predictions.jsonl": "d2cc38fc79771de83ee27a5b07118455d33174ca622fc02c4e9bb6854c70584e",
+    "smoke-B/run.json": "90f357da08f46862d7bd1c7aec57d0f4513c448cffe6a14f7693c45fdec24d68",
+    "smoke-B/steps.jsonl": "af87e6399ed93a1caad7ca8b3cc87050c7726e4b4093ca3cd33db0c944ddb564",
+    "smoke-gates.json": "4026e564442f19c86a9238261a9d104aefe05d6f8591e933b5bb6aac21ca1030",
+    "text-zero-shot/canonical.metrics.json": "a64b2e4a682042eb627c7c6bf4e1a6cbacd9dd9663b262879f39b21de56b9b99",
+    "text-zero-shot/canonical.predictions.jsonl": "93c13f27fa16416cafd017582e3291ed8768f665bf928abceffec6f873656633",
+    "text-zero-shot/known_recombinations.metrics.json": "0cb74cdda55a60e69ffb0d4649f40dc4af1399cf5272b71606be12520413af77",
+    "text-zero-shot/known_recombinations.predictions.jsonl": "eb94b47cf31dab62dee368263b4bfc25b7e342a0ef6318975c0e25b35fd26512",
+    "text-zero-shot/manifest.json": "96c2c4afecaeebdce0a8b5ef93297f517375642c7c31492582d04eba28571fdd",
+    "worker.json": "fbc1361c67bd861f93e51f22a7321b17bffa572a022e4bb2f1161774ca430206"
+  }
+}

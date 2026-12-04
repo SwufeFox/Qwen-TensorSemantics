@@ -1,4 +1,4 @@
-"""Run at most one uniquely named T4 session and recover only that session."""
+"""Run one uniquely named Colab GPU session and recover that session."""
 import argparse
 import hashlib
 import json
@@ -26,12 +26,10 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--cli", default="colab")
     p.add_argument("--auth", choices=["adc", "oauth2"], default="adc")
+    p.add_argument("--gpu", choices=["T4", "L4", "A100", "H100"], default="A100")
     p.add_argument("--out", type=Path, required=True)
-    p.add_argument("--limit-seconds", type=int, default=14400)
     p.add_argument("--probe-only", action="store_true")
     a = p.parse_args()
-    if not 1000 <= a.limit_seconds <= 14400:
-        p.error("limit must be between 1000 and 14400 seconds including a 900-second cleanup reserve")
     root = Path(__file__).resolve().parents[1]
     a.out.mkdir(parents=True, exist_ok=False)
     local = a.out.resolve()
@@ -41,12 +39,13 @@ def main():
     phases = local / "controller.log"
     report = {"name": name, "allocated_seconds": 0, "allocation": "not_attempted",
               "released": "not_applicable", "artifact": "not_available"}
-    started = deadline = None
+    started = None
     known = False
     endpoint = None
     before = {}
     children = [a.cli, "--auth", a.auth, "--config", str(config)]
     env = dict(os.environ, NO_COLOR="1", TERM="dumb", COLUMNS="180")
+    env.setdefault("COLAB_CLI_REQUEST_TIMEOUT", "360")
 
     def cli(*args, timeout=25, check=True, code=None):
         with phases.open("a") as log:
@@ -57,7 +56,9 @@ def main():
                                     timeout=timeout, env=env, cwd=root)
             output = result.stdout
         except subprocess.TimeoutExpired as err:
-            output = (err.stdout or b"").decode(errors="replace")
+            output = err.stdout or ""
+            if isinstance(output, bytes):
+                output = output.decode(errors="replace")
             result = subprocess.CompletedProcess([], 124)
         # Exclude first-time OAuth nonce/verification requests from stored logs.
         with phases.open("a") as log:
@@ -71,9 +72,6 @@ def main():
 
     def python(code, timeout=25, check=True):
         return cli("exec", "-s", name, timeout=timeout, check=check, code=code)
-
-    def available(limit):
-        return max(1, min(limit, deadline - time.time() - 120))
 
     def stop_signal(sig, frame):
         raise InterruptedError(f"signal {sig}")
@@ -94,15 +92,14 @@ def main():
             report["probe"] = "sessions_and_balance_reachable"
             return
         started = time.time()
-        deadline = started + a.limit_seconds
         report["allocation"] = "requested"
-        code, _ = cli("new", "-s", name, "--gpu", "T4", timeout=75, check=False)
+        code, output = cli("new", "-s", name, "--gpu", a.gpu, timeout=420, check=False)
         if code:
             lookup_code, lookup = cli("sessions", check=False)
             known = not lookup_code and name in sessions(lookup)
             endpoint = sessions(lookup).get(name)
             if not known:
-                if code == 124:
+                if code == 124 or re.search(r"ReadTimeout|read timed out", output, re.IGNORECASE):
                     report["allocation"] = "unconfirmed_after_timeout"
                     report["allocated_seconds"] = None
                     report["released"] = "unconfirmed"
@@ -117,21 +114,33 @@ def main():
         report["allocation"] = "confirmed"
         cli("status", "-s", name)
         python(f"from pathlib import Path\nPath({remote!r}).mkdir(exist_ok=False)")
-        cli("upload", "-s", name, str(bundle), remote + "/input.tar.gz", timeout=available(120))
-        cli("upload", "-s", name, str(root / "scripts/remote_entry.py"), remote + "/bootstrap.py")
-        work_deadline = deadline - 900
-        cmd = ["python", remote + "/bootstrap.py", remote, str(work_deadline), digest(bundle)]
-        python("import subprocess\n"
+        cli("upload", "-s", name, str(bundle), remote + "/input.tar.gz", timeout=120)
+        bundle_sha256 = digest(bundle)
+        cmd = ["python", remote + "/scripts/remote_entry.py", remote, bundle_sha256]
+        python("import hashlib, subprocess, tarfile\n"
+               "from pathlib import Path\n"
+               f"bundle_path = Path({remote + '/input.tar.gz'!r})\n"
+               "with bundle_path.open('rb') as source:\n"
+               f"    if hashlib.file_digest(source, 'sha256').hexdigest() != {bundle_sha256!r}:\n"
+               "        raise ValueError('uploaded bundle checksum mismatch')\n"
+               "with tarfile.open(bundle_path) as source:\n"
+               "    source.extract('scripts/remote_entry.py', bundle_path.parent, filter='data')\n"
                f"worker = subprocess.Popen({cmd!r}, start_new_session=True, "
                f"stdout=open({remote + '/bootstrap.log'!r}, 'w'), stderr=subprocess.STDOUT)\n"
-               "print(worker.pid)")
-        while time.time() < work_deadline + 120:
-            _, output = python(
+               "print(worker.pid)", timeout=90)
+        while True:
+            code, output = python(
+                "from pathlib import Path\n"
                 f"print('TSL_FINISHED=' + str(Path({remote + '/finished'!r}).exists()))\n"
                 "print('TSL_WORKER_EXIT=' + str(worker.poll() if 'worker' in globals() else None))",
                 check=False)
             if "TSL_FINISHED=True" in output or re.search(r"^TSL_WORKER_EXIT=-?\d+", output, re.MULTILINE):
                 break
+            if code:
+                query, remaining = cli("sessions", check=False)
+                listing = sessions(remaining)
+                if query == 0 and name not in listing and endpoint not in listing.values():
+                    raise RuntimeError("Colab ended the session before the worker finished")
             time.sleep(20)
     except (RuntimeError, OSError, subprocess.SubprocessError, InterruptedError) as exc:
         report["error"] = str(exc)
@@ -153,7 +162,7 @@ def main():
             try:
                 for f in ("worker.json", "bootstrap.log", "remote.log", "result.sha256", "result.tar"):
                     cli("download", "-s", name, remote + "/" + f, str(local / f),
-                        timeout=available(480 if f == "result.tar" else 30), check=False)
+                        timeout=480 if f == "result.tar" else 30, check=False)
                 if (local / "result.tar").exists() and (local / "result.sha256").exists():
                     actual = digest(local / "result.tar")
                     if actual == (local / "result.sha256").read_text().strip():

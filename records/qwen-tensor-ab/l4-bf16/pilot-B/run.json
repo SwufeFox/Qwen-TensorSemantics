@@ -1,0 +1,42 @@
+{
+  "variant": "B",
+  "base": "Qwen/Qwen3.5-4B",
+  "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "device": "cuda",
+  "model_dtype": "bfloat16",
+  "trainable_parameters": 2517040,
+  "extra_numeric": 256048,
+  "training_examples": 3072,
+  "initial_step": 0,
+  "config": {
+    "base": "Qwen/Qwen3.5-4B",
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "seed": 741,
+    "steps": 800,
+    "batch": 4,
+    "eval_batch": 24,
+    "layers": 4,
+    "lr": 0.00035,
+    "numeric_lr": 0.001,
+    "eval_tokens": 80,
+    "checkpoint_every": 50,
+    "group_limit": null,
+    "profile": "core",
+    "phase": "pilot",
+    "qwen_nf4": false
+  },
+  "train_prompt_tokens": [
+    218,
+    307
+  ],
+  "torch": "2.6.0+cu124",
+  "manifest_sha256": "e9f1837480836facdb826d3c621adc25396dd9e97ed1c45d3185cb463533effe",
+  "first_numeric_gradient_l1": 189.33674325793982,
+  "step": 800,
+  "train_seconds": 2016.1959841020007,
+  "eval_split": "dev",
+  "eval_seconds": 554.2792035009998,
+  "total_seconds": 2579.6293546960005,
+  "n_eval": 1296,
+  "peak_allocated_bytes": 11716589056
+}

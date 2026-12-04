@@ -1,0 +1,593 @@
+{
+  "controller": {
+    "name": "tsl-17a7081b49e4406f",
+    "allocated_seconds": 2739.352,
+    "allocation": "confirmed",
+    "released": "confirmed",
+    "artifact": "verified",
+    "worker_status": "worker_completed",
+    "pilot_decision": "budget_gate_failed"
+  },
+  "source_data_manifest_sha256": "e9f1837480836facdb826d3c621adc25396dd9e97ed1c45d3185cb463533effe",
+  "text": {
+    "canonical": {
+      "overall": {
+        "n": 8,
+        "json": 8,
+        "answer": 7
+      },
+      "accuracy": 0.875,
+      "groups": {
+        "n": 1,
+        "correct": 0
+      },
+      "group_results": [
+        {
+          "group": "rule-train-00",
+          "n": 8,
+          "correct": 7,
+          "complete": false
+        }
+      ],
+      "flips": {
+        "definition_flip": {
+          "n": 2,
+          "correct": 1
+        },
+        "numeric_flip": {
+          "n": 2,
+          "correct": 1
+        },
+        "question_flip": {
+          "n": 2,
+          "correct": 1
+        }
+      },
+      "passed": false
+    },
+    "known_recombinations": {
+      "overall": {
+        "n": 128,
+        "json": 128,
+        "answer": 96
+      },
+      "accuracy": 0.75,
+      "groups": {
+        "n": 16,
+        "correct": 0
+      },
+      "group_results": [
+        {
+          "group": "rule-dev-16",
+          "n": 8,
+          "correct": 7,
+          "complete": false
+        },
+        {
+          "group": "rule-dev-17",
+          "n": 8,
+          "correct": 7,
+          "complete": false
+        },
+        {
+          "group": "rule-dev-18",
+          "n": 8,
+          "correct": 7,
+          "complete": false
+        },
+        {
+          "group": "rule-dev-19",
+          "n": 8,
+          "correct": 7,
+          "complete": false
+        },
+        {
+          "group": "rule-dev-20",
+          "n": 8,
+          "correct": 6,
+          "complete": false
+        },
+        {
+          "group": "rule-dev-21",
+          "n": 8,
+          "correct": 6,
+          "complete": false
+        },
+        {
+          "group": "rule-dev-22",
+          "n": 8,
+          "correct": 6,
+          "complete": false
+        },
+        {
+          "group": "rule-dev-23",
+          "n": 8,
+          "correct": 4,
+          "complete": false
+        },
+        {
+          "group": "rule-dev-24",
+          "n": 8,
+          "correct": 7,
+          "complete": false
+        },
+        {
+          "group": "rule-dev-25",
+          "n": 8,
+          "correct": 6,
+          "complete": false
+        },
+        {
+          "group": "rule-dev-26",
+          "n": 8,
+          "correct": 6,
+          "complete": false
+        },
+        {
+          "group": "rule-dev-27",
+          "n": 8,
+          "correct": 6,
+          "complete": false
+        },
+        {
+          "group": "rule-dev-28",
+          "n": 8,
+          "correct": 6,
+          "complete": false
+        },
+        {
+          "group": "rule-dev-29",
+          "n": 8,
+          "correct": 6,
+          "complete": false
+        },
+        {
+          "group": "rule-dev-30",
+          "n": 8,
+          "correct": 6,
+          "complete": false
+        },
+        {
+          "group": "rule-dev-31",
+          "n": 8,
+          "correct": 3,
+          "complete": false
+        }
+      ],
+      "flips": {
+        "definition_flip": {
+          "n": 32,
+          "correct": 5
+        },
+        "numeric_flip": {
+          "n": 32,
+          "correct": 13
+        },
+        "question_flip": {
+          "n": 32,
+          "correct": 6
+        }
+      },
+      "passed": false
+    }
+  },
+  "stages": {
+    "smoke/in_sample": {
+      "arms": {
+        "A": {
+          "overall": {
+            "n": 12,
+            "json": 1,
+            "answer": 0.5,
+            "evidence": 0.5,
+            "joint": 0.25
+          },
+          "joint": {
+            "n": 5,
+            "json": 1,
+            "answer": 0.4,
+            "evidence": 0,
+            "joint": 0
+          },
+          "groups": 1,
+          "quad_all": {
+            "n": 1,
+            "joint_both": 0
+          },
+          "run": {
+            "variant": "A",
+            "base": "Qwen/Qwen3.5-4B",
+            "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+            "device": "cuda",
+            "model_dtype": "float32",
+            "trainable_parameters": 2260992,
+            "extra_numeric": 0,
+            "training_examples": 12,
+            "initial_step": 0,
+            "config": {
+              "base": "Qwen/Qwen3.5-4B",
+              "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+              "seed": 741,
+              "steps": 80,
+              "batch": 4,
+              "eval_batch": 4,
+              "layers": 4,
+              "lr": 0.001,
+              "numeric_lr": 0.002,
+              "eval_tokens": 72,
+              "checkpoint_every": 20,
+              "group_limit": 1,
+              "profile": "core",
+              "phase": "smoke",
+              "max_seconds": 2700,
+              "qwen_nf4": true
+            },
+            "train_prompt_tokens": [
+              224,
+              327
+            ],
+            "torch": "2.6.0+cu124",
+            "manifest_sha256": "e9f1837480836facdb826d3c621adc25396dd9e97ed1c45d3185cb463533effe",
+            "model_quantization": "nf4",
+            "step": 80,
+            "train_seconds": 847.3913746630001,
+            "eval_split": "in_sample",
+            "eval_seconds": 27.30178482700012,
+            "total_seconds": 911.7582278130001,
+            "n_eval": 12,
+            "peak_allocated_bytes": 7782603264
+          },
+          "checkpoint_sha256": "e2ae6b68c798e2a5e8c84834635285ff1f84afe9b709d233016f35e489256654"
+        },
+        "B": {
+          "overall": {
+            "n": 12,
+            "json": 1,
+            "answer": 0.5,
+            "evidence": 0.3333333333333333,
+            "joint": 0.3333333333333333
+          },
+          "joint": {
+            "n": 5,
+            "json": 1,
+            "answer": 0.4,
+            "evidence": 0,
+            "joint": 0
+          },
+          "groups": 1,
+          "quad_all": {
+            "n": 1,
+            "joint_both": 0
+          },
+          "run": {
+            "variant": "B",
+            "base": "Qwen/Qwen3.5-4B",
+            "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+            "device": "cuda",
+            "model_dtype": "float32",
+            "trainable_parameters": 2517040,
+            "extra_numeric": 256048,
+            "training_examples": 12,
+            "initial_step": 0,
+            "config": {
+              "base": "Qwen/Qwen3.5-4B",
+              "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+              "seed": 741,
+              "steps": 80,
+              "batch": 4,
+              "eval_batch": 4,
+              "layers": 4,
+              "lr": 0.001,
+              "numeric_lr": 0.002,
+              "eval_tokens": 72,
+              "checkpoint_every": 20,
+              "group_limit": 1,
+              "profile": "core",
+              "phase": "smoke",
+              "max_seconds": 2700,
+              "qwen_nf4": true
+            },
+            "train_prompt_tokens": [
+              220,
+              306
+            ],
+            "torch": "2.6.0+cu124",
+            "manifest_sha256": "e9f1837480836facdb826d3c621adc25396dd9e97ed1c45d3185cb463533effe",
+            "model_quantization": "nf4",
+            "first_numeric_gradient_l1": 198.03663601726294,
+            "step": 80,
+            "train_seconds": 863.054985511,
+            "eval_split": "in_sample",
+            "eval_seconds": 26.83223979400009,
+            "total_seconds": 926.8217216679998,
+            "n_eval": 12,
+            "peak_allocated_bytes": 7771220480
+          },
+          "checkpoint_sha256": "2df0d8a18711b8d80aa232e9b682488f29dbf12e16107af1de18ddf67f6def31"
+        }
+      },
+      "identical_sample_order": true,
+      "paired": {
+        "groups": 1,
+        "draws": 2000,
+        "delta_b_minus_a": 0.08333333333333333,
+        "ci95": [
+          0.08333333333333333,
+          0.08333333333333333
+        ],
+        "scope": "paired scenario bootstrap conditional on one training seed"
+      }
+    },
+    "probe/dev": {
+      "arms": {
+        "A": {
+          "overall": {
+            "n": 54,
+            "json": 0.9814814814814815,
+            "answer": 0.48148148148148145,
+            "evidence": 0.16666666666666666,
+            "joint": 0.09259259259259259
+          },
+          "joint": {
+            "n": 34,
+            "json": 1,
+            "answer": 0.47058823529411764,
+            "evidence": 0,
+            "joint": 0
+          },
+          "groups": 2,
+          "quad_all": {
+            "n": 2,
+            "joint_both": 0
+          },
+          "run": {
+            "variant": "A",
+            "base": "Qwen/Qwen3.5-4B",
+            "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+            "device": "cuda",
+            "model_dtype": "float32",
+            "trainable_parameters": 2260992,
+            "extra_numeric": 0,
+            "training_examples": 3072,
+            "initial_step": 0,
+            "config": {
+              "base": "Qwen/Qwen3.5-4B",
+              "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+              "seed": 741,
+              "steps": 4,
+              "batch": 4,
+              "eval_batch": 8,
+              "layers": 4,
+              "lr": 0.00035,
+              "numeric_lr": 0.001,
+              "eval_tokens": 80,
+              "checkpoint_every": 50,
+              "group_limit": null,
+              "profile": "core",
+              "phase": "pilot",
+              "max_seconds": 10127,
+              "qwen_nf4": true,
+              "eval_group_limit": 2
+            },
+            "train_prompt_tokens": [
+              221,
+              332
+            ],
+            "torch": "2.6.0+cu124",
+            "manifest_sha256": "e9f1837480836facdb826d3c621adc25396dd9e97ed1c45d3185cb463533effe",
+            "model_quantization": "nf4",
+            "step": 4,
+            "train_seconds": 43.09660133599982,
+            "eval_split": "dev",
+            "eval_seconds": 127.8384218430001,
+            "total_seconds": 211.0380281580001,
+            "n_eval": 54,
+            "peak_allocated_bytes": 6786711040
+          }
+        },
+        "B": {
+          "overall": {
+            "n": 54,
+            "json": 0.9629629629629629,
+            "answer": 0.46296296296296297,
+            "evidence": 0,
+            "joint": 0
+          },
+          "joint": {
+            "n": 34,
+            "json": 0.9705882352941176,
+            "answer": 0.4411764705882353,
+            "evidence": 0,
+            "joint": 0
+          },
+          "groups": 2,
+          "quad_all": {
+            "n": 2,
+            "joint_both": 0
+          },
+          "run": {
+            "variant": "B",
+            "base": "Qwen/Qwen3.5-4B",
+            "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+            "device": "cuda",
+            "model_dtype": "float32",
+            "trainable_parameters": 2517040,
+            "extra_numeric": 256048,
+            "training_examples": 3072,
+            "initial_step": 0,
+            "config": {
+              "base": "Qwen/Qwen3.5-4B",
+              "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+              "seed": 741,
+              "steps": 4,
+              "batch": 4,
+              "eval_batch": 8,
+              "layers": 4,
+              "lr": 0.00035,
+              "numeric_lr": 0.001,
+              "eval_tokens": 80,
+              "checkpoint_every": 50,
+              "group_limit": null,
+              "profile": "core",
+              "phase": "pilot",
+              "max_seconds": 9916,
+              "qwen_nf4": true,
+              "eval_group_limit": 2
+            },
+            "train_prompt_tokens": [
+              218,
+              307
+            ],
+            "torch": "2.6.0+cu124",
+            "manifest_sha256": "e9f1837480836facdb826d3c621adc25396dd9e97ed1c45d3185cb463533effe",
+            "model_quantization": "nf4",
+            "first_numeric_gradient_l1": 172.6396619975567,
+            "step": 4,
+            "train_seconds": 43.46431047000033,
+            "eval_split": "dev",
+            "eval_seconds": 127.25349578700025,
+            "total_seconds": 213.154814858,
+            "n_eval": 54,
+            "peak_allocated_bytes": 6652508160
+          }
+        }
+      },
+      "identical_sample_order": true,
+      "paired": {
+        "groups": 2,
+        "draws": 2000,
+        "delta_b_minus_a": -0.09259259259259259,
+        "ci95": [
+          -0.1111111111111111,
+          -0.07407407407407407
+        ],
+        "scope": "paired scenario bootstrap conditional on one training seed"
+      }
+    }
+  },
+  "earlier_attempts": [
+    {
+      "name": "tsl-ba138e9db6484f4a",
+      "allocated_seconds": 508.128,
+      "allocation": "confirmed",
+      "released": "confirmed",
+      "artifact": "verified",
+      "worker_status": "failed"
+    },
+    {
+      "name": "tsl-20306a7f4a2249c4",
+      "allocated_seconds": 470.425,
+      "allocation": "confirmed",
+      "released": "confirmed",
+      "artifact": "verified",
+      "worker_status": "failed"
+    },
+    {
+      "name": "tsl-105ec0e5bcdc4c5f",
+      "allocated_seconds": 133.791,
+      "allocation": "confirmed",
+      "released": "confirmed",
+      "artifact": "not_available",
+      "error": "Colab upload exit 124; see controller.log"
+    },
+    {
+      "name": "tsl-1fa44426d0974b62",
+      "allocated_seconds": null,
+      "allocation": "unconfirmed_after_interrupt",
+      "released": "unconfirmed",
+      "artifact": "not_available"
+    },
+    {
+      "name": "tsl-cfe500e698754c8f",
+      "allocated_seconds": null,
+      "allocation": "unconfirmed_after_timeout",
+      "released": "unconfirmed",
+      "artifact": "not_available",
+      "new_endpoints_without_verified_ownership": [],
+      "error": "allocation did not yield a verified named session"
+    },
+    {
+      "name": "tsl-7932bfa546374814",
+      "allocated_seconds": null,
+      "allocation": "unconfirmed_after_timeout",
+      "released": "unconfirmed",
+      "artifact": "not_available",
+      "new_endpoints_without_verified_ownership": [],
+      "error": "allocation did not yield a verified named session"
+    }
+  ],
+  "total_confirmed_allocated_seconds": 3851.696,
+  "hardware": {
+    "gpu": "Tesla T4",
+    "torch": "2.6.0+cu124",
+    "properties": "_CudaDeviceProperties(name='Tesla T4', major=7, minor=5, total_memory=14912MB, multi_processor_count=40, uuid=fa998b6c-1ee6-f6ce-612b-44910a04bf33, L2_cache_size=4MB)",
+    "backbone_precision": "nf4_float32"
+  },
+  "decision": {
+    "status": "budget_gate_failed",
+    "dev": "not_run",
+    "test": "not_run"
+  },
+  "scale": {
+    "common_steps": 42,
+    "slow_step_seconds": 10.866077617500082,
+    "slow_eval_seconds_per_row": 2.3673781822777795,
+    "forecast_eval_seconds_reserved": 8283.929735426405,
+    "dev_rows": 1296,
+    "test_rows": 6480,
+    "test_time_reserved": false,
+    "smoke_passed": false,
+    "frozen_utc": 1796351448.4387288
+  },
+  "archive_sha256": {
+    "attempt-1/controller.json": "49363e8af9f81e72a9f70a1ae6fd426fc1ffac5ea7298a973ed918c833530eed",
+    "attempt-1/controller.log": "c260f4ba79e03958075f73d432fa9b21fddfa133ee96dd68da2595f1b4c29ebf",
+    "attempt-1/remote.log": "a470650b5c2b53f7db71f207971aaa97906d8db2fa6301d8ea56387ed86f355a",
+    "attempt-1/result.sha256": "777d782243780005d41a31e36ab5b1406c8ada2955ff9b79627c0528592e292e",
+    "attempt-1/worker.json": "05591ef840445141de20bc6b77121bc75acf3f7525ad13011e55f2a00a4e959d",
+    "attempt-2/controller.json": "6264845ff3a89a2163b78a0887ebecd15f2fed0ef62151cd0387fdea2f9c96cb",
+    "attempt-2/controller.log": "705fe3752a461f6ac69263487919ef2c85c2de2c32fd4e8027ba9069bec0c89b",
+    "attempt-2/remote.log": "99d3de14be857c511764d8bccb2d2a03b05be57909a60de2b2352b677f1c6a7e",
+    "attempt-2/result.sha256": "e1ea37e348b80c0c9a250b07817bc08de2c55cc718efa354c38bd7d33dbbeed3",
+    "attempt-2/worker.json": "0dfeed061d8634a026c325a3207dad0c910d8e5bb55ea72baf5d2dc79fbe4bff",
+    "attempt-3/controller.json": "fdb26c295295afc3bbe7fff5dde7e4418a18643c3f83dd2f71bb107759c7769d",
+    "attempt-3/controller.log": "bdc33a3f0d429a5f2e153990ef811c46a5cf93fb6aa2274bd67e88f1f7a67791",
+    "attempt-4/controller.json": "7ba3bb6a5a5ea48ce3878dcbfad9178ca4b063fef93b792e0ac483c0899b8bdc",
+    "attempt-4/controller.log": "5654b1acea4ebae2fab09b72c2b5a3148fb37fb97c1b43996f6796380b0bc039",
+    "attempt-5/controller.json": "fd5f5376e6410bbc8b65d9a83cf52f21fc57b94722ec864cf0d2b153d2e87bba",
+    "attempt-5/controller.log": "e83fc84cfacd4854ea9a1aed8f6617e20f97ab11e68df5f80e08e3a3def5e03a",
+    "attempt-6/controller.json": "5dd0833c79026e4a94008178ffc0102131de9e13e79681bfbd33756e1f9bd8b3",
+    "attempt-6/controller.log": "9476bc2aac776ce28e6ca6a8369a3c1ecd2796cf6f6b432b94ed80d1711af351",
+    "controller.json": "6d5b2cb44ca314790c442d4c34f5a7897a714789fb54b5a8c5b7c1f99a51a2f0",
+    "controller.log": "a012325db7eda18f55655bbdbb2a058bd2db493ca9ad8d918b6571ed94a5f145",
+    "decision.json": "df020c58a817c288b6a8faf4bd5852ec83c33c2e7e93c7f5eaf59d6d63a298e8",
+    "hardware.json": "bea6e9ef890eac55f75716feea4a0b9448d2278e4b40f7b42c2d3f5c32361d8e",
+    "nvidia-smi.txt": "758d77810bd52a8d7dad6b007e41f1025a60fa2d322e79a7837d7a76fafbe653",
+    "probe-A/dev.metrics.json": "8e0ee5a08cf1d2d74cfece48c688da53e1166c5762f8c39237496f3172af8cd9",
+    "probe-A/dev.predictions.jsonl": "20ba61258da51a37d53c3c4d9ab5e53c5373891eadbdb283a815b8a490115f2a",
+    "probe-A/run.json": "ed4b795292d44e896f2e3924108c87440fe9e6db0537325fd31d3cef4cc4700c",
+    "probe-A/steps.jsonl": "ffe6d2647e631201da11b42185f766b30110b29bd4d9610eb436aba4eb217709",
+    "probe-B/dev.metrics.json": "4dc8264fcbb88517838fe98cad842e09d5a66bac408e0f7d170b8d4f7bc0c277",
+    "probe-B/dev.predictions.jsonl": "6f7efde8c35d48d3f0b449cd95c54bbc56c000205605cdca4fcbfe49513789f8",
+    "probe-B/run.json": "929bbdcf3bfab62c39a791705143e8ade241b6480a011e7c78836438798ac1fd",
+    "probe-B/steps.jsonl": "4a0206b2876d135e4623f8a34457275ed5f3e89c08400fe243cebe14416fc13d",
+    "remote.log": "4454c078551d8c8ae27cfc41508e592f69e06647df79c0bc801ff4527cb960bf",
+    "result.sha256": "618fe06c6ac387dbe05e42defb3c51a628314aeeb3772df001e9d8d3e4ace67c",
+    "scale-freeze.json": "9ee1ecdace87fa9f117da70744de8d28ee737f32d69fa47f44df9446a4474ef3",
+    "smoke-A/in_sample.metrics.json": "8bbb20d96199277ad25c8075f70d0dde74b1ed5b7be1e13b35397275dd194d83",
+    "smoke-A/in_sample.predictions.jsonl": "e2cfb302677c8867d1ded00ca3a16cc2f59abc7a8688f7a60fb2ddbad75f2424",
+    "smoke-A/run.json": "207f36908e5474507551b514abd4bd04f1ac2e4497488c71a6f597b6d3c7a014",
+    "smoke-A/steps.jsonl": "83dc61ff85d6424a4bb06d91694148e4408030d787a9390952d555998fb9e79f",
+    "smoke-B/in_sample.metrics.json": "a9f9da1f8afd270a61419139440fd0976ff4f31efd7069af0c30547b03d49a50",
+    "smoke-B/in_sample.predictions.jsonl": "d6dca14dcc66be6229d0e91a1ab7cdf262fd991560d815e190f4ddda3ec1b5b8",
+    "smoke-B/run.json": "40855d3f80966f7df0dee43e2631bfe061c70f46062dd50a57640004c1b1ab92",
+    "smoke-B/steps.jsonl": "c1dd9b411bc671e8ddcb70b8587d6727806ec5792da5202ccfa57a60cc6220de",
+    "smoke-gates.json": "c3eb741b9628c5995e19a9bf50c8e441112f4a090be090c51b81ca2365d5baab",
+    "text-zero-shot/canonical.metrics.json": "a64b2e4a682042eb627c7c6bf4e1a6cbacd9dd9663b262879f39b21de56b9b99",
+    "text-zero-shot/canonical.predictions.jsonl": "93c13f27fa16416cafd017582e3291ed8768f665bf928abceffec6f873656633",
+    "text-zero-shot/known_recombinations.metrics.json": "7dbf803b9dd6f66be1425159f758e2bb5c6e36b3e5e0fd5b6fc289855ede64b5",
+    "text-zero-shot/known_recombinations.predictions.jsonl": "e4a03d9173aa7aea85445c5cf9bcd3e947c19838a95896784b44c8089e3434b6",
+    "text-zero-shot/manifest.json": "96c2c4afecaeebdce0a8b5ef93297f517375642c7c31492582d04eba28571fdd",
+    "worker.json": "35c185f5a252da046ba10151936c61b8bda5f5f19ba55510c0d633c8a2b682fd"
+  }
+}

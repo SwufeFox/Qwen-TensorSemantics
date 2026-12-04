@@ -77,6 +77,7 @@ def run(variant, cfg, data, out, device, source=None, resume=False, eval_split=N
         torch.cuda.reset_peak_memory_stats()
     rng = random.Random(cfg["seed"])
     started = time.monotonic()
+    max_seconds = cfg.get("max_seconds")
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     manifest_bytes = (Path(data) / "manifest.json").read_bytes()
@@ -94,7 +95,8 @@ def run(variant, cfg, data, out, device, source=None, resume=False, eval_split=N
                   output_order=cfg.get("output_order", "answer_first"),
                   trend_trace=cfg.get("trend_trace", False),
                   answer_weight=cfg.get("answer_weight", 1.0),
-                  question_last=cfg.get("question_last", False), base=base, revision=revision)
+                  question_last=cfg.get("question_last", False), base=base, revision=revision,
+                  qwen_nf4=cfg.get("qwen_nf4", False))
     if language_init is not None:
         run_key["language_init_sha256"] = initialize_language(model, language_init, cfg["layers"])
     score_prediction = score_trace if cfg.get("trend_trace") else score
@@ -136,10 +138,13 @@ def run(variant, cfg, data, out, device, source=None, resume=False, eval_split=N
     n_trainable = sum(v.numel() for v in trained.values())
     n_numeric = sum(p.numel() for p in model.numeric.parameters()) if model.numeric else 0
     stats = {"variant": variant, "base": base, "revision": revision, "device": device,
-             "model_dtype": "float32", "trainable_parameters": n_trainable, "extra_numeric": n_numeric,
+             "model_dtype": str(model.lm.get_input_embeddings().weight.dtype).removeprefix("torch."),
+             "trainable_parameters": n_trainable, "extra_numeric": n_numeric,
              "training_examples": len(examples), "initial_step": initial_step, "config": cfg,
              "train_prompt_tokens": [min(len(e.ids) for e in examples), max(len(e.ids) for e in examples)],
              "torch": torch.__version__, "manifest_sha256": manifest_digest}
+    if getattr(model.lm, "is_loaded_in_4bit", False):
+        stats["model_quantization"] = "nf4"
     if language_init is not None:
         stats["language_init_sha256"] = run_key["language_init_sha256"]
     status_file = out / ("eval-" + eval_split + ".run.json" if initial_step == cfg["steps"] and eval_split else "run.json")
@@ -168,7 +173,7 @@ def run(variant, cfg, data, out, device, source=None, resume=False, eval_split=N
         if step == 1 or step % cfg["checkpoint_every"] == 0:
             print(f"{variant} step {step}: loss={loss.item():.4f}", flush=True)
             save(checkpoint, model, opt, step, rng, run_key)
-        if time.monotonic() - started > cfg["max_seconds"]:
+        if max_seconds is not None and time.monotonic() - started > max_seconds:
             save(checkpoint, model, opt, step, rng, run_key)
             raise TimeoutError("training deadline reached; checkpoint saved")
     if step != initial_step:
@@ -200,7 +205,7 @@ def run(variant, cfg, data, out, device, source=None, resume=False, eval_split=N
             p.update(decoded=text, score=score_prediction(r, text), target=r["target"], seconds=latency)
             preds.append(p)
             append(temporary, p)
-        if time.monotonic() - started > cfg["max_seconds"]:
+        if max_seconds is not None and time.monotonic() - started > max_seconds:
             raise TimeoutError("evaluation deadline reached; partial predictions retained")
     temporary.replace(out / f"{eval_split}.predictions.jsonl")
     stats.update(eval_split=eval_split, eval_seconds=time.monotonic() - start_eval,

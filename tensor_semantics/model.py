@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from itertools import chain
 
 import torch
 from torch import nn
@@ -7,6 +8,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 from .dataset import compact
 from .protocol import visible
 from .render import ordered_target, prompt_parts, raw_cell
+from .qwen import MODEL_ID as QWEN, REVISION as QWEN_REVISION, chat_frame, load_qwen
 from .target_weights import answer_token_weights
 from .trend_trace import trace_target
 
@@ -16,6 +18,7 @@ SUPPORTED_MODELS = {
     BASE: REVISION,
     "HuggingFaceTB/SmolLM2-135M-Instruct": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
     "HuggingFaceTB/SmolLM2-360M-Instruct": "a10cc1512eabd3dde888204e902eca88bddb4951",
+    QWEN: QWEN_REVISION,
 }
 
 
@@ -62,7 +65,7 @@ class NumericEncoder(nn.Module):
 class Model(nn.Module):
     def __init__(self, variant, device, source=None, layers=4, output_order="answer_first",
                  trend_trace=False, answer_weight=1.0, question_last=False, *, base=BASE,
-                 revision=REVISION):
+                 revision=REVISION, qwen_nf4=False):
         super().__init__()
         self.variant = variant
         self.output_order = output_order
@@ -74,17 +77,22 @@ class Model(nn.Module):
         self.model_spec = {"base": base, "revision": revision}
         repo = source or base
         self.tokenizer = AutoTokenizer.from_pretrained(repo, revision=revision)
-        self.lm = AutoModelForCausalLM.from_pretrained(
-            repo, revision=revision, torch_dtype=torch.float32, attn_implementation="sdpa")
-        if not 1 <= layers <= len(self.lm.model.layers):
-            raise ValueError("invalid number of trainable language layers")
-        self.lm.requires_grad_(False)
-        for layer in self.lm.model.layers[-layers:]:
-            layer.requires_grad_(True)
-        self.lm.model.norm.requires_grad_(True)
-        self.numeric = NumericEncoder(self.lm.config.hidden_size) if variant == "B" else None
         self.device = torch.device(device)
-        self.to(self.device)
+        self.chat = None
+        if base == QWEN:
+            self.lm = load_qwen(repo, revision, self.device, layers, qwen_nf4)
+            self.chat = chat_frame(self.tokenizer)
+        else:
+            self.lm = AutoModelForCausalLM.from_pretrained(
+                repo, revision=revision, torch_dtype=torch.float32, attn_implementation="sdpa")
+            if not 1 <= layers <= len(self.lm.model.layers):
+                raise ValueError("invalid number of trainable language layers")
+            self.lm.requires_grad_(False)
+            for layer in self.lm.model.layers[-layers:]:
+                layer.requires_grad_(True)
+            self.lm.model.norm.requires_grad_(True)
+            self.lm.to(self.device)
+        self.numeric = NumericEncoder(self.lm.config.hidden_size).to(self.device) if variant == "B" else None
         self.eos = self.tokenizer.eos_token_id
         self.pad = self.eos
         self.placeholder = self.tokenizer.encode("@", add_special_tokens=False)[0]
@@ -92,7 +100,11 @@ class Model(nn.Module):
     def encode(self, r, supervised=False):
         slots, ids = [], []
         chunks = []
-        for part in prompt_parts(r, self.output_order, self.trend_trace, self.question_last):
+        parts = prompt_parts(r, self.output_order, self.trend_trace, self.question_last)
+        if self.chat:
+            before, after = self.chat
+            parts = chain((before,), parts, (after,))
+        for part in parts:
             if isinstance(part, str) or self.numeric is None:
                 chunks.append(part if isinstance(part, str) else raw_cell(part))
                 continue
@@ -108,6 +120,9 @@ class Model(nn.Module):
         return self._example(ids, slots, output)
 
     def encode_text(self, prompt, target=None):
+        if self.chat:
+            before, after = self.chat
+            prompt = before + prompt + after
         ids = self.tokenizer.encode(prompt, add_special_tokens=False)
         return self._example(ids, [], compact(target) if target is not None else None)
 

@@ -1,0 +1,243 @@
+1796352149.599 version
+Version: 0.8.0
+exit=0
+1796352176.816 sessions
+[colab] No active sessions found on server.
+exit=0
+1796352187.578 usage
+Current balance: 201.04 compute units
+Usage rate: 0.00/hr
+Active assignments: 0
+exit=0
+1796352197.588 new -s tsl-ecc96beb8cf747bc --gpu A100
+[colab] Creating session 'tsl-ecc96beb8cf747bc'...
+┌─────────────────────────────────────────────────────────────────────── Traceback (most recent call last) ───────────────────────────────────────────────────────────────────────┐
+│ E:\Projects\Magixyne\Qwen-fastexpr\.venv\Lib\site-packages\colab_cli\client.py:289 in assign                                                                                    │
+│                                                                                                                                                                                 │
+│   286 │   │   backoff = max(0.0, float(os.getenv("COLAB_CLI_RETRY_BACKOFF", "10")))                                                                                             │
+│   287 │   │   for attempt in range(retries + 1):                                                                                                                                │
+│   288 │   │   │   try:                                                                                                                                                          │
+│ > 289 │   │   │   │   res = self._post_assignment(                                                                                                                              │
+│   290 │   │   │   │   │   notebook_hash, assignment.token, variant, accelerator, shape                                                                                          │
+│   291 │   │   │   │   )                                                                                                                                                         │
+│   292 │   │   │   │   break                                                                                                                                                     │
+│                                                                                                                                                                                 │
+│ E:\Projects\Magixyne\Qwen-fastexpr\.venv\Lib\site-packages\colab_cli\client.py:358 in _post_assignment                                                                          │
+│                                                                                                                                                                                 │
+│   355 │   ) -> PostAssignmentResponse:                                                                                                                                          │
+│   356 │   │   url = self._build_assign_url(notebook_hash, variant, accelerator, shape)                                                                                          │
+│   357 │   │   headers = {COLAB_XSRF_TOKEN_HEADER["key"]: xsrf_token}                                                                                                            │
+│ > 358 │   │   return self._issue_request(                                                                                                                                       │
+│   359 │   │   │   url, method="POST", headers=headers, schema=PostAssignmentResponse                                                                                            │
+│   360 │   │   )                                                                                                                                                                 │
+│   361                                                                                                                                                                           │
+│                                                                                                                                                                                 │
+│ E:\Projects\Magixyne\Qwen-fastexpr\.venv\Lib\site-packages\colab_cli\client.py:238 in _issue_request                                                                            │
+│                                                                                                                                                                                 │
+│   235 │   │   self.logger.debug(f"Response Headers: {response.headers}")                                                                                                        │
+│   236 │   │   self.logger.debug(f"Response Body: {response.text}")                                                                                                              │
+│   237 │   │   if not response.ok:                                                                                                                                               │
+│ > 238 │   │   │   raise ColabRequestError(                                                                                                                                      │
+│   239 │   │   │   │   f"Failed to issue request {method} {endpoint}: {response.reason}",                                                                                        │
+│   240 │   │   │   │   request=response.request,                                                                                                                                 │
+│   241 │   │   │   │   response=response,                                                                                                                                        │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+ColabRequestError: Failed to issue request POST https://colab.research.google.com/tun/m/assign?nbh=5830de71_0bd3_42fc_a776_05be70cea971........&variant=GPU&accelerator=A100: 
+Service Unavailable
+
+During handling of the above exception, another exception occurred:
+
+┌─────────────────────────────────────────────────────────────────────── Traceback (most recent call last) ───────────────────────────────────────────────────────────────────────┐
+│ E:\Projects\Magixyne\Qwen-fastexpr\.venv\Lib\site-packages\urllib3\connectionpool.py:793 in urlopen                                                                             │
+│                                                                                                                                                                                 │
+│    790 │   │   │   response_conn = conn if not release_conn else None                                                                                                           │
+│    791 │   │   │                                                                                                                                                                │
+│    792 │   │   │   # Make the request on the HTTPConnection object                                                                                                              │
+│ >  793 │   │   │   response = self._make_request(                                                                                                                               │
+│    794 │   │   │   │   conn,                                                                                                                                                    │
+│    795 │   │   │   │   method,                                                                                                                                                  │
+│    796 │   │   │   │   url,                                                                                                                                                     │
+│                                                                                                                                                                                 │
+│ E:\Projects\Magixyne\Qwen-fastexpr\.venv\Lib\site-packages\urllib3\connectionpool.py:540 in _make_request                                                                       │
+│                                                                                                                                                                                 │
+│    537 │   │                                                                                                                                                                    │
+│    538 │   │   # Receive the response from the server                                                                                                                           │
+│    539 │   │   try:                                                                                                                                                             │
+│ >  540 │   │   │   response = conn.getresponse()                                                                                                                                │
+│    541 │   │   except (BaseSSLError, OSError) as e:                                                                                                                             │
+│    542 │   │   │   self._raise_timeout(err=e, url=url, timeout_value=read_timeout)                                                                                              │
+│    543 │   │   │   raise                                                                                                                                                        │
+│                                                                                                                                                                                 │
+│ E:\Projects\Magixyne\Qwen-fastexpr\.venv\Lib\site-packages\urllib3\connection.py:638 in getresponse                                                                             │
+│                                                                                                                                                                                 │
+│    635 │   │   _shutdown = getattr(self.sock, "shutdown", None)                                                                                                                 │
+│    636 │   │                                                                                                                                                                    │
+│    637 │   │   # Get the response from http.client.HTTPConnection                                                                                                               │
+│ >  638 │   │   httplib_response = super().getresponse()                                                                                                                         │
+│    639 │   │                                                                                                                                                                    │
+│    640 │   │   try:                                                                                                                                                             │
+│    641 │   │   │   assert_header_parsing(httplib_response.msg)                                                                                                                  │
+│                                                                                                                                                                                 │
+│ C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\http\client.py:1459 in getresponse                                         │
+│                                                                                                                                                                                 │
+│   1456 │   │                                                                                                                                                                    │
+│   1457 │   │   try:                                                                                                                                                             │
+│   1458 │   │   │   try:                                                                                                                                                         │
+│ > 1459 │   │   │   │   response.begin()                                                                                                                                         │
+│   1460 │   │   │   except ConnectionError:                                                                                                                                      │
+│   1461 │   │   │   │   self.close()                                                                                                                                             │
+│   1462 │   │   │   │   raise                                                                                                                                                    │
+│                                                                                                                                                                                 │
+│ C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\http\client.py:336 in begin                                                │
+│                                                                                                                                                                                 │
+│    333 │   │                                                                                                                                                                    │
+│    334 │   │   # read until we get a non-100 response                                                                                                                           │
+│    335 │   │   while True:                                                                                                                                                      │
+│ >  336 │   │   │   version, status, reason = self._read_status()                                                                                                                │
+│    337 │   │   │   if status != CONTINUE:                                                                                                                                       │
+│    338 │   │   │   │   break                                                                                                                                                    │
+│    339 │   │   │   # skip the header from the 100 response                                                                                                                      │
+│                                                                                                                                                                                 │
+│ C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\http\client.py:305 in _read_status                                         │
+│                                                                                                                                                                                 │
+│    302 │   │   if not line:                                                                                                                                                     │
+│    303 │   │   │   # Presumably, the server closed the connection before                                                                                                        │
+│    304 │   │   │   # sending a valid response.                                                                                                                                  │
+│ >  305 │   │   │   raise RemoteDisconnected("Remote end closed connection without"                                                                                              │
+│    306 │   │   │   │   │   │   │   │   │    " response")                                                                                                                        │
+│    307 │   │   try:                                                                                                                                                             │
+│    308 │   │   │   version, status, reason = line.split(None, 2)                                                                                                                │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+RemoteDisconnected: Remote end closed connection without response
+
+The above exception was the direct cause of the following exception:
+
+ProxyError: ('Unable to connect to proxy', RemoteDisconnected('Remote end closed connection without response'))
+
+The above exception was the direct cause of the following exception:
+
+┌─────────────────────────────────────────────────────────────────────── Traceback (most recent call last) ───────────────────────────────────────────────────────────────────────┐
+│ E:\Projects\Magixyne\Qwen-fastexpr\.venv\Lib\site-packages\requests\adapters.py:696 in send                                                                                     │
+│                                                                                                                                                                                 │
+│   693 │   │   │   resolved_timeout = TimeoutSauce(connect=timeout, read=timeout)                                                                                                │
+│   694 │   │                                                                                                                                                                     │
+│   695 │   │   try:                                                                                                                                                              │
+│ > 696 │   │   │   resp = conn.urlopen(                                                                                                                                          │
+│   697 │   │   │   │   method=request.method,                                                                                                                                    │
+│   698 │   │   │   │   url=url,                                                                                                                                                  │
+│   699 │   │   │   │   body=request.body,  # type: ignore[arg-type]  # urllib3 stubs don't accept Iterable[bytes | str]                                                          │
+│                                                                                                                                                                                 │
+│ E:\Projects\Magixyne\Qwen-fastexpr\.venv\Lib\site-packages\urllib3\connectionpool.py:847 in urlopen                                                                             │
+│                                                                                                                                                                                 │
+│    844 │   │   │   elif isinstance(new_e, (OSError, HTTPException)):                                                                                                            │
+│    845 │   │   │   │   new_e = ProtocolError("Connection aborted.", new_e)                                                                                                      │
+│    846 │   │   │                                                                                                                                                                │
+│ >  847 │   │   │   retries = retries.increment(                                                                                                                                 │
+│    848 │   │   │   │   method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]                                                                                      │
+│    849 │   │   │   )                                                                                                                                                            │
+│    850 │   │   │   retries.sleep()                                                                                                                                              │
+│                                                                                                                                                                                 │
+│ E:\Projects\Magixyne\Qwen-fastexpr\.venv\Lib\site-packages\urllib3\util\retry.py:555 in increment                                                                               │
+│                                                                                                                                                                                 │
+│   552 │   │                                                                                                                                                                     │
+│   553 │   │   if new_retry.is_exhausted():                                                                                                                                      │
+│   554 │   │   │   reason = error or ResponseError(cause)                                                                                                                        │
+│ > 555 │   │   │   raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]                                                                                 │
+│   556 │   │                                                                                                                                                                     │
+│   557 │   │   log.debug("Incremented Retry for (url='%s'): %r", url, new_retry)                                                                                                 │
+│   558                                                                                                                                                                           │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+MaxRetryError: HTTPSConnectionPool(host='colab.research.google.com', port=443): Max retries exceeded with url: 
+/tun/m/assign?nbh=5830de71_0bd3_42fc_a776_05be70cea971........&variant=GPU&accelerator=A100&authuser=0 (Caused by ProxyError('Unable to connect to proxy', 
+RemoteDisconnected('Remote end closed connection without response')))
+
+During handling of the above exception, another exception occurred:
+
+┌─────────────────────────────────────────────────────────────────────── Traceback (most recent call last) ───────────────────────────────────────────────────────────────────────┐
+│ E:\Projects\Magixyne\Qwen-fastexpr\.venv\Lib\site-packages\colab_cli\commands\session.py:167 in new                                                                             │
+│                                                                                                                                                                                 │
+│   164 │                                                                                                                                                                         │
+│   165 │   typer.echo(f"[colab] Creating session '{name}'...")                                                                                                                   │
+│   166 │   try:                                                                                                                                                                  │
+│ > 167 │   │   res = state.client.assign(                                                                                                                                        │
+│   168 │   │   │   uuid.uuid4(), variant=variant, accelerator=accelerator, shape=shape                                                                                           │
+│   169 │   │   )                                                                                                                                                                 │
+│   170 │   except TooManyAssignmentsError:                                                                                                                                       │
+│                                                                                                                                                                                 │
+│ E:\Projects\Magixyne\Qwen-fastexpr\.venv\Lib\site-packages\colab_cli\client.py:310 in assign                                                                                    │
+│                                                                                                                                                                                 │
+│   307 │   │   │   │   )                                                                                                                                                         │
+│   308 │   │   │   │   time.sleep(delay)                                                                                                                                         │
+│   309 │   │   │   │   # Reconcile an uncertain POST before submitting the same request again.                                                                                   │
+│ > 310 │   │   │   │   assignment = self._get_assignment(                                                                                                                        │
+│   311 │   │   │   │   │   notebook_hash, variant, accelerator, shape                                                                                                            │
+│   312 │   │   │   │   )                                                                                                                                                         │
+│   313 │   │   │   │   if isinstance(assignment, Assignment):                                                                                                                    │
+│                                                                                                                                                                                 │
+│ E:\Projects\Magixyne\Qwen-fastexpr\.venv\Lib\site-packages\colab_cli\client.py:346 in _get_assignment                                                                           │
+│                                                                                                                                                                                 │
+│   343 │   │   shape: Optional[Shape] = None,                                                                                                                                    │
+│   344 │   ) -> Union[GetAssignmentResponse, Assignment]:                                                                                                                        │
+│   345 │   │   url = self._build_assign_url(notebook_hash, variant, accelerator, shape)                                                                                          │
+│ > 346 │   │   return self._issue_request(url, schema=Union[GetAssignmentResponse, Assignment])                                                                                  │
+│   347 │                                                                                                                                                                         │
+│   348 │   def _post_assignment(                                                                                                                                                 │
+│   349 │   │   self,                                                                                                                                                             │
+│                                                                                                                                                                                 │
+│ E:\Projects\Magixyne\Qwen-fastexpr\.venv\Lib\site-packages\colab_cli\client.py:229 in _issue_request                                                                            │
+│                                                                                                                                                                                 │
+│   226 │   │   self.logger.debug(f"Request: {method} {endpoint}")                                                                                                                │
+│   227 │   │   self.logger.debug(f"Params: {params}")                                                                                                                            │
+│   228 │   │                                                                                                                                                                     │
+│ > 229 │   │   response = self.session.request(                                                                                                                                  │
+│   230 │   │   │   method, endpoint, headers=request_headers, params=params, **kwargs                                                                                            │
+│   231 │   │   )                                                                                                                                                                 │
+│   232                                                                                                                                                                           │
+│                                                                                                                                                                                 │
+│ E:\Projects\Magixyne\Qwen-fastexpr\.venv\Lib\site-packages\google\auth\transport\requests.py:749 in request                                                                     │
+│                                                                                                                                                                                 │
+│   746 │   │                                                                                                                                                                     │
+│   747 │   │   with TimeoutGuard(remaining_time) as guard:                                                                                                                       │
+│   748 │   │   │   _helpers.request_log(_LOGGER, method, url, data, headers)                                                                                                     │
+│ > 749 │   │   │   response = super(AuthorizedSession, self).request(                                                                                                            │
+│   750 │   │   │   │   method,                                                                                                                                                   │
+│   751 │   │   │   │   url,                                                                                                                                                      │
+│   752 │   │   │   │   data=data,                                                                                                                                                │
+│                                                                                                                                                                                 │
+│ E:\Projects\Magixyne\Qwen-fastexpr\.venv\Lib\site-packages\requests\sessions.py:651 in request                                                                                  │
+│                                                                                                                                                                                 │
+│   648 │   │   │   "allow_redirects": allow_redirects,                                                                                                                           │
+│   649 │   │   }                                                                                                                                                                 │
+│   650 │   │   send_kwargs.update(settings)                                                                                                                                      │
+│ > 651 │   │   resp = self.send(prep, **send_kwargs)                                                                                                                             │
+│   652 │   │                                                                                                                                                                     │
+│   653 │   │   return resp                                                                                                                                                       │
+│   654                                                                                                                                                                           │
+│                                                                                                                                                                                 │
+│ E:\Projects\Magixyne\Qwen-fastexpr\.venv\Lib\site-packages\requests\sessions.py:784 in send                                                                                     │
+│                                                                                                                                                                                 │
+│   781 │   │   start = preferred_clock()                                                                                                                                         │
+│   782 │   │                                                                                                                                                                     │
+│   783 │   │   # Send the request                                                                                                                                                │
+│ > 784 │   │   r = adapter.send(request, **kwargs)                                                                                                                               │
+│   785 │   │                                                                                                                                                                     │
+│   786 │   │   # Total elapsed time of the request (approximately)                                                                                                               │
+│   787 │   │   elapsed = preferred_clock() - start                                                                                                                               │
+│                                                                                                                                                                                 │
+│ E:\Projects\Magixyne\Qwen-fastexpr\.venv\Lib\site-packages\requests\adapters.py:723 in send                                                                                     │
+│                                                                                                                                                                                 │
+│   720 │   │   │   │   raise RetryError(e, request=request)                                                                                                                      │
+│   721 │   │   │                                                                                                                                                                 │
+│   722 │   │   │   if isinstance(e.reason, _ProxyError):                                                                                                                         │
+│ > 723 │   │   │   │   raise ProxyError(e, request=request)                                                                                                                      │
+│   724 │   │   │                                                                                                                                                                 │
+│   725 │   │   │   if isinstance(e.reason, _SSLError):                                                                                                                           │
+│   726 │   │   │   │   # This branch is for urllib3 v1.22 and later.                                                                                                             │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+ProxyError: HTTPSConnectionPool(host='colab.research.google.com', port=443): Max retries exceeded with url: 
+/tun/m/assign?nbh=5830de71_0bd3_42fc_a776_05be70cea971........&variant=GPU&accelerator=A100&authuser=0 (Caused by ProxyError('Unable to connect to proxy', 
+RemoteDisconnected('Remote end closed connection without response')))
+exit=1
+1796352302.846 sessions
+[colab] No active sessions found on server.
+exit=0

@@ -1,0 +1,55 @@
+1796347494.665 version
+Version: 0.8.0
+exit=0
+1796347501.453 sessions
+[colab] No active sessions found on server.
+exit=0
+1796347504.468 usage
+Current balance: 202.02 compute units
+Usage rate: 0.00/hr
+Active assignments: 0
+exit=0
+1796347507.903 new -s tsl-105ec0e5bcdc4c5f --gpu L4
+[colab] Creating session 'tsl-105ec0e5bcdc4c5f'...
+[colab] Session READY.
+exit=0
+1796347556.521 sessions
+[tsl-105ec0e5bcdc4c5f] gpu-l4-s-ass1b0-1nuc3kzwetzp6 | Hardware: L4 | Shape: Standard | Variant: GPU
+exit=0
+1796347560.240 status -s tsl-105ec0e5bcdc4c5f
+[tsl-105ec0e5bcdc4c5f] gpu-l4-s-ass1b0-1nuc3kzwetzp6 | Hardware: L4 | Shape: Standard | Variant: GPU | Status: IDLE
+exit=0
+1796347563.995 exec -s tsl-105ec0e5bcdc4c5f
+exit=0
+1796347570.957 upload -s tsl-105ec0e5bcdc4c5f E:\Projects\Magixyne\Qwen-fastexpr\runs\qwen-tensor-ab-colab-l4\input.tar.gz /content/tsl-105ec0e5bcdc4c5f/input.tar.gz
+[colab] Uploaded 'E:\Projects\Magixyne\Qwen-fastexpr\runs\qwen-tensor-ab-colab-l4\input.tar.gz' to '/content/tsl-105ec0e5bcdc4c5f/input.tar.gz'
+exit=0
+1796347574.974 upload -s tsl-105ec0e5bcdc4c5f E:\Projects\Magixyne\Qwen-fastexpr\scripts\remote_entry.py /content/tsl-105ec0e5bcdc4c5f/bootstrap.py
+exit=124
+1796347599.988 download -s tsl-105ec0e5bcdc4c5f /content/tsl-105ec0e5bcdc4c5f/worker.json E:\Projects\Magixyne\Qwen-fastexpr\runs\qwen-tensor-ab-colab-l4\worker.json
+[colab] Download failed: File or directory not found: /content/tsl-105ec0e5bcdc4c5f/worker.json
+exit=1
+1796347603.217 download -s tsl-105ec0e5bcdc4c5f /content/tsl-105ec0e5bcdc4c5f/bootstrap.log E:\Projects\Magixyne\Qwen-fastexpr\runs\qwen-tensor-ab-colab-l4\bootstrap.log
+[colab] Download failed: File or directory not found: /content/tsl-105ec0e5bcdc4c5f/bootstrap.log
+exit=1
+1796347625.555 download -s tsl-105ec0e5bcdc4c5f /content/tsl-105ec0e5bcdc4c5f/remote.log E:\Projects\Magixyne\Qwen-fastexpr\runs\qwen-tensor-ab-colab-l4\remote.log
+[colab] Download failed: File or directory not found: /content/tsl-105ec0e5bcdc4c5f/remote.log
+exit=1
+1796347628.755 download -s tsl-105ec0e5bcdc4c5f /content/tsl-105ec0e5bcdc4c5f/result.sha256 E:\Projects\Magixyne\Qwen-fastexpr\runs\qwen-tensor-ab-colab-l4\result.sha256
+[colab] Download failed: File or directory not found: /content/tsl-105ec0e5bcdc4c5f/result.sha256
+exit=1
+1796347631.655 download -s tsl-105ec0e5bcdc4c5f /content/tsl-105ec0e5bcdc4c5f/result.tar E:\Projects\Magixyne\Qwen-fastexpr\runs\qwen-tensor-ab-colab-l4\result.tar
+[colab] Download failed: File or directory not found: /content/tsl-105ec0e5bcdc4c5f/result.tar
+exit=1
+1796347634.594 stop -s tsl-105ec0e5bcdc4c5f
+[colab] Stopping session 'tsl-105ec0e5bcdc4c5f'...
+[colab] Session terminated.
+exit=0
+1796347638.283 sessions
+[colab] No active sessions found on server.
+exit=0
+1796347641.694 usage
+Current balance: 202.02 compute units
+Usage rate: 0.00/hr
+Active assignments: 0
+exit=0

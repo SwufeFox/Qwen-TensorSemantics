@@ -35,7 +35,7 @@ answer 为 JSON 布尔、数值、单位字符串或 null。status 为 ok、insu
 
 扩展用独立 manifest。子算式包含见过的 safe_div 和 vec_mean 原语，预留两个集合均值相除的深度 2 组合。训练中的深度 2 组合用减法。
 
-## A/B 与预算锁定
+## 历史 SmolLM2 A/B 与预算锁定
 
 固定基座与 tokenizer revision，Apache-2.0。两组最后四层及最终 RMSNorm 参与 AdamW，其余语言权重冻结。训练种子 741。A 逐坐标序列化原值和 mask。B 在相同坐标处插入一个小编码器产生的数值 token，时间 patch 大小为 1。B 对 Vector 的有效长度内元素做共享映射和对称聚合。两组共享场景、目标、抽样 ID 序列、batch、步数与语言适配。两者 float32，保留完整提示词。B 的数值分支使用单独学习率。LM 使用贪心解码，评分器不修补生成文本。 [固定版 SmolLM2-135M](https://huggingface.co/HuggingFaceTB/SmolLM2-135M/tree/93efa2f097d58c2a74874c7e644dbc9b0cee75a2)
 
@@ -44,3 +44,9 @@ answer 为 JSON 布尔、数值、单位字符串或 null。status 为 ok、insu
 API 对照使用同一测试 JSONL，记录工具选择、参数、结果、用量、按配置价格估算的费用和失败状态。程序 oracle 单独提供上界，工具协议无法访问标签。预算键为空时不会发出请求。
 
 Colab 至多一次 T4 分配，控制端总上限四小时，最后 15 分钟专供归档回收和释放。身份、配额或流程门控阻塞时保留状态和产物。实际完成状态见实测报告。
+
+## Qwen3.5-4B Colab 对照
+
+当前 Colab 对照固定使用 Qwen3.5-4B 的文字主干、官方聊天模板和禁用思考模式的提示。A 序列化原始张量，B 在相同坐标注入数值 token。两组用末四层 FFN 的秩 16、缩放系数 32 的 LoRA，LoRA 参数为 FP32。优先使用 A100，A100、H100 和 L4 采用 BF16 权重，T4 采用 NF4 权重和 FP32 计算。每次成对比较固定同一 GPU、模型版本、精度和样本序列。 [固定模型版本](https://huggingface.co/Qwen/Qwen3.5-4B/tree/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a)
+
+两组各做 80 步样本内验证，再从同一基座各训练 800 步，评估冻结的 48 个开发场景。训练和评估按固定规模完成，无本地墙钟上限。样本内门槛以下的开发结果标记为探索性结果。正式测试要求两组都通过样本内门槛，且至少一组通过原开发门槛。零样本文字诊断使用历史对照的规范题和熟悉条款重组题。 [Colab 运行入口](../README.md#google-colab)

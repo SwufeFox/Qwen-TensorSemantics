@@ -20,7 +20,7 @@ def infer(checkpoint, source_data, out, device, base_source, batch, max_tokens):
                   output_order=cfg.get("output_order", "answer_first"),
                   trend_trace=cfg.get("trend_trace", False),
                   question_last=cfg.get("question_last", False),
-                  base=key.get("base", BASE), revision=key["revision"])
+                  base=key.get("base", BASE), revision=key["revision"], qwen_nf4=cfg.get("qwen_nf4", False))
     model.restore_parameters(ckpt["weights"])
     rows = load_rows(source_data)
     for row in rows:

@@ -12,7 +12,6 @@ from pathlib import Path
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("root", type=Path)
-    p.add_argument("work_deadline", type=float)
     p.add_argument("bundle_sha256")
     a = p.parse_args()
     a.root.mkdir(parents=True, exist_ok=True)
@@ -30,16 +29,11 @@ def main():
         with log.open("w") as f:
             for cmd in (
                 [sys.executable, "-m", "venv", "--without-pip", str(a.root / ".venv")],
-                [*pip, "install", "--disable-pip-version-check", "-e", ".[train]"],
+                [*pip, "install", "--disable-pip-version-check", "-e", ".[qwen]"],
                 [*pip, "freeze", "--exclude-editable"],
-                [python, "scripts/remote_pilot.py", "--root", str(a.root),
-                 "--deadline", str(a.work_deadline)],
+                [python, "scripts/remote_pilot.py", "--root", str(a.root)],
             ):
-                remaining = a.work_deadline - time.time()
-                if remaining <= 0:
-                    raise subprocess.TimeoutExpired(cmd, 0)
-                subprocess.run(cmd, cwd=a.root, check=True, stdout=f, stderr=subprocess.STDOUT,
-                               timeout=remaining)
+                subprocess.run(cmd, cwd=a.root, check=True, stdout=f, stderr=subprocess.STDOUT)
         state["status"] = "worker_completed"
     except (subprocess.SubprocessError, OSError, ValueError, tarfile.TarError) as exc:
         state["error"] = str(exc)
