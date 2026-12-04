@@ -11,6 +11,7 @@ import tarfile
 import time
 import uuid
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 
 def digest(path):
@@ -26,9 +27,10 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--cli", default="colab")
     p.add_argument("--auth", choices=["adc", "oauth2"], default="adc")
-    p.add_argument("--gpu", choices=["T4", "L4", "A100", "H100"], default="A100")
+    p.add_argument("--gpu", choices=["T4", "L4", "G4", "A100", "H100"], default="A100")
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--probe-only", action="store_true")
+    p.add_argument("--diagnostic-checkpoints", type=Path, help="run frozen Qwen diagnostics using the recovered L4 checkpoints")
     a = p.parse_args()
     root = Path(__file__).resolve().parents[1]
     a.out.mkdir(parents=True, exist_ok=False)
@@ -73,6 +75,20 @@ def main():
     def python(code, timeout=25, check=True):
         return cli("exec", "-s", name, timeout=timeout, check=check, code=code)
 
+    def transfer(*args, timeout, code=None):
+        for attempt in range(3):
+            status, output = cli(*args, timeout=timeout, check=False, code=code)
+            if status == 0:
+                return output
+            if status != 124 and not re.search(r"Connection was lost|timed out|502|503|504", output, re.IGNORECASE):
+                break
+            if attempt < 2:
+                time.sleep(10)
+        raise RuntimeError(f"Colab {args[0]} exit {status}; see controller.log")
+
+    def prepare(remote_code, timeout):
+        return transfer("exec", "-s", name, timeout=timeout, code=remote_code)
+
     def stop_signal(sig, frame):
         raise InterruptedError(f"signal {sig}")
 
@@ -84,8 +100,10 @@ def main():
             raise RuntimeError("controller verified against colab 0.8.0")
         if not a.probe_only:
             bundle = local / "input.tar.gz"
-            subprocess.run([sys.executable, str(root / "scripts/package_run.py"), "--output", str(bundle)],
-                           cwd=root, check=True, timeout=150)
+            package = [sys.executable, str(root / "scripts/package_run.py"), "--output", str(bundle)]
+            if a.diagnostic_checkpoints:
+                package += ["--diagnostic-checkpoints", str(a.diagnostic_checkpoints.resolve())]
+            subprocess.run(package, cwd=root, check=True, timeout=150)
         before = sessions(cli("sessions")[1])
         cli("usage")
         if a.probe_only:
@@ -113,21 +131,45 @@ def main():
             endpoint = sessions(cli("sessions")[1]).get(name)
         report["allocation"] = "confirmed"
         cli("status", "-s", name)
-        python(f"from pathlib import Path\nPath({remote!r}).mkdir(exist_ok=False)")
-        cli("upload", "-s", name, str(bundle), remote + "/input.tar.gz", timeout=120)
+        prepare(f"from pathlib import Path\nPath({remote!r}).mkdir(exist_ok=True)", timeout=60)
+        remote_bundle = remote + "/input.tar.gz"
+        chunks = []
+        if a.diagnostic_checkpoints:
+            # A single Contents API PUT expands the archive by 4/3 and timed out on Colab.
+            with TemporaryDirectory(dir=local) as staging, bundle.open("rb") as source:
+                for index, block in enumerate(iter(lambda: source.read(4 * 1024**2), b"")):
+                    part = Path(staging) / f"input.part-{index:03d}"
+                    part.write_bytes(block)
+                    transfer("upload", "-s", name, str(part), remote + "/" + part.name, timeout=150)
+                    chunks.append(part.name)
+        else:
+            transfer("upload", "-s", name, str(bundle), remote_bundle, timeout=120)
         bundle_sha256 = digest(bundle)
         cmd = ["python", remote + "/scripts/remote_entry.py", remote, bundle_sha256]
-        python("import hashlib, subprocess, tarfile\n"
-               "from pathlib import Path\n"
-               f"bundle_path = Path({remote + '/input.tar.gz'!r})\n"
-               "with bundle_path.open('rb') as source:\n"
-               f"    if hashlib.file_digest(source, 'sha256').hexdigest() != {bundle_sha256!r}:\n"
-               "        raise ValueError('uploaded bundle checksum mismatch')\n"
-               "with tarfile.open(bundle_path) as source:\n"
-               "    source.extract('scripts/remote_entry.py', bundle_path.parent, filter='data')\n"
-               f"worker = subprocess.Popen({cmd!r}, start_new_session=True, "
-               f"stdout=open({remote + '/bootstrap.log'!r}, 'w'), stderr=subprocess.STDOUT)\n"
-               "print(worker.pid)", timeout=90)
+        if a.diagnostic_checkpoints:
+            cmd.append("--diagnostic")
+        prepare("import hashlib, shutil, subprocess, tarfile\n"
+                "from pathlib import Path\n"
+                f"bundle_path = Path({remote_bundle!r})\n"
+                f"parts = [bundle_path.with_name(name) for name in {chunks!r}]\n"
+                "if parts and not bundle_path.exists():\n"
+                "    temporary = bundle_path.with_suffix('.tmp')\n"
+                "    with temporary.open('wb') as output:\n"
+                "        for part in parts:\n"
+                "            with part.open('rb') as source:\n"
+                "                shutil.copyfileobj(source, output)\n"
+                "    temporary.replace(bundle_path)\n"
+                "with bundle_path.open('rb') as source:\n"
+                f"    if hashlib.file_digest(source, 'sha256').hexdigest() != {bundle_sha256!r}:\n"
+                "        raise ValueError('uploaded bundle checksum mismatch')\n"
+                "for part in parts:\n"
+                "    part.unlink(missing_ok=True)\n"
+                "with tarfile.open(bundle_path) as source:\n"
+                "    source.extract('scripts/remote_entry.py', bundle_path.parent, filter='data')\n"
+                "if 'worker' not in globals():\n"
+                f"    worker = subprocess.Popen({cmd!r}, start_new_session=True, "
+                f"stdout=open({remote + '/bootstrap.log'!r}, 'w'), stderr=subprocess.STDOUT)\n"
+                "print(worker.pid)", timeout=90)
         while True:
             code, output = python(
                 "from pathlib import Path\n"
@@ -160,23 +202,37 @@ def main():
         if known:
             report["released"] = "unconfirmed"
             try:
-                for f in ("worker.json", "bootstrap.log", "remote.log", "result.sha256", "result.tar"):
-                    cli("download", "-s", name, remote + "/" + f, str(local / f),
-                        timeout=480 if f == "result.tar" else 30, check=False)
-                if (local / "result.tar").exists() and (local / "result.sha256").exists():
-                    actual = digest(local / "result.tar")
-                    if actual == (local / "result.sha256").read_text().strip():
-                        with tarfile.open(local / "result.tar") as tar:
-                            tar.extractall(local / "recovered", filter="data")
-                        report["artifact"] = "verified"
-                        worker_data = json.loads((local / "recovered/worker.json").read_text())
-                        report["worker_status"] = worker_data["status"]
-                        decision = local / "recovered/runs/colab/decision.json"
+                for f in ("worker.json", "bootstrap.log", "remote.log"):
+                    cli("download", "-s", name, remote + "/" + f, str(local / f), timeout=30, check=False)
+                result = local / "result.tar"
+                checksum = local / "result.sha256"
+                transfer("download", "-s", name, remote + "/" + result.name, str(result), timeout=480)
+                remote_checksum = remote + "/" + checksum.name
+                try:
+                    transfer("download", "-s", name, remote_checksum, str(checksum), timeout=30)
+                except RuntimeError:
+                    output = prepare("from pathlib import Path\n"
+                                     f"print('TSL_SHA256=' + Path({remote_checksum!r}).read_text().strip())", timeout=45)
+                    match = re.search(r"(?m)^TSL_SHA256=([0-9a-f]{64})\s*$", output)
+                    if match is None:
+                        raise RuntimeError("Colab worker checksum unavailable; see controller.log")
+                    checksum.write_text(match[1] + "\n", encoding="ascii")
+                if digest(result) == checksum.read_text(encoding="ascii").strip():
+                    with tarfile.open(result) as tar:
+                        tar.extractall(local / "recovered", filter="data")
+                    report["artifact"] = "verified"
+                    worker_data = json.loads((local / "recovered/worker.json").read_text())
+                    report["worker_status"] = worker_data["status"]
+                    results = local / "recovered/runs/colab"
+                    if a.diagnostic_checkpoints:
+                        decision = results / "diagnostic/decision.json"
                         if decision.exists():
-                            report["pilot_decision"] = json.loads(decision.read_text())["status"]
-                    else:
-                        report["artifact"] = "checksum_mismatch"
-            except (OSError, ValueError, tarfile.TarError, InterruptedError) as exc:
+                            report["diagnostic_decision"] = json.loads(decision.read_text())["status"]
+                    elif (decision := results / "decision.json").exists():
+                        report["pilot_decision"] = json.loads(decision.read_text())["status"]
+                else:
+                    report["artifact"] = "checksum_mismatch"
+            except (RuntimeError, OSError, ValueError, tarfile.TarError, InterruptedError) as exc:
                 report["artifact_error"] = str(exc)
             finally:
                 for _ in range(2):

@@ -1,0 +1,221 @@
+1796363968.083 version
+Version: 0.8.0
+exit=0
+1796363986.386 sessions
+[colab] No active sessions found on server.
+exit=0
+1796364001.038 usage
+Current balance: 195.17 compute units
+Usage rate: 0.00/hr
+Active assignments: 0
+exit=0
+1796364011.914 new -s tsl-f06827ce137049a9 --gpu L4
+[colab] Creating session 'tsl-f06827ce137049a9'...
+[colab] Session READY.
+exit=0
+1796364029.138 sessions
+[tsl-f06827ce137049a9] gpu-l4-s-ass1a0-18j32qj3jll6j | Hardware: L4 | Shape: Standard | Variant: GPU
+exit=0
+1796364042.464 status -s tsl-f06827ce137049a9
+[tsl-f06827ce137049a9] gpu-l4-s-ass1a0-18j32qj3jll6j | Hardware: L4 | Shape: Standard | Variant: GPU | Status: IDLE
+exit=0
+1796364054.861 exec -s tsl-f06827ce137049a9
+┌─────────────────────────────────────────────────────────────────────── Traceback (most recent call last) ───────────────────────────────────────────────────────────────────────┐
+│ E:\Projects\Magixyne\Qwen-fastexpr\.venv\Lib\site-packages\colab_cli\commands\execution.py:235 in exec_command                                                                  │
+│                                                                                                                                                                                 │
+│   232 │   │   │   )                                                                                                                                                             │
+│   233 │   │   │   state.prune_session(name)                                                                                                                                     │
+│   234 │   │   │   raise typer.Exit(1)                                                                                                                                           │
+│ > 235 │   │   raise e                                                                                                                                                           │
+│   236 │                                                                                                                                                                         │
+│   237 │   try:                                                                                                                                                                  │
+│   238 │   │   is_nb = file and file.endswith(".ipynb")                                                                                                                          │
+│                                                                                                                                                                                 │
+│ E:\Projects\Magixyne\Qwen-fastexpr\.venv\Lib\site-packages\colab_cli\commands\execution.py:225 in exec_command                                                                  │
+│                                                                                                                                                                                 │
+│   222 │   )                                                                                                                                                                     │
+│   223 │   try:                                                                                                                                                                  │
+│   224 │   │   # Ensure we are in /content which is the standard Colab working directory                                                                                         │
+│ > 225 │   │   runtime.execute_code(                                                                                                                                             │
+│   226 │   │   │   "import os; os.makedirs('/content', exist_ok=True); os.chdir('/content')"                                                                                     │
+│   227 │   │   )                                                                                                                                                                 │
+│   228 │   except Exception as e:                                                                                                                                                │
+│                                                                                                                                                                                 │
+│ E:\Projects\Magixyne\Qwen-fastexpr\.venv\Lib\site-packages\colab_cli\runtime.py:259 in execute_code                                                                             │
+│                                                                                                                                                                                 │
+│   256 │   │   │   │   │   │   if idx < len(outputs):                                                                                                                            │
+│   257 │   │   │   │   │   │   │   output_hook(outputs[idx])                                                                                                                     │
+│   258 │   │   │                                                                                                                                                                 │
+│ > 259 │   │   │   reply = self._execute_streaming(code, wrapped_output_hook, timeout)                                                                                           │
+│   260 │   │   │   reply_content = reply["content"] if reply else {"status": "error"}                                                                                            │
+│   261 │   │                                                                                                                                                                     │
+│   262 │   │   # If there's an error status but no error in outputs, synthesize one                                                                                              │
+│                                                                                                                                                                                 │
+│ E:\Projects\Magixyne\Qwen-fastexpr\.venv\Lib\site-packages\colab_cli\runtime.py:329 in _execute_streaming                                                                       │
+│                                                                                                                                                                                 │
+│   326 │   │   │   │   │   return msg                                                                                                                                            │
+│   327 │   │                                                                                                                                                                     │
+│   328 │   │   while True:                                                                                                                                                       │
+│ > 329 │   │   │   msg = next_message(client.get_iopub_msg, "output")                                                                                                            │
+│   330 │   │   │   output_hook(msg)                                                                                                                                              │
+│   331 │   │   │   if (                                                                                                                                                          │
+│   332 │   │   │   │   msg["header"]["msg_type"] == "status"                                                                                                                     │
+│                                                                                                                                                                                 │
+│ E:\Projects\Magixyne\Qwen-fastexpr\.venv\Lib\site-packages\colab_cli\runtime.py:305 in next_message                                                                             │
+│                                                                                                                                                                                 │
+│   302 │   │   │   deadline = (time.monotonic() + timeout) if timeout is not None else None                                                                                      │
+│   303 │   │   │   while True:                                                                                                                                                   │
+│   304 │   │   │   │   if not client.connection_ready.is_set():                                                                                                                  │
+│ > 305 │   │   │   │   │   raise RuntimeError("Connection was lost.")                                                                                                            │
+│   306 │   │   │   │   wait = _WAIT_SLICE_SEC                                                                                                                                    │
+│   307 │   │   │   │   if deadline is not None:                                                                                                                                  │
+│   308 │   │   │   │   │   left = deadline - time.monotonic()                                                                                                                    │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+RuntimeError: Connection was lost.
+exit=124
+1796364079.968 download -s tsl-f06827ce137049a9 /content/tsl-f06827ce137049a9/worker.json E:\Projects\Magixyne\Qwen-fastexpr\runs\qwen-bottleneck-queue-004-l4\worker.json
+[colab] Download failed: File or directory not found: /content/tsl-f06827ce137049a9/worker.json
+exit=1
+1796364090.693 download -s tsl-f06827ce137049a9 /content/tsl-f06827ce137049a9/bootstrap.log E:\Projects\Magixyne\Qwen-fastexpr\runs\qwen-bottleneck-queue-004-l4\bootstrap.log
+[colab] Download failed: File or directory not found: /content/tsl-f06827ce137049a9/bootstrap.log
+exit=1
+1796364119.584 download -s tsl-f06827ce137049a9 /content/tsl-f06827ce137049a9/remote.log E:\Projects\Magixyne\Qwen-fastexpr\runs\qwen-bottleneck-queue-004-l4\remote.log
+[colab] Download failed: File or directory not found: /content/tsl-f06827ce137049a9/remote.log
+exit=1
+1796364129.923 download -s tsl-f06827ce137049a9 /content/tsl-f06827ce137049a9/result.sha256 E:\Projects\Magixyne\Qwen-fastexpr\runs\qwen-bottleneck-queue-004-l4\result.sha256
+[colab] Download failed: File or directory not found: /content/tsl-f06827ce137049a9/result.sha256
+exit=1
+1796364142.448 download -s tsl-f06827ce137049a9 /content/tsl-f06827ce137049a9/result.tar E:\Projects\Magixyne\Qwen-fastexpr\runs\qwen-bottleneck-queue-004-l4\result.tar
+[colab] Download failed: File or directory not found: /content/tsl-f06827ce137049a9/result.tar
+exit=1
+1796364156.394 stop -s tsl-f06827ce137049a9
+[colab] Stopping session 'tsl-f06827ce137049a9'...
+SSLError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)
+
+The above exception was the direct cause of the following exception:
+
+┌─────────────────────────────────────────────────────────────────────── Traceback (most recent call last) ───────────────────────────────────────────────────────────────────────┐
+│ E:\Projects\Magixyne\Qwen-fastexpr\.venv\Lib\site-packages\requests\adapters.py:696 in send                                                                                     │
+│                                                                                                                                                                                 │
+│   693 │   │   │   resolved_timeout = TimeoutSauce(connect=timeout, read=timeout)                                                                                                │
+│   694 │   │                                                                                                                                                                     │
+│   695 │   │   try:                                                                                                                                                              │
+│ > 696 │   │   │   resp = conn.urlopen(                                                                                                                                          │
+│   697 │   │   │   │   method=request.method,                                                                                                                                    │
+│   698 │   │   │   │   url=url,                                                                                                                                                  │
+│   699 │   │   │   │   body=request.body,  # type: ignore[arg-type]  # urllib3 stubs don't accept Iterable[bytes | str]                                                          │
+│                                                                                                                                                                                 │
+│ E:\Projects\Magixyne\Qwen-fastexpr\.venv\Lib\site-packages\urllib3\connectionpool.py:847 in urlopen                                                                             │
+│                                                                                                                                                                                 │
+│    844 │   │   │   elif isinstance(new_e, (OSError, HTTPException)):                                                                                                            │
+│    845 │   │   │   │   new_e = ProtocolError("Connection aborted.", new_e)                                                                                                      │
+│    846 │   │   │                                                                                                                                                                │
+│ >  847 │   │   │   retries = retries.increment(                                                                                                                                 │
+│    848 │   │   │   │   method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]                                                                                      │
+│    849 │   │   │   )                                                                                                                                                            │
+│    850 │   │   │   retries.sleep()                                                                                                                                              │
+│                                                                                                                                                                                 │
+│ E:\Projects\Magixyne\Qwen-fastexpr\.venv\Lib\site-packages\urllib3\util\retry.py:555 in increment                                                                               │
+│                                                                                                                                                                                 │
+│   552 │   │                                                                                                                                                                     │
+│   553 │   │   if new_retry.is_exhausted():                                                                                                                                      │
+│   554 │   │   │   reason = error or ResponseError(cause)                                                                                                                        │
+│ > 555 │   │   │   raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]                                                                                 │
+│   556 │   │                                                                                                                                                                     │
+│   557 │   │   log.debug("Incremented Retry for (url='%s'): %r", url, new_retry)                                                                                                 │
+│   558                                                                                                                                                                           │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+MaxRetryError: HTTPSConnectionPool(host='colab.research.google.com', port=443): Max retries exceeded with url: /tun/m/unassign/gpu-l4-s-ass1a0-18j32qj3jll6j?authuser=0 (Caused by 
+SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)')))
+
+During handling of the above exception, another exception occurred:
+
+┌─────────────────────────────────────────────────────────────────────── Traceback (most recent call last) ───────────────────────────────────────────────────────────────────────┐
+│ E:\Projects\Magixyne\Qwen-fastexpr\.venv\Lib\site-packages\colab_cli\commands\session.py:371 in stop                                                                            │
+│                                                                                                                                                                                 │
+│   368 │   except Exception:                                                                                                                                                     │
+│   369 │   │   pass                                                                                                                                                              │
+│   370 │                                                                                                                                                                         │
+│ > 371 │   state.client.unassign(s.endpoint)                                                                                                                                     │
+│   372 │   state.store.remove(name)                                                                                                                                              │
+│   373 │   state.history.log_event(name, "session_terminated", {"reason": "user_requested"})                                                                                     │
+│   374 │   typer.echo("[colab] Session terminated.")                                                                                                                             │
+│                                                                                                                                                                                 │
+│ E:\Projects\Magixyne\Qwen-fastexpr\.venv\Lib\site-packages\colab_cli\client.py:268 in unassign                                                                                  │
+│                                                                                                                                                                                 │
+│   265 │                                                                                                                                                                         │
+│   266 │   def unassign(self, endpoint: str):                                                                                                                                    │
+│   267 │   │   url = urljoin(self.colab_domain, f"{TUN_ENDPOINT}/unassign/{endpoint}")                                                                                           │
+│ > 268 │   │   resp = self._issue_request(url, schema=GetUnassignRequest)                                                                                                        │
+│   269 │   │   headers = {COLAB_XSRF_TOKEN_HEADER["key"]: resp.token}                                                                                                            │
+│   270 │   │   return self._issue_request(                                                                                                                                       │
+│   271 │   │   │   url, method="POST", headers=headers, schema=BaseModel                                                                                                         │
+│                                                                                                                                                                                 │
+│ E:\Projects\Magixyne\Qwen-fastexpr\.venv\Lib\site-packages\colab_cli\client.py:229 in _issue_request                                                                            │
+│                                                                                                                                                                                 │
+│   226 │   │   self.logger.debug(f"Request: {method} {endpoint}")                                                                                                                │
+│   227 │   │   self.logger.debug(f"Params: {params}")                                                                                                                            │
+│   228 │   │                                                                                                                                                                     │
+│ > 229 │   │   response = self.session.request(                                                                                                                                  │
+│   230 │   │   │   method, endpoint, headers=request_headers, params=params, **kwargs                                                                                            │
+│   231 │   │   )                                                                                                                                                                 │
+│   232                                                                                                                                                                           │
+│                                                                                                                                                                                 │
+│ E:\Projects\Magixyne\Qwen-fastexpr\.venv\Lib\site-packages\google\auth\transport\requests.py:749 in request                                                                     │
+│                                                                                                                                                                                 │
+│   746 │   │                                                                                                                                                                     │
+│   747 │   │   with TimeoutGuard(remaining_time) as guard:                                                                                                                       │
+│   748 │   │   │   _helpers.request_log(_LOGGER, method, url, data, headers)                                                                                                     │
+│ > 749 │   │   │   response = super(AuthorizedSession, self).request(                                                                                                            │
+│   750 │   │   │   │   method,                                                                                                                                                   │
+│   751 │   │   │   │   url,                                                                                                                                                      │
+│   752 │   │   │   │   data=data,                                                                                                                                                │
+│                                                                                                                                                                                 │
+│ E:\Projects\Magixyne\Qwen-fastexpr\.venv\Lib\site-packages\requests\sessions.py:651 in request                                                                                  │
+│                                                                                                                                                                                 │
+│   648 │   │   │   "allow_redirects": allow_redirects,                                                                                                                           │
+│   649 │   │   }                                                                                                                                                                 │
+│   650 │   │   send_kwargs.update(settings)                                                                                                                                      │
+│ > 651 │   │   resp = self.send(prep, **send_kwargs)                                                                                                                             │
+│   652 │   │                                                                                                                                                                     │
+│   653 │   │   return resp                                                                                                                                                       │
+│   654                                                                                                                                                                           │
+│                                                                                                                                                                                 │
+│ E:\Projects\Magixyne\Qwen-fastexpr\.venv\Lib\site-packages\requests\sessions.py:784 in send                                                                                     │
+│                                                                                                                                                                                 │
+│   781 │   │   start = preferred_clock()                                                                                                                                         │
+│   782 │   │                                                                                                                                                                     │
+│   783 │   │   # Send the request                                                                                                                                                │
+│ > 784 │   │   r = adapter.send(request, **kwargs)                                                                                                                               │
+│   785 │   │                                                                                                                                                                     │
+│   786 │   │   # Total elapsed time of the request (approximately)                                                                                                               │
+│   787 │   │   elapsed = preferred_clock() - start                                                                                                                               │
+│                                                                                                                                                                                 │
+│ E:\Projects\Magixyne\Qwen-fastexpr\.venv\Lib\site-packages\requests\adapters.py:727 in send                                                                                     │
+│                                                                                                                                                                                 │
+│   724 │   │   │                                                                                                                                                                 │
+│   725 │   │   │   if isinstance(e.reason, _SSLError):                                                                                                                           │
+│   726 │   │   │   │   # This branch is for urllib3 v1.22 and later.                                                                                                             │
+│ > 727 │   │   │   │   raise SSLError(e, request=request)                                                                                                                        │
+│   728 │   │   │                                                                                                                                                                 │
+│   729 │   │   │   raise ConnectionError(e, request=request)                                                                                                                     │
+│   730                                                                                                                                                                           │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+SSLError: HTTPSConnectionPool(host='colab.research.google.com', port=443): Max retries exceeded with url: /tun/m/unassign/gpu-l4-s-ass1a0-18j32qj3jll6j?authuser=0 (Caused by 
+SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1032)')))
+exit=1
+1796364177.266 sessions
+[tsl-f06827ce137049a9] gpu-l4-s-ass1a0-18j32qj3jll6j | Hardware: L4 | Shape: Standard | Variant: GPU
+exit=0
+1796364187.097 stop -s tsl-f06827ce137049a9
+[colab] Stopping session 'tsl-f06827ce137049a9'...
+[colab] Session terminated.
+exit=0
+1796364193.365 sessions
+[colab] No active sessions found on server.
+exit=0
+1796364198.270 usage
+Current balance: 195.17 compute units
+Usage rate: 0.00/hr
+Active assignments: 0
+exit=0

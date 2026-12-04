@@ -92,6 +92,8 @@ python scripts/colab_controller.py --auth adc --gpu A100 --out runs/colab-pilot
 
 分配成功后，控制器安装依赖、校验输入、执行样本内验证与成对训练，并记录实测吞吐。本流程以固定步数和评估门槛控制实验规模。控制器下载并验证归档，终止本次会话，再查询释放状态。分配超时后查询服务器并记录尚未确认归属的分配。正式模型扩展须通过核心门槛并单独安排预算。
 
+冻结检查点读出、thinking 零样本对照及复现命令见 [Qwen 张量理解瓶颈诊断](docs/qwen_bottlenecks.md)。
+
 ## API＋工具
 
 复制 configs/api.json，设置明确的 HTTPS Chat Completions 兼容 endpoint、model、用量单价、预算和请求上限。以环境变量 TSL_API_KEY 提供已配置凭据。缺一项时记录 not_run。适配器依赖供应商返回逐次 usage，以便据实估计金额。出现计费未知的响应时终止运行。
@@ -100,4 +102,4 @@ python scripts/colab_controller.py --auth adc --gpu A100 --out runs/colab-pilot
 python -m tensor_semantics.api --config configs/api.json --test data/core/test.jsonl --out runs/api
 ```
 
-工具可读取原值、计算窗口统计、换算单位，或执行模型明确构造的 AST。API 适配器按同一评分规则评估最终生成，并记录工具调用名、参数和结果。
+工具可读取原值、计算窗口统计、换算单位，或执行模型明确构造的 AST。API 适配器按同一评分规则评估最终生成，并记录工具调用名、参数和结果。使用 `--no-tools` 运行同一接口的无工具对照。

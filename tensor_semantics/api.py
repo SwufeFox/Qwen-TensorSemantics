@@ -14,7 +14,7 @@ from .tools import tool, tool_schemas
 
 def ask(row, cfg, remaining, remaining_requests):
     messages = [{"role": "user", "content": serialize(row)}]
-    schemas = tool_schemas()
+    schemas = tool_schemas() if cfg.get("tools_enabled", True) else None
     counts, cost, calls, network_calls = {"prompt_tokens": 0, "completion_tokens": 0}, 0., [], 0
     text, status = "", "turn_limit"
     began = time.monotonic()
@@ -22,8 +22,10 @@ def ask(row, cfg, remaining, remaining_requests):
         if network_calls >= remaining_requests:
             status = "request_limit"
             break
-        payload = {"model": cfg["model"], "messages": messages, "tools": schemas,
+        payload = {"model": cfg["model"], "messages": messages,
                    "temperature": 0, "max_tokens": cfg["max_tokens"]}
+        if schemas is not None:
+            payload["tools"] = schemas
         data = compact(payload).encode()
         # Caller supplies a billable input ceiling for the chosen provider. Use a
         # conservative byte guard in addition to the explicitly provisioned ceiling.
@@ -59,6 +61,9 @@ def ask(row, cfg, remaining, remaining_requests):
             text = message.get("content") or ""
             status = "completed"
             break
+        if schemas is None:
+            status = "unexpected_tool_call"
+            break
         if len(calls) + len(requested) > cfg["max_tool_calls"]:
             status = "tool_limit"
             break
@@ -84,14 +89,17 @@ def main():
     parser.add_argument("--config", required=True)
     parser.add_argument("--test", required=True)
     parser.add_argument("--out", required=True)
+    parser.add_argument("--no-tools", action="store_true", help="omit tools from provider requests")
     args = parser.parse_args()
     cfg = json.loads(Path(args.config).read_text())
+    cfg["tools_enabled"] = not args.no_tools
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     if (not os.getenv("TSL_API_KEY") or not cfg.get("endpoint") or not cfg.get("model")
             or cfg.get("budget_usd", 0) <= 0 or cfg.get("max_requests", 0) <= 0):
-        (out / "api.json").write_text(
-            '{"status":"not_run","reason":"requires explicit monetary and request budgets, model, endpoint, and TSL_API_KEY"}\n')
+        summary = {"status": "not_run", "tools_enabled": cfg["tools_enabled"], "requests": 0,
+                   "reason": "requires explicit monetary and request budgets, model, endpoint, and TSL_API_KEY"}
+        (out / "api.json").write_text(json.dumps(summary, indent=2) + "\n")
         return
     if not cfg["endpoint"].startswith("https://") or min(cfg["input_per_million"], cfg["output_per_million"]) < 0:
         raise ValueError("HTTPS and nonnegative prices required")
@@ -109,10 +117,12 @@ def main():
             preds.append(p)
             total += p["cost_usd"]
             requests += p["requests"]
-            if p["api_status"].startswith(("unmetered_error", "provider_ceiling_exceeded", "budget", "request_limit")):
+            if p["api_status"].startswith(("unmetered_error", "provider_ceiling_exceeded", "budget",
+                                            "request_limit", "unexpected_tool_call")):
                 break
     calls = [c for p in preds for c in p["tool_calls"]]
     summary = {"status": "complete" if len(preds) == len(rows) else "partial",
+               "tools_enabled": cfg["tools_enabled"],
                "priced_usage_usd": total, "evaluated_rows": len(preds), "test_rows": len(rows),
                "requests": sum(p["requests"] for p in preds), "tool_calls": len(calls),
                "valid_tool_calls": sum(c["valid"] for c in calls), **report(preds)}

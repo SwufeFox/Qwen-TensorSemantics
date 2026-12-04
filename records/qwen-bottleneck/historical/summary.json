@@ -1,0 +1,3036 @@
+{
+  "source": {
+    "manifest_sha256": "e9f1837480836facdb826d3c621adc25396dd9e97ed1c45d3185cb463533effe",
+    "archive_sha256": {
+      "pilot-A/steps.jsonl": "362087d3fd2ed3ec34b7be080ab754c4170f2d49540822a11da35f8ad959c70a",
+      "pilot-A/dev.predictions.jsonl": "e0722006dcc83629a0550a02708e6cb6401a6c9b65c258b674d1769b2d39e321",
+      "pilot-A/dev.metrics.json": "290a9acd4c1a53abc5e0f96dc31bfe5d11e3266b53a64810ddb4fef84abadc22",
+      "pilot-A/run.json": "b2d2ae2110df8267b58633b77719d1a08c7ed2edb36ef47bcbe77039a77ca8b1",
+      "pilot-B/steps.jsonl": "b5176bded2c4333c7fa95065bfd755ed2cc9588b67b60d42cd818a4ca1352bff",
+      "pilot-B/dev.predictions.jsonl": "7bcdf7da74d632acfcbde4823d566f86ea493f1305b6403b8fb38951dade53c3",
+      "pilot-B/dev.metrics.json": "57c0b3eb21cb680ef2993524696b6301d85c4d6f7c07997ad799aae241cd5cf9",
+      "pilot-B/run.json": "2349e82181a9f21b7d7719b352d6947a79080fab15b4799f95a3c847507bcfc9"
+    },
+    "pilot_decision": "smoke_gate_failed",
+    "dev_status": "exploratory"
+  },
+  "coverage": {
+    "identical_draws_and_order": true,
+    "steps_per_arm": 800,
+    "frozen_train_rows": 3328,
+    "items": 3072,
+    "unique_seen": 1996,
+    "draws": 3200,
+    "families": {
+      "delta": {
+        "items": 256,
+        "unique_seen": 162,
+        "draws": 260
+      },
+      "joint": {
+        "items": 1280,
+        "unique_seen": 828,
+        "draws": 1301
+      },
+      "observed": {
+        "items": 1024,
+        "unique_seen": 664,
+        "draws": 1081
+      },
+      "paired": {
+        "items": 512,
+        "unique_seen": 342,
+        "draws": 558
+      }
+    },
+    "scenarios": 256,
+    "visited_scenarios": 256,
+    "complete_scenarios": 3,
+    "unique_seen_per_scenario_histogram": {
+      "3": 2,
+      "4": 4,
+      "5": 21,
+      "6": 24,
+      "7": 58,
+      "8": 55,
+      "9": 57,
+      "10": 22,
+      "11": 10,
+      "12": 3
+    },
+    "draws_per_item_histogram": {
+      "0": 1076,
+      "1": 1144,
+      "2": 580,
+      "3": 209,
+      "4": 51,
+      "5": 9,
+      "6": 2,
+      "8": 1
+    }
+  },
+  "replay": {
+    "scope": "Every frozen dev row in each arm",
+    "intervention": "Replace emitted finite numeric values at valid visible scalar coordinates only",
+    "coordinate_metric": "Required endpoint recall ignoring claimed value, including masked endpoints",
+    "interpretation": "Rescues bound the gain from perfect copying at these emitted coordinates, conditional on fixed answers, statuses and evidence structure"
+  },
+  "arms": {
+    "A": {
+      "before": {
+        "metrics": {
+          "delta": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.125,
+            "evidence": 1,
+            "joint": 0.125
+          },
+          "delta/base": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.125,
+            "evidence": 1,
+            "joint": 0.125
+          },
+          "delta:in_region": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.125,
+            "evidence": 1,
+            "joint": 0.125
+          },
+          "joint": {
+            "n": 816,
+            "json": 1,
+            "answer": 0.5588235294117647,
+            "evidence": 0.7193627450980392,
+            "joint": 0.40441176470588236
+          },
+          "joint/anonymous_quad_0_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.0625,
+            "evidence": 1,
+            "joint": 0.0625
+          },
+          "joint/anonymous_quad_0_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 0.3958333333333333,
+            "joint": 0.3958333333333333
+          },
+          "joint/anonymous_quad_1_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "joint/anonymous_quad_1_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 0,
+            "evidence": 0.75,
+            "joint": 0
+          },
+          "joint/masked": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "joint/paraphrase_quad_0_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.22916666666666666,
+            "evidence": 1,
+            "joint": 0.22916666666666666
+          },
+          "joint/paraphrase_quad_0_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 0.9791666666666666,
+            "joint": 0.9791666666666666
+          },
+          "joint/paraphrase_quad_1_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "joint/paraphrase_quad_1_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 0,
+            "evidence": 1,
+            "joint": 0
+          },
+          "joint/quad_0_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.125,
+            "evidence": 1,
+            "joint": 0.125
+          },
+          "joint/quad_0_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "joint/quad_1_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "joint/quad_1_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 0,
+            "evidence": 1,
+            "joint": 0
+          },
+          "joint/wording_quad_0_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.1875,
+            "evidence": 0.020833333333333332,
+            "joint": 0.020833333333333332
+          },
+          "joint/wording_quad_0_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.8958333333333334,
+            "evidence": 0.0625,
+            "joint": 0.041666666666666664
+          },
+          "joint/wording_quad_1_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 0.020833333333333332,
+            "joint": 0.020833333333333332
+          },
+          "joint/wording_quad_1_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 0,
+            "evidence": 0,
+            "joint": 0
+          },
+          "joint:in_region": {
+            "n": 816,
+            "json": 1,
+            "answer": 0.5588235294117647,
+            "evidence": 0.7193627450980392,
+            "joint": 0.40441176470588236
+          },
+          "metadata": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.125,
+            "evidence": 0.14583333333333334,
+            "joint": 0.125
+          },
+          "metadata/unit": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.125,
+            "evidence": 0.14583333333333334,
+            "joint": 0.125
+          },
+          "metadata:in_region": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.125,
+            "evidence": 0.14583333333333334,
+            "joint": 0.125
+          },
+          "observed": {
+            "n": 192,
+            "json": 1,
+            "answer": 0.578125,
+            "evidence": 1,
+            "joint": 0.578125
+          },
+          "observed/quad_0_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.25,
+            "evidence": 1,
+            "joint": 0.25
+          },
+          "observed/quad_0_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.0625,
+            "evidence": 1,
+            "joint": 0.0625
+          },
+          "observed/quad_1_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "observed/quad_1_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "observed:in_region": {
+            "n": 192,
+            "json": 1,
+            "answer": 0.578125,
+            "evidence": 1,
+            "joint": 0.578125
+          },
+          "overall": {
+            "n": 1296,
+            "json": 1,
+            "answer": 0.5208333333333334,
+            "evidence": 0.7175925925925926,
+            "joint": 0.4236111111111111
+          },
+          "paired": {
+            "n": 192,
+            "json": 1,
+            "answer": 0.5,
+            "evidence": 0.5,
+            "joint": 0.5
+          },
+          "paired/aligned": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "paired/assets_aligned": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "paired/assets_shuffled": {
+            "n": 48,
+            "json": 1,
+            "answer": 0,
+            "evidence": 0,
+            "joint": 0
+          },
+          "paired/shuffled": {
+            "n": 48,
+            "json": 1,
+            "answer": 0,
+            "evidence": 0,
+            "joint": 0
+          },
+          "paired:in_region": {
+            "n": 192,
+            "json": 1,
+            "answer": 0.5,
+            "evidence": 0.5,
+            "joint": 0.5
+          }
+        },
+        "interventions": {
+          "quad_all": {
+            "n": 48,
+            "joint_both": 0
+          },
+          "definition_flip": {
+            "n": 192,
+            "joint_both": 0.0625
+          },
+          "numeric_flip": {
+            "n": 192,
+            "joint_both": 0.0625
+          },
+          "paraphrase": {
+            "n": 192,
+            "joint_both": 0.5260416666666666
+          },
+          "anonymous": {
+            "n": 192,
+            "joint_both": 0.3645833333333333
+          },
+          "wording": {
+            "n": 192,
+            "joint_both": 0.020833333333333332
+          },
+          "question_flip": {
+            "n": 96,
+            "joint_both": 0.03125
+          },
+          "pairing_update": {
+            "n": 48,
+            "joint_both": 0
+          },
+          "asset_reorder": {
+            "n": 96,
+            "joint_both": 0.5
+          }
+        }
+      },
+      "after": {
+        "metrics": {
+          "delta": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.125,
+            "evidence": 1,
+            "joint": 0.125
+          },
+          "delta/base": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.125,
+            "evidence": 1,
+            "joint": 0.125
+          },
+          "delta:in_region": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.125,
+            "evidence": 1,
+            "joint": 0.125
+          },
+          "joint": {
+            "n": 816,
+            "json": 1,
+            "answer": 0.5588235294117647,
+            "evidence": 0.7193627450980392,
+            "joint": 0.40441176470588236
+          },
+          "joint/anonymous_quad_0_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.0625,
+            "evidence": 1,
+            "joint": 0.0625
+          },
+          "joint/anonymous_quad_0_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 0.3958333333333333,
+            "joint": 0.3958333333333333
+          },
+          "joint/anonymous_quad_1_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "joint/anonymous_quad_1_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 0,
+            "evidence": 0.75,
+            "joint": 0
+          },
+          "joint/masked": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "joint/paraphrase_quad_0_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.22916666666666666,
+            "evidence": 1,
+            "joint": 0.22916666666666666
+          },
+          "joint/paraphrase_quad_0_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 0.9791666666666666,
+            "joint": 0.9791666666666666
+          },
+          "joint/paraphrase_quad_1_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "joint/paraphrase_quad_1_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 0,
+            "evidence": 1,
+            "joint": 0
+          },
+          "joint/quad_0_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.125,
+            "evidence": 1,
+            "joint": 0.125
+          },
+          "joint/quad_0_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "joint/quad_1_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "joint/quad_1_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 0,
+            "evidence": 1,
+            "joint": 0
+          },
+          "joint/wording_quad_0_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.1875,
+            "evidence": 0.020833333333333332,
+            "joint": 0.020833333333333332
+          },
+          "joint/wording_quad_0_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.8958333333333334,
+            "evidence": 0.0625,
+            "joint": 0.041666666666666664
+          },
+          "joint/wording_quad_1_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 0.020833333333333332,
+            "joint": 0.020833333333333332
+          },
+          "joint/wording_quad_1_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 0,
+            "evidence": 0,
+            "joint": 0
+          },
+          "joint:in_region": {
+            "n": 816,
+            "json": 1,
+            "answer": 0.5588235294117647,
+            "evidence": 0.7193627450980392,
+            "joint": 0.40441176470588236
+          },
+          "metadata": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.125,
+            "evidence": 0.14583333333333334,
+            "joint": 0.125
+          },
+          "metadata/unit": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.125,
+            "evidence": 0.14583333333333334,
+            "joint": 0.125
+          },
+          "metadata:in_region": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.125,
+            "evidence": 0.14583333333333334,
+            "joint": 0.125
+          },
+          "observed": {
+            "n": 192,
+            "json": 1,
+            "answer": 0.578125,
+            "evidence": 1,
+            "joint": 0.578125
+          },
+          "observed/quad_0_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.25,
+            "evidence": 1,
+            "joint": 0.25
+          },
+          "observed/quad_0_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.0625,
+            "evidence": 1,
+            "joint": 0.0625
+          },
+          "observed/quad_1_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "observed/quad_1_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "observed:in_region": {
+            "n": 192,
+            "json": 1,
+            "answer": 0.578125,
+            "evidence": 1,
+            "joint": 0.578125
+          },
+          "overall": {
+            "n": 1296,
+            "json": 1,
+            "answer": 0.5208333333333334,
+            "evidence": 0.7175925925925926,
+            "joint": 0.4236111111111111
+          },
+          "paired": {
+            "n": 192,
+            "json": 1,
+            "answer": 0.5,
+            "evidence": 0.5,
+            "joint": 0.5
+          },
+          "paired/aligned": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "paired/assets_aligned": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "paired/assets_shuffled": {
+            "n": 48,
+            "json": 1,
+            "answer": 0,
+            "evidence": 0,
+            "joint": 0
+          },
+          "paired/shuffled": {
+            "n": 48,
+            "json": 1,
+            "answer": 0,
+            "evidence": 0,
+            "joint": 0
+          },
+          "paired:in_region": {
+            "n": 192,
+            "json": 1,
+            "answer": 0.5,
+            "evidence": 0.5,
+            "joint": 0.5
+          }
+        },
+        "interventions": {
+          "quad_all": {
+            "n": 48,
+            "joint_both": 0
+          },
+          "definition_flip": {
+            "n": 192,
+            "joint_both": 0.0625
+          },
+          "numeric_flip": {
+            "n": 192,
+            "joint_both": 0.0625
+          },
+          "paraphrase": {
+            "n": 192,
+            "joint_both": 0.5260416666666666
+          },
+          "anonymous": {
+            "n": 192,
+            "joint_both": 0.3645833333333333
+          },
+          "wording": {
+            "n": 192,
+            "joint_both": 0.020833333333333332
+          },
+          "question_flip": {
+            "n": 96,
+            "joint_both": 0.03125
+          },
+          "pairing_update": {
+            "n": 48,
+            "joint_both": 0
+          },
+          "asset_reorder": {
+            "n": 96,
+            "joint_both": 0.5
+          }
+        }
+      },
+      "counts": {
+        "delta": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 6,
+            "evidence": 48,
+            "joint": 6
+          },
+          "after": {
+            "json": 48,
+            "answer": 6,
+            "evidence": 48,
+            "joint": 6
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 0,
+          "scalar_value_edits": 0
+        },
+        "delta/base": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 6,
+            "evidence": 48,
+            "joint": 6
+          },
+          "after": {
+            "json": 48,
+            "answer": 6,
+            "evidence": 48,
+            "joint": 6
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 0,
+          "scalar_value_edits": 0
+        },
+        "joint": {
+          "n": 816,
+          "before": {
+            "json": 816,
+            "answer": 456,
+            "evidence": 587,
+            "joint": 330
+          },
+          "after": {
+            "json": 816,
+            "answer": 456,
+            "evidence": 587,
+            "joint": 330
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 1,
+          "scalar_value_edits": 1,
+          "coordinates": {
+            "attempts": 816,
+            "required": 1632,
+            "emitted_required": 1632,
+            "complete_attempts": 816,
+            "missing_attempts": 0,
+            "missing_among_before_evidence_failures": 0,
+            "missing_and_correct_answer": 0,
+            "target_attempts": 816,
+            "correct_mapping_attempts": 587
+          }
+        },
+        "joint/anonymous_quad_0_identity": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 3,
+            "evidence": 48,
+            "joint": 3
+          },
+          "after": {
+            "json": 48,
+            "answer": 3,
+            "evidence": 48,
+            "joint": 3
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 0,
+          "scalar_value_edits": 0,
+          "coordinates": {
+            "attempts": 48,
+            "required": 96,
+            "emitted_required": 96,
+            "complete_attempts": 48,
+            "missing_attempts": 0,
+            "missing_among_before_evidence_failures": 0,
+            "missing_and_correct_answer": 0,
+            "target_attempts": 48,
+            "correct_mapping_attempts": 48
+          }
+        },
+        "joint/anonymous_quad_0_inverse": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 48,
+            "evidence": 19,
+            "joint": 19
+          },
+          "after": {
+            "json": 48,
+            "answer": 48,
+            "evidence": 19,
+            "joint": 19
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 0,
+          "scalar_value_edits": 0,
+          "coordinates": {
+            "attempts": 48,
+            "required": 96,
+            "emitted_required": 96,
+            "complete_attempts": 48,
+            "missing_attempts": 0,
+            "missing_among_before_evidence_failures": 0,
+            "missing_and_correct_answer": 0,
+            "target_attempts": 48,
+            "correct_mapping_attempts": 19
+          }
+        },
+        "joint/anonymous_quad_1_identity": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 48,
+            "evidence": 48,
+            "joint": 48
+          },
+          "after": {
+            "json": 48,
+            "answer": 48,
+            "evidence": 48,
+            "joint": 48
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 0,
+          "scalar_value_edits": 0,
+          "coordinates": {
+            "attempts": 48,
+            "required": 96,
+            "emitted_required": 96,
+            "complete_attempts": 48,
+            "missing_attempts": 0,
+            "missing_among_before_evidence_failures": 0,
+            "missing_and_correct_answer": 0,
+            "target_attempts": 48,
+            "correct_mapping_attempts": 48
+          }
+        },
+        "joint/anonymous_quad_1_inverse": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 0,
+            "evidence": 36,
+            "joint": 0
+          },
+          "after": {
+            "json": 48,
+            "answer": 0,
+            "evidence": 36,
+            "joint": 0
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 0,
+          "scalar_value_edits": 0,
+          "coordinates": {
+            "attempts": 48,
+            "required": 96,
+            "emitted_required": 96,
+            "complete_attempts": 48,
+            "missing_attempts": 0,
+            "missing_among_before_evidence_failures": 0,
+            "missing_and_correct_answer": 0,
+            "target_attempts": 48,
+            "correct_mapping_attempts": 36
+          }
+        },
+        "joint/masked": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 48,
+            "evidence": 48,
+            "joint": 48
+          },
+          "after": {
+            "json": 48,
+            "answer": 48,
+            "evidence": 48,
+            "joint": 48
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 0,
+          "scalar_value_edits": 0,
+          "coordinates": {
+            "attempts": 48,
+            "required": 96,
+            "emitted_required": 96,
+            "complete_attempts": 48,
+            "missing_attempts": 0,
+            "missing_among_before_evidence_failures": 0,
+            "missing_and_correct_answer": 0,
+            "target_attempts": 48,
+            "correct_mapping_attempts": 48
+          }
+        },
+        "joint/paraphrase_quad_0_identity": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 11,
+            "evidence": 48,
+            "joint": 11
+          },
+          "after": {
+            "json": 48,
+            "answer": 11,
+            "evidence": 48,
+            "joint": 11
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 0,
+          "scalar_value_edits": 0,
+          "coordinates": {
+            "attempts": 48,
+            "required": 96,
+            "emitted_required": 96,
+            "complete_attempts": 48,
+            "missing_attempts": 0,
+            "missing_among_before_evidence_failures": 0,
+            "missing_and_correct_answer": 0,
+            "target_attempts": 48,
+            "correct_mapping_attempts": 48
+          }
+        },
+        "joint/paraphrase_quad_0_inverse": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 48,
+            "evidence": 47,
+            "joint": 47
+          },
+          "after": {
+            "json": 48,
+            "answer": 48,
+            "evidence": 47,
+            "joint": 47
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 0,
+          "scalar_value_edits": 0,
+          "coordinates": {
+            "attempts": 48,
+            "required": 96,
+            "emitted_required": 96,
+            "complete_attempts": 48,
+            "missing_attempts": 0,
+            "missing_among_before_evidence_failures": 0,
+            "missing_and_correct_answer": 0,
+            "target_attempts": 48,
+            "correct_mapping_attempts": 47
+          }
+        },
+        "joint/paraphrase_quad_1_identity": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 48,
+            "evidence": 48,
+            "joint": 48
+          },
+          "after": {
+            "json": 48,
+            "answer": 48,
+            "evidence": 48,
+            "joint": 48
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 0,
+          "scalar_value_edits": 0,
+          "coordinates": {
+            "attempts": 48,
+            "required": 96,
+            "emitted_required": 96,
+            "complete_attempts": 48,
+            "missing_attempts": 0,
+            "missing_among_before_evidence_failures": 0,
+            "missing_and_correct_answer": 0,
+            "target_attempts": 48,
+            "correct_mapping_attempts": 48
+          }
+        },
+        "joint/paraphrase_quad_1_inverse": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 0,
+            "evidence": 48,
+            "joint": 0
+          },
+          "after": {
+            "json": 48,
+            "answer": 0,
+            "evidence": 48,
+            "joint": 0
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 0,
+          "scalar_value_edits": 0,
+          "coordinates": {
+            "attempts": 48,
+            "required": 96,
+            "emitted_required": 96,
+            "complete_attempts": 48,
+            "missing_attempts": 0,
+            "missing_among_before_evidence_failures": 0,
+            "missing_and_correct_answer": 0,
+            "target_attempts": 48,
+            "correct_mapping_attempts": 48
+          }
+        },
+        "joint/quad_0_identity": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 6,
+            "evidence": 48,
+            "joint": 6
+          },
+          "after": {
+            "json": 48,
+            "answer": 6,
+            "evidence": 48,
+            "joint": 6
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 0,
+          "scalar_value_edits": 0,
+          "coordinates": {
+            "attempts": 48,
+            "required": 96,
+            "emitted_required": 96,
+            "complete_attempts": 48,
+            "missing_attempts": 0,
+            "missing_among_before_evidence_failures": 0,
+            "missing_and_correct_answer": 0,
+            "target_attempts": 48,
+            "correct_mapping_attempts": 48
+          }
+        },
+        "joint/quad_0_inverse": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 48,
+            "evidence": 48,
+            "joint": 48
+          },
+          "after": {
+            "json": 48,
+            "answer": 48,
+            "evidence": 48,
+            "joint": 48
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 0,
+          "scalar_value_edits": 0,
+          "coordinates": {
+            "attempts": 48,
+            "required": 96,
+            "emitted_required": 96,
+            "complete_attempts": 48,
+            "missing_attempts": 0,
+            "missing_among_before_evidence_failures": 0,
+            "missing_and_correct_answer": 0,
+            "target_attempts": 48,
+            "correct_mapping_attempts": 48
+          }
+        },
+        "joint/quad_1_identity": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 48,
+            "evidence": 48,
+            "joint": 48
+          },
+          "after": {
+            "json": 48,
+            "answer": 48,
+            "evidence": 48,
+            "joint": 48
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 0,
+          "scalar_value_edits": 0,
+          "coordinates": {
+            "attempts": 48,
+            "required": 96,
+            "emitted_required": 96,
+            "complete_attempts": 48,
+            "missing_attempts": 0,
+            "missing_among_before_evidence_failures": 0,
+            "missing_and_correct_answer": 0,
+            "target_attempts": 48,
+            "correct_mapping_attempts": 48
+          }
+        },
+        "joint/quad_1_inverse": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 0,
+            "evidence": 48,
+            "joint": 0
+          },
+          "after": {
+            "json": 48,
+            "answer": 0,
+            "evidence": 48,
+            "joint": 0
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 0,
+          "scalar_value_edits": 0,
+          "coordinates": {
+            "attempts": 48,
+            "required": 96,
+            "emitted_required": 96,
+            "complete_attempts": 48,
+            "missing_attempts": 0,
+            "missing_among_before_evidence_failures": 0,
+            "missing_and_correct_answer": 0,
+            "target_attempts": 48,
+            "correct_mapping_attempts": 48
+          }
+        },
+        "joint/wording_quad_0_identity": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 9,
+            "evidence": 1,
+            "joint": 1
+          },
+          "after": {
+            "json": 48,
+            "answer": 9,
+            "evidence": 1,
+            "joint": 1
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 0,
+          "scalar_value_edits": 0,
+          "coordinates": {
+            "attempts": 48,
+            "required": 96,
+            "emitted_required": 96,
+            "complete_attempts": 48,
+            "missing_attempts": 0,
+            "missing_among_before_evidence_failures": 0,
+            "missing_and_correct_answer": 0,
+            "target_attempts": 48,
+            "correct_mapping_attempts": 1
+          }
+        },
+        "joint/wording_quad_0_inverse": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 43,
+            "evidence": 3,
+            "joint": 2
+          },
+          "after": {
+            "json": 48,
+            "answer": 43,
+            "evidence": 3,
+            "joint": 2
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 0,
+          "scalar_value_edits": 0,
+          "coordinates": {
+            "attempts": 48,
+            "required": 96,
+            "emitted_required": 96,
+            "complete_attempts": 48,
+            "missing_attempts": 0,
+            "missing_among_before_evidence_failures": 0,
+            "missing_and_correct_answer": 0,
+            "target_attempts": 48,
+            "correct_mapping_attempts": 3
+          }
+        },
+        "joint/wording_quad_1_identity": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 48,
+            "evidence": 1,
+            "joint": 1
+          },
+          "after": {
+            "json": 48,
+            "answer": 48,
+            "evidence": 1,
+            "joint": 1
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 0,
+          "scalar_value_edits": 0,
+          "coordinates": {
+            "attempts": 48,
+            "required": 96,
+            "emitted_required": 96,
+            "complete_attempts": 48,
+            "missing_attempts": 0,
+            "missing_among_before_evidence_failures": 0,
+            "missing_and_correct_answer": 0,
+            "target_attempts": 48,
+            "correct_mapping_attempts": 1
+          }
+        },
+        "joint/wording_quad_1_inverse": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 0,
+            "evidence": 0,
+            "joint": 0
+          },
+          "after": {
+            "json": 48,
+            "answer": 0,
+            "evidence": 0,
+            "joint": 0
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 1,
+          "scalar_value_edits": 1,
+          "coordinates": {
+            "attempts": 48,
+            "required": 96,
+            "emitted_required": 96,
+            "complete_attempts": 48,
+            "missing_attempts": 0,
+            "missing_among_before_evidence_failures": 0,
+            "missing_and_correct_answer": 0,
+            "target_attempts": 48,
+            "correct_mapping_attempts": 0
+          }
+        },
+        "metadata": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 6,
+            "evidence": 7,
+            "joint": 6
+          },
+          "after": {
+            "json": 48,
+            "answer": 6,
+            "evidence": 7,
+            "joint": 6
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 0,
+          "scalar_value_edits": 0
+        },
+        "metadata/unit": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 6,
+            "evidence": 7,
+            "joint": 6
+          },
+          "after": {
+            "json": 48,
+            "answer": 6,
+            "evidence": 7,
+            "joint": 6
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 0,
+          "scalar_value_edits": 0
+        },
+        "observed": {
+          "n": 192,
+          "before": {
+            "json": 192,
+            "answer": 111,
+            "evidence": 192,
+            "joint": 111
+          },
+          "after": {
+            "json": 192,
+            "answer": 111,
+            "evidence": 192,
+            "joint": 111
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 0,
+          "scalar_value_edits": 0,
+          "coordinates": {
+            "attempts": 192,
+            "required": 384,
+            "emitted_required": 384,
+            "complete_attempts": 192,
+            "missing_attempts": 0,
+            "missing_among_before_evidence_failures": 0,
+            "missing_and_correct_answer": 0,
+            "target_attempts": 0,
+            "correct_mapping_attempts": 0
+          }
+        },
+        "observed/quad_0_identity": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 12,
+            "evidence": 48,
+            "joint": 12
+          },
+          "after": {
+            "json": 48,
+            "answer": 12,
+            "evidence": 48,
+            "joint": 12
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 0,
+          "scalar_value_edits": 0,
+          "coordinates": {
+            "attempts": 48,
+            "required": 96,
+            "emitted_required": 96,
+            "complete_attempts": 48,
+            "missing_attempts": 0,
+            "missing_among_before_evidence_failures": 0,
+            "missing_and_correct_answer": 0,
+            "target_attempts": 0,
+            "correct_mapping_attempts": 0
+          }
+        },
+        "observed/quad_0_inverse": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 3,
+            "evidence": 48,
+            "joint": 3
+          },
+          "after": {
+            "json": 48,
+            "answer": 3,
+            "evidence": 48,
+            "joint": 3
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 0,
+          "scalar_value_edits": 0,
+          "coordinates": {
+            "attempts": 48,
+            "required": 96,
+            "emitted_required": 96,
+            "complete_attempts": 48,
+            "missing_attempts": 0,
+            "missing_among_before_evidence_failures": 0,
+            "missing_and_correct_answer": 0,
+            "target_attempts": 0,
+            "correct_mapping_attempts": 0
+          }
+        },
+        "observed/quad_1_identity": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 48,
+            "evidence": 48,
+            "joint": 48
+          },
+          "after": {
+            "json": 48,
+            "answer": 48,
+            "evidence": 48,
+            "joint": 48
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 0,
+          "scalar_value_edits": 0,
+          "coordinates": {
+            "attempts": 48,
+            "required": 96,
+            "emitted_required": 96,
+            "complete_attempts": 48,
+            "missing_attempts": 0,
+            "missing_among_before_evidence_failures": 0,
+            "missing_and_correct_answer": 0,
+            "target_attempts": 0,
+            "correct_mapping_attempts": 0
+          }
+        },
+        "observed/quad_1_inverse": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 48,
+            "evidence": 48,
+            "joint": 48
+          },
+          "after": {
+            "json": 48,
+            "answer": 48,
+            "evidence": 48,
+            "joint": 48
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 0,
+          "scalar_value_edits": 0,
+          "coordinates": {
+            "attempts": 48,
+            "required": 96,
+            "emitted_required": 96,
+            "complete_attempts": 48,
+            "missing_attempts": 0,
+            "missing_among_before_evidence_failures": 0,
+            "missing_and_correct_answer": 0,
+            "target_attempts": 0,
+            "correct_mapping_attempts": 0
+          }
+        },
+        "overall": {
+          "n": 1296,
+          "before": {
+            "json": 1296,
+            "answer": 675,
+            "evidence": 930,
+            "joint": 549
+          },
+          "after": {
+            "json": 1296,
+            "answer": 675,
+            "evidence": 930,
+            "joint": 549
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 1,
+          "scalar_value_edits": 1,
+          "coordinates": {
+            "attempts": 1008,
+            "required": 2016,
+            "emitted_required": 2016,
+            "complete_attempts": 1008,
+            "missing_attempts": 0,
+            "missing_among_before_evidence_failures": 0,
+            "missing_and_correct_answer": 0,
+            "target_attempts": 816,
+            "correct_mapping_attempts": 587
+          }
+        },
+        "paired": {
+          "n": 192,
+          "before": {
+            "json": 192,
+            "answer": 96,
+            "evidence": 96,
+            "joint": 96
+          },
+          "after": {
+            "json": 192,
+            "answer": 96,
+            "evidence": 96,
+            "joint": 96
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 0,
+          "scalar_value_edits": 0
+        },
+        "paired/aligned": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 48,
+            "evidence": 48,
+            "joint": 48
+          },
+          "after": {
+            "json": 48,
+            "answer": 48,
+            "evidence": 48,
+            "joint": 48
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 0,
+          "scalar_value_edits": 0
+        },
+        "paired/assets_aligned": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 48,
+            "evidence": 48,
+            "joint": 48
+          },
+          "after": {
+            "json": 48,
+            "answer": 48,
+            "evidence": 48,
+            "joint": 48
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 0,
+          "scalar_value_edits": 0
+        },
+        "paired/assets_shuffled": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 0,
+            "evidence": 0,
+            "joint": 0
+          },
+          "after": {
+            "json": 48,
+            "answer": 0,
+            "evidence": 0,
+            "joint": 0
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 0,
+          "scalar_value_edits": 0
+        },
+        "paired/shuffled": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 0,
+            "evidence": 0,
+            "joint": 0
+          },
+          "after": {
+            "json": 48,
+            "answer": 0,
+            "evidence": 0,
+            "joint": 0
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 0,
+          "scalar_value_edits": 0
+        }
+      }
+    },
+    "B": {
+      "before": {
+        "metrics": {
+          "delta": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.10416666666666667,
+            "evidence": 0.16666666666666666,
+            "joint": 0.0625
+          },
+          "delta/base": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.10416666666666667,
+            "evidence": 0.16666666666666666,
+            "joint": 0.0625
+          },
+          "delta:in_region": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.10416666666666667,
+            "evidence": 0.16666666666666666,
+            "joint": 0.0625
+          },
+          "joint": {
+            "n": 816,
+            "json": 1,
+            "answer": 0.5392156862745098,
+            "evidence": 0.12377450980392157,
+            "joint": 0.07965686274509803
+          },
+          "joint/anonymous_quad_0_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.25,
+            "evidence": 0.125,
+            "joint": 0.041666666666666664
+          },
+          "joint/anonymous_quad_0_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.6458333333333334,
+            "evidence": 0.0625,
+            "joint": 0.0625
+          },
+          "joint/anonymous_quad_1_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 0.08333333333333333,
+            "joint": 0.08333333333333333
+          },
+          "joint/anonymous_quad_1_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 0,
+            "evidence": 0.125,
+            "joint": 0
+          },
+          "joint/masked": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.7916666666666666,
+            "evidence": 0.375,
+            "joint": 0.375
+          },
+          "joint/paraphrase_quad_0_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.3125,
+            "evidence": 0.22916666666666666,
+            "joint": 0.125
+          },
+          "joint/paraphrase_quad_0_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 0.10416666666666667,
+            "joint": 0.10416666666666667
+          },
+          "joint/paraphrase_quad_1_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 0.125,
+            "joint": 0.125
+          },
+          "joint/paraphrase_quad_1_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 0,
+            "evidence": 0.14583333333333334,
+            "joint": 0
+          },
+          "joint/quad_0_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.10416666666666667,
+            "evidence": 0.1875,
+            "joint": 0.041666666666666664
+          },
+          "joint/quad_0_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 0.22916666666666666,
+            "joint": 0.22916666666666666
+          },
+          "joint/quad_1_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 0.16666666666666666,
+            "joint": 0.16666666666666666
+          },
+          "joint/quad_1_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 0,
+            "evidence": 0.14583333333333334,
+            "joint": 0
+          },
+          "joint/wording_quad_0_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.3333333333333333,
+            "evidence": 0,
+            "joint": 0
+          },
+          "joint/wording_quad_0_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.7291666666666666,
+            "evidence": 0,
+            "joint": 0
+          },
+          "joint/wording_quad_1_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 0,
+            "joint": 0
+          },
+          "joint/wording_quad_1_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 0,
+            "evidence": 0,
+            "joint": 0
+          },
+          "joint:in_region": {
+            "n": 816,
+            "json": 1,
+            "answer": 0.5392156862745098,
+            "evidence": 0.12377450980392157,
+            "joint": 0.07965686274509803
+          },
+          "metadata": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.125,
+            "evidence": 0.25,
+            "joint": 0.041666666666666664
+          },
+          "metadata/unit": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.125,
+            "evidence": 0.25,
+            "joint": 0.041666666666666664
+          },
+          "metadata:in_region": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.125,
+            "evidence": 0.25,
+            "joint": 0.041666666666666664
+          },
+          "observed": {
+            "n": 192,
+            "json": 1,
+            "answer": 0.734375,
+            "evidence": 0.15104166666666666,
+            "joint": 0.11979166666666667
+          },
+          "observed/quad_0_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.5416666666666666,
+            "evidence": 0.1875,
+            "joint": 0.125
+          },
+          "observed/quad_0_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.3958333333333333,
+            "evidence": 0.14583333333333334,
+            "joint": 0.08333333333333333
+          },
+          "observed/quad_1_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 0.14583333333333334,
+            "joint": 0.14583333333333334
+          },
+          "observed/quad_1_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 0.125,
+            "joint": 0.125
+          },
+          "observed:in_region": {
+            "n": 192,
+            "json": 1,
+            "answer": 0.734375,
+            "evidence": 0.15104166666666666,
+            "joint": 0.11979166666666667
+          },
+          "overall": {
+            "n": 1296,
+            "json": 1,
+            "answer": 0.5308641975308642,
+            "evidence": 0.18981481481481483,
+            "joint": 0.14583333333333334
+          },
+          "paired": {
+            "n": 192,
+            "json": 1,
+            "answer": 0.5,
+            "evidence": 0.5,
+            "joint": 0.5
+          },
+          "paired/aligned": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "paired/assets_aligned": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "paired/assets_shuffled": {
+            "n": 48,
+            "json": 1,
+            "answer": 0,
+            "evidence": 0,
+            "joint": 0
+          },
+          "paired/shuffled": {
+            "n": 48,
+            "json": 1,
+            "answer": 0,
+            "evidence": 0,
+            "joint": 0
+          },
+          "paired:in_region": {
+            "n": 192,
+            "json": 1,
+            "answer": 0.5,
+            "evidence": 0.5,
+            "joint": 0.5
+          }
+        },
+        "interventions": {
+          "quad_all": {
+            "n": 48,
+            "joint_both": 0
+          },
+          "definition_flip": {
+            "n": 192,
+            "joint_both": 0.020833333333333332
+          },
+          "numeric_flip": {
+            "n": 192,
+            "joint_both": 0
+          },
+          "paraphrase": {
+            "n": 192,
+            "joint_both": 0.057291666666666664
+          },
+          "anonymous": {
+            "n": 192,
+            "joint_both": 0.015625
+          },
+          "wording": {
+            "n": 192,
+            "joint_both": 0
+          },
+          "question_flip": {
+            "n": 96,
+            "joint_both": 0.03125
+          },
+          "pairing_update": {
+            "n": 48,
+            "joint_both": 0
+          },
+          "asset_reorder": {
+            "n": 96,
+            "joint_both": 0.5
+          }
+        }
+      },
+      "after": {
+        "metrics": {
+          "delta": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.10416666666666667,
+            "evidence": 0.9791666666666666,
+            "joint": 0.10416666666666667
+          },
+          "delta/base": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.10416666666666667,
+            "evidence": 0.9791666666666666,
+            "joint": 0.10416666666666667
+          },
+          "delta:in_region": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.10416666666666667,
+            "evidence": 0.9791666666666666,
+            "joint": 0.10416666666666667
+          },
+          "joint": {
+            "n": 816,
+            "json": 1,
+            "answer": 0.5392156862745098,
+            "evidence": 0.6666666666666666,
+            "joint": 0.38357843137254904
+          },
+          "joint/anonymous_quad_0_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.25,
+            "evidence": 1,
+            "joint": 0.25
+          },
+          "joint/anonymous_quad_0_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.6458333333333334,
+            "evidence": 0.5208333333333334,
+            "joint": 0.4583333333333333
+          },
+          "joint/anonymous_quad_1_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "joint/anonymous_quad_1_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 0,
+            "evidence": 0.75,
+            "joint": 0
+          },
+          "joint/masked": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.7916666666666666,
+            "evidence": 0.7916666666666666,
+            "joint": 0.7916666666666666
+          },
+          "joint/paraphrase_quad_0_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.3125,
+            "evidence": 1,
+            "joint": 0.3125
+          },
+          "joint/paraphrase_quad_0_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 0.5625,
+            "joint": 0.5625
+          },
+          "joint/paraphrase_quad_1_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "joint/paraphrase_quad_1_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 0,
+            "evidence": 0.6666666666666666,
+            "joint": 0
+          },
+          "joint/quad_0_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.10416666666666667,
+            "evidence": 1,
+            "joint": 0.10416666666666667
+          },
+          "joint/quad_0_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "joint/quad_1_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "joint/quad_1_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 0,
+            "evidence": 1,
+            "joint": 0
+          },
+          "joint/wording_quad_0_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.3333333333333333,
+            "evidence": 0.041666666666666664,
+            "joint": 0.041666666666666664
+          },
+          "joint/wording_quad_0_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.7291666666666666,
+            "evidence": 0,
+            "joint": 0
+          },
+          "joint/wording_quad_1_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 0,
+            "joint": 0
+          },
+          "joint/wording_quad_1_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 0,
+            "evidence": 0,
+            "joint": 0
+          },
+          "joint:in_region": {
+            "n": 816,
+            "json": 1,
+            "answer": 0.5392156862745098,
+            "evidence": 0.6666666666666666,
+            "joint": 0.38357843137254904
+          },
+          "metadata": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.125,
+            "evidence": 0.25,
+            "joint": 0.041666666666666664
+          },
+          "metadata/unit": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.125,
+            "evidence": 0.25,
+            "joint": 0.041666666666666664
+          },
+          "metadata:in_region": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.125,
+            "evidence": 0.25,
+            "joint": 0.041666666666666664
+          },
+          "observed": {
+            "n": 192,
+            "json": 1,
+            "answer": 0.734375,
+            "evidence": 1,
+            "joint": 0.734375
+          },
+          "observed/quad_0_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.5416666666666666,
+            "evidence": 1,
+            "joint": 0.5416666666666666
+          },
+          "observed/quad_0_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.3958333333333333,
+            "evidence": 1,
+            "joint": 0.3958333333333333
+          },
+          "observed/quad_1_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "observed/quad_1_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "observed:in_region": {
+            "n": 192,
+            "json": 1,
+            "answer": 0.734375,
+            "evidence": 1,
+            "joint": 0.734375
+          },
+          "overall": {
+            "n": 1296,
+            "json": 1,
+            "answer": 0.5308641975308642,
+            "evidence": 0.6875,
+            "joint": 0.42978395061728397
+          },
+          "paired": {
+            "n": 192,
+            "json": 1,
+            "answer": 0.5,
+            "evidence": 0.5,
+            "joint": 0.5
+          },
+          "paired/aligned": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "paired/assets_aligned": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "paired/assets_shuffled": {
+            "n": 48,
+            "json": 1,
+            "answer": 0,
+            "evidence": 0,
+            "joint": 0
+          },
+          "paired/shuffled": {
+            "n": 48,
+            "json": 1,
+            "answer": 0,
+            "evidence": 0,
+            "joint": 0
+          },
+          "paired:in_region": {
+            "n": 192,
+            "json": 1,
+            "answer": 0.5,
+            "evidence": 0.5,
+            "joint": 0.5
+          }
+        },
+        "interventions": {
+          "quad_all": {
+            "n": 48,
+            "joint_both": 0
+          },
+          "definition_flip": {
+            "n": 192,
+            "joint_both": 0.052083333333333336
+          },
+          "numeric_flip": {
+            "n": 192,
+            "joint_both": 0.052083333333333336
+          },
+          "paraphrase": {
+            "n": 192,
+            "joint_both": 0.4114583333333333
+          },
+          "anonymous": {
+            "n": 192,
+            "joint_both": 0.3854166666666667
+          },
+          "wording": {
+            "n": 192,
+            "joint_both": 0.005208333333333333
+          },
+          "question_flip": {
+            "n": 96,
+            "joint_both": 0.19791666666666666
+          },
+          "pairing_update": {
+            "n": 48,
+            "joint_both": 0
+          },
+          "asset_reorder": {
+            "n": 96,
+            "joint_both": 0.5
+          }
+        }
+      },
+      "counts": {
+        "delta": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 5,
+            "evidence": 8,
+            "joint": 3
+          },
+          "after": {
+            "json": 48,
+            "answer": 5,
+            "evidence": 47,
+            "joint": 5
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 40,
+          "scalar_value_edits": 50
+        },
+        "delta/base": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 5,
+            "evidence": 8,
+            "joint": 3
+          },
+          "after": {
+            "json": 48,
+            "answer": 5,
+            "evidence": 47,
+            "joint": 5
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 40,
+          "scalar_value_edits": 50
+        },
+        "joint": {
+          "n": 816,
+          "before": {
+            "json": 816,
+            "answer": 440,
+            "evidence": 101,
+            "joint": 65
+          },
+          "after": {
+            "json": 816,
+            "answer": 440,
+            "evidence": 544,
+            "joint": 313
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 661,
+          "scalar_value_edits": 1002,
+          "coordinates": {
+            "attempts": 816,
+            "required": 1632,
+            "emitted_required": 1632,
+            "complete_attempts": 816,
+            "missing_attempts": 0,
+            "missing_among_before_evidence_failures": 0,
+            "missing_and_correct_answer": 0,
+            "target_attempts": 816,
+            "correct_mapping_attempts": 554
+          }
+        },
+        "joint/anonymous_quad_0_identity": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 12,
+            "evidence": 6,
+            "joint": 2
+          },
+          "after": {
+            "json": 48,
+            "answer": 12,
+            "evidence": 48,
+            "joint": 12
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 42,
+          "scalar_value_edits": 71,
+          "coordinates": {
+            "attempts": 48,
+            "required": 96,
+            "emitted_required": 96,
+            "complete_attempts": 48,
+            "missing_attempts": 0,
+            "missing_among_before_evidence_failures": 0,
+            "missing_and_correct_answer": 0,
+            "target_attempts": 48,
+            "correct_mapping_attempts": 48
+          }
+        },
+        "joint/anonymous_quad_0_inverse": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 31,
+            "evidence": 3,
+            "joint": 3
+          },
+          "after": {
+            "json": 48,
+            "answer": 31,
+            "evidence": 25,
+            "joint": 22
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 40,
+          "scalar_value_edits": 63,
+          "coordinates": {
+            "attempts": 48,
+            "required": 96,
+            "emitted_required": 96,
+            "complete_attempts": 48,
+            "missing_attempts": 0,
+            "missing_among_before_evidence_failures": 0,
+            "missing_and_correct_answer": 0,
+            "target_attempts": 48,
+            "correct_mapping_attempts": 25
+          }
+        },
+        "joint/anonymous_quad_1_identity": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 48,
+            "evidence": 4,
+            "joint": 4
+          },
+          "after": {
+            "json": 48,
+            "answer": 48,
+            "evidence": 48,
+            "joint": 48
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 44,
+          "scalar_value_edits": 66,
+          "coordinates": {
+            "attempts": 48,
+            "required": 96,
+            "emitted_required": 96,
+            "complete_attempts": 48,
+            "missing_attempts": 0,
+            "missing_among_before_evidence_failures": 0,
+            "missing_and_correct_answer": 0,
+            "target_attempts": 48,
+            "correct_mapping_attempts": 48
+          }
+        },
+        "joint/anonymous_quad_1_inverse": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 0,
+            "evidence": 6,
+            "joint": 0
+          },
+          "after": {
+            "json": 48,
+            "answer": 0,
+            "evidence": 36,
+            "joint": 0
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 41,
+          "scalar_value_edits": 67,
+          "coordinates": {
+            "attempts": 48,
+            "required": 96,
+            "emitted_required": 96,
+            "complete_attempts": 48,
+            "missing_attempts": 0,
+            "missing_among_before_evidence_failures": 0,
+            "missing_and_correct_answer": 0,
+            "target_attempts": 48,
+            "correct_mapping_attempts": 36
+          }
+        },
+        "joint/masked": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 38,
+            "evidence": 18,
+            "joint": 18
+          },
+          "after": {
+            "json": 48,
+            "answer": 38,
+            "evidence": 38,
+            "joint": 38
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 26,
+          "scalar_value_edits": 26,
+          "coordinates": {
+            "attempts": 48,
+            "required": 96,
+            "emitted_required": 96,
+            "complete_attempts": 48,
+            "missing_attempts": 0,
+            "missing_among_before_evidence_failures": 0,
+            "missing_and_correct_answer": 0,
+            "target_attempts": 48,
+            "correct_mapping_attempts": 48
+          }
+        },
+        "joint/paraphrase_quad_0_identity": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 15,
+            "evidence": 11,
+            "joint": 6
+          },
+          "after": {
+            "json": 48,
+            "answer": 15,
+            "evidence": 48,
+            "joint": 15
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 37,
+          "scalar_value_edits": 52,
+          "coordinates": {
+            "attempts": 48,
+            "required": 96,
+            "emitted_required": 96,
+            "complete_attempts": 48,
+            "missing_attempts": 0,
+            "missing_among_before_evidence_failures": 0,
+            "missing_and_correct_answer": 0,
+            "target_attempts": 48,
+            "correct_mapping_attempts": 48
+          }
+        },
+        "joint/paraphrase_quad_0_inverse": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 48,
+            "evidence": 5,
+            "joint": 5
+          },
+          "after": {
+            "json": 48,
+            "answer": 48,
+            "evidence": 27,
+            "joint": 27
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 36,
+          "scalar_value_edits": 54,
+          "coordinates": {
+            "attempts": 48,
+            "required": 96,
+            "emitted_required": 96,
+            "complete_attempts": 48,
+            "missing_attempts": 0,
+            "missing_among_before_evidence_failures": 0,
+            "missing_and_correct_answer": 0,
+            "target_attempts": 48,
+            "correct_mapping_attempts": 27
+          }
+        },
+        "joint/paraphrase_quad_1_identity": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 48,
+            "evidence": 6,
+            "joint": 6
+          },
+          "after": {
+            "json": 48,
+            "answer": 48,
+            "evidence": 48,
+            "joint": 48
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 42,
+          "scalar_value_edits": 66,
+          "coordinates": {
+            "attempts": 48,
+            "required": 96,
+            "emitted_required": 96,
+            "complete_attempts": 48,
+            "missing_attempts": 0,
+            "missing_among_before_evidence_failures": 0,
+            "missing_and_correct_answer": 0,
+            "target_attempts": 48,
+            "correct_mapping_attempts": 48
+          }
+        },
+        "joint/paraphrase_quad_1_inverse": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 0,
+            "evidence": 7,
+            "joint": 0
+          },
+          "after": {
+            "json": 48,
+            "answer": 0,
+            "evidence": 32,
+            "joint": 0
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 37,
+          "scalar_value_edits": 57,
+          "coordinates": {
+            "attempts": 48,
+            "required": 96,
+            "emitted_required": 96,
+            "complete_attempts": 48,
+            "missing_attempts": 0,
+            "missing_among_before_evidence_failures": 0,
+            "missing_and_correct_answer": 0,
+            "target_attempts": 48,
+            "correct_mapping_attempts": 32
+          }
+        },
+        "joint/quad_0_identity": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 5,
+            "evidence": 9,
+            "joint": 2
+          },
+          "after": {
+            "json": 48,
+            "answer": 5,
+            "evidence": 48,
+            "joint": 5
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 39,
+          "scalar_value_edits": 56,
+          "coordinates": {
+            "attempts": 48,
+            "required": 96,
+            "emitted_required": 96,
+            "complete_attempts": 48,
+            "missing_attempts": 0,
+            "missing_among_before_evidence_failures": 0,
+            "missing_and_correct_answer": 0,
+            "target_attempts": 48,
+            "correct_mapping_attempts": 48
+          }
+        },
+        "joint/quad_0_inverse": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 48,
+            "evidence": 11,
+            "joint": 11
+          },
+          "after": {
+            "json": 48,
+            "answer": 48,
+            "evidence": 48,
+            "joint": 48
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 37,
+          "scalar_value_edits": 52,
+          "coordinates": {
+            "attempts": 48,
+            "required": 96,
+            "emitted_required": 96,
+            "complete_attempts": 48,
+            "missing_attempts": 0,
+            "missing_among_before_evidence_failures": 0,
+            "missing_and_correct_answer": 0,
+            "target_attempts": 48,
+            "correct_mapping_attempts": 48
+          }
+        },
+        "joint/quad_1_identity": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 48,
+            "evidence": 8,
+            "joint": 8
+          },
+          "after": {
+            "json": 48,
+            "answer": 48,
+            "evidence": 48,
+            "joint": 48
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 40,
+          "scalar_value_edits": 66,
+          "coordinates": {
+            "attempts": 48,
+            "required": 96,
+            "emitted_required": 96,
+            "complete_attempts": 48,
+            "missing_attempts": 0,
+            "missing_among_before_evidence_failures": 0,
+            "missing_and_correct_answer": 0,
+            "target_attempts": 48,
+            "correct_mapping_attempts": 48
+          }
+        },
+        "joint/quad_1_inverse": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 0,
+            "evidence": 7,
+            "joint": 0
+          },
+          "after": {
+            "json": 48,
+            "answer": 0,
+            "evidence": 48,
+            "joint": 0
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 41,
+          "scalar_value_edits": 69,
+          "coordinates": {
+            "attempts": 48,
+            "required": 96,
+            "emitted_required": 96,
+            "complete_attempts": 48,
+            "missing_attempts": 0,
+            "missing_among_before_evidence_failures": 0,
+            "missing_and_correct_answer": 0,
+            "target_attempts": 48,
+            "correct_mapping_attempts": 48
+          }
+        },
+        "joint/wording_quad_0_identity": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 16,
+            "evidence": 0,
+            "joint": 0
+          },
+          "after": {
+            "json": 48,
+            "answer": 16,
+            "evidence": 2,
+            "joint": 2
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 39,
+          "scalar_value_edits": 56,
+          "coordinates": {
+            "attempts": 48,
+            "required": 96,
+            "emitted_required": 96,
+            "complete_attempts": 48,
+            "missing_attempts": 0,
+            "missing_among_before_evidence_failures": 0,
+            "missing_and_correct_answer": 0,
+            "target_attempts": 48,
+            "correct_mapping_attempts": 2
+          }
+        },
+        "joint/wording_quad_0_inverse": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 35,
+            "evidence": 0,
+            "joint": 0
+          },
+          "after": {
+            "json": 48,
+            "answer": 35,
+            "evidence": 0,
+            "joint": 0
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 40,
+          "scalar_value_edits": 56,
+          "coordinates": {
+            "attempts": 48,
+            "required": 96,
+            "emitted_required": 96,
+            "complete_attempts": 48,
+            "missing_attempts": 0,
+            "missing_among_before_evidence_failures": 0,
+            "missing_and_correct_answer": 0,
+            "target_attempts": 48,
+            "correct_mapping_attempts": 0
+          }
+        },
+        "joint/wording_quad_1_identity": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 48,
+            "evidence": 0,
+            "joint": 0
+          },
+          "after": {
+            "json": 48,
+            "answer": 48,
+            "evidence": 0,
+            "joint": 0
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 38,
+          "scalar_value_edits": 59,
+          "coordinates": {
+            "attempts": 48,
+            "required": 96,
+            "emitted_required": 96,
+            "complete_attempts": 48,
+            "missing_attempts": 0,
+            "missing_among_before_evidence_failures": 0,
+            "missing_and_correct_answer": 0,
+            "target_attempts": 48,
+            "correct_mapping_attempts": 0
+          }
+        },
+        "joint/wording_quad_1_inverse": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 0,
+            "evidence": 0,
+            "joint": 0
+          },
+          "after": {
+            "json": 48,
+            "answer": 0,
+            "evidence": 0,
+            "joint": 0
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 42,
+          "scalar_value_edits": 66,
+          "coordinates": {
+            "attempts": 48,
+            "required": 96,
+            "emitted_required": 96,
+            "complete_attempts": 48,
+            "missing_attempts": 0,
+            "missing_among_before_evidence_failures": 0,
+            "missing_and_correct_answer": 0,
+            "target_attempts": 48,
+            "correct_mapping_attempts": 0
+          }
+        },
+        "metadata": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 6,
+            "evidence": 12,
+            "joint": 2
+          },
+          "after": {
+            "json": 48,
+            "answer": 6,
+            "evidence": 12,
+            "joint": 2
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 0,
+          "scalar_value_edits": 0
+        },
+        "metadata/unit": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 6,
+            "evidence": 12,
+            "joint": 2
+          },
+          "after": {
+            "json": 48,
+            "answer": 6,
+            "evidence": 12,
+            "joint": 2
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 0,
+          "scalar_value_edits": 0
+        },
+        "observed": {
+          "n": 192,
+          "before": {
+            "json": 192,
+            "answer": 141,
+            "evidence": 29,
+            "joint": 23
+          },
+          "after": {
+            "json": 192,
+            "answer": 141,
+            "evidence": 192,
+            "joint": 141
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 163,
+          "scalar_value_edits": 243,
+          "coordinates": {
+            "attempts": 192,
+            "required": 384,
+            "emitted_required": 384,
+            "complete_attempts": 192,
+            "missing_attempts": 0,
+            "missing_among_before_evidence_failures": 0,
+            "missing_and_correct_answer": 0,
+            "target_attempts": 0,
+            "correct_mapping_attempts": 0
+          }
+        },
+        "observed/quad_0_identity": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 26,
+            "evidence": 9,
+            "joint": 6
+          },
+          "after": {
+            "json": 48,
+            "answer": 26,
+            "evidence": 48,
+            "joint": 26
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 39,
+          "scalar_value_edits": 57,
+          "coordinates": {
+            "attempts": 48,
+            "required": 96,
+            "emitted_required": 96,
+            "complete_attempts": 48,
+            "missing_attempts": 0,
+            "missing_among_before_evidence_failures": 0,
+            "missing_and_correct_answer": 0,
+            "target_attempts": 0,
+            "correct_mapping_attempts": 0
+          }
+        },
+        "observed/quad_0_inverse": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 19,
+            "evidence": 7,
+            "joint": 4
+          },
+          "after": {
+            "json": 48,
+            "answer": 19,
+            "evidence": 48,
+            "joint": 19
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 41,
+          "scalar_value_edits": 58,
+          "coordinates": {
+            "attempts": 48,
+            "required": 96,
+            "emitted_required": 96,
+            "complete_attempts": 48,
+            "missing_attempts": 0,
+            "missing_among_before_evidence_failures": 0,
+            "missing_and_correct_answer": 0,
+            "target_attempts": 0,
+            "correct_mapping_attempts": 0
+          }
+        },
+        "observed/quad_1_identity": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 48,
+            "evidence": 7,
+            "joint": 7
+          },
+          "after": {
+            "json": 48,
+            "answer": 48,
+            "evidence": 48,
+            "joint": 48
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 41,
+          "scalar_value_edits": 63,
+          "coordinates": {
+            "attempts": 48,
+            "required": 96,
+            "emitted_required": 96,
+            "complete_attempts": 48,
+            "missing_attempts": 0,
+            "missing_among_before_evidence_failures": 0,
+            "missing_and_correct_answer": 0,
+            "target_attempts": 0,
+            "correct_mapping_attempts": 0
+          }
+        },
+        "observed/quad_1_inverse": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 48,
+            "evidence": 6,
+            "joint": 6
+          },
+          "after": {
+            "json": 48,
+            "answer": 48,
+            "evidence": 48,
+            "joint": 48
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 42,
+          "scalar_value_edits": 65,
+          "coordinates": {
+            "attempts": 48,
+            "required": 96,
+            "emitted_required": 96,
+            "complete_attempts": 48,
+            "missing_attempts": 0,
+            "missing_among_before_evidence_failures": 0,
+            "missing_and_correct_answer": 0,
+            "target_attempts": 0,
+            "correct_mapping_attempts": 0
+          }
+        },
+        "overall": {
+          "n": 1296,
+          "before": {
+            "json": 1296,
+            "answer": 688,
+            "evidence": 246,
+            "joint": 189
+          },
+          "after": {
+            "json": 1296,
+            "answer": 688,
+            "evidence": 891,
+            "joint": 557
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 864,
+          "scalar_value_edits": 1295,
+          "coordinates": {
+            "attempts": 1008,
+            "required": 2016,
+            "emitted_required": 2016,
+            "complete_attempts": 1008,
+            "missing_attempts": 0,
+            "missing_among_before_evidence_failures": 0,
+            "missing_and_correct_answer": 0,
+            "target_attempts": 816,
+            "correct_mapping_attempts": 554
+          }
+        },
+        "paired": {
+          "n": 192,
+          "before": {
+            "json": 192,
+            "answer": 96,
+            "evidence": 96,
+            "joint": 96
+          },
+          "after": {
+            "json": 192,
+            "answer": 96,
+            "evidence": 96,
+            "joint": 96
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 0,
+          "scalar_value_edits": 0
+        },
+        "paired/aligned": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 48,
+            "evidence": 48,
+            "joint": 48
+          },
+          "after": {
+            "json": 48,
+            "answer": 48,
+            "evidence": 48,
+            "joint": 48
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 0,
+          "scalar_value_edits": 0
+        },
+        "paired/assets_aligned": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 48,
+            "evidence": 48,
+            "joint": 48
+          },
+          "after": {
+            "json": 48,
+            "answer": 48,
+            "evidence": 48,
+            "joint": 48
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 0,
+          "scalar_value_edits": 0
+        },
+        "paired/assets_shuffled": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 0,
+            "evidence": 0,
+            "joint": 0
+          },
+          "after": {
+            "json": 48,
+            "answer": 0,
+            "evidence": 0,
+            "joint": 0
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 0,
+          "scalar_value_edits": 0
+        },
+        "paired/shuffled": {
+          "n": 48,
+          "before": {
+            "json": 48,
+            "answer": 0,
+            "evidence": 0,
+            "joint": 0
+          },
+          "after": {
+            "json": 48,
+            "answer": 0,
+            "evidence": 0,
+            "joint": 0
+          },
+          "malformed_attempts": 0,
+          "edited_attempts": 0,
+          "scalar_value_edits": 0
+        }
+      }
+    }
+  }
+}

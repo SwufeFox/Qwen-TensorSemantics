@@ -1,0 +1,60 @@
+1796362803.601 version
+Version: 0.8.0
+exit=0
+1796362825.144 sessions
+[colab] No active sessions found on server.
+exit=0
+1796362834.916 usage
+Current balance: 195.17 compute units
+Usage rate: 0.00/hr
+Active assignments: 0
+exit=0
+1796362840.907 new -s tsl-d4bf42e5c0fb4a55 --gpu A100
+[colab] Creating session 'tsl-d4bf42e5c0fb4a55'...
+┌─────────────────────────────────────────────────────────────────────── Traceback (most recent call last) ───────────────────────────────────────────────────────────────────────┐
+│ E:\Projects\Magixyne\Qwen-fastexpr\.venv\Lib\site-packages\colab_cli\commands\session.py:167 in new                                                                             │
+│                                                                                                                                                                                 │
+│   164 │                                                                                                                                                                         │
+│   165 │   typer.echo(f"[colab] Creating session '{name}'...")                                                                                                                   │
+│   166 │   try:                                                                                                                                                                  │
+│ > 167 │   │   res = state.client.assign(                                                                                                                                        │
+│   168 │   │   │   uuid.uuid4(), variant=variant, accelerator=accelerator, shape=shape                                                                                           │
+│   169 │   │   )                                                                                                                                                                 │
+│   170 │   except TooManyAssignmentsError:                                                                                                                                       │
+│                                                                                                                                                                                 │
+│ E:\Projects\Magixyne\Qwen-fastexpr\.venv\Lib\site-packages\colab_cli\client.py:289 in assign                                                                                    │
+│                                                                                                                                                                                 │
+│   286 │   │   backoff = max(0.0, float(os.getenv("COLAB_CLI_RETRY_BACKOFF", "10")))                                                                                             │
+│   287 │   │   for attempt in range(retries + 1):                                                                                                                                │
+│   288 │   │   │   try:                                                                                                                                                          │
+│ > 289 │   │   │   │   res = self._post_assignment(                                                                                                                              │
+│   290 │   │   │   │   │   notebook_hash, assignment.token, variant, accelerator, shape                                                                                          │
+│   291 │   │   │   │   )                                                                                                                                                         │
+│   292 │   │   │   │   break                                                                                                                                                     │
+│                                                                                                                                                                                 │
+│ E:\Projects\Magixyne\Qwen-fastexpr\.venv\Lib\site-packages\colab_cli\client.py:358 in _post_assignment                                                                          │
+│                                                                                                                                                                                 │
+│   355 │   ) -> PostAssignmentResponse:                                                                                                                                          │
+│   356 │   │   url = self._build_assign_url(notebook_hash, variant, accelerator, shape)                                                                                          │
+│   357 │   │   headers = {COLAB_XSRF_TOKEN_HEADER["key"]: xsrf_token}                                                                                                            │
+│ > 358 │   │   return self._issue_request(                                                                                                                                       │
+│   359 │   │   │   url, method="POST", headers=headers, schema=PostAssignmentResponse                                                                                            │
+│   360 │   │   )                                                                                                                                                                 │
+│   361                                                                                                                                                                           │
+│                                                                                                                                                                                 │
+│ E:\Projects\Magixyne\Qwen-fastexpr\.venv\Lib\site-packages\colab_cli\client.py:238 in _issue_request                                                                            │
+│                                                                                                                                                                                 │
+│   235 │   │   self.logger.debug(f"Response Headers: {response.headers}")                                                                                                        │
+│   236 │   │   self.logger.debug(f"Response Body: {response.text}")                                                                                                              │
+│   237 │   │   if not response.ok:                                                                                                                                               │
+│ > 238 │   │   │   raise ColabRequestError(                                                                                                                                      │
+│   239 │   │   │   │   f"Failed to issue request {method} {endpoint}: {response.reason}",                                                                                        │
+│   240 │   │   │   │   request=response.request,                                                                                                                                 │
+│   241 │   │   │   │   response=response,                                                                                                                                        │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+ColabRequestError: Failed to issue request POST https://colab.research.google.com/tun/m/assign?nbh=586fa99e_d8c6_47c2_a160_1fe02f6da39e........&variant=GPU&accelerator=A100: 
+Service Unavailable
+exit=1
+1796362922.453 sessions
+[colab] No active sessions found on server.
+exit=0

@@ -1,0 +1,60 @@
+{
+  "checkpoint_sha256": "6535142ab2486d39c2f6d7955f63b4c37ff3975a4813da0f08ae3a8162773e2d",
+  "data_manifest_sha256": "e9f1837480836facdb826d3c621adc25396dd9e97ed1c45d3185cb463533effe",
+  "ridge": 0.0001,
+  "method": "CPU FP64 ridge on frozen B BF16 embeddings. Decode z with visible offset + scale * z. Normalized-slot control feeds z as the scalar with offset 0 and scale 1. The exact metric uses the existing numeric scorer tolerance.",
+  "train_rows": 5120,
+  "torch": "2.6.0+cpu",
+  "metrics": {
+    "dev": {
+      "raw_from_raw_slots": {
+        "mae": 0.08833023531432013,
+        "exact": 0,
+        "n": 960
+      },
+      "normalized_from_raw_slots": {
+        "mae": 0.26211144718981877,
+        "exact": 0,
+        "n": 960
+      },
+      "normalized_from_normalized_slots": {
+        "mae": 0.005850729971269771,
+        "exact": 0,
+        "n": 960
+      },
+      "field_midpoint": {
+        "mae": 2.7375,
+        "exact": 46,
+        "n": 960
+      }
+    },
+    "stress": {
+      "raw_from_raw_slots": {
+        "mae": 4.147499728366444,
+        "exact": 0,
+        "n": 960
+      },
+      "normalized_from_raw_slots": {
+        "mae": 27.06567486873811,
+        "exact": 0,
+        "n": 960
+      },
+      "normalized_from_normalized_slots": {
+        "mae": 0.023381044985589614,
+        "exact": 9,
+        "n": 960
+      },
+      "field_midpoint": {
+        "mae": 10.95,
+        "exact": 46,
+        "n": 960
+      }
+    }
+  },
+  "seconds": 6.5619461000023875,
+  "sha256": {
+    "predictions.jsonl": "541a4b10340a2af9d41a7af94aabe2999be1d1ae2bc4376082e109ae68a37f22",
+    "heads.json": "c02813881657a8c98bf80b1d0ab92bb5f75f16d9bf6061f759911b28cddcc2b0",
+    "panel_ids.json": "c0e29bbd373714752c1eba4229c80a525ac5df2200937731e0af3322ddd37a73"
+  }
+}

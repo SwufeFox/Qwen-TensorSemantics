@@ -1,0 +1,934 @@
+{
+  "assistance": {
+    "direct": {
+      "n": 48,
+      "full_tensor": 10,
+      "visible_endpoints": 22,
+      "given_observed_direction": 24,
+      "direction_over_endpoints": {
+        "rescued": 3,
+        "regressed": 1
+      }
+    },
+    "thinking": {
+      "n": 48,
+      "full_tensor": 0,
+      "visible_endpoints": 24,
+      "given_observed_direction": 24,
+      "direction_over_endpoints": {
+        "rescued": 6,
+        "regressed": 6
+      }
+    }
+  },
+  "readout_answer_replay": {
+    "A": {
+      "free_generation": {
+        "metrics": {
+          "joint": {
+            "n": 192,
+            "json": 1,
+            "answer": 0.53125,
+            "evidence": 1,
+            "joint": 0.53125
+          },
+          "joint/quad_0_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.125,
+            "evidence": 1,
+            "joint": 0.125
+          },
+          "joint/quad_0_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "joint/quad_1_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "joint/quad_1_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 0,
+            "evidence": 1,
+            "joint": 0
+          },
+          "joint:in_region": {
+            "n": 192,
+            "json": 1,
+            "answer": 0.53125,
+            "evidence": 1,
+            "joint": 0.53125
+          },
+          "observed": {
+            "n": 192,
+            "json": 1,
+            "answer": 0.578125,
+            "evidence": 1,
+            "joint": 0.578125
+          },
+          "observed/quad_0_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.25,
+            "evidence": 1,
+            "joint": 0.25
+          },
+          "observed/quad_0_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.0625,
+            "evidence": 1,
+            "joint": 0.0625
+          },
+          "observed/quad_1_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "observed/quad_1_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "observed:in_region": {
+            "n": 192,
+            "json": 1,
+            "answer": 0.578125,
+            "evidence": 1,
+            "joint": 0.578125
+          },
+          "overall": {
+            "n": 384,
+            "json": 1,
+            "answer": 0.5546875,
+            "evidence": 1,
+            "joint": 0.5546875
+          }
+        },
+        "interventions": {
+          "quad_all": {
+            "n": 48,
+            "joint_both": 0
+          },
+          "definition_flip": {
+            "n": 192,
+            "joint_both": 0.0625
+          },
+          "numeric_flip": {
+            "n": 192,
+            "joint_both": 0.0625
+          },
+          "question_flip": {
+            "n": 96,
+            "joint_both": 0.03125
+          }
+        }
+      },
+      "exact_lookup": {
+        "metrics": {
+          "joint": {
+            "n": 192,
+            "json": 1,
+            "answer": 0.53125,
+            "evidence": 1,
+            "joint": 0.53125
+          },
+          "joint/quad_0_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.125,
+            "evidence": 1,
+            "joint": 0.125
+          },
+          "joint/quad_0_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "joint/quad_1_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "joint/quad_1_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 0,
+            "evidence": 1,
+            "joint": 0
+          },
+          "joint:in_region": {
+            "n": 192,
+            "json": 1,
+            "answer": 0.53125,
+            "evidence": 1,
+            "joint": 0.53125
+          },
+          "observed": {
+            "n": 192,
+            "json": 1,
+            "answer": 0.578125,
+            "evidence": 1,
+            "joint": 0.578125
+          },
+          "observed/quad_0_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.25,
+            "evidence": 1,
+            "joint": 0.25
+          },
+          "observed/quad_0_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.0625,
+            "evidence": 1,
+            "joint": 0.0625
+          },
+          "observed/quad_1_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "observed/quad_1_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "observed:in_region": {
+            "n": 192,
+            "json": 1,
+            "answer": 0.578125,
+            "evidence": 1,
+            "joint": 0.578125
+          },
+          "overall": {
+            "n": 384,
+            "json": 1,
+            "answer": 0.5546875,
+            "evidence": 1,
+            "joint": 0.5546875
+          }
+        },
+        "interventions": {
+          "quad_all": {
+            "n": 48,
+            "joint_both": 0
+          },
+          "definition_flip": {
+            "n": 192,
+            "joint_both": 0.0625
+          },
+          "numeric_flip": {
+            "n": 192,
+            "joint_both": 0.0625
+          },
+          "question_flip": {
+            "n": 96,
+            "joint_both": 0.03125
+          }
+        }
+      },
+      "restricted_boolean": {
+        "metrics": {
+          "joint": {
+            "n": 192,
+            "json": 1,
+            "answer": 0.5104166666666666,
+            "evidence": 1,
+            "joint": 0.5104166666666666
+          },
+          "joint/quad_0_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.041666666666666664,
+            "evidence": 1,
+            "joint": 0.041666666666666664
+          },
+          "joint/quad_0_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "joint/quad_1_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "joint/quad_1_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 0,
+            "evidence": 1,
+            "joint": 0
+          },
+          "joint:in_region": {
+            "n": 192,
+            "json": 1,
+            "answer": 0.5104166666666666,
+            "evidence": 1,
+            "joint": 0.5104166666666666
+          },
+          "observed": {
+            "n": 192,
+            "json": 1,
+            "answer": 0.5625,
+            "evidence": 1,
+            "joint": 0.5625
+          },
+          "observed/quad_0_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.20833333333333334,
+            "evidence": 1,
+            "joint": 0.20833333333333334
+          },
+          "observed/quad_0_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.041666666666666664,
+            "evidence": 1,
+            "joint": 0.041666666666666664
+          },
+          "observed/quad_1_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "observed/quad_1_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "observed:in_region": {
+            "n": 192,
+            "json": 1,
+            "answer": 0.5625,
+            "evidence": 1,
+            "joint": 0.5625
+          },
+          "overall": {
+            "n": 384,
+            "json": 1,
+            "answer": 0.5364583333333334,
+            "evidence": 1,
+            "joint": 0.5364583333333334
+          }
+        },
+        "interventions": {
+          "quad_all": {
+            "n": 48,
+            "joint_both": 0
+          },
+          "definition_flip": {
+            "n": 192,
+            "joint_both": 0.020833333333333332
+          },
+          "numeric_flip": {
+            "n": 192,
+            "joint_both": 0.020833333333333332
+          },
+          "question_flip": {
+            "n": 96,
+            "joint_both": 0.020833333333333332
+          }
+        }
+      },
+      "composed_answer": {
+        "metrics": {
+          "joint": {
+            "n": 192,
+            "json": 1,
+            "answer": 0.796875,
+            "evidence": 1,
+            "joint": 0.796875
+          },
+          "joint/quad_0_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.8333333333333334,
+            "evidence": 1,
+            "joint": 0.8333333333333334
+          },
+          "joint/quad_0_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.7916666666666666,
+            "evidence": 1,
+            "joint": 0.7916666666666666
+          },
+          "joint/quad_1_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.7708333333333334,
+            "evidence": 1,
+            "joint": 0.7708333333333334
+          },
+          "joint/quad_1_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.7916666666666666,
+            "evidence": 1,
+            "joint": 0.7916666666666666
+          },
+          "joint:in_region": {
+            "n": 192,
+            "json": 1,
+            "answer": 0.796875,
+            "evidence": 1,
+            "joint": 0.796875
+          },
+          "observed": {
+            "n": 192,
+            "json": 1,
+            "answer": 0.8854166666666666,
+            "evidence": 1,
+            "joint": 0.8854166666666666
+          },
+          "observed/quad_0_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.9166666666666666,
+            "evidence": 1,
+            "joint": 0.9166666666666666
+          },
+          "observed/quad_0_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.9375,
+            "evidence": 1,
+            "joint": 0.9375
+          },
+          "observed/quad_1_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.875,
+            "evidence": 1,
+            "joint": 0.875
+          },
+          "observed/quad_1_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.8125,
+            "evidence": 1,
+            "joint": 0.8125
+          },
+          "observed:in_region": {
+            "n": 192,
+            "json": 1,
+            "answer": 0.8854166666666666,
+            "evidence": 1,
+            "joint": 0.8854166666666666
+          },
+          "overall": {
+            "n": 384,
+            "json": 1,
+            "answer": 0.8411458333333334,
+            "evidence": 1,
+            "joint": 0.8411458333333334
+          }
+        },
+        "interventions": {
+          "quad_all": {
+            "n": 48,
+            "joint_both": 0.5
+          },
+          "definition_flip": {
+            "n": 192,
+            "joint_both": 0.7395833333333334
+          },
+          "numeric_flip": {
+            "n": 192,
+            "joint_both": 0.6041666666666666
+          },
+          "question_flip": {
+            "n": 96,
+            "joint_both": 0.7395833333333334
+          }
+        }
+      }
+    },
+    "B": {
+      "free_generation": {
+        "metrics": {
+          "joint": {
+            "n": 192,
+            "json": 1,
+            "answer": 0.5260416666666666,
+            "evidence": 0.18229166666666666,
+            "joint": 0.109375
+          },
+          "joint/quad_0_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.10416666666666667,
+            "evidence": 0.1875,
+            "joint": 0.041666666666666664
+          },
+          "joint/quad_0_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 0.22916666666666666,
+            "joint": 0.22916666666666666
+          },
+          "joint/quad_1_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 0.16666666666666666,
+            "joint": 0.16666666666666666
+          },
+          "joint/quad_1_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 0,
+            "evidence": 0.14583333333333334,
+            "joint": 0
+          },
+          "joint:in_region": {
+            "n": 192,
+            "json": 1,
+            "answer": 0.5260416666666666,
+            "evidence": 0.18229166666666666,
+            "joint": 0.109375
+          },
+          "observed": {
+            "n": 192,
+            "json": 1,
+            "answer": 0.734375,
+            "evidence": 0.15104166666666666,
+            "joint": 0.11979166666666667
+          },
+          "observed/quad_0_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.5416666666666666,
+            "evidence": 0.1875,
+            "joint": 0.125
+          },
+          "observed/quad_0_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.3958333333333333,
+            "evidence": 0.14583333333333334,
+            "joint": 0.08333333333333333
+          },
+          "observed/quad_1_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 0.14583333333333334,
+            "joint": 0.14583333333333334
+          },
+          "observed/quad_1_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 0.125,
+            "joint": 0.125
+          },
+          "observed:in_region": {
+            "n": 192,
+            "json": 1,
+            "answer": 0.734375,
+            "evidence": 0.15104166666666666,
+            "joint": 0.11979166666666667
+          },
+          "overall": {
+            "n": 384,
+            "json": 1,
+            "answer": 0.6302083333333334,
+            "evidence": 0.16666666666666666,
+            "joint": 0.11458333333333333
+          }
+        },
+        "interventions": {
+          "quad_all": {
+            "n": 48,
+            "joint_both": 0
+          },
+          "definition_flip": {
+            "n": 192,
+            "joint_both": 0.020833333333333332
+          },
+          "numeric_flip": {
+            "n": 192,
+            "joint_both": 0
+          },
+          "question_flip": {
+            "n": 96,
+            "joint_both": 0.03125
+          }
+        }
+      },
+      "exact_lookup": {
+        "metrics": {
+          "joint": {
+            "n": 192,
+            "json": 1,
+            "answer": 0.5260416666666666,
+            "evidence": 1,
+            "joint": 0.5260416666666666
+          },
+          "joint/quad_0_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.10416666666666667,
+            "evidence": 1,
+            "joint": 0.10416666666666667
+          },
+          "joint/quad_0_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "joint/quad_1_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "joint/quad_1_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 0,
+            "evidence": 1,
+            "joint": 0
+          },
+          "joint:in_region": {
+            "n": 192,
+            "json": 1,
+            "answer": 0.5260416666666666,
+            "evidence": 1,
+            "joint": 0.5260416666666666
+          },
+          "observed": {
+            "n": 192,
+            "json": 1,
+            "answer": 0.734375,
+            "evidence": 1,
+            "joint": 0.734375
+          },
+          "observed/quad_0_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.5416666666666666,
+            "evidence": 1,
+            "joint": 0.5416666666666666
+          },
+          "observed/quad_0_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.3958333333333333,
+            "evidence": 1,
+            "joint": 0.3958333333333333
+          },
+          "observed/quad_1_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "observed/quad_1_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "observed:in_region": {
+            "n": 192,
+            "json": 1,
+            "answer": 0.734375,
+            "evidence": 1,
+            "joint": 0.734375
+          },
+          "overall": {
+            "n": 384,
+            "json": 1,
+            "answer": 0.6302083333333334,
+            "evidence": 1,
+            "joint": 0.6302083333333334
+          }
+        },
+        "interventions": {
+          "quad_all": {
+            "n": 48,
+            "joint_both": 0
+          },
+          "definition_flip": {
+            "n": 192,
+            "joint_both": 0.052083333333333336
+          },
+          "numeric_flip": {
+            "n": 192,
+            "joint_both": 0.052083333333333336
+          },
+          "question_flip": {
+            "n": 96,
+            "joint_both": 0.19791666666666666
+          }
+        }
+      },
+      "restricted_boolean": {
+        "metrics": {
+          "joint": {
+            "n": 192,
+            "json": 1,
+            "answer": 0.515625,
+            "evidence": 1,
+            "joint": 0.515625
+          },
+          "joint/quad_0_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.0625,
+            "evidence": 1,
+            "joint": 0.0625
+          },
+          "joint/quad_0_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "joint/quad_1_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "joint/quad_1_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 0,
+            "evidence": 1,
+            "joint": 0
+          },
+          "joint:in_region": {
+            "n": 192,
+            "json": 1,
+            "answer": 0.515625,
+            "evidence": 1,
+            "joint": 0.515625
+          },
+          "observed": {
+            "n": 192,
+            "json": 1,
+            "answer": 0.7395833333333334,
+            "evidence": 1,
+            "joint": 0.7395833333333334
+          },
+          "observed/quad_0_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.5416666666666666,
+            "evidence": 1,
+            "joint": 0.5416666666666666
+          },
+          "observed/quad_0_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 0.4166666666666667,
+            "evidence": 1,
+            "joint": 0.4166666666666667
+          },
+          "observed/quad_1_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "observed/quad_1_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "observed:in_region": {
+            "n": 192,
+            "json": 1,
+            "answer": 0.7395833333333334,
+            "evidence": 1,
+            "joint": 0.7395833333333334
+          },
+          "overall": {
+            "n": 384,
+            "json": 1,
+            "answer": 0.6276041666666666,
+            "evidence": 1,
+            "joint": 0.6276041666666666
+          }
+        },
+        "interventions": {
+          "quad_all": {
+            "n": 48,
+            "joint_both": 0
+          },
+          "definition_flip": {
+            "n": 192,
+            "joint_both": 0.03125
+          },
+          "numeric_flip": {
+            "n": 192,
+            "joint_both": 0.03125
+          },
+          "question_flip": {
+            "n": 96,
+            "joint_both": 0.20833333333333334
+          }
+        }
+      },
+      "composed_answer": {
+        "metrics": {
+          "joint": {
+            "n": 192,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "joint/quad_0_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "joint/quad_0_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "joint/quad_1_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "joint/quad_1_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "joint:in_region": {
+            "n": 192,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "observed": {
+            "n": 192,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "observed/quad_0_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "observed/quad_0_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "observed/quad_1_identity": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "observed/quad_1_inverse": {
+            "n": 48,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "observed:in_region": {
+            "n": 192,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          },
+          "overall": {
+            "n": 384,
+            "json": 1,
+            "answer": 1,
+            "evidence": 1,
+            "joint": 1
+          }
+        },
+        "interventions": {
+          "quad_all": {
+            "n": 48,
+            "joint_both": 1
+          },
+          "definition_flip": {
+            "n": 192,
+            "joint_both": 1
+          },
+          "numeric_flip": {
+            "n": 192,
+            "joint_both": 1
+          },
+          "question_flip": {
+            "n": 96,
+            "joint_both": 1
+          }
+        }
+      }
+    }
+  }
+}

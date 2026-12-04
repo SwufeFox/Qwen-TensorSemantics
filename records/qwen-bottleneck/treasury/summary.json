@@ -1,0 +1,104 @@
+{
+  "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2%2CDGS5%2CDGS10&cosd=2024-01-01&coed=2024-06-28",
+  "series": [
+    "DGS2",
+    "DGS5",
+    "DGS10"
+  ],
+  "weeks": 26,
+  "checkpoint_sha256": "6535142ab2486d39c2f6d7955f63b4c37ff3975a4813da0f08ae3a8162773e2d",
+  "heads_sha256": "c02813881657a8c98bf80b1d0ab92bb5f75f16d9bf6061f759911b28cddcc2b0",
+  "method": "Frozen synthetic value heads; FRED percent to fractions; calendar gaps unfilled. The existing AST executor receives reconstructed scalars. Null targets are counted separately.",
+  "missing": {
+    "at": 18,
+    "cs_rank": 18,
+    "ts_delta": 15
+  },
+  "metrics": {
+    "raw_from_raw_slots": {
+      "at": {
+        "exact": 0,
+        "n": 372,
+        "mae_basis_points": 1035.7865494623657
+      },
+      "cs_rank": {
+        "exact": 370,
+        "n": 372
+      },
+      "ts_delta": {
+        "exact": 2,
+        "n": 63,
+        "mae_basis_points": 72.28396825396825
+      },
+      "nonzero_delta_direction": {
+        "correct": 61,
+        "n": 61
+      }
+    },
+    "normalized_from_raw_slots": {
+      "at": {
+        "exact": 1,
+        "n": 372,
+        "mae_basis_points": 12.565341397849464
+      },
+      "cs_rank": {
+        "exact": 372,
+        "n": 372
+      },
+      "ts_delta": {
+        "exact": 2,
+        "n": 63,
+        "mae_basis_points": 7.207049206349207
+      },
+      "nonzero_delta_direction": {
+        "correct": 61,
+        "n": 61
+      }
+    },
+    "normalized_from_normalized_slots": {
+      "at": {
+        "exact": 55,
+        "n": 372,
+        "mae_basis_points": 0.030585483870968246
+      },
+      "cs_rank": {
+        "exact": 372,
+        "n": 372
+      },
+      "ts_delta": {
+        "exact": 14,
+        "n": 63,
+        "mae_basis_points": 0.046101587301587345
+      },
+      "nonzero_delta_direction": {
+        "correct": 61,
+        "n": 61
+      }
+    },
+    "field_midpoint": {
+      "at": {
+        "exact": 1,
+        "n": 372,
+        "mae_basis_points": 17.452956989247312
+      },
+      "cs_rank": {
+        "exact": 115,
+        "n": 372
+      },
+      "ts_delta": {
+        "exact": 2,
+        "n": 63,
+        "mae_basis_points": 8.80952380952381
+      },
+      "nonzero_delta_direction": {
+        "correct": 0,
+        "n": 61
+      }
+    }
+  },
+  "sha256": {
+    "yields.csv": "4e4301522f4c71d3746d2de205b3f3dfc855b7363441d6067a1d584f099da38f",
+    "windows.jsonl": "17363e1060c92e9dc35268bfc65d37f36a1544a204538dbb726b3e5de8ffa875",
+    "predictions.jsonl": "c0f5758bfbbe64a53308c832bb7726446ed15f23dba1ffcde0417c9088b651e1"
+  }
+}

@@ -6,6 +6,7 @@ import subprocess
 import sys
 import tarfile
 import time
+import tomllib
 from pathlib import Path
 
 
@@ -13,6 +14,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("root", type=Path)
     p.add_argument("bundle_sha256")
+    p.add_argument("--diagnostic", action="store_true")
     a = p.parse_args()
     a.root.mkdir(parents=True, exist_ok=True)
     archive = a.root / "input.tar.gz"
@@ -26,12 +28,24 @@ def main():
             tar.extractall(a.root, filter="data")
         python = str(a.root / ".venv/bin/python")
         pip = [sys.executable, "-m", "pip", "--python", python]
+        venv = [sys.executable, "-m", "venv", "--without-pip"]
+        install = [*pip, "install", "--disable-pip-version-check", "-e"]
+        if a.diagnostic:
+            # The Colab image already includes CUDA Torch. Pin the Qwen stack without another CUDA download.
+            venv.append("--system-site-packages")
+            pins = tomllib.loads((a.root / "pyproject.toml").read_text())["project"]["optional-dependencies"]["qwen"]
+            install += [".", *(pin for pin in pins if not pin.startswith(("torch==", "bitsandbytes==")))]
+            stage = [python, "scripts/qwen_bottleneck.py", "--data", "data/core", "--checkpoints", "diagnostic",
+                     "--source-record", "diagnostic/source-summary.json", "--out", "runs/colab/diagnostic"]
+        else:
+            install.append(".[qwen]")
+            stage = [python, "scripts/remote_pilot.py", "--root", str(a.root)]
         with log.open("w") as f:
             for cmd in (
-                [sys.executable, "-m", "venv", "--without-pip", str(a.root / ".venv")],
-                [*pip, "install", "--disable-pip-version-check", "-e", ".[qwen]"],
+                [*venv, str(a.root / ".venv")],
+                install,
                 [*pip, "freeze", "--exclude-editable"],
-                [python, "scripts/remote_pilot.py", "--root", str(a.root)],
+                stage,
             ):
                 subprocess.run(cmd, cwd=a.root, check=True, stdout=f, stderr=subprocess.STDOUT)
         state["status"] = "worker_completed"
