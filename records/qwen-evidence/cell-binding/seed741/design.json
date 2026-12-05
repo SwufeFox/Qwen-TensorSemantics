@@ -1,0 +1,17 @@
+{
+  "seed": 741,
+  "source_sha256": "e9278f00793c8b6d59f2ef6fd813af97d02ec601bfe8a835b111c6b65c1b24c6",
+  "source_panel_sha256": "64a64962b118324eda65f90c969ec06ad06bb95e2b84fa15420c59cf1308df0e",
+  "model": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "windows": ["2022-08-09", "2022-12-09", "2023-04-17", "2023-08-18", "2023-12-20", "2024-04-25", "2024-08-28", "2024-12-31"],
+  "sample": "Last eight disjoint windows in the previous twelve-window archive. Excludes all four previous local-axis pilot dates. These source dates were used in the earlier generic study; the current interventions and questions are new.",
+  "layout": "Full 60 by 30 matrix in raw percentage points. Industry repeated per ten trading days, date and independent A/B marker adjacent to every individual value or missing entry. Identical labels, order, questions, source values and units for every arm. No target selection at model input. All questions follow the matrix.",
+  "interventions": "Independent marker reversal at fixed quotes for address questions. Numeric conditions swap a pair of natural returns and a separate observed zero/missing pair, holding all markers fixed. Same-sign comparison triples on the same side of 0.50, with a minimum gap of 0.20 percentage points relative to the fixed middle reference. Four same-industry and four same-date groups. Compare two questions in each of two worlds per window.",
+  "primary": "Unrestricted native vocabulary argmax, parsed using the actual token spelling, following the Boolean field prefix. All four corners must be correct. Literal questions require greedy full vocabulary reproduction with a closing brace within ten new tokens. Numerically equal decimal spellings count for source precision; invalid and missing responses retained.",
+  "direct_readback": "In both numeric worlds ask for both comparison operands, their common anchor, and both zero/missing locations individually. Source exactness and fidelity to the rendered inverse value are scored separately. Repeated anchors and dates are not independent observations.",
+  "baseline": ["exact decimal or null", "the same legacy aligned BF16 block reconstructed pointwise into native decimals or nulls using the previous train-only generic ridge"],
+  "conditional_alignment": "Where original text demonstrates coordinate reading on this layout, compare an initialized two-slot raw-value embedding with the same embedding after a single fixed-budget, local literal-only fit. Gauge transfer to the three full-matrix tasks, conditioned on uncompressed text performance. No fitted Boolean, addressing, or comparison supervision. No downstream checkpoint selection.",
+  "fit": {"steps": 128, "batch": 32, "seed": 741, "training": "2000-2014; all observed quotes with final hundredth digit 3 or 7 held out", "calibration": "2015-2016; 48 separately stratified single cells", "backbone_updates": 0, "control": "before and after fit and native text on the same short scalar copy prompt"},
+  "verification": "Compare a first-window native answer for address, compare and readback in each arm against a separate full uncached forward. Save full per-request token IDs, spelling, token counts and raw predictions for independent recomputation."
+}

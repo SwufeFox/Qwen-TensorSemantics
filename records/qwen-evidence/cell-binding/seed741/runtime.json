@@ -1,0 +1,62 @@
+{
+  "tokenizer_sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+  "packages": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.3.0",
+    "fla-core": "0.6.1",
+    "peft": "0.18.1"
+  },
+  "gpu": "NVIDIA A100-SXM4-40GB, 40960",
+  "session": "tensor-sense-4f1571334e",
+  "input_bundle_sha256": "f6c63ae56c43346962c4194582472475a36fe47f6889a2e213e345eb4c6862aa",
+  "base_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "reference_base4_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "trace_inputs_sha256": "9f81276eeefbbcdba249c4a01b35cf2244531061a403f949330089ecbb7e956d",
+  "uploaded_source_sha256": {
+    "scripts/qwen_cell_binding.py": "cef5a1a03a9588a56cc590c4b043f5653083452f40beefed3697809beb1f4edf",
+    "scripts/qwen_cell_binding_data.py": "0dfbaf5a14e5c9fec00445c70f41c2aa9c91f6568f6c198213c8fecbf66f35cd",
+    "scripts/qwen_literal_alignment.py": "adb27385f610601b23b6475fa210db6e98096feed80d423c212e454caac65a21",
+    "scripts/qwen_patch_transfer.py": "5d5a8f7a59dc0c047a79a7c3280ce63dea0dc720e1ebed02891a1a8f8573ccd6",
+    "tests/test_qwen_cell_binding_data.py": "38b5f11ed51477261323c7662a22bacd3321ebb20df6a2d3f674147e3f13fade",
+    "tests/test_qwen_cell_binding.py": "d7aedbb484412f88081320ac1e4271bdb8f640ccd06e9b00888cfe3481a3b651",
+    "tests/test_qwen_literal_alignment.py": "0a71735817ba6554cea1cf68a7e78ff3021ae9ef131eb36511fb27de5c3d9104",
+    "tests/test_qwen_generic_readout.py": "71bcf65b80d98ddb1505878146b28acc196f9e8de4ba328922a425b116f3d2f7",
+    "tests/test_qwen_modal_panel.py": "29633a0d50b063c733d227e262abd9cddde238fb045063dfd5b086386ae82b81",
+    "scripts/qwen_cell_comparison_trace.py": "e33b058cefdc4ba4c80b25494d00a3e29e32dbefd0cfdcc717acb419b05fca5a",
+    "tests/test_qwen_cell_comparison_trace.py": "eddd297025dc6173993c476506bc8cb365efb7ecb4e8cfa081e8b3cd060e5281"
+  },
+  "results_bundle_sha256": "f462697967f61c9df0ae368bb59a8456b1fdfd83086cc255d1ddf8a340995aac",
+  "usage_after": [
+    "Current balance: 121.55 compute units",
+    "Usage rate: 9.59/hr",
+    "Active assignments: 1"
+  ],
+  "release": "manual",
+  "phases_seconds": {
+    "checks": 14.24110250600097,
+    "exact": 265.0684830099999,
+    "reconstructed": 238.4343073830005,
+    "soft_init": 213.60183049999978,
+    "literal": 135.2395693769995,
+    "soft_fit": 215.96299805799936
+  },
+  "direct_wall_seconds": 1082.5524477580002,
+  "trace_phases_seconds": {
+    "final-checks": 14.118916658999296,
+    "trace-exact": 157.26989810199848,
+    "trace-soft_fit": 137.6180805109998
+  },
+  "checks": "27 passed in 10.11s",
+  "data_zip_sha256": "e9278f00793c8b6d59f2ef6fd813af97d02ec601bfe8a835b111c6b65c1b24c6",
+  "study_source_hashes": {
+    "qwen_cell_binding.py": "cef5a1a03a9588a56cc590c4b043f5653083452f40beefed3697809beb1f4edf",
+    "qwen_cell_binding_data.py": "0dfbaf5a14e5c9fec00445c70f41c2aa9c91f6568f6c198213c8fecbf66f35cd",
+    "qwen_cell_comparison_trace.py": "e33b058cefdc4ba4c80b25494d00a3e29e32dbefd0cfdcc717acb419b05fca5a",
+    "qwen_literal_alignment.py": "adb27385f610601b23b6475fa210db6e98096feed80d423c212e454caac65a21",
+    "qwen_patch_transfer.py": "5d5a8f7a59dc0c047a79a7c3280ce63dea0dc720e1ebed02891a1a8f8573ccd6",
+    "test_qwen_cell_binding.py": "d7aedbb484412f88081320ac1e4271bdb8f640ccd06e9b00888cfe3481a3b651",
+    "test_qwen_cell_binding_data.py": "38b5f11ed51477261323c7662a22bacd3321ebb20df6a2d3f674147e3f13fade",
+    "test_qwen_cell_comparison_trace.py": "eddd297025dc6173993c476506bc8cb365efb7ecb4e8cfa081e8b3cd060e5281",
+    "test_qwen_literal_alignment.py": "0a71735817ba6554cea1cf68a7e78ff3021ae9ef131eb36511fb27de5c3d9104"
+  }
+}

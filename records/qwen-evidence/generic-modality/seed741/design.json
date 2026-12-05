@@ -1,0 +1,70 @@
+{
+  "seed": 741,
+  "industry_sha256": "e9278f00793c8b6d59f2ef6fd813af97d02ec601bfe8a835b111c6b65c1b24c6",
+  "projectors": {
+    "trained": {
+      "sha256": "1706d33a9d441800c85b9dca42a18b8adf8b760f440197b7c17d8879999e0d20",
+      "source": "runs/tensor-perception-edf32869dd/recovered/pilot/trained-block/checkpoint.pt",
+      "normalization": {
+        "split": "train",
+        "center": 0.03985153144727613,
+        "scale": 1.654895153639642
+      },
+      "task": "spearman_sign"
+    },
+    "random": {
+      "sha256": "d4f70bf6e6c7358ff774e6c12fc50bf861ef3a514e1d19753b253e2c73b73295",
+      "source": "runs/tensor-perception-edf32869dd/recovered/pilot/random-block/checkpoint.pt",
+      "normalization": {
+        "split": "train",
+        "center": 0.03985153144727613,
+        "scale": 1.654895153639642
+      },
+      "task": "spearman_sign"
+    }
+  },
+  "projectors_npz_sha256": "4eb7ff7f8241964f96e04e893a32cc7aa965c04eca2e21c35f23682f01f24c6a",
+  "origin_9b": "b9518db165491a203a952470c7845dea07c87edb630301dbf3bc338b018cd524",
+  "fit": {
+    "start": "2000-01-01",
+    "end": "2014-12-31",
+    "disjoint_windows": 16
+  },
+  "eval": {
+    "start": "2021-01-01",
+    "end": "2024-12-31",
+    "disjoint_windows": 12
+  },
+  "native_text_windows": 4,
+  "tasks": [
+    "correlation",
+    "level",
+    "missing"
+  ],
+  "bridge": {
+    "method": "rectangular orthogonal Procrustes on exact shared vocabulary tokens, unit-norm embeddings; no finance examples or answer labels",
+    "anchor_train": 8192,
+    "anchor_eval": 512
+  },
+  "inference": "all 60 by 30 cells in declared date and industry order. Raw percentage points or original 180 patches of 10 fixed-center/scale values and 10 visibility flags. Question follows full payload. Native full-vocabulary next token after fixed JSON Boolean field prefix; also compare true-vs-false margin. No external task router.",
+  "controls": [
+    "trained and actual frozen-random legacy projector",
+    "zero numeric slots on the same prompt",
+    "arbitrary isometric 4B-to-9B coordinates versus vocabulary-aligned isometry",
+    "full exact decimal text on the first four eval windows for both sizes",
+    "current 9B language adapters with the same generic full-matrix input"
+  ],
+  "diagnostics": "Train-only centered ridge on frozen final question states; group-wise balanced shuffled-label control. Generic linear reconstruction of all values and masks from BF16 slots; holdout windows, fixed synthetic corruption for sufficient missing and zero labels. These diagnostics never supply answers or features to the native model.",
+  "specialized_baseline": "12 equally spaced window ends of existing 2025 test, first draw; cached predicted axes, 2x2 frozen reader/LoRA interventions, native and auxiliary heads.",
+  "decision": "No optimizer steps on either language model, no score-based checkpoint selection. If raw quantities are recoverable yet bare slots give weak native decisions, test at most one inexpensive question-independent access intervention with the same frozen panel; stop if it does not distinguish a useful next step.",
+  "hidden_readouts": {
+    "layers": [
+      "after layer 10 (zero based)",
+      "final question position"
+    ],
+    "diagnostic_fit": "16 train-only independent windows, per task; centered dual ridge penalty 0.01, one raw-state probe and one matched-difference probe. The difference probe sees both counterfactual worlds at evaluation. Half of training groups sign-flipped for a shuffled control.",
+    "native_decision": "full-vocabulary argmax after JSON answer prefix; forced choice true/false reported separately, exact margin ties undecided",
+    "text_subset": "first 4 of 12 held-out windows, same exact raw inputs on both sizes",
+    "generic_reference": "four-way correctness requires correct responses to both questions on both full tensors. No correct addresses, per-task heads, symbolic results, or selected slices are passed at inference."
+  }
+}

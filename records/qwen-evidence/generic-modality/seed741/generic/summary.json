@@ -1,0 +1,1501 @@
+{
+  "seed": 741,
+  "updates_to_lm_or_encoder": 0,
+  "bridge": {
+    "anchors": 8192,
+    "held_out": 512,
+    "shared_vocabulary": 248066,
+    "widths": [
+      2560,
+      4096
+    ],
+    "aligned": {
+      "n": 512,
+      "top1": 510,
+      "top5": 512,
+      "mean_paired_cosine": 0.18226131796836853
+    },
+    "arbitrary": {
+      "n": 512,
+      "top1": 2,
+      "top5": 7,
+      "mean_paired_cosine": -0.00048323755618184805
+    },
+    "max_held_out_squared_norm_error": 0.0007947683334350586
+  },
+  "tasks_supervised_on_old_projector": [
+    "correlation"
+  ],
+  "source_sha256": "e9278f00793c8b6d59f2ef6fd813af97d02ec601bfe8a835b111c6b65c1b24c6",
+  "projectors_sha256": "4eb7ff7f8241964f96e04e893a32cc7aa965c04eca2e21c35f23682f01f24c6a",
+  "runs": {
+    "4b_trained": {
+      "native": {
+        "correlation": {
+          "rows": 48,
+          "correct": 24,
+          "invalid": 0,
+          "groups": 12,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 0,
+          "pairs_per_axis": 24,
+          "numeric_margin_order": 4,
+          "numeric_margin_ties": 12
+        },
+        "level": {
+          "rows": 48,
+          "correct": 24,
+          "invalid": 0,
+          "groups": 12,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 2,
+          "pairs_per_axis": 24,
+          "numeric_margin_order": 6,
+          "numeric_margin_ties": 12
+        },
+        "missing": {
+          "rows": 48,
+          "correct": 25,
+          "invalid": 0,
+          "groups": 12,
+          "all_four": 0,
+          "numeric_pairs": 1,
+          "query_pairs": 6,
+          "pairs_per_axis": 24,
+          "numeric_margin_order": 5,
+          "numeric_margin_ties": 16
+        }
+      },
+      "binary_choice": {
+        "correlation": {
+          "rows": 48,
+          "correct": 23,
+          "invalid": 0,
+          "groups": 12,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 1,
+          "pairs_per_axis": 24,
+          "numeric_margin_order": 4,
+          "numeric_margin_ties": 12
+        },
+        "level": {
+          "rows": 48,
+          "correct": 23,
+          "invalid": 2,
+          "groups": 12,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 2,
+          "pairs_per_axis": 24,
+          "numeric_margin_order": 6,
+          "numeric_margin_ties": 12
+        },
+        "missing": {
+          "rows": 48,
+          "correct": 19,
+          "invalid": 9,
+          "groups": 12,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 1,
+          "pairs_per_axis": 24,
+          "numeric_margin_order": 5,
+          "numeric_margin_ties": 16
+        }
+      }
+    },
+    "4b_blank": {
+      "native": {
+        "correlation": {
+          "rows": 48,
+          "correct": 24,
+          "invalid": 0,
+          "groups": 12,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 0,
+          "pairs_per_axis": 24,
+          "numeric_margin_order": 0,
+          "numeric_margin_ties": 24
+        },
+        "level": {
+          "rows": 48,
+          "correct": 24,
+          "invalid": 0,
+          "groups": 12,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 0,
+          "pairs_per_axis": 24,
+          "numeric_margin_order": 0,
+          "numeric_margin_ties": 24
+        },
+        "missing": {
+          "rows": 48,
+          "correct": 24,
+          "invalid": 0,
+          "groups": 12,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 0,
+          "pairs_per_axis": 24,
+          "numeric_margin_order": 0,
+          "numeric_margin_ties": 24
+        }
+      },
+      "binary_choice": {
+        "correlation": {
+          "rows": 48,
+          "correct": 24,
+          "invalid": 0,
+          "groups": 12,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 0,
+          "pairs_per_axis": 24,
+          "numeric_margin_order": 0,
+          "numeric_margin_ties": 24
+        },
+        "level": {
+          "rows": 48,
+          "correct": 24,
+          "invalid": 0,
+          "groups": 12,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 0,
+          "pairs_per_axis": 24,
+          "numeric_margin_order": 0,
+          "numeric_margin_ties": 24
+        },
+        "missing": {
+          "rows": 48,
+          "correct": 22,
+          "invalid": 4,
+          "groups": 12,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 0,
+          "pairs_per_axis": 24,
+          "numeric_margin_order": 0,
+          "numeric_margin_ties": 24
+        }
+      }
+    },
+    "4b_random": {
+      "native": {
+        "correlation": {
+          "rows": 48,
+          "correct": 23,
+          "invalid": 0,
+          "groups": 12,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 0,
+          "pairs_per_axis": 24,
+          "numeric_margin_order": 6,
+          "numeric_margin_ties": 9
+        },
+        "level": {
+          "rows": 48,
+          "correct": 24,
+          "invalid": 0,
+          "groups": 12,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 0,
+          "pairs_per_axis": 24,
+          "numeric_margin_order": 7,
+          "numeric_margin_ties": 11
+        },
+        "missing": {
+          "rows": 48,
+          "correct": 25,
+          "invalid": 0,
+          "groups": 12,
+          "all_four": 0,
+          "numeric_pairs": 1,
+          "query_pairs": 2,
+          "pairs_per_axis": 24,
+          "numeric_margin_order": 6,
+          "numeric_margin_ties": 15
+        }
+      },
+      "binary_choice": {
+        "correlation": {
+          "rows": 48,
+          "correct": 20,
+          "invalid": 7,
+          "groups": 12,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 1,
+          "pairs_per_axis": 24,
+          "numeric_margin_order": 6,
+          "numeric_margin_ties": 9
+        },
+        "level": {
+          "rows": 48,
+          "correct": 24,
+          "invalid": 0,
+          "groups": 12,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 0,
+          "pairs_per_axis": 24,
+          "numeric_margin_order": 7,
+          "numeric_margin_ties": 11
+        },
+        "missing": {
+          "rows": 48,
+          "correct": 18,
+          "invalid": 15,
+          "groups": 12,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 0,
+          "pairs_per_axis": 24,
+          "numeric_margin_order": 6,
+          "numeric_margin_ties": 15
+        }
+      }
+    },
+    "4b_text": {
+      "native": {
+        "correlation": {
+          "rows": 16,
+          "correct": 8,
+          "invalid": 0,
+          "groups": 4,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 0,
+          "pairs_per_axis": 8,
+          "numeric_margin_order": 2,
+          "numeric_margin_ties": 4
+        },
+        "level": {
+          "rows": 16,
+          "correct": 8,
+          "invalid": 0,
+          "groups": 4,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 2,
+          "pairs_per_axis": 8,
+          "numeric_margin_order": 2,
+          "numeric_margin_ties": 3
+        },
+        "missing": {
+          "rows": 16,
+          "correct": 8,
+          "invalid": 0,
+          "groups": 4,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 0,
+          "pairs_per_axis": 8,
+          "numeric_margin_order": 2,
+          "numeric_margin_ties": 3
+        }
+      },
+      "binary_choice": {
+        "correlation": {
+          "rows": 16,
+          "correct": 8,
+          "invalid": 0,
+          "groups": 4,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 0,
+          "pairs_per_axis": 8,
+          "numeric_margin_order": 2,
+          "numeric_margin_ties": 4
+        },
+        "level": {
+          "rows": 16,
+          "correct": 8,
+          "invalid": 0,
+          "groups": 4,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 1,
+          "pairs_per_axis": 8,
+          "numeric_margin_order": 2,
+          "numeric_margin_ties": 3
+        },
+        "missing": {
+          "rows": 16,
+          "correct": 8,
+          "invalid": 0,
+          "groups": 4,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 0,
+          "pairs_per_axis": 8,
+          "numeric_margin_order": 2,
+          "numeric_margin_ties": 3
+        }
+      }
+    },
+    "9b_trained": {
+      "native": {
+        "correlation": {
+          "rows": 48,
+          "correct": 23,
+          "invalid": 0,
+          "groups": 12,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 0,
+          "pairs_per_axis": 24,
+          "numeric_margin_order": 8,
+          "numeric_margin_ties": 10
+        },
+        "level": {
+          "rows": 48,
+          "correct": 24,
+          "invalid": 0,
+          "groups": 12,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 0,
+          "pairs_per_axis": 24,
+          "numeric_margin_order": 6,
+          "numeric_margin_ties": 13
+        },
+        "missing": {
+          "rows": 48,
+          "correct": 25,
+          "invalid": 0,
+          "groups": 12,
+          "all_four": 0,
+          "numeric_pairs": 1,
+          "query_pairs": 3,
+          "pairs_per_axis": 24,
+          "numeric_margin_order": 6,
+          "numeric_margin_ties": 13
+        }
+      },
+      "binary_choice": {
+        "correlation": {
+          "rows": 48,
+          "correct": 24,
+          "invalid": 0,
+          "groups": 12,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 0,
+          "pairs_per_axis": 24,
+          "numeric_margin_order": 8,
+          "numeric_margin_ties": 10
+        },
+        "level": {
+          "rows": 48,
+          "correct": 21,
+          "invalid": 7,
+          "groups": 12,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 1,
+          "pairs_per_axis": 24,
+          "numeric_margin_order": 6,
+          "numeric_margin_ties": 13
+        },
+        "missing": {
+          "rows": 48,
+          "correct": 22,
+          "invalid": 5,
+          "groups": 12,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 2,
+          "pairs_per_axis": 24,
+          "numeric_margin_order": 6,
+          "numeric_margin_ties": 13
+        }
+      }
+    },
+    "9b_blank": {
+      "native": {
+        "correlation": {
+          "rows": 48,
+          "correct": 24,
+          "invalid": 0,
+          "groups": 12,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 4,
+          "pairs_per_axis": 24,
+          "numeric_margin_order": 0,
+          "numeric_margin_ties": 24
+        },
+        "level": {
+          "rows": 48,
+          "correct": 24,
+          "invalid": 0,
+          "groups": 12,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 0,
+          "pairs_per_axis": 24,
+          "numeric_margin_order": 0,
+          "numeric_margin_ties": 24
+        },
+        "missing": {
+          "rows": 48,
+          "correct": 24,
+          "invalid": 0,
+          "groups": 12,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 0,
+          "pairs_per_axis": 24,
+          "numeric_margin_order": 0,
+          "numeric_margin_ties": 24
+        }
+      },
+      "binary_choice": {
+        "correlation": {
+          "rows": 48,
+          "correct": 23,
+          "invalid": 2,
+          "groups": 12,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 1,
+          "pairs_per_axis": 24,
+          "numeric_margin_order": 0,
+          "numeric_margin_ties": 24
+        },
+        "level": {
+          "rows": 48,
+          "correct": 24,
+          "invalid": 0,
+          "groups": 12,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 0,
+          "pairs_per_axis": 24,
+          "numeric_margin_order": 0,
+          "numeric_margin_ties": 24
+        },
+        "missing": {
+          "rows": 48,
+          "correct": 24,
+          "invalid": 0,
+          "groups": 12,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 0,
+          "pairs_per_axis": 24,
+          "numeric_margin_order": 0,
+          "numeric_margin_ties": 24
+        }
+      }
+    },
+    "9b_random": {
+      "native": {
+        "correlation": {
+          "rows": 48,
+          "correct": 24,
+          "invalid": 0,
+          "groups": 12,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 0,
+          "pairs_per_axis": 24,
+          "numeric_margin_order": 13,
+          "numeric_margin_ties": 1
+        },
+        "level": {
+          "rows": 48,
+          "correct": 24,
+          "invalid": 0,
+          "groups": 12,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 0,
+          "pairs_per_axis": 24,
+          "numeric_margin_order": 9,
+          "numeric_margin_ties": 6
+        },
+        "missing": {
+          "rows": 48,
+          "correct": 22,
+          "invalid": 0,
+          "groups": 12,
+          "all_four": 0,
+          "numeric_pairs": 2,
+          "query_pairs": 2,
+          "pairs_per_axis": 24,
+          "numeric_margin_order": 9,
+          "numeric_margin_ties": 5
+        }
+      },
+      "binary_choice": {
+        "correlation": {
+          "rows": 48,
+          "correct": 24,
+          "invalid": 0,
+          "groups": 12,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 0,
+          "pairs_per_axis": 24,
+          "numeric_margin_order": 13,
+          "numeric_margin_ties": 1
+        },
+        "level": {
+          "rows": 48,
+          "correct": 23,
+          "invalid": 3,
+          "groups": 12,
+          "all_four": 0,
+          "numeric_pairs": 1,
+          "query_pairs": 0,
+          "pairs_per_axis": 24,
+          "numeric_margin_order": 9,
+          "numeric_margin_ties": 6
+        },
+        "missing": {
+          "rows": 48,
+          "correct": 23,
+          "invalid": 1,
+          "groups": 12,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 1,
+          "pairs_per_axis": 24,
+          "numeric_margin_order": 9,
+          "numeric_margin_ties": 5
+        }
+      }
+    },
+    "9b_arbitrary": {
+      "native": {
+        "correlation": {
+          "rows": 48,
+          "correct": 23,
+          "invalid": 0,
+          "groups": 12,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 0,
+          "pairs_per_axis": 24,
+          "numeric_margin_order": 13,
+          "numeric_margin_ties": 3
+        },
+        "level": {
+          "rows": 48,
+          "correct": 24,
+          "invalid": 0,
+          "groups": 12,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 0,
+          "pairs_per_axis": 24,
+          "numeric_margin_order": 5,
+          "numeric_margin_ties": 14
+        },
+        "missing": {
+          "rows": 48,
+          "correct": 24,
+          "invalid": 0,
+          "groups": 12,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 1,
+          "pairs_per_axis": 24,
+          "numeric_margin_order": 1,
+          "numeric_margin_ties": 18
+        }
+      },
+      "binary_choice": {
+        "correlation": {
+          "rows": 48,
+          "correct": 24,
+          "invalid": 0,
+          "groups": 12,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 0,
+          "pairs_per_axis": 24,
+          "numeric_margin_order": 13,
+          "numeric_margin_ties": 3
+        },
+        "level": {
+          "rows": 48,
+          "correct": 24,
+          "invalid": 0,
+          "groups": 12,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 0,
+          "pairs_per_axis": 24,
+          "numeric_margin_order": 5,
+          "numeric_margin_ties": 14
+        },
+        "missing": {
+          "rows": 48,
+          "correct": 23,
+          "invalid": 1,
+          "groups": 12,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 0,
+          "pairs_per_axis": 24,
+          "numeric_margin_order": 1,
+          "numeric_margin_ties": 18
+        }
+      }
+    },
+    "9b_text": {
+      "native": {
+        "correlation": {
+          "rows": 16,
+          "correct": 8,
+          "invalid": 0,
+          "groups": 4,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 0,
+          "pairs_per_axis": 8,
+          "numeric_margin_order": 3,
+          "numeric_margin_ties": 2
+        },
+        "level": {
+          "rows": 16,
+          "correct": 8,
+          "invalid": 0,
+          "groups": 4,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 0,
+          "pairs_per_axis": 8,
+          "numeric_margin_order": 1,
+          "numeric_margin_ties": 5
+        },
+        "missing": {
+          "rows": 16,
+          "correct": 8,
+          "invalid": 0,
+          "groups": 4,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 0,
+          "pairs_per_axis": 8,
+          "numeric_margin_order": 1,
+          "numeric_margin_ties": 5
+        }
+      },
+      "binary_choice": {
+        "correlation": {
+          "rows": 16,
+          "correct": 8,
+          "invalid": 0,
+          "groups": 4,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 0,
+          "pairs_per_axis": 8,
+          "numeric_margin_order": 3,
+          "numeric_margin_ties": 2
+        },
+        "level": {
+          "rows": 16,
+          "correct": 8,
+          "invalid": 0,
+          "groups": 4,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 0,
+          "pairs_per_axis": 8,
+          "numeric_margin_order": 1,
+          "numeric_margin_ties": 5
+        },
+        "missing": {
+          "rows": 16,
+          "correct": 8,
+          "invalid": 0,
+          "groups": 4,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 0,
+          "pairs_per_axis": 8,
+          "numeric_margin_order": 1,
+          "numeric_margin_ties": 5
+        }
+      }
+    },
+    "9b_specialist_lora_on_generic_blocks": {
+      "native": {
+        "correlation": {
+          "rows": 48,
+          "correct": 24,
+          "invalid": 0,
+          "groups": 12,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 0,
+          "pairs_per_axis": 24,
+          "numeric_margin_order": 9,
+          "numeric_margin_ties": 5
+        },
+        "level": {
+          "rows": 48,
+          "correct": 24,
+          "invalid": 0,
+          "groups": 12,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 0,
+          "pairs_per_axis": 24,
+          "numeric_margin_order": 5,
+          "numeric_margin_ties": 13
+        },
+        "missing": {
+          "rows": 48,
+          "correct": 24,
+          "invalid": 0,
+          "groups": 12,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 0,
+          "pairs_per_axis": 24,
+          "numeric_margin_order": 7,
+          "numeric_margin_ties": 10
+        }
+      },
+      "binary_choice": {
+        "correlation": {
+          "rows": 48,
+          "correct": 24,
+          "invalid": 0,
+          "groups": 12,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 0,
+          "pairs_per_axis": 24,
+          "numeric_margin_order": 9,
+          "numeric_margin_ties": 5
+        },
+        "level": {
+          "rows": 48,
+          "correct": 24,
+          "invalid": 0,
+          "groups": 12,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 0,
+          "pairs_per_axis": 24,
+          "numeric_margin_order": 5,
+          "numeric_margin_ties": 13
+        },
+        "missing": {
+          "rows": 48,
+          "correct": 24,
+          "invalid": 0,
+          "groups": 12,
+          "all_four": 0,
+          "numeric_pairs": 0,
+          "query_pairs": 2,
+          "pairs_per_axis": 24,
+          "numeric_margin_order": 7,
+          "numeric_margin_ties": 10
+        }
+      }
+    }
+  },
+  "probes": {
+    "4b": {
+      "before_lora": {
+        "true_labels": {
+          "correlation": {
+            "rows": 48,
+            "correct": 21,
+            "invalid": 0,
+            "groups": 12,
+            "all_four": 0,
+            "numeric_pairs": 1,
+            "query_pairs": 1,
+            "pairs_per_axis": 24,
+            "numeric_margin_order": 10,
+            "numeric_margin_ties": 0
+          },
+          "level": {
+            "rows": 48,
+            "correct": 23,
+            "invalid": 0,
+            "groups": 12,
+            "all_four": 0,
+            "numeric_pairs": 0,
+            "query_pairs": 1,
+            "pairs_per_axis": 24,
+            "numeric_margin_order": 11,
+            "numeric_margin_ties": 0
+          },
+          "missing": {
+            "rows": 48,
+            "correct": 25,
+            "invalid": 0,
+            "groups": 12,
+            "all_four": 0,
+            "numeric_pairs": 2,
+            "query_pairs": 3,
+            "pairs_per_axis": 24,
+            "numeric_margin_order": 12,
+            "numeric_margin_ties": 0
+          }
+        },
+        "shuffled": {
+          "correlation": {
+            "rows": 48,
+            "correct": 21,
+            "invalid": 0,
+            "groups": 12,
+            "all_four": 0,
+            "numeric_pairs": 1,
+            "query_pairs": 1,
+            "pairs_per_axis": 24,
+            "numeric_margin_order": 12,
+            "numeric_margin_ties": 0
+          },
+          "level": {
+            "rows": 48,
+            "correct": 23,
+            "invalid": 0,
+            "groups": 12,
+            "all_four": 0,
+            "numeric_pairs": 0,
+            "query_pairs": 3,
+            "pairs_per_axis": 24,
+            "numeric_margin_order": 12,
+            "numeric_margin_ties": 0
+          },
+          "missing": {
+            "rows": 48,
+            "correct": 24,
+            "invalid": 0,
+            "groups": 12,
+            "all_four": 0,
+            "numeric_pairs": 0,
+            "query_pairs": 2,
+            "pairs_per_axis": 24,
+            "numeric_margin_order": 13,
+            "numeric_margin_ties": 0
+          }
+        },
+        "paired_difference": {
+          "correlation": {
+            "rows": 48,
+            "correct": 20,
+            "invalid": 0,
+            "groups": 12,
+            "all_four": 2,
+            "numeric_pairs": 10,
+            "query_pairs": 4,
+            "pairs_per_axis": 24,
+            "numeric_margin_order": 10,
+            "numeric_margin_ties": 0
+          },
+          "level": {
+            "rows": 48,
+            "correct": 18,
+            "invalid": 0,
+            "groups": 12,
+            "all_four": 1,
+            "numeric_pairs": 9,
+            "query_pairs": 2,
+            "pairs_per_axis": 24,
+            "numeric_margin_order": 9,
+            "numeric_margin_ties": 0
+          },
+          "missing": {
+            "rows": 48,
+            "correct": 20,
+            "invalid": 0,
+            "groups": 12,
+            "all_four": 1,
+            "numeric_pairs": 10,
+            "query_pairs": 2,
+            "pairs_per_axis": 24,
+            "numeric_margin_order": 10,
+            "numeric_margin_ties": 0
+          }
+        },
+        "paired_difference_shuffled": {
+          "correlation": {
+            "rows": 48,
+            "correct": 20,
+            "invalid": 0,
+            "groups": 12,
+            "all_four": 2,
+            "numeric_pairs": 10,
+            "query_pairs": 4,
+            "pairs_per_axis": 24,
+            "numeric_margin_order": 10,
+            "numeric_margin_ties": 0
+          },
+          "level": {
+            "rows": 48,
+            "correct": 20,
+            "invalid": 0,
+            "groups": 12,
+            "all_four": 2,
+            "numeric_pairs": 10,
+            "query_pairs": 4,
+            "pairs_per_axis": 24,
+            "numeric_margin_order": 10,
+            "numeric_margin_ties": 0
+          },
+          "missing": {
+            "rows": 48,
+            "correct": 30,
+            "invalid": 0,
+            "groups": 12,
+            "all_four": 4,
+            "numeric_pairs": 15,
+            "query_pairs": 8,
+            "pairs_per_axis": 24,
+            "numeric_margin_order": 15,
+            "numeric_margin_ties": 0
+          }
+        }
+      },
+      "final": {
+        "true_labels": {
+          "correlation": {
+            "rows": 48,
+            "correct": 25,
+            "invalid": 0,
+            "groups": 12,
+            "all_four": 0,
+            "numeric_pairs": 4,
+            "query_pairs": 3,
+            "pairs_per_axis": 24,
+            "numeric_margin_order": 16,
+            "numeric_margin_ties": 0
+          },
+          "level": {
+            "rows": 48,
+            "correct": 26,
+            "invalid": 0,
+            "groups": 12,
+            "all_four": 0,
+            "numeric_pairs": 2,
+            "query_pairs": 5,
+            "pairs_per_axis": 24,
+            "numeric_margin_order": 15,
+            "numeric_margin_ties": 0
+          },
+          "missing": {
+            "rows": 48,
+            "correct": 25,
+            "invalid": 0,
+            "groups": 12,
+            "all_four": 0,
+            "numeric_pairs": 1,
+            "query_pairs": 3,
+            "pairs_per_axis": 24,
+            "numeric_margin_order": 13,
+            "numeric_margin_ties": 0
+          }
+        },
+        "shuffled": {
+          "correlation": {
+            "rows": 48,
+            "correct": 24,
+            "invalid": 0,
+            "groups": 12,
+            "all_four": 0,
+            "numeric_pairs": 1,
+            "query_pairs": 1,
+            "pairs_per_axis": 24,
+            "numeric_margin_order": 11,
+            "numeric_margin_ties": 0
+          },
+          "level": {
+            "rows": 48,
+            "correct": 26,
+            "invalid": 0,
+            "groups": 12,
+            "all_four": 0,
+            "numeric_pairs": 2,
+            "query_pairs": 3,
+            "pairs_per_axis": 24,
+            "numeric_margin_order": 11,
+            "numeric_margin_ties": 0
+          },
+          "missing": {
+            "rows": 48,
+            "correct": 25,
+            "invalid": 0,
+            "groups": 12,
+            "all_four": 1,
+            "numeric_pairs": 2,
+            "query_pairs": 3,
+            "pairs_per_axis": 24,
+            "numeric_margin_order": 15,
+            "numeric_margin_ties": 0
+          }
+        },
+        "paired_difference": {
+          "correlation": {
+            "rows": 48,
+            "correct": 32,
+            "invalid": 0,
+            "groups": 12,
+            "all_four": 4,
+            "numeric_pairs": 16,
+            "query_pairs": 8,
+            "pairs_per_axis": 24,
+            "numeric_margin_order": 16,
+            "numeric_margin_ties": 0
+          },
+          "level": {
+            "rows": 48,
+            "correct": 30,
+            "invalid": 0,
+            "groups": 12,
+            "all_four": 5,
+            "numeric_pairs": 15,
+            "query_pairs": 10,
+            "pairs_per_axis": 24,
+            "numeric_margin_order": 15,
+            "numeric_margin_ties": 0
+          },
+          "missing": {
+            "rows": 48,
+            "correct": 24,
+            "invalid": 0,
+            "groups": 12,
+            "all_four": 2,
+            "numeric_pairs": 12,
+            "query_pairs": 4,
+            "pairs_per_axis": 24,
+            "numeric_margin_order": 12,
+            "numeric_margin_ties": 0
+          }
+        },
+        "paired_difference_shuffled": {
+          "correlation": {
+            "rows": 48,
+            "correct": 24,
+            "invalid": 0,
+            "groups": 12,
+            "all_four": 2,
+            "numeric_pairs": 12,
+            "query_pairs": 4,
+            "pairs_per_axis": 24,
+            "numeric_margin_order": 12,
+            "numeric_margin_ties": 0
+          },
+          "level": {
+            "rows": 48,
+            "correct": 22,
+            "invalid": 0,
+            "groups": 12,
+            "all_four": 3,
+            "numeric_pairs": 11,
+            "query_pairs": 6,
+            "pairs_per_axis": 24,
+            "numeric_margin_order": 11,
+            "numeric_margin_ties": 0
+          },
+          "missing": {
+            "rows": 48,
+            "correct": 32,
+            "invalid": 0,
+            "groups": 12,
+            "all_four": 6,
+            "numeric_pairs": 16,
+            "query_pairs": 12,
+            "pairs_per_axis": 24,
+            "numeric_margin_order": 16,
+            "numeric_margin_ties": 0
+          }
+        }
+      }
+    },
+    "9b": {
+      "before_lora": {
+        "true_labels": {
+          "correlation": {
+            "rows": 48,
+            "correct": 26,
+            "invalid": 0,
+            "groups": 12,
+            "all_four": 0,
+            "numeric_pairs": 3,
+            "query_pairs": 3,
+            "pairs_per_axis": 24,
+            "numeric_margin_order": 14,
+            "numeric_margin_ties": 0
+          },
+          "level": {
+            "rows": 48,
+            "correct": 24,
+            "invalid": 0,
+            "groups": 12,
+            "all_four": 0,
+            "numeric_pairs": 0,
+            "query_pairs": 0,
+            "pairs_per_axis": 24,
+            "numeric_margin_order": 15,
+            "numeric_margin_ties": 0
+          },
+          "missing": {
+            "rows": 48,
+            "correct": 24,
+            "invalid": 0,
+            "groups": 12,
+            "all_four": 0,
+            "numeric_pairs": 3,
+            "query_pairs": 5,
+            "pairs_per_axis": 24,
+            "numeric_margin_order": 12,
+            "numeric_margin_ties": 0
+          }
+        },
+        "shuffled": {
+          "correlation": {
+            "rows": 48,
+            "correct": 22,
+            "invalid": 0,
+            "groups": 12,
+            "all_four": 0,
+            "numeric_pairs": 2,
+            "query_pairs": 2,
+            "pairs_per_axis": 24,
+            "numeric_margin_order": 11,
+            "numeric_margin_ties": 0
+          },
+          "level": {
+            "rows": 48,
+            "correct": 22,
+            "invalid": 0,
+            "groups": 12,
+            "all_four": 0,
+            "numeric_pairs": 0,
+            "query_pairs": 0,
+            "pairs_per_axis": 24,
+            "numeric_margin_order": 12,
+            "numeric_margin_ties": 0
+          },
+          "missing": {
+            "rows": 48,
+            "correct": 24,
+            "invalid": 0,
+            "groups": 12,
+            "all_four": 0,
+            "numeric_pairs": 1,
+            "query_pairs": 1,
+            "pairs_per_axis": 24,
+            "numeric_margin_order": 12,
+            "numeric_margin_ties": 0
+          }
+        },
+        "paired_difference": {
+          "correlation": {
+            "rows": 48,
+            "correct": 30,
+            "invalid": 0,
+            "groups": 12,
+            "all_four": 5,
+            "numeric_pairs": 15,
+            "query_pairs": 10,
+            "pairs_per_axis": 24,
+            "numeric_margin_order": 15,
+            "numeric_margin_ties": 0
+          },
+          "level": {
+            "rows": 48,
+            "correct": 30,
+            "invalid": 0,
+            "groups": 12,
+            "all_four": 4,
+            "numeric_pairs": 15,
+            "query_pairs": 8,
+            "pairs_per_axis": 24,
+            "numeric_margin_order": 15,
+            "numeric_margin_ties": 0
+          },
+          "missing": {
+            "rows": 48,
+            "correct": 26,
+            "invalid": 0,
+            "groups": 12,
+            "all_four": 5,
+            "numeric_pairs": 13,
+            "query_pairs": 10,
+            "pairs_per_axis": 24,
+            "numeric_margin_order": 13,
+            "numeric_margin_ties": 0
+          }
+        },
+        "paired_difference_shuffled": {
+          "correlation": {
+            "rows": 48,
+            "correct": 16,
+            "invalid": 0,
+            "groups": 12,
+            "all_four": 0,
+            "numeric_pairs": 8,
+            "query_pairs": 0,
+            "pairs_per_axis": 24,
+            "numeric_margin_order": 8,
+            "numeric_margin_ties": 0
+          },
+          "level": {
+            "rows": 48,
+            "correct": 24,
+            "invalid": 0,
+            "groups": 12,
+            "all_four": 4,
+            "numeric_pairs": 12,
+            "query_pairs": 8,
+            "pairs_per_axis": 24,
+            "numeric_margin_order": 12,
+            "numeric_margin_ties": 0
+          },
+          "missing": {
+            "rows": 48,
+            "correct": 24,
+            "invalid": 0,
+            "groups": 12,
+            "all_four": 3,
+            "numeric_pairs": 12,
+            "query_pairs": 6,
+            "pairs_per_axis": 24,
+            "numeric_margin_order": 12,
+            "numeric_margin_ties": 0
+          }
+        }
+      },
+      "final": {
+        "true_labels": {
+          "correlation": {
+            "rows": 48,
+            "correct": 27,
+            "invalid": 0,
+            "groups": 12,
+            "all_four": 0,
+            "numeric_pairs": 3,
+            "query_pairs": 4,
+            "pairs_per_axis": 24,
+            "numeric_margin_order": 16,
+            "numeric_margin_ties": 0
+          },
+          "level": {
+            "rows": 48,
+            "correct": 23,
+            "invalid": 0,
+            "groups": 12,
+            "all_four": 0,
+            "numeric_pairs": 1,
+            "query_pairs": 0,
+            "pairs_per_axis": 24,
+            "numeric_margin_order": 12,
+            "numeric_margin_ties": 0
+          },
+          "missing": {
+            "rows": 48,
+            "correct": 22,
+            "invalid": 0,
+            "groups": 12,
+            "all_four": 0,
+            "numeric_pairs": 1,
+            "query_pairs": 2,
+            "pairs_per_axis": 24,
+            "numeric_margin_order": 12,
+            "numeric_margin_ties": 0
+          }
+        },
+        "shuffled": {
+          "correlation": {
+            "rows": 48,
+            "correct": 25,
+            "invalid": 0,
+            "groups": 12,
+            "all_four": 0,
+            "numeric_pairs": 1,
+            "query_pairs": 1,
+            "pairs_per_axis": 24,
+            "numeric_margin_order": 9,
+            "numeric_margin_ties": 0
+          },
+          "level": {
+            "rows": 48,
+            "correct": 28,
+            "invalid": 0,
+            "groups": 12,
+            "all_four": 0,
+            "numeric_pairs": 4,
+            "query_pairs": 4,
+            "pairs_per_axis": 24,
+            "numeric_margin_order": 18,
+            "numeric_margin_ties": 0
+          },
+          "missing": {
+            "rows": 48,
+            "correct": 25,
+            "invalid": 0,
+            "groups": 12,
+            "all_four": 0,
+            "numeric_pairs": 1,
+            "query_pairs": 3,
+            "pairs_per_axis": 24,
+            "numeric_margin_order": 11,
+            "numeric_margin_ties": 0
+          }
+        },
+        "paired_difference": {
+          "correlation": {
+            "rows": 48,
+            "correct": 32,
+            "invalid": 0,
+            "groups": 12,
+            "all_four": 5,
+            "numeric_pairs": 16,
+            "query_pairs": 10,
+            "pairs_per_axis": 24,
+            "numeric_margin_order": 16,
+            "numeric_margin_ties": 0
+          },
+          "level": {
+            "rows": 48,
+            "correct": 22,
+            "invalid": 0,
+            "groups": 12,
+            "all_four": 3,
+            "numeric_pairs": 11,
+            "query_pairs": 6,
+            "pairs_per_axis": 24,
+            "numeric_margin_order": 11,
+            "numeric_margin_ties": 0
+          },
+          "missing": {
+            "rows": 48,
+            "correct": 20,
+            "invalid": 0,
+            "groups": 12,
+            "all_four": 2,
+            "numeric_pairs": 10,
+            "query_pairs": 4,
+            "pairs_per_axis": 24,
+            "numeric_margin_order": 10,
+            "numeric_margin_ties": 0
+          }
+        },
+        "paired_difference_shuffled": {
+          "correlation": {
+            "rows": 48,
+            "correct": 24,
+            "invalid": 0,
+            "groups": 12,
+            "all_four": 2,
+            "numeric_pairs": 12,
+            "query_pairs": 4,
+            "pairs_per_axis": 24,
+            "numeric_margin_order": 12,
+            "numeric_margin_ties": 0
+          },
+          "level": {
+            "rows": 48,
+            "correct": 30,
+            "invalid": 0,
+            "groups": 12,
+            "all_four": 5,
+            "numeric_pairs": 15,
+            "query_pairs": 10,
+            "pairs_per_axis": 24,
+            "numeric_margin_order": 15,
+            "numeric_margin_ties": 0
+          },
+          "missing": {
+            "rows": 48,
+            "correct": 28,
+            "invalid": 0,
+            "groups": 12,
+            "all_four": 4,
+            "numeric_pairs": 14,
+            "query_pairs": 8,
+            "pairs_per_axis": 24,
+            "numeric_margin_order": 14,
+            "numeric_margin_ties": 0
+          }
+        }
+      }
+    }
+  },
+  "durations_seconds": {
+    "4b_trained": 22.710498123000434,
+    "4b_blank": 8.49167071500051,
+    "4b_random": 8.533823533000032,
+    "4b_text": 26.836895586000537,
+    "9b_trained": 30.327458736999688,
+    "9b_blank": 12.93051324299995,
+    "9b_random": 13.00535078699977,
+    "9b_arbitrary": 13.017685324999547,
+    "9b_text": 40.52157211099984,
+    "9b_specialist_lora_on_generic_blocks": 13.757033383999442
+  },
+  "reconstruction": {
+    "trained4": {
+      "train_patches": 2880,
+      "held_out_patches": 2160,
+      "observed": 18909,
+      "missing": 2691,
+      "observed_zeros": 2699,
+      "raw_mae_percentage_points": 0.2853439378904201,
+      "constant_mae_percentage_points": 0.9861810589529917,
+      "exact_reported_cents_fraction": 0.015865460891638903,
+      "missing_recall": 0.9884801189149015,
+      "observed_recall": 1.0,
+      "zero_recognized_as_present": 1.0
+    },
+    "random4": {
+      "train_patches": 2880,
+      "held_out_patches": 2160,
+      "observed": 18909,
+      "missing": 2691,
+      "observed_zeros": 2699,
+      "raw_mae_percentage_points": 0.2910509823093914,
+      "constant_mae_percentage_points": 0.9861810589529917,
+      "exact_reported_cents_fraction": 0.01459622402030779,
+      "missing_recall": 0.9866220735785953,
+      "observed_recall": 1.0,
+      "zero_recognized_as_present": 1.0
+    },
+    "trained9_aligned": {
+      "train_patches": 2880,
+      "held_out_patches": 2160,
+      "observed": 18909,
+      "missing": 2691,
+      "observed_zeros": 2699,
+      "raw_mae_percentage_points": 0.2853510611959637,
+      "constant_mae_percentage_points": 0.9861810589529917,
+      "exact_reported_cents_fraction": 0.015125072716695755,
+      "missing_recall": 0.9884801189149015,
+      "observed_recall": 1.0,
+      "zero_recognized_as_present": 1.0
+    }
+  },
+  "predictions_sha256": "8fccf4e030f77344b7c3d8922537dda94adcd0c4c30dd1fc68eba429f9843505",
+  "wall_seconds": 212.7601519689997,
+  "scoring_audit": {
+    "raw_inference_sha256": "ed7286351709baf040244730dadaddd268380d97c0fa4c793b4d5745584e30e7",
+    "native_interpretations_corrected": 1241,
+    "actual_spellings": {
+      "867": " false",
+      "804": " true",
+      "1802": "true"
+    },
+    "lm_reruns_for_correction": 0
+  },
+  "decision_protocol": "Greedy argmax decoded with legal JSON whitespace. Choice and margin use only bare true and false IDs."
+}

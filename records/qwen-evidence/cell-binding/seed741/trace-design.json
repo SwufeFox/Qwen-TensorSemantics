@@ -1,0 +1,8 @@
+{
+  "trigger": "Frozen 9B exact-text control returned all 80 point readings correctly but answered both comparison questions on both worlds in only one of eight windows. This follow-up was registered after that result.",
+  "question": "Can the same frozen model perform the comparison if it must transcribe both operands in the same autoregressive answer?",
+  "arms": ["exact", "soft_fit if the fixed literal-only fit runs"],
+  "data": "All eight previously fixed windows, both numeric worlds, both original comparison questions. Same locally labelled complete matrices, values, masks, marks, field order, template and weights as the corresponding direct arm. Source operands and prior model outputs are never inserted into the prompt.",
+  "intervention": "Require a single greedily generated JSON object, left value first, right value second, Boolean answer last. Prime only the opening object and left field. Full vocabulary at every step and 48 new tokens maximum. No candidate list, forced continuation, retries, task-trained parameters, arithmetic tool or external routing.",
+  "metrics": "Boolean quartets across the two queries and two worlds; complete schema and both source numbers exactly correct; Boolean agreement with the model's own written numbers; strict quartet with values and answer all correct. Compare against native direct Boolean predictions on identical requests. Treat invalid completions as failures. Report changes on paired windows."
+}
