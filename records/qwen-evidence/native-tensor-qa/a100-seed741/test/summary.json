@@ -1,0 +1,522 @@
+{
+  "split": "test",
+  "selected_step": 128,
+  "source_sha256": "e9278f00793c8b6d59f2ef6fd813af97d02ec601bfe8a835b111c6b65c1b24c6",
+  "model_sha256": "bd0d6c26198d6e5806e465bb7e2a756dec6538058e45cef8cb063e3d6902ea1a",
+  "predictions_sha256": "e37d789a4251dd88480fbf4566734a526e46c0b396b26e7f93959aedc9f4c131",
+  "metrics": {
+    "wording": 2,
+    "true_id": 1802,
+    "false_id": 3721,
+    "panels": {
+      "counterfactual": {
+        "examples": 380,
+        "tasks": {
+          "correlation": {
+            "tensor": {
+              "total": 380,
+              "correct": 380,
+              "valid": 380,
+              "invalid": 0,
+              "accuracy": 1.0,
+              "coverage": 1.0,
+              "choice_correct": 380,
+              "choice_accuracy": 1.0,
+              "pairs": {
+                "groups": 190,
+                "complete": 190,
+                "incomplete": 0,
+                "non_opposite": 0,
+                "eligible": 190,
+                "coverage": 1.0,
+                "strict_correct": 190,
+                "strict_accuracy": 1.0,
+                "choice_strict_correct": 190,
+                "choice_strict_accuracy": 1.0,
+                "ordered": 190,
+                "tied": 0,
+                "ordering_accuracy": 1.0
+              }
+            },
+            "blank": {
+              "total": 380,
+              "correct": 190,
+              "valid": 380,
+              "invalid": 0,
+              "accuracy": 0.5,
+              "coverage": 1.0,
+              "choice_correct": 190,
+              "choice_accuracy": 0.5,
+              "pairs": {
+                "groups": 190,
+                "complete": 190,
+                "incomplete": 0,
+                "non_opposite": 0,
+                "eligible": 190,
+                "coverage": 1.0,
+                "strict_correct": 0,
+                "strict_accuracy": 0.0,
+                "choice_strict_correct": 0,
+                "choice_strict_accuracy": 0.0,
+                "ordered": 0,
+                "tied": 190,
+                "ordering_accuracy": 0.0
+              }
+            }
+          },
+          "trend": {
+            "tensor": {
+              "total": 380,
+              "correct": 292,
+              "valid": 380,
+              "invalid": 0,
+              "accuracy": 0.7684210526315789,
+              "coverage": 1.0,
+              "choice_correct": 292,
+              "choice_accuracy": 0.7684210526315789,
+              "pairs": {
+                "groups": 190,
+                "complete": 190,
+                "incomplete": 0,
+                "non_opposite": 190,
+                "eligible": 0,
+                "coverage": 0.0,
+                "strict_correct": 0,
+                "strict_accuracy": null,
+                "choice_strict_correct": 0,
+                "choice_strict_accuracy": null,
+                "ordered": 0,
+                "tied": 0,
+                "ordering_accuracy": null
+              }
+            },
+            "blank": {
+              "total": 380,
+              "correct": 180,
+              "valid": 380,
+              "invalid": 0,
+              "accuracy": 0.47368421052631576,
+              "coverage": 1.0,
+              "choice_correct": 180,
+              "choice_accuracy": 0.47368421052631576,
+              "pairs": {
+                "groups": 190,
+                "complete": 190,
+                "incomplete": 0,
+                "non_opposite": 190,
+                "eligible": 0,
+                "coverage": 0.0,
+                "strict_correct": 0,
+                "strict_accuracy": null,
+                "choice_strict_correct": 0,
+                "choice_strict_accuracy": null,
+                "ordered": 0,
+                "tied": 0,
+                "ordering_accuracy": null
+              }
+            }
+          }
+        },
+        "disagreeing_questions": {
+          "tensor": {
+            "eligible": 190,
+            "coverage": 0.5,
+            "both_correct": 103,
+            "accuracy": 0.5421052631578948,
+            "choice_both_correct": 103,
+            "choice_accuracy": 0.5421052631578948
+          },
+          "blank": {
+            "eligible": 190,
+            "coverage": 0.5,
+            "both_correct": 34,
+            "accuracy": 0.17894736842105263,
+            "choice_both_correct": 34,
+            "choice_accuracy": 0.17894736842105263
+          }
+        }
+      },
+      "trend-reversal": {
+        "examples": 380,
+        "tasks": {
+          "correlation": {
+            "tensor": {
+              "total": 380,
+              "correct": 358,
+              "valid": 380,
+              "invalid": 0,
+              "accuracy": 0.9421052631578948,
+              "coverage": 1.0,
+              "choice_correct": 358,
+              "choice_accuracy": 0.9421052631578948,
+              "pairs": {
+                "groups": 190,
+                "complete": 190,
+                "incomplete": 0,
+                "non_opposite": 190,
+                "eligible": 0,
+                "coverage": 0.0,
+                "strict_correct": 0,
+                "strict_accuracy": null,
+                "choice_strict_correct": 0,
+                "choice_strict_accuracy": null,
+                "ordered": 0,
+                "tied": 0,
+                "ordering_accuracy": null
+              }
+            },
+            "blank": {
+              "total": 380,
+              "correct": 222,
+              "valid": 380,
+              "invalid": 0,
+              "accuracy": 0.5842105263157895,
+              "coverage": 1.0,
+              "choice_correct": 222,
+              "choice_accuracy": 0.5842105263157895,
+              "pairs": {
+                "groups": 190,
+                "complete": 190,
+                "incomplete": 0,
+                "non_opposite": 190,
+                "eligible": 0,
+                "coverage": 0.0,
+                "strict_correct": 0,
+                "strict_accuracy": null,
+                "choice_strict_correct": 0,
+                "choice_strict_accuracy": null,
+                "ordered": 0,
+                "tied": 0,
+                "ordering_accuracy": null
+              }
+            }
+          },
+          "trend": {
+            "tensor": {
+              "total": 380,
+              "correct": 354,
+              "valid": 380,
+              "invalid": 0,
+              "accuracy": 0.9315789473684211,
+              "coverage": 1.0,
+              "choice_correct": 354,
+              "choice_accuracy": 0.9315789473684211,
+              "pairs": {
+                "groups": 190,
+                "complete": 190,
+                "incomplete": 0,
+                "non_opposite": 0,
+                "eligible": 190,
+                "coverage": 1.0,
+                "strict_correct": 167,
+                "strict_accuracy": 0.8789473684210526,
+                "choice_strict_correct": 167,
+                "choice_strict_accuracy": 0.8789473684210526,
+                "ordered": 185,
+                "tied": 0,
+                "ordering_accuracy": 0.9736842105263158
+              }
+            },
+            "blank": {
+              "total": 380,
+              "correct": 190,
+              "valid": 380,
+              "invalid": 0,
+              "accuracy": 0.5,
+              "coverage": 1.0,
+              "choice_correct": 190,
+              "choice_accuracy": 0.5,
+              "pairs": {
+                "groups": 190,
+                "complete": 190,
+                "incomplete": 0,
+                "non_opposite": 0,
+                "eligible": 190,
+                "coverage": 1.0,
+                "strict_correct": 0,
+                "strict_accuracy": 0.0,
+                "choice_strict_correct": 0,
+                "choice_strict_accuracy": 0.0,
+                "ordered": 0,
+                "tied": 190,
+                "ordering_accuracy": 0.0
+              }
+            }
+          }
+        },
+        "disagreeing_questions": {
+          "tensor": {
+            "eligible": 190,
+            "coverage": 0.5,
+            "both_correct": 154,
+            "accuracy": 0.8105263157894737,
+            "choice_both_correct": 154,
+            "choice_accuracy": 0.8105263157894737
+          },
+          "blank": {
+            "eligible": 190,
+            "coverage": 0.5,
+            "both_correct": 2,
+            "accuracy": 0.010526315789473684,
+            "choice_both_correct": 2,
+            "choice_accuracy": 0.010526315789473684
+          }
+        }
+      },
+      "natural": {
+        "examples": 190,
+        "tasks": {
+          "correlation": {
+            "tensor": {
+              "total": 190,
+              "correct": 182,
+              "valid": 190,
+              "invalid": 0,
+              "accuracy": 0.9578947368421052,
+              "coverage": 1.0,
+              "choice_correct": 182,
+              "choice_accuracy": 0.9578947368421052,
+              "pairs": {
+                "groups": 190,
+                "complete": 0,
+                "incomplete": 190,
+                "non_opposite": 0,
+                "eligible": 0,
+                "coverage": 0.0,
+                "strict_correct": 0,
+                "strict_accuracy": null,
+                "choice_strict_correct": 0,
+                "choice_strict_accuracy": null,
+                "ordered": 0,
+                "tied": 0,
+                "ordering_accuracy": null
+              }
+            },
+            "blank": {
+              "total": 190,
+              "correct": 94,
+              "valid": 190,
+              "invalid": 0,
+              "accuracy": 0.49473684210526314,
+              "coverage": 1.0,
+              "choice_correct": 94,
+              "choice_accuracy": 0.49473684210526314,
+              "pairs": {
+                "groups": 190,
+                "complete": 0,
+                "incomplete": 190,
+                "non_opposite": 0,
+                "eligible": 0,
+                "coverage": 0.0,
+                "strict_correct": 0,
+                "strict_accuracy": null,
+                "choice_strict_correct": 0,
+                "choice_strict_accuracy": null,
+                "ordered": 0,
+                "tied": 0,
+                "ordering_accuracy": null
+              }
+            }
+          },
+          "trend": {
+            "tensor": {
+              "total": 190,
+              "correct": 184,
+              "valid": 190,
+              "invalid": 0,
+              "accuracy": 0.968421052631579,
+              "coverage": 1.0,
+              "choice_correct": 184,
+              "choice_accuracy": 0.968421052631579,
+              "pairs": {
+                "groups": 190,
+                "complete": 0,
+                "incomplete": 190,
+                "non_opposite": 0,
+                "eligible": 0,
+                "coverage": 0.0,
+                "strict_correct": 0,
+                "strict_accuracy": null,
+                "choice_strict_correct": 0,
+                "choice_strict_accuracy": null,
+                "ordered": 0,
+                "tied": 0,
+                "ordering_accuracy": null
+              }
+            },
+            "blank": {
+              "total": 190,
+              "correct": 97,
+              "valid": 190,
+              "invalid": 0,
+              "accuracy": 0.5105263157894737,
+              "coverage": 1.0,
+              "choice_correct": 97,
+              "choice_accuracy": 0.5105263157894737,
+              "pairs": {
+                "groups": 190,
+                "complete": 0,
+                "incomplete": 190,
+                "non_opposite": 0,
+                "eligible": 0,
+                "coverage": 0.0,
+                "strict_correct": 0,
+                "strict_accuracy": null,
+                "choice_strict_correct": 0,
+                "choice_strict_accuracy": null,
+                "ordered": 0,
+                "tied": 0,
+                "ordering_accuracy": null
+              }
+            }
+          }
+        },
+        "disagreeing_questions": {
+          "tensor": {
+            "eligible": 93,
+            "coverage": 0.48947368421052634,
+            "both_correct": 83,
+            "accuracy": 0.8924731182795699,
+            "choice_both_correct": 83,
+            "choice_accuracy": 0.8924731182795699
+          },
+          "blank": {
+            "eligible": 93,
+            "coverage": 0.48947368421052634,
+            "both_correct": 2,
+            "accuracy": 0.021505376344086023,
+            "choice_both_correct": 2,
+            "choice_accuracy": 0.021505376344086023
+          }
+        }
+      },
+      "heldout": {
+        "examples": 380,
+        "tasks": {
+          "correlation": {
+            "tensor": {
+              "total": 380,
+              "correct": 373,
+              "valid": 380,
+              "invalid": 0,
+              "accuracy": 0.9815789473684211,
+              "coverage": 1.0,
+              "choice_correct": 373,
+              "choice_accuracy": 0.9815789473684211,
+              "pairs": {
+                "groups": 190,
+                "complete": 190,
+                "incomplete": 0,
+                "non_opposite": 0,
+                "eligible": 190,
+                "coverage": 1.0,
+                "strict_correct": 183,
+                "strict_accuracy": 0.9631578947368421,
+                "choice_strict_correct": 183,
+                "choice_strict_accuracy": 0.9631578947368421,
+                "ordered": 190,
+                "tied": 0,
+                "ordering_accuracy": 1.0
+              }
+            },
+            "blank": {
+              "total": 380,
+              "correct": 190,
+              "valid": 380,
+              "invalid": 0,
+              "accuracy": 0.5,
+              "coverage": 1.0,
+              "choice_correct": 190,
+              "choice_accuracy": 0.5,
+              "pairs": {
+                "groups": 190,
+                "complete": 190,
+                "incomplete": 0,
+                "non_opposite": 0,
+                "eligible": 190,
+                "coverage": 1.0,
+                "strict_correct": 0,
+                "strict_accuracy": 0.0,
+                "choice_strict_correct": 0,
+                "choice_strict_accuracy": 0.0,
+                "ordered": 0,
+                "tied": 190,
+                "ordering_accuracy": 0.0
+              }
+            }
+          },
+          "trend": {
+            "tensor": {
+              "total": 380,
+              "correct": 326,
+              "valid": 380,
+              "invalid": 0,
+              "accuracy": 0.8578947368421053,
+              "coverage": 1.0,
+              "choice_correct": 326,
+              "choice_accuracy": 0.8578947368421053,
+              "pairs": {
+                "groups": 190,
+                "complete": 190,
+                "incomplete": 0,
+                "non_opposite": 190,
+                "eligible": 0,
+                "coverage": 0.0,
+                "strict_correct": 0,
+                "strict_accuracy": null,
+                "choice_strict_correct": 0,
+                "choice_strict_accuracy": null,
+                "ordered": 0,
+                "tied": 0,
+                "ordering_accuracy": null
+              }
+            },
+            "blank": {
+              "total": 380,
+              "correct": 198,
+              "valid": 380,
+              "invalid": 0,
+              "accuracy": 0.5210526315789473,
+              "coverage": 1.0,
+              "choice_correct": 198,
+              "choice_accuracy": 0.5210526315789473,
+              "pairs": {
+                "groups": 190,
+                "complete": 190,
+                "incomplete": 0,
+                "non_opposite": 190,
+                "eligible": 0,
+                "coverage": 0.0,
+                "strict_correct": 0,
+                "strict_accuracy": null,
+                "choice_strict_correct": 0,
+                "choice_strict_accuracy": null,
+                "ordered": 0,
+                "tied": 0,
+                "ordering_accuracy": null
+              }
+            }
+          }
+        },
+        "disagreeing_questions": {
+          "tensor": {
+            "eligible": 190,
+            "coverage": 0.5,
+            "both_correct": 131,
+            "accuracy": 0.6894736842105263,
+            "choice_both_correct": 131,
+            "choice_accuracy": 0.6894736842105263
+          },
+          "blank": {
+            "eligible": 190,
+            "coverage": 0.5,
+            "both_correct": 37,
+            "accuracy": 0.19473684210526315,
+            "choice_both_correct": 37,
+            "choice_accuracy": 0.19473684210526315
+          }
+        }
+      }
+    }
+  }
+}

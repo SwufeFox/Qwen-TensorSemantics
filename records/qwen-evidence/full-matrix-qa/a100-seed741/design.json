@@ -1,0 +1,47 @@
+{
+  "seed": 741,
+  "source_sha256": "e9278f00793c8b6d59f2ef6fd813af97d02ec601bfe8a835b111c6b65c1b24c6",
+  "initial_sha256": "bd0d6c26198d6e5806e465bb7e2a756dec6538058e45cef8cb063e3d6902ea1a",
+  "fit": {
+    "router_steps": 192,
+    "router_batch": 48,
+    "steps": 256,
+    "groups_per_task": 1,
+    "draws": 3,
+    "check_every": 32,
+    "calibration_groups": 16,
+    "eval_batch": 16,
+    "lora_lr": 0.00016,
+    "reader_lr": 0.0001,
+    "connector_lr": 0.00035,
+    "router_lr": 0.002
+  },
+  "training": "industry 2000-2014; no Oil, Chems, Fin or Util columns or mentions",
+  "selection": "2015-2016 only, max (min of six strict pair accuracies, mean of six, mean all-eight), earliest tie",
+  "dev": "2017-2020",
+  "test": "calendar 2025; open after passing dev",
+  "dev_draws": 1,
+  "test_draws": 2,
+  "dev_gate": {
+    "route": 0.9,
+    "each_strict_pair": 0.7,
+    "all_eight": 0.5,
+    "blank_swap_max": 0.02,
+    "permutation": 0.995
+  },
+  "tests": [
+    "tests/test_qwen_axis_data.py",
+    "tests/test_axis_qa.py",
+    "tests/test_qwen_axis_eval.py",
+    "tests/test_qwen_axis_train.py"
+  ],
+  "numerics": "Controlled correlation signs in shared-date return ranks, opposite trend alternatives with exact source-precision endpoint means; raw full matrix identical across all interventions.",
+  "inference": "Only assets, values, question. Predicted contextual field roles, seven learned numeric tokens, original Qwen vocabulary greedy token.",
+  "controls": [
+    "blank numerical tokens",
+    "reverse physical columns and schema together",
+    "change only two schema names",
+    "invert logical predicate",
+    "change asked industry with decoy"
+  ]
+}

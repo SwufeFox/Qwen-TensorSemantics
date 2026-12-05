@@ -1,0 +1,46 @@
+{
+  "source_sha256": "e9278f00793c8b6d59f2ef6fd813af97d02ec601bfe8a835b111c6b65c1b24c6",
+  "frozen_primary_dates": 190,
+  "calibration_tensors": 100,
+  "training_tensors": 17832,
+  "supervised_training_excluded": [
+    "Oil",
+    "Chems",
+    "Fin",
+    "Util"
+  ],
+  "dev": {
+    "counterfactual": {
+      "tensors": 380,
+      "windows": 190,
+      "correlation_true": 190,
+      "trend_true": 190,
+      "opposite_question_answers": 190,
+      "exact_published_trend_disagreements": 0
+    },
+    "trend-reversal": {
+      "tensors": 380,
+      "windows": 190,
+      "correlation_true": 372,
+      "trend_true": 190,
+      "opposite_question_answers": 190,
+      "exact_published_trend_disagreements": 0
+    },
+    "natural": {
+      "tensors": 190,
+      "windows": 190,
+      "correlation_true": 187,
+      "trend_true": 92,
+      "opposite_question_answers": 99,
+      "exact_published_trend_disagreements": 0
+    },
+    "heldout": {
+      "tensors": 380,
+      "windows": 190,
+      "correlation_true": 190,
+      "trend_true": 164,
+      "opposite_question_answers": 190,
+      "exact_published_trend_disagreements": 0
+    }
+  }
+}

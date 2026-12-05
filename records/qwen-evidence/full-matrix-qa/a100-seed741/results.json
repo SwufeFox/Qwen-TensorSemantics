@@ -1,0 +1,496 @@
+{
+  "model": "Qwen/Qwen3.5-4B",
+  "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "seed": 741,
+  "checkpoint": {
+    "path": "records/qwen-evidence/full-matrix-qa/a100-seed741/model.pt",
+    "sha256": "cde1fdb73e38c7cb3d5f6dced8ba6423689b108ece93e8a532f6169285673f08",
+    "bytes": 17006776,
+    "parameter_counts": {
+      "router": 214211,
+      "reader": 33602,
+      "connector": 163840,
+      "lm": 3833856
+    },
+    "selected_step": 224
+  },
+  "input": "60-by-N raw time-aligned matrix, visible unique column names, question explicitly naming fields and distractors",
+  "readout": "Contextual pointer selects one/two named columns, learned reader produces seven embeddings; greedy original-Qwen-vocabulary token.",
+  "training": {
+    "parent_sha256": "bd0d6c26198d6e5806e465bb7e2a756dec6538058e45cef8cb063e3d6902ea1a",
+    "data": {
+      "source_first": "2000-01-03",
+      "source_last": "2014-12-31",
+      "first_window_end": "2000-03-28",
+      "last_window_end": "2014-12-26",
+      "window_ends": 743,
+      "columns": 26,
+      "groups": 4458,
+      "questions": 35664
+    },
+    "router_steps": 192,
+    "joint_steps": 256,
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "seconds": 762.0530165180003,
+    "calibration_data": {
+      "source_first": "2015-01-02",
+      "source_last": "2016-12-30",
+      "first_window_end": "2015-03-30",
+      "last_window_end": "2016-12-23",
+      "window_ends": 89,
+      "columns": 26,
+      "groups": 178,
+      "questions": 1424
+    }
+  },
+  "primary": {
+    "dev": {
+      "data": {
+        "source_first": "2017-01-03",
+        "source_last": "2020-12-31",
+        "first_window_end": "2017-03-29",
+        "last_window_end": "2020-12-29",
+        "window_ends": 190,
+        "columns": 30,
+        "groups": 380,
+        "questions": 3040
+      },
+      "questions_verified": 3040,
+      "tasks": {
+        "correlation": {
+          "answer": {
+            "correct": 1507,
+            "total": 1520,
+            "accuracy": 0.9914473684210526
+          },
+          "pairs": {
+            "option": {
+              "correct": 747,
+              "total": 760,
+              "accuracy": 0.9828947368421053
+            },
+            "inverse": {
+              "correct": 751,
+              "total": 760,
+              "accuracy": 0.9881578947368421
+            },
+            "swapped": {
+              "correct": 747,
+              "total": 760,
+              "accuracy": 0.9828947368421053
+            }
+          },
+          "all_eight": {
+            "correct": 184,
+            "total": 190,
+            "accuracy": 0.968421052631579
+          },
+          "invalid": 0,
+          "ordered_route": {
+            "correct": 1520,
+            "total": 1520,
+            "accuracy": 1.0
+          },
+          "route": {
+            "correct": 1520,
+            "total": 1520,
+            "accuracy": 1.0
+          },
+          "stable": {
+            "correct": 1520,
+            "total": 1520,
+            "accuracy": 1.0
+          },
+          "blank_swapped": {
+            "correct": 0,
+            "total": 760,
+            "accuracy": 0.0
+          },
+          "heldout_target_answers": {
+            "correct": 747,
+            "total": 752,
+            "accuracy": 0.9933510638297872
+          },
+          "heldout_target_routes": {
+            "correct": 752,
+            "total": 752,
+            "accuracy": 1.0
+          }
+        },
+        "trend": {
+          "answer": {
+            "correct": 1492,
+            "total": 1520,
+            "accuracy": 0.9815789473684211
+          },
+          "pairs": {
+            "option": {
+              "correct": 732,
+              "total": 760,
+              "accuracy": 0.9631578947368421
+            },
+            "inverse": {
+              "correct": 743,
+              "total": 760,
+              "accuracy": 0.9776315789473684
+            },
+            "swapped": {
+              "correct": 732,
+              "total": 760,
+              "accuracy": 0.9631578947368421
+            }
+          },
+          "all_eight": {
+            "correct": 180,
+            "total": 190,
+            "accuracy": 0.9473684210526315
+          },
+          "invalid": 0,
+          "ordered_route": {
+            "correct": 1520,
+            "total": 1520,
+            "accuracy": 1.0
+          },
+          "route": {
+            "correct": 1520,
+            "total": 1520,
+            "accuracy": 1.0
+          },
+          "stable": {
+            "correct": 1520,
+            "total": 1520,
+            "accuracy": 1.0
+          },
+          "blank_swapped": {
+            "correct": 0,
+            "total": 760,
+            "accuracy": 0.0
+          },
+          "heldout_target_answers": {
+            "correct": 412,
+            "total": 420,
+            "accuracy": 0.9809523809523809
+          },
+          "heldout_target_routes": {
+            "correct": 420,
+            "total": 420,
+            "accuracy": 1.0
+          }
+        }
+      }
+    },
+    "test": {
+      "data": {
+        "source_first": "2025-01-02",
+        "source_last": "2025-12-31",
+        "first_window_end": "2025-03-31",
+        "last_window_end": "2025-12-31",
+        "window_ends": 39,
+        "columns": 30,
+        "groups": 156,
+        "questions": 1248
+      },
+      "questions_verified": 1248,
+      "tasks": {
+        "correlation": {
+          "answer": {
+            "correct": 616,
+            "total": 624,
+            "accuracy": 0.9871794871794872
+          },
+          "pairs": {
+            "option": {
+              "correct": 304,
+              "total": 312,
+              "accuracy": 0.9743589743589743
+            },
+            "inverse": {
+              "correct": 306,
+              "total": 312,
+              "accuracy": 0.9807692307692307
+            },
+            "swapped": {
+              "correct": 304,
+              "total": 312,
+              "accuracy": 0.9743589743589743
+            }
+          },
+          "all_eight": {
+            "correct": 74,
+            "total": 78,
+            "accuracy": 0.9487179487179487
+          },
+          "invalid": 0,
+          "ordered_route": {
+            "correct": 624,
+            "total": 624,
+            "accuracy": 1.0
+          },
+          "route": {
+            "correct": 624,
+            "total": 624,
+            "accuracy": 1.0
+          },
+          "stable": {
+            "correct": 624,
+            "total": 624,
+            "accuracy": 1.0
+          },
+          "blank_swapped": {
+            "correct": 0,
+            "total": 312,
+            "accuracy": 0.0
+          },
+          "heldout_target_answers": {
+            "correct": 328,
+            "total": 332,
+            "accuracy": 0.9879518072289156
+          },
+          "heldout_target_routes": {
+            "correct": 332,
+            "total": 332,
+            "accuracy": 1.0
+          }
+        },
+        "trend": {
+          "answer": {
+            "correct": 614,
+            "total": 624,
+            "accuracy": 0.9839743589743589
+          },
+          "pairs": {
+            "option": {
+              "correct": 302,
+              "total": 312,
+              "accuracy": 0.967948717948718
+            },
+            "inverse": {
+              "correct": 306,
+              "total": 312,
+              "accuracy": 0.9807692307692307
+            },
+            "swapped": {
+              "correct": 302,
+              "total": 312,
+              "accuracy": 0.967948717948718
+            }
+          },
+          "all_eight": {
+            "correct": 75,
+            "total": 78,
+            "accuracy": 0.9615384615384616
+          },
+          "invalid": 0,
+          "ordered_route": {
+            "correct": 624,
+            "total": 624,
+            "accuracy": 1.0
+          },
+          "route": {
+            "correct": 624,
+            "total": 624,
+            "accuracy": 1.0
+          },
+          "stable": {
+            "correct": 624,
+            "total": 624,
+            "accuracy": 1.0
+          },
+          "blank_swapped": {
+            "correct": 0,
+            "total": 312,
+            "accuracy": 0.0
+          },
+          "heldout_target_answers": {
+            "correct": 169,
+            "total": 172,
+            "accuracy": 0.9825581395348837
+          },
+          "heldout_target_routes": {
+            "correct": 172,
+            "total": 172,
+            "accuracy": 1.0
+          }
+        }
+      }
+    }
+  },
+  "same_test_previous_checkpoint_with_correct_fields": {
+    "correlation": {
+      "answer": {
+        "correct": 385,
+        "total": 624,
+        "accuracy": 0.6169871794871795
+      },
+      "pairs": {
+        "option": {
+          "correct": 154,
+          "total": 312,
+          "accuracy": 0.4935897435897436
+        },
+        "inverse": {
+          "correct": 74,
+          "total": 312,
+          "accuracy": 0.23717948717948717
+        },
+        "swapped": {
+          "correct": 154,
+          "total": 312,
+          "accuracy": 0.4935897435897436
+        }
+      },
+      "all_eight": {
+        "correct": 0,
+        "total": 78,
+        "accuracy": 0.0
+      },
+      "invalid": 0
+    },
+    "trend": {
+      "answer": {
+        "correct": 325,
+        "total": 624,
+        "accuracy": 0.5208333333333334
+      },
+      "pairs": {
+        "option": {
+          "correct": 123,
+          "total": 312,
+          "accuracy": 0.3942307692307692
+        },
+        "inverse": {
+          "correct": 21,
+          "total": 312,
+          "accuracy": 0.0673076923076923
+        },
+        "swapped": {
+          "correct": 123,
+          "total": 312,
+          "accuracy": 0.3942307692307692
+        }
+      },
+      "all_eight": {
+        "correct": 0,
+        "total": 78,
+        "accuracy": 0.0
+      },
+      "invalid": 0
+    }
+  },
+  "untouched_test_windows": {
+    "undefined": 0,
+    "tasks": {
+      "correlation": {
+        "answer": {
+          "correct": 298,
+          "total": 312,
+          "accuracy": 0.9551282051282052
+        },
+        "route": {
+          "correct": 312,
+          "total": 312,
+          "accuracy": 1.0
+        },
+        "polarity_pair": {
+          "correct": 148,
+          "total": 156,
+          "accuracy": 0.9487179487179487
+        },
+        "positive_direct_questions": 148,
+        "direct_questions": 156,
+        "invalid": 0
+      },
+      "trend": {
+        "answer": {
+          "correct": 307,
+          "total": 312,
+          "accuracy": 0.9839743589743589
+        },
+        "route": {
+          "correct": 312,
+          "total": 312,
+          "accuracy": 1.0
+        },
+        "polarity_pair": {
+          "correct": 153,
+          "total": 156,
+          "accuracy": 0.9807692307692307
+        },
+        "positive_direct_questions": 74,
+        "direct_questions": 156,
+        "invalid": 0
+      }
+    },
+    "predictions_sha256": "a2abc44886cef62cb87404b387db483aeec61ad8c037a5b58c023e931f784a3e"
+  },
+  "serving_first_date": "2025-03-31",
+  "a100_performance": {
+    "eval_batch": 64,
+    "matched_fit_speedup": 6.040762208288972,
+    "frozen_test_command_speedup": 4.422828608106951,
+    "replay": {
+      "rows": 1248,
+      "primary_tokens_changed": 0,
+      "primary_routes_changed": 0,
+      "blank_tokens_changed": 0,
+      "permutation_tokens_changed": 0,
+      "permutation_routes_changed": 0,
+      "max_primary_margin_change": 2.75,
+      "changed": []
+    },
+    "accelerated_fit": "accelerated/result.json",
+    "launcher": "/content/tensor-sense-4f1571334e/tensor-axis-fd7bb54765/a100-python"
+  },
+  "scoped_tests": "20 passed in 7.91s",
+  "active_runtime": {
+    "session": "tensor-sense-4f1571334e",
+    "allocated": true,
+    "hardware": "NVIDIA A100-SXM4-40GB",
+    "release": "manual",
+    "usage": [
+      "Current balance: 139.12 compute units",
+      "Usage rate: 9.59/hr",
+      "Active assignments: 1"
+    ],
+    "checked_at": "2026-12-05T10:36:25.149097+00:00"
+  },
+  "sha256": {
+    "design.json": "81543b46f515aa2c9ca3ed37e812d390e5c1daaed758b3211dab9e9ee2af0529",
+    "input-manifest.json": "785548a7a992c44956c98c4e79381251246fa0c0217fcd76c2ae6959d04925eb",
+    "secondary-design.json": "efd5e2d3d5e5545ffb4604be196ee601b0c68c6a32ff50a1a9af836f71877662",
+    "secondary-manifest.json": "6fad3a2328b4bf3639ed051563fac8bea551f28fa394aba93797248ca4f033a7",
+    "recovery.json": "923511e6628eedd8780b75c8e8623c955cbb3e43aa2f11c416944c7ee9d87f5b",
+    "active-receipt.json": "c0cc2e31bd72fe53116f141a96285fa2ce69593e9a601010c4dd336dd4085fb2",
+    "performance/selection.json": "7005acb570371fe2ee9e1e24ff393835842499515f80796f47ca7b02dc83efd7",
+    "performance/reference.json": "f767f4625f052865a3c0556fde5f8463a09e6e6c3e763646e2da2d2b5290380d",
+    "performance/fla.json": "c07764519feea0043e1df08beb50fe3c3a7f575f8034d2be3572f86d3de56b21",
+    "performance/initial-sample.json": "1163132ec4448335c9d7645b557014ae8336805f4d96e4326ac60a7da82b0d7b",
+    "performance/runtime.json": "14bee1d3be5cc3bc43fc2f6a2933efba1e4c5aeedb4c14a3f209c2321a7591ce",
+    "accelerated/design.json": "405626492a05912d8db2bf79268df720ed2710d452d4c5a594f3eeb78f84e6c6",
+    "accelerated/model.pt": "71af6df35fd07c773a9e7ca4e33560d1e9da7821e992b28ce4b4420834995cd3",
+    "accelerated/result.json": "96b5f30ec731a6da8eb135297158d33cfad5a4a66d353345c36374e7bb596b99",
+    "accelerated/batch.json": "6373d3ad36a4837c678b66e5a9c180511944bfb47bf7b6f28af03ba1be7b2947",
+    "accelerated/fit/training.json": "54f40616692aee2f63e8783862fa6c140ffae65044e96d1f379beb676b665e46",
+    "accelerated/fit/calibration.json": "0c022402b2374609b63450c8281e586af02f50870fcaaf66344f804211680599",
+    "accelerated/replica-dev/summary.json": "f5a7d46c1382012a03931201b0d9c5b0f54f8ddd3e67de35f0fcad7849da914f",
+    "accelerated/replica-dev/predictions.jsonl": "9f8feac85cb755ace067dcf48fd15cbee35fd2c93d8031ccce8b46ac72ca3889",
+    "accelerated/frozen-test/summary.json": "bc70f23bf8604b98927622f43a812fdb2455b3c146f574c0766b03f676f1aace",
+    "accelerated/frozen-test/predictions.jsonl": "8f4b20349be6844559936ed323e6d97974b5fcf353f36a038cc06f45b3cf59c7",
+    "starting-polarity.json": "079a5b03d695288dc00e3f2cb60f55f66ddfbe246757914c1b6f5a30af7536f0",
+    "dev-decision.json": "ac2987edc60a8ed3213223f7359f35b39582ef5d52428f2d82bc69310d7e5b2d",
+    "serving.json": "20febcaffafdfe4bd41aa9484cdbe63f8e803d5cc63360621921858c4544e8fd",
+    "cli-answer.json": "8f2e8ada44bf0cbd06efd797707a49351e097df6d493c47db895e9a5bbc241b3",
+    "visible-correlation.json": "668ee96baa4e49e52c17d385e1e39ad88477f9d6a9dd9adbe73ebbff2868f42f",
+    "visible-trend.json": "581331f9eb27448e25ba354e715279753895ab73483f57eadc71e868ad9cad50",
+    "dev/summary.json": "1ef4071df9b97fc905c3b56255a648dbd7eda996ebe68c5b689b228bb5512217",
+    "dev/predictions.jsonl": "696d24003ad578c0b72aca5eda37a5e04a311a41d8eba107eb19a85c189a81da",
+    "test/summary.json": "6e524bb563e349f983987830f93668b7b494b864c3eadb87a4d223ab9cee42f7",
+    "test/predictions.jsonl": "b41ca750aecbad72bb1beeb10161b677cc2b968cd57b7d79a959e6a880da2e23",
+    "model.pt": "cde1fdb73e38c7cb3d5f6dced8ba6423689b108ece93e8a532f6169285673f08",
+    "calibration.json": "e54362a8fd519563f650f8ac9ff793f1f7737b5f66097e626bf64df93369476e",
+    "training.json": "c5a69661e7e0cef0407aedcc1ba761c57ef2ab497076b273931b32061f0891a9",
+    "audit/audit.json": "e526a129bd4b409f71bed6342a2b566ff5ce9485416b85d49af56c83ef22d1bd",
+    "audit/starting-predictions.jsonl": "f5013cdeb967eb58a50109e35809f0a571d99ed0c515a051e4cf0f1b37f7e0d5",
+    "audit/untouched-predictions.jsonl": "a2abc44886cef62cb87404b387db483aeec61ad8c037a5b58c023e931f784a3e"
+  }
+}

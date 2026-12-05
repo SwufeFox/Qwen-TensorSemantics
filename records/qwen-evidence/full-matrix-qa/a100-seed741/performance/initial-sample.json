@@ -1,0 +1,38 @@
+{
+  "period_s": 7.8954856395721436,
+  "columns": "utilization.gpu,utilization.memory,memory.used,memory.total,power.draw,power.limit,clocks.current.sm,clocks.max.sm",
+  "samples": [
+    "46, 25, 10226, 40960, 118.70, 400.00, 1410, 1410",
+    "39, 19, 10226, 40960, 149.33, 400.00, 1410, 1410",
+    "51, 27, 10226, 40960, 176.82, 400.00, 1410, 1410",
+    "47, 26, 10226, 40960, 81.54, 400.00, 1410, 1410",
+    "31, 11, 10226, 40960, 85.98, 400.00, 1410, 1410",
+    "50, 28, 10226, 40960, 88.34, 400.00, 1410, 1410",
+    "49, 27, 10226, 40960, 131.63, 400.00, 1410, 1410",
+    "35, 13, 10226, 40960, 121.33, 400.00, 1410, 1410",
+    "51, 28, 10226, 40960, 145.22, 400.00, 1410, 1410",
+    "49, 26, 10226, 40960, 113.11, 400.00, 1410, 1410"
+  ],
+  "versions": "{'transformers': '5.24.0', 'torch': '2.14.1+cu130', 'triton': '3.8.0'}",
+  "compute_apps": "15089, 10214",
+  "log": [
+    "The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d",
+    "ROUTING 1 1.05251",
+    "ROUTING 32 0.04443",
+    "ROUTING 64 0.0017",
+    "ROUTING 96 0.00069",
+    "ROUTING 128 0.00051",
+    "ROUTING 160 0.00033",
+    "ROUTING 192 0.0003",
+    "UPDATE 1 1.8387 0.0004",
+    "UPDATE 32 0.5167 0.0001",
+    "CALIBRATION 32 [0.015625, 0.265625, 0.0]",
+    "UPDATE 64 0.3829 0.0003",
+    "CALIBRATION 64 [0.328125, 0.640625, 0.4375]",
+    "UPDATE 96 0.1305 0.0002",
+    "CALIBRATION 96 [0.75, 0.8802083333333334, 0.6875]",
+    "UPDATE 128 0.0 0.0001",
+    "CALIBRATION 128 [0.75, 0.8541666666666666, 0.78125]"
+  ],
+  "cpu_count": 12
+}

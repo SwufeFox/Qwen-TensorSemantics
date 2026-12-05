@@ -39,14 +39,22 @@ def _budgeted_ranks(costs, budget):
     return [rank + ((raised >> i) & 1) for i in range(len(costs))]
 
 
+def _layer_indices(depth, layers):
+    if isinstance(layers, int):
+        if not 1 <= layers <= depth:
+            raise ValueError("invalid number of adapted Qwen layers")
+        return range(depth - layers, depth)
+    if not layers or len(set(layers)) != len(layers) or any(not 0 <= i < depth for i in layers):
+        raise ValueError("invalid Qwen adapter layer indices")
+    return layers
+
+
 def lora_ranks(model, layers, *, attention_lora=False):
-    """Return full projection paths with their ranks and the FFN-only scalar budget."""
+    """Use the historical suffix budget for a count, or uniform ranks for explicit indices."""
     decoder = model.model.layers
-    if not 1 <= layers <= len(decoder):
-        raise ValueError("invalid number of adapted Qwen layers")
     costs = {}
     ffn_budget = 0
-    for i in range(len(decoder) - layers, len(decoder)):
+    for i in _layer_indices(len(decoder), layers):
         groups = [("mlp", LORA_PROJECTIONS)]
         if attention_lora:
             groups.append(ATTENTION_PROJECTIONS[decoder[i].layer_type])
@@ -58,8 +66,8 @@ def lora_ranks(model, layers, *, attention_lora=False):
                 costs[path] = cost
                 if block == "mlp":
                     ffn_budget += LORA_RANK * cost
-    ranks = (_budgeted_ranks(list(costs.values()), ffn_budget) if attention_lora
-             else [LORA_RANK] * len(costs))
+    ranks = (_budgeted_ranks(list(costs.values()), ffn_budget)
+             if attention_lora and isinstance(layers, int) else [LORA_RANK] * len(costs))
     return dict(zip(costs, ranks, strict=True)), ffn_budget
 
 
@@ -96,8 +104,7 @@ def load_qwen(source, revision, device, layers, nf4, *, attention_lora=False):
             raise ValueError("Qwen requires native bfloat16 or NF4 with float32 computation")
         dtype = torch.bfloat16
     config = Qwen3_5TextConfig.from_pretrained(source, revision=revision)
-    if not 1 <= layers <= config.num_hidden_layers:
-        raise ValueError("invalid number of adapted Qwen layers")
+    indices = _layer_indices(config.num_hidden_layers, layers)
     model, loading = Qwen3_5ForCausalLM.from_pretrained(
         source, revision=revision, config=config, use_safetensors=True,
         key_mapping={r"^model\.language_model\.": "model."},
@@ -124,8 +131,7 @@ def load_qwen(source, revision, device, layers, nf4, *, attention_lora=False):
         )
     else:
         adapter = LoraConfig(r=LORA_RANK, lora_alpha=LORA_ALPHA, target_modules=list(LORA_PROJECTIONS),
-                             layers_to_transform=list(range(config.num_hidden_layers - layers,
-                                                            config.num_hidden_layers)),
+                             layers_to_transform=list(indices),
                              layers_pattern="layers")
     inject_adapter_in_model(adapter, model)
     model.tensor_semantics_lora = _lora_details(model, ranks, expected_parameters, ffn_budget, attention_lora)

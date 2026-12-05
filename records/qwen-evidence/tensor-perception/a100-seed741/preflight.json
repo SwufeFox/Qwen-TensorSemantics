@@ -1,0 +1,99 @@
+{
+  "task": "perception",
+  "phase": "one-step preflight",
+  "model_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "source_sha256": "e9278f00793c8b6d59f2ef6fd813af97d02ec601bfe8a835b111c6b65c1b24c6",
+  "input_bundle_sha256": "e66565326edd3fa7621e711afd75b586765a65b712b9ad30c80837de56ac5195",
+  "arms": {
+    "text": {
+      "seed": 741,
+      "train_decision": "2004-09-28",
+      "train_tokens": [
+        9900,
+        9900
+      ],
+      "train_seconds": 33.77345007400004,
+      "peak_allocated_bytes": 16633841664,
+      "first_numeric_gradient_l1": null,
+      "dev_pairs": 1,
+      "dev_seconds": 5.696993762000034,
+      "dev_predictions_sha256": "4ae01875b01a3092652c82deff428391cb790769292e7608a7cb488a15c6b57e",
+      "checkpoint_sha256": "f26bce1a863e5572e1d51ff504d748e6dc24dca5190e31f895a546d03bc39fe4"
+    },
+    "trained-block": {
+      "seed": 741,
+      "train_decision": "2004-09-28",
+      "train_tokens": [
+        1021,
+        1021
+      ],
+      "train_seconds": 13.379295744000046,
+      "peak_allocated_bytes": 9313852928,
+      "first_numeric_gradient_l1": 1226.9299263954163,
+      "dev_pairs": 1,
+      "dev_seconds": 0.8836148000000321,
+      "dev_predictions_sha256": "8196d33e97a49c7547b53d76e96c2b313e0d7e2f75a06e5ed7f9e902dfcc92b8",
+      "checkpoint_sha256": "0aa739ec4eef69e832289a5808c182438b1e011bad38024efc1664706dcda71e"
+    },
+    "random-block": {
+      "seed": 741,
+      "train_decision": "2004-09-28",
+      "train_tokens": [
+        1021,
+        1021
+      ],
+      "train_seconds": 7.140132454999957,
+      "peak_allocated_bytes": 9311091712,
+      "first_numeric_gradient_l1": null,
+      "dev_pairs": 1,
+      "dev_seconds": 0.8768942959999322,
+      "dev_predictions_sha256": "7b3088987a000c22f1919110567dd844864b957f4b7ef11709861ab3d1d9866f",
+      "checkpoint_sha256": "b5ac60f668c648aceba03963c98a01ff6e4af1430bfde498bbe67d1b346b6da4"
+    }
+  },
+  "runtime": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "transformers": "5.3.0",
+    "peft": "0.18.1",
+    "device": "cuda:0",
+    "numpy": "2.4.6",
+    "tokenizers": "0.22.2",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "compute_capability": [
+      8,
+      0
+    ]
+  },
+  "pilot_design": {
+    "seed": 741,
+    "steps": 64,
+    "alignment_steps": 8,
+    "full_dev_windows": 190,
+    "preflight_train_seconds_by_arm": {
+      "text": 33.77345007400004,
+      "trained-block": 13.379295744000046,
+      "random-block": 7.140132454999957
+    },
+    "criterion": "largest common step count among 32,64,128,256,512,one epoch projected within 60 minutes training, minimum 32; full dev; no scores used",
+    "preflight_archive_sha256": "c7e9103b64209fde7290208872d4199282727ef10517e016b1617ca9b2097a6b"
+  },
+  "counterfactual_audit": {
+    "eligible_dev_pairs": 190,
+    "first_decision": "2017-03-29",
+    "last_decision": "2020-12-29",
+    "minimum_positive_spearman": 0.9995831194712561,
+    "maximum_negative_spearman": -0.9995831006512735,
+    "preserved": [
+      "dates",
+      "question assets",
+      "unmodified channels",
+      "missing positions",
+      "per-channel marginal values"
+    ]
+  }
+}

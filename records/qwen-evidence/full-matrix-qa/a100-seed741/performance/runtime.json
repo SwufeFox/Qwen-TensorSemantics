@@ -1,0 +1,36 @@
+{
+  "launcher": "/content/tensor-sense-4f1571334e/tensor-axis-fd7bb54765/a100-python",
+  "current_code": "/content/tensor-sense-4f1571334e/tensor-axis-fd7bb54765/current",
+  "tests": "20 passed in 10.02s",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.3.0",
+  "fla-core": "0.6.1",
+  "triton": "3.8.0",
+  "default_eval_batch": 64,
+  "backend": {
+    "linear_layers": 24,
+    "delta_kernels": [
+      "fla.ops.gated_delta_rule.chunk.chunk_gated_delta_rule"
+    ]
+  },
+  "module_sha256": {
+    "fla.ops.gated_delta_rule.chunk.chunk_gated_delta_rule": "ee3729738b44f651b39bba26e5684fce800c195811d82cef6d4af0fd4baa5bc1"
+  },
+  "visible_examples_reproduced": 16,
+  "cli_answer": {
+    "selected_indices": [
+      9,
+      16
+    ],
+    "selected_names": [
+      "Util",
+      "Trans"
+    ],
+    "token_id": 3721,
+    "token": "false",
+    "true_minus_false_logit": -15.25
+  },
+  "checkpoint_sha256": "cde1fdb73e38c7cb3d5f6dced8ba6423689b108ece93e8a532f6169285673f08",
+  "selected_step": 224
+}

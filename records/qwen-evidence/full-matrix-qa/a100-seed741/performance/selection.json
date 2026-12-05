@@ -1,0 +1,152 @@
+{
+  "backend": "fla",
+  "batch": 64,
+  "inference_speedup": 7.887634741702004,
+  "calibration_questions": 64,
+  "checkpoint": "cde1fdb73e38c7cb3d5f6dced8ba6423689b108ece93e8a532f6169285673f08",
+  "inference": [
+    {
+      "backend": "reference",
+      "batch": 16,
+      "first_call_seconds": 4.843039512999894,
+      "seconds": [
+        2.6297625449997213,
+        2.6332421299994166,
+        2.6225018909999562
+      ],
+      "median_seconds": 2.6297625449997213,
+      "peak_allocated_mib": 8580.4013671875,
+      "questions_per_second": 24.33679805870335,
+      "changed_tokens_or_routes": 0,
+      "max_absolute_margin_delta": 0.0
+    },
+    {
+      "backend": "reference",
+      "batch": 32,
+      "first_call_seconds": 2.159181587999228,
+      "seconds": [
+        2.152331029999914,
+        2.1686662149995755,
+        2.187510785000086
+      ],
+      "median_seconds": 2.1686662149995755,
+      "peak_allocated_mib": 9113.4619140625,
+      "questions_per_second": 29.511226558215427,
+      "changed_tokens_or_routes": 0,
+      "max_absolute_margin_delta": 0.375
+    },
+    {
+      "backend": "reference",
+      "batch": 64,
+      "first_call_seconds": 1.9204416230004426,
+      "seconds": [
+        1.9030720320006367,
+        1.9200950199992803,
+        1.9178836410001168
+      ],
+      "median_seconds": 1.9178836410001168,
+      "peak_allocated_mib": 10116.87841796875,
+      "questions_per_second": 33.37011622176723,
+      "changed_tokens_or_routes": 0,
+      "max_absolute_margin_delta": 0.5
+    },
+    {
+      "backend": "fla",
+      "batch": 16,
+      "first_call_seconds": 84.0851961190001,
+      "seconds": [
+        0.3927906190001522,
+        0.3961965250000503,
+        0.3942671650002012
+      ],
+      "median_seconds": 0.3942671650002012,
+      "peak_allocated_mib": 8247.7041015625,
+      "questions_per_second": 162.3264772758019,
+      "changed_tokens_or_routes": 0,
+      "max_absolute_margin_delta": 0.375
+    },
+    {
+      "backend": "fla",
+      "batch": 32,
+      "first_call_seconds": 2.0383679209999173,
+      "seconds": [
+        0.3414738510000461,
+        0.3414715310000247,
+        0.33902836899960676
+      ],
+      "median_seconds": 0.3414715310000247,
+      "peak_allocated_mib": 8448.1962890625,
+      "questions_per_second": 187.42411647779613,
+      "changed_tokens_or_routes": 0,
+      "max_absolute_margin_delta": 0.375
+    },
+    {
+      "backend": "fla",
+      "batch": 64,
+      "first_call_seconds": 2.094770982999762,
+      "seconds": [
+        0.3334031849999519,
+        0.332698375000291,
+        0.33344501499959733
+      ],
+      "median_seconds": 0.3334031849999519,
+      "peak_allocated_mib": 8789.52294921875,
+      "questions_per_second": 191.95977386961445,
+      "changed_tokens_or_routes": 0,
+      "max_absolute_margin_delta": 0.5
+    }
+  ],
+  "backward": {
+    "reference": {
+      "first_call_seconds": 2.742242817999795,
+      "seconds": [
+        2.5393253269994602,
+        2.562592138000582,
+        2.5266653260005114
+      ],
+      "median_seconds": 2.5393253269994602,
+      "peak_allocated_mib": 9412.404296875,
+      "loss": 0.0003118090389762074,
+      "connector_grad_norm": 0.0004380003665573895,
+      "examples": 16,
+      "questions_per_second": 6.300886235363178,
+      "relative_connector_l2": 0.0,
+      "connector_cosine": 0.9999999999999647,
+      "linear_layers": 24,
+      "delta_kernels": [
+        "transformers.models.qwen3_5.modeling_qwen3_5.torch_chunk_gated_delta_rule"
+      ],
+      "startup_and_measurements_seconds": 54.439381771000626
+    },
+    "fla": {
+      "first_call_seconds": 195.95378173500012,
+      "seconds": [
+        0.4182385059993976,
+        0.4125301539997963,
+        0.4041782479998801
+      ],
+      "median_seconds": 0.4125301539997963,
+      "peak_allocated_mib": 8671.396484375,
+      "loss": 0.00031171966111287475,
+      "connector_grad_norm": 0.0004070567374583334,
+      "examples": 16,
+      "questions_per_second": 38.785043577706325,
+      "relative_connector_l2": 0.09972474724054337,
+      "connector_cosine": 0.9973347188072936,
+      "linear_layers": 24,
+      "delta_kernels": [
+        "fla.ops.gated_delta_rule.chunk.chunk_gated_delta_rule"
+      ],
+      "startup_and_measurements_seconds": 305.973826034
+    }
+  },
+  "torch": "2.14.1+cu130",
+  "transformers": "5.3.0",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "errors": {},
+  "overlay": {
+    "fla-core": "0.6.1",
+    "flash-linear-attention": "0.6.1"
+  },
+  "completed_audit_wall_seconds": 35.964993904999574
+}

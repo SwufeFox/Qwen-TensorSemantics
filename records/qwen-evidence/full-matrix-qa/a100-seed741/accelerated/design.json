@@ -1,0 +1,25 @@
+{
+  "initial": "bd0d6c26198d6e5806e465bb7e2a756dec6538058e45cef8cb063e3d6902ea1a",
+  "reference_model": "cde1fdb73e38c7cb3d5f6dced8ba6423689b108ece93e8a532f6169285673f08",
+  "seed": 741,
+  "training": {
+    "router_steps": 192,
+    "router_batch": 48,
+    "steps": 256,
+    "groups_per_task": 1,
+    "draws": 3,
+    "check_every": 32,
+    "calibration_groups": 16,
+    "eval_batch": 16,
+    "lora_lr": 0.00016,
+    "reader_lr": 0.0001,
+    "connector_lr": 0.00035,
+    "router_lr": 0.002
+  },
+  "fit_selection": "identical group seed, 192 role updates, 256 native updates, same 16 questions per joint update, identical calibration groups and selection key; physical calibration batch may change",
+  "kernel": "fla-core 0.6.1 + flash-linear-attention 0.6.1 in isolated PYTHONPATH with pinned transformers 5.3.0, native BF16",
+  "batch_sweep": "64, 128, 256 on the same 256 calibration questions; require identical selected axes and native tokens to size 64; use a larger batch only for >=3% lower median time versus 64. No held-out-input selection.",
+  "replay": "all 1248 already-frozen 2025 questions, same original checkpoint, measure whole evaluation with blank+column permutation and compare token ids and routes vs baseline",
+  "replica_score": "use frozen 2017-2020 development panel on the optimized fit; do not select the delivered primary checkpoint using the external test",
+  "comparison": "report internal fitting-loop seconds measured with perf_counter by the same fit entry and independent full command wall time when available"
+}

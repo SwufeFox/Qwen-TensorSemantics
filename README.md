@@ -4,6 +4,8 @@
 
 [研究规格](docs/experiment_spec.md) · [原始文献](docs/literature.md) · [实测报告](docs/results.md)
 
+已训练的 Qwen3.5-4B 接收完整 60 日市场矩阵、列名及带干扰项的英文问题，选出相关字段并以原词表回答。2025 年的 1,248 道题全部选对字段。在同一台 A100 上，256 步配对训练与校准从 762 秒缩短到 126 秒。检查点、推理命令和复测结果见[完整矩阵问答](docs/qwen_market_experiment.md#从完整矩阵选择字段)。
+
 ## 历史实验的本地复现
 
 Python 3.11 或 3.12。数据和评分只需标准库。训练的直接依赖按版本锁定，实测依赖见 records。
@@ -94,7 +96,7 @@ python scripts/colab_controller.py --auth adc --gpu A100 --out runs/colab-pilot
 
 冻结检查点读出、thinking 零样本对照及复现命令见 [Qwen 张量理解瓶颈诊断](docs/qwen_bottlenecks.md)。
 
-下一轮 Matrix 趋势答证与适配范围对照见 [Qwen 趋势答证实验方案](docs/qwen_evidence_experiment.md)。其中的打包步骤可以在本地完成。
+首轮 Matrix 趋势答证结果见 [Qwen 趋势答证实测](docs/qwen_evidence_experiment.md#首轮实测)。新的真实数据研究见 [高维金融张量与候选表达式预筛选实验](docs/qwen_market_experiment.md)。
 
 ## API＋工具
 

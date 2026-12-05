@@ -1,0 +1,194 @@
+{
+  "model": "Qwen/Qwen3.5-4B",
+  "base_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "checkpoint": {
+    "local": "records/qwen-evidence/native-tensor-qa/a100-seed741/model.pt",
+    "remote": "/content/tensor-sense-4f1571334e/trial1/fit/model.pt",
+    "sha256": "bd0d6c26198d6e5806e465bb7e2a756dec6538058e45cef8cb063e3d6902ea1a",
+    "bytes": 16146046,
+    "trainable_parameter_counts": {
+      "lm": 3833856,
+      "reader": 33602,
+      "connector": 163840
+    },
+    "selected_update": 128,
+    "total_updates": 256,
+    "answer_token_ids": {
+      "true": 1802,
+      "false": 3721
+    }
+  },
+  "model_input": "60 ordered dates, two raw numeric columns selected by explicit schema names, observed masks; six learned patch tokens and one learned global token; original full-vocabulary argmax",
+  "seed": 741,
+  "cpu_reader_training_tensors": 17832,
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "frozen_input_bundle_sha256": "3c1e444b6585bc6c9b26e9168357ebcef21c5dc8e22081ba3046ac37d0556594",
+  "training_uses": "2000–2014 industry windows; checkpoint selection on 2015–2016 only",
+  "counterfactual_greedy_metrics": {
+    "dev": {
+      "counterfactual": {
+        "strict_correct": 189,
+        "eligible_pairs": 190,
+        "blank_strict_correct": 0
+      },
+      "trend-reversal": {
+        "strict_correct": 167,
+        "eligible_pairs": 190,
+        "blank_strict_correct": 0
+      },
+      "heldout": {
+        "strict_correct": 186,
+        "eligible_pairs": 190,
+        "blank_strict_correct": 0
+      },
+      "natural_opposite_questions": {
+        "both_correct": 83,
+        "eligible": 99
+      },
+      "natural_standalone_accuracy": {
+        "correlation": {
+          "correct": 179,
+          "examples": 190
+        },
+        "trend": {
+          "correct": 178,
+          "examples": 190
+        }
+      },
+      "invalid_full_vocabulary_outputs": 0
+    },
+    "test": {
+      "counterfactual": {
+        "strict_correct": 190,
+        "eligible_pairs": 190,
+        "blank_strict_correct": 0
+      },
+      "trend-reversal": {
+        "strict_correct": 168,
+        "eligible_pairs": 190,
+        "blank_strict_correct": 0
+      },
+      "heldout": {
+        "strict_correct": 183,
+        "eligible_pairs": 190,
+        "blank_strict_correct": 0
+      },
+      "natural_opposite_questions": {
+        "both_correct": 83,
+        "eligible": 93
+      },
+      "natural_standalone_accuracy": {
+        "correlation": {
+          "correct": 182,
+          "examples": 190
+        },
+        "trend": {
+          "correct": 184,
+          "examples": 190
+        }
+      },
+      "invalid_full_vocabulary_outputs": 0
+    },
+    "treasury": {
+      "counterfactual": {
+        "strict_correct": 48,
+        "eligible_pairs": 48,
+        "blank_strict_correct": 0
+      },
+      "trend-reversal": {
+        "strict_correct": 41,
+        "eligible_pairs": 48,
+        "blank_strict_correct": 0
+      },
+      "natural_opposite_questions": {
+        "both_correct": 18,
+        "eligible": 27
+      },
+      "natural_standalone_accuracy": {
+        "correlation": {
+          "correct": 41,
+          "examples": 48
+        },
+        "trend": {
+          "correct": 45,
+          "examples": 48
+        }
+      },
+      "invalid_full_vocabulary_outputs": 0
+    }
+  },
+  "question_count_with_both_tensor_and_blank": {
+    "dev": 2660,
+    "test": 2660,
+    "treasury": 480
+  },
+  "original_float32_gold_verification": {
+    "dev": {
+      "first": "2017-01-03",
+      "last": "2020-12-31",
+      "questions_verified": 2660,
+      "published_precision_trend_disagreements": 0
+    },
+    "test": {
+      "first": "2021-01-04",
+      "last": "2024-12-31",
+      "questions_verified": 2660,
+      "published_precision_trend_disagreements": 2
+    }
+  },
+  "precision": {
+    "fixed_input_audit": "fixed-input-precision-audit.json",
+    "changed_groups": {
+      "dev": {},
+      "test": {
+        "trend-reversal": [
+          "trend-reversal:2021-05-05",
+          "trend-reversal:2024-03-15"
+        ]
+      },
+      "treasury": {}
+    },
+    "original_test_unchanged_inputs_exact_strict": [
+      166,
+      188
+    ],
+    "corrected_panel_rerun_counts": [
+      168,
+      190
+    ],
+    "original_training_snapshot": "input-manifest.json",
+    "post_training_eval_data_py_sha256": "8783942c7d3728116e63d14f20af2de0947aa684f492224ea8efc3cc3cce32d4"
+  },
+  "records": {
+    "dev": "dev",
+    "test": "test-exact-quotes",
+    "treasury": "treasury",
+    "original_test_before_exact_quote_audit": "test",
+    "training": "training.json",
+    "serving": "native-serving.json"
+  },
+  "serving": {
+    "positive": {
+      "token": "true",
+      "token_id": 1802,
+      "true_minus_false_logit": 6.5
+    },
+    "negative": {
+      "token": "false",
+      "token_id": 3721,
+      "true_minus_false_logit": -7.75
+    }
+  },
+  "runtime_retention": {
+    "checked_at": "2026-12-05T09:10:53.776608+00:00",
+    "session": "tensor-sense-4f1571334e",
+    "allocated": true,
+    "release_policy": "manual",
+    "hardware": "NVIDIA A100-SXM4-40GB",
+    "account": [
+      "Current balance: 153.53 compute units",
+      "Usage rate: 9.59/hr",
+      "Active assignments: 1"
+    ]
+  }
+}

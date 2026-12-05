@@ -1,0 +1,1612 @@
+{
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.3.0",
+  "checkpoint": "cde1fdb73e38c7cb3d5f6dced8ba6423689b108ece93e8a532f6169285673f08",
+  "calibration_questions": 64,
+  "groups": [
+    "calibration:2015-03-30:0:correlation",
+    "calibration:2015-05-19:0:correlation",
+    "calibration:2015-07-09:0:correlation",
+    "calibration:2015-08-27:0:correlation",
+    "calibration:2015-03-30:0:trend",
+    "calibration:2015-05-19:0:trend",
+    "calibration:2015-07-09:0:trend",
+    "calibration:2015-08-27:0:trend"
+  ],
+  "linear_layers": 24,
+  "delta_kernels": [
+    "transformers.models.qwen3_5.modeling_qwen3_5.torch_chunk_gated_delta_rule"
+  ],
+  "inference": {
+    "16": {
+      "first_call_seconds": 4.843039512999894,
+      "seconds": [
+        2.6297625449997213,
+        2.6332421299994166,
+        2.6225018909999562
+      ],
+      "median_seconds": 2.6297625449997213,
+      "peak_allocated_mib": 8580.4013671875,
+      "questions_per_second": 24.33679805870335,
+      "decisions": [
+        {
+          "token": 1802,
+          "indices": [
+            8,
+            24
+          ],
+          "margin": 16.0
+        },
+        {
+          "token": 3721,
+          "indices": [
+            8,
+            23
+          ],
+          "margin": -18.375
+        },
+        {
+          "token": 3721,
+          "indices": [
+            8,
+            24
+          ],
+          "margin": -13.875
+        },
+        {
+          "token": 1802,
+          "indices": [
+            8,
+            23
+          ],
+          "margin": 14.25
+        },
+        {
+          "token": 3721,
+          "indices": [
+            8,
+            23
+          ],
+          "margin": -18.5
+        },
+        {
+          "token": 1802,
+          "indices": [
+            8,
+            24
+          ],
+          "margin": 15.875
+        },
+        {
+          "token": 1802,
+          "indices": [
+            8,
+            23
+          ],
+          "margin": 14.5
+        },
+        {
+          "token": 3721,
+          "indices": [
+            8,
+            24
+          ],
+          "margin": -14.375
+        },
+        {
+          "token": 3721,
+          "indices": [
+            7,
+            9
+          ],
+          "margin": -16.375
+        },
+        {
+          "token": 1802,
+          "indices": [
+            6,
+            9
+          ],
+          "margin": 16.125
+        },
+        {
+          "token": 1802,
+          "indices": [
+            7,
+            9
+          ],
+          "margin": 14.0
+        },
+        {
+          "token": 3721,
+          "indices": [
+            6,
+            9
+          ],
+          "margin": -14.5
+        },
+        {
+          "token": 1802,
+          "indices": [
+            6,
+            9
+          ],
+          "margin": 15.625
+        },
+        {
+          "token": 3721,
+          "indices": [
+            7,
+            9
+          ],
+          "margin": -16.5
+        },
+        {
+          "token": 3721,
+          "indices": [
+            6,
+            9
+          ],
+          "margin": -14.375
+        },
+        {
+          "token": 1802,
+          "indices": [
+            7,
+            9
+          ],
+          "margin": 14.0
+        },
+        {
+          "token": 1802,
+          "indices": [
+            15,
+            7
+          ],
+          "margin": 16.75
+        },
+        {
+          "token": 3721,
+          "indices": [
+            6,
+            7
+          ],
+          "margin": -16.25
+        },
+        {
+          "token": 3721,
+          "indices": [
+            15,
+            7
+          ],
+          "margin": -15.375
+        },
+        {
+          "token": 1802,
+          "indices": [
+            6,
+            7
+          ],
+          "margin": 9.5
+        },
+        {
+          "token": 3721,
+          "indices": [
+            6,
+            7
+          ],
+          "margin": -16.25
+        },
+        {
+          "token": 1802,
+          "indices": [
+            15,
+            7
+          ],
+          "margin": 16.5
+        },
+        {
+          "token": 1802,
+          "indices": [
+            6,
+            7
+          ],
+          "margin": 9.5
+        },
+        {
+          "token": 3721,
+          "indices": [
+            15,
+            7
+          ],
+          "margin": -15.75
+        },
+        {
+          "token": 1802,
+          "indices": [
+            4,
+            2
+          ],
+          "margin": 16.75
+        },
+        {
+          "token": 3721,
+          "indices": [
+            5,
+            2
+          ],
+          "margin": -16.125
+        },
+        {
+          "token": 3721,
+          "indices": [
+            4,
+            2
+          ],
+          "margin": -16.0
+        },
+        {
+          "token": 1802,
+          "indices": [
+            5,
+            2
+          ],
+          "margin": 13.75
+        },
+        {
+          "token": 3721,
+          "indices": [
+            5,
+            2
+          ],
+          "margin": -16.25
+        },
+        {
+          "token": 1802,
+          "indices": [
+            4,
+            2
+          ],
+          "margin": 16.875
+        },
+        {
+          "token": 1802,
+          "indices": [
+            5,
+            2
+          ],
+          "margin": 13.5
+        },
+        {
+          "token": 3721,
+          "indices": [
+            4,
+            2
+          ],
+          "margin": -16.375
+        },
+        {
+          "token": 3721,
+          "indices": [
+            25,
+            -1
+          ],
+          "margin": -14.5
+        },
+        {
+          "token": 1802,
+          "indices": [
+            6,
+            -1
+          ],
+          "margin": 12.25
+        },
+        {
+          "token": 1802,
+          "indices": [
+            25,
+            -1
+          ],
+          "margin": 14.25
+        },
+        {
+          "token": 3721,
+          "indices": [
+            6,
+            -1
+          ],
+          "margin": -16.25
+        },
+        {
+          "token": 1802,
+          "indices": [
+            6,
+            -1
+          ],
+          "margin": 13.125
+        },
+        {
+          "token": 3721,
+          "indices": [
+            25,
+            -1
+          ],
+          "margin": -14.25
+        },
+        {
+          "token": 3721,
+          "indices": [
+            6,
+            -1
+          ],
+          "margin": -17.125
+        },
+        {
+          "token": 1802,
+          "indices": [
+            25,
+            -1
+          ],
+          "margin": 13.625
+        },
+        {
+          "token": 3721,
+          "indices": [
+            11,
+            -1
+          ],
+          "margin": -14.25
+        },
+        {
+          "token": 1802,
+          "indices": [
+            4,
+            -1
+          ],
+          "margin": 12.75
+        },
+        {
+          "token": 1802,
+          "indices": [
+            11,
+            -1
+          ],
+          "margin": 15.125
+        },
+        {
+          "token": 3721,
+          "indices": [
+            4,
+            -1
+          ],
+          "margin": -17.25
+        },
+        {
+          "token": 1802,
+          "indices": [
+            4,
+            -1
+          ],
+          "margin": 12.125
+        },
+        {
+          "token": 3721,
+          "indices": [
+            11,
+            -1
+          ],
+          "margin": -14.5
+        },
+        {
+          "token": 3721,
+          "indices": [
+            4,
+            -1
+          ],
+          "margin": -17.0
+        },
+        {
+          "token": 1802,
+          "indices": [
+            11,
+            -1
+          ],
+          "margin": 14.875
+        },
+        {
+          "token": 3721,
+          "indices": [
+            8,
+            -1
+          ],
+          "margin": -15.375
+        },
+        {
+          "token": 1802,
+          "indices": [
+            14,
+            -1
+          ],
+          "margin": 12.5
+        },
+        {
+          "token": 1802,
+          "indices": [
+            8,
+            -1
+          ],
+          "margin": 12.25
+        },
+        {
+          "token": 3721,
+          "indices": [
+            14,
+            -1
+          ],
+          "margin": -16.75
+        },
+        {
+          "token": 1802,
+          "indices": [
+            14,
+            -1
+          ],
+          "margin": 12.5
+        },
+        {
+          "token": 3721,
+          "indices": [
+            8,
+            -1
+          ],
+          "margin": -14.125
+        },
+        {
+          "token": 3721,
+          "indices": [
+            14,
+            -1
+          ],
+          "margin": -18.375
+        },
+        {
+          "token": 1802,
+          "indices": [
+            8,
+            -1
+          ],
+          "margin": 12.625
+        },
+        {
+          "token": 1802,
+          "indices": [
+            21,
+            -1
+          ],
+          "margin": 10.75
+        },
+        {
+          "token": 3721,
+          "indices": [
+            11,
+            -1
+          ],
+          "margin": -16.0
+        },
+        {
+          "token": 3721,
+          "indices": [
+            21,
+            -1
+          ],
+          "margin": -15.0
+        },
+        {
+          "token": 1802,
+          "indices": [
+            11,
+            -1
+          ],
+          "margin": 17.875
+        },
+        {
+          "token": 3721,
+          "indices": [
+            11,
+            -1
+          ],
+          "margin": -15.875
+        },
+        {
+          "token": 1802,
+          "indices": [
+            21,
+            -1
+          ],
+          "margin": 10.875
+        },
+        {
+          "token": 1802,
+          "indices": [
+            11,
+            -1
+          ],
+          "margin": 16.875
+        },
+        {
+          "token": 3721,
+          "indices": [
+            21,
+            -1
+          ],
+          "margin": -15.625
+        }
+      ]
+    },
+    "32": {
+      "first_call_seconds": 2.159181587999228,
+      "seconds": [
+        2.152331029999914,
+        2.1686662149995755,
+        2.187510785000086
+      ],
+      "median_seconds": 2.1686662149995755,
+      "peak_allocated_mib": 9113.4619140625,
+      "questions_per_second": 29.511226558215427,
+      "decisions": [
+        {
+          "token": 1802,
+          "indices": [
+            8,
+            24
+          ],
+          "margin": 16.0
+        },
+        {
+          "token": 3721,
+          "indices": [
+            8,
+            23
+          ],
+          "margin": -18.375
+        },
+        {
+          "token": 3721,
+          "indices": [
+            8,
+            24
+          ],
+          "margin": -13.875
+        },
+        {
+          "token": 1802,
+          "indices": [
+            8,
+            23
+          ],
+          "margin": 14.25
+        },
+        {
+          "token": 3721,
+          "indices": [
+            8,
+            23
+          ],
+          "margin": -18.75
+        },
+        {
+          "token": 1802,
+          "indices": [
+            8,
+            24
+          ],
+          "margin": 15.875
+        },
+        {
+          "token": 1802,
+          "indices": [
+            8,
+            23
+          ],
+          "margin": 14.5
+        },
+        {
+          "token": 3721,
+          "indices": [
+            8,
+            24
+          ],
+          "margin": -14.5
+        },
+        {
+          "token": 3721,
+          "indices": [
+            7,
+            9
+          ],
+          "margin": -16.375
+        },
+        {
+          "token": 1802,
+          "indices": [
+            6,
+            9
+          ],
+          "margin": 16.25
+        },
+        {
+          "token": 1802,
+          "indices": [
+            7,
+            9
+          ],
+          "margin": 14.0
+        },
+        {
+          "token": 3721,
+          "indices": [
+            6,
+            9
+          ],
+          "margin": -14.375
+        },
+        {
+          "token": 1802,
+          "indices": [
+            6,
+            9
+          ],
+          "margin": 15.625
+        },
+        {
+          "token": 3721,
+          "indices": [
+            7,
+            9
+          ],
+          "margin": -16.5
+        },
+        {
+          "token": 3721,
+          "indices": [
+            6,
+            9
+          ],
+          "margin": -14.5
+        },
+        {
+          "token": 1802,
+          "indices": [
+            7,
+            9
+          ],
+          "margin": 14.0
+        },
+        {
+          "token": 1802,
+          "indices": [
+            15,
+            7
+          ],
+          "margin": 16.75
+        },
+        {
+          "token": 3721,
+          "indices": [
+            6,
+            7
+          ],
+          "margin": -16.375
+        },
+        {
+          "token": 3721,
+          "indices": [
+            15,
+            7
+          ],
+          "margin": -15.625
+        },
+        {
+          "token": 1802,
+          "indices": [
+            6,
+            7
+          ],
+          "margin": 9.5
+        },
+        {
+          "token": 3721,
+          "indices": [
+            6,
+            7
+          ],
+          "margin": -16.625
+        },
+        {
+          "token": 1802,
+          "indices": [
+            15,
+            7
+          ],
+          "margin": 16.625
+        },
+        {
+          "token": 1802,
+          "indices": [
+            6,
+            7
+          ],
+          "margin": 9.25
+        },
+        {
+          "token": 3721,
+          "indices": [
+            15,
+            7
+          ],
+          "margin": -15.75
+        },
+        {
+          "token": 1802,
+          "indices": [
+            4,
+            2
+          ],
+          "margin": 16.75
+        },
+        {
+          "token": 3721,
+          "indices": [
+            5,
+            2
+          ],
+          "margin": -16.125
+        },
+        {
+          "token": 3721,
+          "indices": [
+            4,
+            2
+          ],
+          "margin": -16.0
+        },
+        {
+          "token": 1802,
+          "indices": [
+            5,
+            2
+          ],
+          "margin": 13.5
+        },
+        {
+          "token": 3721,
+          "indices": [
+            5,
+            2
+          ],
+          "margin": -16.0
+        },
+        {
+          "token": 1802,
+          "indices": [
+            4,
+            2
+          ],
+          "margin": 17.125
+        },
+        {
+          "token": 1802,
+          "indices": [
+            5,
+            2
+          ],
+          "margin": 13.5
+        },
+        {
+          "token": 3721,
+          "indices": [
+            4,
+            2
+          ],
+          "margin": -16.25
+        },
+        {
+          "token": 3721,
+          "indices": [
+            25,
+            -1
+          ],
+          "margin": -14.625
+        },
+        {
+          "token": 1802,
+          "indices": [
+            6,
+            -1
+          ],
+          "margin": 12.625
+        },
+        {
+          "token": 1802,
+          "indices": [
+            25,
+            -1
+          ],
+          "margin": 14.125
+        },
+        {
+          "token": 3721,
+          "indices": [
+            6,
+            -1
+          ],
+          "margin": -16.125
+        },
+        {
+          "token": 1802,
+          "indices": [
+            6,
+            -1
+          ],
+          "margin": 13.0
+        },
+        {
+          "token": 3721,
+          "indices": [
+            25,
+            -1
+          ],
+          "margin": -14.125
+        },
+        {
+          "token": 3721,
+          "indices": [
+            6,
+            -1
+          ],
+          "margin": -17.125
+        },
+        {
+          "token": 1802,
+          "indices": [
+            25,
+            -1
+          ],
+          "margin": 13.875
+        },
+        {
+          "token": 3721,
+          "indices": [
+            11,
+            -1
+          ],
+          "margin": -14.5
+        },
+        {
+          "token": 1802,
+          "indices": [
+            4,
+            -1
+          ],
+          "margin": 13.0
+        },
+        {
+          "token": 1802,
+          "indices": [
+            11,
+            -1
+          ],
+          "margin": 14.875
+        },
+        {
+          "token": 3721,
+          "indices": [
+            4,
+            -1
+          ],
+          "margin": -17.125
+        },
+        {
+          "token": 1802,
+          "indices": [
+            4,
+            -1
+          ],
+          "margin": 12.25
+        },
+        {
+          "token": 3721,
+          "indices": [
+            11,
+            -1
+          ],
+          "margin": -14.5
+        },
+        {
+          "token": 3721,
+          "indices": [
+            4,
+            -1
+          ],
+          "margin": -17.125
+        },
+        {
+          "token": 1802,
+          "indices": [
+            11,
+            -1
+          ],
+          "margin": 14.875
+        },
+        {
+          "token": 3721,
+          "indices": [
+            8,
+            -1
+          ],
+          "margin": -15.25
+        },
+        {
+          "token": 1802,
+          "indices": [
+            14,
+            -1
+          ],
+          "margin": 12.625
+        },
+        {
+          "token": 1802,
+          "indices": [
+            8,
+            -1
+          ],
+          "margin": 12.25
+        },
+        {
+          "token": 3721,
+          "indices": [
+            14,
+            -1
+          ],
+          "margin": -16.75
+        },
+        {
+          "token": 1802,
+          "indices": [
+            14,
+            -1
+          ],
+          "margin": 12.625
+        },
+        {
+          "token": 3721,
+          "indices": [
+            8,
+            -1
+          ],
+          "margin": -14.375
+        },
+        {
+          "token": 3721,
+          "indices": [
+            14,
+            -1
+          ],
+          "margin": -18.125
+        },
+        {
+          "token": 1802,
+          "indices": [
+            8,
+            -1
+          ],
+          "margin": 12.75
+        },
+        {
+          "token": 1802,
+          "indices": [
+            21,
+            -1
+          ],
+          "margin": 10.375
+        },
+        {
+          "token": 3721,
+          "indices": [
+            11,
+            -1
+          ],
+          "margin": -16.0
+        },
+        {
+          "token": 3721,
+          "indices": [
+            21,
+            -1
+          ],
+          "margin": -15.25
+        },
+        {
+          "token": 1802,
+          "indices": [
+            11,
+            -1
+          ],
+          "margin": 17.625
+        },
+        {
+          "token": 3721,
+          "indices": [
+            11,
+            -1
+          ],
+          "margin": -15.875
+        },
+        {
+          "token": 1802,
+          "indices": [
+            21,
+            -1
+          ],
+          "margin": 11.125
+        },
+        {
+          "token": 1802,
+          "indices": [
+            11,
+            -1
+          ],
+          "margin": 17.0
+        },
+        {
+          "token": 3721,
+          "indices": [
+            21,
+            -1
+          ],
+          "margin": -15.625
+        }
+      ]
+    },
+    "64": {
+      "first_call_seconds": 1.9204416230004426,
+      "seconds": [
+        1.9030720320006367,
+        1.9200950199992803,
+        1.9178836410001168
+      ],
+      "median_seconds": 1.9178836410001168,
+      "peak_allocated_mib": 10116.87841796875,
+      "questions_per_second": 33.37011622176723,
+      "decisions": [
+        {
+          "token": 1802,
+          "indices": [
+            8,
+            24
+          ],
+          "margin": 16.125
+        },
+        {
+          "token": 3721,
+          "indices": [
+            8,
+            23
+          ],
+          "margin": -18.375
+        },
+        {
+          "token": 3721,
+          "indices": [
+            8,
+            24
+          ],
+          "margin": -13.875
+        },
+        {
+          "token": 1802,
+          "indices": [
+            8,
+            23
+          ],
+          "margin": 14.25
+        },
+        {
+          "token": 3721,
+          "indices": [
+            8,
+            23
+          ],
+          "margin": -18.875
+        },
+        {
+          "token": 1802,
+          "indices": [
+            8,
+            24
+          ],
+          "margin": 15.875
+        },
+        {
+          "token": 1802,
+          "indices": [
+            8,
+            23
+          ],
+          "margin": 14.5
+        },
+        {
+          "token": 3721,
+          "indices": [
+            8,
+            24
+          ],
+          "margin": -14.5
+        },
+        {
+          "token": 3721,
+          "indices": [
+            7,
+            9
+          ],
+          "margin": -16.5
+        },
+        {
+          "token": 1802,
+          "indices": [
+            6,
+            9
+          ],
+          "margin": 16.25
+        },
+        {
+          "token": 1802,
+          "indices": [
+            7,
+            9
+          ],
+          "margin": 14.0
+        },
+        {
+          "token": 3721,
+          "indices": [
+            6,
+            9
+          ],
+          "margin": -14.5
+        },
+        {
+          "token": 1802,
+          "indices": [
+            6,
+            9
+          ],
+          "margin": 15.625
+        },
+        {
+          "token": 3721,
+          "indices": [
+            7,
+            9
+          ],
+          "margin": -16.375
+        },
+        {
+          "token": 3721,
+          "indices": [
+            6,
+            9
+          ],
+          "margin": -14.375
+        },
+        {
+          "token": 1802,
+          "indices": [
+            7,
+            9
+          ],
+          "margin": 14.25
+        },
+        {
+          "token": 1802,
+          "indices": [
+            15,
+            7
+          ],
+          "margin": 16.5
+        },
+        {
+          "token": 3721,
+          "indices": [
+            6,
+            7
+          ],
+          "margin": -16.5
+        },
+        {
+          "token": 3721,
+          "indices": [
+            15,
+            7
+          ],
+          "margin": -15.5
+        },
+        {
+          "token": 1802,
+          "indices": [
+            6,
+            7
+          ],
+          "margin": 9.5
+        },
+        {
+          "token": 3721,
+          "indices": [
+            6,
+            7
+          ],
+          "margin": -16.5
+        },
+        {
+          "token": 1802,
+          "indices": [
+            15,
+            7
+          ],
+          "margin": 16.5
+        },
+        {
+          "token": 1802,
+          "indices": [
+            6,
+            7
+          ],
+          "margin": 9.25
+        },
+        {
+          "token": 3721,
+          "indices": [
+            15,
+            7
+          ],
+          "margin": -15.75
+        },
+        {
+          "token": 1802,
+          "indices": [
+            4,
+            2
+          ],
+          "margin": 16.75
+        },
+        {
+          "token": 3721,
+          "indices": [
+            5,
+            2
+          ],
+          "margin": -16.125
+        },
+        {
+          "token": 3721,
+          "indices": [
+            4,
+            2
+          ],
+          "margin": -16.125
+        },
+        {
+          "token": 1802,
+          "indices": [
+            5,
+            2
+          ],
+          "margin": 13.75
+        },
+        {
+          "token": 3721,
+          "indices": [
+            5,
+            2
+          ],
+          "margin": -16.125
+        },
+        {
+          "token": 1802,
+          "indices": [
+            4,
+            2
+          ],
+          "margin": 17.125
+        },
+        {
+          "token": 1802,
+          "indices": [
+            5,
+            2
+          ],
+          "margin": 13.25
+        },
+        {
+          "token": 3721,
+          "indices": [
+            4,
+            2
+          ],
+          "margin": -16.375
+        },
+        {
+          "token": 3721,
+          "indices": [
+            25,
+            -1
+          ],
+          "margin": -14.375
+        },
+        {
+          "token": 1802,
+          "indices": [
+            6,
+            -1
+          ],
+          "margin": 12.5
+        },
+        {
+          "token": 1802,
+          "indices": [
+            25,
+            -1
+          ],
+          "margin": 14.125
+        },
+        {
+          "token": 3721,
+          "indices": [
+            6,
+            -1
+          ],
+          "margin": -16.125
+        },
+        {
+          "token": 1802,
+          "indices": [
+            6,
+            -1
+          ],
+          "margin": 13.0
+        },
+        {
+          "token": 3721,
+          "indices": [
+            25,
+            -1
+          ],
+          "margin": -14.0
+        },
+        {
+          "token": 3721,
+          "indices": [
+            6,
+            -1
+          ],
+          "margin": -17.0
+        },
+        {
+          "token": 1802,
+          "indices": [
+            25,
+            -1
+          ],
+          "margin": 13.875
+        },
+        {
+          "token": 3721,
+          "indices": [
+            11,
+            -1
+          ],
+          "margin": -14.375
+        },
+        {
+          "token": 1802,
+          "indices": [
+            4,
+            -1
+          ],
+          "margin": 12.875
+        },
+        {
+          "token": 1802,
+          "indices": [
+            11,
+            -1
+          ],
+          "margin": 15.125
+        },
+        {
+          "token": 3721,
+          "indices": [
+            4,
+            -1
+          ],
+          "margin": -17.125
+        },
+        {
+          "token": 1802,
+          "indices": [
+            4,
+            -1
+          ],
+          "margin": 12.375
+        },
+        {
+          "token": 3721,
+          "indices": [
+            11,
+            -1
+          ],
+          "margin": -14.375
+        },
+        {
+          "token": 3721,
+          "indices": [
+            4,
+            -1
+          ],
+          "margin": -17.125
+        },
+        {
+          "token": 1802,
+          "indices": [
+            11,
+            -1
+          ],
+          "margin": 14.875
+        },
+        {
+          "token": 3721,
+          "indices": [
+            8,
+            -1
+          ],
+          "margin": -15.25
+        },
+        {
+          "token": 1802,
+          "indices": [
+            14,
+            -1
+          ],
+          "margin": 12.375
+        },
+        {
+          "token": 1802,
+          "indices": [
+            8,
+            -1
+          ],
+          "margin": 12.125
+        },
+        {
+          "token": 3721,
+          "indices": [
+            14,
+            -1
+          ],
+          "margin": -16.875
+        },
+        {
+          "token": 1802,
+          "indices": [
+            14,
+            -1
+          ],
+          "margin": 12.625
+        },
+        {
+          "token": 3721,
+          "indices": [
+            8,
+            -1
+          ],
+          "margin": -14.375
+        },
+        {
+          "token": 3721,
+          "indices": [
+            14,
+            -1
+          ],
+          "margin": -18.125
+        },
+        {
+          "token": 1802,
+          "indices": [
+            8,
+            -1
+          ],
+          "margin": 12.625
+        },
+        {
+          "token": 1802,
+          "indices": [
+            21,
+            -1
+          ],
+          "margin": 10.25
+        },
+        {
+          "token": 3721,
+          "indices": [
+            11,
+            -1
+          ],
+          "margin": -16.0
+        },
+        {
+          "token": 3721,
+          "indices": [
+            21,
+            -1
+          ],
+          "margin": -15.25
+        },
+        {
+          "token": 1802,
+          "indices": [
+            11,
+            -1
+          ],
+          "margin": 17.625
+        },
+        {
+          "token": 3721,
+          "indices": [
+            11,
+            -1
+          ],
+          "margin": -16.0
+        },
+        {
+          "token": 1802,
+          "indices": [
+            21,
+            -1
+          ],
+          "margin": 11.0
+        },
+        {
+          "token": 1802,
+          "indices": [
+            11,
+            -1
+          ],
+          "margin": 16.875
+        },
+        {
+          "token": 3721,
+          "indices": [
+            21,
+            -1
+          ],
+          "margin": -15.5
+        }
+      ]
+    }
+  },
+  "backward": {
+    "first_call_seconds": 2.742242817999795,
+    "seconds": [
+      2.5393253269994602,
+      2.562592138000582,
+      2.5266653260005114
+    ],
+    "median_seconds": 2.5393253269994602,
+    "peak_allocated_mib": 9412.404296875,
+    "loss": 0.0003118090389762074,
+    "connector_grad_norm": 0.0004380003665573895,
+    "examples": 16,
+    "questions_per_second": 6.300886235363178
+  }
+}

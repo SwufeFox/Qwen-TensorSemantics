@@ -1,0 +1,17 @@
+{
+  "baseline": "seed 741 Qwen3.5-4B scalar head, best strict counterfactual pairs 1/190",
+  "training": "2000-2014, named raw input only; complete matched quartets",
+  "calibration": "2015-2016, omit withheld fields from checkpoint selection",
+  "development": "2017-2020",
+  "time_external": "2021-2024, once after checkpoint frozen and development criteria met",
+  "counterfactual_correlation_strict": 0.9,
+  "trend_reversal_strict": 0.85,
+  "unseen_fields_moderate_correlation_strict": 0.8,
+  "natural_opposite_questions_both_correct": 0.75,
+  "blank_pair_max": 0.05,
+  "training_seed": 741,
+  "native_steps": 256,
+  "connector_only_steps": 32,
+  "cpu_reader_sha256": "df4d79df71175d7de15b7b20f58267e10a701e89cae859e1356c03d8141141b2",
+  "release_policy": "user-controlled; no automatic stop command"
+}

@@ -1,0 +1,1138 @@
+{
+  "run": {
+    "base": "Qwen/Qwen3.5-4B",
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "local_snapshot": null,
+    "task": "perception",
+    "arm": "text",
+    "seed": 741,
+    "steps": 64,
+    "windows_per_step": 1,
+    "optimizer": {
+      "name": "AdamW",
+      "dtype": "float32",
+      "lr": 0.00035,
+      "weight_decay": 0.01,
+      "max_gradient_norm": 1.0
+    },
+    "backbone_dtype": "bfloat16",
+    "lora_layers": [
+      11,
+      19,
+      23,
+      31
+    ],
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "lora": {
+      "targets": {
+        "model.layers.11.mlp.gate_proj": 16,
+        "model.layers.11.mlp.up_proj": 16,
+        "model.layers.11.mlp.down_proj": 16,
+        "model.layers.11.self_attn.q_proj": 16,
+        "model.layers.11.self_attn.k_proj": 16,
+        "model.layers.11.self_attn.v_proj": 16,
+        "model.layers.11.self_attn.o_proj": 16,
+        "model.layers.19.mlp.gate_proj": 16,
+        "model.layers.19.mlp.up_proj": 16,
+        "model.layers.19.mlp.down_proj": 16,
+        "model.layers.19.self_attn.q_proj": 16,
+        "model.layers.19.self_attn.k_proj": 16,
+        "model.layers.19.self_attn.v_proj": 16,
+        "model.layers.19.self_attn.o_proj": 16,
+        "model.layers.23.mlp.gate_proj": 16,
+        "model.layers.23.mlp.up_proj": 16,
+        "model.layers.23.mlp.down_proj": 16,
+        "model.layers.23.self_attn.q_proj": 16,
+        "model.layers.23.self_attn.k_proj": 16,
+        "model.layers.23.self_attn.v_proj": 16,
+        "model.layers.23.self_attn.o_proj": 16,
+        "model.layers.31.mlp.gate_proj": 16,
+        "model.layers.31.mlp.up_proj": 16,
+        "model.layers.31.mlp.down_proj": 16,
+        "model.layers.31.self_attn.q_proj": 16,
+        "model.layers.31.self_attn.k_proj": 16,
+        "model.layers.31.self_attn.v_proj": 16,
+        "model.layers.31.self_attn.o_proj": 16
+      },
+      "trainable_parameters": 3833856,
+      "ffn_budget": 2260992,
+      "alpha_over_rank": 2.0,
+      "attention_lora": true
+    },
+    "trainable_parameters": 3836417,
+    "trainable_numeric_parameters": 0,
+    "source": {
+      "industry_sha256": "e9278f00793c8b6d59f2ef6fd813af97d02ec601bfe8a835b111c6b65c1b24c6",
+      "snapshot_notes": [
+        "This file was created by CMPT_IND_RETS using the 202609 CRSP database.",
+        "It contains value- and equal-weighted returns for 30 industry portfolios.",
+        "The portfolios are constructed at the end of June.",
+        "Missing data are indicated by -99.99 or -999."
+      ],
+      "assets": [
+        "Food",
+        "Beer",
+        "Smoke",
+        "Games",
+        "Books",
+        "Hshld",
+        "Clths",
+        "Hlth",
+        "Chems",
+        "Txtls",
+        "Cnstr",
+        "Steel",
+        "FabPr",
+        "ElcEq",
+        "Autos",
+        "Carry",
+        "Mines",
+        "Coal",
+        "Oil",
+        "Util",
+        "Telcm",
+        "Servs",
+        "BusEq",
+        "Paper",
+        "Trans",
+        "Whlsl",
+        "Rtail",
+        "Meals",
+        "Fin",
+        "Other"
+      ]
+    },
+    "splits": {
+      "train": {
+        "first_trading_date": "2000-01-03",
+        "last_trading_date": "2016-12-30",
+        "trading_days": 4277,
+        "windows": 844,
+        "parsed_rows_sha256": "064a2235056104324b8bb8bf6ca7eb365292a411bf68e6827e83803ac68b2f81"
+      },
+      "dev": {
+        "first_trading_date": "2017-01-03",
+        "last_trading_date": "2020-12-31",
+        "trading_days": 1007,
+        "windows": 190,
+        "parsed_rows_sha256": "6ca3a0c89fdf355da3c8a4c5d12c72b96b7bc6c029dadfadac7e0a68c6233f31"
+      }
+    },
+    "normalization": {
+      "split": "train",
+      "center": 0.03985153144727613,
+      "scale": 1.654895153639642
+    },
+    "lookback": 60,
+    "patch_days": 10,
+    "dev_limit": null,
+    "supervision": {
+      "relationship": "spearman_sign",
+      "pair_construction": "aligned_and_reversed_ranks",
+      "min_shared_dates": 48,
+      "examples_per_step": 2,
+      "window_stride": 5
+    },
+    "alignment_steps": 8
+  },
+  "runtime": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "python": "3.13.16",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "transformers": "5.3.0",
+    "peft": "0.18.1",
+    "device": "cuda:0",
+    "numpy": "2.4.6",
+    "tokenizers": "0.22.2",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "compute_capability": [
+      8,
+      0
+    ]
+  },
+  "train": {
+    "history": [
+      {
+        "step": 1,
+        "decision": "2004-09-28",
+        "assets": [
+          "Hshld",
+          "Fin"
+        ],
+        "stage": "alignment",
+        "input_tokens": [
+          9900,
+          9900
+        ],
+        "loss": 0.726778656244278,
+        "gradient_norm": 14.225748062133789
+      },
+      {
+        "step": 2,
+        "decision": "2010-12-07",
+        "assets": [
+          "BusEq",
+          "Meals"
+        ],
+        "stage": "alignment",
+        "input_tokens": [
+          9899,
+          9899
+        ],
+        "loss": 0.9248539283871651,
+        "gradient_norm": 44.49003601074219
+      },
+      {
+        "step": 3,
+        "decision": "2014-12-26",
+        "assets": [
+          "Cnstr",
+          "Trans"
+        ],
+        "stage": "alignment",
+        "input_tokens": [
+          9900,
+          9900
+        ],
+        "loss": 1.0140836462378502,
+        "gradient_norm": 49.88841247558594
+      },
+      {
+        "step": 4,
+        "decision": "2000-08-18",
+        "assets": [
+          "Paper",
+          "Books"
+        ],
+        "stage": "alignment",
+        "input_tokens": [
+          9900,
+          9900
+        ],
+        "loss": 0.7984439432621002,
+        "gradient_norm": 30.7219295501709
+      },
+      {
+        "step": 5,
+        "decision": "2008-10-15",
+        "assets": [
+          "Other",
+          "Food"
+        ],
+        "stage": "alignment",
+        "input_tokens": [
+          9948,
+          9948
+        ],
+        "loss": 0.7127918303012848,
+        "gradient_norm": 11.345894813537598
+      },
+      {
+        "step": 6,
+        "decision": "2009-08-03",
+        "assets": [
+          "Books",
+          "Mines"
+        ],
+        "stage": "alignment",
+        "input_tokens": [
+          9899,
+          9899
+        ],
+        "loss": 0.7139196842908859,
+        "gradient_norm": 18.803733825683594
+      },
+      {
+        "step": 7,
+        "decision": "2007-05-07",
+        "assets": [
+          "ElcEq",
+          "Carry"
+        ],
+        "stage": "alignment",
+        "input_tokens": [
+          9900,
+          9900
+        ],
+        "loss": 0.7065442800521851,
+        "gradient_norm": 12.00715446472168
+      },
+      {
+        "step": 8,
+        "decision": "2001-11-01",
+        "assets": [
+          "Carry",
+          "Hshld"
+        ],
+        "stage": "alignment",
+        "input_tokens": [
+          9905,
+          9905
+        ],
+        "loss": 0.6923132836818695,
+        "gradient_norm": 2.3790647983551025
+      },
+      {
+        "step": 9,
+        "decision": "2015-11-03",
+        "assets": [
+          "Oil",
+          "Hshld"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9903,
+          9903
+        ],
+        "loss": 0.6872812509536743,
+        "gradient_norm": 1.2963906526565552
+      },
+      {
+        "step": 10,
+        "decision": "2002-05-03",
+        "assets": [
+          "Txtls",
+          "Meals"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9899,
+          9899
+        ],
+        "loss": 0.8262146711349487,
+        "gradient_norm": 35.53772735595703
+      },
+      {
+        "step": 11,
+        "decision": "2004-07-26",
+        "assets": [
+          "Mines",
+          "ElcEq"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9900,
+          9900
+        ],
+        "loss": 0.9351286292076111,
+        "gradient_norm": 46.22148132324219
+      },
+      {
+        "step": 12,
+        "decision": "2014-05-09",
+        "assets": [
+          "Games",
+          "Meals"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9898,
+          9898
+        ],
+        "loss": 0.7034879624843597,
+        "gradient_norm": 9.55915355682373
+      },
+      {
+        "step": 13,
+        "decision": "2006-02-16",
+        "assets": [
+          "Rtail",
+          "Other"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9899,
+          9899
+        ],
+        "loss": 1.2063547894358635,
+        "gradient_norm": 58.10414505004883
+      },
+      {
+        "step": 14,
+        "decision": "2006-11-16",
+        "assets": [
+          "Util",
+          "FabPr"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9899,
+          9899
+        ],
+        "loss": 1.0101967453956604,
+        "gradient_norm": 50.167320251464844
+      },
+      {
+        "step": 15,
+        "decision": "2013-07-24",
+        "assets": [
+          "ElcEq",
+          "Oil"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9900,
+          9900
+        ],
+        "loss": 0.6986649632453918,
+        "gradient_norm": 4.22571325302124
+      },
+      {
+        "step": 16,
+        "decision": "2000-06-22",
+        "assets": [
+          "Trans",
+          "Fin"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9903,
+          9903
+        ],
+        "loss": 0.7270947694778442,
+        "gradient_norm": 13.140450477600098
+      },
+      {
+        "step": 17,
+        "decision": "2009-10-13",
+        "assets": [
+          "Servs",
+          "Trans"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9899,
+          9899
+        ],
+        "loss": 0.7496515661478043,
+        "gradient_norm": 21.955049514770508
+      },
+      {
+        "step": 18,
+        "decision": "2004-04-14",
+        "assets": [
+          "Autos",
+          "Meals"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9898,
+          9898
+        ],
+        "loss": 0.7094718515872955,
+        "gradient_norm": 14.981526374816895
+      },
+      {
+        "step": 19,
+        "decision": "2002-11-06",
+        "assets": [
+          "Meals",
+          "BusEq"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9900,
+          9900
+        ],
+        "loss": 0.8276151418685913,
+        "gradient_norm": 35.65462875366211
+      },
+      {
+        "step": 20,
+        "decision": "2009-06-12",
+        "assets": [
+          "Fin",
+          "Whlsl"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9910,
+          9910
+        ],
+        "loss": 0.7260936349630356,
+        "gradient_norm": 16.60281753540039
+      },
+      {
+        "step": 21,
+        "decision": "2009-01-12",
+        "assets": [
+          "Oil",
+          "Meals"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9980,
+          9980
+        ],
+        "loss": 0.7091358602046967,
+        "gradient_norm": 16.905302047729492
+      },
+      {
+        "step": 22,
+        "decision": "2002-05-24",
+        "assets": [
+          "Oil",
+          "ElcEq"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9901,
+          9901
+        ],
+        "loss": 0.7814918905496597,
+        "gradient_norm": 28.35558319091797
+      },
+      {
+        "step": 23,
+        "decision": "2015-12-23",
+        "assets": [
+          "Smoke",
+          "Fin"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9901,
+          9901
+        ],
+        "loss": 0.6930378079414368,
+        "gradient_norm": 2.7401390075683594
+      },
+      {
+        "step": 24,
+        "decision": "2006-10-19",
+        "assets": [
+          "Oil",
+          "Other"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9898,
+          9898
+        ],
+        "loss": 0.6992938816547394,
+        "gradient_norm": 4.731416702270508
+      },
+      {
+        "step": 25,
+        "decision": "2009-08-10",
+        "assets": [
+          "Whlsl",
+          "Meals"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9901,
+          9901
+        ],
+        "loss": 0.6906958520412445,
+        "gradient_norm": 10.525620460510254
+      },
+      {
+        "step": 26,
+        "decision": "2012-09-05",
+        "assets": [
+          "ElcEq",
+          "Mines"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9900,
+          9900
+        ],
+        "loss": 0.783622220158577,
+        "gradient_norm": 29.180917739868164
+      },
+      {
+        "step": 27,
+        "decision": "2008-10-22",
+        "assets": [
+          "Other",
+          "ElcEq"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9959,
+          9959
+        ],
+        "loss": 0.6877301931381226,
+        "gradient_norm": 5.567724227905273
+      },
+      {
+        "step": 28,
+        "decision": "2016-12-06",
+        "assets": [
+          "Carry",
+          "Food"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9898,
+          9898
+        ],
+        "loss": 0.8530804216861725,
+        "gradient_norm": 35.05702590942383
+      },
+      {
+        "step": 29,
+        "decision": "2010-11-01",
+        "assets": [
+          "Smoke",
+          "Util"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9898,
+          9898
+        ],
+        "loss": 0.9104450792074203,
+        "gradient_norm": 40.995906829833984
+      },
+      {
+        "step": 30,
+        "decision": "2016-08-26",
+        "assets": [
+          "Autos",
+          "Hlth"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9901,
+          9901
+        ],
+        "loss": 0.8091183751821518,
+        "gradient_norm": 32.21642303466797
+      },
+      {
+        "step": 31,
+        "decision": "2006-05-15",
+        "assets": [
+          "Clths",
+          "Meals"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9899,
+          9899
+        ],
+        "loss": 0.6957561671733856,
+        "gradient_norm": 5.0954108238220215
+      },
+      {
+        "step": 32,
+        "decision": "2007-02-15",
+        "assets": [
+          "Rtail",
+          "Beer"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9899,
+          9899
+        ],
+        "loss": 0.7018138468265533,
+        "gradient_norm": 1.6154917478561401
+      },
+      {
+        "step": 33,
+        "decision": "2002-10-02",
+        "assets": [
+          "FabPr",
+          "Txtls"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9903,
+          9903
+        ],
+        "loss": 0.7093290984630585,
+        "gradient_norm": 2.1551289558410645
+      },
+      {
+        "step": 34,
+        "decision": "2012-04-05",
+        "assets": [
+          "Other",
+          "Beer"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9898,
+          9898
+        ],
+        "loss": 0.7033385336399078,
+        "gradient_norm": 12.118975639343262
+      },
+      {
+        "step": 35,
+        "decision": "2011-11-17",
+        "assets": [
+          "Coal",
+          "Clths"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9899,
+          9899
+        ],
+        "loss": 0.7108288109302521,
+        "gradient_norm": 7.0954976081848145
+      },
+      {
+        "step": 36,
+        "decision": "2005-09-16",
+        "assets": [
+          "FabPr",
+          "Smoke"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9899,
+          9899
+        ],
+        "loss": 0.771497055888176,
+        "gradient_norm": 25.298307418823242
+      },
+      {
+        "step": 37,
+        "decision": "2003-07-07",
+        "assets": [
+          "Autos",
+          "Trans"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9898,
+          9898
+        ],
+        "loss": 0.7838780581951141,
+        "gradient_norm": 26.429208755493164
+      },
+      {
+        "step": 38,
+        "decision": "2014-09-10",
+        "assets": [
+          "Games",
+          "Other"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9898,
+          9898
+        ],
+        "loss": 0.6845842897891998,
+        "gradient_norm": 10.864995956420898
+      },
+      {
+        "step": 39,
+        "decision": "2014-04-25",
+        "assets": [
+          "Rtail",
+          "Trans"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9899,
+          9899
+        ],
+        "loss": 0.7002736330032349,
+        "gradient_norm": 9.8893404006958
+      },
+      {
+        "step": 40,
+        "decision": "2015-10-27",
+        "assets": [
+          "Carry",
+          "Chems"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9901,
+          9901
+        ],
+        "loss": 0.750791609287262,
+        "gradient_norm": 22.047012329101562
+      },
+      {
+        "step": 41,
+        "decision": "2014-05-02",
+        "assets": [
+          "Txtls",
+          "Telcm"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9900,
+          9900
+        ],
+        "loss": 0.6966208219528198,
+        "gradient_norm": 11.906539916992188
+      },
+      {
+        "step": 42,
+        "decision": "2008-04-18",
+        "assets": [
+          "Steel",
+          "Games"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9898,
+          9898
+        ],
+        "loss": 0.6989719867706299,
+        "gradient_norm": 9.526701927185059
+      },
+      {
+        "step": 43,
+        "decision": "2000-12-27",
+        "assets": [
+          "Fin",
+          "Chems"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9904,
+          9904
+        ],
+        "loss": 0.7323716878890991,
+        "gradient_norm": 17.010337829589844
+      },
+      {
+        "step": 44,
+        "decision": "2016-03-08",
+        "assets": [
+          "Paper",
+          "Mines"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9903,
+          9903
+        ],
+        "loss": 0.7023991942405701,
+        "gradient_norm": 8.631021499633789
+      },
+      {
+        "step": 45,
+        "decision": "2016-06-23",
+        "assets": [
+          "Meals",
+          "Txtls"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9899,
+          9899
+        ],
+        "loss": 0.6977600455284119,
+        "gradient_norm": 4.00470495223999
+      },
+      {
+        "step": 46,
+        "decision": "2007-09-20",
+        "assets": [
+          "Food",
+          "Autos"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9898,
+          9898
+        ],
+        "loss": 0.7184607684612274,
+        "gradient_norm": 16.19500732421875
+      },
+      {
+        "step": 47,
+        "decision": "2009-02-10",
+        "assets": [
+          "ElcEq",
+          "FabPr"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9954,
+          9954
+        ],
+        "loss": 0.694350004196167,
+        "gradient_norm": 10.911127090454102
+      },
+      {
+        "step": 48,
+        "decision": "2002-11-20",
+        "assets": [
+          "Coal",
+          "Whlsl"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9902,
+          9902
+        ],
+        "loss": 0.6963239908218384,
+        "gradient_norm": 7.6722331047058105
+      },
+      {
+        "step": 49,
+        "decision": "2004-08-09",
+        "assets": [
+          "Txtls",
+          "Trans"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9899,
+          9899
+        ],
+        "loss": 0.7168798446655273,
+        "gradient_norm": 15.078001022338867
+      },
+      {
+        "step": 50,
+        "decision": "2005-06-15",
+        "assets": [
+          "Books",
+          "FabPr"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9899,
+          9899
+        ],
+        "loss": 0.6927135586738586,
+        "gradient_norm": 1.5215232372283936
+      },
+      {
+        "step": 51,
+        "decision": "2001-06-27",
+        "assets": [
+          "Games",
+          "Steel"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9900,
+          9900
+        ],
+        "loss": 0.7047916948795319,
+        "gradient_norm": 12.398798942565918
+      },
+      {
+        "step": 52,
+        "decision": "2015-06-05",
+        "assets": [
+          "Hlth",
+          "Games"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9900,
+          9900
+        ],
+        "loss": 0.7056596875190735,
+        "gradient_norm": 11.360284805297852
+      },
+      {
+        "step": 53,
+        "decision": "2001-05-22",
+        "assets": [
+          "Coal",
+          "Telcm"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9901,
+          9901
+        ],
+        "loss": 0.698589950799942,
+        "gradient_norm": 7.129612922668457
+      },
+      {
+        "step": 54,
+        "decision": "2006-07-19",
+        "assets": [
+          "Whlsl",
+          "Trans"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9900,
+          9900
+        ],
+        "loss": 0.7048620581626892,
+        "gradient_norm": 10.503857612609863
+      },
+      {
+        "step": 55,
+        "decision": "2005-10-21",
+        "assets": [
+          "Beer",
+          "Carry"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9898,
+          9898
+        ],
+        "loss": 0.697564423084259,
+        "gradient_norm": 2.5697453022003174
+      },
+      {
+        "step": 56,
+        "decision": "2001-03-12",
+        "assets": [
+          "Rtail",
+          "Mines"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9904,
+          9904
+        ],
+        "loss": 0.6949446797370911,
+        "gradient_norm": 1.2339693307876587
+      },
+      {
+        "step": 57,
+        "decision": "2007-04-09",
+        "assets": [
+          "Mines",
+          "Whlsl"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9900,
+          9900
+        ],
+        "loss": 0.6898190379142761,
+        "gradient_norm": 6.283241271972656
+      },
+      {
+        "step": 58,
+        "decision": "2009-08-24",
+        "assets": [
+          "Food",
+          "Coal"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9899,
+          9899
+        ],
+        "loss": 0.6795861124992371,
+        "gradient_norm": 1.5727083683013916
+      },
+      {
+        "step": 59,
+        "decision": "2012-03-15",
+        "assets": [
+          "FabPr",
+          "Rtail"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9900,
+          9900
+        ],
+        "loss": 0.7053578197956085,
+        "gradient_norm": 15.217870712280273
+      },
+      {
+        "step": 60,
+        "decision": "2014-04-03",
+        "assets": [
+          "Oil",
+          "FabPr"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9899,
+          9899
+        ],
+        "loss": 0.712219625711441,
+        "gradient_norm": 4.700027942657471
+      },
+      {
+        "step": 61,
+        "decision": "2015-11-24",
+        "assets": [
+          "Txtls",
+          "Steel"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9901,
+          9901
+        ],
+        "loss": 0.6928131580352783,
+        "gradient_norm": 12.70307731628418
+      },
+      {
+        "step": 62,
+        "decision": "2000-07-14",
+        "assets": [
+          "Hlth",
+          "Coal"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9904,
+          9904
+        ],
+        "loss": 0.6994349956512451,
+        "gradient_norm": 10.439323425292969
+      },
+      {
+        "step": 63,
+        "decision": "2016-06-16",
+        "assets": [
+          "Food",
+          "FabPr"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9900,
+          9900
+        ],
+        "loss": 0.6967479586601257,
+        "gradient_norm": 7.351938247680664
+      },
+      {
+        "step": 64,
+        "decision": "2014-11-26",
+        "assets": [
+          "Servs",
+          "Smoke"
+        ],
+        "stage": "joint",
+        "input_tokens": [
+          9899,
+          9899
+        ],
+        "loss": 0.7054882943630219,
+        "gradient_norm": 2.290391683578491
+      }
+    ],
+    "first_numeric_norms": null,
+    "first_numeric_gradient_l1": null,
+    "elapsed_seconds": 1957.740398333,
+    "peak_allocated_bytes": 16716787200
+  },
+  "dev": {
+    "pairs": 190,
+    "window_count": 190,
+    "limit": null,
+    "positive_accuracy": 1.0,
+    "negative_accuracy": 0.0,
+    "paired_accuracy": 0.0,
+    "paired_order_accuracy": 0.6894736842105263,
+    "elapsed_seconds": 1095.8416765709999,
+    "peak_allocated_bytes": 10581456896
+  },
+  "checkpoint_sha256": "a262bcfbcfb639e0d3ac8a9cf82ee310647cff81d29f55204948710d0d18fb15",
+  "dev_predictions_sha256": "030bb7fb12f5dcd91e221f827e95f55401b5e12d33e1b092e89a900b38e76c85"
+}
