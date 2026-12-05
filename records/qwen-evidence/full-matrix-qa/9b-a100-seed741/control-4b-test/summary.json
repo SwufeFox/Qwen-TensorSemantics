@@ -1,0 +1,144 @@
+{
+  "metrics": {
+    "true_id": 1802,
+    "false_id": 3721,
+    "tasks": {
+      "correlation": {
+        "examples": 624,
+        "groups": 78,
+        "accuracy": 0.9951923076923077,
+        "invalid": 0,
+        "ordered_route_accuracy": 1.0,
+        "set_route_accuracy": 1.0,
+        "route_accuracy": 1.0,
+        "pairs": {
+          "option": {
+            "correct": 309,
+            "eligible": 312,
+            "accuracy": 0.9903846153846154,
+            "missing": 0,
+            "duplicate": 0,
+            "non_opposite": 0
+          },
+          "inverse": {
+            "correct": 309,
+            "eligible": 312,
+            "accuracy": 0.9903846153846154,
+            "missing": 0,
+            "duplicate": 0,
+            "non_opposite": 0
+          },
+          "swapped": {
+            "correct": 309,
+            "eligible": 312,
+            "accuracy": 0.9903846153846154,
+            "missing": 0,
+            "duplicate": 0,
+            "non_opposite": 0
+          }
+        },
+        "all_eight": {
+          "correct": 76,
+          "eligible": 78,
+          "accuracy": 0.9743589743589743,
+          "missing": 0,
+          "duplicate": 0,
+          "non_opposite": 0
+        },
+        "blank_accuracy": 0.5,
+        "blank_swapped": {
+          "correct": 0,
+          "eligible": 312,
+          "accuracy": 0.0,
+          "missing": 0,
+          "duplicate": 0,
+          "non_opposite": 0
+        },
+        "permutation_stability": {
+          "correct": 624,
+          "eligible": 624,
+          "accuracy": 1.0
+        }
+      },
+      "trend": {
+        "examples": 624,
+        "groups": 78,
+        "accuracy": 0.9567307692307693,
+        "invalid": 0,
+        "ordered_route_accuracy": 1.0,
+        "set_route_accuracy": 1.0,
+        "route_accuracy": 1.0,
+        "pairs": {
+          "option": {
+            "correct": 285,
+            "eligible": 312,
+            "accuracy": 0.9134615384615384,
+            "missing": 0,
+            "duplicate": 0,
+            "non_opposite": 0
+          },
+          "inverse": {
+            "correct": 295,
+            "eligible": 312,
+            "accuracy": 0.9455128205128205,
+            "missing": 0,
+            "duplicate": 0,
+            "non_opposite": 0
+          },
+          "swapped": {
+            "correct": 285,
+            "eligible": 312,
+            "accuracy": 0.9134615384615384,
+            "missing": 0,
+            "duplicate": 0,
+            "non_opposite": 0
+          }
+        },
+        "all_eight": {
+          "correct": 68,
+          "eligible": 78,
+          "accuracy": 0.8717948717948718,
+          "missing": 0,
+          "duplicate": 0,
+          "non_opposite": 0
+        },
+        "blank_accuracy": 0.5,
+        "blank_swapped": {
+          "correct": 0,
+          "eligible": 312,
+          "accuracy": 0.0,
+          "missing": 0,
+          "duplicate": 0,
+          "non_opposite": 0
+        },
+        "permutation_stability": {
+          "correct": 624,
+          "eligible": 624,
+          "accuracy": 1.0
+        }
+      }
+    }
+  },
+  "data": {
+    "source_first": "2025-01-02",
+    "source_last": "2025-12-31",
+    "first_window_end": "2025-03-31",
+    "last_window_end": "2025-12-31",
+    "window_ends": 39,
+    "columns": 30,
+    "groups": 156,
+    "questions": 1248
+  },
+  "split": "test",
+  "draws": 2,
+  "eval_batch": 64,
+  "attention": {
+    "linear_layers": 24,
+    "delta_kernels": [
+      "fla.ops.gated_delta_rule.chunk.chunk_gated_delta_rule"
+    ]
+  },
+  "selected_step": 160,
+  "model_sha256": "71af6df35fd07c773a9e7ca4e33560d1e9da7821e992b28ce4b4420834995cd3",
+  "predictions_sha256": "35801db8cac9e80d35892a5671ad32c6c546572fe881ce1e6d8540f6d9afaa2d"
+}

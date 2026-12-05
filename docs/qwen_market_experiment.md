@@ -205,3 +205,32 @@ python -m scripts.qwen_axis_train answer --checkpoint records/qwen-evidence/full
 训练计时取两个训练进程相同代码段的单调时钟，包含校准与保存。融合版完整训练命令用时 147.1 秒。时间外评估计入加载、生成面板、推理及落盘，原版用控制器的开发决策和时间外汇总文件时间戳计时。复评逐条比对原词表 token、置空对照、轴重排对照和字段选择，1,248 题均一致。`true` 减 `false` 的 logit 差最大变化为 2.75。首次使用融合核时，首个 64 题推理和首个 16 题带反向批次分别用时 84 秒、196 秒，包含即时编译。 [整轮配对与冻结模型复评](../records/qwen-evidence/full-matrix-qa/a100-seed741/accelerated/result.json)
 
 在另一组固定 256 道校准题上，批量 64、128、256 分别达到 195、198、199 题/秒。按实测采用 64。加速复训沿用同一起点、种子、样本顺序和选点规则。复训练出的独立检查点也通过开发门槛，相关八题全对为 189/190，趋势为 166/190。上文时间外主表使用原先冻结的第 224 步检查点。 [批量实测](../records/qwen-evidence/full-matrix-qa/a100-seed741/accelerated/batch.json) · [复训开发集](../records/qwen-evidence/full-matrix-qa/a100-seed741/accelerated/replica-dev/summary.json)
+
+## 9B 同题规模对照
+
+9B 使用固定版本 `c202236235762e1c871ad0ccb60c8ee5ba337b9a` 的 Qwen3.5-9B。实际加载的文本基座有 8,953,803,264 个参数，隐藏宽度为 4,096。输出头与输入嵌入分别加载，已将 `true` 和 `false` 输出行中的 256 个 BF16 权重与官方分片逐值核对。完整矩阵检查点保存字段选择器、数值编码器、连接层和 LoRA，共 5,720,069 个参数。 [官方固定版本](https://huggingface.co/Qwen/Qwen3.5-9B/tree/c202236235762e1c871ad0ccb60c8ee5ba337b9a) · [9B 适配器](../records/qwen-evidence/full-matrix-qa/9b-a100-seed741/model.pt) · [加载与原词表实测](../records/qwen-evidence/full-matrix-qa/9b-a100-seed741/serving.json)
+
+两种规模使用相同的数值读入器起点、行业数据、留出字段、时间分区和种子 741。9B 先做 256 步两列原词表适配，2015–2016 校准期选中第 224 步。随后做 192 步字段选择训练和 256 步完整矩阵联合训练，校准选中第 192 步。完整矩阵的 256 个训练批次与已发布 4B 的场景及顺序全部一致。通过原开发门槛后才给 9B 评分 2025 年的固定面板。比较程序按题目身份联结预测，核对可见列名、题干、目标字段、答案与全部八种干预组合。 [训练设计](../records/qwen-evidence/full-matrix-qa/9b-a100-seed741/design.json) · [逐题配对程序](../scripts/compare_qwen_axis.py)
+
+| 组内八题均答对 | 已发布 4B | 融合内核复训 4B | 融合内核 9B |
+| --- | ---: | ---: | ---: |
+| 开发集，相关方向 | 184/190 | 189/190 | 183/190 |
+| 开发集，首尾趋势 | 180/190 | 166/190 | 181/190 |
+| 2025 年，相关方向 | 74/78 | 76/78 | 67/78 |
+| 2025 年，首尾趋势 | 75/78 | 68/78 | 75/78 |
+
+2025 年共 39 个窗口终点、1,248 道题。9B 的有序字段全部选对。反转列顺序并同步反转列名后，字段与答案全部复现。置空数值后，两项任务的列名交换对均为 0/312 对全对。与已发布的 4B 相比，相关任务有 66 组两者均对，8 组仅 4B 对，1 组仅 9B 对，3 组两者均未全对。趋势任务中两个模型全对的 75 组完全重合。 [已发布 4B 的配对明细](../records/qwen-evidence/full-matrix-qa/9b-a100-seed741/comparison-published-test.json) · [融合复训 4B 的配对明细](../records/qwen-evidence/full-matrix-qa/9b-a100-seed741/comparison-accelerated-test.json)
+
+按目标相关强度事后分组，绝对相关系数在 0.30–0.60 的 32 组中，已发布 4B 和 9B 分别全对 30、26 组。在 0.60–0.90 的 46 组中分别全对 44、41 组。恢复原始市场收益及原始行业名称，9B 对相关、趋势的正反两问分别有 145/156 和 153/156 对均答对。 [强度分组](../records/qwen-evidence/full-matrix-qa/9b-a100-seed741/correlation-bands.json) · [独立标签复核](../records/qwen-evidence/full-matrix-qa/9b-a100-seed741/audit/audit.json)
+
+在同一张 A100-SXM4-40GB 上，9B 的两列适配、完整矩阵训练与各自校准分别耗时 127.6 秒和 134.3 秒。完整矩阵训练进程的 PyTorch 峰值分配为 17.81 GiB，峰值保留为 20.06 GiB。使用相同的 64 道校准题、融合内核和批量 64，预热后三次测量的中位吞吐为 4B 192.0 题/秒、9B 129.9 题/秒。 [实测汇总](../records/qwen-evidence/full-matrix-qa/9b-a100-seed741/results.json) · [9B 吞吐原始记录](../records/qwen-evidence/full-matrix-qa/9b-a100-seed741/benchmark.json)
+
+推理入口从检查点读取基座名称与固定 revision。已有本地基座时可指定 `--source`。下列命令加载已训练的 9B，并从完整矩阵和问题中选择字段。
+
+```bash
+python -m scripts.qwen_axis_train answer \
+  --checkpoint records/qwen-evidence/full-matrix-qa/9b-a100-seed741/model.pt \
+  --input records/qwen-evidence/full-matrix-qa/9b-a100-seed741/visible-correlation.json
+```
+
+复训先在 `scripts.qwen_sense_train fit` 指定 `--base Qwen/Qwen3.5-9B`，以归档的 `native/reader.pt` 初始化。随后在 `scripts.qwen_axis_train fit` 用 `--initial` 指定第一阶段产出的 `model.pt`。两个入口均通过 `--industry-zip` 接收数据，通过 `--out` 指定输出目录。 [共同读入器起点](../records/qwen-evidence/full-matrix-qa/9b-a100-seed741/native/reader.pt) · [第一阶段 9B 检查点](../records/qwen-evidence/full-matrix-qa/9b-a100-seed741/native/model.pt)

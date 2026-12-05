@@ -17,7 +17,7 @@ from scripts.qwen_market_preflight import TRAIN_START, TRAIN_END, digest, read_i
 from scripts.qwen_market_ranker import MARKET_LAYERS
 from scripts.qwen_sense_data import HOLDOUT_ASSETS, TASKS, make_panels, make_training, question_for, route_channels
 from scripts.qwen_sense_eval import evaluate
-from tensor_semantics.qwen import MODEL_ID, REVISION, load_qwen
+from tensor_semantics.qwen import MODEL_ID, REVISIONS, checkpoint_base, load_qwen, model_runtime, model_source
 from tensor_semantics.tensor_qa import TensorQwen, TensorReader
 
 FIT_END = date(2014, 12, 31)
@@ -168,20 +168,21 @@ def pretrain(args):
                "reader_sha256": digest(args.out / "reader.pt")})
 
 
-def build_model(source, device):
+def build_model(source, device, base=MODEL_ID):
     from transformers import AutoTokenizer
 
-    source = str(source) if source else MODEL_ID
-    tokenizer = AutoTokenizer.from_pretrained(source, revision=REVISION, use_fast=True)
-    lm = load_qwen(source, REVISION, device, MARKET_LAYERS, False, attention_lora=True)
+    source = model_source(source, base)
+    revision = REVISIONS[base]
+    tokenizer = AutoTokenizer.from_pretrained(source, revision=revision, use_fast=True)
+    lm = load_qwen(source, revision, device, MARKET_LAYERS, False, attention_lora=True)
     return TensorQwen(lm, tokenizer), tokenizer
 
 
 def checkpoint_model(source, device, checkpoint):
     state = torch.load(checkpoint, weights_only=True, map_location="cpu")
-    if state["config"]["revision"] != REVISION:
-        raise ValueError("unexpected Qwen revision")
-    model, tokenizer = build_model(source, device)
+    if state.get("format") != 1:
+        raise ValueError("expected a native tensor QA checkpoint")
+    model, tokenizer = build_model(source, device, checkpoint_base(state["config"]))
     restore(learnable(model), state["weights"])
     if [model.false_id, model.true_id] != state["answer_ids"]:
         raise ValueError("checkpoint answer vocabulary differs from tokenizer")
@@ -221,7 +222,8 @@ def fit(args):
     samples, cal = load_fit_data(args.industry_zip, args.seed, args.draws)
     values, targets = numeric_tensors(samples, device)
     sampler = BalancedWindows(samples, args.seed)
-    model, _ = build_model(args.source, device)
+    base = getattr(args, "base", MODEL_ID)
+    model, _ = build_model(args.source, device, base)
     init = torch.load(args.reader, weights_only=True, map_location="cpu")
     if init["source"] != SOURCE_DIGEST or init["fit_end"] != FIT_END.isoformat():
         raise ValueError("reader source or training split mismatch")
@@ -231,7 +233,7 @@ def fit(args):
               (list(model.reader.parameters()), args.reader_lr)]
     parameters = learnable(model)
     opt = torch.optim.AdamW([{"params": ps, "lr": lr} for ps, lr in groups], weight_decay=0.01)
-    config = {"base": MODEL_ID, "revision": REVISION, "source": SOURCE_DIGEST, "seed": args.seed,
+    config = {"base": base, "revision": REVISIONS[base], "source": SOURCE_DIGEST, "seed": args.seed,
               "steps": args.steps, "align_steps": args.align_steps, "batch_windows": args.batch_windows,
               "draws": args.draws, "tasks": list(TASKS), "holdout_assets": list(HOLDOUT_ASSETS),
               "fit_end": FIT_END.isoformat(), "calibration_end": TRAIN_END.isoformat(),
@@ -299,7 +301,8 @@ def fit(args):
                                            "rng": sampler.rng.getstate(), "best": best})
         print("CALIBRATION", step, json.dumps(value), flush=True)
     write_json(args.out / "training.json", {"config": config, "training_tensors": len(samples), "history": history,
-               "runtime": {"device": str(device), "gpu": torch.cuda.get_device_name(device) if device.type == "cuda" else None,
+               "runtime": {**model_runtime(base, device), "device": str(device),
+                           "gpu": torch.cuda.get_device_name(device) if device.type == "cuda" else None,
                            "torch": str(torch.__version__), "seconds_this_invocation": perf_counter() - began},
                "model_sha256": digest(args.out / "model.pt")})
 
@@ -363,6 +366,7 @@ def main():
         if name in ("evaluate", "answer"):
             p.add_argument("--checkpoint", type=Path, required=True)
     stages["reader"].add_argument("--lr", type=float, default=0.002)
+    stages["fit"].add_argument("--base", choices=tuple(REVISIONS), default=MODEL_ID)
     stages["fit"].add_argument("--reader", type=Path, required=True)
     stages["fit"].add_argument("--align-steps", type=int, default=32)
     stages["fit"].add_argument("--connector-lr", type=float, default=0.001)

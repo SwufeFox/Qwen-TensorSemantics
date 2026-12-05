@@ -20,7 +20,7 @@ from scripts.qwen_sense_train import (FIT_END, SOURCE_DIGEST, build_model, check
                                      lr_factor, positive, protected_rows, restore, save_weights,
                                      weights_cpu, write_json)
 from tensor_semantics.axis_qa import AxisTensorQwen
-from tensor_semantics.qwen import MODEL_ID, REVISION
+from tensor_semantics.qwen import REVISIONS, checkpoint_base, model_runtime
 
 SPLITS = {'train': (TRAIN_START, FIT_END), 'calibration': (date(2015, 1, 1), TRAIN_END),
           'dev': (date(2017, 1, 1), date(2020, 12, 31)), 'test': (date(2025, 1, 1), date(2025, 12, 31))}
@@ -109,9 +109,9 @@ def answer_loss(logits, labels, true_id, false_id):
 
 def load_axis(source, checkpoint, device):
     state = torch.load(checkpoint, weights_only=True, map_location='cpu')
-    if state['format'] != 'qwen-axis-1' or state['config']['revision'] != REVISION:
-        raise ValueError('expected a native axis checkpoint for the pinned Qwen revision')
-    qa, tokenizer = build_model(source, device)
+    if state['format'] != 'qwen-axis-1':
+        raise ValueError('expected a native axis checkpoint')
+    qa, tokenizer = build_model(source, device, checkpoint_base(state['config']))
     model = AxisTensorQwen(qa)
     restore(learnable(model), state['weights'])
     if [model.false_id, model.true_id] != state['answer_ids']:
@@ -141,7 +141,8 @@ def fit(args):
         raise ValueError('starting checkpoint uses a different fitting source or period')
     model = AxisTensorQwen(qa)
     parameters = learnable(model)
-    config = {'base': MODEL_ID, 'revision': REVISION, 'source': SOURCE_DIGEST, 'parent_sha256': digest(args.initial),
+    base = checkpoint_base(parent['config'])
+    config = {'base': base, 'revision': REVISIONS[base], 'source': SOURCE_DIGEST, 'parent_sha256': digest(args.initial),
               'seed': args.seed, 'steps': args.steps, 'router_steps': args.router_steps, 'draws': args.draws,
               'router_batch': args.router_batch, 'groups_per_task': args.groups_per_task,
               'calibration_groups_per_task': args.calibration_groups, 'check_every': args.check_every,
@@ -223,6 +224,7 @@ def fit(args):
     write_json(args.out / 'training.json', {'config': config, 'history': history, 'router_history': router_history,
                'gpu': torch.cuda.get_device_name(device) if device.type == 'cuda' else None,
                'attention': attention_runtime(model),
+               'runtime': model_runtime(base, device),
                'seconds_this_invocation': perf_counter() - began, 'model_sha256': digest(args.out / 'model.pt'),
                'parameters': {name: sum(p.numel() for p in layer.parameters() if p.requires_grad) for name, layer in
                               [('router', model.router), ('reader', qa.reader), ('connector', qa.connector), ('lm', qa.lm)]}})
@@ -238,6 +240,7 @@ def evaluate(args):
     report = score_axis(model, groups, device=device, batch_size=batch_size, output_path=audit)
     write_json(args.out / 'summary.json', {'metrics': report, 'data': meta, 'split': args.split, 'draws': args.draws,
                'eval_batch': batch_size, 'attention': attention_runtime(model),
+               'runtime': model_runtime(checkpoint_base(state['config']), device),
                'selected_step': state['step'], 'model_sha256': digest(args.checkpoint), 'predictions_sha256': digest(audit)})
     print('SCORED', args.split, json.dumps({task: m['all_eight'] for task, m in report['tasks'].items()}), flush=True)
 

@@ -1,0 +1,424 @@
+{
+  "model_sha256": "b9518db165491a203a952470c7845dea07c87edb630301dbf3bc338b018cd524",
+  "base": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "source_resolution": "Checkpoint metadata with pinned snapshots through the offline HF cache",
+  "geometry": {
+    "hidden_width": 4096,
+    "vocabulary_size": 248320,
+    "text_backbone_parameters": 8953803264,
+    "lora_parameters": 5111808,
+    "untied_head": true,
+    "original_lm_head_bf16_values_verified": 256,
+    "answer_ids": {
+      "true": 1802,
+      "false": 3721
+    },
+    "layers": 32,
+    "linear_layers": 24,
+    "delta_kernels": [
+      "fla.ops.gated_delta_rule.chunk.chunk_gated_delta_rule"
+    ]
+  },
+  "split": "test",
+  "cli": {
+    "axis": {
+      "selected_indices": [
+        9,
+        16
+      ],
+      "selected_names": [
+        "Util",
+        "Trans"
+      ],
+      "token_id": 3721,
+      "token": "false",
+      "true_minus_false_logit": -11.125
+    },
+    "native": {
+      "token": "false",
+      "token_id": 3721,
+      "true_minus_false_logit": -9.375
+    }
+  },
+  "examples": [
+    {
+      "group": "test:2025-03-31:0:correlation",
+      "day": "2025-03-31",
+      "task": "correlation",
+      "option": 0,
+      "inverse": false,
+      "swapped": false,
+      "gold": false,
+      "fields": [
+        "Util",
+        "Trans"
+      ],
+      "question": "Using only jointly observed returns for Util and Trans, is their rank correlation positive? Ignore Oil for this comparison.",
+      "selected_indices": [
+        9,
+        16
+      ],
+      "selected_names": [
+        "Util",
+        "Trans"
+      ],
+      "token_id": 3721,
+      "token": "false",
+      "true_minus_false_logit": -11.125
+    },
+    {
+      "group": "test:2025-03-31:0:correlation",
+      "day": "2025-03-31",
+      "task": "correlation",
+      "option": 0,
+      "inverse": false,
+      "swapped": true,
+      "gold": true,
+      "fields": [
+        "Util",
+        "Trans"
+      ],
+      "question": "Using only jointly observed returns for Util and Trans, is their rank correlation positive? Ignore Oil for this comparison.",
+      "selected_indices": [
+        9,
+        17
+      ],
+      "selected_names": [
+        "Util",
+        "Trans"
+      ],
+      "token_id": 1802,
+      "token": "true",
+      "true_minus_false_logit": 18.0
+    },
+    {
+      "group": "test:2025-03-31:0:correlation",
+      "day": "2025-03-31",
+      "task": "correlation",
+      "option": 0,
+      "inverse": true,
+      "swapped": false,
+      "gold": true,
+      "fields": [
+        "Util",
+        "Trans"
+      ],
+      "question": "Using only jointly observed returns for Util and Trans, is their rank correlation non-positive? Ignore Oil for this comparison.",
+      "selected_indices": [
+        9,
+        16
+      ],
+      "selected_names": [
+        "Util",
+        "Trans"
+      ],
+      "token_id": 1802,
+      "token": "true",
+      "true_minus_false_logit": 12.75
+    },
+    {
+      "group": "test:2025-03-31:0:correlation",
+      "day": "2025-03-31",
+      "task": "correlation",
+      "option": 0,
+      "inverse": true,
+      "swapped": true,
+      "gold": false,
+      "fields": [
+        "Util",
+        "Trans"
+      ],
+      "question": "Using only jointly observed returns for Util and Trans, is their rank correlation non-positive? Ignore Oil for this comparison.",
+      "selected_indices": [
+        9,
+        17
+      ],
+      "selected_names": [
+        "Util",
+        "Trans"
+      ],
+      "token_id": 3721,
+      "token": "false",
+      "true_minus_false_logit": -18.25
+    },
+    {
+      "group": "test:2025-03-31:0:correlation",
+      "day": "2025-03-31",
+      "task": "correlation",
+      "option": 1,
+      "inverse": false,
+      "swapped": false,
+      "gold": true,
+      "fields": [
+        "Util",
+        "Oil"
+      ],
+      "question": "Using only jointly observed returns for Util and Oil, is their rank correlation positive? Ignore Trans for this comparison.",
+      "selected_indices": [
+        9,
+        17
+      ],
+      "selected_names": [
+        "Util",
+        "Oil"
+      ],
+      "token_id": 1802,
+      "token": "true",
+      "true_minus_false_logit": 18.875
+    },
+    {
+      "group": "test:2025-03-31:0:correlation",
+      "day": "2025-03-31",
+      "task": "correlation",
+      "option": 1,
+      "inverse": false,
+      "swapped": true,
+      "gold": false,
+      "fields": [
+        "Util",
+        "Oil"
+      ],
+      "question": "Using only jointly observed returns for Util and Oil, is their rank correlation positive? Ignore Trans for this comparison.",
+      "selected_indices": [
+        9,
+        16
+      ],
+      "selected_names": [
+        "Util",
+        "Oil"
+      ],
+      "token_id": 3721,
+      "token": "false",
+      "true_minus_false_logit": -11.375
+    },
+    {
+      "group": "test:2025-03-31:0:correlation",
+      "day": "2025-03-31",
+      "task": "correlation",
+      "option": 1,
+      "inverse": true,
+      "swapped": false,
+      "gold": false,
+      "fields": [
+        "Util",
+        "Oil"
+      ],
+      "question": "Using only jointly observed returns for Util and Oil, is their rank correlation non-positive? Ignore Trans for this comparison.",
+      "selected_indices": [
+        9,
+        17
+      ],
+      "selected_names": [
+        "Util",
+        "Oil"
+      ],
+      "token_id": 3721,
+      "token": "false",
+      "true_minus_false_logit": -18.875
+    },
+    {
+      "group": "test:2025-03-31:0:correlation",
+      "day": "2025-03-31",
+      "task": "correlation",
+      "option": 1,
+      "inverse": true,
+      "swapped": true,
+      "gold": true,
+      "fields": [
+        "Util",
+        "Oil"
+      ],
+      "question": "Using only jointly observed returns for Util and Oil, is their rank correlation non-positive? Ignore Trans for this comparison.",
+      "selected_indices": [
+        9,
+        16
+      ],
+      "selected_names": [
+        "Util",
+        "Oil"
+      ],
+      "token_id": 1802,
+      "token": "true",
+      "true_minus_false_logit": 12.75
+    },
+    {
+      "group": "test:2025-03-31:0:trend",
+      "day": "2025-03-31",
+      "task": "trend",
+      "option": 0,
+      "inverse": false,
+      "swapped": false,
+      "gold": true,
+      "fields": [
+        "Books"
+      ],
+      "question": "Is the mean reported return of Books in the last ten sessions greater than its mean in the first ten? The comparison excludes Util and FabPr.",
+      "selected_indices": [
+        11
+      ],
+      "selected_names": [
+        "Books"
+      ],
+      "token_id": 1802,
+      "token": "true",
+      "true_minus_false_logit": 14.625
+    },
+    {
+      "group": "test:2025-03-31:0:trend",
+      "day": "2025-03-31",
+      "task": "trend",
+      "option": 0,
+      "inverse": false,
+      "swapped": true,
+      "gold": false,
+      "fields": [
+        "Books"
+      ],
+      "question": "Is the mean reported return of Books in the last ten sessions greater than its mean in the first ten? The comparison excludes Util and FabPr.",
+      "selected_indices": [
+        9
+      ],
+      "selected_names": [
+        "Books"
+      ],
+      "token_id": 3721,
+      "token": "false",
+      "true_minus_false_logit": -10.5
+    },
+    {
+      "group": "test:2025-03-31:0:trend",
+      "day": "2025-03-31",
+      "task": "trend",
+      "option": 0,
+      "inverse": true,
+      "swapped": false,
+      "gold": false,
+      "fields": [
+        "Books"
+      ],
+      "question": "Is the mean reported return of Books in the last ten sessions less than or equal to its mean in the first ten? The comparison excludes Util and FabPr.",
+      "selected_indices": [
+        11
+      ],
+      "selected_names": [
+        "Books"
+      ],
+      "token_id": 3721,
+      "token": "false",
+      "true_minus_false_logit": -10.125
+    },
+    {
+      "group": "test:2025-03-31:0:trend",
+      "day": "2025-03-31",
+      "task": "trend",
+      "option": 0,
+      "inverse": true,
+      "swapped": true,
+      "gold": true,
+      "fields": [
+        "Books"
+      ],
+      "question": "Is the mean reported return of Books in the last ten sessions less than or equal to its mean in the first ten? The comparison excludes Util and FabPr.",
+      "selected_indices": [
+        9
+      ],
+      "selected_names": [
+        "Books"
+      ],
+      "token_id": 1802,
+      "token": "true",
+      "true_minus_false_logit": 13.375
+    },
+    {
+      "group": "test:2025-03-31:0:trend",
+      "day": "2025-03-31",
+      "task": "trend",
+      "option": 1,
+      "inverse": false,
+      "swapped": false,
+      "gold": false,
+      "fields": [
+        "Util"
+      ],
+      "question": "Is the mean reported return of Util in the last ten sessions greater than its mean in the first ten? The comparison excludes Books and FabPr.",
+      "selected_indices": [
+        9
+      ],
+      "selected_names": [
+        "Util"
+      ],
+      "token_id": 3721,
+      "token": "false",
+      "true_minus_false_logit": -11.25
+    },
+    {
+      "group": "test:2025-03-31:0:trend",
+      "day": "2025-03-31",
+      "task": "trend",
+      "option": 1,
+      "inverse": false,
+      "swapped": true,
+      "gold": true,
+      "fields": [
+        "Util"
+      ],
+      "question": "Is the mean reported return of Util in the last ten sessions greater than its mean in the first ten? The comparison excludes Books and FabPr.",
+      "selected_indices": [
+        11
+      ],
+      "selected_names": [
+        "Util"
+      ],
+      "token_id": 1802,
+      "token": "true",
+      "true_minus_false_logit": 15.25
+    },
+    {
+      "group": "test:2025-03-31:0:trend",
+      "day": "2025-03-31",
+      "task": "trend",
+      "option": 1,
+      "inverse": true,
+      "swapped": false,
+      "gold": true,
+      "fields": [
+        "Util"
+      ],
+      "question": "Is the mean reported return of Util in the last ten sessions less than or equal to its mean in the first ten? The comparison excludes Books and FabPr.",
+      "selected_indices": [
+        9
+      ],
+      "selected_names": [
+        "Util"
+      ],
+      "token_id": 1802,
+      "token": "true",
+      "true_minus_false_logit": 12.625
+    },
+    {
+      "group": "test:2025-03-31:0:trend",
+      "day": "2025-03-31",
+      "task": "trend",
+      "option": 1,
+      "inverse": true,
+      "swapped": true,
+      "gold": false,
+      "fields": [
+        "Util"
+      ],
+      "question": "Is the mean reported return of Util in the last ten sessions less than or equal to its mean in the first ten? The comparison excludes Books and FabPr.",
+      "selected_indices": [
+        11
+      ],
+      "selected_names": [
+        "Util"
+      ],
+      "token_id": 3721,
+      "token": "false",
+      "true_minus_false_logit": -11.0
+    }
+  ],
+  "correct": 16,
+  "ordered_routes_correct": 16
+}

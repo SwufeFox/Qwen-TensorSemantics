@@ -1,10 +1,15 @@
 """Load the text-only Qwen3.5 backbone and its shared LoRA adaptation."""
+import json
 import re
+from pathlib import Path
 
 import torch
 
 MODEL_ID = "Qwen/Qwen3.5-4B"
 REVISION = "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
+MODEL_9B = "Qwen/Qwen3.5-9B"
+REVISIONS = {MODEL_ID: REVISION, MODEL_9B: "c202236235762e1c871ad0ccb60c8ee5ba337b9a"}
+HIDDEN_SIZES = {MODEL_ID: 2560, MODEL_9B: 4096}
 LORA_RANK = 16
 LORA_ALPHA = 32
 LORA_PROJECTIONS = ("gate_proj", "up_proj", "down_proj")
@@ -12,6 +17,34 @@ ATTENTION_PROJECTIONS = {
     "full_attention": ("self_attn", ("q_proj", "k_proj", "v_proj", "o_proj")),
     "linear_attention": ("linear_attn", ("in_proj_qkv", "in_proj_z", "in_proj_b", "in_proj_a", "out_proj")),
 }
+
+
+def checkpoint_base(config):
+    base = config.get("base")
+    if base not in REVISIONS or config.get("revision") != REVISIONS[base]:
+        raise ValueError(f"unsupported Qwen base/revision pair: {base}, {config.get('revision')}")
+    return base
+
+
+def model_source(source, base):
+    if base not in REVISIONS:
+        raise ValueError(f"unsupported Qwen base: {base}")
+    if source is None or str(source) == base:
+        return base
+    path = Path(source)
+    if not path.is_dir():
+        raise ValueError(f"expected a local Qwen snapshot directory: {path}")
+    config = json.loads((path / "config.json").read_text(encoding="utf-8"))
+    text = config.get("text_config", config)
+    if text.get("hidden_size") != HIDDEN_SIZES[base] or text.get("num_hidden_layers") != 32:
+        raise ValueError(f"snapshot {path} does not match {base} text dimensions")
+    return str(path.resolve())
+
+
+def model_runtime(base, device):
+    return {"base": base, "hidden_size": HIDDEN_SIZES[base],
+            "peak_cuda_allocated_bytes": torch.cuda.max_memory_allocated(device) if device.type == "cuda" else None,
+            "peak_cuda_reserved_bytes": torch.cuda.max_memory_reserved(device) if device.type == "cuda" else None}
 
 
 def _budgeted_ranks(costs, budget):
@@ -104,6 +137,8 @@ def load_qwen(source, revision, device, layers, nf4, *, attention_lora=False):
             raise ValueError("Qwen requires native bfloat16 or NF4 with float32 computation")
         dtype = torch.bfloat16
     config = Qwen3_5TextConfig.from_pretrained(source, revision=revision)
+    if revision == REVISIONS[MODEL_9B]:
+        config.tie_word_embeddings = False  # The 9B checkpoint has a separately trained lm_head.weight.
     indices = _layer_indices(config.num_hidden_layers, layers)
     model, loading = Qwen3_5ForCausalLM.from_pretrained(
         source, revision=revision, config=config, use_safetensors=True,

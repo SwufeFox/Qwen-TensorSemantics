@@ -1,0 +1,76 @@
+{
+  "backbone": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "reference_commit": "1934c6082756b68862d5392224c452524d564798",
+  "reference_axis_sha256": "cde1fdb73e38c7cb3d5f6dced8ba6423689b108ece93e8a532f6169285673f08",
+  "reference_accelerated_sha256": "71af6df35fd07c773a9e7ca4e33560d1e9da7821e992b28ce4b4420834995cd3",
+  "seed": 741,
+  "source_sha256": "e9278f00793c8b6d59f2ef6fd813af97d02ec601bfe8a835b111c6b65c1b24c6",
+  "reader_sha256": "df4d79df71175d7de15b7b20f58267e10a701e89cae859e1356c03d8141141b2",
+  "reader_fit": "Same width-64, 800-update, 2000-2014 numeric-only reader used to initialize native 4B. Other trained parameters initialized against the pinned 9B backbone.",
+  "native_fit": {
+    "steps": 256,
+    "align_steps": 32,
+    "batch_windows": 4,
+    "draws": 6,
+    "check_every": 32,
+    "eval_batch": 64,
+    "lora_lr": 0.00015,
+    "connector_lr": 0.001,
+    "reader_lr": 0.0001
+  },
+  "axis_fit": {
+    "router_steps": 192,
+    "router_batch": 48,
+    "steps": 256,
+    "groups_per_task": 1,
+    "draws": 3,
+    "check_every": 32,
+    "calibration_groups": 16,
+    "eval_batch": 64,
+    "lora_lr": 0.00016,
+    "reader_lr": 0.0001,
+    "connector_lr": 0.00035,
+    "router_lr": 0.002
+  },
+  "native_selection": "2015-2016 only, maximize min of correlation and trend strict reversal accuracy, then mean of those and natural accuracy, earliest tie",
+  "axis_selection": "2015-2016 only, max (min of six strict pair accuracies, mean of six, mean all-eight), earliest tie",
+  "data": {
+    "fit": "2000-2014",
+    "calibration": "2015-2016",
+    "dev": "2017-2020",
+    "fixed_external_comparison": "2025; previously evaluated on 4B, evaluated on frozen 9B after development gate"
+  },
+  "dev_gate": {
+    "route": 0.9,
+    "each_strict_pair": 0.7,
+    "all_eight": 0.5,
+    "blank_swap_max": 0.02,
+    "permutation": 0.995
+  },
+  "dev_draws": 1,
+  "test_draws": 2,
+  "eval_batch": 64,
+  "layer_indices": [
+    11,
+    19,
+    23,
+    31
+  ],
+  "reference_device": "NVIDIA A100-SXM4-40GB",
+  "comparison": "Same full-matrix questions and gold, both published 4B checkpoints, ordered routing, native original-vocabulary decisions, strict all-eight and individual interventions, blank and permutation controls; no selection by 2025.",
+  "hardware": "Original BF16, FLA core 0.6.1, same physical A100, same LoRA rank and layers. Compute each backbone-specific projection in that backbone’s own width.",
+  "high_memory_fallback": "Physical evaluation batch only can be reduced on actual OOM; record any change.",
+  "tests": [
+    "tests/test_qwen_sense_train.py",
+    "tests/test_qwen_axis_train.py",
+    "tests/test_compare_qwen_axis.py",
+    "tests/test_tensor_qa.py",
+    "tests/test_axis_qa.py",
+    "tests/test_qwen_axis_eval.py",
+    "tests/test_qwen_evidence.py",
+    "tests/test_qwen_market_rank.py"
+  ],
+  "reference_axis_dir": "/content/tensor-sense-4f1571334e/tensor-axis-fd7bb54765",
+  "remote_root": "/content/tensor-sense-4f1571334e/axis-9b-7f395e4c0e"
+}

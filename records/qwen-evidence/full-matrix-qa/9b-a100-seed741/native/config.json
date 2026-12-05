@@ -1,0 +1,71 @@
+{
+  "base": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "source": "e9278f00793c8b6d59f2ef6fd813af97d02ec601bfe8a835b111c6b65c1b24c6",
+  "seed": 741,
+  "steps": 256,
+  "align_steps": 32,
+  "batch_windows": 4,
+  "draws": 6,
+  "tasks": [
+    "correlation",
+    "trend"
+  ],
+  "holdout_assets": [
+    "Oil",
+    "Chems",
+    "Fin",
+    "Util"
+  ],
+  "fit_end": "2014-12-31",
+  "calibration_end": "2016-12-31",
+  "reader_sha256": "df4d79df71175d7de15b7b20f58267e10a701e89cae859e1356c03d8141141b2",
+  "lora_layers": [
+    11,
+    19,
+    23,
+    31
+  ],
+  "lora_lr": 0.00015,
+  "connector_lr": 0.001,
+  "reader_lr": 0.0001,
+  "contrast_weight": 0.15,
+  "aux_weight": 0.1,
+  "check_every": 32,
+  "language_adapter": {
+    "targets": {
+      "model.layers.11.mlp.gate_proj": 16,
+      "model.layers.11.mlp.up_proj": 16,
+      "model.layers.11.mlp.down_proj": 16,
+      "model.layers.11.self_attn.q_proj": 16,
+      "model.layers.11.self_attn.k_proj": 16,
+      "model.layers.11.self_attn.v_proj": 16,
+      "model.layers.11.self_attn.o_proj": 16,
+      "model.layers.19.mlp.gate_proj": 16,
+      "model.layers.19.mlp.up_proj": 16,
+      "model.layers.19.mlp.down_proj": 16,
+      "model.layers.19.self_attn.q_proj": 16,
+      "model.layers.19.self_attn.k_proj": 16,
+      "model.layers.19.self_attn.v_proj": 16,
+      "model.layers.19.self_attn.o_proj": 16,
+      "model.layers.23.mlp.gate_proj": 16,
+      "model.layers.23.mlp.up_proj": 16,
+      "model.layers.23.mlp.down_proj": 16,
+      "model.layers.23.self_attn.q_proj": 16,
+      "model.layers.23.self_attn.k_proj": 16,
+      "model.layers.23.self_attn.v_proj": 16,
+      "model.layers.23.self_attn.o_proj": 16,
+      "model.layers.31.mlp.gate_proj": 16,
+      "model.layers.31.mlp.up_proj": 16,
+      "model.layers.31.mlp.down_proj": 16,
+      "model.layers.31.self_attn.q_proj": 16,
+      "model.layers.31.self_attn.k_proj": 16,
+      "model.layers.31.self_attn.v_proj": 16,
+      "model.layers.31.self_attn.o_proj": 16
+    },
+    "trainable_parameters": 5111808,
+    "ffn_budget": 3145728,
+    "alpha_over_rank": 2.0,
+    "attention_lora": true
+  }
+}

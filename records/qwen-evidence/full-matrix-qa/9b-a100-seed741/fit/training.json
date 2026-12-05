@@ -1,0 +1,2737 @@
+{
+  "config": {
+    "base": "Qwen/Qwen3.5-9B",
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "source": "e9278f00793c8b6d59f2ef6fd813af97d02ec601bfe8a835b111c6b65c1b24c6",
+    "parent_sha256": "587e39638c25fb33916ec20f87c2cc3cce58ff847e4dd6b57fad094c771234e6",
+    "seed": 741,
+    "steps": 256,
+    "router_steps": 192,
+    "draws": 3,
+    "router_batch": 48,
+    "groups_per_task": 1,
+    "calibration_groups_per_task": 16,
+    "check_every": 32,
+    "eval_batch": 64,
+    "lora_lr": 0.00016,
+    "reader_lr": 0.0001,
+    "connector_lr": 0.00035,
+    "router_lr": 0.002,
+    "pair_weight": 0.2,
+    "heldout_assets": [
+      "Oil",
+      "Chems",
+      "Fin",
+      "Util"
+    ],
+    "training_data": {
+      "source_first": "2000-01-03",
+      "source_last": "2014-12-31",
+      "first_window_end": "2000-03-28",
+      "last_window_end": "2014-12-26",
+      "window_ends": 743,
+      "columns": 26,
+      "groups": 4458,
+      "questions": 35664
+    },
+    "calibration_data": {
+      "source_first": "2015-01-02",
+      "source_last": "2016-12-30",
+      "first_window_end": "2015-03-30",
+      "last_window_end": "2016-12-23",
+      "window_ends": 89,
+      "columns": 26,
+      "groups": 178,
+      "questions": 1424
+    },
+    "lora": {
+      "targets": {
+        "model.layers.11.mlp.gate_proj": 16,
+        "model.layers.11.mlp.up_proj": 16,
+        "model.layers.11.mlp.down_proj": 16,
+        "model.layers.11.self_attn.q_proj": 16,
+        "model.layers.11.self_attn.k_proj": 16,
+        "model.layers.11.self_attn.v_proj": 16,
+        "model.layers.11.self_attn.o_proj": 16,
+        "model.layers.19.mlp.gate_proj": 16,
+        "model.layers.19.mlp.up_proj": 16,
+        "model.layers.19.mlp.down_proj": 16,
+        "model.layers.19.self_attn.q_proj": 16,
+        "model.layers.19.self_attn.k_proj": 16,
+        "model.layers.19.self_attn.v_proj": 16,
+        "model.layers.19.self_attn.o_proj": 16,
+        "model.layers.23.mlp.gate_proj": 16,
+        "model.layers.23.mlp.up_proj": 16,
+        "model.layers.23.mlp.down_proj": 16,
+        "model.layers.23.self_attn.q_proj": 16,
+        "model.layers.23.self_attn.k_proj": 16,
+        "model.layers.23.self_attn.v_proj": 16,
+        "model.layers.23.self_attn.o_proj": 16,
+        "model.layers.31.mlp.gate_proj": 16,
+        "model.layers.31.mlp.up_proj": 16,
+        "model.layers.31.mlp.down_proj": 16,
+        "model.layers.31.self_attn.q_proj": 16,
+        "model.layers.31.self_attn.k_proj": 16,
+        "model.layers.31.self_attn.v_proj": 16,
+        "model.layers.31.self_attn.o_proj": 16
+      },
+      "trainable_parameters": 5111808,
+      "ffn_budget": 3145728,
+      "alpha_over_rank": 2.0,
+      "attention_lora": true
+    }
+  },
+  "history": [
+    {
+      "step": 1,
+      "vocab_ce": 2.8102197647094727,
+      "pointer_ce": 0.00020827999105677009,
+      "pair_loss": 4.262529373168945,
+      "groups": [
+        "train:2010-03-09:0:correlation",
+        "train:2003-08-25:0:trend"
+      ]
+    },
+    {
+      "step": 2,
+      "vocab_ce": 3.843806266784668,
+      "pointer_ce": 0.00013895306619815528,
+      "pair_loss": 2.742326498031616,
+      "groups": [
+        "train:2011-02-03:2:correlation",
+        "train:2007-09-06:2:trend"
+      ]
+    },
+    {
+      "step": 3,
+      "vocab_ce": 3.236081600189209,
+      "pointer_ce": 0.0001320554147241637,
+      "pair_loss": 2.677243947982788,
+      "groups": [
+        "train:2009-06-05:0:correlation",
+        "train:2013-07-02:1:trend"
+      ]
+    },
+    {
+      "step": 4,
+      "vocab_ce": 2.618133544921875,
+      "pointer_ce": 0.0001070138969225809,
+      "pair_loss": 2.2018492221832275,
+      "groups": [
+        "train:2002-03-14:1:correlation",
+        "train:2011-10-20:2:trend"
+      ]
+    },
+    {
+      "step": 5,
+      "vocab_ce": 1.4293460845947266,
+      "pointer_ce": 0.00031314906664192677,
+      "pair_loss": 1.1723322868347168,
+      "groups": [
+        "train:2004-04-28:1:correlation",
+        "train:2002-08-06:2:trend"
+      ]
+    },
+    {
+      "step": 6,
+      "vocab_ce": 2.125744104385376,
+      "pointer_ce": 0.00021766425925306976,
+      "pair_loss": 3.169736623764038,
+      "groups": [
+        "train:2004-10-05:0:correlation",
+        "train:2010-12-07:0:trend"
+      ]
+    },
+    {
+      "step": 7,
+      "vocab_ce": 0.878961980342865,
+      "pointer_ce": 0.0001220157282659784,
+      "pair_loss": 1.1134132146835327,
+      "groups": [
+        "train:2012-07-24:0:correlation",
+        "train:2006-06-27:2:trend"
+      ]
+    },
+    {
+      "step": 8,
+      "vocab_ce": 1.6058223247528076,
+      "pointer_ce": 0.00011539874685695395,
+      "pair_loss": 2.1033132076263428,
+      "groups": [
+        "train:2010-11-01:2:correlation",
+        "train:2000-06-29:1:trend"
+      ]
+    },
+    {
+      "step": 9,
+      "vocab_ce": 1.3213917016983032,
+      "pointer_ce": 9.792423225007951e-05,
+      "pair_loss": 1.107391595840454,
+      "groups": [
+        "train:2011-03-18:1:correlation",
+        "train:2013-11-29:2:trend"
+      ]
+    },
+    {
+      "step": 10,
+      "vocab_ce": 1.2086181640625,
+      "pointer_ce": 0.00011414327309466898,
+      "pair_loss": 1.1515905857086182,
+      "groups": [
+        "train:2005-09-16:1:correlation",
+        "train:2004-12-22:1:trend"
+      ]
+    },
+    {
+      "step": 11,
+      "vocab_ce": 0.9713907241821289,
+      "pointer_ce": 0.00013332467642612755,
+      "pair_loss": 0.8814298510551453,
+      "groups": [
+        "train:2008-03-20:0:correlation",
+        "train:2014-07-08:0:trend"
+      ]
+    },
+    {
+      "step": 12,
+      "vocab_ce": 0.8378292322158813,
+      "pointer_ce": 8.590034121880308e-05,
+      "pair_loss": 1.24570894241333,
+      "groups": [
+        "train:2012-11-16:1:correlation",
+        "train:2003-03-12:0:trend"
+      ]
+    },
+    {
+      "step": 13,
+      "vocab_ce": 0.7633671164512634,
+      "pointer_ce": 0.00011586848995648324,
+      "pair_loss": 1.0694807767868042,
+      "groups": [
+        "train:2013-06-11:0:correlation",
+        "train:2011-02-10:0:trend"
+      ]
+    },
+    {
+      "step": 14,
+      "vocab_ce": 0.8788278102874756,
+      "pointer_ce": 0.00011200398876098916,
+      "pair_loss": 1.1560280323028564,
+      "groups": [
+        "train:2009-10-13:2:correlation",
+        "train:2008-05-16:2:trend"
+      ]
+    },
+    {
+      "step": 15,
+      "vocab_ce": 0.6240250468254089,
+      "pointer_ce": 6.445912731578574e-05,
+      "pair_loss": 0.9917062520980835,
+      "groups": [
+        "train:2000-04-04:2:correlation",
+        "train:2012-01-18:2:trend"
+      ]
+    },
+    {
+      "step": 16,
+      "vocab_ce": 0.6213463544845581,
+      "pointer_ce": 0.0002528478216845542,
+      "pair_loss": 0.9843491315841675,
+      "groups": [
+        "train:2003-03-19:2:correlation",
+        "train:2010-05-19:0:trend"
+      ]
+    },
+    {
+      "step": 17,
+      "vocab_ce": 0.6186946034431458,
+      "pointer_ce": 9.331274486612529e-05,
+      "pair_loss": 0.9307111501693726,
+      "groups": [
+        "train:2004-07-26:1:correlation",
+        "train:2003-07-28:2:trend"
+      ]
+    },
+    {
+      "step": 18,
+      "vocab_ce": 0.6542004346847534,
+      "pointer_ce": 8.12204962130636e-05,
+      "pair_loss": 1.0159224271774292,
+      "groups": [
+        "train:2008-12-18:2:correlation",
+        "train:2012-08-21:2:trend"
+      ]
+    },
+    {
+      "step": 19,
+      "vocab_ce": 0.5876443386077881,
+      "pointer_ce": 0.00011997530236840248,
+      "pair_loss": 0.8666394948959351,
+      "groups": [
+        "train:2009-04-30:2:correlation",
+        "train:2006-10-05:2:trend"
+      ]
+    },
+    {
+      "step": 20,
+      "vocab_ce": 0.5888142585754395,
+      "pointer_ce": 7.21474425517954e-05,
+      "pair_loss": 0.9058352708816528,
+      "groups": [
+        "train:2014-04-17:2:correlation",
+        "train:2010-09-27:0:trend"
+      ]
+    },
+    {
+      "step": 21,
+      "vocab_ce": 0.49119114875793457,
+      "pointer_ce": 0.0002083134895656258,
+      "pair_loss": 0.6522092819213867,
+      "groups": [
+        "train:2012-05-25:1:correlation",
+        "train:2014-10-08:1:trend"
+      ]
+    },
+    {
+      "step": 22,
+      "vocab_ce": 0.5736584663391113,
+      "pointer_ce": 0.00011666576756397262,
+      "pair_loss": 0.8258611559867859,
+      "groups": [
+        "train:2003-06-13:1:correlation",
+        "train:2014-11-05:2:trend"
+      ]
+    },
+    {
+      "step": 23,
+      "vocab_ce": 0.5180913805961609,
+      "pointer_ce": 9.787922317627817e-05,
+      "pair_loss": 0.6908793449401855,
+      "groups": [
+        "train:2013-09-12:0:correlation",
+        "train:2011-03-11:1:trend"
+      ]
+    },
+    {
+      "step": 24,
+      "vocab_ce": 0.47483181953430176,
+      "pointer_ce": 0.00029821478528901935,
+      "pair_loss": 0.6582528948783875,
+      "groups": [
+        "train:2006-10-19:0:correlation",
+        "train:2001-02-16:0:trend"
+      ]
+    },
+    {
+      "step": 25,
+      "vocab_ce": 0.5300265550613403,
+      "pointer_ce": 9.576353477314115e-05,
+      "pair_loss": 0.7388856410980225,
+      "groups": [
+        "train:2007-03-23:0:correlation",
+        "train:2012-10-24:2:trend"
+      ]
+    },
+    {
+      "step": 26,
+      "vocab_ce": 0.4405631422996521,
+      "pointer_ce": 0.00017410071450285614,
+      "pair_loss": 0.5772218704223633,
+      "groups": [
+        "train:2012-06-04:0:correlation",
+        "train:2005-05-17:0:trend"
+      ]
+    },
+    {
+      "step": 27,
+      "vocab_ce": 0.4712879955768585,
+      "pointer_ce": 9.93619323708117e-05,
+      "pair_loss": 0.6526947021484375,
+      "groups": [
+        "train:2002-08-06:0:correlation",
+        "train:2007-08-01:2:trend"
+      ]
+    },
+    {
+      "step": 28,
+      "vocab_ce": 0.42196381092071533,
+      "pointer_ce": 0.00011571220238693058,
+      "pair_loss": 0.5673796534538269,
+      "groups": [
+        "train:2013-08-07:2:correlation",
+        "train:2014-11-05:2:trend"
+      ]
+    },
+    {
+      "step": 29,
+      "vocab_ce": 0.3409779369831085,
+      "pointer_ce": 0.00040591982542537153,
+      "pair_loss": 0.3944653868675232,
+      "groups": [
+        "train:2010-08-13:2:correlation",
+        "train:2002-03-14:0:trend"
+      ]
+    },
+    {
+      "step": 30,
+      "vocab_ce": 0.3799159824848175,
+      "pointer_ce": 0.00010459120676387101,
+      "pair_loss": 0.47697195410728455,
+      "groups": [
+        "train:2011-10-27:0:correlation",
+        "train:2006-03-24:2:trend"
+      ]
+    },
+    {
+      "step": 31,
+      "vocab_ce": 0.4635864496231079,
+      "pointer_ce": 7.94559164205566e-05,
+      "pair_loss": 0.3080318570137024,
+      "groups": [
+        "train:2013-06-11:1:correlation",
+        "train:2009-01-05:2:trend"
+      ]
+    },
+    {
+      "step": 32,
+      "vocab_ce": 0.6289182901382446,
+      "pointer_ce": 8.892464393284172e-05,
+      "pair_loss": 0.7080854773521423,
+      "groups": [
+        "train:2011-04-15:2:correlation",
+        "train:2011-11-25:1:trend"
+      ],
+      "calibration_key": [
+        0.3125,
+        0.6119791666666666,
+        0.40625
+      ]
+    },
+    {
+      "step": 33,
+      "vocab_ce": 0.45942285656929016,
+      "pointer_ce": 0.00010453891445649788,
+      "pair_loss": 0.672558069229126,
+      "groups": [
+        "train:2010-08-06:0:correlation",
+        "train:2010-05-05:0:trend"
+      ]
+    },
+    {
+      "step": 34,
+      "vocab_ce": 0.34770873188972473,
+      "pointer_ce": 0.00016844714991748333,
+      "pair_loss": 0.18739895522594452,
+      "groups": [
+        "train:2006-08-02:1:correlation",
+        "train:2001-02-09:2:trend"
+      ]
+    },
+    {
+      "step": 35,
+      "vocab_ce": 0.35225629806518555,
+      "pointer_ce": 9.092081018025056e-05,
+      "pair_loss": 0.22235757112503052,
+      "groups": [
+        "train:2001-05-30:1:correlation",
+        "train:2003-12-24:2:trend"
+      ]
+    },
+    {
+      "step": 36,
+      "vocab_ce": 0.3484073579311371,
+      "pointer_ce": 0.00014457784709520638,
+      "pair_loss": 0.41038641333580017,
+      "groups": [
+        "train:2008-11-19:2:correlation",
+        "train:2001-02-26:1:trend"
+      ]
+    },
+    {
+      "step": 37,
+      "vocab_ce": 0.6161144971847534,
+      "pointer_ce": 9.175556624541059e-05,
+      "pair_loss": 0.7283462882041931,
+      "groups": [
+        "train:2001-11-30:2:correlation",
+        "train:2003-12-03:2:trend"
+      ]
+    },
+    {
+      "step": 38,
+      "vocab_ce": 0.18890342116355896,
+      "pointer_ce": 5.5474571126978844e-05,
+      "pair_loss": 0.1784525364637375,
+      "groups": [
+        "train:2002-11-06:0:correlation",
+        "train:2006-01-04:0:trend"
+      ]
+    },
+    {
+      "step": 39,
+      "vocab_ce": 0.5390274524688721,
+      "pointer_ce": 0.00012394394434522837,
+      "pair_loss": 0.6002509593963623,
+      "groups": [
+        "train:2011-09-15:2:correlation",
+        "train:2004-08-30:0:trend"
+      ]
+    },
+    {
+      "step": 40,
+      "vocab_ce": 0.35203874111175537,
+      "pointer_ce": 0.00014385419490281492,
+      "pair_loss": 0.4898088872432709,
+      "groups": [
+        "train:2003-04-02:1:correlation",
+        "train:2006-01-11:1:trend"
+      ]
+    },
+    {
+      "step": 41,
+      "vocab_ce": 0.13571712374687195,
+      "pointer_ce": 5.956452514510602e-05,
+      "pair_loss": 0.07918179035186768,
+      "groups": [
+        "train:2013-12-13:0:correlation",
+        "train:2007-01-10:1:trend"
+      ]
+    },
+    {
+      "step": 42,
+      "vocab_ce": 0.4944513738155365,
+      "pointer_ce": 0.00019788061035797,
+      "pair_loss": 0.7958511710166931,
+      "groups": [
+        "train:2000-12-05:2:correlation",
+        "train:2000-08-18:1:trend"
+      ]
+    },
+    {
+      "step": 43,
+      "vocab_ce": 0.2809550166130066,
+      "pointer_ce": 9.995772416004911e-05,
+      "pair_loss": 0.11139711737632751,
+      "groups": [
+        "train:2005-04-26:0:correlation",
+        "train:2002-12-05:2:trend"
+      ]
+    },
+    {
+      "step": 44,
+      "vocab_ce": 0.1705591082572937,
+      "pointer_ce": 0.0001695387763902545,
+      "pair_loss": 0.10290145874023438,
+      "groups": [
+        "train:2003-11-25:0:correlation",
+        "train:2007-01-03:2:trend"
+      ]
+    },
+    {
+      "step": 45,
+      "vocab_ce": 0.10896237939596176,
+      "pointer_ce": 0.00010265011223964393,
+      "pair_loss": 0.0467214398086071,
+      "groups": [
+        "train:2003-05-30:1:correlation",
+        "train:2014-02-05:0:trend"
+      ]
+    },
+    {
+      "step": 46,
+      "vocab_ce": 0.20187726616859436,
+      "pointer_ce": 9.439208952244371e-05,
+      "pair_loss": 0.09805865585803986,
+      "groups": [
+        "train:2010-11-08:0:correlation",
+        "train:2012-07-10:0:trend"
+      ]
+    },
+    {
+      "step": 47,
+      "vocab_ce": 1.142610788345337,
+      "pointer_ce": 6.907791248522699e-05,
+      "pair_loss": 0.8849396705627441,
+      "groups": [
+        "train:2014-04-03:0:correlation",
+        "train:2011-10-27:2:trend"
+      ]
+    },
+    {
+      "step": 48,
+      "vocab_ce": 0.3683176636695862,
+      "pointer_ce": 0.00011647304927464575,
+      "pair_loss": 0.38255470991134644,
+      "groups": [
+        "train:2009-02-10:2:correlation",
+        "train:2014-07-29:2:trend"
+      ]
+    },
+    {
+      "step": 49,
+      "vocab_ce": 0.07829459011554718,
+      "pointer_ce": 0.00010218504030490294,
+      "pair_loss": 0.006133544724434614,
+      "groups": [
+        "train:2012-04-13:2:correlation",
+        "train:2010-12-14:1:trend"
+      ]
+    },
+    {
+      "step": 50,
+      "vocab_ce": 0.0426114946603775,
+      "pointer_ce": 0.0001980071101570502,
+      "pair_loss": 0.0029188790358603,
+      "groups": [
+        "train:2006-05-01:2:correlation",
+        "train:2014-08-26:0:trend"
+      ]
+    },
+    {
+      "step": 51,
+      "vocab_ce": 0.0698123574256897,
+      "pointer_ce": 8.211485692299902e-05,
+      "pair_loss": 0.0032794191502034664,
+      "groups": [
+        "train:2000-03-28:2:correlation",
+        "train:2005-03-29:2:trend"
+      ]
+    },
+    {
+      "step": 52,
+      "vocab_ce": 0.011087395250797272,
+      "pointer_ce": 0.00011348776752129197,
+      "pair_loss": 0.0004233687068335712,
+      "groups": [
+        "train:2014-02-20:1:correlation",
+        "train:2002-08-27:0:trend"
+      ]
+    },
+    {
+      "step": 53,
+      "vocab_ce": 0.0018408774631097913,
+      "pointer_ce": 7.936669862829149e-05,
+      "pair_loss": 6.874315204186132e-06,
+      "groups": [
+        "train:2006-07-12:2:correlation",
+        "train:2008-02-28:2:trend"
+      ]
+    },
+    {
+      "step": 54,
+      "vocab_ce": 0.4314746558666229,
+      "pointer_ce": 7.307069608941674e-05,
+      "pair_loss": 0.23701582849025726,
+      "groups": [
+        "train:2005-07-07:0:correlation",
+        "train:2005-11-18:0:trend"
+      ]
+    },
+    {
+      "step": 55,
+      "vocab_ce": 0.7518250942230225,
+      "pointer_ce": 8.058061212068424e-05,
+      "pair_loss": 0.24779801070690155,
+      "groups": [
+        "train:2013-06-04:1:correlation",
+        "train:2012-04-05:1:trend"
+      ]
+    },
+    {
+      "step": 56,
+      "vocab_ce": 0.0015619664918631315,
+      "pointer_ce": 0.00024259640485979617,
+      "pair_loss": 5.376505782805907e-07,
+      "groups": [
+        "train:2003-11-18:2:correlation",
+        "train:2004-04-06:0:trend"
+      ]
+    },
+    {
+      "step": 57,
+      "vocab_ce": 0.013538363389670849,
+      "pointer_ce": 0.00012515010894276202,
+      "pair_loss": 0.00027401826810091734,
+      "groups": [
+        "train:2003-08-11:0:correlation",
+        "train:2006-07-12:0:trend"
+      ]
+    },
+    {
+      "step": 58,
+      "vocab_ce": 0.0024975729174911976,
+      "pointer_ce": 0.000211305872653611,
+      "pair_loss": 2.146126462321263e-06,
+      "groups": [
+        "train:2006-06-27:0:correlation",
+        "train:2007-09-06:2:trend"
+      ]
+    },
+    {
+      "step": 59,
+      "vocab_ce": 0.0005236606812104583,
+      "pointer_ce": 0.00017449782171752304,
+      "pair_loss": 2.2861593151901616e-07,
+      "groups": [
+        "train:2000-04-11:0:correlation",
+        "train:2010-12-29:0:trend"
+      ]
+    },
+    {
+      "step": 60,
+      "vocab_ce": 0.0010202701669186354,
+      "pointer_ce": 0.00010543355892878026,
+      "pair_loss": 5.776902867182798e-07,
+      "groups": [
+        "train:2010-12-21:0:correlation",
+        "train:2010-03-02:0:trend"
+      ]
+    },
+    {
+      "step": 61,
+      "vocab_ce": 0.0002523251750972122,
+      "pointer_ce": 0.00021670819842256606,
+      "pair_loss": 1.4533279468764704e-08,
+      "groups": [
+        "train:2009-02-18:2:correlation",
+        "train:2007-08-01:0:trend"
+      ]
+    },
+    {
+      "step": 62,
+      "vocab_ce": 0.005685721058398485,
+      "pointer_ce": 8.937952225096524e-05,
+      "pair_loss": 5.242300176178105e-06,
+      "groups": [
+        "train:2006-10-19:2:correlation",
+        "train:2014-09-10:0:trend"
+      ]
+    },
+    {
+      "step": 63,
+      "vocab_ce": 0.0002995686372742057,
+      "pointer_ce": 8.019285451155156e-05,
+      "pair_loss": 2.9751041630277086e-09,
+      "groups": [
+        "train:2010-06-24:0:correlation",
+        "train:2008-05-09:1:trend"
+      ]
+    },
+    {
+      "step": 64,
+      "vocab_ce": 0.00030296656768769026,
+      "pointer_ce": 0.0001167124864878133,
+      "pair_loss": 1.68949352286063e-08,
+      "groups": [
+        "train:2012-07-17:0:correlation",
+        "train:2012-07-10:0:trend"
+      ],
+      "calibration_key": [
+        0.9375,
+        0.9739583333333334,
+        0.96875
+      ]
+    },
+    {
+      "step": 65,
+      "vocab_ce": 0.0008069670293480158,
+      "pointer_ce": 8.73454482643865e-05,
+      "pair_loss": 3.063331064367958e-07,
+      "groups": [
+        "train:2004-08-16:1:correlation",
+        "train:2005-02-11:0:trend"
+      ]
+    },
+    {
+      "step": 66,
+      "vocab_ce": 0.018189113587141037,
+      "pointer_ce": 0.00012121188046876341,
+      "pair_loss": 0.0009070975938811898,
+      "groups": [
+        "train:2013-06-18:2:correlation",
+        "train:2004-09-21:2:trend"
+      ]
+    },
+    {
+      "step": 67,
+      "vocab_ce": 0.0016256808303296566,
+      "pointer_ce": 0.00017315923469141126,
+      "pair_loss": 1.0334193575545214e-05,
+      "groups": [
+        "train:2009-08-24:2:correlation",
+        "train:2014-06-23:2:trend"
+      ]
+    },
+    {
+      "step": 68,
+      "vocab_ce": 0.00024667358957231045,
+      "pointer_ce": 0.0002841840614564717,
+      "pair_loss": 2.647535968236525e-09,
+      "groups": [
+        "train:2009-04-23:2:correlation",
+        "train:2011-03-25:2:trend"
+      ]
+    },
+    {
+      "step": 69,
+      "vocab_ce": 0.0010071960277855396,
+      "pointer_ce": 7.518750499002635e-05,
+      "pair_loss": 1.009492756054442e-08,
+      "groups": [
+        "train:2007-10-11:1:correlation",
+        "train:2001-09-27:2:trend"
+      ]
+    },
+    {
+      "step": 70,
+      "vocab_ce": 9.521426545688882e-05,
+      "pointer_ce": 9.747075091581792e-05,
+      "pair_loss": 1.6500439903310848e-09,
+      "groups": [
+        "train:2001-02-09:0:correlation",
+        "train:2013-09-05:0:trend"
+      ]
+    },
+    {
+      "step": 71,
+      "vocab_ce": 0.00506344111636281,
+      "pointer_ce": 8.473773050354794e-05,
+      "pair_loss": 3.1894630865281215e-06,
+      "groups": [
+        "train:2002-01-23:1:correlation",
+        "train:2002-12-27:1:trend"
+      ]
+    },
+    {
+      "step": 72,
+      "vocab_ce": 8.98074940778315e-05,
+      "pointer_ce": 0.0002298874023836106,
+      "pair_loss": 1.6036411087938518e-09,
+      "groups": [
+        "train:2006-11-24:2:correlation",
+        "train:2013-08-21:1:trend"
+      ]
+    },
+    {
+      "step": 73,
+      "vocab_ce": 5.7477638620184734e-05,
+      "pointer_ce": 0.00012770922330673784,
+      "pair_loss": 3.746419841021975e-10,
+      "groups": [
+        "train:2005-02-28:1:correlation",
+        "train:2012-07-17:0:trend"
+      ]
+    },
+    {
+      "step": 74,
+      "vocab_ce": 0.3056880533695221,
+      "pointer_ce": 0.0001495974720455706,
+      "pair_loss": 0.00030280608916655183,
+      "groups": [
+        "train:2009-11-17:1:correlation",
+        "train:2003-04-09:1:trend"
+      ]
+    },
+    {
+      "step": 75,
+      "vocab_ce": 1.0787969827651978,
+      "pointer_ce": 0.00014562868454959244,
+      "pair_loss": 0.4801790118217468,
+      "groups": [
+        "train:2008-11-19:1:correlation",
+        "train:2007-08-22:0:trend"
+      ]
+    },
+    {
+      "step": 76,
+      "vocab_ce": 0.17579835653305054,
+      "pointer_ce": 0.00017736323934514076,
+      "pair_loss": 0.0003613688168115914,
+      "groups": [
+        "train:2014-08-12:2:correlation",
+        "train:2007-10-04:2:trend"
+      ]
+    },
+    {
+      "step": 77,
+      "vocab_ce": 7.646172889508307e-05,
+      "pointer_ce": 7.629726314917207e-05,
+      "pair_loss": 7.551744118927672e-09,
+      "groups": [
+        "train:2007-10-11:0:correlation",
+        "train:2010-07-30:2:trend"
+      ]
+    },
+    {
+      "step": 78,
+      "vocab_ce": 4.566233474179171e-05,
+      "pointer_ce": 7.562717655673623e-05,
+      "pair_loss": 4.2910397457518457e-10,
+      "groups": [
+        "train:2014-01-14:0:correlation",
+        "train:2004-03-30:0:trend"
+      ]
+    },
+    {
+      "step": 79,
+      "vocab_ce": 0.3910687267780304,
+      "pointer_ce": 0.00010345165355829522,
+      "pair_loss": 0.006811672355979681,
+      "groups": [
+        "train:2013-05-20:2:correlation",
+        "train:2013-03-15:0:trend"
+      ]
+    },
+    {
+      "step": 80,
+      "vocab_ce": 9.95191658148542e-05,
+      "pointer_ce": 0.00017654997645877302,
+      "pair_loss": 1.0162948260727944e-09,
+      "groups": [
+        "train:2005-05-24:0:correlation",
+        "train:2013-08-07:1:trend"
+      ]
+    },
+    {
+      "step": 81,
+      "vocab_ce": 3.7534624425461516e-05,
+      "pointer_ce": 5.1004590204684064e-05,
+      "pair_loss": 1.3985904101510016e-10,
+      "groups": [
+        "train:2012-03-22:1:correlation",
+        "train:2001-03-05:0:trend"
+      ]
+    },
+    {
+      "step": 82,
+      "vocab_ce": 6.609720003325492e-05,
+      "pointer_ce": 0.00018728025315795094,
+      "pair_loss": 1.5317445090090587e-09,
+      "groups": [
+        "train:2010-12-29:0:correlation",
+        "train:2014-06-23:2:trend"
+      ]
+    },
+    {
+      "step": 83,
+      "vocab_ce": 0.8675351142883301,
+      "pointer_ce": 0.00022277788957580924,
+      "pair_loss": 0.13842365145683289,
+      "groups": [
+        "train:2014-08-26:2:correlation",
+        "train:2007-11-30:2:trend"
+      ]
+    },
+    {
+      "step": 84,
+      "vocab_ce": 3.7572353903669864e-05,
+      "pointer_ce": 0.00014499391545541584,
+      "pair_loss": 1.323609444270346e-09,
+      "groups": [
+        "train:2000-07-14:2:correlation",
+        "train:2002-07-16:2:trend"
+      ]
+    },
+    {
+      "step": 85,
+      "vocab_ce": 0.22514943778514862,
+      "pointer_ce": 0.00020733536803163588,
+      "pair_loss": 0.0006501828320324421,
+      "groups": [
+        "train:2011-07-06:2:correlation",
+        "train:2010-11-30:0:trend"
+      ]
+    },
+    {
+      "step": 86,
+      "vocab_ce": 4.6474924602080137e-05,
+      "pointer_ce": 0.00013263412984088063,
+      "pair_loss": 5.399004576744915e-10,
+      "groups": [
+        "train:2007-03-09:1:correlation",
+        "train:2002-06-10:1:trend"
+      ]
+    },
+    {
+      "step": 87,
+      "vocab_ce": 0.00014347588876262307,
+      "pointer_ce": 5.833539762534201e-05,
+      "pair_loss": 2.977081692279171e-09,
+      "groups": [
+        "train:2011-12-23:2:correlation",
+        "train:2004-04-14:2:trend"
+      ]
+    },
+    {
+      "step": 88,
+      "vocab_ce": 0.0004991188179701567,
+      "pointer_ce": 0.00012141690240241587,
+      "pair_loss": 2.977959638883476e-07,
+      "groups": [
+        "train:2009-04-23:2:correlation",
+        "train:2001-10-25:0:trend"
+      ]
+    },
+    {
+      "step": 89,
+      "vocab_ce": 0.11716954410076141,
+      "pointer_ce": 8.359090134035796e-05,
+      "pair_loss": 1.7442436728742905e-05,
+      "groups": [
+        "train:2009-04-23:1:correlation",
+        "train:2008-10-01:1:trend"
+      ]
+    },
+    {
+      "step": 90,
+      "vocab_ce": 0.0016481559723615646,
+      "pointer_ce": 9.32754046516493e-05,
+      "pair_loss": 4.9723621486919e-07,
+      "groups": [
+        "train:2003-05-30:2:correlation",
+        "train:2013-01-02:1:trend"
+      ]
+    },
+    {
+      "step": 91,
+      "vocab_ce": 0.00019622387480922043,
+      "pointer_ce": 0.00013692802167497575,
+      "pair_loss": 7.148178493565638e-09,
+      "groups": [
+        "train:2006-07-26:2:correlation",
+        "train:2013-10-31:1:trend"
+      ]
+    },
+    {
+      "step": 92,
+      "vocab_ce": 4.850148252444342e-05,
+      "pointer_ce": 6.650006980635226e-05,
+      "pair_loss": 3.062841091860946e-10,
+      "groups": [
+        "train:2012-01-18:0:correlation",
+        "train:2014-03-27:2:trend"
+      ]
+    },
+    {
+      "step": 93,
+      "vocab_ce": 0.00010526242840569466,
+      "pointer_ce": 6.185134407132864e-05,
+      "pair_loss": 1.0653897764001385e-09,
+      "groups": [
+        "train:2014-11-26:2:correlation",
+        "train:2005-06-15:2:trend"
+      ]
+    },
+    {
+      "step": 94,
+      "vocab_ce": 0.0005677964072674513,
+      "pointer_ce": 9.313495684182271e-05,
+      "pair_loss": 1.1296117818915263e-08,
+      "groups": [
+        "train:2012-03-29:2:correlation",
+        "train:2011-11-03:2:trend"
+      ]
+    },
+    {
+      "step": 95,
+      "vocab_ce": 0.011897505261003971,
+      "pointer_ce": 0.00011409571743570268,
+      "pair_loss": 3.386865955690155e-06,
+      "groups": [
+        "train:2011-11-10:0:correlation",
+        "train:2013-01-09:0:trend"
+      ]
+    },
+    {
+      "step": 96,
+      "vocab_ce": 9.692345338407904e-05,
+      "pointer_ce": 8.990825881483033e-05,
+      "pair_loss": 1.08875148896459e-08,
+      "groups": [
+        "train:2009-06-19:0:correlation",
+        "train:2011-04-08:2:trend"
+      ],
+      "calibration_key": [
+        0.96875,
+        0.984375,
+        0.96875
+      ]
+    },
+    {
+      "step": 97,
+      "vocab_ce": 6.506984209408984e-05,
+      "pointer_ce": 6.694676994811743e-05,
+      "pair_loss": 6.514317529848768e-09,
+      "groups": [
+        "train:2007-11-01:1:correlation",
+        "train:2010-01-25:0:trend"
+      ]
+    },
+    {
+      "step": 98,
+      "vocab_ce": 0.00013178959488868713,
+      "pointer_ce": 5.809690628666431e-05,
+      "pair_loss": 1.6401116909037228e-08,
+      "groups": [
+        "train:2005-09-16:0:correlation",
+        "train:2006-12-01:0:trend"
+      ]
+    },
+    {
+      "step": 99,
+      "vocab_ce": 0.006591612473130226,
+      "pointer_ce": 0.00010169474990107119,
+      "pair_loss": 1.023289684098927e-07,
+      "groups": [
+        "train:2005-04-12:2:correlation",
+        "train:2005-07-28:0:trend"
+      ]
+    },
+    {
+      "step": 100,
+      "vocab_ce": 5.599501673714258e-05,
+      "pointer_ce": 9.007934568217024e-05,
+      "pair_loss": 4.894740612826354e-09,
+      "groups": [
+        "train:2011-07-20:2:correlation",
+        "train:2014-12-04:2:trend"
+      ]
+    },
+    {
+      "step": 101,
+      "vocab_ce": 2.5443188860663213e-05,
+      "pointer_ce": 7.72962739574723e-05,
+      "pair_loss": 9.319071903046705e-11,
+      "groups": [
+        "train:2009-02-10:1:correlation",
+        "train:2003-02-19:1:trend"
+      ]
+    },
+    {
+      "step": 102,
+      "vocab_ce": 2.1688118067686446e-05,
+      "pointer_ce": 0.00011823825479950756,
+      "pair_loss": 3.4176034224842056e-10,
+      "groups": [
+        "train:2013-06-18:2:correlation",
+        "train:2005-08-18:0:trend"
+      ]
+    },
+    {
+      "step": 103,
+      "vocab_ce": 0.23394227027893066,
+      "pointer_ce": 0.00011893683404196054,
+      "pair_loss": 0.13068515062332153,
+      "groups": [
+        "train:2009-08-03:2:correlation",
+        "train:2013-02-14:2:trend"
+      ]
+    },
+    {
+      "step": 104,
+      "vocab_ce": 0.0002986351610161364,
+      "pointer_ce": 0.00020477587531786412,
+      "pair_loss": 6.223594084531214e-09,
+      "groups": [
+        "train:2005-02-28:0:correlation",
+        "train:2010-04-21:2:trend"
+      ]
+    },
+    {
+      "step": 105,
+      "vocab_ce": 2.4139322704286315e-05,
+      "pointer_ce": 8.627999341115355e-05,
+      "pair_loss": 3.132751835721592e-10,
+      "groups": [
+        "train:2006-08-16:0:correlation",
+        "train:2009-09-29:2:trend"
+      ]
+    },
+    {
+      "step": 106,
+      "vocab_ce": 4.175866342848167e-05,
+      "pointer_ce": 0.00013100446085445583,
+      "pair_loss": 1.793024895224704e-10,
+      "groups": [
+        "train:2006-06-06:1:correlation",
+        "train:2008-06-09:0:trend"
+      ]
+    },
+    {
+      "step": 107,
+      "vocab_ce": 5.617988426820375e-05,
+      "pointer_ce": 8.460410754196346e-05,
+      "pair_loss": 4.598232905550503e-09,
+      "groups": [
+        "train:2006-03-03:1:correlation",
+        "train:2011-05-16:0:trend"
+      ]
+    },
+    {
+      "step": 108,
+      "vocab_ce": 4.011907731182873e-05,
+      "pointer_ce": 0.00012915674597024918,
+      "pair_loss": 3.4277422567008387e-10,
+      "groups": [
+        "train:2008-03-28:0:correlation",
+        "train:2009-09-22:2:trend"
+      ]
+    },
+    {
+      "step": 109,
+      "vocab_ce": 0.0035017856862396,
+      "pointer_ce": 0.0001101031230064109,
+      "pair_loss": 5.905259570226917e-08,
+      "groups": [
+        "train:2001-07-12:2:correlation",
+        "train:2007-10-18:2:trend"
+      ]
+    },
+    {
+      "step": 110,
+      "vocab_ce": 1.844725920818746e-05,
+      "pointer_ce": 6.003453381708823e-05,
+      "pair_loss": 2.4971694850828285e-11,
+      "groups": [
+        "train:2010-08-20:2:correlation",
+        "train:2003-09-23:0:trend"
+      ]
+    },
+    {
+      "step": 111,
+      "vocab_ce": 4.461930802790448e-05,
+      "pointer_ce": 8.630237425677478e-05,
+      "pair_loss": 1.6056438123523975e-10,
+      "groups": [
+        "train:2014-06-09:1:correlation",
+        "train:2006-02-09:1:trend"
+      ]
+    },
+    {
+      "step": 112,
+      "vocab_ce": 1.8730348529061303e-05,
+      "pointer_ce": 8.865006384439766e-05,
+      "pair_loss": 7.78115905042398e-11,
+      "groups": [
+        "train:2010-02-23:2:correlation",
+        "train:2012-09-26:0:trend"
+      ]
+    },
+    {
+      "step": 113,
+      "vocab_ce": 4.98970111948438e-05,
+      "pointer_ce": 0.00016635686915833503,
+      "pair_loss": 6.438726218860324e-10,
+      "groups": [
+        "train:2000-07-07:2:correlation",
+        "train:2011-05-02:2:trend"
+      ]
+    },
+    {
+      "step": 114,
+      "vocab_ce": 0.000742528005503118,
+      "pointer_ce": 8.149773930199444e-05,
+      "pair_loss": 3.8121544115865547e-11,
+      "groups": [
+        "train:2011-04-08:1:correlation",
+        "train:2007-08-01:0:trend"
+      ]
+    },
+    {
+      "step": 115,
+      "vocab_ce": 2.8311096684774384e-05,
+      "pointer_ce": 0.00014290984836407006,
+      "pair_loss": 3.582577290384137e-10,
+      "groups": [
+        "train:2011-01-05:1:correlation",
+        "train:2011-12-02:1:trend"
+      ]
+    },
+    {
+      "step": 116,
+      "vocab_ce": 2.3513566702604294e-05,
+      "pointer_ce": 7.203603308880702e-05,
+      "pair_loss": 9.12252356988219e-11,
+      "groups": [
+        "train:2008-06-02:1:correlation",
+        "train:2009-06-26:0:trend"
+      ]
+    },
+    {
+      "step": 117,
+      "vocab_ce": 0.6569904088973999,
+      "pointer_ce": 8.870106103131548e-05,
+      "pair_loss": 0.008678148500621319,
+      "groups": [
+        "train:2010-01-15:0:correlation",
+        "train:2006-12-01:2:trend"
+      ]
+    },
+    {
+      "step": 118,
+      "vocab_ce": 1.692747355264146e-05,
+      "pointer_ce": 6.501050665974617e-05,
+      "pair_loss": 1.141242829405531e-11,
+      "groups": [
+        "train:2008-10-08:2:correlation",
+        "train:2004-04-14:1:trend"
+      ]
+    },
+    {
+      "step": 119,
+      "vocab_ce": 2.0846286133746617e-05,
+      "pointer_ce": 0.00010801750613609329,
+      "pair_loss": 2.2773365138117896e-10,
+      "groups": [
+        "train:2000-10-23:2:correlation",
+        "train:2013-08-28:2:trend"
+      ]
+    },
+    {
+      "step": 120,
+      "vocab_ce": 4.507658741204068e-05,
+      "pointer_ce": 6.810209015384316e-05,
+      "pair_loss": 5.786822063202912e-11,
+      "groups": [
+        "train:2011-02-03:0:correlation",
+        "train:2012-04-05:1:trend"
+      ]
+    },
+    {
+      "step": 121,
+      "vocab_ce": 1.4424073015106842e-05,
+      "pointer_ce": 8.663097105454654e-05,
+      "pair_loss": 2.6807991590493963e-11,
+      "groups": [
+        "train:2006-05-15:0:correlation",
+        "train:2011-07-13:2:trend"
+      ]
+    },
+    {
+      "step": 122,
+      "vocab_ce": 3.1693605706095695e-05,
+      "pointer_ce": 5.061728734290227e-05,
+      "pair_loss": 3.799583217500846e-11,
+      "groups": [
+        "train:2006-02-09:2:correlation",
+        "train:2002-09-18:2:trend"
+      ]
+    },
+    {
+      "step": 123,
+      "vocab_ce": 0.005401954520493746,
+      "pointer_ce": 0.00010830774408532307,
+      "pair_loss": 3.348316681694996e-07,
+      "groups": [
+        "train:2006-09-07:1:correlation",
+        "train:2006-05-01:0:trend"
+      ]
+    },
+    {
+      "step": 124,
+      "vocab_ce": 0.30130645632743835,
+      "pointer_ce": 5.080375922261737e-05,
+      "pair_loss": 0.0009984647622331977,
+      "groups": [
+        "train:2010-12-14:2:correlation",
+        "train:2004-09-07:2:trend"
+      ]
+    },
+    {
+      "step": 125,
+      "vocab_ce": 3.2602660212432966e-05,
+      "pointer_ce": 7.304188329726458e-05,
+      "pair_loss": 2.666297460596212e-10,
+      "groups": [
+        "train:2009-01-05:1:correlation",
+        "train:2007-05-14:0:trend"
+      ]
+    },
+    {
+      "step": 126,
+      "vocab_ce": 2.665747160790488e-05,
+      "pointer_ce": 8.925289148464799e-05,
+      "pair_loss": 1.7856924272585672e-10,
+      "groups": [
+        "train:2012-09-05:0:correlation",
+        "train:2010-05-26:1:trend"
+      ]
+    },
+    {
+      "step": 127,
+      "vocab_ce": 2.7782451070379466e-05,
+      "pointer_ce": 0.0001225945306941867,
+      "pair_loss": 5.786324752676819e-10,
+      "groups": [
+        "train:2001-02-16:1:correlation",
+        "train:2012-04-27:2:trend"
+      ]
+    },
+    {
+      "step": 128,
+      "vocab_ce": 3.3361659006914124e-05,
+      "pointer_ce": 6.372961070155725e-05,
+      "pair_loss": 1.4519641045040999e-10,
+      "groups": [
+        "train:2014-09-24:0:correlation",
+        "train:2002-06-17:0:trend"
+      ],
+      "calibration_key": [
+        0.921875,
+        0.9583333333333334,
+        0.90625
+      ]
+    },
+    {
+      "step": 129,
+      "vocab_ce": 1.3051033020019531,
+      "pointer_ce": 6.305111310211942e-05,
+      "pair_loss": 0.9404351711273193,
+      "groups": [
+        "train:2011-10-20:1:correlation",
+        "train:2004-06-18:0:trend"
+      ]
+    },
+    {
+      "step": 130,
+      "vocab_ce": 2.9212897061370313e-05,
+      "pointer_ce": 6.647076952503994e-05,
+      "pair_loss": 1.2961817730250402e-10,
+      "groups": [
+        "train:2010-05-05:0:correlation",
+        "train:2012-06-18:1:trend"
+      ]
+    },
+    {
+      "step": 131,
+      "vocab_ce": 0.3796252906322479,
+      "pointer_ce": 7.231897325254977e-05,
+      "pair_loss": 9.369441249873489e-05,
+      "groups": [
+        "train:2000-10-30:2:correlation",
+        "train:2013-12-20:0:trend"
+      ]
+    },
+    {
+      "step": 132,
+      "vocab_ce": 5.029446037951857e-05,
+      "pointer_ce": 8.35238242871128e-05,
+      "pair_loss": 1.6717507378416485e-09,
+      "groups": [
+        "train:2008-02-21:2:correlation",
+        "train:2007-07-25:0:trend"
+      ]
+    },
+    {
+      "step": 133,
+      "vocab_ce": 0.0006431174697354436,
+      "pointer_ce": 8.521486597601324e-05,
+      "pair_loss": 1.3909655649513297e-08,
+      "groups": [
+        "train:2014-07-29:2:correlation",
+        "train:2004-11-23:0:trend"
+      ]
+    },
+    {
+      "step": 134,
+      "vocab_ce": 7.029729022178799e-05,
+      "pointer_ce": 7.869635737733915e-05,
+      "pair_loss": 2.448749647498971e-09,
+      "groups": [
+        "train:2009-10-13:2:correlation",
+        "train:2008-04-04:2:trend"
+      ]
+    },
+    {
+      "step": 135,
+      "vocab_ce": 4.374016134534031e-05,
+      "pointer_ce": 0.00011043628910556436,
+      "pair_loss": 2.27643415229295e-09,
+      "groups": [
+        "train:2007-04-30:0:correlation",
+        "train:2011-10-20:0:trend"
+      ]
+    },
+    {
+      "step": 136,
+      "vocab_ce": 0.0009879639837890863,
+      "pointer_ce": 4.4582688133232296e-05,
+      "pair_loss": 4.198107816932861e-08,
+      "groups": [
+        "train:2010-02-08:0:correlation",
+        "train:2006-12-01:1:trend"
+      ]
+    },
+    {
+      "step": 137,
+      "vocab_ce": 0.0006826517055742443,
+      "pointer_ce": 9.622457582736388e-05,
+      "pair_loss": 2.025646494985267e-08,
+      "groups": [
+        "train:2000-06-15:0:correlation",
+        "train:2004-06-18:1:trend"
+      ]
+    },
+    {
+      "step": 138,
+      "vocab_ce": 3.245360130677e-05,
+      "pointer_ce": 0.00017262485926039517,
+      "pair_loss": 9.41307864987806e-11,
+      "groups": [
+        "train:2003-06-20:1:correlation",
+        "train:2002-05-03:0:trend"
+      ]
+    },
+    {
+      "step": 139,
+      "vocab_ce": 5.746179522247985e-05,
+      "pointer_ce": 0.0001227891625603661,
+      "pair_loss": 6.197337087954224e-10,
+      "groups": [
+        "train:2005-02-18:0:correlation",
+        "train:2007-07-03:1:trend"
+      ]
+    },
+    {
+      "step": 140,
+      "vocab_ce": 0.00016001291805878282,
+      "pointer_ce": 9.870003123069182e-05,
+      "pair_loss": 2.5099111677917563e-09,
+      "groups": [
+        "train:2001-03-19:0:correlation",
+        "train:2012-04-05:1:trend"
+      ]
+    },
+    {
+      "step": 141,
+      "vocab_ce": 3.6490884667728096e-05,
+      "pointer_ce": 8.790446736384183e-05,
+      "pair_loss": 2.1522966742182348e-10,
+      "groups": [
+        "train:2004-05-12:0:correlation",
+        "train:2002-04-19:2:trend"
+      ]
+    },
+    {
+      "step": 142,
+      "vocab_ce": 6.667706475127488e-05,
+      "pointer_ce": 7.531400478910655e-05,
+      "pair_loss": 9.025155622843783e-10,
+      "groups": [
+        "train:2001-10-04:1:correlation",
+        "train:2002-08-27:2:trend"
+      ]
+    },
+    {
+      "step": 143,
+      "vocab_ce": 4.382856786833145e-05,
+      "pointer_ce": 0.00012331132893450558,
+      "pair_loss": 3.3667163501505115e-10,
+      "groups": [
+        "train:2000-10-09:2:correlation",
+        "train:2008-09-24:0:trend"
+      ]
+    },
+    {
+      "step": 144,
+      "vocab_ce": 0.0001795461867004633,
+      "pointer_ce": 0.00013555711484514177,
+      "pair_loss": 3.001836113014633e-09,
+      "groups": [
+        "train:2002-12-19:1:correlation",
+        "train:2011-12-02:0:trend"
+      ]
+    },
+    {
+      "step": 145,
+      "vocab_ce": 1.995222373807337e-05,
+      "pointer_ce": 7.6737065683119e-05,
+      "pair_loss": 6.55924342618519e-11,
+      "groups": [
+        "train:2008-01-15:2:correlation",
+        "train:2001-12-14:0:trend"
+      ]
+    },
+    {
+      "step": 146,
+      "vocab_ce": 2.2284095393843018e-05,
+      "pointer_ce": 6.581575144082308e-05,
+      "pair_loss": 1.5476686598958622e-10,
+      "groups": [
+        "train:2000-11-28:2:correlation",
+        "train:2000-05-17:0:trend"
+      ]
+    },
+    {
+      "step": 147,
+      "vocab_ce": 3.862908488372341e-05,
+      "pointer_ce": 0.0001119877488235943,
+      "pair_loss": 1.1350484996341947e-09,
+      "groups": [
+        "train:2007-08-15:0:correlation",
+        "train:2008-03-13:0:trend"
+      ]
+    },
+    {
+      "step": 148,
+      "vocab_ce": 8.6551284766756e-05,
+      "pointer_ce": 7.1284084697254e-05,
+      "pair_loss": 9.407172818498566e-10,
+      "groups": [
+        "train:2006-07-19:2:correlation",
+        "train:2010-07-16:2:trend"
+      ]
+    },
+    {
+      "step": 149,
+      "vocab_ce": 6.353011121973395e-05,
+      "pointer_ce": 6.541323818964884e-05,
+      "pair_loss": 2.2188184622962126e-10,
+      "groups": [
+        "train:2013-11-29:2:correlation",
+        "train:2011-09-15:2:trend"
+      ]
+    },
+    {
+      "step": 150,
+      "vocab_ce": 0.6018155217170715,
+      "pointer_ce": 4.5491618948290125e-05,
+      "pair_loss": 0.4593156576156616,
+      "groups": [
+        "train:2010-08-06:2:correlation",
+        "train:2005-11-28:1:trend"
+      ]
+    },
+    {
+      "step": 151,
+      "vocab_ce": 3.111212208750658e-05,
+      "pointer_ce": 6.88252184772864e-05,
+      "pair_loss": 3.188818931132431e-10,
+      "groups": [
+        "train:2001-02-16:2:correlation",
+        "train:2004-03-30:2:trend"
+      ]
+    },
+    {
+      "step": 152,
+      "vocab_ce": 2.81549000646919e-05,
+      "pointer_ce": 0.0001534326875116676,
+      "pair_loss": 5.728134078175628e-10,
+      "groups": [
+        "train:2007-05-29:2:correlation",
+        "train:2014-06-30:1:trend"
+      ]
+    },
+    {
+      "step": 153,
+      "vocab_ce": 1.9684019207488745e-05,
+      "pointer_ce": 7.412939885398373e-05,
+      "pair_loss": 2.014756000923157e-10,
+      "groups": [
+        "train:2011-07-27:1:correlation",
+        "train:2011-06-21:0:trend"
+      ]
+    },
+    {
+      "step": 154,
+      "vocab_ce": 3.292286419309676e-05,
+      "pointer_ce": 6.310378375928849e-05,
+      "pair_loss": 2.427652967540439e-09,
+      "groups": [
+        "train:2011-06-07:1:correlation",
+        "train:2002-03-28:0:trend"
+      ]
+    },
+    {
+      "step": 155,
+      "vocab_ce": 2.83038716588635e-05,
+      "pointer_ce": 8.394851465709507e-05,
+      "pair_loss": 8.960312353201161e-11,
+      "groups": [
+        "train:2007-10-04:2:correlation",
+        "train:2004-08-30:2:trend"
+      ]
+    },
+    {
+      "step": 156,
+      "vocab_ce": 1.808216802601237e-05,
+      "pointer_ce": 4.3785526941064745e-05,
+      "pair_loss": 4.640881012818454e-10,
+      "groups": [
+        "train:2000-05-24:2:correlation",
+        "train:2003-11-11:1:trend"
+      ]
+    },
+    {
+      "step": 157,
+      "vocab_ce": 1.85516219062265e-05,
+      "pointer_ce": 9.071264503290877e-05,
+      "pair_loss": 1.8684062630391907e-10,
+      "groups": [
+        "train:2002-03-07:1:correlation",
+        "train:2007-04-23:1:trend"
+      ]
+    },
+    {
+      "step": 158,
+      "vocab_ce": 3.407702752156183e-05,
+      "pointer_ce": 0.00014789534907322377,
+      "pair_loss": 5.388587354104857e-10,
+      "groups": [
+        "train:2011-08-31:1:correlation",
+        "train:2013-11-14:2:trend"
+      ]
+    },
+    {
+      "step": 159,
+      "vocab_ce": 3.82711659767665e-05,
+      "pointer_ce": 9.545787906972691e-05,
+      "pair_loss": 3.700723893995672e-10,
+      "groups": [
+        "train:2012-09-19:2:correlation",
+        "train:2013-05-06:0:trend"
+      ]
+    },
+    {
+      "step": 160,
+      "vocab_ce": 7.035084126982838e-05,
+      "pointer_ce": 7.98067485447973e-05,
+      "pair_loss": 5.5536419907298296e-09,
+      "groups": [
+        "train:2007-03-02:0:correlation",
+        "train:2006-08-23:1:trend"
+      ],
+      "calibration_key": [
+        0.921875,
+        0.9661458333333334,
+        0.9375
+      ]
+    },
+    {
+      "step": 161,
+      "vocab_ce": 4.6510838728863746e-05,
+      "pointer_ce": 0.00010181085963267833,
+      "pair_loss": 1.2708308849695982e-09,
+      "groups": [
+        "train:2014-11-12:1:correlation",
+        "train:2012-05-11:2:trend"
+      ]
+    },
+    {
+      "step": 162,
+      "vocab_ce": 2.541322828619741e-05,
+      "pointer_ce": 7.828681555110961e-05,
+      "pair_loss": 2.274733595930556e-10,
+      "groups": [
+        "train:2006-01-11:2:correlation",
+        "train:2014-02-12:1:trend"
+      ]
+    },
+    {
+      "step": 163,
+      "vocab_ce": 2.9301425456651486e-05,
+      "pointer_ce": 6.667968409601599e-05,
+      "pair_loss": 1.2718445741022322e-10,
+      "groups": [
+        "train:2004-04-21:1:correlation",
+        "train:2012-11-26:1:trend"
+      ]
+    },
+    {
+      "step": 164,
+      "vocab_ce": 2.4958502763183787e-05,
+      "pointer_ce": 6.203025986906141e-05,
+      "pair_loss": 3.9861366984972335e-10,
+      "groups": [
+        "train:2005-03-29:0:correlation",
+        "train:2010-05-05:1:trend"
+      ]
+    },
+    {
+      "step": 165,
+      "vocab_ce": 7.363905024249107e-05,
+      "pointer_ce": 0.00011505310976644978,
+      "pair_loss": 4.025430211385128e-09,
+      "groups": [
+        "train:2013-01-31:2:correlation",
+        "train:2013-01-02:2:trend"
+      ]
+    },
+    {
+      "step": 166,
+      "vocab_ce": 0.00041205083834938705,
+      "pointer_ce": 0.0001148892697528936,
+      "pair_loss": 4.738773640156069e-08,
+      "groups": [
+        "train:2009-12-23:1:correlation",
+        "train:2009-03-18:2:trend"
+      ]
+    },
+    {
+      "step": 167,
+      "vocab_ce": 0.12432105094194412,
+      "pointer_ce": 7.867440581321716e-05,
+      "pair_loss": 0.07966258376836777,
+      "groups": [
+        "train:2007-02-23:2:correlation",
+        "train:2007-10-18:1:trend"
+      ]
+    },
+    {
+      "step": 168,
+      "vocab_ce": 4.0305269067175686e-05,
+      "pointer_ce": 0.00010857565939659253,
+      "pair_loss": 8.895851832946278e-10,
+      "groups": [
+        "train:2012-07-02:1:correlation",
+        "train:2012-05-11:2:trend"
+      ]
+    },
+    {
+      "step": 169,
+      "vocab_ce": 1.8238570191897452e-05,
+      "pointer_ce": 6.764829595340416e-05,
+      "pair_loss": 1.533628085637062e-10,
+      "groups": [
+        "train:2009-11-03:1:correlation",
+        "train:2005-04-19:0:trend"
+      ]
+    },
+    {
+      "step": 170,
+      "vocab_ce": 1.71584433701355e-05,
+      "pointer_ce": 7.739265129202977e-05,
+      "pair_loss": 1.2660486548021765e-10,
+      "groups": [
+        "train:2009-09-22:2:correlation",
+        "train:2009-07-27:1:trend"
+      ]
+    },
+    {
+      "step": 171,
+      "vocab_ce": 1.8685659597394988e-05,
+      "pointer_ce": 7.293012458831072e-05,
+      "pair_loss": 1.285584416699237e-10,
+      "groups": [
+        "train:2009-07-20:0:correlation",
+        "train:2003-01-06:2:trend"
+      ]
+    },
+    {
+      "step": 172,
+      "vocab_ce": 0.00014802324585616589,
+      "pointer_ce": 0.0001327641075477004,
+      "pair_loss": 1.9928790562229182e-10,
+      "groups": [
+        "train:2005-04-12:1:correlation",
+        "train:2005-10-14:2:trend"
+      ]
+    },
+    {
+      "step": 173,
+      "vocab_ce": 6.72648602630943e-05,
+      "pointer_ce": 6.672416202491149e-05,
+      "pair_loss": 7.757264164354183e-09,
+      "groups": [
+        "train:2006-12-22:2:correlation",
+        "train:2008-08-26:0:trend"
+      ]
+    },
+    {
+      "step": 174,
+      "vocab_ce": 5.822133971378207e-05,
+      "pointer_ce": 0.00011265797365922481,
+      "pair_loss": 1.0797721827771056e-08,
+      "groups": [
+        "train:2013-06-18:2:correlation",
+        "train:2010-04-28:1:trend"
+      ]
+    },
+    {
+      "step": 175,
+      "vocab_ce": 3.5291959648020566e-05,
+      "pointer_ce": 7.466624083463103e-05,
+      "pair_loss": 4.284311239111105e-10,
+      "groups": [
+        "train:2014-07-15:1:correlation",
+        "train:2003-06-27:0:trend"
+      ]
+    },
+    {
+      "step": 176,
+      "vocab_ce": 3.0568622605642304e-05,
+      "pointer_ce": 6.447447958635166e-05,
+      "pair_loss": 3.75029285404338e-10,
+      "groups": [
+        "train:2008-08-12:0:correlation",
+        "train:2004-08-16:2:trend"
+      ]
+    },
+    {
+      "step": 177,
+      "vocab_ce": 2.7096724807051942e-05,
+      "pointer_ce": 8.899131353246048e-05,
+      "pair_loss": 1.0462415378498235e-09,
+      "groups": [
+        "train:2007-08-01:2:correlation",
+        "train:2010-04-07:1:trend"
+      ]
+    },
+    {
+      "step": 178,
+      "vocab_ce": 2.8579292120411992e-05,
+      "pointer_ce": 7.667767931707203e-05,
+      "pair_loss": 6.749160119667863e-10,
+      "groups": [
+        "train:2000-05-10:1:correlation",
+        "train:2013-11-07:0:trend"
+      ]
+    },
+    {
+      "step": 179,
+      "vocab_ce": 1.655488995311316e-05,
+      "pointer_ce": 9.789266914594918e-05,
+      "pair_loss": 1.2315314046329462e-10,
+      "groups": [
+        "train:2009-04-16:1:correlation",
+        "train:2004-12-30:1:trend"
+      ]
+    },
+    {
+      "step": 180,
+      "vocab_ce": 2.7015057639800943e-05,
+      "pointer_ce": 9.996369772125036e-05,
+      "pair_loss": 1.6196452512495796e-10,
+      "groups": [
+        "train:2001-08-09:2:correlation",
+        "train:2009-08-03:2:trend"
+      ]
+    },
+    {
+      "step": 181,
+      "vocab_ce": 2.3445656552212313e-05,
+      "pointer_ce": 0.0001294342364417389,
+      "pair_loss": 2.2374477270936666e-10,
+      "groups": [
+        "train:2000-08-04:2:correlation",
+        "train:2005-12-05:2:trend"
+      ]
+    },
+    {
+      "step": 182,
+      "vocab_ce": 0.00017181714065372944,
+      "pointer_ce": 8.19818233139813e-05,
+      "pair_loss": 1.5594912383676274e-07,
+      "groups": [
+        "train:2014-07-22:0:correlation",
+        "train:2013-12-20:2:trend"
+      ]
+    },
+    {
+      "step": 183,
+      "vocab_ce": 0.00014815213216934353,
+      "pointer_ce": 9.702341048978269e-05,
+      "pair_loss": 2.1653032145074746e-10,
+      "groups": [
+        "train:2007-05-29:1:correlation",
+        "train:2002-06-10:0:trend"
+      ]
+    },
+    {
+      "step": 184,
+      "vocab_ce": 2.403473627055064e-05,
+      "pointer_ce": 7.331003143917769e-05,
+      "pair_loss": 1.136324367934094e-10,
+      "groups": [
+        "train:2012-02-23:2:correlation",
+        "train:2011-02-17:2:trend"
+      ]
+    },
+    {
+      "step": 185,
+      "vocab_ce": 2.6485395210329443e-05,
+      "pointer_ce": 5.185435293242335e-05,
+      "pair_loss": 2.0190171756695463e-10,
+      "groups": [
+        "train:2014-01-22:2:correlation",
+        "train:2006-10-26:1:trend"
+      ]
+    },
+    {
+      "step": 186,
+      "vocab_ce": 3.0180563044268638e-05,
+      "pointer_ce": 0.0001268266059923917,
+      "pair_loss": 2.0567392233772352e-10,
+      "groups": [
+        "train:2008-03-28:0:correlation",
+        "train:2011-05-02:0:trend"
+      ]
+    },
+    {
+      "step": 187,
+      "vocab_ce": 2.304750442504883,
+      "pointer_ce": 0.0001511092414148152,
+      "pair_loss": 1.7234787940979004,
+      "groups": [
+        "train:2002-12-05:1:correlation",
+        "train:2010-08-27:1:trend"
+      ]
+    },
+    {
+      "step": 188,
+      "vocab_ce": 1.389512271998683e-05,
+      "pointer_ce": 8.911934855859727e-05,
+      "pair_loss": 5.683872469908202e-11,
+      "groups": [
+        "train:2003-08-18:2:correlation",
+        "train:2005-12-12:1:trend"
+      ]
+    },
+    {
+      "step": 189,
+      "vocab_ce": 2.0689889424829744e-05,
+      "pointer_ce": 4.984252882422879e-05,
+      "pair_loss": 2.483648287032736e-10,
+      "groups": [
+        "train:2012-10-24:2:correlation",
+        "train:2012-10-03:0:trend"
+      ]
+    },
+    {
+      "step": 190,
+      "vocab_ce": 1.7426606063963845e-05,
+      "pointer_ce": 0.0001629315665923059,
+      "pair_loss": 3.7385017304103485e-10,
+      "groups": [
+        "train:2003-07-28:1:correlation",
+        "train:2000-06-22:2:trend"
+      ]
+    },
+    {
+      "step": 191,
+      "vocab_ce": 3.4225966373924166e-05,
+      "pointer_ce": 9.393760410603136e-05,
+      "pair_loss": 3.302711437669359e-10,
+      "groups": [
+        "train:2004-12-30:0:correlation",
+        "train:2003-08-04:0:trend"
+      ]
+    },
+    {
+      "step": 192,
+      "vocab_ce": 2.168073842767626e-05,
+      "pointer_ce": 4.973822433385067e-05,
+      "pair_loss": 4.874940451315979e-10,
+      "groups": [
+        "train:2003-06-27:1:correlation",
+        "train:2001-01-11:0:trend"
+      ],
+      "calibration_key": [
+        0.984375,
+        0.9921875,
+        0.96875
+      ]
+    },
+    {
+      "step": 193,
+      "vocab_ce": 2.307399336132221e-05,
+      "pointer_ce": 5.923686330788769e-05,
+      "pair_loss": 6.405627139827175e-10,
+      "groups": [
+        "train:2006-03-31:2:correlation",
+        "train:2010-09-13:0:trend"
+      ]
+    },
+    {
+      "step": 194,
+      "vocab_ce": 2.6686899218475446e-05,
+      "pointer_ce": 6.489167571999133e-05,
+      "pair_loss": 9.412468027214516e-11,
+      "groups": [
+        "train:2004-03-09:0:correlation",
+        "train:2010-06-03:2:trend"
+      ]
+    },
+    {
+      "step": 195,
+      "vocab_ce": 1.961704037967138e-05,
+      "pointer_ce": 4.768953294842504e-05,
+      "pair_loss": 3.0892438607210693e-10,
+      "groups": [
+        "train:2009-07-06:2:correlation",
+        "train:2005-03-29:2:trend"
+      ]
+    },
+    {
+      "step": 196,
+      "vocab_ce": 1.717329905659426e-05,
+      "pointer_ce": 6.345425936160609e-05,
+      "pair_loss": 1.887432432567948e-10,
+      "groups": [
+        "train:2002-04-19:1:correlation",
+        "train:2001-05-22:2:trend"
+      ]
+    },
+    {
+      "step": 197,
+      "vocab_ce": 1.6495261192321777,
+      "pointer_ce": 6.819948612246662e-05,
+      "pair_loss": 1.1864687204360962,
+      "groups": [
+        "train:2003-08-18:0:correlation",
+        "train:2004-10-19:0:trend"
+      ]
+    },
+    {
+      "step": 198,
+      "vocab_ce": 3.6282974178902805e-05,
+      "pointer_ce": 6.222455704119056e-05,
+      "pair_loss": 2.5928681424147726e-09,
+      "groups": [
+        "train:2007-12-21:2:correlation",
+        "train:2007-06-05:0:trend"
+      ]
+    },
+    {
+      "step": 199,
+      "vocab_ce": 1.0676565580070019e-05,
+      "pointer_ce": 5.335915557225235e-05,
+      "pair_loss": 3.03209436725016e-11,
+      "groups": [
+        "train:2007-11-15:1:correlation",
+        "train:2000-10-30:1:trend"
+      ]
+    },
+    {
+      "step": 200,
+      "vocab_ce": 1.6398507796111517e-05,
+      "pointer_ce": 0.0001260771823581308,
+      "pair_loss": 1.2154975637113097e-10,
+      "groups": [
+        "train:2006-12-15:0:correlation",
+        "train:2009-08-17:1:trend"
+      ]
+    },
+    {
+      "step": 201,
+      "vocab_ce": 2.1241205104161054e-05,
+      "pointer_ce": 5.898317613173276e-05,
+      "pair_loss": 3.5148203791912636e-10,
+      "groups": [
+        "train:2003-02-04:0:correlation",
+        "train:2008-01-08:2:trend"
+      ]
+    },
+    {
+      "step": 202,
+      "vocab_ce": 2.226175638497807e-05,
+      "pointer_ce": 8.476764196529984e-05,
+      "pair_loss": 1.0587743182188802e-10,
+      "groups": [
+        "train:2000-10-16:2:correlation",
+        "train:2013-04-22:1:trend"
+      ]
+    },
+    {
+      "step": 203,
+      "vocab_ce": 2.1330452000256628e-05,
+      "pointer_ce": 6.23885280219838e-05,
+      "pair_loss": 2.198113913109978e-10,
+      "groups": [
+        "train:2004-07-02:1:correlation",
+        "train:2010-10-11:2:trend"
+      ]
+    },
+    {
+      "step": 204,
+      "vocab_ce": 5.346938269212842e-05,
+      "pointer_ce": 7.702014409005642e-05,
+      "pair_loss": 6.263261020933442e-09,
+      "groups": [
+        "train:2007-03-02:0:correlation",
+        "train:2014-10-15:1:trend"
+      ]
+    },
+    {
+      "step": 205,
+      "vocab_ce": 2.802837116178125e-05,
+      "pointer_ce": 5.25470677530393e-05,
+      "pair_loss": 1.103233893129385e-10,
+      "groups": [
+        "train:2009-06-26:2:correlation",
+        "train:2009-09-22:0:trend"
+      ]
+    },
+    {
+      "step": 206,
+      "vocab_ce": 2.0782032012939453,
+      "pointer_ce": 6.568132084794343e-05,
+      "pair_loss": 1.5367703437805176,
+      "groups": [
+        "train:2008-07-15:2:correlation",
+        "train:2012-08-14:2:trend"
+      ]
+    },
+    {
+      "step": 207,
+      "vocab_ce": 0.0001609455212019384,
+      "pointer_ce": 6.755907816113904e-05,
+      "pair_loss": 5.013203185910697e-09,
+      "groups": [
+        "train:2005-04-19:1:correlation",
+        "train:2011-03-04:2:trend"
+      ]
+    },
+    {
+      "step": 208,
+      "vocab_ce": 3.974649735027924e-05,
+      "pointer_ce": 7.877826283220202e-05,
+      "pair_loss": 3.317647934153456e-09,
+      "groups": [
+        "train:2009-07-20:0:correlation",
+        "train:2008-03-13:1:trend"
+      ]
+    },
+    {
+      "step": 209,
+      "vocab_ce": 5.23884009453468e-05,
+      "pointer_ce": 6.735006900271401e-05,
+      "pair_loss": 5.0240784865707155e-09,
+      "groups": [
+        "train:2013-01-16:2:correlation",
+        "train:2012-09-05:1:trend"
+      ]
+    },
+    {
+      "step": 210,
+      "vocab_ce": 2.8050761102349497e-05,
+      "pointer_ce": 9.316975047113374e-05,
+      "pair_loss": 4.5262255055078526e-10,
+      "groups": [
+        "train:2007-03-23:1:correlation",
+        "train:2011-07-06:1:trend"
+      ]
+    },
+    {
+      "step": 211,
+      "vocab_ce": 2.4563811166444793e-05,
+      "pointer_ce": 7.806979556335136e-05,
+      "pair_loss": 5.987043083521826e-10,
+      "groups": [
+        "train:2004-10-12:0:correlation",
+        "train:2014-08-05:2:trend"
+      ]
+    },
+    {
+      "step": 212,
+      "vocab_ce": 4.717860065284185e-05,
+      "pointer_ce": 0.00013657636009156704,
+      "pair_loss": 1.6380048428743521e-09,
+      "groups": [
+        "train:2009-05-14:0:correlation",
+        "train:2001-09-07:2:trend"
+      ]
+    },
+    {
+      "step": 213,
+      "vocab_ce": 2.5800560251809657e-05,
+      "pointer_ce": 5.349305865820497e-05,
+      "pair_loss": 1.1754049955570167e-09,
+      "groups": [
+        "train:2008-09-24:1:correlation",
+        "train:2003-03-05:0:trend"
+      ]
+    },
+    {
+      "step": 214,
+      "vocab_ce": 3.570096305338666e-05,
+      "pointer_ce": 5.820178193971515e-05,
+      "pair_loss": 5.055612595228354e-10,
+      "groups": [
+        "train:2009-01-12:2:correlation",
+        "train:2005-06-29:2:trend"
+      ]
+    },
+    {
+      "step": 215,
+      "vocab_ce": 3.181233478244394e-05,
+      "pointer_ce": 7.0062349550426e-05,
+      "pair_loss": 6.346806413759509e-10,
+      "groups": [
+        "train:2006-05-22:2:correlation",
+        "train:2014-03-20:1:trend"
+      ]
+    },
+    {
+      "step": 216,
+      "vocab_ce": 3.258668220951222e-05,
+      "pointer_ce": 8.760610944591463e-05,
+      "pair_loss": 6.935741980740318e-10,
+      "groups": [
+        "train:2005-06-22:0:correlation",
+        "train:2008-10-15:2:trend"
+      ]
+    },
+    {
+      "step": 217,
+      "vocab_ce": 4.058899503434077e-05,
+      "pointer_ce": 6.506290810648352e-05,
+      "pair_loss": 2.6513564677088652e-09,
+      "groups": [
+        "train:2007-12-14:0:correlation",
+        "train:2002-12-19:1:trend"
+      ]
+    },
+    {
+      "step": 218,
+      "vocab_ce": 3.47319473803509e-05,
+      "pointer_ce": 7.25055142538622e-05,
+      "pair_loss": 7.472217289361538e-10,
+      "groups": [
+        "train:2011-08-17:0:correlation",
+        "train:2009-03-11:2:trend"
+      ]
+    },
+    {
+      "step": 219,
+      "vocab_ce": 4.6389402996283025e-05,
+      "pointer_ce": 4.505975084612146e-05,
+      "pair_loss": 5.074789921621914e-09,
+      "groups": [
+        "train:2005-05-17:0:correlation",
+        "train:2012-06-18:1:trend"
+      ]
+    },
+    {
+      "step": 220,
+      "vocab_ce": 2.4377721274504438e-05,
+      "pointer_ce": 5.018500814912841e-05,
+      "pair_loss": 3.966080242001624e-10,
+      "groups": [
+        "train:2006-05-22:2:correlation",
+        "train:2013-10-17:2:trend"
+      ]
+    },
+    {
+      "step": 221,
+      "vocab_ce": 0.005766076501458883,
+      "pointer_ce": 7.4859730375465e-05,
+      "pair_loss": 1.2055342040184769e-06,
+      "groups": [
+        "train:2000-07-14:0:correlation",
+        "train:2008-10-08:1:trend"
+      ]
+    },
+    {
+      "step": 222,
+      "vocab_ce": 2.140501601388678e-05,
+      "pointer_ce": 0.00010756901610875502,
+      "pair_loss": 2.8335056523332014e-10,
+      "groups": [
+        "train:2006-08-02:1:correlation",
+        "train:2014-10-29:2:trend"
+      ]
+    },
+    {
+      "step": 223,
+      "vocab_ce": 3.319875031593256e-05,
+      "pointer_ce": 6.387851317413151e-05,
+      "pair_loss": 1.095482260460301e-09,
+      "groups": [
+        "train:2008-02-13:1:correlation",
+        "train:2012-03-29:1:trend"
+      ]
+    },
+    {
+      "step": 224,
+      "vocab_ce": 1.9400700693950057e-05,
+      "pointer_ce": 0.00013410873361863196,
+      "pair_loss": 3.0095267944396653e-10,
+      "groups": [
+        "train:2003-07-07:2:correlation",
+        "train:2002-05-03:0:trend"
+      ],
+      "calibration_key": [
+        0.96875,
+        0.9869791666666666,
+        0.96875
+      ]
+    },
+    {
+      "step": 225,
+      "vocab_ce": 0.1831480711698532,
+      "pointer_ce": 7.691637438256294e-05,
+      "pair_loss": 1.437710307072848e-05,
+      "groups": [
+        "train:2007-05-14:0:correlation",
+        "train:2007-08-29:1:trend"
+      ]
+    },
+    {
+      "step": 226,
+      "vocab_ce": 3.537417796906084e-05,
+      "pointer_ce": 5.919250179431401e-05,
+      "pair_loss": 1.1513203723723109e-09,
+      "groups": [
+        "train:2014-11-26:0:correlation",
+        "train:2013-03-08:0:trend"
+      ]
+    },
+    {
+      "step": 227,
+      "vocab_ce": 5.213147233007476e-05,
+      "pointer_ce": 7.19021336408332e-05,
+      "pair_loss": 1.705043217725688e-09,
+      "groups": [
+        "train:2001-11-15:0:correlation",
+        "train:2004-01-09:1:trend"
+      ]
+    },
+    {
+      "step": 228,
+      "vocab_ce": 3.894968540407717e-05,
+      "pointer_ce": 0.00010197560186497867,
+      "pair_loss": 1.43038692002051e-09,
+      "groups": [
+        "train:2004-10-19:0:correlation",
+        "train:2008-03-13:2:trend"
+      ]
+    },
+    {
+      "step": 229,
+      "vocab_ce": 2.9085511414450593e-05,
+      "pointer_ce": 8.966233144747093e-05,
+      "pair_loss": 1.0077263468133424e-09,
+      "groups": [
+        "train:2002-10-09:0:correlation",
+        "train:2012-07-24:0:trend"
+      ]
+    },
+    {
+      "step": 230,
+      "vocab_ce": 2.4928956918301992e-05,
+      "pointer_ce": 0.00010853468847926706,
+      "pair_loss": 6.062697011088858e-10,
+      "groups": [
+        "train:2000-07-28:2:correlation",
+        "train:2013-07-17:1:trend"
+      ]
+    },
+    {
+      "step": 231,
+      "vocab_ce": 3.346694211359136e-05,
+      "pointer_ce": 4.513418389251456e-05,
+      "pair_loss": 1.1153632462068686e-09,
+      "groups": [
+        "train:2012-07-10:0:correlation",
+        "train:2007-08-08:2:trend"
+      ]
+    },
+    {
+      "step": 232,
+      "vocab_ce": 4.765788253280334e-05,
+      "pointer_ce": 6.717874930473045e-05,
+      "pair_loss": 4.246167861765571e-09,
+      "groups": [
+        "train:2001-12-31:1:correlation",
+        "train:2003-03-19:1:trend"
+      ]
+    },
+    {
+      "step": 233,
+      "vocab_ce": 7.524399552494287e-05,
+      "pointer_ce": 7.11650209268555e-05,
+      "pair_loss": 7.696515424981953e-09,
+      "groups": [
+        "train:2001-10-25:0:correlation",
+        "train:2002-11-06:0:trend"
+      ]
+    },
+    {
+      "step": 234,
+      "vocab_ce": 0.0001465845271013677,
+      "pointer_ce": 4.404648643685505e-05,
+      "pair_loss": 2.7611298136775986e-08,
+      "groups": [
+        "train:2013-10-03:1:correlation",
+        "train:2004-09-14:1:trend"
+      ]
+    },
+    {
+      "step": 235,
+      "vocab_ce": 2.664097785949707,
+      "pointer_ce": 0.00013090575521346182,
+      "pair_loss": 2.148040771484375,
+      "groups": [
+        "train:2011-08-17:2:correlation",
+        "train:2007-11-30:2:trend"
+      ]
+    },
+    {
+      "step": 236,
+      "vocab_ce": 2.6329702450311743e-05,
+      "pointer_ce": 3.9829566958360374e-05,
+      "pair_loss": 9.843400539111258e-10,
+      "groups": [
+        "train:2012-10-17:2:correlation",
+        "train:2001-08-16:1:trend"
+      ]
+    },
+    {
+      "step": 237,
+      "vocab_ce": 1.773953772499226e-05,
+      "pointer_ce": 8.299317414639518e-05,
+      "pair_loss": 1.88244905774404e-10,
+      "groups": [
+        "train:2004-08-16:0:correlation",
+        "train:2006-10-05:1:trend"
+      ]
+    },
+    {
+      "step": 238,
+      "vocab_ce": 2.7492133085615933e-05,
+      "pointer_ce": 4.3331274355296046e-05,
+      "pair_loss": 4.529502328765034e-10,
+      "groups": [
+        "train:2000-09-18:0:correlation",
+        "train:2011-07-27:2:trend"
+      ]
+    },
+    {
+      "step": 239,
+      "vocab_ce": 3.452512464718893e-05,
+      "pointer_ce": 7.091860607033595e-05,
+      "pair_loss": 1.1164478230796249e-09,
+      "groups": [
+        "train:2013-06-25:1:correlation",
+        "train:2012-03-29:2:trend"
+      ]
+    },
+    {
+      "step": 240,
+      "vocab_ce": 2.1785048375022598e-05,
+      "pointer_ce": 6.0392063460312784e-05,
+      "pair_loss": 7.330964169049992e-10,
+      "groups": [
+        "train:2011-03-04:1:correlation",
+        "train:2001-07-26:2:trend"
+      ]
+    },
+    {
+      "step": 241,
+      "vocab_ce": 3.697596548590809e-05,
+      "pointer_ce": 7.277377881109715e-05,
+      "pair_loss": 3.4391147707424352e-09,
+      "groups": [
+        "train:2013-12-06:2:correlation",
+        "train:2009-10-06:2:trend"
+      ]
+    },
+    {
+      "step": 242,
+      "vocab_ce": 2.077926546917297e-05,
+      "pointer_ce": 6.398292316589504e-05,
+      "pair_loss": 5.036681627323958e-10,
+      "groups": [
+        "train:2011-08-03:0:correlation",
+        "train:2013-02-22:2:trend"
+      ]
+    },
+    {
+      "step": 243,
+      "vocab_ce": 4.3740794353652745e-05,
+      "pointer_ce": 7.377949077636003e-05,
+      "pair_loss": 2.990785397116724e-09,
+      "groups": [
+        "train:2000-06-22:2:correlation",
+        "train:2013-07-24:0:trend"
+      ]
+    },
+    {
+      "step": 244,
+      "vocab_ce": 0.0002561600995250046,
+      "pointer_ce": 7.553069735877216e-05,
+      "pair_loss": 9.257220057179438e-08,
+      "groups": [
+        "train:2014-09-03:1:correlation",
+        "train:2014-12-18:2:trend"
+      ]
+    },
+    {
+      "step": 245,
+      "vocab_ce": 2.3453938410966657e-05,
+      "pointer_ce": 7.944728713482618e-05,
+      "pair_loss": 3.35438871124083e-10,
+      "groups": [
+        "train:2012-03-08:2:correlation",
+        "train:2007-12-14:1:trend"
+      ]
+    },
+    {
+      "step": 246,
+      "vocab_ce": 3.685679257614538e-05,
+      "pointer_ce": 7.062075019348413e-05,
+      "pair_loss": 2.859514403041885e-09,
+      "groups": [
+        "train:2004-03-30:2:correlation",
+        "train:2009-06-05:1:trend"
+      ]
+    },
+    {
+      "step": 247,
+      "vocab_ce": 2.5629473384469748e-05,
+      "pointer_ce": 0.00013321616279426962,
+      "pair_loss": 1.030678653535233e-09,
+      "groups": [
+        "train:2014-01-29:0:correlation",
+        "train:2006-08-16:1:trend"
+      ]
+    },
+    {
+      "step": 248,
+      "vocab_ce": 2.334213422727771e-05,
+      "pointer_ce": 0.00014075734361540526,
+      "pair_loss": 4.70097405447234e-10,
+      "groups": [
+        "train:2000-06-29:2:correlation",
+        "train:2012-04-20:0:trend"
+      ]
+    },
+    {
+      "step": 249,
+      "vocab_ce": 2.464520548528526e-05,
+      "pointer_ce": 6.913109245942906e-05,
+      "pair_loss": 5.039064165934803e-10,
+      "groups": [
+        "train:2001-11-15:0:correlation",
+        "train:2007-12-07:2:trend"
+      ]
+    },
+    {
+      "step": 250,
+      "vocab_ce": 4.556623753160238e-05,
+      "pointer_ce": 6.077193029341288e-05,
+      "pair_loss": 1.955629436167783e-09,
+      "groups": [
+        "train:2012-11-02:0:correlation",
+        "train:2009-07-13:1:trend"
+      ]
+    },
+    {
+      "step": 251,
+      "vocab_ce": 0.00016190452151931822,
+      "pointer_ce": 8.527409954695031e-05,
+      "pair_loss": 6.671101004940283e-08,
+      "groups": [
+        "train:2009-10-06:2:correlation",
+        "train:2011-07-20:2:trend"
+      ]
+    },
+    {
+      "step": 252,
+      "vocab_ce": 4.1885272366926074e-05,
+      "pointer_ce": 0.00013624070561490953,
+      "pair_loss": 4.045419554898899e-09,
+      "groups": [
+        "train:2006-06-27:0:correlation",
+        "train:2001-11-08:2:trend"
+      ]
+    },
+    {
+      "step": 253,
+      "vocab_ce": 3.3392381737940013e-05,
+      "pointer_ce": 0.0001873706205515191,
+      "pair_loss": 1.3053957914621606e-09,
+      "groups": [
+        "train:2008-04-11:1:correlation",
+        "train:2012-04-13:2:trend"
+      ]
+    },
+    {
+      "step": 254,
+      "vocab_ce": 3.079923044424504e-05,
+      "pointer_ce": 5.657021392835304e-05,
+      "pair_loss": 2.574702673285856e-10,
+      "groups": [
+        "train:2002-06-10:2:correlation",
+        "train:2003-04-24:2:trend"
+      ]
+    },
+    {
+      "step": 255,
+      "vocab_ce": 7.251179340528324e-05,
+      "pointer_ce": 9.4302260549739e-05,
+      "pair_loss": 1.4985216623131237e-08,
+      "groups": [
+        "train:2011-08-03:2:correlation",
+        "train:2004-02-24:2:trend"
+      ]
+    },
+    {
+      "step": 256,
+      "vocab_ce": 7.015742448857054e-05,
+      "pointer_ce": 7.745973562123254e-05,
+      "pair_loss": 6.726517565169843e-09,
+      "groups": [
+        "train:2007-10-18:2:correlation",
+        "train:2000-03-28:2:trend"
+      ],
+      "calibration_key": [
+        0.875,
+        0.9479166666666666,
+        0.9375
+      ]
+    }
+  ],
+  "router_history": [
+    {
+      "step": 1,
+      "loss": 1.0521974563598633
+    },
+    {
+      "step": 32,
+      "loss": 0.01006455346941948
+    },
+    {
+      "step": 64,
+      "loss": 0.0005196307902224362
+    },
+    {
+      "step": 96,
+      "loss": 0.0002538815315347165
+    },
+    {
+      "step": 128,
+      "loss": 0.00018231944704893976
+    },
+    {
+      "step": 160,
+      "loss": 0.00015543101471848786
+    },
+    {
+      "step": 192,
+      "loss": 0.0001355764688923955
+    }
+  ],
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "attention": {
+    "linear_layers": 24,
+    "delta_kernels": [
+      "fla.ops.gated_delta_rule.chunk.chunk_gated_delta_rule"
+    ]
+  },
+  "runtime": {
+    "base": "Qwen/Qwen3.5-9B",
+    "hidden_size": 4096,
+    "peak_cuda_allocated_bytes": 19128075264,
+    "peak_cuda_reserved_bytes": 21535653888
+  },
+  "seconds_this_invocation": 134.27345822200004,
+  "model_sha256": "b9518db165491a203a952470c7845dea07c87edb630301dbf3bc338b018cd524",
+  "parameters": {
+    "router": 312515,
+    "reader": 33602,
+    "connector": 262144,
+    "lm": 5111808
+  }
+}
