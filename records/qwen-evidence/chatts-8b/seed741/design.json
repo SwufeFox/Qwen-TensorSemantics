@@ -1,0 +1,31 @@
+{
+  "model": "bytedance-research/ChatTS-8B",
+  "revision": "7216a84034063c2d394901fe45d20a1e8d773a1f",
+  "official_repository": "https://github.com/NetManAIOps/ChatTS",
+  "source_zip_sha256": "e9278f00793c8b6d59f2ef6fd813af97d02ec601bfe8a835b111c6b65c1b24c6",
+  "source_panel_sha256": "64a64962b118324eda65f90c969ec06ad06bb95e2b84fa15420c59cf1308df0e",
+  "source_binding_sha256": "98c48de3ba1029b09677f905fc876b99511daf44ccba0b0cbe37522866ec2192",
+  "seed": 741,
+  "training_updates": 0,
+  "calibration_and_test": "Small, fixed descriptive paired panels. Not a new blind split.",
+  "cases": {
+    "financial": "Four archived correlation windows, four matched endpoint-reversal groups, four archived scalar comparison groups with the date and field interventions, including their missing/observed-zero and candidate point reads. Full 60 sessions by 30 industries.",
+    "in_range": "First 128 actual French sessions of 2025, all 30 industries. Natural endpoint swap and an interior rank-order intervention keeping first/last/marginals fixed.",
+    "integration": "Official two-series 256-point notebook reproduction. 128-point early/late pulse and aligned/opposed steps, matching margins, endpoints and provider metadata across counterfactuals."
+  },
+  "inputs": {
+    "native": "Individual complete industry trajectories go through official processor. A column with missing data is represented entirely as exact dated text including nulls. Full matrix membership is fixed before the question.",
+    "summary": "Remove just the provider patch placeholders, preserving its text summaries and any text-only columns.",
+    "blank": "Keep axes and question, withhold all values and summaries.",
+    "text": "All industries, all dates and exact returns/nulls, same frozen ChatTS language backbone."
+  },
+  "sample_budget": {
+    "native": "all cases",
+    "text": "all comparison cases and the first two windows of other 60-session tasks; in-range cases use the native and summary controls",
+    "summary": "first window per family plus the in-range cases",
+    "blank": "first window per 60-session family"
+  },
+  "primary": "Unrestricted generation. Score final Boolean separately from complete numeric evidence and literal readback. Pair both questions and both numeric worlds; retain invalids and missingness routes.",
+  "cached_baselines": "Join previous Qwen3.5-9B text point and operand-first predictions by actual date, matrix version and question, and previously archived flat-text correlation where questions coincide.",
+  "release": "Retrieve and verify result bundle, then stop this retained assignment and query usage."
+}

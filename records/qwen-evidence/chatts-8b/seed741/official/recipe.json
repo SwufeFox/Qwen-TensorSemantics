@@ -1,0 +1,30 @@
+{
+  "repository_example": "https://github.com/NetManAIOps/ChatTS/blob/main/demo/demo_hf.ipynb",
+  "archive": "inputs.npz",
+  "series_in_placeholder_order": {
+    "official-notebook": [
+      "official_first",
+      "official_second"
+    ],
+    "shape-0": [
+      "early_pulse"
+    ],
+    "shape-1": [
+      "late_pulse"
+    ],
+    "relationship-0": [
+      "step",
+      "step"
+    ],
+    "relationship-1": [
+      "step",
+      "opposed_step"
+    ],
+    "shape-summary": [],
+    "relationship-summary": []
+  },
+  "question_text": "Exact user message and expanded numeric metadata for each summary-only control are stored in predictions.jsonl.",
+  "official_template": "<|im_start|>system\nYou are a helpful assistant.<|im_end|><|im_start|>user\n{question}<|im_end|><|im_start|>assistant\n",
+  "official_decoding": "set_seed(741) then load the complete checkpoint, default sampling 0.6/top_p .95/top_k 20, max 300, cache on.",
+  "known_controls": "System message You are a helpful assistant. and the archived user prompt, tokenizer.apply_chat_template(enable_thinking=False,add_generation_prompt=True), greedy, cache on, initially capped at 96. For all truncated synthetic outputs continue to 256 with the same input; preceding token IDs must match. The official example is open-ended and reported qualitatively."
+}

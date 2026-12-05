@@ -1,0 +1,428 @@
+[
+  {
+    "id": "extension-train-0000/vector/base",
+    "condition": "base",
+    "raw_input": {
+      "assets": [
+        "a"
+      ],
+      "dates": [
+        "2000-01-01",
+        "2000-01-02",
+        "2000-01-03"
+      ],
+      "axes": [
+        "time (UTC date ascending)",
+        "asset (identifier)",
+        "element (unordered estimates, where applicable)"
+      ],
+      "fields": [
+        {
+          "name": "f",
+          "kind": "set",
+          "unit": "USD",
+          "mapping": "identity",
+          "definition": "Unordered institutional estimates.",
+          "values": [
+            [
+              [
+                0,
+                3,
+                null
+              ]
+            ],
+            [
+              [
+                null,
+                null,
+                null
+              ]
+            ],
+            [
+              [
+                161,
+                null,
+                null
+              ]
+            ]
+          ],
+          "lengths": [
+            [
+              3
+            ],
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ],
+          "mask": [
+            [
+              [
+                true,
+                true,
+                false
+              ]
+            ],
+            [
+              [
+                false,
+                false,
+                false
+              ]
+            ],
+            [
+              [
+                true,
+                false,
+                false
+              ]
+            ]
+          ],
+          "norm": {
+            "offset": 80.5,
+            "scale": 80.5,
+            "valid": 3
+          }
+        }
+      ]
+    },
+    "ast": {
+      "op": "vec_mean",
+      "field": "f",
+      "asset": "a",
+      "time": 0
+    },
+    "gold": 1.5,
+    "path": "text-only unordered set",
+    "text_tokens": 257,
+    "real_numeric_series": 0,
+    "input_ids_sha256": "85e9925c95c49f78f7290c161f217815bcf7fb39e97a497f44029b05cd152a8a",
+    "processor_tensor_shape": null,
+    "normalized_input_sha256": null,
+    "provider_stats_sha256": null,
+    "reconstructed_values": 0,
+    "max_abs_reconstruction_error": null,
+    "cent_mismatches": 0,
+    "completion": "{\"value\": 80.5}",
+    "generated_ids": [
+      4913,
+      957,
+      788,
+      220,
+      23,
+      15,
+      13,
+      20,
+      92,
+      151645
+    ],
+    "output_tokens": 10,
+    "max_new_tokens": 128,
+    "ended_eos": true,
+    "truncated": false,
+    "official_seed": null,
+    "effective_input_tokens": 257,
+    "numeric_patch_count": 0,
+    "encoder_called": false,
+    "ts_hidden_sha256": null,
+    "first_token_argmax": 4913,
+    "first_logits_sha256": "1b048170056d50eb749c01717e2cbf900eacacacbfd6cfb6f2b4cd5d7075021f",
+    "elapsed_seconds": 0.5246248660005222,
+    "peak_allocated_gib": 15.452544212341309,
+    "peak_reserved_gib": 24.509765625,
+    "score": {
+      "answer": 80.5,
+      "valid": true,
+      "correct": false,
+      "format_kind": "json",
+      "numeric_error": 79.0,
+      "error": "incorrect_value"
+    }
+  },
+  {
+    "id": "extension-train-0000/vector/elements",
+    "condition": "elements",
+    "raw_input": {
+      "assets": [
+        "a"
+      ],
+      "dates": [
+        "2000-01-01",
+        "2000-01-02",
+        "2000-01-03"
+      ],
+      "axes": [
+        "time (UTC date ascending)",
+        "asset (identifier)",
+        "element (unordered estimates, where applicable)"
+      ],
+      "fields": [
+        {
+          "name": "f",
+          "kind": "set",
+          "unit": "USD",
+          "mapping": "identity",
+          "definition": "Unordered institutional estimates.",
+          "values": [
+            [
+              [
+                null,
+                3,
+                0
+              ]
+            ],
+            [
+              [
+                null,
+                null,
+                null
+              ]
+            ],
+            [
+              [
+                161,
+                null,
+                null
+              ]
+            ]
+          ],
+          "lengths": [
+            [
+              3
+            ],
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ],
+          "mask": [
+            [
+              [
+                false,
+                true,
+                true
+              ]
+            ],
+            [
+              [
+                false,
+                false,
+                false
+              ]
+            ],
+            [
+              [
+                true,
+                false,
+                false
+              ]
+            ]
+          ],
+          "norm": {
+            "offset": 80.5,
+            "scale": 80.5,
+            "valid": 3
+          }
+        }
+      ]
+    },
+    "ast": {
+      "op": "vec_mean",
+      "field": "f",
+      "asset": "a",
+      "time": 0
+    },
+    "gold": 1.5,
+    "path": "text-only unordered set",
+    "text_tokens": 258,
+    "real_numeric_series": 0,
+    "input_ids_sha256": "81318d1b4cb004f028fb0c00cc3618794b03c64d98a2e03fca064a83a7bccea0",
+    "processor_tensor_shape": null,
+    "normalized_input_sha256": null,
+    "provider_stats_sha256": null,
+    "reconstructed_values": 0,
+    "max_abs_reconstruction_error": null,
+    "cent_mismatches": 0,
+    "completion": "{\"value\": 80.5}",
+    "generated_ids": [
+      4913,
+      957,
+      788,
+      220,
+      23,
+      15,
+      13,
+      20,
+      92,
+      151645
+    ],
+    "output_tokens": 10,
+    "max_new_tokens": 128,
+    "ended_eos": true,
+    "truncated": false,
+    "official_seed": null,
+    "effective_input_tokens": 258,
+    "numeric_patch_count": 0,
+    "encoder_called": false,
+    "ts_hidden_sha256": null,
+    "first_token_argmax": 4913,
+    "first_logits_sha256": "87541eeb82b3bdccff0d60c474133f577ddeb1c7c6ee80d4994892cee278e08e",
+    "elapsed_seconds": 0.5135483589983778,
+    "peak_allocated_gib": 15.452780723571777,
+    "peak_reserved_gib": 24.509765625,
+    "score": {
+      "answer": 80.5,
+      "valid": true,
+      "correct": false,
+      "format_kind": "json",
+      "numeric_error": 79.0,
+      "error": "incorrect_value"
+    }
+  },
+  {
+    "id": "extension-train-0000/vector/empty",
+    "condition": "empty",
+    "raw_input": {
+      "assets": [
+        "a"
+      ],
+      "dates": [
+        "2000-01-01",
+        "2000-01-02",
+        "2000-01-03"
+      ],
+      "axes": [
+        "time (UTC date ascending)",
+        "asset (identifier)",
+        "element (unordered estimates, where applicable)"
+      ],
+      "fields": [
+        {
+          "name": "f",
+          "kind": "set",
+          "unit": "USD",
+          "mapping": "identity",
+          "definition": "Unordered institutional estimates.",
+          "values": [
+            [
+              [
+                0,
+                3,
+                null
+              ]
+            ],
+            [
+              [
+                null,
+                null,
+                null
+              ]
+            ],
+            [
+              [
+                161,
+                null,
+                null
+              ]
+            ]
+          ],
+          "lengths": [
+            [
+              3
+            ],
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ],
+          "mask": [
+            [
+              [
+                true,
+                true,
+                false
+              ]
+            ],
+            [
+              [
+                false,
+                false,
+                false
+              ]
+            ],
+            [
+              [
+                true,
+                false,
+                false
+              ]
+            ]
+          ],
+          "norm": {
+            "offset": 80.5,
+            "scale": 80.5,
+            "valid": 3
+          }
+        }
+      ]
+    },
+    "ast": {
+      "op": "vec_mean",
+      "field": "f",
+      "asset": "a",
+      "time": 1
+    },
+    "gold": null,
+    "path": "text-only unordered set",
+    "text_tokens": 257,
+    "real_numeric_series": 0,
+    "input_ids_sha256": "6d3ca807250b3c660abde1a11cc2758beca00719c1082dff6ba3c07d2e4c5db0",
+    "processor_tensor_shape": null,
+    "normalized_input_sha256": null,
+    "provider_stats_sha256": null,
+    "reconstructed_values": 0,
+    "max_abs_reconstruction_error": null,
+    "cent_mismatches": 0,
+    "completion": "{\"value\": 80.5}",
+    "generated_ids": [
+      4913,
+      957,
+      788,
+      220,
+      23,
+      15,
+      13,
+      20,
+      92,
+      151645
+    ],
+    "output_tokens": 10,
+    "max_new_tokens": 128,
+    "ended_eos": true,
+    "truncated": false,
+    "official_seed": null,
+    "effective_input_tokens": 257,
+    "numeric_patch_count": 0,
+    "encoder_called": false,
+    "ts_hidden_sha256": null,
+    "first_token_argmax": 4913,
+    "first_logits_sha256": "8a6471470b16f4946698e5f00b66c37d4ca51e68d77fe134051cb9f66ddabc4b",
+    "elapsed_seconds": 0.5164716809995298,
+    "peak_allocated_gib": 15.452544212341309,
+    "peak_reserved_gib": 24.509765625,
+    "score": {
+      "answer": 80.5,
+      "valid": true,
+      "correct": false,
+      "format_kind": "json",
+      "numeric_error": null,
+      "error": "missing_returned_as_number"
+    }
+  }
+]

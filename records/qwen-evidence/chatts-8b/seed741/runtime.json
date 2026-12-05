@@ -1,0 +1,84 @@
+{
+  "hardware": "NVIDIA A100-SXM4-40GB",
+  "assignments_at_start": [
+    "Current balance: 117.56 compute units",
+    "Usage rate: 9.59/hr",
+    "Active assignments: 1"
+  ],
+  "assignments_before_release": [
+    "Current balance: 111.14 compute units",
+    "Usage rate: 9.59/hr",
+    "Active assignments: 1"
+  ],
+  "assignments_after_release": [
+    "Current balance: 111.14 compute units",
+    "Usage rate: 0.00/hr",
+    "Active assignments: 0"
+  ],
+  "compute_units_balance_difference": "6.42",
+  "wall_minutes_from_start_sample_to_release_confirmation": 38.218,
+  "usage_scope": "One retained assignment. Account balance difference for the observation interval includes setup, download, generation, verification, transfer and idle time. GPU generation-only times are recorded per real request.",
+  "start_utc": "2026-12-05T12:53:57.539857+00:00",
+  "release_utc": "2026-12-05T13:32:10.632367+00:00",
+  "release_confirmed": true,
+  "session": "tensor-sense-4f1571334e",
+  "stop_response": [
+    "[colab] Stopping session 'tensor-sense-4f1571334e'...",
+    "[colab] Session terminated."
+  ],
+  "software": {
+    "torch": "2.14.1+cu130",
+    "transformers": "4.52.4",
+    "tokenizers": "0.21.4",
+    "huggingface_hub_inference": "0.34.4",
+    "dtype": "FP16",
+    "attention": "SDPA"
+  },
+  "model": "bytedance-research/ChatTS-8B",
+  "revision": "7216a84034063c2d394901fe45d20a1e8d773a1f",
+  "weight_shards_sha256": {
+    "pytorch_model-00001-of-00004.bin": "f99f086fd1bf92bd3aab1bb91fee2c840df0af525f8038cae1d7b1b8900480ee",
+    "pytorch_model-00002-of-00004.bin": "b8700532091097ce1c635bfcd6b3c3fe0da628a7d7def61fa16015a72f52a535",
+    "pytorch_model-00003-of-00004.bin": "0fb0a51248089c6b0a05086e5f32497cc14661530afca9aa42c70c1319577cc0",
+    "pytorch_model-00004-of-00004.bin": "0b961b2c4237ebfb312192e27bfd3999d3488120fe152a98ad7f1294f179bcfa"
+  },
+  "upstream_source_sha256": {
+    "config.json": "0ed2594c846d8a52586d2c2ff5754def1f15a99a9692ec7645104950205df112",
+    "processing_qwen3_ts.py": "cc6fb71c6e6a7c9cf4ef9e5df2b563cd9d0e201a8af8d4ec0199d2a71f640505",
+    "modeling_qwen3_ts.py": "05476d81fd48c92b05f24e8896fedcdec4e1df8087bcd1cf6575d67f996a629a",
+    "configuration_qwen3_ts.py": "9140c0fb47f43bd4ef8d7dab3e3e3b28c2fbec9d99247161a112531d874529ad",
+    "generation_config.json": "787409d8b23543ca6a24affbca01de9251ec48e5b0f268911ca92daabde329bf",
+    "tokenizer.json": "f58249c804f02dc95986d90822c6ca889b91cfdd40befa5066ff7d50fce80342",
+    "processor_config.json": "c0c3a152ffc3e49eb0e36a84415cdd3b7a57219950c62b370401fe5970f40c26",
+    "chat_template.jinja": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+  },
+  "phases_seconds": {
+    "download_prepare_verify": 95.51901691600142,
+    "official_example_and_initial_controls": 36.11897655299981,
+    "finance_in_process_including_load": 724.6174966690014,
+    "finance_subprocess": 726.3478934509985,
+    "truncated_smoke_greedy_replay_generation": 13.04757451399928,
+    "width_control_subprocess": 64.88949722600228
+  },
+  "focused_pytest": "49 passed in 0.21s",
+  "transfer_bundle_sha256": "df849e940483ee6c93bc5d29b8c185d8a6d8d2fee6414d6ca3680c6059563dca",
+  "finance_input_bundle_sha256": "47d8a941e85acf58c672b76b3204d32739b65fcb164ac2ce71e2071cae9d624f",
+  "supplement_input_bundle_sha256": "2461708f68be6a354f2b334abcf66fcbf9f9d852e73386d45843e1656b1040a7",
+  "final_experiment_sources": {
+    "scripts/chatts_inference.py": "4b46b4b5130826a6260b3cb14037a7c5dbbddc7050b2734561193d8839b84a2f",
+    "scripts/chatts_finance_panel.py": "72bdafd9220439a1f5004efbd6819d05976bec013e1181ff181730ae6edcdc59",
+    "scripts/chatts_baseline.py": "e269181fb01365795dbdb37abbeed9a3a281bcf6a4a923d9058b536e757fbc1a",
+    "tests/test_chatts_inference.py": "dc4b61e519e97fe4ecc6b0c5a987522bc5c60feec5e5b6076f41698100f6b684",
+    "tests/test_chatts_finance_panel.py": "b3694d6a4fbe0174533dc111383b6950edcdf6d3aa366e023106cb43cc4594ce"
+  },
+  "finance_sources_sha256": {
+    "scripts/chatts_inference.py": "4b46b4b5130826a6260b3cb14037a7c5dbbddc7050b2734561193d8839b84a2f",
+    "scripts/chatts_finance_panel.py": "72bdafd9220439a1f5004efbd6819d05976bec013e1181ff181730ae6edcdc59",
+    "scripts/chatts_baseline.py": "4089bf17cd059792329009c5eacaa06cccb7be12d7b5fc5d87119864c04693f1",
+    "tests/test_chatts_inference.py": "dc4b61e519e97fe4ecc6b0c5a987522bc5c60feec5e5b6076f41698100f6b684",
+    "tests/test_chatts_finance_panel.py": "b3694d6a4fbe0174533dc111383b6950edcdf6d3aa366e023106cb43cc4594ce"
+  },
+  "official_reproduction_source_sha256": "b18b466698db6d47793c8e336f4ec6263e48bcbac64bcdde461a98936aaf417d",
+  "financial_request_count": 168,
+  "actual_financial_generations": 157
+}
