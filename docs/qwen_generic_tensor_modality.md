@@ -1,6 +1,6 @@
 # 冻结 9B 对完整数值张量的读出与作答
 
-研究目标是让同一份张量表示保留全部数值、日期、字段、单位和缺失信息，由语言模型根据问题选择地址、理解数值并执行操作。本轮保留 TensorReader 与字段路由基线，复用旧的完整矩阵投影器、冻结 4B 和 9B 权重及同一台 A100。主对照用时 213 秒。语言模型和编码器的优化器更新数均为零。 [冻结设计](../records/qwen-evidence/generic-modality/seed741/design.json) · [结果与校验清单](../records/qwen-evidence/generic-modality/seed741/results.json)
+研究目标是让同一份张量表示保留全部数值、日期、字段、单位和缺失信息，由语言模型根据问题选择地址、理解数值并执行操作。首轮保留 TensorReader 与字段路由基线，复用旧的完整矩阵投影器，在同一台 A100 上比较冻结的 4B 和 9B。该轮主对照用时 213 秒，语言模型和编码器的优化器更新数均为零。[冻结设计](../records/qwen-evidence/generic-modality/seed741/design.json) · [结果与校验清单](../records/qwen-evidence/generic-modality/seed741/results.json)
 
 此前 60×30 完整矩阵每行业每十日形成一块，共 180 块。旧 4B 的监督标量头在相关翻转上，先对齐再联合训练为 0/190 对均正确，从首步联合训练为 1/190。更早的**另一套小矩阵**实验中，冻结末层状态的两个监督探针各自读对 384/384 个观测方向和映射选择，原词表仍为 0/48 个四联全对。这两批结果分别提出了数值保真和语言模型实际使用的问题。 [完整矩阵历史对照](qwen_market_experiment.md#标量判断头的-a100-开发集结果) · [冻结隐状态探针](qwen_bottlenecks.md#观测方向保留在主干表示中)
 
@@ -119,3 +119,7 @@ python -m scripts.qwen_cell_binding \
   --adapter records/qwen-evidence/cell-binding/seed741/literal/adapter.pt \
   --out runs/replay-cell-binding
 ```
+
+## 五日均值与首尾差值的表达式迁移
+
+后续实验沿用冻结 9B、已训练双槽和先写操作数的作答协议。问题从抄取两个已给定的报价改为在同一子窗口计算两种表达式。四个新窗口的输入和真值已在 CPU 冻结，模型生成次数为 0。[实验设计、预检与复现](qwen_expression_transfer.md)

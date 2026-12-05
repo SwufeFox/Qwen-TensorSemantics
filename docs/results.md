@@ -1,6 +1,6 @@
-# 实测与首轮判断
+# 合成张量 A/B 的 CPU、T4 与 L4 实测
 
-**结论：证据不足。** 固定版 SmolLM2-135M 的 A、B 两组均完成真实训练、断点恢复与自回归生成。两组都未通过单场景的四联正控制，正式 GPU pilot 和模型测试为 not_run。现有结果不足以支持投入扩展实验，也不足以判断表示方法在正式测试上的相对表现。
+固定版 SmolLM2-135M 的两组均完成真实训练、断点恢复与自回归生成，在 CPU 和 T4 的单场景四联上均为 0/1，正式测试状态为 `not_run`。随后 Qwen3.5-4B 在 L4 完成 48 个开发场景，两组各为 0/48 个四联全对。下文按运行顺序保留原始记录。[L4 完整开发对照](#qwen35-4b-在-l4-上的完整开发对照) · [真实行业矩阵上的后续实测](qwen_generic_tensor_modality.md#逐格读回与双数比较)
 
 ## 数据、程序与扩展自检
 
@@ -53,13 +53,13 @@ A 的两个倒数定义题都正确列出了端点和 inverse 映射，却仍按
 
 两组均为 float32。CPU 运行共享工作区资源，墙钟包含环境负载变化，不能单独归因于表示方法。显存无测量值，本机电费或按量账单未获得。
 
-Colab CLI 0.8.0 已实测。网络探针返回 HTTP 200，默认登录在首次 OAuth 提示处阻塞，ADC 路径返回 DefaultCredentialsError。配额未能核验。没有发出 T4 分配请求，分配 0 秒，无远端产物及运行时需要释放。本地输入包已生成。账户持有人完成一次 CLI OAuth 或配置具备官方所列 scopes 的 ADC 后，可用只读探针确认会话及用量。 [CLI OAuth 原始探针](../records/colab-probe.txt) · [ADC 探针](../records/colab-adc.txt) · [调度记录](../records/colab-controller.json)
+CPU 预试期间首次探测 Colab CLI 0.8.0。网络探针返回 HTTP 200，默认登录停在首次 OAuth 提示，ADC 路径返回 `DefaultCredentialsError`。该次探针只完成本地打包，T4 分配次数为 0。后续实际分配和释放记录列在下文。[CLI OAuth 原始探针](../records/colab-probe.txt) · [ADC 探针](../records/colab-adc.txt) · [调度记录](../records/colab-controller.json) · [T4 样本内实测](#正式-t4-流程的样本内门槛)
 
-没有适用 API 凭据和授权调用预算，实测适配器落盘 not_run。API 调用次数为 0。没有 API 或 Colab 账单用于部署成本比较。 [API 状态](../records/api.json)
+该阶段的 API 适配器记录 `not_run` 和 0 次请求。当时的资源记录只覆盖 CPU 墙钟和 Colab 登录探针。[API 状态](../records/api.json)
 
 ## 复核与产物
 
-从全新虚拟环境安装 wheel，成功复现冻结的核心 manifest，并重新评分程序上界。Colab notebook 的结构和 Python 单元通过本地校验。对损坏的输入包，远端 worker 入口在本机按失败路径导出状态，并通过归档 SHA-256 校验。真实远端上传、CUDA 执行、回收和释放仍待有凭据后验证。 [失败导出自检](../records/remote-export-selfcheck.json)
+从全新虚拟环境安装 wheel，成功复现冻结的核心 manifest，并重新评分程序上界。Colab notebook 的结构和 Python 单元通过本地校验。对损坏的输入包，远端 worker 入口在本机按失败路径导出状态，并通过归档 SHA-256 校验。随后的 T4 运行实际完成了传输、CUDA 训练、结果回收和释放。[失败导出自检](../records/remote-export-selfcheck.json) · [T4 回收记录](../records/formal-tensor-ab/colab/controller.json)
 
 两组逐样本预测、更新日志和可恢复检查点在本地 CPU 工件包。记录同时包含两套 manifest、程序上界原始输出、单条无标签推理样例和 SHA-256。 [校验记录](../records/artifacts.SHA256SUMS)
 

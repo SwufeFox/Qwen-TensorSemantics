@@ -1,0 +1,134 @@
+{
+  "full_input_positions": {
+    "core": {
+      "text": {
+        "requests": 32,
+        "total": 478128,
+        "minimum": 14905,
+        "maximum": 15014,
+        "mean": 14941.5
+      },
+      "soft": {
+        "requests": 32,
+        "total": 334824,
+        "minimum": 10462,
+        "maximum": 10464,
+        "mean": 10463.25
+      },
+      "keyed_text": {
+        "requests": 32,
+        "total": 501456,
+        "minimum": 15634,
+        "maximum": 15743,
+        "mean": 15670.5
+      },
+      "verbose_text": {
+        "requests": 32,
+        "total": 981072,
+        "minimum": 30622,
+        "maximum": 30731,
+        "mean": 30658.5
+      },
+      "reduction_vs_matched_compact_text": 0.2997189037245257
+    },
+    "point": {
+      "text": {
+        "requests": 8,
+        "total": 119063,
+        "minimum": 14845,
+        "maximum": 14956,
+        "mean": 14882.875
+      },
+      "soft": {
+        "requests": 8,
+        "total": 83237,
+        "minimum": 10404,
+        "maximum": 10406,
+        "mean": 10404.625
+      },
+      "keyed_text": {
+        "requests": 8,
+        "total": 124895,
+        "minimum": 15574,
+        "maximum": 15685,
+        "mean": 15611.875
+      },
+      "verbose_text": {
+        "requests": 8,
+        "total": 244799,
+        "minimum": 30562,
+        "maximum": 30673,
+        "mean": 30599.875
+      },
+      "reduction_vs_matched_compact_text": 0.3008995237815274
+    },
+    "permutation": {
+      "text": {
+        "requests": 32,
+        "total": 478128,
+        "minimum": 14905,
+        "maximum": 15014,
+        "mean": 14941.5
+      },
+      "soft": {
+        "requests": 32,
+        "total": 334824,
+        "minimum": 10462,
+        "maximum": 10464,
+        "mean": 10463.25
+      },
+      "keyed_text": {
+        "requests": 32,
+        "total": 501456,
+        "minimum": 15634,
+        "maximum": 15743,
+        "mean": 15670.5
+      },
+      "verbose_text": {
+        "requests": 32,
+        "total": 981072,
+        "minimum": 30622,
+        "maximum": 30731,
+        "mean": 30658.5
+      },
+      "reduction_vs_matched_compact_text": 0.2997189037245257
+    },
+    "scalar": {
+      "scalar": {
+        "requests": 18,
+        "total": 1168,
+        "minimum": 63,
+        "maximum": 66,
+        "mean": 64.88888888888889
+      }
+    }
+  },
+  "distinct_matrix_views": 32,
+  "decoded_matrix_cell_exposures": 57600,
+  "native_chat_prefix": "<|im_start|>user\n",
+  "native_chat_suffix": "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "requests_by_kind": {
+    "core": 32,
+    "point": 8,
+    "permutation": 32,
+    "scalar": 18
+  },
+  "core_true_by_expression": {
+    "mean": 8,
+    "delta": 8
+  },
+  "adapter": {
+    "checkpoint_sha256": "ad06563cfaacaa230e75d5919a51196642db9528cd853820b6118cf3332adc03",
+    "distinct_observed_quotes": 913,
+    "distinct_bf16_pairs": 913,
+    "observed_zero_distinct_from_missing": true,
+    "missing_collides_with_observed": false,
+    "adapter_parameters": 811008,
+    "output_slots": 2,
+    "width": 4096
+  },
+  "model_generations": 0,
+  "optimizer_steps": 0,
+  "factual_missing_cells": 0,
+  "factual_observed_zeros": 27
+}

@@ -1,6 +1,6 @@
 # Qwen3.5-4B 趋势答证实验方案
 
-本页保留已完成的首轮设计与实测。当前研究入口见 [高维金融张量与候选表达式预筛选实验](qwen_market_experiment.md)。
+本页保留 4B 合成趋势答证的设计和 L4 首轮实测。三个训练组在基本开发面板上均为 0/48 个四联全对。后续真实行业收益研究分别记录了已训练模型的完整矩阵基线和冻结 9B 的五日表达式迁移。[首轮实测](#首轮实测) · [完整矩阵基线](qwen_market_experiment.md#从完整矩阵选择字段) · [五日表达式迁移](qwen_expression_transfer.md)
 
 首轮检验两个问题。B 能否在同一次生成中定位证据并完成趋势判断，以及给相同的语言适配参数预算重新分配目标模块后，B 的严格四联是否改善。沿用前次 Qwen3.5-4B 的固定权重版本、原生 BF16 和末四层适配，使用新的 Matrix 题面和独立场景。 [历史瓶颈诊断](qwen_bottlenecks.md)
 
@@ -26,7 +26,7 @@ FFN 对照沿用 `gate_proj`、`up_proj`、`down_proj` 的 rank 16。Attention+F
 
 ## 后续独立对照
 
-这些入口各自运行，首轮不会串起后续训练。各对照使用已归档的同数据、相同种子、相同精度和环境的首轮结果作参照。跨运行的 GPU、PyTorch 和 CUDA 版本都记录在结果中。
+下列四项是原方案中可单独运行的对照。本文归档的三组结果来自首轮 `routing`。各项设计以同数据、相同种子和精度的首轮结果为参照，并记录 GPU、PyTorch 和 CUDA 版本。
 
 | 对照 | 唯一计划改动 |
 | --- | --- |
@@ -50,7 +50,7 @@ python scripts/package_run.py --evidence-data runs/qwen-evidence-prepared/data \
   --output runs/qwen-evidence-prepared/input.tar.gz
 ```
 
-待启动时，用运行环境中的 Colab CLI 0.8.0 和已授权 OAuth 会话进入首轮。控制器使用先前生成的包，校验传输并在回收后释放本次运行时。各阶段使用新的输出目录。
+复现首轮时，使用 Colab CLI 0.8.0 和已授权的 OAuth 会话。控制器校验输入包的传输，在回收后释放本次运行时。各阶段使用新的输出目录。
 
 ```bash
 python scripts/colab_controller.py --auth oauth2 --gpu L4 --evidence-stage routing \

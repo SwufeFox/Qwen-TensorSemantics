@@ -12,3 +12,5 @@
 两种顺序、两组模型的四联全对均为 0/1，切换目标量和观测量后的成对答证正确均为 0/2。A 先给证据时，在 x 从 6 下降到 2 的倒数题上正确列出端点和 inverse，却判断 q 没有上升。B 在 x 从 2 上升到 6 时也列对了倒数映射，却判断 q 上升。这个结果表明错误能在单场景复现。单场景和单训练种子无法确定输出顺序的普遍效果，也无法分离之前混合训练与单题曝光频次的影响。
 
 按门槛，八个独立开发场景和 T4 pilot 均未运行。B 数值槽位探针的触发条件是 A 通过且 B 失败，本次未触发。总 CPU 墙钟为 864.9 秒。9 项测试通过。另实测从消融检查点恢复时按证据优先生成，旧检查点的单条独立推理输出与此前记录逐字一致。 [阶段状态](../records/joint-diagnostic/status.json) · [A 消融原始预测](../records/joint-diagnostic/ablation-A.predictions.jsonl) · [B 消融原始预测](../records/joint-diagnostic/ablation-B.predictions.jsonl)
+
+同一场景的后续诊断分别给出正确证据前缀和显式方向监督，继续核对目标量判断。[本轮运行命令](experiment_spec.md#联合正控制-cpu-诊断) · [后续逐项结果](trend_progress.md)
