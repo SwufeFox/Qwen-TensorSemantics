@@ -1,0 +1,34 @@
+{
+  "completed": {
+    "expression-matrix-diagnostics": {
+      "seconds": 349.86922550201416,
+      "argv": [
+        "-m",
+        "scripts.qwen_expression_transfer",
+        "infer",
+        "--base9",
+        "base",
+        "--arms",
+        "text",
+        "soft",
+        "--out",
+        "output/expression"
+      ]
+    },
+    "expression-reduction": {
+      "seconds": 2.2777833938598633,
+      "argv": [
+        "-m",
+        "scripts.qwen_expression_transfer",
+        "score",
+        "--run",
+        "output/expression"
+      ]
+    }
+  },
+  "started": 1796514074.7235622,
+  "status": "complete",
+  "phase": "finished",
+  "phase_started": 1796514424.5932372,
+  "ended": 1796514426.8714316
+}

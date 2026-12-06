@@ -25,6 +25,10 @@ def test_saved_inputs_reconstruct_all_displayed_cells_and_exact_question_suffixe
     def expose_pair(values, mask):
         return torch.stack((torch.nan_to_num(values), mask.float()), dim=1).unsqueeze(-1)
 
+    def expose_context(values, mask, *, cell_ids, shape):
+        assert tuple(shape) == (60, 30)
+        return torch.stack((torch.nan_to_num(values), cell_ids.float()), dim=1).unsqueeze(-1)
+
     for r in requests:
         entry = index[r['id']]
         suffix = tokens[entry['suffix']]
@@ -48,6 +52,10 @@ def test_saved_inputs_reconstruct_all_displayed_cells_and_exact_question_suffixe
         cells = tokens['cells']
         np.testing.assert_array_equal(soft[pos], np.where(mask, pp, 0).astype(np.float32).ravel()[cells])
         np.testing.assert_array_equal(soft[pos + 1], mask.ravel()[cells])
+        contextual = prompt_embeddings(r, 'context', entry, tokens, arrays, meta, embedding, expose_context)[:, 0].numpy()
+        np.testing.assert_array_equal(contextual[is_native], native[is_native])
+        np.testing.assert_array_equal(contextual[pos], soft[pos])
+        np.testing.assert_array_equal(contextual[pos + 1], cells)
 
 
 def test_offline_cli_counts_missing_results_and_preserves_matched_comparisons(tmp_path, monkeypatch):

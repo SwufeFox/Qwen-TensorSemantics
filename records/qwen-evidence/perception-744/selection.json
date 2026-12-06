@@ -1,0 +1,25 @@
+{
+  "selected": "trained",
+  "secondary_open": "place",
+  "utc": "2026-12-05T23:58:40.973275+00:00",
+  "epoch": 1796515120.973275,
+  "base": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "weights": {
+    "records/qwen-evidence/cell-binding/seed741/literal/adapter.pt": "ad06563cfaacaa230e75d5919a51196642db9528cd853820b6118cf3332adc03",
+    "output/fit/adapter.pt": "24cbb209b25de5d8a5248d7c714d340e8262c9a8201a8b1c38def6f6f1bf24e8",
+    "output/grounded/language.pt": "c088b22fc4e0da3c08270f4ce443cbf6926bae0e19434d82047d37e1497031e4",
+    "records/qwen-evidence/perception-744/places/codec.pt": "6a51c96e9ffe6920869cc6b9d1c20429341ad60e4886f320ff0ccd7c793f3766"
+  },
+  "decision": "Keep the 256-step continuous interface and frozen language backbone as the primary research and serving checkpoint. It solved two-sided changes in five of six uses, 15/24 pairs and 5/12 complete scenes. The old input obtained 5/24 and zero complete scenes, and last-block LoRA with identical numeric weights obtained 12/24 and 3/12. The anchoring candidate also covered five uses, with 14/24 and 3/12; a one-pair difference is insufficient to declare a global ranking. Keep its independently frozen weights as the fidelity-oriented comparison, including Chinese dialogue.",
+  "open_evidence": "Both selected representations had a supported observation in all 12 long open development responses. All 12 continuous answers also contained a contradicted claim; for the anchored code that count was 6/12. Targeted exact follow-ups were 2/6 and 6/6. Six responses per arm reached the 384-token limit. These are only two base objects and repeated worlds, judged by models from source evidence.",
+  "ablation": "Scalar-only residual ablation and optional expression diagnostic do not select either model.",
+  "inputs": {
+    "calibration_sha256": "9b21519ed16d422fe255fc942720114158ef2149fff471d881fd37fce02d0706",
+    "open_review_sha256": "e60b011d42640714d350b033dd0153859165e331d376fef3f5208e1ae2b045a6",
+    "primary_design": "023fd7e318c8397724bdc4604fb04c0004d5e58e1a90f3655fa5ce908ed70686",
+    "external_design": "8e8fc6f727173c137364ee4d02d07e2a7f5b7c13dce3692f719f14b6c109760b",
+    "scale_design": "2b4df6ed5fc03e2aa6b97b668ceaa1b55cfec2773da2c74701fc3d9ca8a3fe62"
+  },
+  "no_test_model_outputs_used": true
+}

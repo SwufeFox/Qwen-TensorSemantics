@@ -1,0 +1,32 @@
+{
+  "completed": {
+    "scalar-context-ablation": {
+      "seconds": 438.4856686592102,
+      "argv": [
+        "-m",
+        "scripts.qwen_perception_eval",
+        "--base9",
+        "base",
+        "--data",
+        "cal",
+        "--split",
+        "dev",
+        "--out",
+        "output/final-cal/scalar-only",
+        "--arm",
+        "soft",
+        "--adapter",
+        "output/fit/adapter.pt",
+        "--scalar-only",
+        "--answer-style",
+        "evidence",
+        "--finish-incomplete"
+      ]
+    }
+  },
+  "started": 1796514819.8341742,
+  "status": "complete",
+  "phase": "finished",
+  "phase_started": 1796514819.8341873,
+  "ended": 1796515258.3202503
+}

@@ -1,0 +1,7 @@
+{
+  "rationale": "After native final decisions on calibration, the full 256-step adapter answered 55/72 and both sides of 15/24 original/changed pairs, compared with 41/72 and 5/24 for the original literal-only adapter. Determine whether the gains require the new learned row/date/column residual or persist in the updated scalar table.",
+  "mode": "Keep the 256-step checkpoint and frozen Qwen unchanged; call its learned literal module alone. All axes, masks, embedded scalar positions, questions, native generation, 224-token evidence allowance and 8-token incomplete-decision policy match the calibrated full model.",
+  "source_sha256": "24cbb209b25de5d8a5248d7c714d340e8262c9a8201a8b1c38def6f6f1bf24e8",
+  "data": "The same 12 preselected development scenes; 72 Boolean cases. No fitting and no held-out selection.",
+  "inference": "An ablation of a co-trained residual; describes its conditional contribution at inference. The exercise does not partition independent additive percentages."
+}

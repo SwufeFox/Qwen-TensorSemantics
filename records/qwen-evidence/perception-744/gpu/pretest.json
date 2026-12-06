@@ -1,0 +1,64 @@
+{
+  "completed": {
+    "dev-baselines": {
+      "seconds": 444.2911899089813,
+      "argv": [
+        "-m",
+        "scripts.qwen_perception_eval",
+        "--base9",
+        "base",
+        "--data",
+        "records/qwen-evidence/perception-744/data",
+        "--split",
+        "dev",
+        "--out",
+        "output/dev/baselines",
+        "--arms",
+        "facts,text,blank,soft"
+      ]
+    },
+    "fit-256": {
+      "seconds": 446.7307720184326,
+      "argv": [
+        "-m",
+        "scripts.qwen_perception_fit",
+        "--base9",
+        "base",
+        "--initial",
+        "records/qwen-evidence/cell-binding/seed741/literal/adapter.pt",
+        "--train",
+        "records/qwen-evidence/perception-744/data/train.jsonl",
+        "--out",
+        "output/fit",
+        "--steps",
+        "256",
+        "--seed",
+        "744"
+      ]
+    },
+    "dev-trained": {
+      "seconds": 119.14637756347656,
+      "argv": [
+        "-m",
+        "scripts.qwen_perception_eval",
+        "--base9",
+        "base",
+        "--data",
+        "records/qwen-evidence/perception-744/data",
+        "--split",
+        "dev",
+        "--out",
+        "output/dev/trained",
+        "--arm",
+        "soft",
+        "--adapter",
+        "output/fit/adapter.pt"
+      ]
+    }
+  },
+  "started": 1796509658.9201665,
+  "status": "complete",
+  "phase": "finished",
+  "phase_started": 1796510549.9431632,
+  "ended": 1796510669.0899804
+}

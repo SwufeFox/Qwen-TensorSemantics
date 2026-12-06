@@ -1,0 +1,22 @@
+{
+  "registered_utc": "2026-12-06T01:19:28.355108+00:00",
+  "motivation": "Two independent 256-step fits got 122 and 97 of 144 on the original primary panel, and 26 and 12 of 40 pure magnitude pairs. Each saw 256 distinct objects with only 126 shared and 52 shared on the same objective. Test whether both independent runs under a complete one-pass exposure recipe produce stable transfer.",
+  "status_at_registration": "No prediction from a new fresh-industry or fresh-treasury run has been examined. Both complete input manifests and all 576 training objects were already fixed. Historical primary results motivated the comparison; use fresh outcomes for this sensitivity study.",
+  "source_sha256": "122c6c297e66f63361cfe089145a5505dd0393e684f49f6578c4cadc87865d38",
+  "initial_sha256": "ad06563cfaacaa230e75d5919a51196642db9528cd853820b6118cf3332adc03",
+  "seeds": [
+    744,
+    746
+  ],
+  "steps": 576,
+  "fitting": "Each seed begins with the same historical scalar weights and its original model/data seed. Exactly one shuffled epoch over 288 matrix and 288 set objects using existing per-cell state alignment, free-generation distribution and native readback objectives. Original unaugmented units, same optimizer and hyperparameters, cosine schedule goes to its floor over the whole specified fit. This changes both coverage and optimization duration; it cannot isolate their separate causes. Do not use the more successful seed as a method estimate.",
+  "evaluation": "Two fixed fresh panels only, all 60 industry judgments and all 72 Treasury judgments per checkpoint plus open generations. Compare both new checkpoints with both 256-step seeds on identical objects. The selected seed-744 fresh generations and native text/blank already exist in the prior queued scale study and will be reused. Freeze all results and publish both seeds even on regressions.",
+  "fresh_inputs": {
+    "fresh-industry": "2127db4116f55f2cffbde9c4e450f58af16e0852c77cd2b6cb217f733175374d",
+    "fresh-treasury": "edc2bfecfbf305506a79cbc98a1603b7f7d51878ee9f8c4851e9501afdc50328"
+  },
+  "previous_fit_hashes": {
+    "744": "24cbb209b25de5d8a5248d7c714d340e8262c9a8201a8b1c38def6f6f1bf24e8",
+    "746": "f8c52f964434e008b5a8d799bdf327fcd7f2e747e546282efb5d861d91fd884e"
+  }
+}

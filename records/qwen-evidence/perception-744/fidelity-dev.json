@@ -1,0 +1,58 @@
+{
+  "base": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "splits": [
+    {
+      "file": "records\\qwen-evidence\\perception-744\\data\\dev.objects.jsonl",
+      "sha256": "e01c92bfdf1b87da4dee06514c378ea2aa6465b5d5ee87e8b3ed206b5cf3e8aa",
+      "objects": 72,
+      "cells": 12180,
+      "observed": 13092,
+      "missing": 51,
+      "observed_zero": 93,
+      "empty_cells": 18,
+      "float32_roundoff": 12486,
+      "numeric_positions": 26286,
+      "outside_knot_interval": 90,
+      "text_positions": 87327,
+      "soft_positions": 56583,
+      "blank_positions": 39750,
+      "exact_fixed_point_values": 13092,
+      "digit_positions": 28878,
+      "correct_argmax_digits": 28878,
+      "correct_argmax_coefficients": 13092,
+      "max_abs_float32_roundoff": 1.5258789076710855e-06
+    }
+  ],
+  "position_scope": "Complete object_layout token positions including chat preamble and header.",
+  "adapter_sha256": "24cbb209b25de5d8a5248d7c714d340e8262c9a8201a8b1c38def6f6f1bf24e8",
+  "literal_knot_interval": [
+    -18.079999923706055,
+    21.34000015258789
+  ],
+  "bf16_probe": {
+    "values": [
+      null,
+      0,
+      -1,
+      1,
+      0.01,
+      0.010001
+    ],
+    "context": [
+      [
+        "probe",
+        2
+      ],
+      [
+        -2,
+        3
+      ]
+    ],
+    "collisions": [],
+    "zero_and_missing_distinct": true,
+    "limitation": "Exact BF16 pair equality at one cell with fixed neighbors. Other inputs may collide. Native null markers are excluded. Decoder use or numerical accuracy is unmeasured."
+  },
+  "codec_sha256": "6a51c96e9ffe6920869cc6b9d1c20429341ad60e4886f320ff0ccd7c793f3766",
+  "coefficient_scope": "Exact decimal reconstruction and digit-mixture argmax; Qwen receives the soft mixture."
+}

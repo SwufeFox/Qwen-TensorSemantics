@@ -1,20 +1,28 @@
 # Tensor Semantics Lab
 
-本项目研究语言模型能否按日期、行业和字段从数值张量中取数，再根据问题执行可核验的运算。输入保留数值、单位和缺失信息。比较方法包括逐值文本、连续数值 token 和时序补丁。仓库包含金融 Matrix、无序机构估计 Vector、白名单 AST 执行器和逐题评分程序。
+本项目研究语言模型如何直接观察数值张量，用同一份金融 Matrix 或无序 Vector 回答不同问题、描述整体特征并接受追问。完整输入保留数值、轴标签、字段定义、原始单位和缺失信息。项目包含连续数值接口、逐值文本和时序补丁对照，以及独立核验表达式的 AST 执行器。
 
 ## 当前实验
 
-冻结 Qwen3.5-9B，在同一张 60 日 × 30 行业收益表上分别比较五日均值和首尾差值。交换两个行业中间三天的收益，应翻转均值判断并保持差值判断。在各行业内交换首尾两日则应翻转差值判断并保持均值判断。四个互不重叠的窗口包括一个 1999 年历史留出和三个 2026 年前向留出。[实验设计与执行器真值样例](docs/qwen_expression_transfer.md#窗口与反事实)
+在冻结的 Qwen3.5-9B 上训练问题无关的连续数值接口。行业与无序集合留出覆盖 24 个场景、六种用途。预先选定的检查点和完整原值文本各答对 122/144 道，同预算独立复训答对 97/144 道。保持问题和数值槽结构不变、只替换数值时，40 对中两侧都对的分别为 26、28、12 对，遮住数值为 0 对。跨来源国债留出中，主检查点答对 53/72，完整文本答对 72/72。[张量感知实测与边界](docs/qwen_tensor_perception.md) · [主模型权重](records/qwen-evidence/perception-744/gpu/fit/adapter.pt) · [训练和逐样本记录](records/qwen-evidence/perception-744)
 
-**CPU 输入包已冻结，9B 作答待测。** 逐值文本和双槽各有 72 道矩阵题，另有 18 道纯语言对照。双槽在 32 道核心题上比同布局文本节省 29.97% 的完整输入位置。本面板模型生成 0 次、训练 0 步。[CPU 预检](records/qwen-evidence/expression-transfer/seed743/preflight.json) · [准备、推理与评分命令](docs/qwen_expression_transfer.md#复现)
+在支持原生 BF16 的 CUDA 环境中，`QWEN9` 指向固定版本 `c202236235762e1c871ad0ccb60c8ee5ba337b9a` 的 `Qwen/Qwen3.5-9B` 快照。对话程序默认加载上面的数值检查点，`--adapter` 可指定其他已训练权重。以下命令读取原有的多字段金融输入，第二个问题会带上第一轮回答。[快照清单](records/qwen-evidence/full-matrix-qa/9b-a100-seed741/download.json) · [输入示例](records/qwen-evidence/perception-744/serving/fields.json)
 
-## 在 CPU 上核验冻结包
+```bash
+python -m scripts.qwen_perception_chat --base9 "$QWEN9" \
+  --object records/qwen-evidence/perception-744/serving/fields.json \
+  --question '这份记录中有哪些量？请用表中证据说明它们的关系。' \
+  --question '你的哪项判断最有把握？请给出对应的日期和字段。'
+```
 
-在仓库根目录和 Python 3.11 或 3.12 虚拟环境中运行。测试使用已提交的矩阵、token 和答案键，核验输入包摘要、反事实真值、推理入口组装的数值及其位置，以及离线评分。
+## 在 CPU 上核验数据、输入与评分
+
+在仓库根目录和 Python 3.11 或 3.12 虚拟环境中运行。测试覆盖原值、遮罩、无序成员、反事实答案、连续接口的检查点还原、证据生成与离线计分。五日均值和首尾差值另有使用同一输入布局的精确运算诊断。[表达式实验与得分](docs/qwen_expression_transfer.md)
 
 ```bash
 python -m pip install "torch==2.6.0" --index-url https://download.pytorch.org/whl/cpu
 python -m pip install -e ".[train,test]" numpy
+python -m pytest -q tests/test_qwen_perception_*.py
 python -m pytest -q tests/test_qwen_expression_panel.py tests/test_qwen_expression_score.py tests/test_qwen_tensor_layout.py tests/test_qwen_expression_transfer.py
 ```
 

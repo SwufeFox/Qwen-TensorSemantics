@@ -1,0 +1,151 @@
+[
+  {
+    "name": "open-fit-absolute",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_open_fit",
+      "--base9",
+      "base",
+      "--initial",
+      "output/fit/adapter.pt",
+      "--train",
+      "records/qwen-evidence/perception-744/data/train.jsonl",
+      "--out",
+      "output/open-alignment/absolute/fit",
+      "--steps",
+      "96",
+      "--seed",
+      "749",
+      "--objective",
+      "absolute"
+    ],
+    "requires": [
+      "output/open-alignment/absolute/fit/adapter.pt",
+      "output/open-alignment/absolute/fit/summary.json"
+    ],
+    "telemetry": true,
+    "resume_if": "output/open-alignment/absolute/fit/checkpoint.pt"
+  },
+  {
+    "name": "open-fit-contrast",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_open_fit",
+      "--base9",
+      "base",
+      "--initial",
+      "output/fit/adapter.pt",
+      "--train",
+      "records/qwen-evidence/perception-744/data/train.jsonl",
+      "--out",
+      "output/open-alignment/contrast/fit",
+      "--steps",
+      "96",
+      "--seed",
+      "749",
+      "--objective",
+      "contrast"
+    ],
+    "requires": [
+      "output/open-alignment/contrast/fit/adapter.pt",
+      "output/open-alignment/contrast/fit/summary.json"
+    ],
+    "telemetry": true,
+    "resume_if": "output/open-alignment/contrast/fit/checkpoint.pt"
+  },
+  {
+    "name": "open-describe-shared",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/open-source",
+      "--split",
+      "test",
+      "--out",
+      "output/open-alignment/descriptions/shared",
+      "--arms",
+      "text,blank,soft,place",
+      "--adapter",
+      "output/fit/adapter.pt",
+      "--codec",
+      "records/qwen-evidence/perception-744/places/codec.pt",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "256",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/open-alignment/descriptions/shared/text/summary.json",
+      "output/open-alignment/descriptions/shared/blank/summary.json",
+      "output/open-alignment/descriptions/shared/soft/summary.json",
+      "output/open-alignment/descriptions/shared/place/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "open-describe-absolute",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/open-source",
+      "--split",
+      "test",
+      "--out",
+      "output/open-alignment/descriptions/absolute",
+      "--arm",
+      "soft",
+      "--adapter",
+      "output/open-alignment/absolute/fit/adapter.pt",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "256",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/open-alignment/descriptions/absolute/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "open-describe-contrast",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/open-source",
+      "--split",
+      "test",
+      "--out",
+      "output/open-alignment/descriptions/contrast",
+      "--arm",
+      "soft",
+      "--adapter",
+      "output/open-alignment/contrast/fit/adapter.pt",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "256",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/open-alignment/descriptions/contrast/summary.json"
+    ],
+    "telemetry": true
+  }
+]

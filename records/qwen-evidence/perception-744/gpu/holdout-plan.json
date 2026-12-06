@@ -1,0 +1,228 @@
+{
+  "completed": {
+    "primary-shared": {
+      "seconds": 1766.3731274604797,
+      "argv": [
+        "-m",
+        "scripts.qwen_perception_eval",
+        "--base9",
+        "base",
+        "--data",
+        "records/qwen-evidence/perception-744/data",
+        "--split",
+        "test",
+        "--out",
+        "output/primary/baselines",
+        "--arms",
+        "facts,text,blank,soft,place,coefficients,place_blank",
+        "--adapter",
+        "output/fit/adapter.pt",
+        "--codec",
+        "records/qwen-evidence/perception-744/places/codec.pt",
+        "--answer-style",
+        "evidence",
+        "--finish-incomplete",
+        "--open-tokens",
+        "384",
+        "--batch-objects",
+        "--batch-size",
+        "12"
+      ]
+    },
+    "primary-old": {
+      "seconds": 282.1190583705902,
+      "argv": [
+        "-m",
+        "scripts.qwen_perception_eval",
+        "--base9",
+        "base",
+        "--data",
+        "records/qwen-evidence/perception-744/data",
+        "--split",
+        "test",
+        "--out",
+        "output/primary/old",
+        "--arm",
+        "soft",
+        "--answer-style",
+        "evidence",
+        "--finish-incomplete",
+        "--open-tokens",
+        "384",
+        "--batch-objects",
+        "--batch-size",
+        "12"
+      ]
+    },
+    "primary-decoder": {
+      "seconds": 440.14910912513733,
+      "argv": [
+        "-m",
+        "scripts.qwen_perception_eval",
+        "--base9",
+        "base",
+        "--data",
+        "records/qwen-evidence/perception-744/data",
+        "--split",
+        "test",
+        "--out",
+        "output/primary/decoder",
+        "--arms",
+        "soft,blank",
+        "--adapter",
+        "output/fit/adapter.pt",
+        "--language",
+        "output/grounded/language.pt",
+        "--answer-style",
+        "evidence",
+        "--finish-incomplete",
+        "--open-tokens",
+        "384",
+        "--batch-objects",
+        "--batch-size",
+        "12"
+      ]
+    },
+    "treasury-shared": {
+      "seconds": 634.1740386486053,
+      "argv": [
+        "-m",
+        "scripts.qwen_perception_eval",
+        "--base9",
+        "base",
+        "--data",
+        "records/qwen-evidence/perception-744/treasury",
+        "--split",
+        "test",
+        "--out",
+        "output/treasury/baselines",
+        "--arms",
+        "facts,text,blank,soft,place,coefficients,place_blank",
+        "--adapter",
+        "output/fit/adapter.pt",
+        "--codec",
+        "records/qwen-evidence/perception-744/places/codec.pt",
+        "--answer-style",
+        "evidence",
+        "--finish-incomplete",
+        "--open-tokens",
+        "384",
+        "--batch-objects",
+        "--batch-size",
+        "12"
+      ]
+    },
+    "scale-shared": {
+      "seconds": 153.07954049110413,
+      "argv": [
+        "-m",
+        "scripts.qwen_perception_eval",
+        "--base9",
+        "base",
+        "--data",
+        "records/qwen-evidence/perception-744/scale",
+        "--split",
+        "test",
+        "--out",
+        "output/scale/baselines",
+        "--arms",
+        "text,soft,place,coefficients,place_blank",
+        "--adapter",
+        "output/fit/adapter.pt",
+        "--codec",
+        "records/qwen-evidence/perception-744/places/codec.pt",
+        "--answer-style",
+        "evidence",
+        "--finish-incomplete",
+        "--batch-objects",
+        "--batch-size",
+        "12"
+      ]
+    },
+    "trained-expression": {
+      "seconds": 209.07813429832458,
+      "argv": [
+        "-m",
+        "scripts.qwen_expression_transfer",
+        "infer",
+        "--base9",
+        "base",
+        "--arms",
+        "context",
+        "--context-adapter",
+        "output/fit/adapter.pt",
+        "--out",
+        "output/expression-context"
+      ]
+    },
+    "anchored-conversation": {
+      "seconds": 161.06396913528442,
+      "argv": [
+        "dialogue_worker.py",
+        "--config",
+        "records/qwen-evidence/perception-744/serving/dialogue-place.json"
+      ]
+    },
+    "conversation-check": {
+      "seconds": 296.1294469833374,
+      "argv": [
+        "dialogue_worker.py",
+        "--config",
+        "records/qwen-evidence/perception-744/serving/dialogue.json"
+      ]
+    },
+    "serve-fields": {
+      "seconds": 45.038870096206665,
+      "argv": [
+        "-m",
+        "scripts.qwen_perception_chat",
+        "--base9",
+        "base",
+        "--object",
+        "records/qwen-evidence/perception-744/serving/fields.json",
+        "--arm",
+        "soft",
+        "--max-new-tokens",
+        "192",
+        "--adapter",
+        "output/fit/adapter.pt",
+        "--question",
+        "Describe the quantities in this complete record and one comparison supported by the measurements. Use the stated units.",
+        "--question",
+        "Which observation supports your comparison? Give its coordinates and say what remains uncertain."
+      ]
+    },
+    "serve-unordered": {
+      "seconds": 30.0588858127594,
+      "argv": [
+        "-m",
+        "scripts.qwen_perception_chat",
+        "--base9",
+        "base",
+        "--object",
+        "records/qwen-evidence/perception-744/serving/unordered.json",
+        "--arm",
+        "soft",
+        "--max-new-tokens",
+        "192",
+        "--adapter",
+        "output/fit/adapter.pt",
+        "--question",
+        "Describe the institutional estimates and their availability across the dates. Cite the evidence in a short paragraph."
+      ]
+    }
+  },
+  "started": 1796515258.3969917,
+  "selection_sha256": "2e9bf6a6d4a0184a0eb75ab8a0dccfd73aea36898a5cce3da8efdaabac315f9b",
+  "verified_weights": {
+    "records/qwen-evidence/cell-binding/seed741/literal/adapter.pt": "ad06563cfaacaa230e75d5919a51196642db9528cd853820b6118cf3332adc03",
+    "output/fit/adapter.pt": "24cbb209b25de5d8a5248d7c714d340e8262c9a8201a8b1c38def6f6f1bf24e8",
+    "output/grounded/language.pt": "c088b22fc4e0da3c08270f4ce443cbf6926bae0e19434d82047d37e1497031e4",
+    "records/qwen-evidence/perception-744/places/codec.pt": "6a51c96e9ffe6920869cc6b9d1c20429341ad60e4886f320ff0ccd7c793f3766"
+  },
+  "selection_verified_epoch": 1796515258.4374878,
+  "status": "complete",
+  "phase": "finished",
+  "phase_started": 1796519245.6471379,
+  "ended": 1796519275.7064857
+}

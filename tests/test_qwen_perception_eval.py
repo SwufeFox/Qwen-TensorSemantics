@@ -1,0 +1,144 @@
+import json
+
+import pytest
+
+from scripts.qwen_perception_eval import compare_arms, main, parse_boolean, score_rows, summarize
+
+
+def case(identity, world, gold, *, scene='first', family='trend', question='Did the series rise?'):
+    return dict(id=identity, scene=scene, world=world, family=family, question=question, gold=gold,
+                kind='matrix', shape='matrix:3x1')
+
+
+@pytest.mark.parametrize(('text', 'answer'), [
+    (' TRUE\n', True), ('False.', False), ('**No**. The last value is missing.', False),
+    ('Yes, no entries are missing.', True), ('The answer is false because the value fell.', False),
+    ('{"answer":false}', False), ('{"answer":false,"answer":true}', None),
+    ('It might be true.', None), ('True or false', None), ('True, actually false.', None),
+    ('No data are available.', None), ('falsehood', None), ('null', None), ('', None),
+])
+def test_independent_explicit_polarity(text, answer):
+    parsed, _ = parse_boolean(text)
+    assert parsed is answer
+
+
+def test_evidence_protocol_reads_the_final_decision_and_keeps_incomplete_answers_invalid():
+    text = 'The first series overtook the second.\n\n**Answer:** false.'
+    assert parse_boolean(text, 'evidence') == (False, 'final_boolean')
+    assert parse_boolean(text, 'direct') == (None, 'invalid')
+    assert parse_boolean('One quote is missing.\nAnswer: true or false', 'evidence') == (None, 'invalid')
+    assert parse_boolean('Two values fell.\nThe remaining value', 'evidence') == (None, 'invalid')
+
+
+def test_finish_uses_only_native_final_text_and_never_replaces_an_existing_decision():
+    rows = [case('s', 'original', True)]
+    prediction = dict(id='s', answer_style='evidence', response='There are two observations.', decision_text='false')
+    rescored = score_rows(rows, [prediction], 'soft')
+    assert rescored[0]['format'] == 'completed_boolean' and rescored[0]['answer'] is False
+    assert summarize(rescored)['final_decision']['correct'] == 0
+    prediction['response'] += '\nAnswer: true'
+    with pytest.raises(ValueError, match='unanswered'):
+        score_rows(rows, [prediction], 'soft')
+
+
+def test_planned_denominators_include_wrong_invalid_and_missing_predictions():
+    cases = [case('a', 'original', True), case('b', 'changed', False), case('c', 'permuted', True),
+             case('d', 'original', False, scene='second'),
+             case('e', 'changed', False, scene='second'),
+             case('f', 'original', None, family='open_followup', question='Explain the gap.'),
+             case('g', 'changed', None, family='open_followup', question='Explain the gap.')]
+    prose = '  A gap appears on the last date.\nI would check the source.'
+    pred = [dict(id='a', response='Yes.'), dict(id='b', response='false'),
+            dict(id='c', response='false'), dict(id='d', response='Unknown', stop_reason='length'),
+            dict(id='f', response=prose, raw_text=prose, token_ids=[91, 92], stop_reason='length')]
+    rows = score_rows(cases, pred, 'soft')
+    assert rows[5]['response'] == prose and rows[5]['correct'] is None and rows[5]['token_ids'] == [91, 92]
+    assert rows[6]['missing_prediction'] and rows[6]['correct'] is None
+    result = summarize(rows)
+    assert result['overall'] == dict(total=7, boolean=5, correct=2, accuracy=2/5, invalid=1, wrong_polarity=1,
+                                     boolean_missing=1, open=2, open_missing=1, truncated=2, open_truncated=1)
+    paired = result['paired']
+    assert paired['flip'] == dict(total=2, both_parsed=2, both_correct=1)
+    assert paired['invariance'] == dict(total=2, both_parsed=1, both_correct=0)
+    assert paired['full_question_groups'] == dict(total=2, all_correct=0, unmatched_singletons=0)
+    assert result['full_scenes'] == dict(total=2, all_correct=0)
+    assert result['by_family']['open_followup']['accuracy'] is None
+    assert result['by_shape']['matrix:3x1']['boolean'] == 5
+    paired_worlds = {tuple(x['worlds']): x for x in paired['by_worlds']}
+    assert paired_worlds['changed', 'original']['flip']['both_correct'] == 1
+    assert paired_worlds['changed', 'original']['invariance']['total'] == 1
+
+
+def test_cross_arm_table_partitions_reference_failures_and_successes_even_with_missing_target():
+    cases = [case('a', 'original', True), case('b', 'changed', False), case('c', 'permuted', True),
+             case('d', 'fourth', False), case('e', 'fifth', True),
+             case('f', 'original', None, family='open', question='Describe it.')]
+    facts = score_rows(cases, [dict(id='a', response='true'), dict(id='b', response='false'),
+                               dict(id='c', response='false'), dict(id='d', response='unknown')])
+    soft = score_rows(cases, [dict(id='a', response='true'), dict(id='c', response='true'),
+                              dict(id='d', response='false'), dict(id='e', response='?')])
+    [table] = compare_arms({'facts': facts, 'soft': soft})
+    counts = table['overall']
+    assert counts['total'] == 5 and counts['reference_invalid'] == counts['reference_missing'] == 1
+    assert counts['reference_success'] == dict(total=2, target_correct=1, target_failed=1, target_missing=1, target_invalid=0)
+    assert counts['reference_failure'] == dict(total=3, target_correct=2, target_failed=1, target_missing=0, target_invalid=1)
+    assert counts == table['by_family']['trend']
+
+
+def test_rejects_mismatched_duplicate_and_unplanned_rows():
+    cases = [case('a', 'original', False)]
+    for predictions in ([dict(id='a', world='changed', response='true')],
+                        [dict(id='a', response='false'), dict(id='a', response='true')],
+                        [dict(id='other', response='true')]):
+        with pytest.raises(ValueError):
+            score_rows(cases, predictions)
+
+
+def test_cpu_cli_rescores_raw_text_and_retains_open_and_absent_rows(tmp_path):
+    def jsonl(path, rows):
+        path.write_text(''.join(json.dumps(r) + '\n' for r in rows), encoding='utf-8')
+
+    obj = dict(kind='set', dates=['2025-03-10'], assets=['rates'], values=[[[]]], unit='%', field='quoted rate')
+    jsonl(tmp_path / 'test.objects.jsonl', [dict(scene=s, world='original', obj=obj, facts='An empty set was reported.')
+                                            for s in ('second', 'first')])
+    cases = [case('a', 'original', False), case('b', 'original', False, scene='second'),
+             case('c', 'original', None, scene='second', family='open', question='Describe the evidence.'),
+             case('d', 'original', True, scene='second', family='empty', question='Is the set empty?')]
+    jsonl(tmp_path / 'test.cases.jsonl', [{k: v for k, v in c.items() if k not in ('kind', 'shape')} for c in cases])
+    source = tmp_path / 'output.jsonl'
+    jsonl(source, [dict(id='b', response='true', answer=False, correct=True, token_ids=[10, 9], raw_text='true<end>', stop_reason='eos'),
+                   dict(id='c', response='\nEmpty. ', token_ids=[12, 9], raw_text='\nEmpty. <end>', stop_reason='eos')])
+    target = tmp_path / 'scores'
+    main(['score', '--data', str(tmp_path), '--split', 'test', '--limit-scenes', '1', '--out', str(target),
+          '--predictions', f'facts={source}'])
+    rows = [json.loads(line) for line in (target / 'facts' / 'scored.jsonl').read_text(encoding='utf-8').splitlines()]
+    assert [r['id'] for r in rows] == ['b', 'c', 'd']
+    assert rows[0]['answer'] and not rows[0]['correct'] and rows[0]['raw_text'] == 'true<end>'
+    assert rows[1]['response'] == '\nEmpty. ' and rows[1]['correct'] is None
+    assert rows[2]['missing_prediction'] and not rows[2]['correct']
+    summary = json.loads((target / 'facts' / 'scores.json').read_text(encoding='utf-8'))
+    assert summary['by_shape']['set:1x1']['accuracy'] == 0
+
+
+def test_native_greedy_uses_full_vocabulary_and_ends_each_ragged_branch_at_eos():
+    torch = pytest.importorskip('torch')
+    pytest.importorskip('transformers')
+    from transformers import LlamaConfig, LlamaForCausalLM
+    from scripts.qwen_perception_eval import _decode, greedy
+
+    lm = LlamaForCausalLM(LlamaConfig(vocab_size=8, hidden_size=8, intermediate_size=16,
+                                     num_hidden_layers=1, num_attention_heads=1, num_key_value_heads=1,
+                                     eos_token_id=6, tie_word_embeddings=False)).eval()
+    with torch.inference_mode():
+        for param in lm.parameters():
+            param.zero_()
+        lm.model.norm.weight.fill_(1)
+        lm.get_input_embeddings().weight.copy_(torch.eye(8))
+        for current, following in ((4, 7), (7, 6), (6, 5)):
+            lm.get_output_embeddings().weight[following, current] = 1
+        prefix = lm.get_input_embeddings()(torch.tensor([1, 4]))
+        assert greedy(lm, prefix) == [7, 6]
+        assert greedy(lm, prefix, [7]) == [6]
+        assert greedy(lm, prefix, eos_token_ids=[], max_new_tokens=3) == [7, 6, 5]
+        first = lm.model(inputs_embeds=prefix.expand(2, -1, -1), use_cache=True)
+        assert _decode(lm, first, [[], [7]], 3, {6}) == [[7, 6], [6]]

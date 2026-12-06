@@ -2,7 +2,7 @@
 
 本实验检验模型能否根据问题选择计算方法。同一张收益表、同一对行业和同一个五日窗口，先问行业 A 的均值是否大于 B，再问 A 的首尾差值是否大于 B。此前冻结 9B 在逐格文本上先抄出两个报价再比较，通过了 7/8 个四联。这里要求模型自己从矩阵算出操作数。[逐格读回与双数比较](qwen_generic_tensor_modality.md#逐格读回与双数比较)
 
-当前状态为 `CPU prepared`。输入、执行器真值和判分规则已冻结，9B 在本面板上的生成次数为 0，优化器更新数为 0。已取得的测量是输入长度、数值编码和逐格还原结果。[冻结清单](../records/qwen-evidence/expression-transfer/seed743/manifest.json) · [CPU 预检](../records/qwen-evidence/expression-transfer/seed743/preflight.json)
+原协议的 162 次原词表生成已在 A100 上运行，并用固定分词器与答案键逐条复算。随后在同一批 72 道矩阵题上，原位替换为完整对象训练后的双槽权重。全部表达式题仅用于评价。[冻结清单](../records/qwen-evidence/expression-transfer/seed743/manifest.json) · [原协议答复](../records/qwen-evidence/perception-744/gpu/expression) · [新接口答复](../records/qwen-evidence/perception-744/gpu/expression-context)
 
 ## 窗口与反事实
 
@@ -43,7 +43,19 @@
 | 紧凑逐值文本 | 14,941.50 | 478,128 |
 | 相同布局的连续双槽 | 10,463.25 | 334,824 |
 
-双槽在这批核心题上节省 29.97% 的输入位置。913 个不同报价经实际适配器转换后得到 913 对不同的 BF16 向量。四份原始矩阵含 27 个观测零、0 个真实缺失，附加的缺失编码与全部观测报价可区分。模型判断、操作数精度和推理耗时将在生成后计分。
+双槽在这批核心题上节省 29.97% 的输入位置。913 个不同报价经实际适配器转换后得到 913 对不同的 BF16 向量。四份原始矩阵含 27 个观测零、0 个真实缺失，附加的缺失编码与全部观测报价可区分。
+
+## 实测结果
+
+| 输入 | 单点读数 | 五日均值判断 | 首尾差值判断 | 两个操作数与判断同时正确 |
+| --- | ---: | ---: | ---: | ---: |
+| 完整逐值文本 | 8/8 | 8/16 | 9/16 | 0/32 |
+| 历史单值转录双槽 | 0/8 | 0/16 | 0/16 | 0/32 |
+| 完整对象训练后的连续双槽 | 1/8 | 7/16 | 8/16 | 0/32 |
+
+冻结基座在纯语言比较上 18/18 同时写对两个数和结论。逐值文本能读出指定单格，在均值应随中间三日交换而翻转的 8 对上没有翻转一次，在首尾差值应翻转的 8 对上有 1 对两问均正确。历史双槽的 32 道核心题都写出了两个数字，但缺少有效布尔结论。表中这组判断的零分包含这些格式失败。逐值文本和历史双槽的 72 次矩阵生成分别消耗 1,075,319 和 752,885 个输入位置，逐题推理累计 164.5 秒和 111.6 秒。[逐值文本原答](../records/qwen-evidence/perception-744/gpu/expression/text.predictions.jsonl) · [历史双槽原答](../records/qwen-evidence/perception-744/gpu/expression/soft.predictions.jsonl) · [操作数与反事实复算](../records/qwen-evidence/perception-744/gpu/expression/scores.json)
+
+新连续接口的 32 道核心题全部给出可解析结论，15 道判断正确，仍没有一题同时写对两个操作数。8 道单点题的平均绝对误差由历史双槽的 0.964 降至 0.073 个百分点。仅换数值权重，两组 72 道题的输入位置逐题相同。该结果区分了近似读取、完成输出格式和精确执行表达式三项能力。[同位置迁移协议](../records/qwen-evidence/perception-744/expression-context-protocol.json) · [新权重复算](../records/qwen-evidence/perception-744/gpu/expression-context/scores.json) · [完整对象实验](qwen_tensor_perception.md)
 
 ## 复现
 
@@ -61,6 +73,9 @@ python -m scripts.qwen_expression_transfer prepare \
 python -m scripts.qwen_expression_transfer infer \
   --base9 "$QWEN9" --arms scalar text soft --out runs/expression-seed743
 python -m scripts.qwen_expression_transfer score --run runs/expression-seed743
+python -m scripts.qwen_expression_transfer infer --base9 "$QWEN9" --arms context \
+  --context-adapter records/qwen-evidence/perception-744/gpu/fit/adapter.pt --out runs/expression-context
+python -m scripts.qwen_expression_transfer score --arms context --run runs/expression-context
 ```
 
 生成逐题独立预填充，每一步贪心选取全词表最高分 token，遇 EOS、闭合花括号或达到 48 个新 token 时停止。每组的 `*.predictions.jsonl` 保存原始生成 ID、带前缀的回答、输入位置、耗时与输入包摘要，可在同一目录续跑。离线评分写入 `scores.json`。只运行部分组时，给两条命令传相同的 `--arms` 列表。

@@ -1,0 +1,72 @@
+{
+  "completed": {
+    "grounded-fit": {
+      "seconds": 62.96891903877258,
+      "argv": [
+        "-m",
+        "scripts.qwen_perception_grounded",
+        "--base9",
+        "base",
+        "--adapter",
+        "output/fit/adapter.pt",
+        "--train",
+        "records/qwen-evidence/perception-744/data/train.jsonl",
+        "--out",
+        "output/grounded",
+        "--steps",
+        "192",
+        "--seed",
+        "745"
+      ]
+    },
+    "grounded-calibration": {
+      "seconds": 733.8645069599152,
+      "argv": [
+        "-m",
+        "scripts.qwen_perception_eval",
+        "--base9",
+        "base",
+        "--data",
+        "cal",
+        "--split",
+        "dev",
+        "--out",
+        "output/reason/grounded",
+        "--arms",
+        "soft,blank",
+        "--adapter",
+        "output/fit/adapter.pt",
+        "--answer-style",
+        "evidence",
+        "--language",
+        "output/grounded/language.pt"
+      ]
+    },
+    "grounded-direct": {
+      "seconds": 122.04572439193726,
+      "argv": [
+        "-m",
+        "scripts.qwen_perception_eval",
+        "--base9",
+        "base",
+        "--data",
+        "records/qwen-evidence/perception-744/data",
+        "--split",
+        "dev",
+        "--out",
+        "output/dev/grounded",
+        "--arm",
+        "soft",
+        "--adapter",
+        "output/fit/adapter.pt",
+        "--language",
+        "output/grounded/language.pt"
+      ]
+    }
+  },
+  "started": 1796512588.5106611,
+  "status": "complete",
+  "phase": "finished",
+  "phase_started": 1796513385.3450162,
+  "ended": 1796513507.391214
+}

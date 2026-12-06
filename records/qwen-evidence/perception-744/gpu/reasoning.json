@@ -1,0 +1,49 @@
+{
+  "completed": {
+    "reason-reference": {
+      "seconds": 1471.9078285694122,
+      "argv": [
+        "-m",
+        "scripts.qwen_perception_eval",
+        "--base9",
+        "base",
+        "--data",
+        "cal",
+        "--split",
+        "dev",
+        "--out",
+        "output/reason/baselines",
+        "--arms",
+        "facts,text,blank,soft",
+        "--answer-style",
+        "evidence"
+      ]
+    },
+    "reason-trained": {
+      "seconds": 447.36247301101685,
+      "argv": [
+        "-m",
+        "scripts.qwen_perception_eval",
+        "--base9",
+        "base",
+        "--data",
+        "cal",
+        "--split",
+        "dev",
+        "--out",
+        "output/reason/trained",
+        "--arm",
+        "soft",
+        "--adapter",
+        "output/fit/adapter.pt",
+        "--answer-style",
+        "evidence"
+      ]
+    }
+  },
+  "started": 1796510669.1664896,
+  "status": "complete",
+  "phase": "finished",
+  "phase_started": 1796512141.0748992,
+  "ended": 1796512588.4377534
+}

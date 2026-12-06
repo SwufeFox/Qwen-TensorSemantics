@@ -1,0 +1,31 @@
+[
+  {
+    "name": "stage-default-selected",
+    "argv": [
+      "-c",
+      "from pathlib import Path\nimport hashlib\nsrc=Path('output/fit/adapter.pt');dst=Path('records/qwen-evidence/perception-744/gpu/fit/adapter.pt');dst.parent.mkdir(exist_ok=True,parents=True)\nif not dst.exists(): dst.hardlink_to(src)\nwith dst.open('rb') as f: assert hashlib.file_digest(f,'sha256').hexdigest()=='24cbb209b25de5d8a5248d7c714d340e8262c9a8201a8b1c38def6f6f1bf24e8'"
+    ],
+    "requires": [
+      "records/qwen-evidence/perception-744/gpu/fit/adapter.pt"
+    ],
+    "telemetry": false
+  },
+  {
+    "name": "public-default-chat",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_chat",
+      "--base9",
+      "base",
+      "--object",
+      "records/qwen-evidence/perception-744/serving/unordered.json",
+      "--question",
+      "Describe the institutional estimates and their availability across the dates. Cite the evidence in a short paragraph."
+    ],
+    "requires": [
+      "output/serving/default-unordered.jsonl"
+    ],
+    "telemetry": true,
+    "capture": "output/serving/default-unordered.jsonl"
+  }
+]

@@ -1,0 +1,63 @@
+{
+  "completed": {
+    "replicate-fixed-fit": {
+      "seconds": 241.08744192123413,
+      "argv": [
+        "-m",
+        "scripts.qwen_perception_fit",
+        "--base9",
+        "base",
+        "--initial",
+        "records/qwen-evidence/cell-binding/seed741/literal/adapter.pt",
+        "--train",
+        "records/qwen-evidence/perception-744/data/train.jsonl",
+        "--out",
+        "output/replication/fit",
+        "--steps",
+        "256",
+        "--seed",
+        "746"
+      ]
+    },
+    "replicate-primary": {
+      "seconds": 258.0726795196533,
+      "argv": [
+        "-m",
+        "scripts.qwen_perception_eval",
+        "--base9",
+        "base",
+        "--data",
+        "records/qwen-evidence/perception-744/data",
+        "--split",
+        "test",
+        "--out",
+        "output/replication/primary",
+        "--arm",
+        "soft",
+        "--adapter",
+        "output/replication/fit/adapter.pt",
+        "--answer-style",
+        "evidence",
+        "--finish-incomplete",
+        "--open-tokens",
+        "384",
+        "--batch-objects",
+        "--batch-size",
+        "12"
+      ]
+    }
+  },
+  "started": 1796519275.7840729,
+  "selection_sha256": "2e9bf6a6d4a0184a0eb75ab8a0dccfd73aea36898a5cce3da8efdaabac315f9b",
+  "verified_weights": {
+    "records/qwen-evidence/cell-binding/seed741/literal/adapter.pt": "ad06563cfaacaa230e75d5919a51196642db9528cd853820b6118cf3332adc03",
+    "output/fit/adapter.pt": "24cbb209b25de5d8a5248d7c714d340e8262c9a8201a8b1c38def6f6f1bf24e8",
+    "output/grounded/language.pt": "c088b22fc4e0da3c08270f4ce443cbf6926bae0e19434d82047d37e1497031e4",
+    "records/qwen-evidence/perception-744/places/codec.pt": "6a51c96e9ffe6920869cc6b9d1c20429341ad60e4886f320ff0ccd7c793f3766"
+  },
+  "selection_verified_epoch": 1796519275.8247125,
+  "status": "complete",
+  "phase": "finished",
+  "phase_started": 1796519516.9130313,
+  "ended": 1796519774.986137
+}

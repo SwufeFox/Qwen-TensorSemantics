@@ -1,0 +1,27 @@
+{
+  "base": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "steps": 192,
+  "seed": 745,
+  "numeric_adapter_sha256": "24cbb209b25de5d8a5248d7c714d340e8262c9a8201a8b1c38def6f6f1bf24e8",
+  "train_sha256": "122c6c297e66f63361cfe089145a5505dd0393e684f49f6578c4cadc87865d38",
+  "objective_version": 1,
+  "trainable": {
+    "model.layers.31.self_attn.q_proj.lora_A.default.weight": 65536,
+    "model.layers.31.self_attn.q_proj.lora_B.default.weight": 131072,
+    "model.layers.31.self_attn.k_proj.lora_A.default.weight": 65536,
+    "model.layers.31.self_attn.k_proj.lora_B.default.weight": 16384,
+    "model.layers.31.self_attn.v_proj.lora_A.default.weight": 65536,
+    "model.layers.31.self_attn.v_proj.lora_B.default.weight": 16384,
+    "model.layers.31.self_attn.o_proj.lora_A.default.weight": 65536,
+    "model.layers.31.self_attn.o_proj.lora_B.default.weight": 65536,
+    "model.layers.31.mlp.gate_proj.lora_A.default.weight": 65536,
+    "model.layers.31.mlp.gate_proj.lora_B.default.weight": 196608,
+    "model.layers.31.mlp.up_proj.lora_A.default.weight": 65536,
+    "model.layers.31.mlp.up_proj.lora_B.default.weight": 196608,
+    "model.layers.31.mlp.down_proj.lora_A.default.weight": 196608,
+    "model.layers.31.mlp.down_proj.lora_B.default.weight": 65536
+  },
+  "excluded": {},
+  "loss": "paired CE; 80% changed-token CE + 20% completion CE including EOS"
+}

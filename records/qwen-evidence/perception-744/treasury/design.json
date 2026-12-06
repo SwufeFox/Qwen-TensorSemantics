@@ -1,0 +1,44 @@
+{
+  "source": "Archived FRED DGS2/DGS5/DGS10 CSV, 2024-01-01 through 2024-06-28",
+  "source_sha256": "4e4301522f4c71d3746d2de205b3f3dfc855b7363441d6067a1d584f099da38f",
+  "weeks": [
+    0,
+    2,
+    4,
+    7,
+    9,
+    11,
+    14,
+    16,
+    18,
+    21,
+    23,
+    25
+  ],
+  "sampling": "Fixed week indices and families rotating in order before evaluating any weights; all ties retained.",
+  "worlds": {
+    "original": "published observations",
+    "changed": "synthetic, swap the two maturity columns, swap the first and last valid 5-year values, or mask one originally observed 10-year quote according to the family",
+    "permuted": "all three yields and their public labels reordered together"
+  },
+  "family_order": [
+    "curve_orientation",
+    "period_repricing",
+    "evidence_sufficiency"
+  ],
+  "unit": "percent per year",
+  "use": "cross-domain transfer only",
+  "training_exposure": "No Treasury objects in the current adapter fit. The public archived source was used in a prior separate numerical-head study.",
+  "applicable_counts": {
+    "flipped": 12,
+    "stable_edits": 0
+  },
+  "scenes": 12,
+  "objects": 36,
+  "questions": 81,
+  "open_audit": "Check claims against recorded dates, maturities, observed signs/ranks and missingness. General caveats alone do not demonstrate use of data.",
+  "sha256": {
+    "test.objects.jsonl": "95fb09ed051e463aae5a9072626ccaaa8648fb497de333a1186e15ddc95b7af9",
+    "test.cases.jsonl": "a62d80b217ad6cc03b5df85d79c674a3f476e5d731197e726cc6e8e8bf2b073e"
+  }
+}

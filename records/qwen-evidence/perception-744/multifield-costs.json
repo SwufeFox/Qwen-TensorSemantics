@@ -1,0 +1,60 @@
+{
+  "scope": "72 full requests per condition (60 judgments, 12 descriptions). Aggregate timings include conditional finalization. Prefix length determines batching strategy in the common evaluator; elapsed differences are practical total costs.",
+  "conditions": {
+    "facts": {
+      "first_pass_positions": 71852,
+      "including_finalization": 129709,
+      "seconds": 101.756,
+      "peak_gib": 19.467,
+      "execution_modes": {
+        "independent_objects_batched": 72
+      },
+      "min_object_positions": 929,
+      "max_object_positions": 934
+    },
+    "text": {
+      "first_pass_positions": 162212,
+      "including_finalization": 261672,
+      "seconds": 626.115,
+      "peak_gib": 17.23,
+      "execution_modes": {
+        "shared_object_prefix": 72
+      },
+      "min_object_positions": 2149,
+      "max_object_positions": 2228
+    },
+    "blank": {
+      "first_pass_positions": 89816,
+      "including_finalization": 92778,
+      "seconds": 76.178,
+      "peak_gib": 20.009,
+      "execution_modes": {
+        "independent_objects_batched": 72
+      },
+      "min_object_positions": 1180,
+      "max_object_positions": 1180
+    },
+    "trained": {
+      "first_pass_positions": 111416,
+      "including_finalization": 186214,
+      "seconds": 99.749,
+      "peak_gib": 20.671,
+      "execution_modes": {
+        "independent_objects_batched": 72
+      },
+      "min_object_positions": 1480,
+      "max_object_positions": 1480
+    },
+    "place": {
+      "first_pass_positions": 135050,
+      "including_finalization": 234455,
+      "seconds": 145.206,
+      "peak_gib": 21.565,
+      "execution_modes": {
+        "independent_objects_batched": 72
+      },
+      "min_object_positions": 1773,
+      "max_object_positions": 1905
+    }
+  }
+}

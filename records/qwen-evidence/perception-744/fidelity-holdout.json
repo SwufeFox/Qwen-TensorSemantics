@@ -1,0 +1,100 @@
+{
+  "base": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "splits": [
+    {
+      "file": "records\\qwen-evidence\\perception-744\\data\\test.objects.jsonl",
+      "sha256": "285606a8f7f2f30e50332cdcb5f434e6c263303e400f6839a3fba3791b77aec0",
+      "objects": 72,
+      "cells": 6807,
+      "observed": 7890,
+      "missing": 39,
+      "observed_zero": 42,
+      "empty_cells": 36,
+      "float32_roundoff": 7503,
+      "numeric_positions": 15858,
+      "outside_knot_interval": 108,
+      "text_positions": 56853,
+      "soft_positions": 38538,
+      "blank_positions": 26352,
+      "exact_fixed_point_values": 7890,
+      "digit_positions": 19047,
+      "correct_argmax_digits": 19047,
+      "correct_argmax_coefficients": 7890,
+      "max_abs_float32_roundoff": 1.5258789076710855e-06
+    },
+    {
+      "file": "records\\qwen-evidence\\perception-744\\treasury\\test.objects.jsonl",
+      "sha256": "95fb09ed051e463aae5a9072626ccaaa8648fb497de333a1186e15ddc95b7af9",
+      "objects": 36,
+      "cells": 540,
+      "observed": 500,
+      "missing": 40,
+      "observed_zero": 0,
+      "empty_cells": 0,
+      "float32_roundoff": 470,
+      "numeric_positions": 1080,
+      "outside_knot_interval": 0,
+      "text_positions": 7596,
+      "soft_positions": 6736,
+      "blank_positions": 6156,
+      "exact_fixed_point_values": 500,
+      "digit_positions": 1500,
+      "correct_argmax_digits": 1500,
+      "correct_argmax_coefficients": 500,
+      "max_abs_float32_roundoff": 2.2888183615066282e-07
+    },
+    {
+      "file": "records\\qwen-evidence\\perception-744\\scale\\test.objects.jsonl",
+      "sha256": "0b3524bb629f2538d4ca4a3fe0eb495bfe740e2881462d2ab6bc26dc37623827",
+      "objects": 12,
+      "cells": 180,
+      "observed": 153,
+      "missing": 27,
+      "observed_zero": 0,
+      "empty_cells": 0,
+      "float32_roundoff": 149,
+      "numeric_positions": 360,
+      "outside_knot_interval": 0,
+      "text_positions": 2550,
+      "soft_positions": 2259,
+      "blank_positions": 2052,
+      "exact_fixed_point_values": 153,
+      "digit_positions": 459,
+      "correct_argmax_digits": 459,
+      "correct_argmax_coefficients": 153,
+      "max_abs_float32_roundoff": 2.2888183615066282e-07
+    }
+  ],
+  "position_scope": "Complete object_layout token positions including chat preamble and header.",
+  "adapter_sha256": "24cbb209b25de5d8a5248d7c714d340e8262c9a8201a8b1c38def6f6f1bf24e8",
+  "literal_knot_interval": [
+    -18.079999923706055,
+    21.34000015258789
+  ],
+  "bf16_probe": {
+    "values": [
+      null,
+      0,
+      -1,
+      1,
+      0.01,
+      0.010001
+    ],
+    "context": [
+      [
+        "probe",
+        2
+      ],
+      [
+        -2,
+        3
+      ]
+    ],
+    "collisions": [],
+    "zero_and_missing_distinct": true,
+    "limitation": "Exact BF16 pair equality at one cell with fixed neighbors. Other inputs may collide. Native null markers are excluded. Decoder use or numerical accuracy is unmeasured."
+  },
+  "codec_sha256": "6a51c96e9ffe6920869cc6b9d1c20429341ad60e4886f320ff0ccd7c793f3766",
+  "coefficient_scope": "Exact decimal reconstruction and digit-mixture argmax; Qwen receives the soft mixture."
+}

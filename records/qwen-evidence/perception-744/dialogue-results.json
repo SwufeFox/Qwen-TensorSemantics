@@ -1,0 +1,44 @@
+{
+  "arms": {
+    "place": {
+      "conversations": 4,
+      "first_supported": 4,
+      "first_contradicted": 4,
+      "second_supported": 4,
+      "second_contradicted": 4,
+      "second_engages_prior": 4,
+      "second_corrects_prior_error": 1
+    },
+    "text": {
+      "conversations": 4,
+      "first_supported": 4,
+      "first_contradicted": 4,
+      "second_supported": 4,
+      "second_contradicted": 4,
+      "second_engages_prior": 4,
+      "second_corrects_prior_error": 0
+    },
+    "trained": {
+      "conversations": 4,
+      "first_supported": 4,
+      "first_contradicted": 4,
+      "second_supported": 4,
+      "second_contradicted": 4,
+      "second_engages_prior": 4,
+      "second_corrects_prior_error": 0
+    }
+  },
+  "scope": "Two held-out industry objects in their original and intervened worlds. Each second turn sees its actual preceding answer in the native Qwen chat history. One model-assisted blinded audit of 12 conversations; no human ratings.",
+  "blind_sha256": "4cbc49e3ec055057bdc1616750dcf22fea5704e44b0919a600c2fb40cc889493",
+  "judgments_sha256": "7776424203b9892974c07c09b92f563f9ea35ab654931a96392ddf46b20965de",
+  "release": [
+    {
+      "file": "gpu/dialogue/predictions.jsonl",
+      "sha256": "5bfe87ca13503036cc01348e55b8623e434fc85bdd89497b1bbd66301b04e213"
+    },
+    {
+      "file": "gpu/dialogue-place/predictions.jsonl",
+      "sha256": "1b5b2e2de0851d6563038c82506100b22cad7a4102757591bc28b37916b31a41"
+    }
+  ]
+}

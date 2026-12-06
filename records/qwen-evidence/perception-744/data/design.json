@@ -1,0 +1,448 @@
+{
+  "version": 1,
+  "source": "Kenneth French Data Library, 30 Industry Portfolios, daily value-weighted returns",
+  "source_zip_sha256": "e9278f00793c8b6d59f2ef6fd813af97d02ec601bfe8a835b111c6b65c1b24c6",
+  "unit": "percentage points as published; no normalization",
+  "period_years_inclusive": {
+    "train": [
+      2000,
+      2014
+    ],
+    "dev": [
+      2015,
+      2016
+    ],
+    "test": [
+      2021,
+      2024
+    ]
+  },
+  "source_and_order_seeds": {
+    "train": 744001,
+    "dev": 744203,
+    "test": 744907
+  },
+  "synthetic_seeds": {
+    "train": 195733,
+    "dev": 288773,
+    "test": 936281
+  },
+  "synthetic_station_names": {
+    "train": [
+      "Alder",
+      "Birch",
+      "Cedar",
+      "Elm",
+      "Hazel",
+      "Maple",
+      "Oak",
+      "Pine",
+      "Willow",
+      "Yew"
+    ],
+    "dev": [
+      "Cairn",
+      "Dale",
+      "Fen",
+      "Glen",
+      "Knoll",
+      "Moor",
+      "Ridge",
+      "Vale"
+    ],
+    "test": [
+      "Arch",
+      "Brook",
+      "Cove",
+      "Dune",
+      "Falls",
+      "Inlet",
+      "Marsh",
+      "Point"
+    ]
+  },
+  "families": {
+    "peak_order": "Compare the timing of two industries' unique maxima across trading dates.",
+    "decline_breadth": "Compare how many industries posted negative returns on two dates.",
+    "lead_change": "Determine whether leadership of a named pair changed between the first and last dates.",
+    "sample_overlap": "Determine which of two named weekly samples shares an exact published value with a third.",
+    "range_containment": "Determine which observed weekly sample's range lies within a named reference range, including endpoints.",
+    "batch_state": "Distinguish no members, one unobserved member and a single observed zero in unordered synthetic batches."
+  },
+  "worlds": {
+    "original": "Published returns or synthetic station batches, as identified for each scene.",
+    "changed": "Controlled counterfactual, not a published estimate. Axes, field and unit match original; scene control describes edited readings.",
+    "permuted": "Same named and dated evidence as original. Rotate columns together with names, also permute within every unordered batch."
+  },
+  "sampling": "Four matched scenes per primary family per split. Uniform seeded candidate compact windows/columns; retain eligible contrasting coordinates. Not a prevalence sample. Two dev and one test peak scenes use fixed first complete 60-session blocks with all 30 industries. Dev blocks reproduce the first two original pilot windows.",
+  "weekly": "Unordered observed daily returns for each industry in each ISO week, retaining multiplicity and missing members. Label is the last source trading date of that week. Split-edge weeks are omitted. Both the original and permuted representations discard intraweek timing.",
+  "masks": "Matrix null is missing; numeric zero is observed. Within a batch, [] means no members, [null] means one member without an observed value, [0] means one observed zero.",
+  "training": "288 matrices (72 contain a planted missing value and observed zero), 144 published weekly sample panels and 144 separately seeded synthetic station panels. Captions describe partial direct observations, sample sizes, ranges or snapshots. No held-out question or binary target is used as caption supervision.",
+  "scoring": "Six held-out uses, no separate arithmetic-only headline. Each scene has two opposing questions with one true per world. The first question's truth in original alternates across independent scenes. Evaluate matching wording across worlds, keeping scene as the independent unit. IDs and scene/world metadata are scorer-only.",
+  "facts": "Computed before question creation by a fixed per-kind projection with no scene, control, selected coordinate or question argument. Matrix: peak value/dates per industry, negative count per date, full endpoint rows. Set: complete sorted observed readings, missing count, and bounds per cell. Facts belong only in the reference arm.",
+  "open": "Each split contains free descriptions and self-contained topical follow-ups on one compact matrix and one compact set scene, in every world. Link pairs by (scene,world). For manual verification, check named dates, endpoint readings or last batch values against the raw object. No scalar gold or automated quality score.",
+  "splits": {
+    "train": {
+      "objects": 576
+    },
+    "dev": {
+      "objects": 72,
+      "cases": 156,
+      "boolean": 144,
+      "open": 12,
+      "scenes": {
+        "dev-peak_order-01": {
+          "source": "published daily returns",
+          "full_60x30": true,
+          "first_date": "2015-01-02",
+          "last_date": "2015-03-30",
+          "control": "Swap the entire numeric histories of the two named industries, keeping names fixed."
+        },
+        "dev-peak_order-02": {
+          "source": "published daily returns",
+          "full_60x30": true,
+          "first_date": "2015-03-31",
+          "last_date": "2015-06-24",
+          "control": "Swap the entire numeric histories of the two named industries, keeping names fixed."
+        },
+        "dev-peak_order-03": {
+          "source": "published daily returns",
+          "full_60x30": false,
+          "first_date": "2016-04-29",
+          "last_date": "2016-05-06",
+          "control": "Swap the entire numeric histories of the two named industries, keeping names fixed."
+        },
+        "dev-peak_order-04": {
+          "source": "published daily returns",
+          "full_60x30": false,
+          "first_date": "2015-04-17",
+          "last_date": "2015-04-27",
+          "control": "Swap the entire numeric histories of the two named industries, keeping names fixed."
+        },
+        "dev-decline_breadth-01": {
+          "source": "published daily returns",
+          "full_60x30": false,
+          "first_date": "2015-02-25",
+          "last_date": "2015-03-06",
+          "control": "Swap the two focal dates' numeric rows, keeping dates fixed."
+        },
+        "dev-decline_breadth-02": {
+          "source": "published daily returns",
+          "full_60x30": false,
+          "first_date": "2015-10-27",
+          "last_date": "2015-11-04",
+          "control": "Swap the two focal dates' numeric rows, keeping dates fixed."
+        },
+        "dev-decline_breadth-03": {
+          "source": "published daily returns",
+          "full_60x30": false,
+          "first_date": "2016-03-11",
+          "last_date": "2016-03-23",
+          "control": "Swap the two focal dates' numeric rows, keeping dates fixed."
+        },
+        "dev-decline_breadth-04": {
+          "source": "published daily returns",
+          "full_60x30": false,
+          "first_date": "2016-05-27",
+          "last_date": "2016-06-07",
+          "control": "Swap the two focal dates' numeric rows, keeping dates fixed."
+        },
+        "dev-lead_change-01": {
+          "source": "published daily returns",
+          "full_60x30": false,
+          "first_date": "2015-09-25",
+          "last_date": "2015-09-29",
+          "control": "Exchange the two named industries' returns on the last date only."
+        },
+        "dev-lead_change-02": {
+          "source": "published daily returns",
+          "full_60x30": false,
+          "first_date": "2015-11-11",
+          "last_date": "2015-11-13",
+          "control": "Exchange the two named industries' returns on the last date only."
+        },
+        "dev-lead_change-03": {
+          "source": "published daily returns",
+          "full_60x30": false,
+          "first_date": "2015-10-27",
+          "last_date": "2015-11-09",
+          "control": "Exchange the two named industries' returns on the last date only."
+        },
+        "dev-lead_change-04": {
+          "source": "published daily returns",
+          "full_60x30": false,
+          "first_date": "2016-12-07",
+          "last_date": "2016-12-19",
+          "control": "Exchange the two named industries' returns on the last date only."
+        },
+        "dev-sample_overlap-01": {
+          "source": "published daily returns grouped by week",
+          "full_60x30": false,
+          "first_date": "2016-03-04",
+          "last_date": "2016-03-11",
+          "control": "Exchange the two comparison industries' complete unordered batches on the focal week only."
+        },
+        "dev-sample_overlap-02": {
+          "source": "published daily returns grouped by week",
+          "full_60x30": false,
+          "first_date": "2015-05-22",
+          "last_date": "2015-05-29",
+          "control": "Exchange the two comparison industries' complete unordered batches on the focal week only."
+        },
+        "dev-sample_overlap-03": {
+          "source": "published daily returns grouped by week",
+          "full_60x30": false,
+          "first_date": "2016-08-05",
+          "last_date": "2016-08-12",
+          "control": "Exchange the two comparison industries' complete unordered batches on the focal week only."
+        },
+        "dev-sample_overlap-04": {
+          "source": "published daily returns grouped by week",
+          "full_60x30": false,
+          "first_date": "2015-06-12",
+          "last_date": "2015-06-19",
+          "control": "Exchange the two comparison industries' complete unordered batches on the focal week only."
+        },
+        "dev-range_containment-01": {
+          "source": "published daily returns grouped by week",
+          "full_60x30": false,
+          "first_date": "2015-08-14",
+          "last_date": "2015-08-21",
+          "control": "Exchange the two comparison industries' complete unordered batches on the focal week only."
+        },
+        "dev-range_containment-02": {
+          "source": "published daily returns grouped by week",
+          "full_60x30": false,
+          "first_date": "2015-01-09",
+          "last_date": "2015-01-23",
+          "control": "Exchange the two comparison industries' complete unordered batches on the focal week only."
+        },
+        "dev-range_containment-03": {
+          "source": "published daily returns grouped by week",
+          "full_60x30": false,
+          "first_date": "2016-04-08",
+          "last_date": "2016-04-15",
+          "control": "Exchange the two comparison industries' complete unordered batches on the focal week only."
+        },
+        "dev-range_containment-04": {
+          "source": "published daily returns grouped by week",
+          "full_60x30": false,
+          "first_date": "2015-12-18",
+          "last_date": "2015-12-31",
+          "control": "Exchange the two comparison industries' complete unordered batches on the focal week only."
+        },
+        "dev-batch_state-01": {
+          "source": "synthetic station measurement batches",
+          "full_60x30": false,
+          "first_date": "2015-10-18",
+          "last_date": "2015-10-20",
+          "control": "Exchange the two comparison stations' complete batches on the focal date only."
+        },
+        "dev-batch_state-02": {
+          "source": "synthetic station measurement batches",
+          "full_60x30": false,
+          "first_date": "2015-03-03",
+          "last_date": "2015-03-05",
+          "control": "Exchange the two comparison stations' complete batches on the focal date only."
+        },
+        "dev-batch_state-03": {
+          "source": "synthetic station measurement batches",
+          "full_60x30": false,
+          "first_date": "2015-05-15",
+          "last_date": "2015-05-18",
+          "control": "Exchange the two comparison stations' complete batches on the focal date only."
+        },
+        "dev-batch_state-04": {
+          "source": "synthetic station measurement batches",
+          "full_60x30": false,
+          "first_date": "2015-05-24",
+          "last_date": "2015-05-26",
+          "control": "Exchange the two comparison stations' complete batches on the focal date only."
+        }
+      }
+    },
+    "test": {
+      "objects": 72,
+      "cases": 156,
+      "boolean": 144,
+      "open": 12,
+      "scenes": {
+        "test-peak_order-01": {
+          "source": "published daily returns",
+          "full_60x30": true,
+          "first_date": "2021-01-04",
+          "last_date": "2021-03-30",
+          "control": "Swap the entire numeric histories of the two named industries, keeping names fixed."
+        },
+        "test-peak_order-02": {
+          "source": "published daily returns",
+          "full_60x30": false,
+          "first_date": "2022-10-18",
+          "last_date": "2022-10-28",
+          "control": "Swap the entire numeric histories of the two named industries, keeping names fixed."
+        },
+        "test-peak_order-03": {
+          "source": "published daily returns",
+          "full_60x30": false,
+          "first_date": "2023-09-12",
+          "last_date": "2023-09-22",
+          "control": "Swap the entire numeric histories of the two named industries, keeping names fixed."
+        },
+        "test-peak_order-04": {
+          "source": "published daily returns",
+          "full_60x30": false,
+          "first_date": "2021-09-07",
+          "last_date": "2021-09-10",
+          "control": "Swap the entire numeric histories of the two named industries, keeping names fixed."
+        },
+        "test-decline_breadth-01": {
+          "source": "published daily returns",
+          "full_60x30": false,
+          "first_date": "2021-04-22",
+          "last_date": "2021-04-29",
+          "control": "Swap the two focal dates' numeric rows, keeping dates fixed."
+        },
+        "test-decline_breadth-02": {
+          "source": "published daily returns",
+          "full_60x30": false,
+          "first_date": "2022-09-22",
+          "last_date": "2022-09-30",
+          "control": "Swap the two focal dates' numeric rows, keeping dates fixed."
+        },
+        "test-decline_breadth-03": {
+          "source": "published daily returns",
+          "full_60x30": false,
+          "first_date": "2023-07-26",
+          "last_date": "2023-07-28",
+          "control": "Swap the two focal dates' numeric rows, keeping dates fixed."
+        },
+        "test-decline_breadth-04": {
+          "source": "published daily returns",
+          "full_60x30": false,
+          "first_date": "2023-05-15",
+          "last_date": "2023-05-22",
+          "control": "Swap the two focal dates' numeric rows, keeping dates fixed."
+        },
+        "test-lead_change-01": {
+          "source": "published daily returns",
+          "full_60x30": false,
+          "first_date": "2022-05-11",
+          "last_date": "2022-05-16",
+          "control": "Exchange the two named industries' returns on the last date only."
+        },
+        "test-lead_change-02": {
+          "source": "published daily returns",
+          "full_60x30": false,
+          "first_date": "2024-06-12",
+          "last_date": "2024-06-25",
+          "control": "Exchange the two named industries' returns on the last date only."
+        },
+        "test-lead_change-03": {
+          "source": "published daily returns",
+          "full_60x30": false,
+          "first_date": "2021-08-27",
+          "last_date": "2021-09-07",
+          "control": "Exchange the two named industries' returns on the last date only."
+        },
+        "test-lead_change-04": {
+          "source": "published daily returns",
+          "full_60x30": false,
+          "first_date": "2021-12-07",
+          "last_date": "2021-12-14",
+          "control": "Exchange the two named industries' returns on the last date only."
+        },
+        "test-sample_overlap-01": {
+          "source": "published daily returns grouped by week",
+          "full_60x30": false,
+          "first_date": "2024-06-28",
+          "last_date": "2024-07-05",
+          "control": "Exchange the two comparison industries' complete unordered batches on the focal week only."
+        },
+        "test-sample_overlap-02": {
+          "source": "published daily returns grouped by week",
+          "full_60x30": false,
+          "first_date": "2022-09-09",
+          "last_date": "2022-09-23",
+          "control": "Exchange the two comparison industries' complete unordered batches on the focal week only."
+        },
+        "test-sample_overlap-03": {
+          "source": "published daily returns grouped by week",
+          "full_60x30": false,
+          "first_date": "2022-04-22",
+          "last_date": "2022-05-06",
+          "control": "Exchange the two comparison industries' complete unordered batches on the focal week only."
+        },
+        "test-sample_overlap-04": {
+          "source": "published daily returns grouped by week",
+          "full_60x30": false,
+          "first_date": "2021-08-13",
+          "last_date": "2021-08-20",
+          "control": "Exchange the two comparison industries' complete unordered batches on the focal week only."
+        },
+        "test-range_containment-01": {
+          "source": "published daily returns grouped by week",
+          "full_60x30": false,
+          "first_date": "2023-07-07",
+          "last_date": "2023-07-21",
+          "control": "Exchange the two comparison industries' complete unordered batches on the focal week only."
+        },
+        "test-range_containment-02": {
+          "source": "published daily returns grouped by week",
+          "full_60x30": false,
+          "first_date": "2024-10-25",
+          "last_date": "2024-11-08",
+          "control": "Exchange the two comparison industries' complete unordered batches on the focal week only."
+        },
+        "test-range_containment-03": {
+          "source": "published daily returns grouped by week",
+          "full_60x30": false,
+          "first_date": "2022-04-08",
+          "last_date": "2022-04-14",
+          "control": "Exchange the two comparison industries' complete unordered batches on the focal week only."
+        },
+        "test-range_containment-04": {
+          "source": "published daily returns grouped by week",
+          "full_60x30": false,
+          "first_date": "2021-06-04",
+          "last_date": "2021-06-18",
+          "control": "Exchange the two comparison industries' complete unordered batches on the focal week only."
+        },
+        "test-batch_state-01": {
+          "source": "synthetic station measurement batches",
+          "full_60x30": false,
+          "first_date": "2024-08-07",
+          "last_date": "2024-08-08",
+          "control": "Exchange the two comparison stations' complete batches on the focal date only."
+        },
+        "test-batch_state-02": {
+          "source": "synthetic station measurement batches",
+          "full_60x30": false,
+          "first_date": "2023-02-12",
+          "last_date": "2023-02-15",
+          "control": "Exchange the two comparison stations' complete batches on the focal date only."
+        },
+        "test-batch_state-03": {
+          "source": "synthetic station measurement batches",
+          "full_60x30": false,
+          "first_date": "2023-02-10",
+          "last_date": "2023-02-13",
+          "control": "Exchange the two comparison stations' complete batches on the focal date only."
+        },
+        "test-batch_state-04": {
+          "source": "synthetic station measurement batches",
+          "full_60x30": false,
+          "first_date": "2024-08-14",
+          "last_date": "2024-08-16",
+          "control": "Exchange the two comparison stations' complete batches on the focal date only."
+        }
+      }
+    }
+  },
+  "sha256": {
+    "train.jsonl": "122c6c297e66f63361cfe089145a5505dd0393e684f49f6578c4cadc87865d38",
+    "dev.objects.jsonl": "e01c92bfdf1b87da4dee06514c378ea2aa6465b5d5ee87e8b3ed206b5cf3e8aa",
+    "dev.cases.jsonl": "daf02c8c7370887ddab66419055be399c188fbd6d95a9f91425d0fd274f3e74f",
+    "test.objects.jsonl": "285606a8f7f2f30e50332cdcb5f434e6c263303e400f6839a3fba3791b77aec0",
+    "test.cases.jsonl": "e68a12be3934e54f348e0744a6b7283c0f4808ab768216e85c16aaeab488573a"
+  }
+}

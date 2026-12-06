@@ -1,0 +1,1678 @@
+{
+  "split": "test",
+  "data_sha256": {
+    "test.cases.jsonl": "e68a12be3934e54f348e0744a6b7283c0f4808ab768216e85c16aaeab488573a",
+    "test.objects.jsonl": "285606a8f7f2f30e50332cdcb5f434e6c263303e400f6839a3fba3791b77aec0",
+    "design.json": "023fd7e318c8397724bdc4604fb04c0004d5e58e1a90f3655fa5ce908ed70686"
+  },
+  "comparisons": [
+    {
+      "reference": "facts",
+      "target": "text",
+      "overall": {
+        "total": 144,
+        "reference_success": {
+          "total": 129,
+          "target_correct": 111,
+          "target_failed": 18,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_failure": {
+          "total": 15,
+          "target_correct": 11,
+          "target_failed": 4,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_invalid": 0,
+        "reference_missing": 0
+      },
+      "by_family": {
+        "peak_order": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 16,
+            "target_failed": 8,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "batch_state": {
+          "total": 24,
+          "reference_success": {
+            "total": 19,
+            "target_correct": 19,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 5,
+            "target_correct": 5,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "lead_change": {
+          "total": 24,
+          "reference_success": {
+            "total": 14,
+            "target_correct": 10,
+            "target_failed": 4,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 10,
+            "target_correct": 6,
+            "target_failed": 4,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "decline_breadth": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 18,
+            "target_failed": 6,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "sample_overlap": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 24,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "range_containment": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 24,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        }
+      }
+    },
+    {
+      "reference": "facts",
+      "target": "blank",
+      "overall": {
+        "total": 144,
+        "reference_success": {
+          "total": 129,
+          "target_correct": 64,
+          "target_failed": 65,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_failure": {
+          "total": 15,
+          "target_correct": 8,
+          "target_failed": 7,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_invalid": 0,
+        "reference_missing": 0
+      },
+      "by_family": {
+        "peak_order": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 12,
+            "target_failed": 12,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "batch_state": {
+          "total": 24,
+          "reference_success": {
+            "total": 19,
+            "target_correct": 7,
+            "target_failed": 12,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 5,
+            "target_correct": 5,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "lead_change": {
+          "total": 24,
+          "reference_success": {
+            "total": 14,
+            "target_correct": 9,
+            "target_failed": 5,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 10,
+            "target_correct": 3,
+            "target_failed": 7,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "sample_overlap": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 12,
+            "target_failed": 12,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "range_containment": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 12,
+            "target_failed": 12,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "decline_breadth": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 12,
+            "target_failed": 12,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        }
+      }
+    },
+    {
+      "reference": "facts",
+      "target": "soft",
+      "overall": {
+        "total": 144,
+        "reference_success": {
+          "total": 129,
+          "target_correct": 111,
+          "target_failed": 18,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_failure": {
+          "total": 15,
+          "target_correct": 11,
+          "target_failed": 4,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_invalid": 0,
+        "reference_missing": 0
+      },
+      "by_family": {
+        "peak_order": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 17,
+            "target_failed": 7,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "lead_change": {
+          "total": 24,
+          "reference_success": {
+            "total": 14,
+            "target_correct": 12,
+            "target_failed": 2,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 10,
+            "target_correct": 6,
+            "target_failed": 4,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "batch_state": {
+          "total": 24,
+          "reference_success": {
+            "total": 19,
+            "target_correct": 19,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 5,
+            "target_correct": 5,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "decline_breadth": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 21,
+            "target_failed": 3,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "sample_overlap": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 19,
+            "target_failed": 5,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "range_containment": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 23,
+            "target_failed": 1,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        }
+      }
+    },
+    {
+      "reference": "facts",
+      "target": "place",
+      "overall": {
+        "total": 144,
+        "reference_success": {
+          "total": 129,
+          "target_correct": 90,
+          "target_failed": 39,
+          "target_missing": 0,
+          "target_invalid": 1
+        },
+        "reference_failure": {
+          "total": 15,
+          "target_correct": 9,
+          "target_failed": 6,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_invalid": 0,
+        "reference_missing": 0
+      },
+      "by_family": {
+        "peak_order": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 13,
+            "target_failed": 11,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "batch_state": {
+          "total": 24,
+          "reference_success": {
+            "total": 19,
+            "target_correct": 19,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 5,
+            "target_correct": 5,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "lead_change": {
+          "total": 24,
+          "reference_success": {
+            "total": 14,
+            "target_correct": 10,
+            "target_failed": 4,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 10,
+            "target_correct": 4,
+            "target_failed": 6,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "decline_breadth": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 16,
+            "target_failed": 8,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "sample_overlap": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 21,
+            "target_failed": 3,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "range_containment": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 11,
+            "target_failed": 13,
+            "target_missing": 0,
+            "target_invalid": 1
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        }
+      }
+    },
+    {
+      "reference": "facts",
+      "target": "coefficients",
+      "overall": {
+        "total": 144,
+        "reference_success": {
+          "total": 129,
+          "target_correct": 89,
+          "target_failed": 40,
+          "target_missing": 0,
+          "target_invalid": 2
+        },
+        "reference_failure": {
+          "total": 15,
+          "target_correct": 9,
+          "target_failed": 6,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_invalid": 0,
+        "reference_missing": 0
+      },
+      "by_family": {
+        "peak_order": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 13,
+            "target_failed": 11,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "batch_state": {
+          "total": 24,
+          "reference_success": {
+            "total": 19,
+            "target_correct": 19,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 5,
+            "target_correct": 5,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "lead_change": {
+          "total": 24,
+          "reference_success": {
+            "total": 14,
+            "target_correct": 10,
+            "target_failed": 4,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 10,
+            "target_correct": 4,
+            "target_failed": 6,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "decline_breadth": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 15,
+            "target_failed": 9,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "sample_overlap": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 21,
+            "target_failed": 3,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "range_containment": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 11,
+            "target_failed": 13,
+            "target_missing": 0,
+            "target_invalid": 2
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        }
+      }
+    },
+    {
+      "reference": "facts",
+      "target": "place_blank",
+      "overall": {
+        "total": 144,
+        "reference_success": {
+          "total": 129,
+          "target_correct": 73,
+          "target_failed": 56,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_failure": {
+          "total": 15,
+          "target_correct": 9,
+          "target_failed": 6,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_invalid": 0,
+        "reference_missing": 0
+      },
+      "by_family": {
+        "peak_order": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 7,
+            "target_failed": 17,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "batch_state": {
+          "total": 24,
+          "reference_success": {
+            "total": 19,
+            "target_correct": 16,
+            "target_failed": 3,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 5,
+            "target_correct": 5,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "lead_change": {
+          "total": 24,
+          "reference_success": {
+            "total": 14,
+            "target_correct": 10,
+            "target_failed": 4,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 10,
+            "target_correct": 4,
+            "target_failed": 6,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "decline_breadth": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 19,
+            "target_failed": 5,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "sample_overlap": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 11,
+            "target_failed": 13,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "range_containment": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 10,
+            "target_failed": 14,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        }
+      }
+    },
+    {
+      "reference": "text",
+      "target": "facts",
+      "overall": {
+        "total": 144,
+        "reference_success": {
+          "total": 122,
+          "target_correct": 111,
+          "target_failed": 11,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_failure": {
+          "total": 22,
+          "target_correct": 18,
+          "target_failed": 4,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_invalid": 0,
+        "reference_missing": 0
+      },
+      "by_family": {
+        "peak_order": {
+          "total": 24,
+          "reference_success": {
+            "total": 16,
+            "target_correct": 16,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 8,
+            "target_correct": 8,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "lead_change": {
+          "total": 24,
+          "reference_success": {
+            "total": 16,
+            "target_correct": 10,
+            "target_failed": 6,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 8,
+            "target_correct": 4,
+            "target_failed": 4,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "batch_state": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 19,
+            "target_failed": 5,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "decline_breadth": {
+          "total": 24,
+          "reference_success": {
+            "total": 18,
+            "target_correct": 18,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 6,
+            "target_correct": 6,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "sample_overlap": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 24,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "range_containment": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 24,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        }
+      }
+    },
+    {
+      "reference": "text",
+      "target": "blank",
+      "overall": {
+        "total": 144,
+        "reference_success": {
+          "total": 122,
+          "target_correct": 57,
+          "target_failed": 65,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_failure": {
+          "total": 22,
+          "target_correct": 15,
+          "target_failed": 7,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_invalid": 0,
+        "reference_missing": 0
+      },
+      "by_family": {
+        "peak_order": {
+          "total": 24,
+          "reference_success": {
+            "total": 16,
+            "target_correct": 6,
+            "target_failed": 10,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 8,
+            "target_correct": 6,
+            "target_failed": 2,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "batch_state": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 12,
+            "target_failed": 12,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "lead_change": {
+          "total": 24,
+          "reference_success": {
+            "total": 16,
+            "target_correct": 8,
+            "target_failed": 8,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 8,
+            "target_correct": 4,
+            "target_failed": 4,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "sample_overlap": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 12,
+            "target_failed": 12,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "range_containment": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 12,
+            "target_failed": 12,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "decline_breadth": {
+          "total": 24,
+          "reference_success": {
+            "total": 18,
+            "target_correct": 7,
+            "target_failed": 11,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 6,
+            "target_correct": 5,
+            "target_failed": 1,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        }
+      }
+    },
+    {
+      "reference": "text",
+      "target": "soft",
+      "overall": {
+        "total": 144,
+        "reference_success": {
+          "total": 122,
+          "target_correct": 108,
+          "target_failed": 14,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_failure": {
+          "total": 22,
+          "target_correct": 14,
+          "target_failed": 8,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_invalid": 0,
+        "reference_missing": 0
+      },
+      "by_family": {
+        "peak_order": {
+          "total": 24,
+          "reference_success": {
+            "total": 16,
+            "target_correct": 13,
+            "target_failed": 3,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 8,
+            "target_correct": 4,
+            "target_failed": 4,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "lead_change": {
+          "total": 24,
+          "reference_success": {
+            "total": 16,
+            "target_correct": 12,
+            "target_failed": 4,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 8,
+            "target_correct": 6,
+            "target_failed": 2,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "batch_state": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 24,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "decline_breadth": {
+          "total": 24,
+          "reference_success": {
+            "total": 18,
+            "target_correct": 17,
+            "target_failed": 1,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 6,
+            "target_correct": 4,
+            "target_failed": 2,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "sample_overlap": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 19,
+            "target_failed": 5,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "range_containment": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 23,
+            "target_failed": 1,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        }
+      }
+    },
+    {
+      "reference": "text",
+      "target": "place",
+      "overall": {
+        "total": 144,
+        "reference_success": {
+          "total": 122,
+          "target_correct": 89,
+          "target_failed": 33,
+          "target_missing": 0,
+          "target_invalid": 1
+        },
+        "reference_failure": {
+          "total": 22,
+          "target_correct": 10,
+          "target_failed": 12,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_invalid": 0,
+        "reference_missing": 0
+      },
+      "by_family": {
+        "peak_order": {
+          "total": 24,
+          "reference_success": {
+            "total": 16,
+            "target_correct": 8,
+            "target_failed": 8,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 8,
+            "target_correct": 5,
+            "target_failed": 3,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "batch_state": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 24,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "lead_change": {
+          "total": 24,
+          "reference_success": {
+            "total": 16,
+            "target_correct": 11,
+            "target_failed": 5,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 8,
+            "target_correct": 3,
+            "target_failed": 5,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "decline_breadth": {
+          "total": 24,
+          "reference_success": {
+            "total": 18,
+            "target_correct": 14,
+            "target_failed": 4,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 6,
+            "target_correct": 2,
+            "target_failed": 4,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "sample_overlap": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 21,
+            "target_failed": 3,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "range_containment": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 11,
+            "target_failed": 13,
+            "target_missing": 0,
+            "target_invalid": 1
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        }
+      }
+    },
+    {
+      "reference": "text",
+      "target": "coefficients",
+      "overall": {
+        "total": 144,
+        "reference_success": {
+          "total": 122,
+          "target_correct": 89,
+          "target_failed": 33,
+          "target_missing": 0,
+          "target_invalid": 2
+        },
+        "reference_failure": {
+          "total": 22,
+          "target_correct": 9,
+          "target_failed": 13,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_invalid": 0,
+        "reference_missing": 0
+      },
+      "by_family": {
+        "peak_order": {
+          "total": 24,
+          "reference_success": {
+            "total": 16,
+            "target_correct": 8,
+            "target_failed": 8,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 8,
+            "target_correct": 5,
+            "target_failed": 3,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "batch_state": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 24,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "lead_change": {
+          "total": 24,
+          "reference_success": {
+            "total": 16,
+            "target_correct": 11,
+            "target_failed": 5,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 8,
+            "target_correct": 3,
+            "target_failed": 5,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "decline_breadth": {
+          "total": 24,
+          "reference_success": {
+            "total": 18,
+            "target_correct": 14,
+            "target_failed": 4,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 6,
+            "target_correct": 1,
+            "target_failed": 5,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "sample_overlap": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 21,
+            "target_failed": 3,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "range_containment": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 11,
+            "target_failed": 13,
+            "target_missing": 0,
+            "target_invalid": 2
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        }
+      }
+    },
+    {
+      "reference": "text",
+      "target": "place_blank",
+      "overall": {
+        "total": 144,
+        "reference_success": {
+          "total": 122,
+          "target_correct": 70,
+          "target_failed": 52,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_failure": {
+          "total": 22,
+          "target_correct": 12,
+          "target_failed": 10,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_invalid": 0,
+        "reference_missing": 0
+      },
+      "by_family": {
+        "peak_order": {
+          "total": 24,
+          "reference_success": {
+            "total": 16,
+            "target_correct": 3,
+            "target_failed": 13,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 8,
+            "target_correct": 4,
+            "target_failed": 4,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "batch_state": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 21,
+            "target_failed": 3,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "lead_change": {
+          "total": 24,
+          "reference_success": {
+            "total": 16,
+            "target_correct": 9,
+            "target_failed": 7,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 8,
+            "target_correct": 5,
+            "target_failed": 3,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "decline_breadth": {
+          "total": 24,
+          "reference_success": {
+            "total": 18,
+            "target_correct": 16,
+            "target_failed": 2,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 6,
+            "target_correct": 3,
+            "target_failed": 3,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "sample_overlap": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 11,
+            "target_failed": 13,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "range_containment": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 10,
+            "target_failed": 14,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        }
+      }
+    }
+  ]
+}

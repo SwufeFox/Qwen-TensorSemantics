@@ -1,0 +1,46 @@
+{
+  "completed": {
+    "heldout-two-fields": {
+      "seconds": 1070.2350103855133,
+      "argv": [
+        "-m",
+        "scripts.qwen_perception_eval",
+        "--base9",
+        "base",
+        "--data",
+        "records/qwen-evidence/perception-744/multifield",
+        "--split",
+        "test",
+        "--out",
+        "output/multifield",
+        "--arms",
+        "facts,text,blank,soft,place",
+        "--adapter",
+        "output/fit/adapter.pt",
+        "--codec",
+        "records/qwen-evidence/perception-744/places/codec.pt",
+        "--answer-style",
+        "evidence",
+        "--finish-incomplete",
+        "--open-tokens",
+        "384",
+        "--batch-objects",
+        "--batch-size",
+        "12"
+      ]
+    }
+  },
+  "started": 1796522124.0151565,
+  "selection_sha256": "2e9bf6a6d4a0184a0eb75ab8a0dccfd73aea36898a5cce3da8efdaabac315f9b",
+  "verified_weights": {
+    "records/qwen-evidence/cell-binding/seed741/literal/adapter.pt": "ad06563cfaacaa230e75d5919a51196642db9528cd853820b6118cf3332adc03",
+    "output/fit/adapter.pt": "24cbb209b25de5d8a5248d7c714d340e8262c9a8201a8b1c38def6f6f1bf24e8",
+    "output/grounded/language.pt": "c088b22fc4e0da3c08270f4ce443cbf6926bae0e19434d82047d37e1497031e4",
+    "records/qwen-evidence/perception-744/places/codec.pt": "6a51c96e9ffe6920869cc6b9d1c20429341ad60e4886f320ff0ccd7c793f3766"
+  },
+  "selection_verified_epoch": 1796522124.0552125,
+  "status": "complete",
+  "phase": "finished",
+  "phase_started": 1796522124.0555096,
+  "ended": 1796523194.290946
+}

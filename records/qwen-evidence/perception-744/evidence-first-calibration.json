@@ -1,0 +1,26 @@
+{
+  "reason": "Direct numeric text scored 75/144; facts 85/144; blank 71/144. The original 18 scalar comparisons were all strict-correct. Establish whether allowing language reasoning changes this limitation before using a modality score.",
+  "sample": "Second and third frozen development scene per family; each has two contrasting questions and all three original controls. Exclude open prompts whose instruction is identical in both protocols.",
+  "scenes": [
+    "dev-batch_state-02",
+    "dev-batch_state-03",
+    "dev-decline_breadth-02",
+    "dev-decline_breadth-03",
+    "dev-lead_change-02",
+    "dev-lead_change-03",
+    "dev-peak_order-02",
+    "dev-peak_order-03",
+    "dev-range_containment-02",
+    "dev-range_containment-03",
+    "dev-sample_overlap-02",
+    "dev-sample_overlap-03"
+  ],
+  "n": 72,
+  "generation": "Native Qwen, no thinking tags, cite evidence and finish on a separate Answer: true/false line, cap 224 generated tokens. Compare the same cases and all three worlds. No change to the numerical representation or questions.",
+  "decision": "Use evidence-first transfer scoring if its text and facts reference behavior demonstrates better use of changed evidence, or offers an interpretable readout where direct decoding does not. Keep incomplete answers in the denominator and retain all direct development results.",
+  "selected_before_test": true,
+  "sha256": {
+    "dev.objects.jsonl": "1c189bc4077e22fae322f5e6a8a732d075d296f2754f42ebc99a76faa6e81419",
+    "dev.cases.jsonl": "4af452cc132615ca0cbe440465e52e7bc5d19ad95099f5617a575ada6d5214dd"
+  }
+}

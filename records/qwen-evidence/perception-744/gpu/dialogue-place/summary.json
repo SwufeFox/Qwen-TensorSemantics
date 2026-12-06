@@ -1,0 +1,32 @@
+{
+  "conversations": 4,
+  "turns": 8,
+  "seconds": 139.971185426999,
+  "source": "/content/tensor-perception-744/base",
+  "objects_sha256": "285606a8f7f2f30e50332cdcb5f434e6c263303e400f6839a3fba3791b77aec0",
+  "predictions_sha256": "1b5b2e2de0851d6563038c82506100b22cad7a4102757591bc28b37916b31a41",
+  "protocol": {
+    "objects": "records/qwen-evidence/perception-744/data/test.objects.jsonl",
+    "out": "output/dialogue-place",
+    "scenes": [
+      "test-lead_change-02",
+      "test-range_containment-02"
+    ],
+    "worlds": [
+      "original",
+      "changed"
+    ],
+    "questions": [
+      "请用一小段中文向没见过这份数据的同事说明你观察到了什么。挑出你认为值得注意的地方，用数据里的证据支持。",
+      "回看你刚才的说明。哪一项判断最有数据支持，哪一项最需要保留意见？请说明理由。"
+    ],
+    "max_new_tokens": 320,
+    "arms": [
+      {
+        "name": "place",
+        "arm": "place",
+        "adapter": "records/qwen-evidence/perception-744/places/codec.pt"
+      }
+    ]
+  }
+}

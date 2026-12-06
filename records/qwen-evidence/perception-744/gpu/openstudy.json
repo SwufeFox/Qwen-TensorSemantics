@@ -1,0 +1,89 @@
+{
+  "completed": {
+    "open-cal-baselines": {
+      "seconds": 256.4161310195923,
+      "argv": [
+        "-m",
+        "scripts.qwen_perception_eval",
+        "--base9",
+        "base",
+        "--data",
+        "open-cal",
+        "--split",
+        "dev",
+        "--out",
+        "output/open-cal/baselines",
+        "--arms",
+        "facts,text,blank,soft,place,place_blank",
+        "--adapter",
+        "output/fit/adapter.pt",
+        "--codec",
+        "records/qwen-evidence/perception-744/places/codec.pt",
+        "--answer-style",
+        "evidence",
+        "--open-tokens",
+        "384",
+        "--batch-objects",
+        "--batch-size",
+        "12"
+      ]
+    },
+    "open-cal-old": {
+      "seconds": 66.29701662063599,
+      "argv": [
+        "-m",
+        "scripts.qwen_perception_eval",
+        "--base9",
+        "base",
+        "--data",
+        "open-cal",
+        "--split",
+        "dev",
+        "--out",
+        "output/open-cal/old",
+        "--arm",
+        "soft",
+        "--answer-style",
+        "evidence",
+        "--open-tokens",
+        "384",
+        "--batch-objects",
+        "--batch-size",
+        "12"
+      ]
+    },
+    "open-cal-decoder": {
+      "seconds": 70.1006908416748,
+      "argv": [
+        "-m",
+        "scripts.qwen_perception_eval",
+        "--base9",
+        "base",
+        "--data",
+        "open-cal",
+        "--split",
+        "dev",
+        "--out",
+        "output/open-cal/decoder",
+        "--arm",
+        "soft",
+        "--adapter",
+        "output/fit/adapter.pt",
+        "--language",
+        "output/grounded/language.pt",
+        "--answer-style",
+        "evidence",
+        "--open-tokens",
+        "384",
+        "--batch-objects",
+        "--batch-size",
+        "12"
+      ]
+    }
+  },
+  "started": 1796514426.9449475,
+  "status": "complete",
+  "phase": "finished",
+  "phase_started": 1796514749.6589644,
+  "ended": 1796514819.7601194
+}

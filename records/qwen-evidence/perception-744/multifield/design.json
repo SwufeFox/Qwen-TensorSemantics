@@ -1,0 +1,64 @@
+{
+  "source": "Kenneth French 30 Industry Portfolios daily CSV, value-weighted and equal-weighted sections",
+  "source_sha256": "e9278f00793c8b6d59f2ef6fd813af97d02ec601bfe8a835b111c6b65c1b24c6",
+  "sampling": "First five common trading dates of each quarter in 2025, all industries, no filtering on ties or outcomes.",
+  "enrollment": {
+    "multifield-2025-q1": {
+      "dates": [
+        "2025-01-02",
+        "2025-01-03",
+        "2025-01-06",
+        "2025-01-07",
+        "2025-01-08"
+      ],
+      "anchor": "Food"
+    },
+    "multifield-2025-q2": {
+      "dates": [
+        "2025-04-01",
+        "2025-04-02",
+        "2025-04-03",
+        "2025-04-04",
+        "2025-04-07"
+      ],
+      "anchor": "Oil"
+    },
+    "multifield-2025-q3": {
+      "dates": [
+        "2025-07-01",
+        "2025-07-02",
+        "2025-07-03",
+        "2025-07-07",
+        "2025-07-08"
+      ],
+      "anchor": "Fin"
+    },
+    "multifield-2025-q4": {
+      "dates": [
+        "2025-10-01",
+        "2025-10-02",
+        "2025-10-03",
+        "2025-10-06",
+        "2025-10-07"
+      ],
+      "anchor": "Util"
+    }
+  },
+  "worlds": {
+    "original": "Published values and definitions.",
+    "changed": "Exchange value and mask payloads.",
+    "definitions": "Exchange definitions.",
+    "both": "Exchange definitions and payloads.",
+    "permuted": "Reverse complete field order."
+  },
+  "mask": "True means observed. Missing values are null with a false mask. Returns are raw percentage points.",
+  "scenes": 4,
+  "objects": 20,
+  "questions": 72,
+  "binary": 60,
+  "open": 12,
+  "sha256": {
+    "test.objects.jsonl": "0791ce39b7f24947dfb1980933886d4683d28a3dcc842a2a733c0f1ac9877024",
+    "test.cases.jsonl": "b143066b82ef9e4cd55a79fce559b32d77cf543d2f902342bb89e6d8f7216ecf"
+  }
+}

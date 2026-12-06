@@ -1,0 +1,274 @@
+[
+  {
+    "name": "primary-shared",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/data",
+      "--split",
+      "test",
+      "--out",
+      "output/primary/baselines",
+      "--arms",
+      "facts,text,blank,soft,place,coefficients,place_blank",
+      "--adapter",
+      "output/fit/adapter.pt",
+      "--codec",
+      "records/qwen-evidence/perception-744/places/codec.pt",
+      "--answer-style",
+      "evidence",
+      "--finish-incomplete",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/primary/baselines/facts/summary.json",
+      "output/primary/baselines/text/summary.json",
+      "output/primary/baselines/blank/summary.json",
+      "output/primary/baselines/soft/summary.json",
+      "output/primary/baselines/place/summary.json",
+      "output/primary/baselines/coefficients/summary.json",
+      "output/primary/baselines/place_blank/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "primary-old",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/data",
+      "--split",
+      "test",
+      "--out",
+      "output/primary/old",
+      "--arm",
+      "soft",
+      "--answer-style",
+      "evidence",
+      "--finish-incomplete",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/primary/old/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "primary-decoder",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/data",
+      "--split",
+      "test",
+      "--out",
+      "output/primary/decoder",
+      "--arms",
+      "soft,blank",
+      "--adapter",
+      "output/fit/adapter.pt",
+      "--language",
+      "output/grounded/language.pt",
+      "--answer-style",
+      "evidence",
+      "--finish-incomplete",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/primary/decoder/soft/summary.json",
+      "output/primary/decoder/blank/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "treasury-shared",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/treasury",
+      "--split",
+      "test",
+      "--out",
+      "output/treasury/baselines",
+      "--arms",
+      "facts,text,blank,soft,place,coefficients,place_blank",
+      "--adapter",
+      "output/fit/adapter.pt",
+      "--codec",
+      "records/qwen-evidence/perception-744/places/codec.pt",
+      "--answer-style",
+      "evidence",
+      "--finish-incomplete",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/treasury/baselines/facts/summary.json",
+      "output/treasury/baselines/text/summary.json",
+      "output/treasury/baselines/blank/summary.json",
+      "output/treasury/baselines/soft/summary.json",
+      "output/treasury/baselines/place/summary.json",
+      "output/treasury/baselines/coefficients/summary.json",
+      "output/treasury/baselines/place_blank/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "scale-shared",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/scale",
+      "--split",
+      "test",
+      "--out",
+      "output/scale/baselines",
+      "--arms",
+      "text,soft,place,coefficients,place_blank",
+      "--adapter",
+      "output/fit/adapter.pt",
+      "--codec",
+      "records/qwen-evidence/perception-744/places/codec.pt",
+      "--answer-style",
+      "evidence",
+      "--finish-incomplete",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/scale/baselines/text/summary.json",
+      "output/scale/baselines/soft/summary.json",
+      "output/scale/baselines/place/summary.json",
+      "output/scale/baselines/coefficients/summary.json",
+      "output/scale/baselines/place_blank/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "trained-expression",
+    "argv": [
+      "-m",
+      "scripts.qwen_expression_transfer",
+      "infer",
+      "--base9",
+      "base",
+      "--arms",
+      "context",
+      "--context-adapter",
+      "output/fit/adapter.pt",
+      "--out",
+      "output/expression-context"
+    ],
+    "requires": [
+      "output/expression-context/context.predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "anchored-conversation",
+    "argv": [
+      "dialogue_worker.py",
+      "--config",
+      "records/qwen-evidence/perception-744/serving/dialogue-place.json"
+    ],
+    "requires": [
+      "output/dialogue-place/summary.json",
+      "output/dialogue-place/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "conversation-check",
+    "argv": [
+      "dialogue_worker.py",
+      "--config",
+      "records/qwen-evidence/perception-744/serving/dialogue.json"
+    ],
+    "requires": [
+      "output/dialogue/summary.json",
+      "output/dialogue/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "serve-fields",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_chat",
+      "--base9",
+      "base",
+      "--object",
+      "records/qwen-evidence/perception-744/serving/fields.json",
+      "--arm",
+      "soft",
+      "--max-new-tokens",
+      "192",
+      "--adapter",
+      "output/fit/adapter.pt",
+      "--question",
+      "Describe the quantities in this complete record and one comparison supported by the measurements. Use the stated units.",
+      "--question",
+      "Which observation supports your comparison? Give its coordinates and say what remains uncertain."
+    ],
+    "requires": [
+      "output/serving/fields.jsonl"
+    ],
+    "telemetry": true,
+    "capture": "output/serving/fields.jsonl"
+  },
+  {
+    "name": "serve-unordered",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_chat",
+      "--base9",
+      "base",
+      "--object",
+      "records/qwen-evidence/perception-744/serving/unordered.json",
+      "--arm",
+      "soft",
+      "--max-new-tokens",
+      "192",
+      "--adapter",
+      "output/fit/adapter.pt",
+      "--question",
+      "Describe the institutional estimates and their availability across the dates. Cite the evidence in a short paragraph."
+    ],
+    "requires": [
+      "output/serving/unordered.jsonl"
+    ],
+    "telemetry": true,
+    "capture": "output/serving/unordered.jsonl"
+  }
+]

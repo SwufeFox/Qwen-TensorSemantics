@@ -1,0 +1,246 @@
+[
+  {
+    "name": "scale-continue-none",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_continuation_fit",
+      "--base9",
+      "base",
+      "--initial",
+      "output/fit/adapter.pt",
+      "--train",
+      "records/qwen-evidence/perception-744/data/train.jsonl",
+      "--out",
+      "output/scale-continuation/none/fit",
+      "--steps",
+      "192",
+      "--seed",
+      "747",
+      "--scale-augmentation",
+      "none"
+    ],
+    "requires": [
+      "output/scale-continuation/none/fit/summary.json",
+      "output/scale-continuation/none/fit/adapter.pt"
+    ],
+    "telemetry": true,
+    "resume_if": "output/scale-continuation/none/fit/checkpoint.pt"
+  },
+  {
+    "name": "scale-continue-affine",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_continuation_fit",
+      "--base9",
+      "base",
+      "--initial",
+      "output/fit/adapter.pt",
+      "--train",
+      "records/qwen-evidence/perception-744/data/train.jsonl",
+      "--out",
+      "output/scale-continuation/affine/fit",
+      "--steps",
+      "192",
+      "--seed",
+      "747",
+      "--scale-augmentation",
+      "affine"
+    ],
+    "requires": [
+      "output/scale-continuation/affine/fit/summary.json",
+      "output/scale-continuation/affine/fit/adapter.pt"
+    ],
+    "telemetry": true,
+    "resume_if": "output/scale-continuation/affine/fit/checkpoint.pt"
+  },
+  {
+    "name": "fresh-industry-original",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/fresh-industry",
+      "--split",
+      "test",
+      "--out",
+      "output/scale-continuation/fresh-industry/original",
+      "--arms",
+      "text,blank,soft",
+      "--adapter",
+      "output/fit/adapter.pt",
+      "--answer-style",
+      "evidence",
+      "--finish-incomplete",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/scale-continuation/fresh-industry/original/text/summary.json",
+      "output/scale-continuation/fresh-industry/original/blank/summary.json",
+      "output/scale-continuation/fresh-industry/original/soft/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "fresh-industry-none",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/fresh-industry",
+      "--split",
+      "test",
+      "--out",
+      "output/scale-continuation/fresh-industry/none",
+      "--arm",
+      "soft",
+      "--adapter",
+      "output/scale-continuation/none/fit/adapter.pt",
+      "--answer-style",
+      "evidence",
+      "--finish-incomplete",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/scale-continuation/fresh-industry/none/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "fresh-industry-affine",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/fresh-industry",
+      "--split",
+      "test",
+      "--out",
+      "output/scale-continuation/fresh-industry/affine",
+      "--arm",
+      "soft",
+      "--adapter",
+      "output/scale-continuation/affine/fit/adapter.pt",
+      "--answer-style",
+      "evidence",
+      "--finish-incomplete",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/scale-continuation/fresh-industry/affine/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "fresh-treasury-original",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/fresh-treasury",
+      "--split",
+      "test",
+      "--out",
+      "output/scale-continuation/fresh-treasury/original",
+      "--arms",
+      "text,blank,soft",
+      "--adapter",
+      "output/fit/adapter.pt",
+      "--answer-style",
+      "evidence",
+      "--finish-incomplete",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/scale-continuation/fresh-treasury/original/text/summary.json",
+      "output/scale-continuation/fresh-treasury/original/blank/summary.json",
+      "output/scale-continuation/fresh-treasury/original/soft/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "fresh-treasury-none",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/fresh-treasury",
+      "--split",
+      "test",
+      "--out",
+      "output/scale-continuation/fresh-treasury/none",
+      "--arm",
+      "soft",
+      "--adapter",
+      "output/scale-continuation/none/fit/adapter.pt",
+      "--answer-style",
+      "evidence",
+      "--finish-incomplete",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/scale-continuation/fresh-treasury/none/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "fresh-treasury-affine",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/fresh-treasury",
+      "--split",
+      "test",
+      "--out",
+      "output/scale-continuation/fresh-treasury/affine",
+      "--arm",
+      "soft",
+      "--adapter",
+      "output/scale-continuation/affine/fit/adapter.pt",
+      "--answer-style",
+      "evidence",
+      "--finish-incomplete",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/scale-continuation/fresh-treasury/affine/summary.json"
+    ],
+    "telemetry": true
+  }
+]

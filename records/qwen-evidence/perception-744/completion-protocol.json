@@ -1,0 +1,6 @@
+{
+  "trigger": "During evidence-first calibration on the factual reference, 24 of 72 answers had no final parseable Boolean, including incomplete answers that already contained the relevant comparison. Of the 48 parsed, 46 were correct. Strict scoring of the first pass remains available.",
+  "completion": "If and only if the first-pass Boolean response has no explicit parseable decision, reuse the exact full model-visible object, question and the model's own generated token IDs. Drop a terminal EOS, append two newlines and the literal Answer: prefix, and generate up to eight native full-vocabulary tokens. The code never uses correctness to decide on a completion. It does not replace any parsed first-pass decision. Preserve both token sequences, the extra prefill cost and the final format.",
+  "application": "Same policy for every evidence-first input condition, for original, changed and permuted worlds, before any held-out evaluation. Apply to archived calibration generations without regenerating their evidence. Keep unanswered cases in the denominator and distinguish raw first-pass from completed totals.",
+  "open": "Free-form replies never receive a Boolean completion."
+}

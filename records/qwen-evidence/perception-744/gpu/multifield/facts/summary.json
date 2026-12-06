@@ -1,0 +1,1096 @@
+{
+  "arm": "facts",
+  "split": "test",
+  "limit_scenes": null,
+  "data_sha256": {
+    "test.cases.jsonl": "b143066b82ef9e4cd55a79fce559b32d77cf543d2f902342bb89e6d8f7216ecf",
+    "test.objects.jsonl": "0791ce39b7f24947dfb1980933886d4683d28a3dcc842a2a733c0f1ac9877024",
+    "design.json": "74fdd27ab9b18fee5ab05eb425a0c50de5ebc14d52505e3b2cd7d90683a8b529"
+  },
+  "pretrained": {
+    "model": "Qwen/Qwen3.5-9B",
+    "requested_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "local_source": "/content/tensor-perception-744/base",
+    "loader_commit": null,
+    "torch": "2.14.1+cu130",
+    "transformers": "5.3.0",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "config_digests": {
+      "config.json": "d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05",
+      "model.safetensors.index.json": "26d3539b516be613f39563617cb9d33b3f83d401298125be392c80cefb8f7fe5",
+      "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8"
+    }
+  },
+  "adapter_sha256": null,
+  "adapter_path": null,
+  "language_sha256": null,
+  "scalar_only": false,
+  "shared_model_setup_seconds": 13.375737289999961,
+  "cache_checks": [],
+  "cache_fallback": null,
+  "independent_objects": 0,
+  "batch_objects": true,
+  "batch_checks": [
+    {
+      "id": "multifield-2025-q2/original/same_sign",
+      "independent": 27775,
+      "batched": 27775
+    },
+    {
+      "id": "multifield-2025-q2/changed/same_sign",
+      "independent": 27775,
+      "batched": 27775
+    },
+    {
+      "id": "multifield-2025-q2/definitions/same_sign",
+      "independent": 27775,
+      "batched": 27775
+    }
+  ],
+  "batch_fallback": null,
+  "answer_style": "evidence",
+  "max_new_tokens": {
+    "boolean": 224,
+    "open": 384
+  },
+  "eos_token_ids": [
+    248044,
+    248046
+  ],
+  "decoding": "native full-vocabulary greedy until EOS or length",
+  "batch_size": 12,
+  "timings": {
+    "input_seconds": 7.7843453559908085,
+    "generation_seconds": 85.46888824800408,
+    "cache_check_seconds": 0.3267571439992025,
+    "suffix_tokens_interleaved_with_generation": 56
+  },
+  "overall": {
+    "total": 72,
+    "boolean": 60,
+    "correct": 42,
+    "accuracy": 0.7,
+    "invalid": 0,
+    "wrong_polarity": 18,
+    "boolean_missing": 0,
+    "open": 12,
+    "open_missing": 0,
+    "truncated": 60,
+    "open_truncated": 12
+  },
+  "paired": {
+    "flip": {
+      "total": 42,
+      "both_parsed": 42,
+      "both_correct": 14
+    },
+    "invariance": {
+      "total": 78,
+      "both_parsed": 78,
+      "both_correct": 49
+    },
+    "by_worlds": [
+      {
+        "worlds": [
+          "both",
+          "changed"
+        ],
+        "flip": {
+          "total": 7,
+          "both_parsed": 7,
+          "both_correct": 3
+        },
+        "invariance": {
+          "total": 5,
+          "both_parsed": 5,
+          "both_correct": 3
+        }
+      },
+      {
+        "worlds": [
+          "both",
+          "definitions"
+        ],
+        "flip": {
+          "total": 7,
+          "both_parsed": 7,
+          "both_correct": 1
+        },
+        "invariance": {
+          "total": 5,
+          "both_parsed": 5,
+          "both_correct": 3
+        }
+      },
+      {
+        "worlds": [
+          "both",
+          "original"
+        ],
+        "flip": {
+          "total": 0,
+          "both_parsed": 0,
+          "both_correct": 0
+        },
+        "invariance": {
+          "total": 12,
+          "both_parsed": 12,
+          "both_correct": 7
+        }
+      },
+      {
+        "worlds": [
+          "both",
+          "permuted"
+        ],
+        "flip": {
+          "total": 0,
+          "both_parsed": 0,
+          "both_correct": 0
+        },
+        "invariance": {
+          "total": 12,
+          "both_parsed": 12,
+          "both_correct": 7
+        }
+      },
+      {
+        "worlds": [
+          "changed",
+          "definitions"
+        ],
+        "flip": {
+          "total": 0,
+          "both_parsed": 0,
+          "both_correct": 0
+        },
+        "invariance": {
+          "total": 12,
+          "both_parsed": 12,
+          "both_correct": 8
+        }
+      },
+      {
+        "worlds": [
+          "changed",
+          "original"
+        ],
+        "flip": {
+          "total": 7,
+          "both_parsed": 7,
+          "both_correct": 3
+        },
+        "invariance": {
+          "total": 5,
+          "both_parsed": 5,
+          "both_correct": 3
+        }
+      },
+      {
+        "worlds": [
+          "changed",
+          "permuted"
+        ],
+        "flip": {
+          "total": 7,
+          "both_parsed": 7,
+          "both_correct": 4
+        },
+        "invariance": {
+          "total": 5,
+          "both_parsed": 5,
+          "both_correct": 4
+        }
+      },
+      {
+        "worlds": [
+          "definitions",
+          "original"
+        ],
+        "flip": {
+          "total": 7,
+          "both_parsed": 7,
+          "both_correct": 1
+        },
+        "invariance": {
+          "total": 5,
+          "both_parsed": 5,
+          "both_correct": 3
+        }
+      },
+      {
+        "worlds": [
+          "definitions",
+          "permuted"
+        ],
+        "flip": {
+          "total": 7,
+          "both_parsed": 7,
+          "both_correct": 2
+        },
+        "invariance": {
+          "total": 5,
+          "both_parsed": 5,
+          "both_correct": 4
+        }
+      },
+      {
+        "worlds": [
+          "original",
+          "permuted"
+        ],
+        "flip": {
+          "total": 0,
+          "both_parsed": 0,
+          "both_correct": 0
+        },
+        "invariance": {
+          "total": 12,
+          "both_parsed": 12,
+          "both_correct": 7
+        }
+      }
+    ],
+    "full_question_groups": {
+      "total": 12,
+      "all_correct": 4,
+      "unmatched_singletons": 0
+    }
+  },
+  "format_counts": {
+    "final_boolean": 13,
+    "completed_boolean": 47,
+    "open": 12
+  },
+  "by_family": {
+    "same_sign": {
+      "total": 20,
+      "boolean": 20,
+      "correct": 18,
+      "accuracy": 0.9,
+      "invalid": 0,
+      "wrong_polarity": 2,
+      "boolean_missing": 0,
+      "open": 0,
+      "open_missing": 0,
+      "truncated": 9,
+      "open_truncated": 0,
+      "paired": {
+        "flip": {
+          "total": 0,
+          "both_parsed": 0,
+          "both_correct": 0
+        },
+        "invariance": {
+          "total": 40,
+          "both_parsed": 40,
+          "both_correct": 33
+        },
+        "by_worlds": [
+          {
+            "worlds": [
+              "both",
+              "changed"
+            ],
+            "flip": {
+              "total": 0,
+              "both_parsed": 0,
+              "both_correct": 0
+            },
+            "invariance": {
+              "total": 4,
+              "both_parsed": 4,
+              "both_correct": 3
+            }
+          },
+          {
+            "worlds": [
+              "both",
+              "definitions"
+            ],
+            "flip": {
+              "total": 0,
+              "both_parsed": 0,
+              "both_correct": 0
+            },
+            "invariance": {
+              "total": 4,
+              "both_parsed": 4,
+              "both_correct": 3
+            }
+          },
+          {
+            "worlds": [
+              "both",
+              "original"
+            ],
+            "flip": {
+              "total": 0,
+              "both_parsed": 0,
+              "both_correct": 0
+            },
+            "invariance": {
+              "total": 4,
+              "both_parsed": 4,
+              "both_correct": 3
+            }
+          },
+          {
+            "worlds": [
+              "both",
+              "permuted"
+            ],
+            "flip": {
+              "total": 0,
+              "both_parsed": 0,
+              "both_correct": 0
+            },
+            "invariance": {
+              "total": 4,
+              "both_parsed": 4,
+              "both_correct": 3
+            }
+          },
+          {
+            "worlds": [
+              "changed",
+              "definitions"
+            ],
+            "flip": {
+              "total": 0,
+              "both_parsed": 0,
+              "both_correct": 0
+            },
+            "invariance": {
+              "total": 4,
+              "both_parsed": 4,
+              "both_correct": 4
+            }
+          },
+          {
+            "worlds": [
+              "changed",
+              "original"
+            ],
+            "flip": {
+              "total": 0,
+              "both_parsed": 0,
+              "both_correct": 0
+            },
+            "invariance": {
+              "total": 4,
+              "both_parsed": 4,
+              "both_correct": 3
+            }
+          },
+          {
+            "worlds": [
+              "changed",
+              "permuted"
+            ],
+            "flip": {
+              "total": 0,
+              "both_parsed": 0,
+              "both_correct": 0
+            },
+            "invariance": {
+              "total": 4,
+              "both_parsed": 4,
+              "both_correct": 4
+            }
+          },
+          {
+            "worlds": [
+              "definitions",
+              "original"
+            ],
+            "flip": {
+              "total": 0,
+              "both_parsed": 0,
+              "both_correct": 0
+            },
+            "invariance": {
+              "total": 4,
+              "both_parsed": 4,
+              "both_correct": 3
+            }
+          },
+          {
+            "worlds": [
+              "definitions",
+              "permuted"
+            ],
+            "flip": {
+              "total": 0,
+              "both_parsed": 0,
+              "both_correct": 0
+            },
+            "invariance": {
+              "total": 4,
+              "both_parsed": 4,
+              "both_correct": 4
+            }
+          },
+          {
+            "worlds": [
+              "original",
+              "permuted"
+            ],
+            "flip": {
+              "total": 0,
+              "both_parsed": 0,
+              "both_correct": 0
+            },
+            "invariance": {
+              "total": 4,
+              "both_parsed": 4,
+              "both_correct": 3
+            }
+          }
+        ],
+        "full_question_groups": {
+          "total": 4,
+          "all_correct": 3,
+          "unmatched_singletons": 0
+        }
+      }
+    },
+    "negative_breadth": {
+      "total": 20,
+      "boolean": 20,
+      "correct": 13,
+      "accuracy": 0.65,
+      "invalid": 0,
+      "wrong_polarity": 7,
+      "boolean_missing": 0,
+      "open": 0,
+      "open_missing": 0,
+      "truncated": 19,
+      "open_truncated": 0,
+      "paired": {
+        "flip": {
+          "total": 24,
+          "both_parsed": 24,
+          "both_correct": 8
+        },
+        "invariance": {
+          "total": 16,
+          "both_parsed": 16,
+          "both_correct": 9
+        },
+        "by_worlds": [
+          {
+            "worlds": [
+              "both",
+              "changed"
+            ],
+            "flip": {
+              "total": 4,
+              "both_parsed": 4,
+              "both_correct": 1
+            },
+            "invariance": {
+              "total": 0,
+              "both_parsed": 0,
+              "both_correct": 0
+            }
+          },
+          {
+            "worlds": [
+              "both",
+              "definitions"
+            ],
+            "flip": {
+              "total": 4,
+              "both_parsed": 4,
+              "both_correct": 1
+            },
+            "invariance": {
+              "total": 0,
+              "both_parsed": 0,
+              "both_correct": 0
+            }
+          },
+          {
+            "worlds": [
+              "both",
+              "original"
+            ],
+            "flip": {
+              "total": 0,
+              "both_parsed": 0,
+              "both_correct": 0
+            },
+            "invariance": {
+              "total": 4,
+              "both_parsed": 4,
+              "both_correct": 2
+            }
+          },
+          {
+            "worlds": [
+              "both",
+              "permuted"
+            ],
+            "flip": {
+              "total": 0,
+              "both_parsed": 0,
+              "both_correct": 0
+            },
+            "invariance": {
+              "total": 4,
+              "both_parsed": 4,
+              "both_correct": 2
+            }
+          },
+          {
+            "worlds": [
+              "changed",
+              "definitions"
+            ],
+            "flip": {
+              "total": 0,
+              "both_parsed": 0,
+              "both_correct": 0
+            },
+            "invariance": {
+              "total": 4,
+              "both_parsed": 4,
+              "both_correct": 3
+            }
+          },
+          {
+            "worlds": [
+              "changed",
+              "original"
+            ],
+            "flip": {
+              "total": 4,
+              "both_parsed": 4,
+              "both_correct": 1
+            },
+            "invariance": {
+              "total": 0,
+              "both_parsed": 0,
+              "both_correct": 0
+            }
+          },
+          {
+            "worlds": [
+              "changed",
+              "permuted"
+            ],
+            "flip": {
+              "total": 4,
+              "both_parsed": 4,
+              "both_correct": 2
+            },
+            "invariance": {
+              "total": 0,
+              "both_parsed": 0,
+              "both_correct": 0
+            }
+          },
+          {
+            "worlds": [
+              "definitions",
+              "original"
+            ],
+            "flip": {
+              "total": 4,
+              "both_parsed": 4,
+              "both_correct": 1
+            },
+            "invariance": {
+              "total": 0,
+              "both_parsed": 0,
+              "both_correct": 0
+            }
+          },
+          {
+            "worlds": [
+              "definitions",
+              "permuted"
+            ],
+            "flip": {
+              "total": 4,
+              "both_parsed": 4,
+              "both_correct": 2
+            },
+            "invariance": {
+              "total": 0,
+              "both_parsed": 0,
+              "both_correct": 0
+            }
+          },
+          {
+            "worlds": [
+              "original",
+              "permuted"
+            ],
+            "flip": {
+              "total": 0,
+              "both_parsed": 0,
+              "both_correct": 0
+            },
+            "invariance": {
+              "total": 4,
+              "both_parsed": 4,
+              "both_correct": 2
+            }
+          }
+        ],
+        "full_question_groups": {
+          "total": 4,
+          "all_correct": 1,
+          "unmatched_singletons": 0
+        }
+      }
+    },
+    "daily_wins": {
+      "total": 20,
+      "boolean": 20,
+      "correct": 11,
+      "accuracy": 0.55,
+      "invalid": 0,
+      "wrong_polarity": 9,
+      "boolean_missing": 0,
+      "open": 0,
+      "open_missing": 0,
+      "truncated": 20,
+      "open_truncated": 0,
+      "paired": {
+        "flip": {
+          "total": 18,
+          "both_parsed": 18,
+          "both_correct": 6
+        },
+        "invariance": {
+          "total": 22,
+          "both_parsed": 22,
+          "both_correct": 7
+        },
+        "by_worlds": [
+          {
+            "worlds": [
+              "both",
+              "changed"
+            ],
+            "flip": {
+              "total": 3,
+              "both_parsed": 3,
+              "both_correct": 2
+            },
+            "invariance": {
+              "total": 1,
+              "both_parsed": 1,
+              "both_correct": 0
+            }
+          },
+          {
+            "worlds": [
+              "both",
+              "definitions"
+            ],
+            "flip": {
+              "total": 3,
+              "both_parsed": 3,
+              "both_correct": 0
+            },
+            "invariance": {
+              "total": 1,
+              "both_parsed": 1,
+              "both_correct": 0
+            }
+          },
+          {
+            "worlds": [
+              "both",
+              "original"
+            ],
+            "flip": {
+              "total": 0,
+              "both_parsed": 0,
+              "both_correct": 0
+            },
+            "invariance": {
+              "total": 4,
+              "both_parsed": 4,
+              "both_correct": 2
+            }
+          },
+          {
+            "worlds": [
+              "both",
+              "permuted"
+            ],
+            "flip": {
+              "total": 0,
+              "both_parsed": 0,
+              "both_correct": 0
+            },
+            "invariance": {
+              "total": 4,
+              "both_parsed": 4,
+              "both_correct": 2
+            }
+          },
+          {
+            "worlds": [
+              "changed",
+              "definitions"
+            ],
+            "flip": {
+              "total": 0,
+              "both_parsed": 0,
+              "both_correct": 0
+            },
+            "invariance": {
+              "total": 4,
+              "both_parsed": 4,
+              "both_correct": 1
+            }
+          },
+          {
+            "worlds": [
+              "changed",
+              "original"
+            ],
+            "flip": {
+              "total": 3,
+              "both_parsed": 3,
+              "both_correct": 2
+            },
+            "invariance": {
+              "total": 1,
+              "both_parsed": 1,
+              "both_correct": 0
+            }
+          },
+          {
+            "worlds": [
+              "changed",
+              "permuted"
+            ],
+            "flip": {
+              "total": 3,
+              "both_parsed": 3,
+              "both_correct": 2
+            },
+            "invariance": {
+              "total": 1,
+              "both_parsed": 1,
+              "both_correct": 0
+            }
+          },
+          {
+            "worlds": [
+              "definitions",
+              "original"
+            ],
+            "flip": {
+              "total": 3,
+              "both_parsed": 3,
+              "both_correct": 0
+            },
+            "invariance": {
+              "total": 1,
+              "both_parsed": 1,
+              "both_correct": 0
+            }
+          },
+          {
+            "worlds": [
+              "definitions",
+              "permuted"
+            ],
+            "flip": {
+              "total": 3,
+              "both_parsed": 3,
+              "both_correct": 0
+            },
+            "invariance": {
+              "total": 1,
+              "both_parsed": 1,
+              "both_correct": 0
+            }
+          },
+          {
+            "worlds": [
+              "original",
+              "permuted"
+            ],
+            "flip": {
+              "total": 0,
+              "both_parsed": 0,
+              "both_correct": 0
+            },
+            "invariance": {
+              "total": 4,
+              "both_parsed": 4,
+              "both_correct": 2
+            }
+          }
+        ],
+        "full_question_groups": {
+          "total": 4,
+          "all_correct": 0,
+          "unmatched_singletons": 0
+        }
+      }
+    },
+    "open_multifield": {
+      "total": 12,
+      "boolean": 0,
+      "correct": 0,
+      "accuracy": null,
+      "invalid": 0,
+      "wrong_polarity": 0,
+      "boolean_missing": 0,
+      "open": 12,
+      "open_missing": 0,
+      "truncated": 12,
+      "open_truncated": 12,
+      "paired": {
+        "flip": {
+          "total": 0,
+          "both_parsed": 0,
+          "both_correct": 0
+        },
+        "invariance": {
+          "total": 0,
+          "both_parsed": 0,
+          "both_correct": 0
+        },
+        "by_worlds": [],
+        "full_question_groups": {
+          "total": 0,
+          "all_correct": 0,
+          "unmatched_singletons": 0
+        }
+      }
+    }
+  },
+  "by_shape": {
+    "fields:2x5x30": {
+      "total": 72,
+      "boolean": 60,
+      "correct": 42,
+      "accuracy": 0.7,
+      "invalid": 0,
+      "wrong_polarity": 18,
+      "boolean_missing": 0,
+      "open": 12,
+      "open_missing": 0,
+      "truncated": 60,
+      "open_truncated": 12,
+      "paired": {
+        "flip": {
+          "total": 42,
+          "both_parsed": 42,
+          "both_correct": 14
+        },
+        "invariance": {
+          "total": 78,
+          "both_parsed": 78,
+          "both_correct": 49
+        },
+        "by_worlds": [
+          {
+            "worlds": [
+              "both",
+              "changed"
+            ],
+            "flip": {
+              "total": 7,
+              "both_parsed": 7,
+              "both_correct": 3
+            },
+            "invariance": {
+              "total": 5,
+              "both_parsed": 5,
+              "both_correct": 3
+            }
+          },
+          {
+            "worlds": [
+              "both",
+              "definitions"
+            ],
+            "flip": {
+              "total": 7,
+              "both_parsed": 7,
+              "both_correct": 1
+            },
+            "invariance": {
+              "total": 5,
+              "both_parsed": 5,
+              "both_correct": 3
+            }
+          },
+          {
+            "worlds": [
+              "both",
+              "original"
+            ],
+            "flip": {
+              "total": 0,
+              "both_parsed": 0,
+              "both_correct": 0
+            },
+            "invariance": {
+              "total": 12,
+              "both_parsed": 12,
+              "both_correct": 7
+            }
+          },
+          {
+            "worlds": [
+              "both",
+              "permuted"
+            ],
+            "flip": {
+              "total": 0,
+              "both_parsed": 0,
+              "both_correct": 0
+            },
+            "invariance": {
+              "total": 12,
+              "both_parsed": 12,
+              "both_correct": 7
+            }
+          },
+          {
+            "worlds": [
+              "changed",
+              "definitions"
+            ],
+            "flip": {
+              "total": 0,
+              "both_parsed": 0,
+              "both_correct": 0
+            },
+            "invariance": {
+              "total": 12,
+              "both_parsed": 12,
+              "both_correct": 8
+            }
+          },
+          {
+            "worlds": [
+              "changed",
+              "original"
+            ],
+            "flip": {
+              "total": 7,
+              "both_parsed": 7,
+              "both_correct": 3
+            },
+            "invariance": {
+              "total": 5,
+              "both_parsed": 5,
+              "both_correct": 3
+            }
+          },
+          {
+            "worlds": [
+              "changed",
+              "permuted"
+            ],
+            "flip": {
+              "total": 7,
+              "both_parsed": 7,
+              "both_correct": 4
+            },
+            "invariance": {
+              "total": 5,
+              "both_parsed": 5,
+              "both_correct": 4
+            }
+          },
+          {
+            "worlds": [
+              "definitions",
+              "original"
+            ],
+            "flip": {
+              "total": 7,
+              "both_parsed": 7,
+              "both_correct": 1
+            },
+            "invariance": {
+              "total": 5,
+              "both_parsed": 5,
+              "both_correct": 3
+            }
+          },
+          {
+            "worlds": [
+              "definitions",
+              "permuted"
+            ],
+            "flip": {
+              "total": 7,
+              "both_parsed": 7,
+              "both_correct": 2
+            },
+            "invariance": {
+              "total": 5,
+              "both_parsed": 5,
+              "both_correct": 4
+            }
+          },
+          {
+            "worlds": [
+              "original",
+              "permuted"
+            ],
+            "flip": {
+              "total": 0,
+              "both_parsed": 0,
+              "both_correct": 0
+            },
+            "invariance": {
+              "total": 12,
+              "both_parsed": 12,
+              "both_correct": 7
+            }
+          }
+        ],
+        "full_question_groups": {
+          "total": 12,
+          "all_correct": 4,
+          "unmatched_singletons": 0
+        }
+      }
+    }
+  },
+  "final_decision": {
+    "requested": 47,
+    "valid": 47,
+    "correct": 31,
+    "first_pass_correct": 11
+  },
+  "full_scenes": {
+    "total": 4,
+    "all_correct": 0
+  },
+  "full_objects": {
+    "total": 20,
+    "all_correct": 4
+  },
+  "predictions_sha256": "492dd27a2899b83a4dfe7f2875b2fc110b58f9adfd0954ba0a26658b590b879a",
+  "runtime": {
+    "base": "Qwen/Qwen3.5-9B",
+    "hidden_size": 4096,
+    "peak_cuda_allocated_bytes": 20902709760,
+    "peak_cuda_reserved_bytes": 21030240256
+  },
+  "arm_seconds": 101.7563591929993,
+  "objects": 20,
+  "total_prompt_tokens": 71852,
+  "total_generated_tokens": 17260,
+  "extra_decision_input_positions": 57857,
+  "extra_decision_generated_tokens": 94
+}

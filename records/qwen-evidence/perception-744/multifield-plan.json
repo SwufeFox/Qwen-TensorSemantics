@@ -1,0 +1,39 @@
+[
+  {
+    "name": "heldout-two-fields",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/multifield",
+      "--split",
+      "test",
+      "--out",
+      "output/multifield",
+      "--arms",
+      "facts,text,blank,soft,place",
+      "--adapter",
+      "output/fit/adapter.pt",
+      "--codec",
+      "records/qwen-evidence/perception-744/places/codec.pt",
+      "--answer-style",
+      "evidence",
+      "--finish-incomplete",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/multifield/facts/summary.json",
+      "output/multifield/text/summary.json",
+      "output/multifield/blank/summary.json",
+      "output/multifield/soft/summary.json",
+      "output/multifield/place/summary.json"
+    ],
+    "telemetry": true
+  }
+]

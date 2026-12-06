@@ -1,0 +1,238 @@
+[
+  {
+    "name": "complete-cohort-744",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_fit",
+      "--base9",
+      "base",
+      "--initial",
+      "records/qwen-evidence/cell-binding/seed741/literal/adapter.pt",
+      "--train",
+      "records/qwen-evidence/perception-744/data/train.jsonl",
+      "--out",
+      "output/coverage/744/fit",
+      "--steps",
+      "576",
+      "--seed",
+      "744"
+    ],
+    "requires": [
+      "output/coverage/744/fit/summary.json",
+      "output/coverage/744/fit/adapter.pt"
+    ],
+    "telemetry": true,
+    "resume_if": "output/coverage/744/fit/checkpoint.pt"
+  },
+  {
+    "name": "complete-cohort-746",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_fit",
+      "--base9",
+      "base",
+      "--initial",
+      "records/qwen-evidence/cell-binding/seed741/literal/adapter.pt",
+      "--train",
+      "records/qwen-evidence/perception-744/data/train.jsonl",
+      "--out",
+      "output/coverage/746/fit",
+      "--steps",
+      "576",
+      "--seed",
+      "746"
+    ],
+    "requires": [
+      "output/coverage/746/fit/summary.json",
+      "output/coverage/746/fit/adapter.pt"
+    ],
+    "telemetry": true,
+    "resume_if": "output/coverage/746/fit/checkpoint.pt"
+  },
+  {
+    "name": "fresh-industry-short746",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/fresh-industry",
+      "--split",
+      "test",
+      "--out",
+      "output/coverage/fresh-industry/short746",
+      "--arm",
+      "soft",
+      "--adapter",
+      "output/replication/fit/adapter.pt",
+      "--answer-style",
+      "evidence",
+      "--finish-incomplete",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/coverage/fresh-industry/short746/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "fresh-industry-full744",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/fresh-industry",
+      "--split",
+      "test",
+      "--out",
+      "output/coverage/fresh-industry/full744",
+      "--arm",
+      "soft",
+      "--adapter",
+      "output/coverage/744/fit/adapter.pt",
+      "--answer-style",
+      "evidence",
+      "--finish-incomplete",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/coverage/fresh-industry/full744/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "fresh-industry-full746",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/fresh-industry",
+      "--split",
+      "test",
+      "--out",
+      "output/coverage/fresh-industry/full746",
+      "--arm",
+      "soft",
+      "--adapter",
+      "output/coverage/746/fit/adapter.pt",
+      "--answer-style",
+      "evidence",
+      "--finish-incomplete",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/coverage/fresh-industry/full746/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "fresh-treasury-short746",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/fresh-treasury",
+      "--split",
+      "test",
+      "--out",
+      "output/coverage/fresh-treasury/short746",
+      "--arm",
+      "soft",
+      "--adapter",
+      "output/replication/fit/adapter.pt",
+      "--answer-style",
+      "evidence",
+      "--finish-incomplete",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/coverage/fresh-treasury/short746/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "fresh-treasury-full744",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/fresh-treasury",
+      "--split",
+      "test",
+      "--out",
+      "output/coverage/fresh-treasury/full744",
+      "--arm",
+      "soft",
+      "--adapter",
+      "output/coverage/744/fit/adapter.pt",
+      "--answer-style",
+      "evidence",
+      "--finish-incomplete",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/coverage/fresh-treasury/full744/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "fresh-treasury-full746",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/fresh-treasury",
+      "--split",
+      "test",
+      "--out",
+      "output/coverage/fresh-treasury/full746",
+      "--arm",
+      "soft",
+      "--adapter",
+      "output/coverage/746/fit/adapter.pt",
+      "--answer-style",
+      "evidence",
+      "--finish-incomplete",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/coverage/fresh-treasury/full746/summary.json"
+    ],
+    "telemetry": true
+  }
+]

@@ -1,5 +1,6 @@
 """Prepare, run or independently score the frozen Qwen3.5-9B mean/delta experiment."""
 import argparse
+from functools import partial
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -19,10 +20,11 @@ from tensor_semantics.qwen import MODEL_9B, REVISIONS, model_source
 
 
 ARMS = ('scalar', 'text', 'soft')
+AVAILABLE_ARMS = (*ARMS, 'context')
 
 
 def planned(rows, arm):
-    if arm not in ARMS:
+    if arm not in AVAILABLE_ARMS:
         raise ValueError(f'unknown arm {arm!r}')
     return [r for r in rows if (r['kind'] == 'scalar') == (arm == 'scalar')]
 
@@ -35,8 +37,12 @@ def prompt_embeddings(request, arm, entry, cache, arrays, panel, embedding, adap
         if entry['prefix'] is not None or request['kind'] != 'scalar':
             raise ValueError('scalar control must contain only its own language prompt')
         return suffix
-    layout = packed_layout(cache, entry['prefix'], arm)
-    raw = view_for(arrays, panel, request)[2] if arm == 'soft' else None
+    layout_arm = 'soft' if arm == 'context' else arm
+    layout = packed_layout(cache, entry['prefix'], layout_arm)
+    raw = view_for(arrays, panel, request)[2] if layout_arm == 'soft' else None
+    if arm == 'context':
+        cells = torch.as_tensor(layout.cells, dtype=torch.long, device=device)
+        adapter = partial(adapter, cell_ids=cells, shape=raw.shape)
     prefix = layout_embeddings(layout, raw, embedding, adapter)
     return torch.cat((prefix, suffix))
 
@@ -85,11 +91,20 @@ def infer(args):
         raise RuntimeError('inference requires a local native-BF16 CUDA device')
     source = snapshot_directory(args.base9, manifest['revision'])
     tokenizer = checked_tokenizer(source)
-    adapter = None
+    adapters, numeric_hashes = {}, {}
     if 'soft' in args.arms:
         if digest(args.adapter) != ADAPTER_SHA or manifest['adapter_sha256'] != ADAPTER_SHA:
             raise ValueError('soft arm must use the archived literal-only checkpoint')
-        adapter = load_value_adapter(args.adapter, device)
+        adapters['soft'] = load_value_adapter(args.adapter, device)
+        numeric_hashes['soft'] = ADAPTER_SHA
+    if 'context' in args.arms:
+        from scripts.qwen_perception_interface import ObjectAdapter, load_adapter
+        if args.context_adapter is None:
+            raise ValueError('the context arm requires --context-adapter')
+        adapters['context'] = load_adapter(args.context_adapter, device)
+        if not isinstance(adapters['context'], ObjectAdapter):
+            raise ValueError('expected a complete trained object adapter')
+        numeric_hashes['context'] = digest(args.context_adapter)
     lm = load_qwen(str(source), manifest['revision'], device, MARKET_LAYERS, False,
                    attention_lora=True).requires_grad_(False).eval()
     embedding = lm.get_input_embeddings()
@@ -102,6 +117,8 @@ def infer(args):
             path = out / f'{arm}.predictions.jsonl'
             with FileLock(str(out / f'{arm}.lock'), timeout=0):
                 rows = existing_rows(path, arm, package_sha, expected) if path.exists() else []
+                if arm == 'context' and any(r.get('adapter_sha256') != numeric_hashes[arm] for r in rows):
+                    raise ValueError('existing context predictions use a different numeric checkpoint')
                 done = {r['id'] for r in rows}
                 for request in expected:
                     key = request['id']
@@ -110,8 +127,7 @@ def infer(args):
                     entry = index[key]
                     torch.cuda.synchronize(device)
                     start = perf_counter()
-                    prompt = prompt_embeddings(request, arm, entry, tokens, arrays, panel, embedding,
-                                               adapter if arm == 'soft' else None)
+                    prompt = prompt_embeddings(request, arm, entry, tokens, arrays, panel, embedding, adapters.get(arm))
                     generated = generate(lm, tokenizer, prompt)
                     torch.cuda.synchronize(device)
                     seconds = perf_counter() - start
@@ -119,7 +135,7 @@ def infer(args):
                     stop = 'eos' if generated[-1] == tokenizer.eos_token_id else ('brace' if '}' in decoded else 'length')
                     rows.append(dict(id=key, arm=arm, package_sha256=package_sha, input_positions=len(prompt),
                                      generated_ids=generated, stop=stop, completion=entry['priming'] + decoded,
-                                     seconds=seconds, runtime=runtime))
+                                     seconds=seconds, runtime=runtime, adapter_sha256=numeric_hashes.get(arm)))
                     del prompt
                     temporary = Path(staging) / path.name
                     save_rows(temporary, rows)
@@ -137,6 +153,11 @@ def score_run(package, run, arms):
         expected = planned(golds, arm)
         rows = existing_rows(run / f'{arm}.predictions.jsonl', arm, package_sha, expected)
         scores = summarize(expected, rows)
+        if arm == 'context' and rows:
+            hashes = {r['adapter_sha256'] for r in rows}
+            if len(hashes) != 1 or not all(hashes):
+                raise ValueError('context predictions mix checkpoint identities')
+            scores['adapter_sha256'] = hashes.pop()
         scores['measured'] = dict(responses=len(rows), input_positions=sum(r['input_positions'] for r in rows),
                                   generated_tokens=sum(len(r['generated_ids']) for r in rows),
                                   seconds=sum(r['seconds'] for r in rows))
@@ -175,13 +196,14 @@ def main():
     run = subs.add_parser('infer', help='generate from public inputs on a local CUDA device')
     run.add_argument('--base9', type=Path, required=True)
     run.add_argument('--adapter', type=Path, default=OLD_ADAPTER)
+    run.add_argument('--context-adapter', type=Path, help='optional trained two-slot object checkpoint')
     run.add_argument('--out', type=Path, required=True)
     score = subs.add_parser('score', help='score a prediction directory offline against the frozen keys')
     score.add_argument('--run', type=Path, required=True)
     score.add_argument('--out', type=Path, help='defaults to scores.json in the run directory')
     for command in (run, score):
         command.add_argument('--package', type=Path, default=PREPARED)
-        command.add_argument('--arms', choices=ARMS, nargs='+', default=ARMS)
+        command.add_argument('--arms', choices=AVAILABLE_ARMS, nargs='+', default=ARMS)
     args = parser.parse_args()
     if args.command == 'prepare':
         report = prepare(args.industry_zip, args.tokenizer_dir, args.out, adapter=args.adapter)

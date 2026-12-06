@@ -1,0 +1,70 @@
+{
+  "per_split": {
+    "dev": {
+      "scenes": 24,
+      "natural_scenes": 20,
+      "synthetic_scenes": 4,
+      "natural_source_coordinate_exposures": 4290,
+      "unique_source_coordinates": 4086,
+      "coordinates_reused_across_scenes": 204,
+      "pairs_with_reused_quotes": 5,
+      "overlap_details": [
+        [
+          "dev-sample_overlap-04",
+          "dev-peak_order-02",
+          50
+        ],
+        [
+          "dev-peak_order-01",
+          "dev-decline_breadth-01",
+          32
+        ],
+        [
+          "dev-peak_order-01",
+          "dev-range_containment-02",
+          42
+        ],
+        [
+          "dev-peak_order-04",
+          "dev-peak_order-02",
+          35
+        ],
+        [
+          "dev-peak_order-02",
+          "dev-sample_overlap-02",
+          45
+        ]
+      ],
+      "full_60x30_scenes": [
+        "dev-peak_order-01",
+        "dev-peak_order-02"
+      ]
+    },
+    "test": {
+      "scenes": 24,
+      "natural_scenes": 20,
+      "synthetic_scenes": 4,
+      "natural_source_coordinate_exposures": 2535,
+      "unique_source_coordinates": 2534,
+      "coordinates_reused_across_scenes": 1,
+      "pairs_with_reused_quotes": 1,
+      "overlap_details": [
+        [
+          "test-lead_change-03",
+          "test-peak_order-04",
+          1
+        ]
+      ],
+      "full_60x30_scenes": [
+        "test-peak_order-01"
+      ]
+    }
+  },
+  "train_date_range": [
+    "2000-01-05",
+    "2014-12-28"
+  ],
+  "dev_test_common_natural_source_coordinates": 0,
+  "unit": "One source quote is a trading-date / industry coordinate. Weekly bags use all actual trading dates from the same source ISO week. Counts use only original worlds. Treasury scale controls reuse the enrolled Treasury weeks and add no independent source weeks.",
+  "industry_zip_sha256": "e9278f00793c8b6d59f2ef6fd813af97d02ec601bfe8a835b111c6b65c1b24c6"
+}

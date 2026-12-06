@@ -1,0 +1,994 @@
+{
+  "split": "test",
+  "data_sha256": {
+    "test.cases.jsonl": "a62d80b217ad6cc03b5df85d79c674a3f476e5d731197e726cc6e8e8bf2b073e",
+    "test.objects.jsonl": "95fb09ed051e463aae5a9072626ccaaa8648fb497de333a1186e15ddc95b7af9",
+    "design.json": "8e8fc6f727173c137364ee4d02d07e2a7f5b7c13dce3692f719f14b6c109760b"
+  },
+  "comparisons": [
+    {
+      "reference": "facts",
+      "target": "text",
+      "overall": {
+        "total": 72,
+        "reference_success": {
+          "total": 70,
+          "target_correct": 70,
+          "target_failed": 0,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_failure": {
+          "total": 2,
+          "target_correct": 2,
+          "target_failed": 0,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_invalid": 0,
+        "reference_missing": 0
+      },
+      "by_family": {
+        "curve_orientation": {
+          "total": 24,
+          "reference_success": {
+            "total": 23,
+            "target_correct": 23,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 1,
+            "target_correct": 1,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "evidence_sufficiency": {
+          "total": 24,
+          "reference_success": {
+            "total": 23,
+            "target_correct": 23,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 1,
+            "target_correct": 1,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "period_repricing": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 24,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        }
+      }
+    },
+    {
+      "reference": "facts",
+      "target": "blank",
+      "overall": {
+        "total": 72,
+        "reference_success": {
+          "total": 70,
+          "target_correct": 31,
+          "target_failed": 39,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_failure": {
+          "total": 2,
+          "target_correct": 1,
+          "target_failed": 1,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_invalid": 0,
+        "reference_missing": 0
+      },
+      "by_family": {
+        "curve_orientation": {
+          "total": 24,
+          "reference_success": {
+            "total": 23,
+            "target_correct": 12,
+            "target_failed": 11,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 1,
+            "target_correct": 0,
+            "target_failed": 1,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "evidence_sufficiency": {
+          "total": 24,
+          "reference_success": {
+            "total": 23,
+            "target_correct": 7,
+            "target_failed": 16,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 1,
+            "target_correct": 1,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "period_repricing": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 12,
+            "target_failed": 12,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        }
+      }
+    },
+    {
+      "reference": "facts",
+      "target": "soft",
+      "overall": {
+        "total": 72,
+        "reference_success": {
+          "total": 70,
+          "target_correct": 51,
+          "target_failed": 19,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_failure": {
+          "total": 2,
+          "target_correct": 2,
+          "target_failed": 0,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_invalid": 0,
+        "reference_missing": 0
+      },
+      "by_family": {
+        "curve_orientation": {
+          "total": 24,
+          "reference_success": {
+            "total": 23,
+            "target_correct": 16,
+            "target_failed": 7,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 1,
+            "target_correct": 1,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "evidence_sufficiency": {
+          "total": 24,
+          "reference_success": {
+            "total": 23,
+            "target_correct": 23,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 1,
+            "target_correct": 1,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "period_repricing": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 12,
+            "target_failed": 12,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        }
+      }
+    },
+    {
+      "reference": "facts",
+      "target": "place",
+      "overall": {
+        "total": 72,
+        "reference_success": {
+          "total": 70,
+          "target_correct": 69,
+          "target_failed": 1,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_failure": {
+          "total": 2,
+          "target_correct": 1,
+          "target_failed": 1,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_invalid": 0,
+        "reference_missing": 0
+      },
+      "by_family": {
+        "curve_orientation": {
+          "total": 24,
+          "reference_success": {
+            "total": 23,
+            "target_correct": 22,
+            "target_failed": 1,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 1,
+            "target_correct": 0,
+            "target_failed": 1,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "evidence_sufficiency": {
+          "total": 24,
+          "reference_success": {
+            "total": 23,
+            "target_correct": 23,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 1,
+            "target_correct": 1,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "period_repricing": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 24,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        }
+      }
+    },
+    {
+      "reference": "facts",
+      "target": "coefficients",
+      "overall": {
+        "total": 72,
+        "reference_success": {
+          "total": 70,
+          "target_correct": 69,
+          "target_failed": 1,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_failure": {
+          "total": 2,
+          "target_correct": 1,
+          "target_failed": 1,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_invalid": 0,
+        "reference_missing": 0
+      },
+      "by_family": {
+        "curve_orientation": {
+          "total": 24,
+          "reference_success": {
+            "total": 23,
+            "target_correct": 22,
+            "target_failed": 1,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 1,
+            "target_correct": 0,
+            "target_failed": 1,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "evidence_sufficiency": {
+          "total": 24,
+          "reference_success": {
+            "total": 23,
+            "target_correct": 23,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 1,
+            "target_correct": 1,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "period_repricing": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 24,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        }
+      }
+    },
+    {
+      "reference": "facts",
+      "target": "place_blank",
+      "overall": {
+        "total": 72,
+        "reference_success": {
+          "total": 70,
+          "target_correct": 45,
+          "target_failed": 25,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_failure": {
+          "total": 2,
+          "target_correct": 2,
+          "target_failed": 0,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_invalid": 0,
+        "reference_missing": 0
+      },
+      "by_family": {
+        "curve_orientation": {
+          "total": 24,
+          "reference_success": {
+            "total": 23,
+            "target_correct": 12,
+            "target_failed": 11,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 1,
+            "target_correct": 1,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "evidence_sufficiency": {
+          "total": 24,
+          "reference_success": {
+            "total": 23,
+            "target_correct": 22,
+            "target_failed": 1,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 1,
+            "target_correct": 1,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "period_repricing": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 11,
+            "target_failed": 13,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        }
+      }
+    },
+    {
+      "reference": "text",
+      "target": "facts",
+      "overall": {
+        "total": 72,
+        "reference_success": {
+          "total": 72,
+          "target_correct": 70,
+          "target_failed": 2,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_failure": {
+          "total": 0,
+          "target_correct": 0,
+          "target_failed": 0,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_invalid": 0,
+        "reference_missing": 0
+      },
+      "by_family": {
+        "curve_orientation": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 23,
+            "target_failed": 1,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "evidence_sufficiency": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 23,
+            "target_failed": 1,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "period_repricing": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 24,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        }
+      }
+    },
+    {
+      "reference": "text",
+      "target": "blank",
+      "overall": {
+        "total": 72,
+        "reference_success": {
+          "total": 72,
+          "target_correct": 32,
+          "target_failed": 40,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_failure": {
+          "total": 0,
+          "target_correct": 0,
+          "target_failed": 0,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_invalid": 0,
+        "reference_missing": 0
+      },
+      "by_family": {
+        "curve_orientation": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 12,
+            "target_failed": 12,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "evidence_sufficiency": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 8,
+            "target_failed": 16,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "period_repricing": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 12,
+            "target_failed": 12,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        }
+      }
+    },
+    {
+      "reference": "text",
+      "target": "soft",
+      "overall": {
+        "total": 72,
+        "reference_success": {
+          "total": 72,
+          "target_correct": 53,
+          "target_failed": 19,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_failure": {
+          "total": 0,
+          "target_correct": 0,
+          "target_failed": 0,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_invalid": 0,
+        "reference_missing": 0
+      },
+      "by_family": {
+        "curve_orientation": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 17,
+            "target_failed": 7,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "evidence_sufficiency": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 24,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "period_repricing": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 12,
+            "target_failed": 12,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        }
+      }
+    },
+    {
+      "reference": "text",
+      "target": "place",
+      "overall": {
+        "total": 72,
+        "reference_success": {
+          "total": 72,
+          "target_correct": 70,
+          "target_failed": 2,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_failure": {
+          "total": 0,
+          "target_correct": 0,
+          "target_failed": 0,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_invalid": 0,
+        "reference_missing": 0
+      },
+      "by_family": {
+        "curve_orientation": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 22,
+            "target_failed": 2,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "evidence_sufficiency": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 24,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "period_repricing": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 24,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        }
+      }
+    },
+    {
+      "reference": "text",
+      "target": "coefficients",
+      "overall": {
+        "total": 72,
+        "reference_success": {
+          "total": 72,
+          "target_correct": 70,
+          "target_failed": 2,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_failure": {
+          "total": 0,
+          "target_correct": 0,
+          "target_failed": 0,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_invalid": 0,
+        "reference_missing": 0
+      },
+      "by_family": {
+        "curve_orientation": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 22,
+            "target_failed": 2,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "evidence_sufficiency": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 24,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "period_repricing": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 24,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        }
+      }
+    },
+    {
+      "reference": "text",
+      "target": "place_blank",
+      "overall": {
+        "total": 72,
+        "reference_success": {
+          "total": 72,
+          "target_correct": 47,
+          "target_failed": 25,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_failure": {
+          "total": 0,
+          "target_correct": 0,
+          "target_failed": 0,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_invalid": 0,
+        "reference_missing": 0
+      },
+      "by_family": {
+        "curve_orientation": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 13,
+            "target_failed": 11,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "evidence_sufficiency": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 23,
+            "target_failed": 1,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "period_repricing": {
+          "total": 24,
+          "reference_success": {
+            "total": 24,
+            "target_correct": 11,
+            "target_failed": 13,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        }
+      }
+    }
+  ]
+}

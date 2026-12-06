@@ -1,0 +1,20 @@
+{
+  "role": "Prospective out-of-structure evaluation of the unchanged selected 256-step numeric checkpoint and frozen references. No model will be selected on these outputs. This tests semantic assignment across two real fields and separate numeric versus definition interventions. Four seasonal windows only. The single-field historical experiments remain separate.",
+  "design_sha256": "74fdd27ab9b18fee5ab05eb425a0c50de5ebc14d52505e3b2cd7d90683a8b529",
+  "weights": {
+    "records/qwen-evidence/cell-binding/seed741/literal/adapter.pt": "ad06563cfaacaa230e75d5919a51196642db9528cd853820b6118cf3332adc03",
+    "output/fit/adapter.pt": "24cbb209b25de5d8a5248d7c714d340e8262c9a8201a8b1c38def6f6f1bf24e8",
+    "output/grounded/language.pt": "c088b22fc4e0da3c08270f4ce443cbf6926bae0e19434d82047d37e1497031e4",
+    "records/qwen-evidence/perception-744/places/codec.pt": "6a51c96e9ffe6920869cc6b9d1c20429341ad60e4886f320ff0ccd7c793f3766"
+  },
+  "registered_utc": "2026-12-06T01:16:39.017195+00:00",
+  "stable_controls": [
+    "original vs both",
+    "original vs permuted"
+  ],
+  "change_controls": [
+    "original vs changed",
+    "original vs definitions"
+  ],
+  "report": "Score by unchanged question with original answer, intervention side and both-correct across each pair. Report actual flip and tie/stability counts, including same-sign questions, plus source-checked free descriptions. Facts is a derived evidential reference. Keep false, invalid and truncated generations."
+}

@@ -1,0 +1,3465 @@
+{
+  "split": "test",
+  "data_sha256": {
+    "test.cases.jsonl": "b7520d236f56c51816e8356db062e8b303add73ad5bc9d1810b1d28cd7e5f3f4",
+    "test.objects.jsonl": "d69208883e8a772b117b88ea07c6bce05d73ef4beb47f679038007e0c5c236a9",
+    "design.json": "2127db4116f55f2cffbde9c4e450f58af16e0852c77cd2b6cb217f733175374d"
+  },
+  "arms": {
+    "text": {
+      "physical_arm": "text",
+      "numeric_sha256": null,
+      "language_sha256": null,
+      "predictions_sha256": "434430e4aa5c77cea51da3fa6dc58b62e928119b07d386c1abe774622d78251c",
+      "verified_transcripts": 72,
+      "overall": {
+        "total": 72,
+        "boolean": 60,
+        "correct": 46,
+        "accuracy": 0.7666666666666667,
+        "invalid": 0,
+        "wrong_polarity": 14,
+        "boolean_missing": 0,
+        "open": 12,
+        "open_missing": 0,
+        "truncated": 35,
+        "open_truncated": 6,
+        "full_scenes": {
+          "total": 10,
+          "all_correct": 4
+        },
+        "original_changed": {
+          "total": 20,
+          "both_parsed": 20,
+          "both_correct": 12
+        },
+        "original_permuted": {
+          "total": 20,
+          "both_parsed": 20,
+          "both_correct": 13
+        },
+        "first_pass_correct": 29,
+        "final_decisions": 29
+      },
+      "family": {
+        "lead_change": {
+          "total": 12,
+          "boolean": 12,
+          "correct": 8,
+          "accuracy": 0.6666666666666666,
+          "invalid": 0,
+          "wrong_polarity": 4,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 5,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 2,
+            "all_correct": 0
+          },
+          "original_changed": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 2
+          },
+          "original_permuted": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 3
+          },
+          "first_pass_correct": 6,
+          "final_decisions": 5
+        },
+        "range_containment": {
+          "total": 12,
+          "boolean": 12,
+          "correct": 11,
+          "accuracy": 0.9166666666666666,
+          "invalid": 0,
+          "wrong_polarity": 1,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 12,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 2,
+            "all_correct": 1
+          },
+          "original_changed": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 3
+          },
+          "original_permuted": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 3
+          },
+          "first_pass_correct": 0,
+          "final_decisions": 12
+        },
+        "peak_order": {
+          "total": 12,
+          "boolean": 12,
+          "correct": 4,
+          "accuracy": 0.3333333333333333,
+          "invalid": 0,
+          "wrong_polarity": 8,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 12,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 2,
+            "all_correct": 0
+          },
+          "original_changed": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 0
+          },
+          "original_permuted": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 0
+          },
+          "first_pass_correct": 0,
+          "final_decisions": 12
+        },
+        "open_description": {
+          "total": 6,
+          "boolean": 0,
+          "correct": 0,
+          "accuracy": null,
+          "invalid": 0,
+          "wrong_polarity": 0,
+          "boolean_missing": 0,
+          "open": 6,
+          "open_missing": 0,
+          "truncated": 6,
+          "open_truncated": 6,
+          "full_scenes": {
+            "total": 0,
+            "all_correct": 0
+          },
+          "original_changed": {},
+          "original_permuted": {},
+          "first_pass_correct": 0,
+          "final_decisions": 0
+        },
+        "decline_breadth": {
+          "total": 12,
+          "boolean": 12,
+          "correct": 11,
+          "accuracy": 0.9166666666666666,
+          "invalid": 0,
+          "wrong_polarity": 1,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 0,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 2,
+            "all_correct": 1
+          },
+          "original_changed": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 3
+          },
+          "original_permuted": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 3
+          },
+          "first_pass_correct": 11,
+          "final_decisions": 0
+        },
+        "sample_overlap": {
+          "total": 12,
+          "boolean": 12,
+          "correct": 12,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "wrong_polarity": 0,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 0,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 2,
+            "all_correct": 2
+          },
+          "original_changed": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 4
+          },
+          "original_permuted": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 4
+          },
+          "first_pass_correct": 12,
+          "final_decisions": 0
+        },
+        "open_followup": {
+          "total": 6,
+          "boolean": 0,
+          "correct": 0,
+          "accuracy": null,
+          "invalid": 0,
+          "wrong_polarity": 0,
+          "boolean_missing": 0,
+          "open": 6,
+          "open_missing": 0,
+          "truncated": 0,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 0,
+            "all_correct": 0
+          },
+          "original_changed": {},
+          "original_permuted": {},
+          "first_pass_correct": 0,
+          "final_decisions": 0
+        }
+      },
+      "kind": {
+        "matrix": {
+          "total": 42,
+          "boolean": 36,
+          "correct": 23,
+          "accuracy": 0.6388888888888888,
+          "invalid": 0,
+          "wrong_polarity": 13,
+          "boolean_missing": 0,
+          "open": 6,
+          "open_missing": 0,
+          "truncated": 20,
+          "open_truncated": 3,
+          "full_scenes": {
+            "total": 6,
+            "all_correct": 1
+          },
+          "original_changed": {
+            "total": 12,
+            "both_parsed": 12,
+            "both_correct": 5
+          },
+          "original_permuted": {
+            "total": 12,
+            "both_parsed": 12,
+            "both_correct": 6
+          },
+          "first_pass_correct": 17,
+          "final_decisions": 17
+        },
+        "set": {
+          "total": 30,
+          "boolean": 24,
+          "correct": 23,
+          "accuracy": 0.9583333333333334,
+          "invalid": 0,
+          "wrong_polarity": 1,
+          "boolean_missing": 0,
+          "open": 6,
+          "open_missing": 0,
+          "truncated": 15,
+          "open_truncated": 3,
+          "full_scenes": {
+            "total": 4,
+            "all_correct": 3
+          },
+          "original_changed": {
+            "total": 8,
+            "both_parsed": 8,
+            "both_correct": 7
+          },
+          "original_permuted": {
+            "total": 8,
+            "both_parsed": 8,
+            "both_correct": 7
+          },
+          "first_pass_correct": 12,
+          "final_decisions": 12
+        }
+      },
+      "shape": {
+        "matrix:8x5": {
+          "total": 12,
+          "boolean": 6,
+          "correct": 3,
+          "accuracy": 0.5,
+          "invalid": 0,
+          "wrong_polarity": 3,
+          "boolean_missing": 0,
+          "open": 6,
+          "open_missing": 0,
+          "truncated": 6,
+          "open_truncated": 3,
+          "full_scenes": {
+            "total": 1,
+            "all_correct": 0
+          },
+          "original_changed": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 1
+          },
+          "original_permuted": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 1
+          },
+          "first_pass_correct": 3,
+          "final_decisions": 3
+        },
+        "set:2x3": {
+          "total": 18,
+          "boolean": 12,
+          "correct": 11,
+          "accuracy": 0.9166666666666666,
+          "invalid": 0,
+          "wrong_polarity": 1,
+          "boolean_missing": 0,
+          "open": 6,
+          "open_missing": 0,
+          "truncated": 9,
+          "open_truncated": 3,
+          "full_scenes": {
+            "total": 2,
+            "all_correct": 1
+          },
+          "original_changed": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 3
+          },
+          "original_permuted": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 3
+          },
+          "first_pass_correct": 6,
+          "final_decisions": 6
+        },
+        "matrix:8x4": {
+          "total": 6,
+          "boolean": 6,
+          "correct": 2,
+          "accuracy": 0.3333333333333333,
+          "invalid": 0,
+          "wrong_polarity": 4,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 6,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 1,
+            "all_correct": 0
+          },
+          "original_changed": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 0
+          },
+          "original_permuted": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 0
+          },
+          "first_pass_correct": 0,
+          "final_decisions": 6
+        },
+        "matrix:10x3": {
+          "total": 6,
+          "boolean": 6,
+          "correct": 5,
+          "accuracy": 0.8333333333333334,
+          "invalid": 0,
+          "wrong_polarity": 1,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 0,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 1,
+            "all_correct": 0
+          },
+          "original_changed": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 1
+          },
+          "original_permuted": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 1
+          },
+          "first_pass_correct": 5,
+          "final_decisions": 0
+        },
+        "set:3x5": {
+          "total": 6,
+          "boolean": 6,
+          "correct": 6,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "wrong_polarity": 0,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 0,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 1,
+            "all_correct": 1
+          },
+          "original_changed": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 2
+          },
+          "original_permuted": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 2
+          },
+          "first_pass_correct": 6,
+          "final_decisions": 0
+        },
+        "matrix:60x30": {
+          "total": 6,
+          "boolean": 6,
+          "correct": 2,
+          "accuracy": 0.3333333333333333,
+          "invalid": 0,
+          "wrong_polarity": 4,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 6,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 1,
+            "all_correct": 0
+          },
+          "original_changed": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 0
+          },
+          "original_permuted": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 0
+          },
+          "first_pass_correct": 0,
+          "final_decisions": 6
+        },
+        "set:3x4": {
+          "total": 6,
+          "boolean": 6,
+          "correct": 6,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "wrong_polarity": 0,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 6,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 1,
+            "all_correct": 1
+          },
+          "original_changed": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 2
+          },
+          "original_permuted": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 2
+          },
+          "first_pass_correct": 0,
+          "final_decisions": 6
+        },
+        "matrix:7x4": {
+          "total": 6,
+          "boolean": 6,
+          "correct": 5,
+          "accuracy": 0.8333333333333334,
+          "invalid": 0,
+          "wrong_polarity": 1,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 2,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 1,
+            "all_correct": 0
+          },
+          "original_changed": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 1
+          },
+          "original_permuted": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 2
+          },
+          "first_pass_correct": 3,
+          "final_decisions": 2
+        },
+        "matrix:4x3": {
+          "total": 6,
+          "boolean": 6,
+          "correct": 6,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "wrong_polarity": 0,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 0,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 1,
+            "all_correct": 1
+          },
+          "original_changed": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 2
+          },
+          "original_permuted": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 2
+          },
+          "first_pass_correct": 6,
+          "final_decisions": 0
+        }
+      },
+      "prompt_positions": {
+        "total": 91977,
+        "mean": 1277.4583333333333,
+        "median": 412.5
+      },
+      "generated_tokens": 14509,
+      "extra_decision_input_positions": 80471,
+      "extra_decision_generated_tokens": 58,
+      "seconds": 178.79741968000053,
+      "peak_allocated_bytes": 20091015168,
+      "peak_reserved_bytes": 20214448128
+    },
+    "blank": {
+      "physical_arm": "blank",
+      "numeric_sha256": null,
+      "language_sha256": null,
+      "predictions_sha256": "71add2b85f1c1e12d1132e90b6601087d7c98ba22674079d1dff702a9446a8c2",
+      "verified_transcripts": 72,
+      "overall": {
+        "total": 72,
+        "boolean": 60,
+        "correct": 30,
+        "accuracy": 0.5,
+        "invalid": 0,
+        "wrong_polarity": 30,
+        "boolean_missing": 0,
+        "open": 12,
+        "open_missing": 0,
+        "truncated": 0,
+        "open_truncated": 0,
+        "full_scenes": {
+          "total": 10,
+          "all_correct": 0
+        },
+        "original_changed": {
+          "total": 20,
+          "both_parsed": 20,
+          "both_correct": 0
+        },
+        "original_permuted": {
+          "total": 20,
+          "both_parsed": 20,
+          "both_correct": 10
+        },
+        "first_pass_correct": 30,
+        "final_decisions": 0
+      },
+      "family": {
+        "lead_change": {
+          "total": 12,
+          "boolean": 12,
+          "correct": 6,
+          "accuracy": 0.5,
+          "invalid": 0,
+          "wrong_polarity": 6,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 0,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 2,
+            "all_correct": 0
+          },
+          "original_changed": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 0
+          },
+          "original_permuted": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 2
+          },
+          "first_pass_correct": 6,
+          "final_decisions": 0
+        },
+        "range_containment": {
+          "total": 12,
+          "boolean": 12,
+          "correct": 6,
+          "accuracy": 0.5,
+          "invalid": 0,
+          "wrong_polarity": 6,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 0,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 2,
+            "all_correct": 0
+          },
+          "original_changed": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 0
+          },
+          "original_permuted": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 2
+          },
+          "first_pass_correct": 6,
+          "final_decisions": 0
+        },
+        "peak_order": {
+          "total": 12,
+          "boolean": 12,
+          "correct": 6,
+          "accuracy": 0.5,
+          "invalid": 0,
+          "wrong_polarity": 6,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 0,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 2,
+            "all_correct": 0
+          },
+          "original_changed": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 0
+          },
+          "original_permuted": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 2
+          },
+          "first_pass_correct": 6,
+          "final_decisions": 0
+        },
+        "open_description": {
+          "total": 6,
+          "boolean": 0,
+          "correct": 0,
+          "accuracy": null,
+          "invalid": 0,
+          "wrong_polarity": 0,
+          "boolean_missing": 0,
+          "open": 6,
+          "open_missing": 0,
+          "truncated": 0,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 0,
+            "all_correct": 0
+          },
+          "original_changed": {},
+          "original_permuted": {},
+          "first_pass_correct": 0,
+          "final_decisions": 0
+        },
+        "decline_breadth": {
+          "total": 12,
+          "boolean": 12,
+          "correct": 6,
+          "accuracy": 0.5,
+          "invalid": 0,
+          "wrong_polarity": 6,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 0,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 2,
+            "all_correct": 0
+          },
+          "original_changed": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 0
+          },
+          "original_permuted": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 2
+          },
+          "first_pass_correct": 6,
+          "final_decisions": 0
+        },
+        "sample_overlap": {
+          "total": 12,
+          "boolean": 12,
+          "correct": 6,
+          "accuracy": 0.5,
+          "invalid": 0,
+          "wrong_polarity": 6,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 0,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 2,
+            "all_correct": 0
+          },
+          "original_changed": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 0
+          },
+          "original_permuted": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 2
+          },
+          "first_pass_correct": 6,
+          "final_decisions": 0
+        },
+        "open_followup": {
+          "total": 6,
+          "boolean": 0,
+          "correct": 0,
+          "accuracy": null,
+          "invalid": 0,
+          "wrong_polarity": 0,
+          "boolean_missing": 0,
+          "open": 6,
+          "open_missing": 0,
+          "truncated": 0,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 0,
+            "all_correct": 0
+          },
+          "original_changed": {},
+          "original_permuted": {},
+          "first_pass_correct": 0,
+          "final_decisions": 0
+        }
+      },
+      "kind": {
+        "matrix": {
+          "total": 42,
+          "boolean": 36,
+          "correct": 18,
+          "accuracy": 0.5,
+          "invalid": 0,
+          "wrong_polarity": 18,
+          "boolean_missing": 0,
+          "open": 6,
+          "open_missing": 0,
+          "truncated": 0,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 6,
+            "all_correct": 0
+          },
+          "original_changed": {
+            "total": 12,
+            "both_parsed": 12,
+            "both_correct": 0
+          },
+          "original_permuted": {
+            "total": 12,
+            "both_parsed": 12,
+            "both_correct": 6
+          },
+          "first_pass_correct": 18,
+          "final_decisions": 0
+        },
+        "set": {
+          "total": 30,
+          "boolean": 24,
+          "correct": 12,
+          "accuracy": 0.5,
+          "invalid": 0,
+          "wrong_polarity": 12,
+          "boolean_missing": 0,
+          "open": 6,
+          "open_missing": 0,
+          "truncated": 0,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 4,
+            "all_correct": 0
+          },
+          "original_changed": {
+            "total": 8,
+            "both_parsed": 8,
+            "both_correct": 0
+          },
+          "original_permuted": {
+            "total": 8,
+            "both_parsed": 8,
+            "both_correct": 4
+          },
+          "first_pass_correct": 12,
+          "final_decisions": 0
+        }
+      },
+      "shape": {
+        "matrix:8x5": {
+          "total": 12,
+          "boolean": 6,
+          "correct": 3,
+          "accuracy": 0.5,
+          "invalid": 0,
+          "wrong_polarity": 3,
+          "boolean_missing": 0,
+          "open": 6,
+          "open_missing": 0,
+          "truncated": 0,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 1,
+            "all_correct": 0
+          },
+          "original_changed": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 0
+          },
+          "original_permuted": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 1
+          },
+          "first_pass_correct": 3,
+          "final_decisions": 0
+        },
+        "set:2x3": {
+          "total": 18,
+          "boolean": 12,
+          "correct": 6,
+          "accuracy": 0.5,
+          "invalid": 0,
+          "wrong_polarity": 6,
+          "boolean_missing": 0,
+          "open": 6,
+          "open_missing": 0,
+          "truncated": 0,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 2,
+            "all_correct": 0
+          },
+          "original_changed": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 0
+          },
+          "original_permuted": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 2
+          },
+          "first_pass_correct": 6,
+          "final_decisions": 0
+        },
+        "matrix:8x4": {
+          "total": 6,
+          "boolean": 6,
+          "correct": 3,
+          "accuracy": 0.5,
+          "invalid": 0,
+          "wrong_polarity": 3,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 0,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 1,
+            "all_correct": 0
+          },
+          "original_changed": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 0
+          },
+          "original_permuted": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 1
+          },
+          "first_pass_correct": 3,
+          "final_decisions": 0
+        },
+        "matrix:10x3": {
+          "total": 6,
+          "boolean": 6,
+          "correct": 3,
+          "accuracy": 0.5,
+          "invalid": 0,
+          "wrong_polarity": 3,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 0,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 1,
+            "all_correct": 0
+          },
+          "original_changed": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 0
+          },
+          "original_permuted": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 1
+          },
+          "first_pass_correct": 3,
+          "final_decisions": 0
+        },
+        "set:3x5": {
+          "total": 6,
+          "boolean": 6,
+          "correct": 3,
+          "accuracy": 0.5,
+          "invalid": 0,
+          "wrong_polarity": 3,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 0,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 1,
+            "all_correct": 0
+          },
+          "original_changed": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 0
+          },
+          "original_permuted": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 1
+          },
+          "first_pass_correct": 3,
+          "final_decisions": 0
+        },
+        "matrix:60x30": {
+          "total": 6,
+          "boolean": 6,
+          "correct": 3,
+          "accuracy": 0.5,
+          "invalid": 0,
+          "wrong_polarity": 3,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 0,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 1,
+            "all_correct": 0
+          },
+          "original_changed": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 0
+          },
+          "original_permuted": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 1
+          },
+          "first_pass_correct": 3,
+          "final_decisions": 0
+        },
+        "set:3x4": {
+          "total": 6,
+          "boolean": 6,
+          "correct": 3,
+          "accuracy": 0.5,
+          "invalid": 0,
+          "wrong_polarity": 3,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 0,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 1,
+            "all_correct": 0
+          },
+          "original_changed": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 0
+          },
+          "original_permuted": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 1
+          },
+          "first_pass_correct": 3,
+          "final_decisions": 0
+        },
+        "matrix:7x4": {
+          "total": 6,
+          "boolean": 6,
+          "correct": 3,
+          "accuracy": 0.5,
+          "invalid": 0,
+          "wrong_polarity": 3,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 0,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 1,
+            "all_correct": 0
+          },
+          "original_changed": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 0
+          },
+          "original_permuted": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 1
+          },
+          "first_pass_correct": 3,
+          "final_decisions": 0
+        },
+        "matrix:4x3": {
+          "total": 6,
+          "boolean": 6,
+          "correct": 3,
+          "accuracy": 0.5,
+          "invalid": 0,
+          "wrong_polarity": 3,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 0,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 1,
+            "all_correct": 0
+          },
+          "original_changed": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 0
+          },
+          "original_permuted": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 1
+          },
+          "first_pass_correct": 3,
+          "final_decisions": 0
+        }
+      },
+      "prompt_positions": {
+        "total": 44547,
+        "mean": 618.7083333333334,
+        "median": 263.0
+      },
+      "generated_tokens": 8507,
+      "extra_decision_input_positions": 0,
+      "extra_decision_generated_tokens": 0,
+      "seconds": 95.54504400599944,
+      "peak_allocated_bytes": 19249767936,
+      "peak_reserved_bytes": 20214448128
+    },
+    "seed744_256": {
+      "physical_arm": "soft",
+      "numeric_sha256": "24cbb209b25de5d8a5248d7c714d340e8262c9a8201a8b1c38def6f6f1bf24e8",
+      "language_sha256": null,
+      "predictions_sha256": "7f67ed71427ecf40b3b00a20f0bd4715b0f4e5df2ae36c3b40ed6cbd99a5309c",
+      "verified_transcripts": 72,
+      "overall": {
+        "total": 72,
+        "boolean": 60,
+        "correct": 46,
+        "accuracy": 0.7666666666666667,
+        "invalid": 0,
+        "wrong_polarity": 14,
+        "boolean_missing": 0,
+        "open": 12,
+        "open_missing": 0,
+        "truncated": 38,
+        "open_truncated": 6,
+        "full_scenes": {
+          "total": 10,
+          "all_correct": 3
+        },
+        "original_changed": {
+          "total": 20,
+          "both_parsed": 20,
+          "both_correct": 12
+        },
+        "original_permuted": {
+          "total": 20,
+          "both_parsed": 20,
+          "both_correct": 12
+        },
+        "first_pass_correct": 23,
+        "final_decisions": 32
+      },
+      "family": {
+        "lead_change": {
+          "total": 12,
+          "boolean": 12,
+          "correct": 9,
+          "accuracy": 0.75,
+          "invalid": 0,
+          "wrong_polarity": 3,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 6,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 2,
+            "all_correct": 0
+          },
+          "original_changed": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 3
+          },
+          "original_permuted": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 2
+          },
+          "first_pass_correct": 5,
+          "final_decisions": 6
+        },
+        "range_containment": {
+          "total": 12,
+          "boolean": 12,
+          "correct": 12,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "wrong_polarity": 0,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 12,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 2,
+            "all_correct": 2
+          },
+          "original_changed": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 4
+          },
+          "original_permuted": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 4
+          },
+          "first_pass_correct": 0,
+          "final_decisions": 12
+        },
+        "peak_order": {
+          "total": 12,
+          "boolean": 12,
+          "correct": 6,
+          "accuracy": 0.5,
+          "invalid": 0,
+          "wrong_polarity": 6,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 12,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 2,
+            "all_correct": 0
+          },
+          "original_changed": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 1
+          },
+          "original_permuted": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 0
+          },
+          "first_pass_correct": 0,
+          "final_decisions": 12
+        },
+        "open_description": {
+          "total": 6,
+          "boolean": 0,
+          "correct": 0,
+          "accuracy": null,
+          "invalid": 0,
+          "wrong_polarity": 0,
+          "boolean_missing": 0,
+          "open": 6,
+          "open_missing": 0,
+          "truncated": 6,
+          "open_truncated": 6,
+          "full_scenes": {
+            "total": 0,
+            "all_correct": 0
+          },
+          "original_changed": {},
+          "original_permuted": {},
+          "first_pass_correct": 0,
+          "final_decisions": 0
+        },
+        "decline_breadth": {
+          "total": 12,
+          "boolean": 12,
+          "correct": 10,
+          "accuracy": 0.8333333333333334,
+          "invalid": 0,
+          "wrong_polarity": 2,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 0,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 2,
+            "all_correct": 1
+          },
+          "original_changed": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 2
+          },
+          "original_permuted": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 3
+          },
+          "first_pass_correct": 10,
+          "final_decisions": 0
+        },
+        "sample_overlap": {
+          "total": 12,
+          "boolean": 12,
+          "correct": 9,
+          "accuracy": 0.75,
+          "invalid": 0,
+          "wrong_polarity": 3,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 2,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 2,
+            "all_correct": 0
+          },
+          "original_changed": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 2
+          },
+          "original_permuted": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 3
+          },
+          "first_pass_correct": 8,
+          "final_decisions": 2
+        },
+        "open_followup": {
+          "total": 6,
+          "boolean": 0,
+          "correct": 0,
+          "accuracy": null,
+          "invalid": 0,
+          "wrong_polarity": 0,
+          "boolean_missing": 0,
+          "open": 6,
+          "open_missing": 0,
+          "truncated": 0,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 0,
+            "all_correct": 0
+          },
+          "original_changed": {},
+          "original_permuted": {},
+          "first_pass_correct": 0,
+          "final_decisions": 0
+        }
+      },
+      "kind": {
+        "matrix": {
+          "total": 42,
+          "boolean": 36,
+          "correct": 25,
+          "accuracy": 0.6944444444444444,
+          "invalid": 0,
+          "wrong_polarity": 11,
+          "boolean_missing": 0,
+          "open": 6,
+          "open_missing": 0,
+          "truncated": 21,
+          "open_truncated": 3,
+          "full_scenes": {
+            "total": 6,
+            "all_correct": 1
+          },
+          "original_changed": {
+            "total": 12,
+            "both_parsed": 12,
+            "both_correct": 6
+          },
+          "original_permuted": {
+            "total": 12,
+            "both_parsed": 12,
+            "both_correct": 5
+          },
+          "first_pass_correct": 15,
+          "final_decisions": 18
+        },
+        "set": {
+          "total": 30,
+          "boolean": 24,
+          "correct": 21,
+          "accuracy": 0.875,
+          "invalid": 0,
+          "wrong_polarity": 3,
+          "boolean_missing": 0,
+          "open": 6,
+          "open_missing": 0,
+          "truncated": 17,
+          "open_truncated": 3,
+          "full_scenes": {
+            "total": 4,
+            "all_correct": 2
+          },
+          "original_changed": {
+            "total": 8,
+            "both_parsed": 8,
+            "both_correct": 6
+          },
+          "original_permuted": {
+            "total": 8,
+            "both_parsed": 8,
+            "both_correct": 7
+          },
+          "first_pass_correct": 8,
+          "final_decisions": 14
+        }
+      },
+      "shape": {
+        "matrix:8x5": {
+          "total": 12,
+          "boolean": 6,
+          "correct": 4,
+          "accuracy": 0.6666666666666666,
+          "invalid": 0,
+          "wrong_polarity": 2,
+          "boolean_missing": 0,
+          "open": 6,
+          "open_missing": 0,
+          "truncated": 6,
+          "open_truncated": 3,
+          "full_scenes": {
+            "total": 1,
+            "all_correct": 0
+          },
+          "original_changed": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 1
+          },
+          "original_permuted": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 1
+          },
+          "first_pass_correct": 3,
+          "final_decisions": 3
+        },
+        "set:2x3": {
+          "total": 18,
+          "boolean": 12,
+          "correct": 10,
+          "accuracy": 0.8333333333333334,
+          "invalid": 0,
+          "wrong_polarity": 2,
+          "boolean_missing": 0,
+          "open": 6,
+          "open_missing": 0,
+          "truncated": 9,
+          "open_truncated": 3,
+          "full_scenes": {
+            "total": 2,
+            "all_correct": 1
+          },
+          "original_changed": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 2
+          },
+          "original_permuted": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 4
+          },
+          "first_pass_correct": 4,
+          "final_decisions": 6
+        },
+        "matrix:8x4": {
+          "total": 6,
+          "boolean": 6,
+          "correct": 3,
+          "accuracy": 0.5,
+          "invalid": 0,
+          "wrong_polarity": 3,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 6,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 1,
+            "all_correct": 0
+          },
+          "original_changed": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 1
+          },
+          "original_permuted": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 0
+          },
+          "first_pass_correct": 0,
+          "final_decisions": 6
+        },
+        "matrix:10x3": {
+          "total": 6,
+          "boolean": 6,
+          "correct": 4,
+          "accuracy": 0.6666666666666666,
+          "invalid": 0,
+          "wrong_polarity": 2,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 0,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 1,
+            "all_correct": 0
+          },
+          "original_changed": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 0
+          },
+          "original_permuted": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 1
+          },
+          "first_pass_correct": 4,
+          "final_decisions": 0
+        },
+        "set:3x5": {
+          "total": 6,
+          "boolean": 6,
+          "correct": 5,
+          "accuracy": 0.8333333333333334,
+          "invalid": 0,
+          "wrong_polarity": 1,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 2,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 1,
+            "all_correct": 0
+          },
+          "original_changed": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 2
+          },
+          "original_permuted": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 1
+          },
+          "first_pass_correct": 4,
+          "final_decisions": 2
+        },
+        "matrix:60x30": {
+          "total": 6,
+          "boolean": 6,
+          "correct": 3,
+          "accuracy": 0.5,
+          "invalid": 0,
+          "wrong_polarity": 3,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 6,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 1,
+            "all_correct": 0
+          },
+          "original_changed": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 0
+          },
+          "original_permuted": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 0
+          },
+          "first_pass_correct": 0,
+          "final_decisions": 6
+        },
+        "set:3x4": {
+          "total": 6,
+          "boolean": 6,
+          "correct": 6,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "wrong_polarity": 0,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 6,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 1,
+            "all_correct": 1
+          },
+          "original_changed": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 2
+          },
+          "original_permuted": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 2
+          },
+          "first_pass_correct": 0,
+          "final_decisions": 6
+        },
+        "matrix:7x4": {
+          "total": 6,
+          "boolean": 6,
+          "correct": 5,
+          "accuracy": 0.8333333333333334,
+          "invalid": 0,
+          "wrong_polarity": 1,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 3,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 1,
+            "all_correct": 0
+          },
+          "original_changed": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 2
+          },
+          "original_permuted": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 1
+          },
+          "first_pass_correct": 2,
+          "final_decisions": 3
+        },
+        "matrix:4x3": {
+          "total": 6,
+          "boolean": 6,
+          "correct": 6,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "wrong_polarity": 0,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 0,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 1,
+            "all_correct": 1
+          },
+          "original_changed": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 2
+          },
+          "original_permuted": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 2
+          },
+          "first_pass_correct": 6,
+          "final_decisions": 0
+        }
+      },
+      "prompt_positions": {
+        "total": 61329,
+        "mean": 851.7916666666666,
+        "median": 328.5
+      },
+      "generated_tokens": 14775,
+      "extra_decision_input_positions": 55396,
+      "extra_decision_generated_tokens": 64,
+      "seconds": 171.28959204400053,
+      "peak_allocated_bytes": 19417267712,
+      "peak_reserved_bytes": 20214448128
+    },
+    "unchanged_192": {
+      "physical_arm": "soft",
+      "numeric_sha256": "2df6e4b0244008915a18e52ac8cf69476cf7720a0a6d9d31138df8fec6de5836",
+      "language_sha256": null,
+      "predictions_sha256": "68bfd760bbb2c26b87e700c59d5f0226b1d778de2ca222250a1ab4e072669ceb",
+      "verified_transcripts": 72,
+      "overall": {
+        "total": 72,
+        "boolean": 60,
+        "correct": 46,
+        "accuracy": 0.7666666666666667,
+        "invalid": 0,
+        "wrong_polarity": 14,
+        "boolean_missing": 0,
+        "open": 12,
+        "open_missing": 0,
+        "truncated": 45,
+        "open_truncated": 6,
+        "full_scenes": {
+          "total": 10,
+          "all_correct": 5
+        },
+        "original_changed": {
+          "total": 20,
+          "both_parsed": 20,
+          "both_correct": 11
+        },
+        "original_permuted": {
+          "total": 20,
+          "both_parsed": 20,
+          "both_correct": 13
+        },
+        "first_pass_correct": 20,
+        "final_decisions": 39
+      },
+      "family": {
+        "lead_change": {
+          "total": 12,
+          "boolean": 12,
+          "correct": 7,
+          "accuracy": 0.5833333333333334,
+          "invalid": 0,
+          "wrong_polarity": 5,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 7,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 2,
+            "all_correct": 0
+          },
+          "original_changed": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 1
+          },
+          "original_permuted": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 2
+          },
+          "first_pass_correct": 5,
+          "final_decisions": 7
+        },
+        "range_containment": {
+          "total": 12,
+          "boolean": 12,
+          "correct": 12,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "wrong_polarity": 0,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 12,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 2,
+            "all_correct": 2
+          },
+          "original_changed": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 4
+          },
+          "original_permuted": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 4
+          },
+          "first_pass_correct": 0,
+          "final_decisions": 12
+        },
+        "peak_order": {
+          "total": 12,
+          "boolean": 12,
+          "correct": 6,
+          "accuracy": 0.5,
+          "invalid": 0,
+          "wrong_polarity": 6,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 12,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 2,
+            "all_correct": 0
+          },
+          "original_changed": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 0
+          },
+          "original_permuted": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 0
+          },
+          "first_pass_correct": 0,
+          "final_decisions": 12
+        },
+        "open_description": {
+          "total": 6,
+          "boolean": 0,
+          "correct": 0,
+          "accuracy": null,
+          "invalid": 0,
+          "wrong_polarity": 0,
+          "boolean_missing": 0,
+          "open": 6,
+          "open_missing": 0,
+          "truncated": 6,
+          "open_truncated": 6,
+          "full_scenes": {
+            "total": 0,
+            "all_correct": 0
+          },
+          "original_changed": {},
+          "original_permuted": {},
+          "first_pass_correct": 0,
+          "final_decisions": 0
+        },
+        "decline_breadth": {
+          "total": 12,
+          "boolean": 12,
+          "correct": 12,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "wrong_polarity": 0,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 0,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 2,
+            "all_correct": 2
+          },
+          "original_changed": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 4
+          },
+          "original_permuted": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 4
+          },
+          "first_pass_correct": 12,
+          "final_decisions": 0
+        },
+        "sample_overlap": {
+          "total": 12,
+          "boolean": 12,
+          "correct": 9,
+          "accuracy": 0.75,
+          "invalid": 0,
+          "wrong_polarity": 3,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 8,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 2,
+            "all_correct": 1
+          },
+          "original_changed": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 2
+          },
+          "original_permuted": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 3
+          },
+          "first_pass_correct": 3,
+          "final_decisions": 8
+        },
+        "open_followup": {
+          "total": 6,
+          "boolean": 0,
+          "correct": 0,
+          "accuracy": null,
+          "invalid": 0,
+          "wrong_polarity": 0,
+          "boolean_missing": 0,
+          "open": 6,
+          "open_missing": 0,
+          "truncated": 0,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 0,
+            "all_correct": 0
+          },
+          "original_changed": {},
+          "original_permuted": {},
+          "first_pass_correct": 0,
+          "final_decisions": 0
+        }
+      },
+      "kind": {
+        "matrix": {
+          "total": 42,
+          "boolean": 36,
+          "correct": 25,
+          "accuracy": 0.6944444444444444,
+          "invalid": 0,
+          "wrong_polarity": 11,
+          "boolean_missing": 0,
+          "open": 6,
+          "open_missing": 0,
+          "truncated": 22,
+          "open_truncated": 3,
+          "full_scenes": {
+            "total": 6,
+            "all_correct": 2
+          },
+          "original_changed": {
+            "total": 12,
+            "both_parsed": 12,
+            "both_correct": 5
+          },
+          "original_permuted": {
+            "total": 12,
+            "both_parsed": 12,
+            "both_correct": 6
+          },
+          "first_pass_correct": 17,
+          "final_decisions": 19
+        },
+        "set": {
+          "total": 30,
+          "boolean": 24,
+          "correct": 21,
+          "accuracy": 0.875,
+          "invalid": 0,
+          "wrong_polarity": 3,
+          "boolean_missing": 0,
+          "open": 6,
+          "open_missing": 0,
+          "truncated": 23,
+          "open_truncated": 3,
+          "full_scenes": {
+            "total": 4,
+            "all_correct": 3
+          },
+          "original_changed": {
+            "total": 8,
+            "both_parsed": 8,
+            "both_correct": 6
+          },
+          "original_permuted": {
+            "total": 8,
+            "both_parsed": 8,
+            "both_correct": 7
+          },
+          "first_pass_correct": 3,
+          "final_decisions": 20
+        }
+      },
+      "shape": {
+        "matrix:8x5": {
+          "total": 12,
+          "boolean": 6,
+          "correct": 3,
+          "accuracy": 0.5,
+          "invalid": 0,
+          "wrong_polarity": 3,
+          "boolean_missing": 0,
+          "open": 6,
+          "open_missing": 0,
+          "truncated": 7,
+          "open_truncated": 3,
+          "full_scenes": {
+            "total": 1,
+            "all_correct": 0
+          },
+          "original_changed": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 0
+          },
+          "original_permuted": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 1
+          },
+          "first_pass_correct": 2,
+          "final_decisions": 4
+        },
+        "set:2x3": {
+          "total": 18,
+          "boolean": 12,
+          "correct": 9,
+          "accuracy": 0.75,
+          "invalid": 0,
+          "wrong_polarity": 3,
+          "boolean_missing": 0,
+          "open": 6,
+          "open_missing": 0,
+          "truncated": 14,
+          "open_truncated": 3,
+          "full_scenes": {
+            "total": 2,
+            "all_correct": 1
+          },
+          "original_changed": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 2
+          },
+          "original_permuted": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 3
+          },
+          "first_pass_correct": 0,
+          "final_decisions": 11
+        },
+        "matrix:8x4": {
+          "total": 6,
+          "boolean": 6,
+          "correct": 2,
+          "accuracy": 0.3333333333333333,
+          "invalid": 0,
+          "wrong_polarity": 4,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 6,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 1,
+            "all_correct": 0
+          },
+          "original_changed": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 0
+          },
+          "original_permuted": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 0
+          },
+          "first_pass_correct": 0,
+          "final_decisions": 6
+        },
+        "matrix:10x3": {
+          "total": 6,
+          "boolean": 6,
+          "correct": 6,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "wrong_polarity": 0,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 0,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 1,
+            "all_correct": 1
+          },
+          "original_changed": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 2
+          },
+          "original_permuted": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 2
+          },
+          "first_pass_correct": 6,
+          "final_decisions": 0
+        },
+        "set:3x5": {
+          "total": 6,
+          "boolean": 6,
+          "correct": 6,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "wrong_polarity": 0,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 3,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 1,
+            "all_correct": 1
+          },
+          "original_changed": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 2
+          },
+          "original_permuted": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 2
+          },
+          "first_pass_correct": 3,
+          "final_decisions": 3
+        },
+        "matrix:60x30": {
+          "total": 6,
+          "boolean": 6,
+          "correct": 4,
+          "accuracy": 0.6666666666666666,
+          "invalid": 0,
+          "wrong_polarity": 2,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 6,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 1,
+            "all_correct": 0
+          },
+          "original_changed": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 0
+          },
+          "original_permuted": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 0
+          },
+          "first_pass_correct": 0,
+          "final_decisions": 6
+        },
+        "set:3x4": {
+          "total": 6,
+          "boolean": 6,
+          "correct": 6,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "wrong_polarity": 0,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 6,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 1,
+            "all_correct": 1
+          },
+          "original_changed": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 2
+          },
+          "original_permuted": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 2
+          },
+          "first_pass_correct": 0,
+          "final_decisions": 6
+        },
+        "matrix:7x4": {
+          "total": 6,
+          "boolean": 6,
+          "correct": 4,
+          "accuracy": 0.6666666666666666,
+          "invalid": 0,
+          "wrong_polarity": 2,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 3,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 1,
+            "all_correct": 0
+          },
+          "original_changed": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 1
+          },
+          "original_permuted": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 1
+          },
+          "first_pass_correct": 3,
+          "final_decisions": 3
+        },
+        "matrix:4x3": {
+          "total": 6,
+          "boolean": 6,
+          "correct": 6,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "wrong_polarity": 0,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 0,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 1,
+            "all_correct": 1
+          },
+          "original_changed": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 2
+          },
+          "original_permuted": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 2
+          },
+          "first_pass_correct": 6,
+          "final_decisions": 0
+        }
+      },
+      "prompt_positions": {
+        "total": 61329,
+        "mean": 851.7916666666666,
+        "median": 328.5
+      },
+      "generated_tokens": 15394,
+      "extra_decision_input_positions": 59451,
+      "extra_decision_generated_tokens": 78,
+      "seconds": 180.42670041199926,
+      "peak_allocated_bytes": 19417267712,
+      "peak_reserved_bytes": 19669188608
+    },
+    "affine_192": {
+      "physical_arm": "soft",
+      "numeric_sha256": "dbb3856e2a7761dcd53eff7a5a004657446d707e9f0d84b18c5a8cf452eae8e3",
+      "language_sha256": null,
+      "predictions_sha256": "50ec305f74a95282ae7f7b75984f8d4fb9eb210f9c899fa1c3a165c877077d02",
+      "verified_transcripts": 72,
+      "overall": {
+        "total": 72,
+        "boolean": 60,
+        "correct": 45,
+        "accuracy": 0.75,
+        "invalid": 0,
+        "wrong_polarity": 15,
+        "boolean_missing": 0,
+        "open": 12,
+        "open_missing": 0,
+        "truncated": 38,
+        "open_truncated": 6,
+        "full_scenes": {
+          "total": 10,
+          "all_correct": 4
+        },
+        "original_changed": {
+          "total": 20,
+          "both_parsed": 20,
+          "both_correct": 12
+        },
+        "original_permuted": {
+          "total": 20,
+          "both_parsed": 20,
+          "both_correct": 11
+        },
+        "first_pass_correct": 22,
+        "final_decisions": 32
+      },
+      "family": {
+        "lead_change": {
+          "total": 12,
+          "boolean": 12,
+          "correct": 8,
+          "accuracy": 0.6666666666666666,
+          "invalid": 0,
+          "wrong_polarity": 4,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 7,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 2,
+            "all_correct": 0
+          },
+          "original_changed": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 2
+          },
+          "original_permuted": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 1
+          },
+          "first_pass_correct": 4,
+          "final_decisions": 7
+        },
+        "range_containment": {
+          "total": 12,
+          "boolean": 12,
+          "correct": 12,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "wrong_polarity": 0,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 12,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 2,
+            "all_correct": 2
+          },
+          "original_changed": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 4
+          },
+          "original_permuted": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 4
+          },
+          "first_pass_correct": 0,
+          "final_decisions": 12
+        },
+        "peak_order": {
+          "total": 12,
+          "boolean": 12,
+          "correct": 6,
+          "accuracy": 0.5,
+          "invalid": 0,
+          "wrong_polarity": 6,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 12,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 2,
+            "all_correct": 0
+          },
+          "original_changed": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 1
+          },
+          "original_permuted": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 1
+          },
+          "first_pass_correct": 0,
+          "final_decisions": 12
+        },
+        "open_description": {
+          "total": 6,
+          "boolean": 0,
+          "correct": 0,
+          "accuracy": null,
+          "invalid": 0,
+          "wrong_polarity": 0,
+          "boolean_missing": 0,
+          "open": 6,
+          "open_missing": 0,
+          "truncated": 6,
+          "open_truncated": 6,
+          "full_scenes": {
+            "total": 0,
+            "all_correct": 0
+          },
+          "original_changed": {},
+          "original_permuted": {},
+          "first_pass_correct": 0,
+          "final_decisions": 0
+        },
+        "decline_breadth": {
+          "total": 12,
+          "boolean": 12,
+          "correct": 12,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "wrong_polarity": 0,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 1,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 2,
+            "all_correct": 2
+          },
+          "original_changed": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 4
+          },
+          "original_permuted": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 4
+          },
+          "first_pass_correct": 11,
+          "final_decisions": 1
+        },
+        "sample_overlap": {
+          "total": 12,
+          "boolean": 12,
+          "correct": 7,
+          "accuracy": 0.5833333333333334,
+          "invalid": 0,
+          "wrong_polarity": 5,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 0,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 2,
+            "all_correct": 0
+          },
+          "original_changed": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 1
+          },
+          "original_permuted": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 1
+          },
+          "first_pass_correct": 7,
+          "final_decisions": 0
+        },
+        "open_followup": {
+          "total": 6,
+          "boolean": 0,
+          "correct": 0,
+          "accuracy": null,
+          "invalid": 0,
+          "wrong_polarity": 0,
+          "boolean_missing": 0,
+          "open": 6,
+          "open_missing": 0,
+          "truncated": 0,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 0,
+            "all_correct": 0
+          },
+          "original_changed": {},
+          "original_permuted": {},
+          "first_pass_correct": 0,
+          "final_decisions": 0
+        }
+      },
+      "kind": {
+        "matrix": {
+          "total": 42,
+          "boolean": 36,
+          "correct": 26,
+          "accuracy": 0.7222222222222222,
+          "invalid": 0,
+          "wrong_polarity": 10,
+          "boolean_missing": 0,
+          "open": 6,
+          "open_missing": 0,
+          "truncated": 23,
+          "open_truncated": 3,
+          "full_scenes": {
+            "total": 6,
+            "all_correct": 2
+          },
+          "original_changed": {
+            "total": 12,
+            "both_parsed": 12,
+            "both_correct": 7
+          },
+          "original_permuted": {
+            "total": 12,
+            "both_parsed": 12,
+            "both_correct": 6
+          },
+          "first_pass_correct": 15,
+          "final_decisions": 20
+        },
+        "set": {
+          "total": 30,
+          "boolean": 24,
+          "correct": 19,
+          "accuracy": 0.7916666666666666,
+          "invalid": 0,
+          "wrong_polarity": 5,
+          "boolean_missing": 0,
+          "open": 6,
+          "open_missing": 0,
+          "truncated": 15,
+          "open_truncated": 3,
+          "full_scenes": {
+            "total": 4,
+            "all_correct": 2
+          },
+          "original_changed": {
+            "total": 8,
+            "both_parsed": 8,
+            "both_correct": 5
+          },
+          "original_permuted": {
+            "total": 8,
+            "both_parsed": 8,
+            "both_correct": 5
+          },
+          "first_pass_correct": 7,
+          "final_decisions": 12
+        }
+      },
+      "shape": {
+        "matrix:8x5": {
+          "total": 12,
+          "boolean": 6,
+          "correct": 5,
+          "accuracy": 0.8333333333333334,
+          "invalid": 0,
+          "wrong_polarity": 1,
+          "boolean_missing": 0,
+          "open": 6,
+          "open_missing": 0,
+          "truncated": 7,
+          "open_truncated": 3,
+          "full_scenes": {
+            "total": 1,
+            "all_correct": 0
+          },
+          "original_changed": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 1
+          },
+          "original_permuted": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 1
+          },
+          "first_pass_correct": 2,
+          "final_decisions": 4
+        },
+        "set:2x3": {
+          "total": 18,
+          "boolean": 12,
+          "correct": 8,
+          "accuracy": 0.6666666666666666,
+          "invalid": 0,
+          "wrong_polarity": 4,
+          "boolean_missing": 0,
+          "open": 6,
+          "open_missing": 0,
+          "truncated": 9,
+          "open_truncated": 3,
+          "full_scenes": {
+            "total": 2,
+            "all_correct": 1
+          },
+          "original_changed": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 2
+          },
+          "original_permuted": {
+            "total": 4,
+            "both_parsed": 4,
+            "both_correct": 2
+          },
+          "first_pass_correct": 2,
+          "final_decisions": 6
+        },
+        "matrix:8x4": {
+          "total": 6,
+          "boolean": 6,
+          "correct": 2,
+          "accuracy": 0.3333333333333333,
+          "invalid": 0,
+          "wrong_polarity": 4,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 6,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 1,
+            "all_correct": 0
+          },
+          "original_changed": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 0
+          },
+          "original_permuted": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 0
+          },
+          "first_pass_correct": 0,
+          "final_decisions": 6
+        },
+        "matrix:10x3": {
+          "total": 6,
+          "boolean": 6,
+          "correct": 6,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "wrong_polarity": 0,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 1,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 1,
+            "all_correct": 1
+          },
+          "original_changed": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 2
+          },
+          "original_permuted": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 2
+          },
+          "first_pass_correct": 5,
+          "final_decisions": 1
+        },
+        "set:3x5": {
+          "total": 6,
+          "boolean": 6,
+          "correct": 5,
+          "accuracy": 0.8333333333333334,
+          "invalid": 0,
+          "wrong_polarity": 1,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 0,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 1,
+            "all_correct": 0
+          },
+          "original_changed": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 1
+          },
+          "original_permuted": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 1
+          },
+          "first_pass_correct": 5,
+          "final_decisions": 0
+        },
+        "matrix:60x30": {
+          "total": 6,
+          "boolean": 6,
+          "correct": 4,
+          "accuracy": 0.6666666666666666,
+          "invalid": 0,
+          "wrong_polarity": 2,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 6,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 1,
+            "all_correct": 0
+          },
+          "original_changed": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 1
+          },
+          "original_permuted": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 1
+          },
+          "first_pass_correct": 0,
+          "final_decisions": 6
+        },
+        "set:3x4": {
+          "total": 6,
+          "boolean": 6,
+          "correct": 6,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "wrong_polarity": 0,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 6,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 1,
+            "all_correct": 1
+          },
+          "original_changed": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 2
+          },
+          "original_permuted": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 2
+          },
+          "first_pass_correct": 0,
+          "final_decisions": 6
+        },
+        "matrix:7x4": {
+          "total": 6,
+          "boolean": 6,
+          "correct": 3,
+          "accuracy": 0.5,
+          "invalid": 0,
+          "wrong_polarity": 3,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 3,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 1,
+            "all_correct": 0
+          },
+          "original_changed": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 1
+          },
+          "original_permuted": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 0
+          },
+          "first_pass_correct": 2,
+          "final_decisions": 3
+        },
+        "matrix:4x3": {
+          "total": 6,
+          "boolean": 6,
+          "correct": 6,
+          "accuracy": 1.0,
+          "invalid": 0,
+          "wrong_polarity": 0,
+          "boolean_missing": 0,
+          "open": 0,
+          "open_missing": 0,
+          "truncated": 0,
+          "open_truncated": 0,
+          "full_scenes": {
+            "total": 1,
+            "all_correct": 1
+          },
+          "original_changed": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 2
+          },
+          "original_permuted": {
+            "total": 2,
+            "both_parsed": 2,
+            "both_correct": 2
+          },
+          "first_pass_correct": 6,
+          "final_decisions": 0
+        }
+      },
+      "prompt_positions": {
+        "total": 61329,
+        "mean": 851.7916666666666,
+        "median": 328.5
+      },
+      "generated_tokens": 14726,
+      "extra_decision_input_positions": 55067,
+      "extra_decision_generated_tokens": 64,
+      "seconds": 177.4661168399998,
+      "peak_allocated_bytes": 19417267712,
+      "peak_reserved_bytes": 19669188608
+    }
+  },
+  "conditional": [
+    {
+      "reference": "text",
+      "target": "blank",
+      "overall": {
+        "total": 60,
+        "reference_success": {
+          "total": 46,
+          "target_correct": 23,
+          "target_failed": 23,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_failure": {
+          "total": 14,
+          "target_correct": 7,
+          "target_failed": 7,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_invalid": 0,
+        "reference_missing": 0
+      },
+      "by_family": {
+        "lead_change": {
+          "total": 12,
+          "reference_success": {
+            "total": 8,
+            "target_correct": 5,
+            "target_failed": 3,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 4,
+            "target_correct": 1,
+            "target_failed": 3,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "range_containment": {
+          "total": 12,
+          "reference_success": {
+            "total": 11,
+            "target_correct": 5,
+            "target_failed": 6,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 1,
+            "target_correct": 1,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "peak_order": {
+          "total": 12,
+          "reference_success": {
+            "total": 4,
+            "target_correct": 1,
+            "target_failed": 3,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 8,
+            "target_correct": 5,
+            "target_failed": 3,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "decline_breadth": {
+          "total": 12,
+          "reference_success": {
+            "total": 11,
+            "target_correct": 6,
+            "target_failed": 5,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 1,
+            "target_correct": 0,
+            "target_failed": 1,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "sample_overlap": {
+          "total": 12,
+          "reference_success": {
+            "total": 12,
+            "target_correct": 6,
+            "target_failed": 6,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        }
+      }
+    },
+    {
+      "reference": "text",
+      "target": "seed744_256",
+      "overall": {
+        "total": 60,
+        "reference_success": {
+          "total": 46,
+          "target_correct": 41,
+          "target_failed": 5,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_failure": {
+          "total": 14,
+          "target_correct": 5,
+          "target_failed": 9,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_invalid": 0,
+        "reference_missing": 0
+      },
+      "by_family": {
+        "lead_change": {
+          "total": 12,
+          "reference_success": {
+            "total": 8,
+            "target_correct": 7,
+            "target_failed": 1,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 4,
+            "target_correct": 2,
+            "target_failed": 2,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "range_containment": {
+          "total": 12,
+          "reference_success": {
+            "total": 11,
+            "target_correct": 11,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 1,
+            "target_correct": 1,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "peak_order": {
+          "total": 12,
+          "reference_success": {
+            "total": 4,
+            "target_correct": 4,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 8,
+            "target_correct": 2,
+            "target_failed": 6,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "decline_breadth": {
+          "total": 12,
+          "reference_success": {
+            "total": 11,
+            "target_correct": 10,
+            "target_failed": 1,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 1,
+            "target_correct": 0,
+            "target_failed": 1,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "sample_overlap": {
+          "total": 12,
+          "reference_success": {
+            "total": 12,
+            "target_correct": 9,
+            "target_failed": 3,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        }
+      }
+    },
+    {
+      "reference": "text",
+      "target": "unchanged_192",
+      "overall": {
+        "total": 60,
+        "reference_success": {
+          "total": 46,
+          "target_correct": 40,
+          "target_failed": 6,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_failure": {
+          "total": 14,
+          "target_correct": 6,
+          "target_failed": 8,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_invalid": 0,
+        "reference_missing": 0
+      },
+      "by_family": {
+        "lead_change": {
+          "total": 12,
+          "reference_success": {
+            "total": 8,
+            "target_correct": 6,
+            "target_failed": 2,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 4,
+            "target_correct": 1,
+            "target_failed": 3,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "range_containment": {
+          "total": 12,
+          "reference_success": {
+            "total": 11,
+            "target_correct": 11,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 1,
+            "target_correct": 1,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "peak_order": {
+          "total": 12,
+          "reference_success": {
+            "total": 4,
+            "target_correct": 3,
+            "target_failed": 1,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 8,
+            "target_correct": 3,
+            "target_failed": 5,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "decline_breadth": {
+          "total": 12,
+          "reference_success": {
+            "total": 11,
+            "target_correct": 11,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 1,
+            "target_correct": 1,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "sample_overlap": {
+          "total": 12,
+          "reference_success": {
+            "total": 12,
+            "target_correct": 9,
+            "target_failed": 3,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        }
+      }
+    },
+    {
+      "reference": "text",
+      "target": "affine_192",
+      "overall": {
+        "total": 60,
+        "reference_success": {
+          "total": 46,
+          "target_correct": 37,
+          "target_failed": 9,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_failure": {
+          "total": 14,
+          "target_correct": 8,
+          "target_failed": 6,
+          "target_missing": 0,
+          "target_invalid": 0
+        },
+        "reference_invalid": 0,
+        "reference_missing": 0
+      },
+      "by_family": {
+        "lead_change": {
+          "total": 12,
+          "reference_success": {
+            "total": 8,
+            "target_correct": 6,
+            "target_failed": 2,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 4,
+            "target_correct": 2,
+            "target_failed": 2,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "range_containment": {
+          "total": 12,
+          "reference_success": {
+            "total": 11,
+            "target_correct": 11,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 1,
+            "target_correct": 1,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "peak_order": {
+          "total": 12,
+          "reference_success": {
+            "total": 4,
+            "target_correct": 2,
+            "target_failed": 2,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 8,
+            "target_correct": 4,
+            "target_failed": 4,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "decline_breadth": {
+          "total": 12,
+          "reference_success": {
+            "total": 11,
+            "target_correct": 11,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 1,
+            "target_correct": 1,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        },
+        "sample_overlap": {
+          "total": 12,
+          "reference_success": {
+            "total": 12,
+            "target_correct": 7,
+            "target_failed": 5,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_failure": {
+            "total": 0,
+            "target_correct": 0,
+            "target_failed": 0,
+            "target_missing": 0,
+            "target_invalid": 0
+          },
+          "reference_invalid": 0,
+          "reference_missing": 0
+        }
+      }
+    }
+  ],
+  "paired_across_scenes": {
+    "seed744_256": {
+      "text": {
+        "scenes": 10,
+        "mean_difference": -5.551115123125783e-18,
+        "paired_scene_bootstrap_95": [
+          -0.09999999999999999,
+          0.1
+        ],
+        "improved": 3,
+        "tied": 3,
+        "worse": 4
+      },
+      "blank": {
+        "scenes": 10,
+        "mean_difference": -0.26666666666666666,
+        "paired_scene_bootstrap_95": [
+          -0.3833333333333333,
+          -0.15
+        ],
+        "improved": 0,
+        "tied": 2,
+        "worse": 8
+      },
+      "unchanged_192": {
+        "scenes": 10,
+        "mean_difference": 0.0,
+        "paired_scene_bootstrap_95": [
+          -0.09999999999999999,
+          0.1037499999999909
+        ],
+        "improved": 3,
+        "tied": 3,
+        "worse": 4
+      },
+      "affine_192": {
+        "scenes": 10,
+        "mean_difference": -0.016666666666666666,
+        "paired_scene_bootstrap_95": [
+          -0.14999999999999997,
+          0.11666666666666665
+        ],
+        "improved": 3,
+        "tied": 4,
+        "worse": 3
+      }
+    },
+    "unchanged_192": {
+      "text": {
+        "scenes": 10,
+        "mean_difference": 0.0,
+        "paired_scene_bootstrap_95": [
+          -0.11666666666666667,
+          0.14999999999999997
+        ],
+        "improved": 2,
+        "tied": 5,
+        "worse": 3
+      },
+      "blank": {
+        "scenes": 10,
+        "mean_difference": -0.2666666666666667,
+        "paired_scene_bootstrap_95": [
+          -0.41666666666666663,
+          -0.1
+        ],
+        "improved": 1,
+        "tied": 2,
+        "worse": 7
+      },
+      "seed744_256": {
+        "scenes": 10,
+        "mean_difference": 0.0,
+        "paired_scene_bootstrap_95": [
+          -0.10374999999999991,
+          0.09999999999999999
+        ],
+        "improved": 4,
+        "tied": 3,
+        "worse": 3
+      },
+      "affine_192": {
+        "scenes": 10,
+        "mean_difference": -0.016666666666666666,
+        "paired_scene_bootstrap_95": [
+          -0.09999999999999999,
+          0.08333333333333333
+        ],
+        "improved": 1,
+        "tied": 6,
+        "worse": 3
+      }
+    },
+    "text": {
+      "blank": {
+        "scenes": 10,
+        "mean_difference": -0.26666666666666666,
+        "paired_scene_bootstrap_95": [
+          -0.41666666666666663,
+          -0.09999999999999999
+        ],
+        "improved": 2,
+        "tied": 1,
+        "worse": 7
+      },
+      "seed744_256": {
+        "scenes": 10,
+        "mean_difference": 5.551115123125783e-18,
+        "paired_scene_bootstrap_95": [
+          -0.1,
+          0.09999999999999999
+        ],
+        "improved": 4,
+        "tied": 3,
+        "worse": 3
+      },
+      "unchanged_192": {
+        "scenes": 10,
+        "mean_difference": 0.0,
+        "paired_scene_bootstrap_95": [
+          -0.14999999999999997,
+          0.11666666666666667
+        ],
+        "improved": 3,
+        "tied": 5,
+        "worse": 2
+      },
+      "affine_192": {
+        "scenes": 10,
+        "mean_difference": -0.016666666666666663,
+        "paired_scene_bootstrap_95": [
+          -0.21666666666666665,
+          0.15
+        ],
+        "improved": 4,
+        "tied": 3,
+        "worse": 3
+      }
+    }
+  },
+  "uncertainty": "Percentile interval of 8,192 paired scene bootstrap resamples, seed 744; descriptive for these deliberately enrolled cases.",
+  "unchanged_structure": {
+    "continuous_slot_structure": {
+      "scenes": [
+        "fresh-industry-decline_breadth-01",
+        "fresh-industry-decline_breadth-02",
+        "fresh-industry-lead_change-01",
+        "fresh-industry-lead_change-02",
+        "fresh-industry-peak_order-01",
+        "fresh-industry-peak_order-02",
+        "fresh-industry-range_containment-01",
+        "fresh-industry-range_containment-02",
+        "fresh-industry-sample_overlap-01",
+        "fresh-industry-sample_overlap-02"
+      ],
+      "flipped_pairs": 20,
+      "both_correct": {
+        "text": 12,
+        "blank": 0,
+        "seed744_256": 12,
+        "unchanged_192": 11,
+        "affine_192": 12
+      }
+    },
+    "fixed_point_digit_mask": {
+      "scenes": [
+        "fresh-industry-lead_change-01"
+      ],
+      "flipped_pairs": 2,
+      "both_correct": {
+        "text": 1,
+        "blank": 0,
+        "seed744_256": 2,
+        "unchanged_192": 1,
+        "affine_192": 1
+      }
+    }
+  }
+}
