@@ -1,0 +1,69 @@
+{
+  "completed": {
+    "whole-source-fit-matched": {
+      "seconds": 72.08432984352112,
+      "argv": [
+        "-m",
+        "scripts.qwen_perception_brief_fit",
+        "--base9",
+        "base",
+        "--arm",
+        "place",
+        "--adapter",
+        "records/qwen-evidence/perception-744/places/codec.pt",
+        "--objects",
+        "records/qwen-evidence/perception-744/grounded-captions/train-pairs.jsonl",
+        "--captions",
+        "records/qwen-evidence/perception-744/grounded-captions/captions.jsonl",
+        "--source-contrast",
+        "--alignment",
+        "matched",
+        "--epochs",
+        "4",
+        "--seed",
+        "751",
+        "--out",
+        "output/object-alignment/matched/fit"
+      ]
+    },
+    "whole-source-fit-balanced": {
+      "seconds": 72.08583378791809,
+      "argv": [
+        "-m",
+        "scripts.qwen_perception_brief_fit",
+        "--base9",
+        "base",
+        "--arm",
+        "place",
+        "--adapter",
+        "records/qwen-evidence/perception-744/places/codec.pt",
+        "--objects",
+        "records/qwen-evidence/perception-744/grounded-captions/train-pairs.jsonl",
+        "--captions",
+        "records/qwen-evidence/perception-744/grounded-captions/captions.jsonl",
+        "--source-contrast",
+        "--alignment",
+        "decorrelated",
+        "--epochs",
+        "4",
+        "--seed",
+        "751",
+        "--out",
+        "output/object-alignment/balanced/fit"
+      ]
+    }
+  },
+  "started": 1796536018.5886059,
+  "selection_sha256": "2e9bf6a6d4a0184a0eb75ab8a0dccfd73aea36898a5cce3da8efdaabac315f9b",
+  "verified_weights": {
+    "records/qwen-evidence/cell-binding/seed741/literal/adapter.pt": "ad06563cfaacaa230e75d5919a51196642db9528cd853820b6118cf3332adc03",
+    "output/fit/adapter.pt": "24cbb209b25de5d8a5248d7c714d340e8262c9a8201a8b1c38def6f6f1bf24e8",
+    "output/grounded/language.pt": "c088b22fc4e0da3c08270f4ce443cbf6926bae0e19434d82047d37e1497031e4",
+    "records/qwen-evidence/perception-744/places/codec.pt": "6a51c96e9ffe6920869cc6b9d1c20429341ad60e4886f320ff0ccd7c793f3766"
+  },
+  "selection_verified_epoch": 1796536018.6284807,
+  "status": "complete",
+  "phase": "finished",
+  "phase_started": 1796536090.7135618,
+  "ended": 1796536162.7997756
+}

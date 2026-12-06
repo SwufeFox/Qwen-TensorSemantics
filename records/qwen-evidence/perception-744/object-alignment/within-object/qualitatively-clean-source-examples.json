@@ -1,0 +1,18 @@
+{
+  "aggregate_matched": {
+    "id": "two-fields-2026-02-26/changed/open",
+    "response": "From February 26 to March 4, both daily industry portfolios recorded daily returns in percentage points, with every industry having at least one observed return on each trading day. While both datasets cover the same industries and dates, they diverge significantly in their reported returns, as seen in the Food sector where the market-cap weighted portfolio fell by 1.25% on February 26 while the equal-weighted portfolio gained 0.79%.",
+    "native_sha256": "53ff1429c5c3eedbb0d36cab49a79d61d5b73a15c774447998c7d5bca6bf54df",
+    "blind_judgment_id": "p-two-fields-1-02",
+    "blind_evidence": "Both masks are complete across the five dates. Feb 26 Food falls in F and rises in G only in A (−1.25%, +0.79%). B has two gains (+0.56%, +0.01%), although its fields do diverge elsewhere, including 42 opposite-sign pairs.",
+    "same_sides": true
+  },
+  "text": {
+    "id": "treasury-2016-05-16/original/open",
+    "response": "Between May 16 and May 20, 2016, the entire US Treasury yield curve exhibited a consistent upward shift, with every maturity from 1-month to 30-year increasing in yield. The most dramatic relative movement occurred at the short end, where the 1-month yield nearly doubled from 0.21% to 0.26%, while longer-term rates like the 30-year saw a more modest rise from 2.59% to 2.63%. Despite these increases, the curve maintained its characteristic upward slope, with the 30-year yield remaining significantly higher than the 1-month yield throughout the period.",
+    "native_sha256": "ab61ebb61eb9c62b8610c68a75bb1c87090e59cc89816c954806be356c50cb33",
+    "blind_judgment_id": "p-treasury-2-14",
+    "blind_evidence": "All B tenors rise net and its curve slopes upward throughout. Its one-month gain of 0.21→0.26% is about 24%, the largest relative gain but far short of doubling. A’s 30-year also stays above its one-month throughout, but falls 1.75→0.40% while one-month rises 0.25→0.28%, and several tenors decline.",
+    "same_sides": true
+  }
+}

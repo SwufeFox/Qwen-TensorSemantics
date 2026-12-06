@@ -1,0 +1,183 @@
+[
+  {
+    "name": "digit-fit-matched",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_brief_fit",
+      "--base9",
+      "base",
+      "--adapter",
+      "records/qwen-evidence/perception-744/places/codec.pt",
+      "--arm",
+      "place",
+      "--objects",
+      "records/qwen-evidence/perception-744/grounded-captions/train-pairs.jsonl",
+      "--captions",
+      "records/qwen-evidence/perception-744/grounded-captions/captions.jsonl",
+      "--out",
+      "output/grounded-captions/digit/matched/fit",
+      "--epochs",
+      "4",
+      "--seed",
+      "751",
+      "--alignment",
+      "matched"
+    ],
+    "requires": [
+      "output/grounded-captions/digit/matched/fit/language.pt",
+      "output/grounded-captions/digit/matched/fit/summary.json",
+      "output/grounded-captions/digit/matched/fit/checkpoint.pt"
+    ],
+    "telemetry": true,
+    "resume_if": "output/grounded-captions/digit/matched/fit/checkpoint.pt"
+  },
+  {
+    "name": "digit-fit-decorrelated",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_brief_fit",
+      "--base9",
+      "base",
+      "--adapter",
+      "records/qwen-evidence/perception-744/places/codec.pt",
+      "--arm",
+      "place",
+      "--objects",
+      "records/qwen-evidence/perception-744/grounded-captions/train-pairs.jsonl",
+      "--captions",
+      "records/qwen-evidence/perception-744/grounded-captions/captions.jsonl",
+      "--out",
+      "output/grounded-captions/digit/decorrelated/fit",
+      "--epochs",
+      "4",
+      "--seed",
+      "751",
+      "--alignment",
+      "decorrelated"
+    ],
+    "requires": [
+      "output/grounded-captions/digit/decorrelated/fit/language.pt",
+      "output/grounded-captions/digit/decorrelated/fit/summary.json",
+      "output/grounded-captions/digit/decorrelated/fit/checkpoint.pt"
+    ],
+    "telemetry": true,
+    "resume_if": "output/grounded-captions/digit/decorrelated/fit/checkpoint.pt"
+  },
+  {
+    "name": "digit-qualitative-scores",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_recognition",
+      "run",
+      "--base9",
+      "base",
+      "--objects",
+      "records/qwen-evidence/perception-744/grounded-captions/open/test.objects.jsonl",
+      "--sentences",
+      "records/qwen-evidence/perception-744/grounded-captions/qualitative-recognition/statements.jsonl",
+      "--arms",
+      "records/qwen-evidence/perception-744/grounded-captions/digit-grounding/conditions.json",
+      "--out",
+      "output/grounded-captions/digit/recognition",
+      "--sentence-batch",
+      "1"
+    ],
+    "requires": [
+      "output/grounded-captions/digit/recognition/summary.json",
+      "output/grounded-captions/digit/recognition/likelihoods.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "digit-open-matched",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/grounded-captions/short-open",
+      "--split",
+      "test",
+      "--out",
+      "output/grounded-captions/digit/short-open/matched",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/places/codec.pt",
+      "--language",
+      "output/grounded-captions/digit/matched/fit/language.pt",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/grounded-captions/digit/short-open/matched/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "digit-open-decorrelated",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/grounded-captions/short-open",
+      "--split",
+      "test",
+      "--out",
+      "output/grounded-captions/digit/short-open/decorrelated",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/places/codec.pt",
+      "--language",
+      "output/grounded-captions/digit/decorrelated/fit/language.pt",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/grounded-captions/digit/short-open/decorrelated/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "digit-user-conversation",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_chat",
+      "--base9",
+      "base",
+      "--object",
+      "records/qwen-evidence/perception-744/serving/fields.json",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/places/codec.pt",
+      "--language",
+      "output/grounded-captions/digit/matched/fit/language.pt",
+      "--max-new-tokens",
+      "256",
+      "--question",
+      "这份记录反映了哪些值得注意的关系？请用三句话说明。",
+      "--question",
+      "哪一项判断最有证据支持？请指明所依据的字段及时间。"
+    ],
+    "requires": [
+      "output/grounded-captions/digit/chat.jsonl"
+    ],
+    "telemetry": true,
+    "capture": "output/grounded-captions/digit/chat.jsonl"
+  }
+]

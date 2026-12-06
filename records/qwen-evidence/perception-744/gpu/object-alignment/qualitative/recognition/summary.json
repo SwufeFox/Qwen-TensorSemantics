@@ -1,0 +1,89 @@
+{
+  "base": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "objects_sha256": "bb1570800643e201fc50829d88e8214cfc4688d3bec0f1a1972dc71b8a6c9c15",
+  "sentences_sha256": "aba38ae998c543074811fb03286d46fbd77caf51db82ae42da762f87318a3bcd",
+  "configuration_sha256": "b6621d9b1d337fbc1dfd692e134585f059393d41a897f88a002c5a8daa7f9918",
+  "neutral_prompt": "State an observation that is supported by this object.",
+  "scoring": "Mean native conditional log probability including every sentence token and excluding EOS.",
+  "base_config_digests": {
+    "config.json": "d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05",
+    "model.safetensors.index.json": "26d3539b516be613f39563617cb9d33b3f83d401298125be392c80cefb8f7fe5",
+    "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+    "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8"
+  },
+  "sentence_batch": 1,
+  "arms": {
+    "matched": {
+      "rows": 96,
+      "numeric_sha256": "6a51c96e9ffe6920869cc6b9d1c20429341ad60e4886f320ff0ccd7c793f3766",
+      "language_sha256": "0f59d4b4a39c4d59bf987e366aef3e87c61035acb0e351d3bd21f2a672e7a1a5",
+      "seconds": 15.446660188998067,
+      "peak_cuda_allocated_bytes": 20080480256,
+      "equal_embedded_pairs": 0,
+      "batched_single_check": {
+        "scene": "daily-2025-q2",
+        "world": "original",
+        "contrast": "daily-1-c1",
+        "option": 0,
+        "independent_single_logps": [
+          -0.787417471408844,
+          -1.54325270652771,
+          -0.001292227883823216,
+          -0.6339860558509827,
+          -0.010231662541627884,
+          -0.02096048928797245,
+          -6.670294284820557,
+          -7.946354866027832,
+          -0.05355687439441681,
+          -2.459123134613037,
+          -0.12313047796487808,
+          -4.200740814208984,
+          -5.287264347076416,
+          -1.9500410556793213,
+          -0.9792845249176025
+        ],
+        "max_token_difference": 0.0,
+        "mean_logp_difference": 0.0,
+        "native_masked_lm_loss": 2.17779541015625,
+        "single_vs_native_ce": -1.0609316536402957e-08
+      }
+    },
+    "balanced": {
+      "rows": 96,
+      "numeric_sha256": "6a51c96e9ffe6920869cc6b9d1c20429341ad60e4886f320ff0ccd7c793f3766",
+      "language_sha256": "eeab9beb067e6a9a5a0ae3b1fca23e976758786428aa43ac91d240eaf8eea218",
+      "seconds": 13.312084609999147,
+      "peak_cuda_allocated_bytes": 20080480256,
+      "equal_embedded_pairs": 0,
+      "batched_single_check": {
+        "scene": "daily-2025-q2",
+        "world": "original",
+        "contrast": "daily-1-c1",
+        "option": 0,
+        "independent_single_logps": [
+          -0.7890616059303284,
+          -1.4635443687438965,
+          -0.0012380562257021666,
+          -0.6340559720993042,
+          -0.0106009216979146,
+          -0.0207265205681324,
+          -6.638452529907227,
+          -7.9220356941223145,
+          -0.05322914198040962,
+          -2.507577419281006,
+          -0.13878880441188812,
+          -4.19104528427124,
+          -5.30866813659668,
+          -1.9502694606781006,
+          -0.9647771120071411
+        ],
+        "max_token_difference": 0.0,
+        "mean_logp_difference": 0.0,
+        "native_masked_lm_loss": 2.172938108444214,
+        "single_vs_native_ce": -3.9876128177240844e-08
+      }
+    }
+  },
+  "likelihoods_sha256": "2409332916969653379b878b6f53d660d2fc6596b88147fd5f526b67acc70ffb"
+}

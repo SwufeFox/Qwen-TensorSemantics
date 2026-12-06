@@ -148,3 +148,42 @@ def test_spelling_only_fit_replays_and_generalizes_from_integers_to_unseen_decim
     assert (digit_weights.max(dim=-1).values > 0.8).all()
     replay, _ = render(obj, 'place', basis, load_places(out / 'codec.pt', 'cpu'))
     torch.testing.assert_close(replay, learned, rtol=0, atol=0)
+
+
+def test_symmetric_digit_fit_preserves_unseen_coefficients_near_phase_edges(tmp_path):
+    train = tmp_path / 'train.jsonl'
+    train.write_text(json.dumps({'obj': panel('matrix', [list(range(50))])}) + '\n', encoding='utf-8')
+    out = tmp_path / 'symmetric'
+    summary = fit_places(train, out, symmetric_digits=True)
+    assert summary['fitted_shared_scale'] > 0
+    held = panel('matrix', [[9000, -299999, 8000000, 0, None]])
+    basis = native_basis()
+    learned, _ = render(held, 'place', basis, load_places(out / 'codec.pt', 'cpu'))
+    exact, _ = render(held, 'coefficients', basis)
+    assert rows(decoded(learned)) == rows(decoded(exact)) == [['row0', '9000', '-299999', '8000000', '0', 'null']]
+
+
+def test_native_notation_learns_all_digits_and_preserves_exact_text_structure(tmp_path):
+    from scripts.qwen_perception_interface import render_object
+
+    train = tmp_path / 'train.jsonl'
+    train.write_text(json.dumps({'obj': panel('matrix', [list(range(50))])}) + '\n', encoding='utf-8')
+    for mode in ('shared', 'native'):
+        fit_places(train, tmp_path / mode, symmetric_digits=True, native_notation=mode == 'native')
+    shared, native = [load_places(tmp_path / mode / 'codec.pt', 'cpu') for mode in ('shared', 'native')]
+    torch.testing.assert_close(native.linear.weight, shared.linear.weight, atol=0, rtol=0)
+    obj = panel('set', [[[-0.037, 0, 1e-7, 1.2e20, 0.0006, 10.0, None, 0], [], [None]]])
+    basis = native_basis()
+    ordinary = render_object(obj, Bytes(), 'text', adapter=None, embedding=basis, before='Input.\n')
+    learned, pieces = render(obj, 'place', basis, native)
+    assert learned.shape == ordinary.shape and decoded(learned) == decoded(ordinary)
+    assert rows(decoded(learned)) == [['row0', '[-0.037, 0, 0, 1e-07, 0.0006, 10, 1.2e+20, null]', '[]', '[null]']]
+    assert not torch.equal(learned, ordinary)
+    assert [piece for piece in pieces if piece.isdigit()] == list('0123456789')
+    masked, _ = render(obj, 'place_blank', basis, native)
+    expected = ordinary.clone()
+    start = decoded(ordinary).index('[-0.037')
+    for i, ch in enumerate(decoded(ordinary)[start:], start):
+        if ch.isdigit():
+            expected[i] = basis.weight[ord('0'):ord('9') + 1].mean(dim=0)
+    torch.testing.assert_close(masked, expected, rtol=0, atol=0)

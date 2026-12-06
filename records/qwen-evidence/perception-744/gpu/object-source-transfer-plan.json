@@ -1,0 +1,143 @@
+{
+  "completed": {
+    "whole-source-contextual-views": {
+      "seconds": 109.08069849014282,
+      "argv": [
+        "-m",
+        "scripts.qwen_perception_view_state",
+        "run",
+        "--base9",
+        "base",
+        "--objects",
+        "records/qwen-evidence/perception-744/object-alignment/views/views.objects.jsonl",
+        "--arms",
+        "records/qwen-evidence/perception-744/object-alignment/conditions.json",
+        "--out",
+        "output/object-alignment/states"
+      ]
+    },
+    "whole-source-free-reference": {
+      "seconds": 201.07101607322693,
+      "argv": [
+        "-m",
+        "scripts.qwen_perception_eval",
+        "--base9",
+        "base",
+        "--data",
+        "records/qwen-evidence/perception-744/object-alignment/views/open",
+        "--split",
+        "test",
+        "--out",
+        "output/object-alignment/open/reference",
+        "--arms",
+        "text,blank,place",
+        "--codec",
+        "records/qwen-evidence/perception-744/places/codec.pt",
+        "--answer-style",
+        "evidence",
+        "--open-tokens",
+        "384",
+        "--batch-objects",
+        "--batch-size",
+        "12"
+      ]
+    },
+    "whole-source-free-ce-only": {
+      "seconds": 82.05157327651978,
+      "argv": [
+        "-m",
+        "scripts.qwen_perception_eval",
+        "--base9",
+        "base",
+        "--data",
+        "records/qwen-evidence/perception-744/object-alignment/views/open",
+        "--split",
+        "test",
+        "--out",
+        "output/object-alignment/open/ce_only",
+        "--arm",
+        "place",
+        "--codec",
+        "records/qwen-evidence/perception-744/places/codec.pt",
+        "--answer-style",
+        "evidence",
+        "--open-tokens",
+        "384",
+        "--batch-objects",
+        "--batch-size",
+        "12",
+        "--language",
+        "output/grounded-captions/digit/matched/fit/language.pt"
+      ]
+    },
+    "whole-source-free-matched": {
+      "seconds": 85.07333874702454,
+      "argv": [
+        "-m",
+        "scripts.qwen_perception_eval",
+        "--base9",
+        "base",
+        "--data",
+        "records/qwen-evidence/perception-744/object-alignment/views/open",
+        "--split",
+        "test",
+        "--out",
+        "output/object-alignment/open/matched",
+        "--arm",
+        "place",
+        "--codec",
+        "records/qwen-evidence/perception-744/places/codec.pt",
+        "--answer-style",
+        "evidence",
+        "--open-tokens",
+        "384",
+        "--batch-objects",
+        "--batch-size",
+        "12",
+        "--language",
+        "output/object-alignment/matched/fit/language.pt"
+      ]
+    },
+    "whole-source-free-balanced": {
+      "seconds": 88.05282592773438,
+      "argv": [
+        "-m",
+        "scripts.qwen_perception_eval",
+        "--base9",
+        "base",
+        "--data",
+        "records/qwen-evidence/perception-744/object-alignment/views/open",
+        "--split",
+        "test",
+        "--out",
+        "output/object-alignment/open/balanced",
+        "--arm",
+        "place",
+        "--codec",
+        "records/qwen-evidence/perception-744/places/codec.pt",
+        "--answer-style",
+        "evidence",
+        "--open-tokens",
+        "384",
+        "--batch-objects",
+        "--batch-size",
+        "12",
+        "--language",
+        "output/object-alignment/balanced/fit/language.pt"
+      ]
+    }
+  },
+  "started": 1796536477.931328,
+  "selection_sha256": "2e9bf6a6d4a0184a0eb75ab8a0dccfd73aea36898a5cce3da8efdaabac315f9b",
+  "verified_weights": {
+    "records/qwen-evidence/cell-binding/seed741/literal/adapter.pt": "ad06563cfaacaa230e75d5919a51196642db9528cd853820b6118cf3332adc03",
+    "output/fit/adapter.pt": "24cbb209b25de5d8a5248d7c714d340e8262c9a8201a8b1c38def6f6f1bf24e8",
+    "output/grounded/language.pt": "c088b22fc4e0da3c08270f4ce443cbf6926bae0e19434d82047d37e1497031e4",
+    "records/qwen-evidence/perception-744/places/codec.pt": "6a51c96e9ffe6920869cc6b9d1c20429341ad60e4886f320ff0ccd7c793f3766"
+  },
+  "selection_verified_epoch": 1796536477.9709382,
+  "status": "complete",
+  "phase": "finished",
+  "phase_started": 1796536955.2494764,
+  "ended": 1796537043.302719
+}

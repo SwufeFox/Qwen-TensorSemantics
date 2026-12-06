@@ -1,0 +1,104 @@
+[
+  {
+    "name": "notation-mask-scientific",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_recognition",
+      "run",
+      "--base9",
+      "base",
+      "--objects",
+      "records/qwen-evidence/perception-744/compact-published/scientific/panel/test.objects.jsonl",
+      "--sentences",
+      "records/qwen-evidence/perception-744/compact-published/scientific/sentences.jsonl",
+      "--arms",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/mask-control/conditions.json",
+      "--sentence-batch",
+      "1",
+      "--out",
+      "output/object-alignment/native-thinking/decimal-notation/mask-control/scientific"
+    ],
+    "requires": [
+      "output/object-alignment/native-thinking/decimal-notation/mask-control/scientific/summary.json",
+      "output/object-alignment/native-thinking/decimal-notation/mask-control/scientific/likelihoods.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "notation-mask-finance",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_recognition",
+      "run",
+      "--base9",
+      "base",
+      "--objects",
+      "records/qwen-evidence/perception-744/grounded-captions/open/test.objects.jsonl",
+      "--sentences",
+      "records/qwen-evidence/perception-744/grounded-captions/qualitative-recognition/statements.jsonl",
+      "--arms",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/mask-control/conditions.json",
+      "--sentence-batch",
+      "1",
+      "--out",
+      "output/object-alignment/native-thinking/decimal-notation/mask-control/finance"
+    ],
+    "requires": [
+      "output/object-alignment/native-thinking/decimal-notation/mask-control/finance/summary.json",
+      "output/object-alignment/native-thinking/decimal-notation/mask-control/finance/likelihoods.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "notation-mask-chat-visible",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_chat",
+      "--base9",
+      "base",
+      "--object",
+      "records/qwen-evidence/perception-744/serving/fields.json",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--max-new-tokens",
+      "384",
+      "--question",
+      "这份记录反映了哪些值得注意的关系？请用三句话说明。",
+      "--question",
+      "哪一项判断最有证据支持？请指明所依据的字段及时间。"
+    ],
+    "capture": "output/object-alignment/native-thinking/decimal-notation/mask-control/visible.jsonl",
+    "requires": [
+      "output/object-alignment/native-thinking/decimal-notation/mask-control/visible.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "notation-mask-chat-withheld",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_chat",
+      "--base9",
+      "base",
+      "--object",
+      "records/qwen-evidence/perception-744/serving/fields.json",
+      "--arm",
+      "place_blank",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--max-new-tokens",
+      "384",
+      "--question",
+      "这份记录反映了哪些值得注意的关系？请用三句话说明。",
+      "--question",
+      "哪一项判断最有证据支持？请指明所依据的字段及时间。"
+    ],
+    "capture": "output/object-alignment/native-thinking/decimal-notation/mask-control/withheld.jsonl",
+    "requires": [
+      "output/object-alignment/native-thinking/decimal-notation/mask-control/withheld.jsonl"
+    ],
+    "telemetry": true
+  }
+]

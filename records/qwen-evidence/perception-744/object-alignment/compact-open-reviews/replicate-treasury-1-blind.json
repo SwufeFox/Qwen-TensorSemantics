@@ -1,0 +1,238 @@
+{
+  "objects": {
+    "left table": {
+      "kind": "matrix",
+      "dates": [
+        "2016-09-12",
+        "2016-09-13",
+        "2016-09-14",
+        "2016-09-15",
+        "2016-09-16"
+      ],
+      "assets": [
+        "1-month",
+        "3-month",
+        "6-month",
+        "1-year",
+        "2-year",
+        "3-year",
+        "5-year",
+        "7-year",
+        "10-year",
+        "20-year",
+        "30-year"
+      ],
+      "values": [
+        [
+          0.24,
+          0.37,
+          0.53,
+          0.57,
+          0.79,
+          0.92,
+          1.21,
+          1.5,
+          1.68,
+          2.05,
+          2.4
+        ],
+        [
+          0.25,
+          0.36,
+          0.54,
+          0.63,
+          0.8,
+          0.95,
+          1.26,
+          1.56,
+          1.73,
+          2.12,
+          2.47
+        ],
+        [
+          0.24,
+          0.33,
+          0.52,
+          0.62,
+          0.77,
+          0.9,
+          1.21,
+          1.52,
+          1.7,
+          2.1,
+          2.44
+        ],
+        [
+          0.2,
+          0.29,
+          0.49,
+          0.6,
+          0.74,
+          0.87,
+          1.2,
+          1.51,
+          1.71,
+          2.13,
+          2.48
+        ],
+        [
+          0.2,
+          0.3,
+          0.5,
+          0.61,
+          0.77,
+          0.91,
+          1.21,
+          1.51,
+          1.7,
+          2.1,
+          2.44
+        ]
+      ],
+      "unit": "percent per year",
+      "field": "US Treasury constant-maturity annualized yield, quoted on an investment basis"
+    },
+    "right table": {
+      "kind": "matrix",
+      "dates": [
+        "2016-09-12",
+        "2016-09-13",
+        "2016-09-14",
+        "2016-09-15",
+        "2016-09-16"
+      ],
+      "assets": [
+        "1-month",
+        "3-month",
+        "6-month",
+        "1-year",
+        "2-year",
+        "3-year",
+        "5-year",
+        "7-year",
+        "10-year",
+        "20-year",
+        "30-year"
+      ],
+      "values": [
+        [
+          0.8,
+          2.47,
+          0.77,
+          0.24,
+          0.24,
+          1.51,
+          1.21,
+          0.49,
+          1.71,
+          1.56,
+          2.05
+        ],
+        [
+          1.2,
+          0.36,
+          0.79,
+          0.37,
+          0.25,
+          1.21,
+          0.91,
+          0.33,
+          2.13,
+          2.12,
+          2.44
+        ],
+        [
+          1.5,
+          0.62,
+          0.63,
+          0.74,
+          1.26,
+          1.68,
+          1.51,
+          0.5,
+          0.53,
+          2.4,
+          0.77
+        ],
+        [
+          0.6,
+          0.9,
+          2.48,
+          2.1,
+          1.7,
+          0.2,
+          0.3,
+          2.44,
+          0.52,
+          0.57,
+          1.73
+        ],
+        [
+          1.7,
+          0.87,
+          1.52,
+          0.2,
+          2.1,
+          0.29,
+          0.54,
+          1.21,
+          0.61,
+          0.92,
+          0.95
+        ]
+      ],
+      "unit": "percent per year",
+      "field": "US Treasury constant-maturity annualized yield, quoted on an investment basis"
+    }
+  },
+  "answers": [
+    {
+      "id": "r-treasury-1-01",
+      "A": "left table",
+      "B": "right table",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "These measurements represent daily US Treasury yields across various maturities, where each integer must be divided by 100 to obtain the actual percentage rate. The data reveals a highly volatile and inverted yield curve on September 12, 2016, where short-term rates like the 1-month (0.80%) and 3-month (0.247%) yields were significantly lower than long-term rates such as the 30-year (2.05%). However, the market structure shifted dramatically by September 14, showing a steep curve where the 1-year yield (0.74%) surpassed the 3-month yield (0.63%), while the 10-year yield dropped sharply to 0.53% from 1.71% just two days prior. This rapid fluctuation suggests extreme market uncertainty or data irregularities during this specific week in September 2016, as evidenced by the erratic swings in both short and long-term columns between consecutive days.",
+      "stop": "eos"
+    },
+    {
+      "id": "r-treasury-1-02",
+      "A": "left table",
+      "B": "right table",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "Between September 12 and 16, 2016, the 1-month Treasury yield exhibited extreme volatility, swinging from a low of 0.06% on the 15th to a high of 1.73% on the 16th, while the 3-month yield remained relatively stable between 0.63% and 0.98%. In contrast, the longer-term maturities, particularly the 10-year and 30-year bonds, showed a consistent downward trend over this period, with the 30-year yield dropping from 2.14% to 0.94%. This data reveals a significant inversion in the short-term market dynamics compared to the steady decline observed across the medium-to-long end of the yield curve during these five days.",
+      "stop": "eos"
+    },
+    {
+      "id": "r-treasury-1-03",
+      "A": "right table",
+      "B": "left table",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "These measurements represent the US Treasury constant-maturity annualized yields for various maturities, where each integer must be divided by 100 to obtain the actual percentage rate. A consistent upward slope is evident across all dates, indicating a normal yield curve where longer-term bonds like the 30-year (ranging from 240 to 248 basis points) command significantly higher yields than short-term instruments like the 1-month (ranging from 20 to 25 basis points). Over the five-day period from September 12 to 16, 2016, yields generally increased slightly for most maturities, with the 1-year yield rising notably from 57 to 63 basis points, suggesting a tightening of short-to-medium term interest rates during this window.",
+      "stop": "eos"
+    },
+    {
+      "id": "r-treasury-1-04",
+      "A": "right table",
+      "B": "left table",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "From September 12 to 16, 2016, the US Treasury yield curve exhibited a distinct inversion, where short-term rates rose while long-term rates fell. Specifically, the 1-month yield increased significantly from -0.06% to 0.02%, whereas the 10-year yield remained relatively stable around 1.45% to 1.47%. This divergence is most evident in the narrowing gap between the 1-month and 10-year rates, which shrank from approximately 0.51 percentage points on the 12th to just 0.45 percentage points by the 16th, indicating a compression of the yield curve during this period.<|im_end|>\n",
+      "stop": "eos"
+    },
+    {
+      "id": "r-treasury-1-05",
+      "A": "left table",
+      "B": "right table",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "Between September 12 and September 16, 2016, the US Treasury yield curve remained relatively stable with a consistent upward slope, indicating higher yields for longer-term maturities. The short end of the curve, represented by the 1-month and 3-month rates, hovered tightly between 0.22% and 0.36%, while the long end saw the 30-year yield fluctuate narrowly around 2.44% to 2.47%. Notably, the 10-year yield stayed anchored near 1.73% to 1.74%, serving as a steady benchmark amidst minor daily variations across all maturities.",
+      "stop": "eos"
+    },
+    {
+      "id": "r-treasury-1-06",
+      "A": "left table",
+      "B": "right table",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "These measurements track the daily US Treasury constant-maturity yields across a spectrum of maturities, ranging from 1-month to 30-year bonds, all expressed as annualized percentages. A notable exception to the typical inverse relationship between yield and maturity is observed on September 14, 2016, where the 1-month yield (0.52%) significantly exceeded the 3-month yield (-0.23%), creating a steeply inverted short-term curve. Furthermore, the data reveals a sharp divergence in long-term rates, with the 30-year yield rising to 2.14% on September 16 while the 1-month yield dropped to 0.72%, highlighting a widening spread between short and long-term borrowing costs during this period.<|im_end|>\n",
+      "stop": "eos"
+    }
+  ]
+}

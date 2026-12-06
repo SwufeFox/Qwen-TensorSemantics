@@ -1,0 +1,18 @@
+{
+  "registered_utc": "2026-12-06T03:11:15.780064+00:00",
+  "question": "Does bringing the two weighting schemes of each industry next to each other change the same frozen Qwen’s use of field definitions and measurements, holding exact values, wording, field units and input-position counts fixed?",
+  "origin": "Diagnostic motivated by unmodified field-major results on the first four quarters. Use separate dates for this prospective comparison, without any model fitting or selection.",
+  "models": {
+    "trained": "24cbb209b25de5d8a5248d7c714d340e8262c9a8201a8b1c38def6f6f1bf24e8",
+    "text": "native original-unit text of the same frozen 9B",
+    "blank": "same composite headers and query with all measurements withheld"
+  },
+  "layouts": "Both show ordered dates and 60 uniquely named (industry, field) columns containing all 300 observed returns in each raw object. Block by field or interleave by industry. The two forms use the same complete-object numeric encoder. CPU slot comparison records any floating reduction order variation. Scope is homogeneous scalar return fields sharing one unit.",
+  "inputs": {
+    "blocked": "f04f9c82205fd53a3e0ac82ecec4e1dd5f42ee5edf1b2a8d5913ca15cbee011b",
+    "adjacent": "83ba7d6c86fd828efb2146547bb90e6ff3853633117094e584a1d5ec31c69181"
+  },
+  "input_audit": "a7df3c455289b696c413e35beff80ebec5a302073407e1923dabed070e74c093",
+  "sampling": "Sessions 31–35 of each 2025 quarter, without rejection of ties or model errors. Original data, exchanged numerical payloads and exchanged definitions. Both previously defined field-dependent questions. One same-question case per world per purpose, no duplicate opposite rewordings.",
+  "analysis": "Keep every case. Compare both-correct on interventions that truly flip, all three worlds correct, same-question agreement across order, and actual positions/timing. Report text and blank comparators in both layouts. This targeted diagnostic complements, and does not select models on, unrestricted source identification."
+}

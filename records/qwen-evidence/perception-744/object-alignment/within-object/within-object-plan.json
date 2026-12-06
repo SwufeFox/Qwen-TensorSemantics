@@ -1,0 +1,301 @@
+[
+  {
+    "name": "within-object-fit-matched",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_brief_fit",
+      "--base9",
+      "base",
+      "--arm",
+      "place",
+      "--adapter",
+      "records/qwen-evidence/perception-744/places/codec.pt",
+      "--objects",
+      "records/qwen-evidence/perception-744/object-alignment/qualitative/train-pairs.jsonl",
+      "--captions",
+      "records/qwen-evidence/perception-744/object-alignment/qualitative/captions.jsonl",
+      "--within-object",
+      "--alignment",
+      "matched",
+      "--epochs",
+      "4",
+      "--seed",
+      "751",
+      "--out",
+      "output/object-alignment/within-object/matched/fit"
+    ],
+    "requires": [
+      "output/object-alignment/within-object/matched/fit/language.pt",
+      "output/object-alignment/within-object/matched/fit/summary.json"
+    ],
+    "resume_if": "output/object-alignment/within-object/matched/fit/checkpoint.pt",
+    "telemetry": true
+  },
+  {
+    "name": "within-object-fit-balanced",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_brief_fit",
+      "--base9",
+      "base",
+      "--arm",
+      "place",
+      "--adapter",
+      "records/qwen-evidence/perception-744/places/codec.pt",
+      "--objects",
+      "records/qwen-evidence/perception-744/object-alignment/qualitative/train-pairs.jsonl",
+      "--captions",
+      "records/qwen-evidence/perception-744/object-alignment/qualitative/captions.jsonl",
+      "--within-object",
+      "--alignment",
+      "decorrelated",
+      "--epochs",
+      "4",
+      "--seed",
+      "751",
+      "--out",
+      "output/object-alignment/within-object/balanced/fit"
+    ],
+    "requires": [
+      "output/object-alignment/within-object/balanced/fit/language.pt",
+      "output/object-alignment/within-object/balanced/fit/summary.json"
+    ],
+    "resume_if": "output/object-alignment/within-object/balanced/fit/checkpoint.pt",
+    "telemetry": true
+  },
+  {
+    "name": "within-object-after-source-assignments",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_recognition",
+      "run",
+      "--base9",
+      "base",
+      "--objects",
+      "records/qwen-evidence/perception-744/object-alignment/qualitative/training-views.jsonl",
+      "--sentences",
+      "records/qwen-evidence/perception-744/object-alignment/qualitative/training-descriptions.jsonl",
+      "--arms",
+      "records/qwen-evidence/perception-744/object-alignment/within-object/conditions.json",
+      "--out",
+      "output/object-alignment/within-object/after",
+      "--sentence-batch",
+      "1"
+    ],
+    "requires": [
+      "output/object-alignment/within-object/after/summary.json",
+      "output/object-alignment/within-object/after/likelihoods.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "within-object-source-human",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_recognition",
+      "run",
+      "--base9",
+      "base",
+      "--objects",
+      "records/qwen-evidence/perception-744/field-frame/public/panel/test.objects.jsonl",
+      "--sentences",
+      "records/qwen-evidence/perception-744/field-frame/public/sentences.jsonl",
+      "--arms",
+      "records/qwen-evidence/perception-744/object-alignment/within-object/conditions.json",
+      "--out",
+      "output/object-alignment/within-object/human",
+      "--sentence-batch",
+      "1"
+    ],
+    "requires": [
+      "output/object-alignment/within-object/human/summary.json",
+      "output/object-alignment/within-object/human/likelihoods.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "within-object-source-finance",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_recognition",
+      "run",
+      "--base9",
+      "base",
+      "--objects",
+      "records/qwen-evidence/perception-744/grounded-captions/open/test.objects.jsonl",
+      "--sentences",
+      "records/qwen-evidence/perception-744/grounded-captions/qualitative-recognition/statements.jsonl",
+      "--arms",
+      "records/qwen-evidence/perception-744/object-alignment/within-object/conditions.json",
+      "--out",
+      "output/object-alignment/within-object/recognition",
+      "--sentence-batch",
+      "1"
+    ],
+    "requires": [
+      "output/object-alignment/within-object/recognition/summary.json",
+      "output/object-alignment/within-object/recognition/likelihoods.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "within-object-open-reference",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/object-alignment/within-object/views/open",
+      "--split",
+      "test",
+      "--out",
+      "output/object-alignment/within-object/open/reference",
+      "--arms",
+      "text,blank,place",
+      "--codec",
+      "records/qwen-evidence/perception-744/places/codec.pt",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/object-alignment/within-object/open/reference/text/summary.json",
+      "output/object-alignment/within-object/open/reference/blank/summary.json",
+      "output/object-alignment/within-object/open/reference/place/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "within-object-open-aggregate-matched",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/object-alignment/within-object/views/open",
+      "--split",
+      "test",
+      "--out",
+      "output/object-alignment/within-object/open/aggregate_matched",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/places/codec.pt",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12",
+      "--language",
+      "output/object-alignment/qualitative/matched/fit/language.pt"
+    ],
+    "requires": [
+      "output/object-alignment/within-object/open/aggregate_matched/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "within-object-open-aggregate-balanced",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/object-alignment/within-object/views/open",
+      "--split",
+      "test",
+      "--out",
+      "output/object-alignment/within-object/open/aggregate_balanced",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/places/codec.pt",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12",
+      "--language",
+      "output/object-alignment/qualitative/balanced/fit/language.pt"
+    ],
+    "requires": [
+      "output/object-alignment/within-object/open/aggregate_balanced/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "within-object-open-within-matched",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/object-alignment/within-object/views/open",
+      "--split",
+      "test",
+      "--out",
+      "output/object-alignment/within-object/open/within_matched",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/places/codec.pt",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12",
+      "--language",
+      "output/object-alignment/within-object/matched/fit/language.pt"
+    ],
+    "requires": [
+      "output/object-alignment/within-object/open/within_matched/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "within-object-open-within-balanced",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/object-alignment/within-object/views/open",
+      "--split",
+      "test",
+      "--out",
+      "output/object-alignment/within-object/open/within_balanced",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/places/codec.pt",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12",
+      "--language",
+      "output/object-alignment/within-object/balanced/fit/language.pt"
+    ],
+    "requires": [
+      "output/object-alignment/within-object/open/within_balanced/summary.json"
+    ],
+    "telemetry": true
+  }
+]

@@ -1,0 +1,292 @@
+{
+  "absolute": {
+    "metrics": {
+      "text": {
+        "boolean": 24,
+        "correct": 24,
+        "invalid": 0,
+        "truncated": 0,
+        "all_original_changed_flip_pairs": 8,
+        "correct_both_on_flips": 8,
+        "framed_scaffold_identical_flip_pairs": 0,
+        "correct_both_with_same_framed_scaffold": 0
+      },
+      "place": {
+        "boolean": 24,
+        "correct": 24,
+        "invalid": 0,
+        "truncated": 17,
+        "all_original_changed_flip_pairs": 8,
+        "correct_both_on_flips": 8,
+        "framed_scaffold_identical_flip_pairs": 0,
+        "correct_both_with_same_framed_scaffold": 0
+      },
+      "parent": {
+        "boolean": 24,
+        "correct": 24,
+        "invalid": 0,
+        "truncated": 6,
+        "all_original_changed_flip_pairs": 8,
+        "correct_both_on_flips": 8,
+        "framed_scaffold_identical_flip_pairs": 0,
+        "correct_both_with_same_framed_scaffold": 0
+      },
+      "raw_continue": {
+        "boolean": 24,
+        "correct": 24,
+        "invalid": 0,
+        "truncated": 1,
+        "all_original_changed_flip_pairs": 8,
+        "correct_both_on_flips": 8,
+        "framed_scaffold_identical_flip_pairs": 0,
+        "correct_both_with_same_framed_scaffold": 0
+      },
+      "frame_zero": {
+        "boolean": 24,
+        "correct": 18,
+        "invalid": 1,
+        "truncated": 24,
+        "all_original_changed_flip_pairs": 8,
+        "correct_both_on_flips": 4,
+        "framed_scaffold_identical_flip_pairs": 0,
+        "correct_both_with_same_framed_scaffold": 0
+      },
+      "framed": {
+        "boolean": 24,
+        "correct": 18,
+        "invalid": 0,
+        "truncated": 17,
+        "all_original_changed_flip_pairs": 8,
+        "correct_both_on_flips": 5,
+        "framed_scaffold_identical_flip_pairs": 0,
+        "correct_both_with_same_framed_scaffold": 0
+      }
+    },
+    "verified_generations": {
+      "text": {
+        "arm": "text",
+        "numeric_sha256": null,
+        "raw_sha256": "c7bb023689ccfeae34ed400f23d07c9ecbe341b01cbb464304151c2676b33b68",
+        "rows": 24,
+        "positions": {
+          "total": 6444,
+          "mean": 268.5,
+          "median": 267.0
+        },
+        "seconds": 18.89720515299996,
+        "peak_cuda_allocated_bytes": 19179193344
+      },
+      "place": {
+        "arm": "place",
+        "numeric_sha256": "6a51c96e9ffe6920869cc6b9d1c20429341ad60e4886f320ff0ccd7c793f3766",
+        "raw_sha256": "2525e80d15bb057947c5f9214a4238c4f87f1f893137af4bcf3d0fec46ff8ac1",
+        "rows": 24,
+        "positions": {
+          "total": 6732,
+          "mean": 280.5,
+          "median": 279.0
+        },
+        "seconds": 28.360662671000682,
+        "peak_cuda_allocated_bytes": 19196194304
+      },
+      "parent": {
+        "arm": "soft",
+        "numeric_sha256": "24cbb209b25de5d8a5248d7c714d340e8262c9a8201a8b1c38def6f6f1bf24e8",
+        "raw_sha256": "55880f71d0386ec93f0ce05333eea41a1f152dcd856669ac90eb8ea7a6aab1e5",
+        "rows": 24,
+        "positions": {
+          "total": 5862,
+          "mean": 244.25,
+          "median": 245.0
+        },
+        "seconds": 26.941583480998816,
+        "peak_cuda_allocated_bytes": 19118167552
+      },
+      "raw_continue": {
+        "arm": "soft",
+        "numeric_sha256": "2df6e4b0244008915a18e52ac8cf69476cf7720a0a6d9d31138df8fec6de5836",
+        "raw_sha256": "3a4caf4d7c2c5d703012794050523aca3c3a02cb3bfa2ff8cda9736de19c1d58",
+        "rows": 24,
+        "positions": {
+          "total": 5862,
+          "mean": 244.25,
+          "median": 245.0
+        },
+        "seconds": 26.878721922003024,
+        "peak_cuda_allocated_bytes": 19118167552
+      },
+      "frame_zero": {
+        "arm": "soft",
+        "numeric_sha256": "2fe598f7c80878ce05179eb319dd1e2b7f4ecb086ef3d38af23d61a2aee2fc48",
+        "raw_sha256": "a9bc68388e102653b8389c17cd60b9b5b8e2787e7a320e097d8a13b0a70b7273",
+        "rows": 24,
+        "positions": {
+          "total": 6966,
+          "mean": 290.25,
+          "median": 290.0
+        },
+        "seconds": 31.202719195996906,
+        "peak_cuda_allocated_bytes": 19224264192
+      },
+      "framed": {
+        "arm": "soft",
+        "numeric_sha256": "ae19ee6bbf13d3306db57b1c72ac7bccea04634b2e97ecc401b83cdff001e730",
+        "raw_sha256": "cdde2f5002b9a1fc454393c753c948acd2a53573da825f2c5d0aa50adabcb7c5",
+        "rows": 24,
+        "positions": {
+          "total": 6966,
+          "mean": 290.25,
+          "median": 290.0
+        },
+        "seconds": 29.35025742700236,
+        "peak_cuda_allocated_bytes": 19224264192
+      }
+    },
+    "notes": "Scaffold-matched flips additionally require identical field headers, masks and coordinates and no change in any visible raw correction literal. Absolute units intentionally change the headers on the scale diagnostic."
+  },
+  "treasury": {
+    "metrics": {
+      "text": {
+        "boolean": 72,
+        "correct": 72,
+        "invalid": 0,
+        "truncated": 24,
+        "all_original_changed_flip_pairs": 24,
+        "correct_both_on_flips": 24,
+        "framed_scaffold_identical_flip_pairs": 16,
+        "correct_both_with_same_framed_scaffold": 16
+      },
+      "place": {
+        "boolean": 72,
+        "correct": 68,
+        "invalid": 0,
+        "truncated": 31,
+        "all_original_changed_flip_pairs": 24,
+        "correct_both_on_flips": 22,
+        "framed_scaffold_identical_flip_pairs": 16,
+        "correct_both_with_same_framed_scaffold": 14
+      },
+      "parent": {
+        "boolean": 72,
+        "correct": 58,
+        "invalid": 0,
+        "truncated": 24,
+        "all_original_changed_flip_pairs": 24,
+        "correct_both_on_flips": 14,
+        "framed_scaffold_identical_flip_pairs": 16,
+        "correct_both_with_same_framed_scaffold": 6
+      },
+      "raw_continue": {
+        "boolean": 72,
+        "correct": 52,
+        "invalid": 0,
+        "truncated": 24,
+        "all_original_changed_flip_pairs": 24,
+        "correct_both_on_flips": 11,
+        "framed_scaffold_identical_flip_pairs": 16,
+        "correct_both_with_same_framed_scaffold": 3
+      },
+      "frame_zero": {
+        "boolean": 72,
+        "correct": 59,
+        "invalid": 1,
+        "truncated": 38,
+        "all_original_changed_flip_pairs": 24,
+        "correct_both_on_flips": 15,
+        "framed_scaffold_identical_flip_pairs": 16,
+        "correct_both_with_same_framed_scaffold": 7
+      },
+      "framed": {
+        "boolean": 72,
+        "correct": 60,
+        "invalid": 0,
+        "truncated": 33,
+        "all_original_changed_flip_pairs": 24,
+        "correct_both_on_flips": 19,
+        "framed_scaffold_identical_flip_pairs": 16,
+        "correct_both_with_same_framed_scaffold": 12
+      }
+    },
+    "verified_generations": {
+      "text": {
+        "arm": "text",
+        "numeric_sha256": null,
+        "raw_sha256": "72febd3ac6a096b4624ed4b208259df395412c5cf81d020bb57c8e6c53933db4",
+        "rows": 81,
+        "positions": {
+          "total": 23208,
+          "mean": 286.51851851851853,
+          "median": 284
+        },
+        "seconds": 88.18502532000093,
+        "peak_cuda_allocated_bytes": 19294585344
+      },
+      "place": {
+        "arm": "place",
+        "numeric_sha256": "6a51c96e9ffe6920869cc6b9d1c20429341ad60e4886f320ff0ccd7c793f3766",
+        "raw_sha256": "c4c7df7e19ede662315b65aaa51a4bed6e63e978cdb5d5f2a4213994f10e4206",
+        "rows": 81,
+        "positions": {
+          "total": 24360,
+          "mean": 300.74074074074076,
+          "median": 298
+        },
+        "seconds": 93.39936771000066,
+        "peak_cuda_allocated_bytes": 19341044736
+      },
+      "parent": {
+        "arm": "soft",
+        "numeric_sha256": "24cbb209b25de5d8a5248d7c714d340e8262c9a8201a8b1c38def6f6f1bf24e8",
+        "raw_sha256": "5808212ec18bf4b88edd2133e5c3efaf5bb2cf8ab2fd4f566892aff2065100e5",
+        "rows": 81,
+        "positions": {
+          "total": 20958,
+          "mean": 258.74074074074076,
+          "median": 256
+        },
+        "seconds": 728.0108020770003,
+        "peak_cuda_allocated_bytes": 19166487552
+      },
+      "raw_continue": {
+        "arm": "soft",
+        "numeric_sha256": "2df6e4b0244008915a18e52ac8cf69476cf7720a0a6d9d31138df8fec6de5836",
+        "raw_sha256": "900d28ee94b005ed68a96d1565f53fb185ed16a387f0173c562707dfc9d53672",
+        "rows": 81,
+        "positions": {
+          "total": 20958,
+          "mean": 258.74074074074076,
+          "median": 256
+        },
+        "seconds": 84.36888012899908,
+        "peak_cuda_allocated_bytes": 19236420608
+      },
+      "frame_zero": {
+        "arm": "soft",
+        "numeric_sha256": "2fe598f7c80878ce05179eb319dd1e2b7f4ecb086ef3d38af23d61a2aee2fc48",
+        "raw_sha256": "a61bae8488ca634e55f07fa61aa589cdaf1285fd26a83c1b6157f6e4a2471478",
+        "rows": 81,
+        "positions": {
+          "total": 24603,
+          "mean": 303.74074074074076,
+          "median": 301
+        },
+        "seconds": 103.27933598799791,
+        "peak_cuda_allocated_bytes": 19351267840
+      },
+      "framed": {
+        "arm": "soft",
+        "numeric_sha256": "ae19ee6bbf13d3306db57b1c72ac7bccea04634b2e97ecc401b83cdff001e730",
+        "raw_sha256": "3607650f652f08a1b2487222d110eb68f30e88ca163b9a10391fcaccf3860122",
+        "rows": 81,
+        "positions": {
+          "total": 24603,
+          "mean": 303.74074074074076,
+          "median": 301
+        },
+        "seconds": 100.23333311700117,
+        "peak_cuda_allocated_bytes": 19351267840
+      }
+    },
+    "notes": "Scaffold-matched flips additionally require identical field headers, masks and coordinates and no change in any visible raw correction literal. Absolute units intentionally change the headers on the scale diagnostic."
+  }
+}

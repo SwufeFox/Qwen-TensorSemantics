@@ -1,0 +1,121 @@
+{
+  "completed": {
+    "vistext-human-caption-likelihood": {
+      "seconds": 66.04408574104309,
+      "argv": [
+        "-m",
+        "scripts.qwen_perception_recognition",
+        "run",
+        "--base9",
+        "base",
+        "--objects",
+        "records/qwen-evidence/perception-744/vistext-transfer/panel/test.objects.jsonl",
+        "--sentences",
+        "records/qwen-evidence/perception-744/vistext-transfer/sentences.jsonl",
+        "--arms",
+        "records/qwen-evidence/perception-744/vistext-transfer/conditions.json",
+        "--out",
+        "output/vistext-transfer/likelihood",
+        "--sentence-batch",
+        "1"
+      ]
+    },
+    "vistext-open-references": {
+      "seconds": 125.09184694290161,
+      "argv": [
+        "-m",
+        "scripts.qwen_perception_eval",
+        "--base9",
+        "base",
+        "--data",
+        "records/qwen-evidence/perception-744/vistext-transfer/open",
+        "--split",
+        "test",
+        "--out",
+        "output/vistext-transfer/open/reference",
+        "--arms",
+        "text,blank,soft,place",
+        "--adapter",
+        "output/fit/adapter.pt",
+        "--codec",
+        "records/qwen-evidence/perception-744/places/codec.pt",
+        "--answer-style",
+        "evidence",
+        "--open-tokens",
+        "384",
+        "--batch-objects",
+        "--batch-size",
+        "12"
+      ]
+    },
+    "vistext-open-matched": {
+      "seconds": 50.062100648880005,
+      "argv": [
+        "-m",
+        "scripts.qwen_perception_eval",
+        "--base9",
+        "base",
+        "--data",
+        "records/qwen-evidence/perception-744/vistext-transfer/open",
+        "--split",
+        "test",
+        "--out",
+        "output/vistext-transfer/open/matched",
+        "--arm",
+        "soft",
+        "--adapter",
+        "output/fit/adapter.pt",
+        "--language",
+        "output/grounded-captions/matched/fit/language.pt",
+        "--answer-style",
+        "evidence",
+        "--open-tokens",
+        "384",
+        "--batch-objects",
+        "--batch-size",
+        "12"
+      ]
+    },
+    "vistext-open-digit-matched": {
+      "seconds": 100.05730509757996,
+      "argv": [
+        "-m",
+        "scripts.qwen_perception_eval",
+        "--base9",
+        "base",
+        "--data",
+        "records/qwen-evidence/perception-744/vistext-transfer/open",
+        "--split",
+        "test",
+        "--out",
+        "output/vistext-transfer/open/digit_matched",
+        "--arm",
+        "place",
+        "--codec",
+        "records/qwen-evidence/perception-744/places/codec.pt",
+        "--language",
+        "output/grounded-captions/digit/matched/fit/language.pt",
+        "--answer-style",
+        "evidence",
+        "--open-tokens",
+        "384",
+        "--batch-objects",
+        "--batch-size",
+        "12"
+      ]
+    }
+  },
+  "started": 1796533182.836401,
+  "selection_sha256": "2e9bf6a6d4a0184a0eb75ab8a0dccfd73aea36898a5cce3da8efdaabac315f9b",
+  "verified_weights": {
+    "records/qwen-evidence/cell-binding/seed741/literal/adapter.pt": "ad06563cfaacaa230e75d5919a51196642db9528cd853820b6118cf3332adc03",
+    "output/fit/adapter.pt": "24cbb209b25de5d8a5248d7c714d340e8262c9a8201a8b1c38def6f6f1bf24e8",
+    "output/grounded/language.pt": "c088b22fc4e0da3c08270f4ce443cbf6926bae0e19434d82047d37e1497031e4",
+    "records/qwen-evidence/perception-744/places/codec.pt": "6a51c96e9ffe6920869cc6b9d1c20429341ad60e4886f320ff0ccd7c793f3766"
+  },
+  "selection_verified_epoch": 1796533182.876241,
+  "status": "complete",
+  "phase": "finished",
+  "phase_started": 1796533424.0757408,
+  "ended": 1796533524.1334217
+}

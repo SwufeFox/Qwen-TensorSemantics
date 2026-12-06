@@ -124,7 +124,8 @@ def test_native_greedy_uses_full_vocabulary_and_ends_each_ragged_branch_at_eos()
     torch = pytest.importorskip('torch')
     pytest.importorskip('transformers')
     from transformers import LlamaConfig, LlamaForCausalLM
-    from scripts.qwen_perception_eval import _decode, greedy
+    from types import SimpleNamespace
+    from scripts.qwen_perception_eval import _decode, _Runner, generation_end_ids, greedy
 
     lm = LlamaForCausalLM(LlamaConfig(vocab_size=8, hidden_size=8, intermediate_size=16,
                                      num_hidden_layers=1, num_attention_heads=1, num_key_value_heads=1,
@@ -142,3 +143,65 @@ def test_native_greedy_uses_full_vocabulary_and_ends_each_ragged_branch_at_eos()
         assert greedy(lm, prefix, eos_token_ids=[], max_new_tokens=3) == [7, 6, 5]
         first = lm.model(inputs_embeds=prefix.expand(2, -1, -1), use_cache=True)
         assert _decode(lm, first, [[], [7]], 3, {6}) == [[7, 6], [6]]
+
+        # The native chat delimiter can differ from the model's configured end-of-text ID.
+        tokenizer = SimpleNamespace(eos_token_id=7, decode=lambda ids, **_: ''.join(map(str, ids)))
+        eos = generation_end_ids(lm, tokenizer)
+        assert eos == {6, 7} and greedy(lm, prefix, eos_token_ids=eos) == [7]
+        runner = _Runner.__new__(_Runner)
+        runner.lm, runner.tok, runner.eos = lm, tokenizer, eos
+        runner.open_tokens, runner.batch_size, runner.answer_style, runner.after = 3, 2, 'direct', ''
+        runner.open_after, runner.open_thinking = '', False
+        runner.prefix = lambda *_: prefix
+        runner.encode = lambda _: []
+        runner.now = lambda: 0.
+        key = 'first', 'original'
+        query = case('open', 'original', None)
+        report = dict(batch_fallback='independent native prefill', timings={'input_seconds': 0., 'generation_seconds': 0.})
+        [(_, [row])] = runner.grouped_rows({key: {}}, {key: [query]}, 'text', None, report)
+        assert (row['token_ids'], row['response'], row['stop_reason']) == ([7], '', 'eos')
+
+
+@pytest.mark.parametrize('ids,expected_start,expected_answer', [
+    ([2, 3, 5, 4, 6], 3, '4'), ([5, 4], 1, '4'), ([2, 3, 6], None, ''), ([2, 3], None, ''), ([5, 6], 1, ''),
+])
+def test_only_delivered_native_final_is_scored(ids, expected_start, expected_answer):
+    from types import SimpleNamespace
+    from scripts.qwen_perception_eval import _Runner
+    from scripts.qwen_perception_report import verify_tokens
+
+    tok = SimpleNamespace(unk_token_id=None, convert_tokens_to_ids=lambda text: {'</think>': 5}[text],
+                          decode=lambda tokens, **kwargs: ''.join(map(str, tokens)))
+    runner = _Runner.__new__(_Runner)
+    runner.tok, runner.eos, runner.open_thinking, runner.answer_style = tok, {6}, True, 'direct'
+    row = runner.prediction({'id': 'open', 'gold': None}, 'soft', ids, 10, 4, 'independent')
+    assert (row['thinking_final_start'], row['response'], row['token_ids']) == (expected_start, expected_answer, ids)
+    verify_tokens(tok, row, {6})
+    with pytest.raises(ValueError, match='boundary'):
+        verify_tokens(tok, {**row, 'thinking_final_start': 999}, {6})
+    if expected_start is None:
+        with pytest.raises(ValueError, match='response'):
+            verify_tokens(tok, {**row, 'response': row['raw_text']}, {6})
+    boolean = runner.prediction({'id': 'closed', 'gold': True}, 'soft', ids, 10, 4, 'independent')
+    assert 'thinking_final_start' not in boolean
+    assert boolean['response'] == tok.decode(ids[:-1] if ids[-1] == 6 else ids)
+
+
+@pytest.mark.parametrize('ids,offset,answer,expected', [
+    ([2, 5, 4, 6], 2, '4', ('natural_eos', [4, 6], [])),
+    ([2, 6], None, '', ('natural_eos', [6], [])),
+    ([2, 5, 4], 2, '4', ('continue_existing_final', [4], [])),
+    ([2, 3], None, '', ('insert_native_boundary', [], [5, 7])),
+])
+def test_budgeted_reasoning_reuses_only_actual_visible_output(ids, offset, answer, expected):
+    from types import SimpleNamespace
+    from scripts.qwen_perception_thinking_finish import replay_parts
+
+    tok = SimpleNamespace(unk_token_id=None, convert_tokens_to_ids=lambda text: {'</think>': 5}[text],
+                          encode=lambda text, **kwargs: {'</think>\n\n': [5, 7]}[text],
+                          decode=lambda tokens, **kwargs: ''.join(map(str, tokens)))
+    row = dict(id='open', token_ids=ids, response=answer, raw_text=tok.decode(ids),
+               stop_reason='eos' if ids[-1] == 6 else 'length', thinking_final_start=offset)
+    assert replay_parts(tok, row, {6}) == expected
+    with pytest.raises(ValueError, match='first stop'):
+        replay_parts(tok, {**row, 'token_ids': [6, *ids]}, {6})

@@ -1,0 +1,79 @@
+{
+  "scope": "Same 576 source-sentence conditionals replayed in isolation. All IDs, native tokenizations, source, model and configuration hashes agree.",
+  "conditional_scores": 576,
+  "arms": {
+    "text": {
+      "serial_positive": 20,
+      "batched_positive": 20,
+      "serial_both_sentences_prefer_true_input": 9,
+      "serial_correct_choice_on_both_inputs": 10,
+      "interaction_sign_changes": [],
+      "both_choices_changes": [],
+      "mean_interaction": 0.06838428468584892,
+      "max_conditional_mean_logp_difference": 0.026216053492611024
+    },
+    "blank": {
+      "serial_positive": 0,
+      "batched_positive": 0,
+      "serial_both_sentences_prefer_true_input": 0,
+      "serial_correct_choice_on_both_inputs": 0,
+      "interaction_sign_changes": [],
+      "both_choices_changes": [],
+      "mean_interaction": 0.0,
+      "max_conditional_mean_logp_difference": 0.02546484760884926
+    },
+    "place": {
+      "serial_positive": 19,
+      "batched_positive": 19,
+      "serial_both_sentences_prefer_true_input": 8,
+      "serial_correct_choice_on_both_inputs": 9,
+      "interaction_sign_changes": [
+        "unordered-1-c2",
+        "unordered-2-c1"
+      ],
+      "both_choices_changes": [
+        "unordered-1-c1"
+      ],
+      "mean_interaction": 0.08536412714099935,
+      "max_conditional_mean_logp_difference": 0.033231462763589015
+    },
+    "parent": {
+      "serial_positive": 14,
+      "batched_positive": 15,
+      "serial_both_sentences_prefer_true_input": 4,
+      "serial_correct_choice_on_both_inputs": 7,
+      "interaction_sign_changes": [
+        "two-fields-1-c3"
+      ],
+      "both_choices_changes": [
+        "two-fields-2-c1"
+      ],
+      "mean_interaction": 0.035848624097980786,
+      "max_conditional_mean_logp_difference": 0.046987258204003624
+    },
+    "matched": {
+      "serial_positive": 16,
+      "batched_positive": 15,
+      "serial_both_sentences_prefer_true_input": 3,
+      "serial_correct_choice_on_both_inputs": 4,
+      "interaction_sign_changes": [
+        "unordered-1-c1"
+      ],
+      "both_choices_changes": [
+        "two-fields-2-c1"
+      ],
+      "mean_interaction": 0.034144445557223825,
+      "max_conditional_mean_logp_difference": 0.05292094813641879
+    },
+    "decorrelated": {
+      "serial_positive": 14,
+      "batched_positive": 14,
+      "serial_both_sentences_prefer_true_input": 6,
+      "serial_correct_choice_on_both_inputs": 4,
+      "interaction_sign_changes": [],
+      "both_choices_changes": [],
+      "mean_interaction": 0.031578084356137154,
+      "max_conditional_mean_logp_difference": 0.04550719548066029
+    }
+  }
+}

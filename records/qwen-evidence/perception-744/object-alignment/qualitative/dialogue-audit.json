@@ -1,0 +1,48 @@
+{
+  "input_sha256": "d42b914b2adf442479c0b66a6a5f64a7efe20a7498890c03227545241beb6ac7",
+  "native_short": "d4591b57cc7f3ab09ff0906126b642e6e7f258e57812ffa4256507360120e437",
+  "native_extended": "31a16579d473a6e2ceee38b3d085a672524b8a3d0c4d21e3d2dd6cedc87337a9",
+  "turns": [
+    {
+      "short_stop": "eos",
+      "short_tokens": 73,
+      "long_stop": "eos",
+      "long_tokens": 73,
+      "short_is_prefix": true
+    },
+    {
+      "short_stop": "length",
+      "short_tokens": 256,
+      "long_stop": "length",
+      "long_tokens": 512,
+      "short_is_prefix": true
+    }
+  ],
+  "source": {
+    "f": [
+      [
+        4,
+        10,
+        7
+      ],
+      [
+        2,
+        3,
+        2
+      ]
+    ],
+    "g": [
+      [
+        5,
+        11,
+        8
+      ],
+      [
+        2,
+        8,
+        6
+      ]
+    ]
+  },
+  "judgment": "The first answer calls f/a and g/a monotonically increasing. The second initially calls g/b 8 to 6 growth and then explicitly corrects the direction. At 512 tokens it reconstructs all four trajectories and correctly cites the common directions for a, but describes b as not fully synchronous although both fields rise then fall. Neither second turn reaches EOS within its allotted limit."
+}

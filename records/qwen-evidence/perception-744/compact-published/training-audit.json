@@ -1,0 +1,67 @@
+{
+  "arms": {
+    "matched": {
+      "steps": 128,
+      "objects": 64,
+      "true_presentations": 128,
+      "changed_presentations": 0,
+      "total_caption_tokens": 6320,
+      "total_forward_positions": 48802,
+      "gradient_norm_range": [
+        1.5720696449279785,
+        185.04888916015625
+      ],
+      "trainable_lm_parameters": 0,
+      "field_frame": "decimal-center-v1",
+      "parameter_update_l2": {
+        "literal.table": 0.6781521800336998,
+        "literal.missing": 0.0,
+        "literal.knots": 0.0,
+        "encode.weight": 0.3792800043111976,
+        "encode.bias": 0.004422599518092234,
+        "mix.weight": 0.04769784670051374,
+        "mix.bias": 0.003976651620265951,
+        "decode.weight": 0.4801738161173591
+      },
+      "epochs_ce": [
+        2.4042351748794317,
+        2.1603847201913595
+      ],
+      "optimization_seconds": 46.806496655037336,
+      "peak_cuda_bytes": 18610409984
+    },
+    "decorrelated": {
+      "steps": 128,
+      "objects": 64,
+      "true_presentations": 64,
+      "changed_presentations": 64,
+      "total_caption_tokens": 6320,
+      "total_forward_positions": 48802,
+      "gradient_norm_range": [
+        1.5393091440200806,
+        66.35027313232422
+      ],
+      "trainable_lm_parameters": 0,
+      "field_frame": "decimal-center-v1",
+      "parameter_update_l2": {
+        "literal.table": 0.6438654508184549,
+        "literal.missing": 0.0,
+        "literal.knots": 0.0,
+        "encode.weight": 0.37505853141674644,
+        "encode.bias": 0.004115635168630839,
+        "mix.weight": 0.052503133191022684,
+        "mix.bias": 0.004880300576300066,
+        "decode.weight": 0.46938985005866574
+      },
+      "epochs_ce": [
+        2.427539501339197,
+        2.272049071267247
+      ],
+      "optimization_seconds": 47.47170974097389,
+      "peak_cuda_bytes": 18610409984
+    }
+  },
+  "all_steps_same_sources_targets_prompts_positions_and_learning_rates": true,
+  "expected_schedule_recomputed": true,
+  "reference_parent_sha256": "ae19ee6bbf13d3306db57b1c72ac7bccea04634b2e97ecc401b83cdff001e730"
+}

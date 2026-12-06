@@ -1,0 +1,162 @@
+{
+  "objects": {
+    "candidate 1": {
+      "kind": "matrix",
+      "field": "TABLE I: Similarity of attention estimates. KL-D denotes Kullback-Leibler divergence and CC denotes Correlation Coefficient.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "source row labels (unlabeled header)",
+          "type": "nominal",
+          "labels": [
+            "Predicted attention weights",
+            "Distance related weights",
+            "Self-attention weights in "
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "KL-D",
+            "CC"
+          ]
+        }
+      ],
+      "values": [
+        [
+          0.92,
+          0.63
+        ],
+        [
+          0.49,
+          0.74
+        ],
+        [
+          0.99,
+          0.61
+        ]
+      ]
+    },
+    "candidate 2": {
+      "kind": "matrix",
+      "field": "TABLE I: Similarity of attention estimates. KL-D denotes Kullback-Leibler divergence and CC denotes Correlation Coefficient.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "source row labels (unlabeled header)",
+          "type": "nominal",
+          "labels": [
+            "Predicted attention weights",
+            "Distance related weights",
+            "Self-attention weights in "
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "KL-D",
+            "CC"
+          ]
+        }
+      ],
+      "values": [
+        [
+          0.49,
+          0.74
+        ],
+        [
+          0.99,
+          0.61
+        ],
+        [
+          0.92,
+          0.63
+        ]
+      ]
+    }
+  },
+  "answers": [
+    {
+      "id": "r-paper3-01",
+      "A": "candidate 1",
+      "B": "candidate 2",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "The table presents a comparison of three distinct attention estimation methods—Predicted, Distance-related, and Self-attention—evaluated using Kullback-Leibler divergence (KL-D) and Correlation Coefficient (CC) metrics. When converting the scaled integer values to their original units by multiplying by 10^-2, the KL-D scores range from 0.49 to 0.99, indicating that the \"Distance related weights\" exhibit the highest divergence from the reference, while \"Predicted attention weights\" show the lowest. Conversely, the CC scores, which range from 0.61 to 0.74 after scaling, reveal that \"Predicted attention weights\" maintain the strongest linear correlation with the baseline, outperforming both the distance-based and self-attention approaches. This suggests a trade-off where the predicted method offers the best alignment (highest CC) despite not being the most divergent, whereas the distance-related method, while showing the highest divergence, still retains a moderate correlation of 0.61.",
+      "stop": "eos"
+    },
+    {
+      "id": "r-paper3-02",
+      "A": "candidate 1",
+      "B": "candidate 2",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "The table compares three types of attention weights against a baseline using Kullback-Leibler divergence (KL-D) and Correlation Coefficient (CC), where lower KL-D and higher CC indicate greater similarity. \"Predicted attention weights\" show the highest similarity to the baseline with the lowest KL-D value of 0.48 and the highest CC of 0.73. In contrast, both \"Distance related weights\" and \"Self-attention weights\" exhibit significantly lower similarity, characterized by much higher KL-D values (0.98 and 0.94, respectively) and lower CC values (0.62 and 0.61). This evidence suggests that the predicted weights align much more closely with the reference estimates than the distance-based or self-attention mechanisms do.",
+      "stop": "eos"
+    },
+    {
+      "id": "r-paper3-03",
+      "A": "candidate 2",
+      "B": "candidate 1",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "The table presents a comparison of three distinct attention estimation methods—Predicted, Distance-related, and Self-attention—evaluated using Kullback-Leibler divergence (KL-D) and Correlation Coefficient (CC) metrics. When converting the scaled integer values to their original units by multiplying by 10^-2, the KL-D scores range from 0.49 to 0.99, indicating that the \"Distance related weights\" exhibit the highest divergence from the reference, while \"Predicted attention weights\" show the lowest. In contrast, the CC values, which range from 0.61 to 0.74, reveal that \"Predicted attention weights\" also maintain the strongest linear correlation with the baseline, whereas \"Distance related weights\" demonstrate the weakest correlation among the three. Overall, the data suggests a consistent pattern where the method yielding the lowest divergence simultaneously achieves the highest correlation, with \"Predicted attention weights\" outperforming both \"Distance related\" and \"Self-attention\" approaches across both metrics.",
+      "stop": "eos"
+    },
+    {
+      "id": "r-paper3-04",
+      "A": "candidate 1",
+      "B": "candidate 2",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "The table compares three different attention estimation methods against a baseline, revealing that \"Distance related weights\" exhibit the highest similarity to the reference, with a Kullback-Leibler divergence of only 0.99 and a correlation coefficient of 0.61. While \"Distance related weights\" achieve the lowest divergence score, indicating the closest distributional match, the \"Predicted attention weights\" actually show the strongest linear relationship with a correlation coefficient of 0.74, which is notably higher than the other two methods. The \"Self-attention weights\" fall in the middle for both metrics, with a divergence of 0.92 and a correlation of 0.63, suggesting they are less similar to the reference than the distance-based approach but maintain a moderate linear association.",
+      "stop": "eos"
+    },
+    {
+      "id": "r-paper3-05",
+      "A": "candidate 1",
+      "B": "candidate 2",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "The table compares three different attention estimation methods against a reference, using Kullback-Leibler divergence (KL-D) and Correlation Coefficient (CC) as metrics. The \"Self-attention weights\" method shows the highest similarity in terms of KL-D with a value of 0.99, indicating it is the closest match to the reference distribution among the three options. However, when looking at correlation, \"Distance related weights\" achieves the strongest linear relationship with a CC of 0.74, outperforming both the predicted and self-attention approaches.",
+      "stop": "eos"
+    },
+    {
+      "id": "r-paper3-06",
+      "A": "candidate 2",
+      "B": "candidate 1",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "This table compares three distinct types of attention weights—predicted, distance-related, and self-attention—against two similarity metrics: Kullback-Leibler divergence (KL-D) and Correlation Coefficient (CC). Unfortunately, the specific numerical values required to evaluate the performance or relationships between these methods are entirely missing, as every data cell in the table is marked with a question mark. Consequently, it is impossible to determine which attention mechanism aligns best with the reference estimates or to identify any significant trends, exceptions, or changes in similarity across the reported columns.",
+      "stop": "eos"
+    },
+    {
+      "id": "r-paper3-07",
+      "A": "candidate 1",
+      "B": "candidate 2",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "The table compares three different attention estimation methods using Kullback-Leibler divergence (KL-D) and Correlation Coefficient (CC) metrics. All three methods—Predicted attention weights, Distance related weights, and Self-attention weights—exhibit very high similarity, with KL-D values consistently hovering around 0.99 and CC values near 0.67. Notably, the \"Predicted attention weights\" and \"Self-attention weights\" show nearly identical performance across both metrics, suggesting they are highly comparable in their estimation accuracy relative to the baseline.",
+      "stop": "eos"
+    },
+    {
+      "id": "r-paper3-08",
+      "A": "candidate 2",
+      "B": "candidate 1",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "The table compares three distinct attention estimation methods—Predicted, Distance-related, and Self-attention—across two metrics: Kullback-Leibler divergence (KL-D) and Correlation Coefficient (CC). After applying the required scaling factor of 10^-2, the values reveal that the \"Predicted attention weights\" method yields the lowest KL-D divergence at 0.92, suggesting it is the most similar to the reference distribution among the three. Conversely, the \"Distance related weights\" approach achieves the highest correlation coefficient of 0.74, indicating it maintains the strongest linear relationship with the target data. Notably, while \"Self-attention weights\" show a moderate KL-D of 0.99, its correlation of 0.61 is the lowest of the group, highlighting a trade-off where it diverges slightly more from the reference but correlates less strongly than the distance-based method.",
+      "stop": "eos"
+    },
+    {
+      "id": "r-paper3-09",
+      "A": "candidate 2",
+      "B": "candidate 1",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "This table compares three distinct types of attention weights—predicted, distance-related, and self-attention—against two similarity metrics: Kullback-Leibler divergence (KL-D) and Correlation Coefficient (CC). Unfortunately, the specific numerical values required to evaluate the performance or relationships between these methods are entirely missing, as every data cell in the table is marked with a question mark. Consequently, it is impossible to determine which attention mechanism aligns best with the reference estimates or to identify any significant trends, exceptions, or changes in similarity across the reported columns.",
+      "stop": "eos"
+    },
+    {
+      "id": "r-paper3-10",
+      "A": "candidate 2",
+      "B": "candidate 1",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "The table compares three distinct attention estimation methods—Predicted, Distance-related, and Self-attention—across two metrics: Kullback-Leibler divergence (KL-D) and Correlation Coefficient (CC). After applying the required scaling factor of 10^-2, the values reveal that the \"Predicted attention weights\" method yields the lowest KL-D divergence at 0.92, suggesting it is the most similar to the reference distribution among the three. Conversely, the \"Distance related weights\" approach achieves the highest correlation coefficient of 0.74, indicating it maintains the strongest linear relationship with the target data. Notably, while \"Self-attention weights\" show a moderate KL-D of 0.99, its correlation of 0.61 is the lowest of the group, highlighting a trade-off where it diverges slightly more from the reference but correlates less strongly than the distance-based method.",
+      "stop": "eos"
+    }
+  ]
+}

@@ -1,0 +1,638 @@
+[
+  {
+    "id": "p-4-1",
+    "A": {
+      "kind": "matrix",
+      "field": "TABLE IV: Performance Evaluation of IDS on CICIDS2017 Dataset",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "[BOLD] Method",
+          "type": "nominal",
+          "labels": [
+            "KNN ",
+            "SVM ",
+            "DT",
+            "RF",
+            "ET",
+            "XGBoost",
+            "Stacking",
+            "FS XGBoost",
+            "FS Stacking"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "[BOLD] Acc (%)",
+            "[BOLD] DR (%)",
+            "[BOLD] FAR (%)",
+            "[BOLD] F1 Score",
+            "[BOLD] Execution Time (S)"
+          ]
+        }
+      ],
+      "values": [
+        [
+          99.82,
+          99.75,
+          0.011,
+          0.997,
+          2774.8
+        ],
+        [
+          96.6,
+          96.4,
+          5.6,
+          0.966,
+          9243.6
+        ],
+        [
+          98.01,
+          97.58,
+          1.48,
+          0.978,
+          49953.1
+        ],
+        [
+          99.72,
+          99.3,
+          0.029,
+          0.998,
+          126.7
+        ],
+        [
+          98.37,
+          98.29,
+          0.039,
+          0.983,
+          2421.6
+        ],
+        [
+          93.43,
+          93.35,
+          0.001,
+          0.934,
+          2349.6
+        ],
+        [
+          99.78,
+          99.76,
+          0.069,
+          0.997,
+          1637.2
+        ],
+        [
+          99.86,
+          99.8,
+          0.012,
+          0.998,
+          4519.3
+        ],
+        [
+          99.7,
+          99.55,
+          0.077,
+          0.996,
+          995.9
+        ]
+      ]
+    },
+    "B": {
+      "kind": "matrix",
+      "field": "TABLE IV: Performance Evaluation of IDS on CICIDS2017 Dataset",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "[BOLD] Method",
+          "type": "nominal",
+          "labels": [
+            "KNN ",
+            "SVM ",
+            "DT",
+            "RF",
+            "ET",
+            "XGBoost",
+            "Stacking",
+            "FS XGBoost",
+            "FS Stacking"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "[BOLD] Acc (%)",
+            "[BOLD] DR (%)",
+            "[BOLD] FAR (%)",
+            "[BOLD] F1 Score",
+            "[BOLD] Execution Time (S)"
+          ]
+        }
+      ],
+      "values": [
+        [
+          96.6,
+          96.4,
+          5.6,
+          0.966,
+          9243.6
+        ],
+        [
+          98.01,
+          97.58,
+          1.48,
+          0.978,
+          49953.1
+        ],
+        [
+          99.72,
+          99.3,
+          0.029,
+          0.998,
+          126.7
+        ],
+        [
+          98.37,
+          98.29,
+          0.039,
+          0.983,
+          2421.6
+        ],
+        [
+          93.43,
+          93.35,
+          0.001,
+          0.934,
+          2349.6
+        ],
+        [
+          99.78,
+          99.76,
+          0.069,
+          0.997,
+          1637.2
+        ],
+        [
+          99.86,
+          99.8,
+          0.012,
+          0.998,
+          4519.3
+        ],
+        [
+          99.7,
+          99.55,
+          0.077,
+          0.996,
+          995.9
+        ],
+        [
+          99.82,
+          99.75,
+          0.011,
+          0.997,
+          2774.8
+        ]
+      ]
+    },
+    "description": "Similarly in CICIDS2017 data set, as shown in Table IV, most of the used tree-based algorithms shows 1.8-3.2% higher accuracy, detection rate and F1 score than KNN  and SVM  except for ET. Hence, only DT, RF, and XGBoost were chosen in the proposed stacking method, and XGBoost was selected to be the meta-classifier of the stacking model. Although the execution time of stacking is longer than any singular tree-based models, it reaches the highest accuracy among the models (99.86%). [CONTINUE] For CICIDS2017 data set, 36 out of 78 features were selected and the accuracy of XGBoost and stacking models only decreased by 0.08% and 0.04% while saving 39.2% and 38.6% of the execution time, respectively, as shown in Table IV."
+  },
+  {
+    "id": "p-4-2",
+    "A": {
+      "kind": "matrix",
+      "field": "Table 7: Top 10 LMI-ranked bigrams in the train set of FEVER for Support.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "[BOLD] Bigram",
+          "type": "nominal",
+          "labels": [
+            "united states",
+            "least one",
+            "at least",
+            "person who",
+            "stars actor",
+            "won award",
+            "american actor",
+            "starred movie",
+            "from united",
+            "from america"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "[BOLD] Train  [BOLD] LMI ⋅10−6",
+            "[BOLD] Train  [ITALIC] p( [ITALIC] l| [ITALIC] w)",
+            "[BOLD] Development  [BOLD] LMI ⋅10−6",
+            "[BOLD] Development  [ITALIC] p( [ITALIC] l| [ITALIC] w)"
+          ]
+        }
+      ],
+      "values": [
+        [
+          96,
+          0.89,
+          108,
+          0.74
+        ],
+        [
+          271,
+          0.64,
+          268,
+          0.44
+        ],
+        [
+          269,
+          0.9,
+          267,
+          0.77
+        ],
+        [
+          256,
+          0.72,
+          163,
+          0.48
+        ],
+        [
+          162,
+          0.9,
+          135,
+          0.61
+        ],
+        [
+          143,
+          0.86,
+          111,
+          0.71
+        ],
+        [
+          133,
+          0.8,
+          50,
+          0.56
+        ],
+        [
+          126,
+          0.79,
+          55,
+          0.45
+        ],
+        [
+          100,
+          0.88,
+          34,
+          0.8
+        ],
+        [
+          100,
+          0.82,
+          108,
+          0.67
+        ]
+      ]
+    },
+    "B": {
+      "kind": "matrix",
+      "field": "Table 7: Top 10 LMI-ranked bigrams in the train set of FEVER for Support.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "[BOLD] Bigram",
+          "type": "nominal",
+          "labels": [
+            "united states",
+            "least one",
+            "at least",
+            "person who",
+            "stars actor",
+            "won award",
+            "american actor",
+            "starred movie",
+            "from united",
+            "from america"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "[BOLD] Train  [BOLD] LMI ⋅10−6",
+            "[BOLD] Train  [ITALIC] p( [ITALIC] l| [ITALIC] w)",
+            "[BOLD] Development  [BOLD] LMI ⋅10−6",
+            "[BOLD] Development  [ITALIC] p( [ITALIC] l| [ITALIC] w)"
+          ]
+        }
+      ],
+      "values": [
+        [
+          271,
+          0.64,
+          268,
+          0.44
+        ],
+        [
+          269,
+          0.9,
+          267,
+          0.77
+        ],
+        [
+          256,
+          0.72,
+          163,
+          0.48
+        ],
+        [
+          162,
+          0.9,
+          135,
+          0.61
+        ],
+        [
+          143,
+          0.86,
+          111,
+          0.71
+        ],
+        [
+          133,
+          0.8,
+          50,
+          0.56
+        ],
+        [
+          126,
+          0.79,
+          55,
+          0.45
+        ],
+        [
+          100,
+          0.88,
+          34,
+          0.8
+        ],
+        [
+          100,
+          0.82,
+          108,
+          0.67
+        ],
+        [
+          96,
+          0.89,
+          108,
+          0.74
+        ]
+      ]
+    },
+    "description": "Table 7 and Table 8 summarize the top 10 bigrams for SUPPORT and NOT ENOUGH INFO. The correlation between the biased phrases in the two dataset splits is not as strong as in the REFUTE label, presented in the paper. [CONTINUE] However, one can notice that some of the biased bigrams in the training set, such as \"least one\" and \"starred movie\", translate to cues that can help in predictions over the development set."
+  },
+  {
+    "id": "p-4-3",
+    "A": {
+      "kind": "matrix",
+      "field": "Table 9: MAE of L-biLSTM(2)-S and L-biLSTM(2)-S+lexfeats, for predictions on events in UDS-IH2-dev that are xcomp-governed by an infinitival-taking verb.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "Verb",
+          "type": "nominal",
+          "labels": [
+            "decide to",
+            "forget to",
+            "get to",
+            "hope to",
+            "intend to",
+            "promise to",
+            "try to",
+            "want to"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "L-biLSTM(2)-S",
+            "+lexfeats",
+            "#"
+          ]
+        }
+      ],
+      "values": [
+        [
+          3.28,
+          2.66,
+          2
+        ],
+        [
+          0.67,
+          0.48,
+          2
+        ],
+        [
+          1.55,
+          1.43,
+          9
+        ],
+        [
+          1.35,
+          1.23,
+          5
+        ],
+        [
+          1.18,
+          0.61,
+          1
+        ],
+        [
+          0.4,
+          0.49,
+          1
+        ],
+        [
+          1.14,
+          1.42,
+          12
+        ],
+        [
+          1.22,
+          1.17,
+          24
+        ]
+      ]
+    },
+    "B": {
+      "kind": "matrix",
+      "field": "Table 9: MAE of L-biLSTM(2)-S and L-biLSTM(2)-S+lexfeats, for predictions on events in UDS-IH2-dev that are xcomp-governed by an infinitival-taking verb.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "Verb",
+          "type": "nominal",
+          "labels": [
+            "decide to",
+            "forget to",
+            "get to",
+            "hope to",
+            "intend to",
+            "promise to",
+            "try to",
+            "want to"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "L-biLSTM(2)-S",
+            "+lexfeats",
+            "#"
+          ]
+        }
+      ],
+      "values": [
+        [
+          1.22,
+          1.17,
+          24
+        ],
+        [
+          3.28,
+          2.66,
+          2
+        ],
+        [
+          0.67,
+          0.48,
+          2
+        ],
+        [
+          1.55,
+          1.43,
+          9
+        ],
+        [
+          1.35,
+          1.23,
+          5
+        ],
+        [
+          1.18,
+          0.61,
+          1
+        ],
+        [
+          0.4,
+          0.49,
+          1
+        ],
+        [
+          1.14,
+          1.42,
+          12
+        ]
+      ]
+    },
+    "description": "Despite the underperformance of these features overall, Table 9 shows that they may still improve performance in the subset of instances where they appear."
+  },
+  {
+    "id": "p-4-4",
+    "A": {
+      "kind": "matrix",
+      "field": "Table 3: Plagiarism Check: Percentage (%) of n-grams in test abstracts generated by system/human which appeared in training data.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "[ITALIC] n",
+          "type": "nominal",
+          "labels": [
+            "[BOLD] System",
+            "[BOLD] Human"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "[BOLD] 1",
+            "[BOLD] 2",
+            "[BOLD] 3",
+            "[BOLD] 4",
+            "[BOLD] 5",
+            "[BOLD] 6"
+          ]
+        }
+      ],
+      "values": [
+        [
+          98.2,
+          78.5,
+          42.2,
+          17.9,
+          7.7,
+          4.1
+        ],
+        [
+          100,
+          94.4,
+          67.3,
+          35,
+          15.9,
+          6.6
+        ]
+      ]
+    },
+    "B": {
+      "kind": "matrix",
+      "field": "Table 3: Plagiarism Check: Percentage (%) of n-grams in test abstracts generated by system/human which appeared in training data.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "[ITALIC] n",
+          "type": "nominal",
+          "labels": [
+            "[BOLD] System",
+            "[BOLD] Human"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "[BOLD] 1",
+            "[BOLD] 2",
+            "[BOLD] 3",
+            "[BOLD] 4",
+            "[BOLD] 5",
+            "[BOLD] 6"
+          ]
+        }
+      ],
+      "values": [
+        [
+          100,
+          94.4,
+          67.3,
+          35,
+          15.9,
+          6.6
+        ],
+        [
+          98.2,
+          78.5,
+          42.2,
+          17.9,
+          7.7,
+          4.1
+        ]
+      ]
+    },
+    "description": "We also conduct a plagiarism check in Table 3, which shows that 93.4% of 6-grams generated by ED(2) did not appear in the training data, indicating that our model is not simply copying."
+  }
+]

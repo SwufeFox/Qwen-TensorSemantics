@@ -1,0 +1,66 @@
+[
+  {
+    "name": "brief-fresh-open-matched",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/grounded-captions/open",
+      "--split",
+      "test",
+      "--out",
+      "output/grounded-captions/open/matched",
+      "--arm",
+      "soft",
+      "--adapter",
+      "output/fit/adapter.pt",
+      "--language",
+      "output/grounded-captions/matched/fit/language.pt",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "192",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/grounded-captions/open/matched/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "brief-fresh-open-decorrelated",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/grounded-captions/open",
+      "--split",
+      "test",
+      "--out",
+      "output/grounded-captions/open/decorrelated",
+      "--arm",
+      "soft",
+      "--adapter",
+      "output/fit/adapter.pt",
+      "--language",
+      "output/grounded-captions/decorrelated/fit/language.pt",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "192",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/grounded-captions/open/decorrelated/summary.json"
+    ],
+    "telemetry": true
+  }
+]

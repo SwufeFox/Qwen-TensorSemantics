@@ -35,6 +35,18 @@ def visible(value, mask):
     return mask and type(value) in (int, float) and math.isfinite(value)
 
 
+def panel_axis_labels(obj):
+    """Return the physical row and column coordinates of a two-dimensional panel."""
+    if 'dates' in obj or 'assets' in obj:
+        return obj['dates'], obj['assets']
+    axes = obj['axes']
+    if len(axes) != 2 or any(not isinstance(a, dict) or not isinstance(a.get('name'), str)
+                             or not a['name'] or a.get('type') not in ('nominal', 'ordinal', 'temporal', 'quantitative')
+                             or not isinstance(a.get('labels'), (tuple, list)) for a in axes):
+        raise ValueError('expected two named axes with types and coordinate labels')
+    return axes[0]['labels'], axes[1]['labels']
+
+
 def field(inp, name):
     try:
         return next(f for f in inp["fields"] if f["name"] == name)

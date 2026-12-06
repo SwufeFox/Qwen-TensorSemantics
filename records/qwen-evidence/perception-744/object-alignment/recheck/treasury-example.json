@@ -1,0 +1,30 @@
+{
+  "id": "treasury-2016-09-12/original/open",
+  "selection": "Original first enrolled Treasury window of this recheck.",
+  "rates_percent": {
+    "2016-09-12": {
+      "1-month": 0.24,
+      "10-year": 1.68
+    },
+    "2016-09-15": {
+      "1-month": 0.2,
+      "10-year": 1.71
+    }
+  },
+  "source_maturities": 11,
+  "accounts": {
+    "trained_initial": {
+      "text": "On September 12, 2016, the 10-year Treasury yield reached 1.68%, while the 1-month yield was only 0.24%, creating a steep inverted yield curve that persisted through September 15. All ten maturity dates recorded positive yields, with the 30-year bond consistently commanding the highest rate at approximately 2.40% to 2.48%, far exceeding the short-term rates. Between September 12 and September 15, nearly every maturity saw its yield decrease, with the 1-month rate dropping from 0.24% to 0.20% and the 10-year rate falling from 1.68% to 1.71% before stabilizing on the 16th.",
+      "prediction_sha256": "c7378f00bfadb8d0ce93c3a19cf7f90ad6dba0293ff4468f5ca493d07732fa6f"
+    },
+    "trained_full": {
+      "text": "On September 12, 2016, the 10-year Treasury yield was 1.68%, while the 1-month yield was 0.24%, creating a steep upward-sloping yield curve rather than an inverted one. All ten maturities recorded positive yields, with the 30-year bond consistently commanding the highest rate at approximately 2.40% to 2.48%, far exceeding the short-term rates. Between September 12 and September 15, nearly every maturity saw its yield decrease, with the 1-month rate dropping from 0.24% to 0.20% and the 10-year rate falling from 1.68% to 1.70%.",
+      "prediction_sha256": "b63e00851c5257ea0a253e3cc0aa2953851d22be4e6aa9785d9444eab022c426"
+    },
+    "trained_mask": {
+      "text": "On September 12, 2016, the 10-year Treasury yield was 4.65%, while the 1-month yield was 0.45%, creating a steep upward-sloping yield curve rather than an inverted one. All ten maturity dates recorded positive yields, with the 30-year bond consistently commanding the highest rate at approximately 4.85% to 4.95%, far exceeding the short-term rates. Between September 12 and September 15, nearly every maturity saw its yield decrease, with the 1-month rate dropping from 0.45% to 0.40% and the 10-year rate falling from 4.65% to 4.55%.",
+      "prediction_sha256": "39c50e5e1971737b6599d5ac04d3705f131ed309c58f08cacaf42943e0a6f1aa"
+    }
+  },
+  "comparison": "Both revisions corrected the inverted-curve wording. The full-digit account kept both initial short/long quotes correct but still called a 1.68→1.71 rise a fall and miscounted the 11 maturities. The masked revision also invented new absolute levels. The all-errors flag need not mean that no individual claim was corrected."
+}

@@ -1,0 +1,176 @@
+{
+  "base": {
+    "model": "Qwen/Qwen3.5-9B",
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "base_sha256": "2384e8ef3084e64f12056620249e011609a2cfa813227ad3c8b9050bc68d1474",
+    "loader_commit": null
+  },
+  "prompt": {
+    "query": "\nDescribe these measurements.",
+    "before": "<|im_start|>user\n",
+    "after": "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "suffix": "\nDescribe these measurements.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "suffix_token_ids": [
+      198,
+      72240,
+      1439,
+      20934,
+      13,
+      248046,
+      198,
+      248045,
+      74455,
+      198,
+      248068,
+      271,
+      248069,
+      271
+    ]
+  },
+  "objects_sha256": "67b06c8c7ff0947f85a5f87651ab9f306180ebb31cafdc2b7be3002117aec7ee",
+  "configuration_sha256": "e50efc89a74f1589f3a9d1d4482a1bab5fa46b7c5e6d130813cde8648f15b3ae",
+  "source": "/content/tensor-perception-744/base",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.3.0",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "arms": {
+    "text": {
+      "identity": {
+        "model": "text",
+        "configuration": {
+          "arm": "text"
+        },
+        "base_sha256": "f0c78678e8a47922892521cc60921511bf3558d3820442dd24380feb71a7d998",
+        "prompt_sha256": "88ed37eb04e6f3c70884b1746a911c8ad75a6d2dc6a7bdd5269e783c13860f4f",
+        "numeric_sha256": null,
+        "language_sha256": null
+      },
+      "identity_sha256": "5aef23df83dc4c0e35cfadc0709604146c40ae726359031b1cae23678c6b859b",
+      "rows": 32,
+      "seconds": 6.835668356001406,
+      "peak_cuda_allocated_bytes": 18281634816
+    },
+    "blank": {
+      "identity": {
+        "model": "blank",
+        "configuration": {
+          "arm": "blank"
+        },
+        "base_sha256": "f0c78678e8a47922892521cc60921511bf3558d3820442dd24380feb71a7d998",
+        "prompt_sha256": "88ed37eb04e6f3c70884b1746a911c8ad75a6d2dc6a7bdd5269e783c13860f4f",
+        "numeric_sha256": null,
+        "language_sha256": null
+      },
+      "identity_sha256": "c4d4027e7bb9e49b98e9e8fa8f5813e3e304b64a5b6abd4e4a701fbc10066653",
+      "rows": 32,
+      "seconds": 2.760416670997074,
+      "peak_cuda_allocated_bytes": 18118960128
+    },
+    "compact": {
+      "identity": {
+        "model": "compact",
+        "configuration": {
+          "arm": "soft",
+          "numeric": "output/fit/adapter.pt"
+        },
+        "base_sha256": "f0c78678e8a47922892521cc60921511bf3558d3820442dd24380feb71a7d998",
+        "prompt_sha256": "88ed37eb04e6f3c70884b1746a911c8ad75a6d2dc6a7bdd5269e783c13860f4f",
+        "numeric_sha256": "24cbb209b25de5d8a5248d7c714d340e8262c9a8201a8b1c38def6f6f1bf24e8",
+        "language_sha256": null
+      },
+      "identity_sha256": "1711aebec69fbc8d8b09b42b2104f75c1cfc39b7cc87bb9ec45057b1253345c9",
+      "rows": 32,
+      "seconds": 3.715244396000344,
+      "peak_cuda_allocated_bytes": 18174079488
+    },
+    "centered": {
+      "identity": {
+        "model": "centered",
+        "configuration": {
+          "arm": "soft",
+          "numeric": "output/field-frame/fit/adapter.pt"
+        },
+        "base_sha256": "f0c78678e8a47922892521cc60921511bf3558d3820442dd24380feb71a7d998",
+        "prompt_sha256": "88ed37eb04e6f3c70884b1746a911c8ad75a6d2dc6a7bdd5269e783c13860f4f",
+        "numeric_sha256": "ae19ee6bbf13d3306db57b1c72ac7bccea04634b2e97ecc401b83cdff001e730",
+        "language_sha256": null
+      },
+      "identity_sha256": "3a2a6faa6831e4f1e20a25aae2794d409d47d23d258c27d7fb8a71471ec477e9",
+      "rows": 32,
+      "seconds": 3.619061712997791,
+      "peak_cuda_allocated_bytes": 18182611968
+    },
+    "place": {
+      "identity": {
+        "model": "place",
+        "configuration": {
+          "arm": "place",
+          "numeric": "records/qwen-evidence/perception-744/places/codec.pt"
+        },
+        "base_sha256": "f0c78678e8a47922892521cc60921511bf3558d3820442dd24380feb71a7d998",
+        "prompt_sha256": "88ed37eb04e6f3c70884b1746a911c8ad75a6d2dc6a7bdd5269e783c13860f4f",
+        "numeric_sha256": "6a51c96e9ffe6920869cc6b9d1c20429341ad60e4886f320ff0ccd7c793f3766",
+        "language_sha256": null
+      },
+      "identity_sha256": "a0dfabe21cd348ab8d93c07f004c43b787e0ae23c61335093d071c9e1c5028e3",
+      "rows": 32,
+      "seconds": 4.176586673002021,
+      "peak_cuda_allocated_bytes": 18214803968
+    },
+    "ce_only": {
+      "identity": {
+        "model": "ce_only",
+        "configuration": {
+          "arm": "place",
+          "numeric": "records/qwen-evidence/perception-744/places/codec.pt",
+          "language": "output/grounded-captions/digit/matched/fit/language.pt"
+        },
+        "base_sha256": "f0c78678e8a47922892521cc60921511bf3558d3820442dd24380feb71a7d998",
+        "prompt_sha256": "88ed37eb04e6f3c70884b1746a911c8ad75a6d2dc6a7bdd5269e783c13860f4f",
+        "numeric_sha256": "6a51c96e9ffe6920869cc6b9d1c20429341ad60e4886f320ff0ccd7c793f3766",
+        "language_sha256": "60e33c0d123b6fe64161c3dae38e092598f96610451f471f3293732840448dd3"
+      },
+      "identity_sha256": "8330eb54e6dfb9baa51aa82879d9de4205e86d880dcc1c45cefd4e138a0c731d",
+      "rows": 32,
+      "seconds": 4.375943555001868,
+      "peak_cuda_allocated_bytes": 18309911040
+    },
+    "matched": {
+      "identity": {
+        "model": "matched",
+        "configuration": {
+          "arm": "place",
+          "numeric": "records/qwen-evidence/perception-744/places/codec.pt",
+          "language": "output/object-alignment/matched/fit/language.pt"
+        },
+        "base_sha256": "f0c78678e8a47922892521cc60921511bf3558d3820442dd24380feb71a7d998",
+        "prompt_sha256": "88ed37eb04e6f3c70884b1746a911c8ad75a6d2dc6a7bdd5269e783c13860f4f",
+        "numeric_sha256": "6a51c96e9ffe6920869cc6b9d1c20429341ad60e4886f320ff0ccd7c793f3766",
+        "language_sha256": "4228704705210d1314f93b3c10b7c8ce05f64d6c2a46ddd69bcff97bf2c03c8c"
+      },
+      "identity_sha256": "ad6039b4f0d37171e9df4b77d0e35825ba67f597c3848b691d35ffcf2c0860f8",
+      "rows": 32,
+      "seconds": 4.371371401997749,
+      "peak_cuda_allocated_bytes": 18309911040
+    },
+    "balanced": {
+      "identity": {
+        "model": "balanced",
+        "configuration": {
+          "arm": "place",
+          "numeric": "records/qwen-evidence/perception-744/places/codec.pt",
+          "language": "output/object-alignment/balanced/fit/language.pt"
+        },
+        "base_sha256": "f0c78678e8a47922892521cc60921511bf3558d3820442dd24380feb71a7d998",
+        "prompt_sha256": "88ed37eb04e6f3c70884b1746a911c8ad75a6d2dc6a7bdd5269e783c13860f4f",
+        "numeric_sha256": "6a51c96e9ffe6920869cc6b9d1c20429341ad60e4886f320ff0ccd7c793f3766",
+        "language_sha256": "967ecb95b92e951dbf06a6ceb4a8bf05237eb0670cfa1b6aeffdc5c757b0f3c5"
+      },
+      "identity_sha256": "2e9ad882cb428cb99774b49da3579584cedeb383cc6b82d59c5b93a7628e2ccd",
+      "rows": 32,
+      "seconds": 4.384635365000577,
+      "peak_cuda_allocated_bytes": 18309911040
+    }
+  },
+  "states_sha256": "dbd18be52de81a913db2f507b4a1efc7285ce2a2b63c2681f75dc3f06626bb10"
+}

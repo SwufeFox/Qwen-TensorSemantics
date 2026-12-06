@@ -1,0 +1,46 @@
+{
+  "base": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "config_sha256": "df9a9ae0e379264e5ebfae160b5a57b1e87ace51be92ac4e73bdeb35eb894534",
+  "data_sha256": {
+    "test.cases.jsonl": "4ecb846de40b666d77dd08b65df39d390387c0cd2291a46131c6e327d8480c92",
+    "test.objects.jsonl": "5c0b6c74d48333ad162e03062408de1da46cc38669d8a5267a6a6c4b8aaf16a1"
+  },
+  "question": "Check your previous account against the measurements. Give the colleague your final account in three sentences. Keep the relationships you can support, correct any factual errors, and avoid speculation.",
+  "max_new_tokens": 384,
+  "arms": {
+    "text_full": {
+      "first_source": "text",
+      "first_sha256": "84f72c10ef9a459b8df7dbf7bb84f2eed91ab4e0efd9f844abdb9832820a7a96",
+      "arm": "text",
+      "numeric_parent_sha256": null,
+      "language_sha256": null,
+      "revised_rows": 8,
+      "predictions_sha256": "eef748c8eb5dda638156928d552d1c0e1c7cd1658242eec54f9dbae382a4641e",
+      "seconds": 73.45235431800029,
+      "peak_cuda_allocated_bytes": 18441162240
+    },
+    "trained_full": {
+      "first_source": "trained",
+      "first_sha256": "033cb4904d7930a14d54bab01ac590af63eb1cb875ad4f7be97350c16b40dc12",
+      "arm": "place",
+      "numeric_parent_sha256": "6a51c96e9ffe6920869cc6b9d1c20429341ad60e4886f320ff0ccd7c793f3766",
+      "language_sha256": "4228704705210d1314f93b3c10b7c8ce05f64d6c2a46ddd69bcff97bf2c03c8c",
+      "revised_rows": 8,
+      "predictions_sha256": "b63e00851c5257ea0a253e3cc0aa2953851d22be4e6aa9785d9444eab022c426",
+      "seconds": 81.35623611899791,
+      "peak_cuda_allocated_bytes": 18487393792
+    },
+    "trained_mask": {
+      "first_source": "trained",
+      "first_sha256": "033cb4904d7930a14d54bab01ac590af63eb1cb875ad4f7be97350c16b40dc12",
+      "arm": "place_blank",
+      "numeric_parent_sha256": "6a51c96e9ffe6920869cc6b9d1c20429341ad60e4886f320ff0ccd7c793f3766",
+      "language_sha256": "4228704705210d1314f93b3c10b7c8ce05f64d6c2a46ddd69bcff97bf2c03c8c",
+      "revised_rows": 8,
+      "predictions_sha256": "39c50e5e1971737b6599d5ac04d3705f131ed309c58f08cacaf42943e0a6f1aa",
+      "seconds": 78.09522146499876,
+      "peak_cuda_allocated_bytes": 18487393792
+    }
+  }
+}

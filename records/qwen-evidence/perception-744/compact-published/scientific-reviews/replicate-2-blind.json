@@ -1,0 +1,162 @@
+{
+  "objects": {
+    "table 1": {
+      "kind": "matrix",
+      "field": "Table 3: Comparison of the word form similarities, in % of 1−vmeasure of the clustering. Average and median over the 28 datasets.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "Distance",
+          "type": "nominal",
+          "labels": [
+            "[ITALIC] JW",
+            "[ITALIC] cos",
+            "[ITALIC] JW⋅ [ITALIC] cos"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "Average",
+            "Median"
+          ]
+        }
+      ],
+      "values": [
+        [
+          8.17,
+          7.92
+        ],
+        [
+          4.39,
+          3.87
+        ],
+        [
+          3.77,
+          3.4
+        ]
+      ]
+    },
+    "table 2": {
+      "kind": "matrix",
+      "field": "Table 3: Comparison of the word form similarities, in % of 1−vmeasure of the clustering. Average and median over the 28 datasets.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "Distance",
+          "type": "nominal",
+          "labels": [
+            "[ITALIC] JW",
+            "[ITALIC] cos",
+            "[ITALIC] JW⋅ [ITALIC] cos"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "Average",
+            "Median"
+          ]
+        }
+      ],
+      "values": [
+        [
+          3.77,
+          3.4
+        ],
+        [
+          8.17,
+          7.92
+        ],
+        [
+          4.39,
+          3.87
+        ]
+      ]
+    }
+  },
+  "answers": [
+    {
+      "id": "r-csci-2-01",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "This table compares the performance of three distance metrics—JW, cosine, and their product—across 28 datasets, reporting both average and median similarity scores. The most significant finding is that the combined metric, JW⋅cos, consistently outperforms the individual methods, yielding the lowest error rates with an average of 3.77% and a median of 3.4%. In contrast, the standard cosine distance performs the worst among the three, showing an average of 4.39% and a median of 3.87%, while the JW distance falls in the middle with an average of 8.17% and a median of 7.92%.",
+      "stop": "eos"
+    },
+    {
+      "id": "r-csci-2-02",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "The table presents the average and median word form similarities (as a percentage of the 1-vmeasure) for three distance metrics across 28 datasets, with values derived from a raw scale where each printed number $z$ corresponds to $6 + z$. The \"[ITALIC] JW\" metric yields the highest similarity scores, averaging 28.00% and mediating at 28.00%, indicating it is the most effective at capturing word form similarities in this context. In contrast, the \"[ITALIC] cos\" metric performs the worst, with an average of 1.00% and a median of 1.00%, showing a stark difference in clustering performance compared to the other methods. The combined \"[ITALIC] JW⋅ [ITALIC] cos\" approach falls in between, recording an average of 13.00% and a median of 13.00%, suggesting that blending these metrics provides a moderate improvement over cosine distance alone but does not reach the efficacy of the JW metric.",
+      "stop": "eos"
+    },
+    {
+      "id": "r-csci-2-03",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "The table compares the clustering performance of three distance metrics—JW, cosine, and a combined JW·cos approach—across 28 datasets using both average and median similarity measures. The combined JW·cos metric yields the highest average similarity at 6.5%, significantly outperforming the individual JW metric which has an average of -2.2%. However, when looking at the median values, the standard cosine distance achieves the best result at 1.9%, whereas the combined approach drops to -2.2% and the JW metric remains at -2.2%.",
+      "stop": "eos"
+    },
+    {
+      "id": "r-csci-2-04",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "The table presents a comparison of word form similarities across 28 datasets, reporting both average and median values for three distinct distance metrics: Jaccard-Winkler (JW), cosine similarity (cos), and their combined form (JW⋅cos). A critical observation is that the combined metric yields significantly lower similarity scores, with an average of -21.83% and a median of -22.43%, indicating a strong divergence from the individual metrics. In contrast, the standard cosine similarity shows a slight negative average of -1.56% but maintains a positive median of 1.83%, suggesting that while the mean is pulled down by outliers or specific dataset behaviors, the central tendency remains positive. Finally, the Jaccard-Winkler metric exhibits the highest positive similarity among the three, with an average of 11.02% and a median of 11.83%, highlighting its superior performance in capturing word form similarities in this context.",
+      "stop": "eos"
+    },
+    {
+      "id": "r-csci-2-05",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "The table presents the average and median word form similarities (as a percentage of the 1-vmeasure) for three distance metrics across 28 datasets, with values derived from a raw scale where each printed number $z$ corresponds to $6 + z$. The \"JW\" distance metric yields the lowest similarity scores, with an average of -2.00 and a median of -2.00, indicating it is the least effective at capturing word form similarities in this context. In contrast, the \"cos\" (cosine) distance performs significantly better, showing an average similarity of 2.00 and a median of 1.00, which are substantially higher than those of the JW metric. The combined \"JW⋅cos\" metric falls in between, with an average of 0.00 and a median of 0.00, suggesting that blending these two approaches results in a neutral similarity measure compared to using either distance alone.",
+      "stop": "eos"
+    },
+    {
+      "id": "r-csci-2-06",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "The table presents a comparison of word form similarities across 28 datasets, specifically reporting the average and median values of the 1−vmeasure for three distinct distance metrics. All entries in the provided data are marked with a question mark, indicating that the specific numerical evidence for the Jaccard, cosine, and their combined distance measures was withheld. Consequently, no relationships, changes, or performance exceptions between these distance methods can be identified or described from the available information.",
+      "stop": "eos"
+    },
+    {
+      "id": "r-csci-2-07",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "The table compares three distance metrics—JW, cosine, and a combined JW·cos approach—across 28 datasets, reporting their average and median word form similarities as percentages. The combined JW·cos metric consistently yields the lowest similarity scores, with an average of -1.65% and a median of -2.02%, indicating it is the most distinct or dissimilar measure among the three. In contrast, the standard cosine distance shows the highest similarity values, averaging 2.18% and mediating at 1.93%, while the JW distance falls in between with an average of -2.23% and a median of -2.64%.",
+      "stop": "eos"
+    },
+    {
+      "id": "r-csci-2-08",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "The table compares three distance metrics—JW, cosine, and their product (JW⋅cos)—across 28 datasets, reporting both average and median values of word form similarity. Cosine distance consistently yields the highest similarity scores, with an average of 8.17% and a median of 7.92%, indicating it identifies the strongest clustering patterns among the three methods. In contrast, the standard JW distance produces the lowest scores, averaging only 3.77%, while the combined JW⋅cos metric falls in between with an average of 4.39%, suggesting that multiplying the two measures does not enhance the similarity detection achieved by cosine distance alone.",
+      "stop": "eos"
+    },
+    {
+      "id": "r-csci-2-09",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "The table presents a comparison of word form similarities across 28 datasets, specifically reporting the average and median values of the 1−vmeasure for three distinct distance metrics. All entries in the provided data are marked with a question mark, indicating that the specific numerical evidence for the Jaccard, cosine, and their combined distance measures was withheld. Consequently, no relationships, changes, or performance exceptions between these distance methods can be identified or described from the available information.",
+      "stop": "eos"
+    },
+    {
+      "id": "r-csci-2-10",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "The table compares the performance of three distance metrics—JW, cosine, and a combined JW·cos approach—across 28 datasets using both average and median similarity measures. The JW metric yields the highest average similarity at 2.00% and the highest median at 1.90%, outperforming the other methods in both central tendency measures. In contrast, the combined JW·cos metric results in the lowest values, with an average of -2.10% and a median of -2.20%, indicating a significant drop in similarity compared to the individual metrics.",
+      "stop": "eos"
+    }
+  ]
+}

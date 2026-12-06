@@ -1,0 +1,466 @@
+[
+  {
+    "id": "p-3-1",
+    "A": {
+      "kind": "matrix",
+      "field": "Table 1: Performance of the question generation system on FEVER Dataset.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "[BOLD] Type of FEVER Set",
+          "type": "nominal",
+          "labels": [
+            "Training Set",
+            "Development Set",
+            "Test Set"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "[BOLD] Total Claims",
+            "[BOLD] Claims Converted to Questions",
+            "[BOLD] Conversion Accuracy",
+            "[BOLD] Total Questions",
+            "[BOLD] Questions per claim (Median)"
+          ]
+        }
+      ],
+      "values": [
+        [
+          145449,
+          131969,
+          90.73,
+          395717,
+          3
+        ],
+        [
+          19998,
+          17749,
+          88.75,
+          54422,
+          3
+        ],
+        [
+          9999,
+          8863,
+          88.63,
+          27359,
+          3
+        ]
+      ]
+    },
+    "B": {
+      "kind": "matrix",
+      "field": "Table 1: Performance of the question generation system on FEVER Dataset.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "[BOLD] Type of FEVER Set",
+          "type": "nominal",
+          "labels": [
+            "Training Set",
+            "Development Set",
+            "Test Set"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "[BOLD] Total Claims",
+            "[BOLD] Claims Converted to Questions",
+            "[BOLD] Conversion Accuracy",
+            "[BOLD] Total Questions",
+            "[BOLD] Questions per claim (Median)"
+          ]
+        }
+      ],
+      "values": [
+        [
+          9999,
+          8863,
+          88.63,
+          27359,
+          3
+        ],
+        [
+          145449,
+          131969,
+          90.73,
+          395717,
+          3
+        ],
+        [
+          19998,
+          17749,
+          88.75,
+          54422,
+          3
+        ]
+      ]
+    },
+    "description": "For the subtask of question generation, the results in Table 1 show that the system is able to generate questions given a claim with considerably good accuracy. The conversion accuracy is defined as the ratio of the number of claims in which the named entities are extracted to the number of claims. The results also support our assumption that the claims generally feature information about one or more entities. [CONTINUE] Ta"
+  },
+  {
+    "id": "p-3-2",
+    "A": {
+      "kind": "matrix",
+      "field": "TABLE V: F1 scores for TensorFlow MLP and ratio-based method from [1]",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "[BOLD] Model",
+          "type": "nominal",
+          "labels": [
+            "MLP",
+            "Ratio"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "[BOLD] F1 Unpruned",
+            "[BOLD] F1 Pruned"
+          ]
+        }
+      ],
+      "values": [
+        [
+          0.78,
+          0.81
+        ],
+        [
+          0.64,
+          0.58
+        ]
+      ]
+    },
+    "B": {
+      "kind": "matrix",
+      "field": "TABLE V: F1 scores for TensorFlow MLP and ratio-based method from [1]",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "[BOLD] Model",
+          "type": "nominal",
+          "labels": [
+            "MLP",
+            "Ratio"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "[BOLD] F1 Unpruned",
+            "[BOLD] F1 Pruned"
+          ]
+        }
+      ],
+      "values": [
+        [
+          0.64,
+          0.58
+        ],
+        [
+          0.78,
+          0.81
+        ]
+      ]
+    },
+    "description": "Table V shows our top performing model (the TensorFlow MLP) compared against the ratio-based model both on the unpruned and pruned data. [CONTINUE] The ratio-based model showed accuracies of 70% or lower as opposed to 80%"
+  },
+  {
+    "id": "p-3-3",
+    "A": {
+      "kind": "matrix",
+      "field": "Table 7: RetinaNet trained with 4 datasets (Drop Antr 1, Drop Antr 2, Drop Antr 3, and Drop Antr 4) performance measured against custom ground truth gt1 dataset. Precision, recall, F1-score and number of mis-classified predictions for RetinaNet trained on four different sets of data.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "Training Dataset for RetinaNet",
+          "type": "nominal",
+          "labels": [
+            "Drop Antr 1",
+            "Drop Antr 2",
+            "Drop Antr 3",
+            "Drop Antr 4"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "Prec.",
+            "Rec.",
+            "F1",
+            "mis-class."
+          ]
+        }
+      ],
+      "values": [
+        [
+          0.65,
+          0.56,
+          0.6,
+          380
+        ],
+        [
+          0.6,
+          0.67,
+          0.63,
+          781
+        ],
+        [
+          0.55,
+          0.64,
+          0.59,
+          838
+        ],
+        [
+          0.58,
+          0.66,
+          0.62,
+          738
+        ]
+      ]
+    },
+    "B": {
+      "kind": "matrix",
+      "field": "Table 7: RetinaNet trained with 4 datasets (Drop Antr 1, Drop Antr 2, Drop Antr 3, and Drop Antr 4) performance measured against custom ground truth gt1 dataset. Precision, recall, F1-score and number of mis-classified predictions for RetinaNet trained on four different sets of data.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "Training Dataset for RetinaNet",
+          "type": "nominal",
+          "labels": [
+            "Drop Antr 1",
+            "Drop Antr 2",
+            "Drop Antr 3",
+            "Drop Antr 4"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "Prec.",
+            "Rec.",
+            "F1",
+            "mis-class."
+          ]
+        }
+      ],
+      "values": [
+        [
+          0.58,
+          0.66,
+          0.62,
+          738
+        ],
+        [
+          0.65,
+          0.56,
+          0.6,
+          380
+        ],
+        [
+          0.6,
+          0.67,
+          0.63,
+          781
+        ],
+        [
+          0.55,
+          0.64,
+          0.59,
+          838
+        ]
+      ]
+    },
+    "description": "Results from the same experiments but using ground truth sets gt1 and gt2 are shown in tables 7 and 8 respectively. [CONTINUE] the performance looks very different. All versions of RetinaNet showed an increased level of performance for the inter annotator curated datasets, gt1 and gt2, than for the original dataset gt3. [CONTINUE] Another observation from these experiments is that for models trained with data from annotators that disagree with the majority, the model produces more candidate predictions for the same algorithm configuration (compare tables 7 and 8)."
+  },
+  {
+    "id": "p-3-4",
+    "A": {
+      "kind": "matrix",
+      "field": "Table 2: Features ranked in order of importance.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "Feature",
+          "type": "nominal",
+          "labels": [
+            "depth_in_hierarchy",
+            "G.Ngrams_2008_max",
+            "gloss_length",
+            "polysemy_max",
+            "word_length_min",
+            "nr_of_partOfs",
+            "nr_of_hyponyms",
+            "nr_of_synonyms",
+            "nr_of_direct_hypernyms"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "All",
+            "Tool",
+            "Fruit",
+            "Music"
+          ]
+        }
+      ],
+      "values": [
+        [
+          9,
+          9,
+          9,
+          9
+        ],
+        [
+          1,
+          1,
+          1,
+          3
+        ],
+        [
+          2,
+          2,
+          5,
+          2
+        ],
+        [
+          3,
+          4,
+          7,
+          1
+        ],
+        [
+          4,
+          3,
+          4,
+          6
+        ],
+        [
+          5,
+          5,
+          3,
+          4
+        ],
+        [
+          6,
+          8,
+          2,
+          8
+        ],
+        [
+          7,
+          6,
+          6,
+          5
+        ],
+        [
+          8,
+          7,
+          8,
+          7
+        ]
+      ]
+    },
+    "B": {
+      "kind": "matrix",
+      "field": "Table 2: Features ranked in order of importance.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "Feature",
+          "type": "nominal",
+          "labels": [
+            "depth_in_hierarchy",
+            "G.Ngrams_2008_max",
+            "gloss_length",
+            "polysemy_max",
+            "word_length_min",
+            "nr_of_partOfs",
+            "nr_of_hyponyms",
+            "nr_of_synonyms",
+            "nr_of_direct_hypernyms"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "All",
+            "Tool",
+            "Fruit",
+            "Music"
+          ]
+        }
+      ],
+      "values": [
+        [
+          1,
+          1,
+          1,
+          3
+        ],
+        [
+          2,
+          2,
+          5,
+          2
+        ],
+        [
+          3,
+          4,
+          7,
+          1
+        ],
+        [
+          4,
+          3,
+          4,
+          6
+        ],
+        [
+          5,
+          5,
+          3,
+          4
+        ],
+        [
+          6,
+          8,
+          2,
+          8
+        ],
+        [
+          7,
+          6,
+          6,
+          5
+        ],
+        [
+          8,
+          7,
+          8,
+          7
+        ],
+        [
+          9,
+          9,
+          9,
+          9
+        ]
+      ]
+    },
+    "description": "Table 2 lists the importance of each variable in the global model and in the three single domain models, where the variable with the highest weight is ranked 1. The lists are relatively stable, with some marked differences, such as the importance of the gloss length and the number of partOf relations for music and fruit, respectively."
+  }
+]

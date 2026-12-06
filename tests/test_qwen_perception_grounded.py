@@ -87,3 +87,27 @@ def test_loading_exact_final_block_and_pairing(tmp_path):
         torch.save(dict(state, **mutation), path)
         with pytest.raises(ValueError):
             load_language(lm, path)
+
+
+def test_switching_language_depth_replaces_the_entire_previous_update(tmp_path):
+    lm = backbone()
+    last, middle = MARKET_LAYERS[-1], MARKET_LAYERS[-2]
+    path = tmp_path / 'language.pt'
+    saved = {}
+    for layer, value in ((last, 0.25), (middle, 0.5)):
+        weights = {k: torch.full_like(p, value) for k, p in language_parameters(lm, layer).items()}
+        saved[layer] = dict(base=MODEL_9B, revision=REVISION, steps=2, numeric_adapter_sha256='a'*64, language=weights)
+        if layer != last:
+            saved[layer]['language_layer'] = layer
+    for layer in (last, middle, last):
+        torch.save(saved[layer], path)
+        load_language(lm, path, expected_numeric_sha='a'*64)
+        for name, param in lm.named_parameters():
+            if name in saved[layer]['language']:
+                assert torch.equal(param, saved[layer]['language'][name])
+            elif '.lora_B.' in name:
+                assert torch.count_nonzero(param) == 0
+    torch.save({**saved[last], 'language_layer': middle}, path)
+    with pytest.raises(ValueError, match='weights'):
+        load_language(lm, path)
+    assert all(torch.equal(p, saved[last]['language'][name]) for name, p in language_parameters(lm).items())

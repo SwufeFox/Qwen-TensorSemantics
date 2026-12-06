@@ -1,0 +1,37 @@
+[
+  {
+    "name": "caption-fresh-open-references",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/grounded-captions/open",
+      "--split",
+      "test",
+      "--out",
+      "output/grounded-captions/open/reference",
+      "--arms",
+      "text,blank,soft,place",
+      "--adapter",
+      "output/fit/adapter.pt",
+      "--codec",
+      "records/qwen-evidence/perception-744/places/codec.pt",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "192",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/grounded-captions/open/reference/text/summary.json",
+      "output/grounded-captions/open/reference/blank/summary.json",
+      "output/grounded-captions/open/reference/soft/summary.json",
+      "output/grounded-captions/open/reference/place/summary.json"
+    ],
+    "telemetry": true
+  }
+]

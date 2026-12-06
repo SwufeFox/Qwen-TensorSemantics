@@ -5,6 +5,7 @@ from datetime import date
 from io import TextIOWrapper
 import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 from scripts.qwen_market_preflight import daily_value, digest
@@ -23,7 +24,8 @@ FAMILIES = ('negative_breadth', 'daily_wins', 'same_sign')
 OPEN = 'Explain this whole object to a reader. Support your explanation with numbers, dates and named industries, and describe what the observations can establish.'
 
 
-def read_sections(rows):
+def read_sections(rows, year=2025):
+    prefix = f'{year:04d}'
     sections = {}
     reader = iter(rows)
     for row in reader:
@@ -40,7 +42,7 @@ def read_sections(rows):
             if not row or not row[0].strip():
                 break
             stamp = row[0].strip()
-            if stamp.startswith('2025'):
+            if stamp.startswith(prefix):
                 day = date.fromisoformat(stamp)
                 if day in table or len(row) != len(header):
                     raise ValueError(f'invalid row for {day} in {title}')
@@ -112,16 +114,20 @@ def judgments(metrics, anchor, index):
     return (e > c if index % 2 else c > e, l > w if index % 2 else w > l, same)
 
 
-def build(path):
+def build(path, *, session_offset=0):
+    if session_offset < 0:
+        raise ValueError('session offset must be nonnegative')
     with ZipFile(path) as z, z.open('30_Industry_Portfolios_Daily.csv') as raw, TextIOWrapper(raw, encoding='utf-8-sig', newline='') as text:
         assets, tables = read_sections(csv.reader(text))
     common = sorted(tables[0].keys() & tables[1].keys())
     objects, cases, enrollment = [], [], {}
     for i, anchor in enumerate(ANCHORS):
-        dates = [d for d in common if (d.month - 1) // 3 == i][:5]
+        dates = [d for d in common if (d.month - 1) // 3 == i][session_offset:session_offset + 5]
         if len(dates) != 5:
             raise ValueError(f'incomplete quarter {i + 1}')
         scene = f'multifield-2025-q{i + 1}'
+        if session_offset:
+            scene += f'-session-{session_offset + 1}'
         enrollment[scene] = dict(dates=[d.isoformat() for d in dates], anchor=anchor)
         more, other = ('capitalization', 'equal') if i % 2 == 0 else ('equal', 'capitalization')
         questions = [f'On {dates[-1]}, among industries with both returns observed, did {more} weighting produce more negative industry returns than {other} weighting?',
@@ -154,9 +160,60 @@ def generate(path, out):
     (out / 'design.json').write_bytes((json.dumps(design, indent=2) + '\n').encode())
 
 
+def product_columns(obj, *, adjacent):
+    """Expose an explicit (industry, field) product axis for same-unit scalar fields."""
+    from scripts.qwen_perception_interface import financial_fields
+
+    fields = list(financial_fields(obj))
+    units = {field['unit'] for _, field in fields}
+    if len(units) != 1 or any(field['kind'] != 'matrix' for _, field in fields):
+        raise ValueError('a product-column panel requires same-unit scalar fields')
+    definitions = {field['field']: definition for definition, field in fields}
+    if len(definitions) != len(fields):
+        raise ValueError('field names must be unique')
+    industries = range(len(obj['assets']))
+    field_indices = range(len(fields))
+    coordinates = ([(j, i) for j in industries for i in field_indices] if adjacent else
+                   [(j, i) for i in field_indices for j in industries])
+    description = ('Daily returns of named industry portfolios. Column labels are (industry, field) pairs. '
+                   'Field definitions: ' + json.dumps(definitions, ensure_ascii=False, sort_keys=True)
+                   + '. Original axes: ' + json.dumps(obj['axes'], ensure_ascii=False))
+    labels = [json.dumps([obj['assets'][j], fields[i][1]['field']], ensure_ascii=False, separators=(',', ':'))
+              for j, i in coordinates]
+    values = [[fields[i][1]['values'][t][j] for j, i in coordinates] for t in range(len(obj['dates']))]
+    return dict(kind='matrix', field=description, unit=next(iter(units)), dates=obj['dates'], assets=labels, values=values)
+
+
+def generate_layouts(path, out):
+    if digest(path) != ZIP_HASH:
+        raise ValueError('industry archive source hash mismatch')
+    if out.exists():
+        raise FileExistsError(out)
+    objects, cases, enrollment = build(path, session_offset=30)
+    worlds = {'original', 'changed', 'definitions'}
+    cases = [c for c in cases if c['world'] in worlds and c['family'] in ('negative_breadth', 'daily_wins')]
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=out.parent) as temporary:
+        stage = Path(temporary) / 'release'
+        for name in ('blocked', 'adjacent'):
+            rows = [dict(scene=r['scene'], world=r['world'], obj=product_columns(r['obj'], adjacent=name == 'adjacent'), facts='')
+                    for r in objects if r['world'] in worlds]
+            directory = stage / name
+            hashes = save_inputs(directory, rows, cases)
+            design = dict(source='Both published French 30-industry daily portfolio weighting schemes', source_sha256=ZIP_HASH,
+                          sampling='Trading sessions 31 through 35 of each 2025 quarter, all industries and both fields.',
+                          layout=name, enrollment=enrollment, worlds=sorted(worlds), questions=len(cases), sha256=hashes)
+            (directory / 'design.json').write_bytes((json.dumps(design, indent=2) + '\n').encode())
+        stage.rename(out)
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--industry-zip', required=True, type=Path)
     parser.add_argument('--out', required=True, type=Path)
+    parser.add_argument('--layout-study', action='store_true', help='generate equal-length product-axis orders on a separate four-window release')
     args = parser.parse_args()
-    generate(args.industry_zip, args.out)
+    if args.layout_study:
+        generate_layouts(args.industry_zip, args.out)
+    else:
+        generate(args.industry_zip, args.out)

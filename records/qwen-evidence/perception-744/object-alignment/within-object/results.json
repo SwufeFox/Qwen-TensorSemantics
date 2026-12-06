@@ -1,0 +1,330 @@
+{
+  "training": {
+    "matched": {
+      "epochs": {
+        "1": {
+          "both_objects_prefer_true_caption": 4,
+          "mean_each_object_margin": 0.05690142512321472
+        },
+        "2": {
+          "both_objects_prefer_true_caption": 8,
+          "mean_each_object_margin": 0.06399347633123398
+        },
+        "3": {
+          "both_objects_prefer_true_caption": 8,
+          "mean_each_object_margin": 0.06538903154432774
+        },
+        "4": {
+          "both_objects_prefer_true_caption": 7,
+          "mean_each_object_margin": 0.06686248071491718
+        }
+      },
+      "max_rank_loss_replay_diff": 2.9542234436519266e-08,
+      "weight_sha256": "c1372c8a574287af07964fe967c993f67ad9023ffc15ddc10b9e6becb9581e02",
+      "fit_seconds": 50.855829935018846,
+      "peak_allocated_bytes": 18991024128
+    },
+    "balanced": {
+      "epochs": {
+        "1": {
+          "both_objects_prefer_true_caption": 4,
+          "mean_each_object_margin": 0.05613345094025135
+        },
+        "2": {
+          "both_objects_prefer_true_caption": 7,
+          "mean_each_object_margin": 0.06100019812583923
+        },
+        "3": {
+          "both_objects_prefer_true_caption": 7,
+          "mean_each_object_margin": 0.062155989930033684
+        },
+        "4": {
+          "both_objects_prefer_true_caption": 7,
+          "mean_each_object_margin": 0.06023898534476757
+        }
+      },
+      "max_rank_loss_replay_diff": 6.286909448594002e-08,
+      "weight_sha256": "1c32a170c7bbe1341141a6d59243fff7d1c13cd67a1532a3c26ad7efbd8fa487",
+      "fit_seconds": 50.80562380201445,
+      "peak_allocated_bytes": 18991024128
+    }
+  },
+  "neutral_training_preference": {
+    "before": {
+      "qualitative": {
+        "pairs": 32,
+        "within_both": 6,
+        "interaction_positive": 28,
+        "correct_sources_both": 22,
+        "median_worse_object_gap": -0.20081434524056574
+      },
+      "quoted": {
+        "pairs": 32,
+        "within_both": 16,
+        "interaction_positive": 32,
+        "correct_sources_both": 32,
+        "median_worse_object_gap": 0.030396072476633562
+      }
+    },
+    "aggregate_matched": {
+      "qualitative": {
+        "pairs": 32,
+        "within_both": 10,
+        "interaction_positive": 30,
+        "correct_sources_both": 23,
+        "median_worse_object_gap": -0.12237760827557864
+      },
+      "quoted": {
+        "pairs": 32,
+        "within_both": 16,
+        "interaction_positive": 32,
+        "correct_sources_both": 32,
+        "median_worse_object_gap": 0.007076076043207591
+      }
+    },
+    "aggregate_balanced": {
+      "qualitative": {
+        "pairs": 32,
+        "within_both": 10,
+        "interaction_positive": 30,
+        "correct_sources_both": 23,
+        "median_worse_object_gap": -0.12502663202313902
+      },
+      "quoted": {
+        "pairs": 32,
+        "within_both": 16,
+        "interaction_positive": 32,
+        "correct_sources_both": 32,
+        "median_worse_object_gap": -0.0014674720060279256
+      }
+    },
+    "within_matched": {
+      "qualitative": {
+        "pairs": 32,
+        "within_both": 11,
+        "interaction_positive": 30,
+        "correct_sources_both": 23,
+        "median_worse_object_gap": -0.057023042714311245
+      },
+      "quoted": {
+        "pairs": 32,
+        "within_both": 16,
+        "interaction_positive": 32,
+        "correct_sources_both": 32,
+        "median_worse_object_gap": 0.012762330608872663
+      }
+    },
+    "within_balanced": {
+      "qualitative": {
+        "pairs": 32,
+        "within_both": 11,
+        "interaction_positive": 29,
+        "correct_sources_both": 23,
+        "median_worse_object_gap": -0.05297889797252053
+      },
+      "quoted": {
+        "pairs": 32,
+        "within_both": 16,
+        "interaction_positive": 32,
+        "correct_sources_both": 32,
+        "median_worse_object_gap": 0.01805236483636219
+      }
+    }
+  },
+  "full_numerical_inputs": 1610,
+  "source_disjoint": {
+    "French": 0,
+    "FRED": 0
+  },
+  "fresh_open": {
+    "text": {
+      "descriptions": 16,
+      "scenes": 8,
+      "identified": 16,
+      "identified_by_relationship": 16,
+      "identified_coordinate_only": 0,
+      "abstained": 0,
+      "wrong": 0,
+      "any_supported": 16,
+      "any_contradicted": 16,
+      "identified_by_relationship_without_contradictions": 0,
+      "pairs_both_identified": 8,
+      "pairs_both_identified_by_relationship": 8,
+      "supported_relation": 16,
+      "qualitative_errors": 15,
+      "quantity_errors": 14,
+      "supported_relation_without_qualitative_error": 1,
+      "identified_by_relationship_without_qualitative_error": 1,
+      "pairs_both_relationally_identified_without_qualitative_error": 0
+    },
+    "blank": {
+      "descriptions": 16,
+      "scenes": 8,
+      "identified": 0,
+      "identified_by_relationship": 0,
+      "identified_coordinate_only": 0,
+      "abstained": 16,
+      "wrong": 0,
+      "any_supported": 12,
+      "any_contradicted": 10,
+      "identified_by_relationship_without_contradictions": 0,
+      "pairs_both_identified": 0,
+      "pairs_both_identified_by_relationship": 0,
+      "supported_relation": 2,
+      "qualitative_errors": 8,
+      "quantity_errors": 6,
+      "supported_relation_without_qualitative_error": 2,
+      "identified_by_relationship_without_qualitative_error": 0,
+      "pairs_both_relationally_identified_without_qualitative_error": 0
+    },
+    "place": {
+      "descriptions": 16,
+      "scenes": 8,
+      "identified": 16,
+      "identified_by_relationship": 15,
+      "identified_coordinate_only": 1,
+      "abstained": 0,
+      "wrong": 0,
+      "any_supported": 16,
+      "any_contradicted": 16,
+      "identified_by_relationship_without_contradictions": 0,
+      "pairs_both_identified": 8,
+      "pairs_both_identified_by_relationship": 7,
+      "supported_relation": 16,
+      "qualitative_errors": 16,
+      "quantity_errors": 13,
+      "supported_relation_without_qualitative_error": 0,
+      "identified_by_relationship_without_qualitative_error": 0,
+      "pairs_both_relationally_identified_without_qualitative_error": 0
+    },
+    "aggregate_matched": {
+      "descriptions": 16,
+      "scenes": 8,
+      "identified": 12,
+      "identified_by_relationship": 12,
+      "identified_coordinate_only": 0,
+      "abstained": 3,
+      "wrong": 1,
+      "any_supported": 15,
+      "any_contradicted": 15,
+      "identified_by_relationship_without_contradictions": 1,
+      "pairs_both_identified": 5,
+      "pairs_both_identified_by_relationship": 5,
+      "supported_relation": 15,
+      "qualitative_errors": 15,
+      "quantity_errors": 9,
+      "supported_relation_without_qualitative_error": 1,
+      "identified_by_relationship_without_qualitative_error": 1,
+      "pairs_both_relationally_identified_without_qualitative_error": 0
+    },
+    "aggregate_balanced": {
+      "descriptions": 16,
+      "scenes": 8,
+      "identified": 9,
+      "identified_by_relationship": 9,
+      "identified_coordinate_only": 0,
+      "abstained": 7,
+      "wrong": 0,
+      "any_supported": 15,
+      "any_contradicted": 16,
+      "identified_by_relationship_without_contradictions": 0,
+      "pairs_both_identified": 2,
+      "pairs_both_identified_by_relationship": 2,
+      "supported_relation": 15,
+      "qualitative_errors": 16,
+      "quantity_errors": 11,
+      "supported_relation_without_qualitative_error": 0,
+      "identified_by_relationship_without_qualitative_error": 0,
+      "pairs_both_relationally_identified_without_qualitative_error": 0
+    },
+    "within_matched": {
+      "descriptions": 16,
+      "scenes": 8,
+      "identified": 15,
+      "identified_by_relationship": 15,
+      "identified_coordinate_only": 0,
+      "abstained": 0,
+      "wrong": 1,
+      "any_supported": 16,
+      "any_contradicted": 16,
+      "identified_by_relationship_without_contradictions": 0,
+      "pairs_both_identified": 7,
+      "pairs_both_identified_by_relationship": 7,
+      "supported_relation": 16,
+      "qualitative_errors": 16,
+      "quantity_errors": 14,
+      "supported_relation_without_qualitative_error": 0,
+      "identified_by_relationship_without_qualitative_error": 0,
+      "pairs_both_relationally_identified_without_qualitative_error": 0
+    },
+    "within_balanced": {
+      "descriptions": 16,
+      "scenes": 8,
+      "identified": 14,
+      "identified_by_relationship": 13,
+      "identified_coordinate_only": 1,
+      "abstained": 0,
+      "wrong": 2,
+      "any_supported": 16,
+      "any_contradicted": 16,
+      "identified_by_relationship_without_contradictions": 0,
+      "pairs_both_identified": 6,
+      "pairs_both_identified_by_relationship": 6,
+      "supported_relation": 16,
+      "qualitative_errors": 16,
+      "quantity_errors": 13,
+      "supported_relation_without_qualitative_error": 0,
+      "identified_by_relationship_without_qualitative_error": 0,
+      "pairs_both_relationally_identified_without_qualitative_error": 0
+    }
+  },
+  "repeat": {
+    "independently_rated": 56,
+    "same_selected_source_or_abstention": 56,
+    "same_basis": 56,
+    "same_error_flag": 56,
+    "same_qualitative_error": 56,
+    "same_quantity_error": 56
+  },
+  "neutral_finance": {
+    "matched": {
+      "contrasts": 24,
+      "positive": 19,
+      "ties": 0,
+      "negative": 5,
+      "mean_interaction": 0.07595718834450395,
+      "both_sentences_prefer_true_input": 8,
+      "correct_choice_on_both_inputs": 7
+    },
+    "balanced": {
+      "contrasts": 24,
+      "positive": 18,
+      "ties": 0,
+      "negative": 6,
+      "mean_interaction": 0.07081142339646788,
+      "both_sentences_prefer_true_input": 10,
+      "correct_choice_on_both_inputs": 7
+    }
+  },
+  "published": {
+    "matched": {
+      "charts": 16,
+      "positive": 15,
+      "zero": 0,
+      "negative": 1,
+      "mean_nats_per_token": 0.12244688441883987,
+      "median_nats_per_token": 0.10954086353262038
+    },
+    "balanced": {
+      "charts": 16,
+      "positive": 15,
+      "zero": 0,
+      "negative": 1,
+      "mean_nats_per_token": 0.12359925173675508,
+      "median_nats_per_token": 0.10684616094052046
+    }
+  },
+  "inference_receipt_sha256": "16e73967f76ee5e68af5682be1f32d356bfa58cf3dc9385af661364bde75341c",
+  "fresh_raw_vote_sha256": "3312e3332615418b6901a7f7fa1ed536123ff6bd399e00d5eea6494a8000f31b",
+  "analysis": "Such a source can be identified from one true relation even where the answer contains a contradictory second relationship. Changed token sequences and reader source attribution are therefore distinct from full-account factual correctness. No depth, prompt or early stopping selected on this holdout."
+}

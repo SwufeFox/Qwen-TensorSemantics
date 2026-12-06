@@ -1,0 +1,72 @@
+[
+  {
+    "name": "native-budget-final-text",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_thinking_finish",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/panel",
+      "--first",
+      "output/object-alignment/native-thinking/thinking/text",
+      "--out",
+      "output/object-alignment/native-thinking/finalization/text",
+      "--final-tokens",
+      "384"
+    ],
+    "requires": [
+      "output/object-alignment/native-thinking/finalization/text/summary.json",
+      "output/object-alignment/native-thinking/finalization/text/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "native-budget-final-soft",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_thinking_finish",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/panel",
+      "--first",
+      "output/object-alignment/native-thinking/thinking/soft",
+      "--out",
+      "output/object-alignment/native-thinking/finalization/soft",
+      "--final-tokens",
+      "384",
+      "--numeric",
+      "output/fit/adapter.pt"
+    ],
+    "requires": [
+      "output/object-alignment/native-thinking/finalization/soft/summary.json",
+      "output/object-alignment/native-thinking/finalization/soft/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "native-budget-final-place",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_thinking_finish",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/panel",
+      "--first",
+      "output/object-alignment/native-thinking/thinking/place",
+      "--out",
+      "output/object-alignment/native-thinking/finalization/place",
+      "--final-tokens",
+      "384",
+      "--numeric",
+      "records/qwen-evidence/perception-744/places/codec.pt"
+    ],
+    "requires": [
+      "output/object-alignment/native-thinking/finalization/place/summary.json",
+      "output/object-alignment/native-thinking/finalization/place/predictions.jsonl"
+    ],
+    "telemetry": true
+  }
+]

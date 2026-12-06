@@ -1,0 +1,32 @@
+{
+  "registered_utc": "2026-12-06T06:47:13.329471+00:00",
+  "question": "On complete numerical tensors, does giving each object its own true-versus-false caption pressure improve which facts the native Qwen spontaneously communicates?",
+  "reason": "In the fixed neutral prompt the frozen digit model had positive aggregate interaction on 28 of 32 training pairs yet chose the correct caption on both objects in only 6 pairs. In the first-answer recheck all eight full-data revisions remained qualitatively flawed.",
+  "training": {
+    "objects_sha256": "065aab57e2471c138cbd8476e791f827059e35a711f55996223b844efbee3929",
+    "captions_sha256": "8c9e99e67d05ee8d67d4b41a821c305941d38909a38ee0fee98c692e36888ce9",
+    "seed": 751,
+    "epochs": 4,
+    "alignment": [
+      "matched",
+      "decorrelated in each two-epoch cycle"
+    ],
+    "fixed": "Same two captions and the same four forwards, correct-pair CE, temperature 0.1, learning rate, epochs, last-block Qwen LoRA initialization, digit codec. Existing aggregate-margin conditions are comparison weights. New ranking term is the mean of the two softplus penalties, one within each complete object. False captions verified false in the earlier source-blind audit."
+  },
+  "new_data": {
+    "sampler": "Reuse the original order and window eligibility with all dates of the previous object-alignment panel added to the existing exclusions. Enroll two windows per form before fitting. Preserve all columns, raw units and temporal or unordered semantics.",
+    "primary": "All 8 new matched source windows: can both independent accounts identify their source by a relationship and remain free of any qualitative error? Also report counts by source, any qualitative error, quantity error, abstention, and sourced relation. Same openly worded question in every arm. No scored reference or hints shown to Qwen.",
+    "arms": [
+      "text",
+      "blank",
+      "place",
+      "aggregate_matched",
+      "aggregate_balanced",
+      "within_matched",
+      "within_balanced"
+    ],
+    "repeat": "Both worlds in the first enrolled window of all four forms. Blind actual source order and system identity; include unchanged repetitions in denominator, preserve stops."
+  },
+  "secondary": "Prior neutral-prompt 32 training windows for fit, previously used 24 qualitative financial contrasts and 16 independently published held-out captions for transfer. These earlier panels are repeated diagnostics. No stopping rules on either result.",
+  "limitation": "One training seed and 32 training pairs. Model-assisted ratings. Report equal, negative or positive results and retain every condition. No model promotion based on the new holdout alone."
+}

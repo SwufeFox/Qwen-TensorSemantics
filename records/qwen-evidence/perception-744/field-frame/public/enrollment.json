@@ -1,0 +1,282 @@
+{
+  "program": "scripts/qwen_perception_vistext.py",
+  "version": "1.2",
+  "program_sha256": "4a95b14a0363b254decddfe0cd59135af0c55420f4dafb86f3772b8a51b795d4",
+  "protocol_sha256": "05c08b230a5e2d8eabb762f4f45be0a27ef53fef16c044039e66ee1e2d242f47",
+  "citations": [
+    "Tang, Boggust & Satyanarayan (ACL 2023), VisText: A Benchmark for Semantically Rich Chart Captioning. https://aclanthology.org/2023.acl-long.401/",
+    "Kantharaj et al. (ACL 2022), Chart-to-Text: A Large-Scale Benchmark for Chart Summarization. https://aclanthology.org/2022.acl-long.277/"
+  ],
+  "archives": {
+    "tabular": {
+      "sha256": "ffa5fddffb35cae4852b2fdeb09b40d9384bb98b868746cc7004052983e7a238",
+      "url": "https://vis.csail.mit.edu/vistext/tabular.zip"
+    },
+    "vl_spec": {
+      "sha256": "e836bf64b2a65195e11fa59e1260dcce3113cbd1154b25788eb3173612ecdb88",
+      "url": "https://vis.csail.mit.edu/vistext/vl_spec.zip"
+    },
+    "scenegraphs": {
+      "sha256": "a45ce78471f20c55c04ba6ba20914fe7b26d3a7ebf2fbe927dfa9fbab51a16e0",
+      "url": "https://vis.csail.mit.edu/vistext/scenegraphs.zip"
+    }
+  },
+  "test_member": "data_test.json",
+  "upstream_revision": "cf30579a466f79049e71a106bd7664b8a66dc6c8",
+  "csv_url_base": "https://raw.githubusercontent.com/vis-nlp/Chart-to-text/cf30579a466f79049e71a106bd7664b8a66dc6c8/statista_dataset/dataset/data/",
+  "csv_sha256": {
+    "19928": "7ae91b5efc15aa9f1072ed74f2b2aa6d42e0edd86688239071cf4b36ef116091",
+    "22930": "bf0de9d391d0aeaf9b95d0f6e4050550efdcb8ad0ea980cd90cec041efe798fb",
+    "18418": "ea82ce9e3063d206701d84664e844a569af69de4fb6a43aa4c09e4fe9ea8ef6e",
+    "17378": "ae62f16dfe8a0bd6dfb3c90b56bc2ae0d9a85e3b21ae0a8d6fb88eeac85368b2",
+    "20188": "b5ad064db19392da3fef691dddd7bbfacb8541d8282fcdc7260491ea2e249e60",
+    "21410": "8a6e638b8663e86ff897d3ba89932ed72db9ed8b72905cfb75cf025804e85e53",
+    "5314": "dfc721a397728aa807956ca694c61bcd3321d8abfd9c7d570ebc5b7ac622c6c3",
+    "2035": "05e2b0183f632db6644b47cd9451c951dfc63c55c839df8701baf4e8e6336063",
+    "20357": "431851cd109fa9923130d8dd77765e368d2d8b7a74cb6675c59e55ce4ba65082",
+    "23735": "853802b08abe8b1e20afab16dd1b8c5ca8b790317ea66b7bf99efd4c4ddf07b6",
+    "2950": "9211878e1ec14189b88726541c97b9ff66375ee316308af6002a2a54dbbf42fc",
+    "14860": "93b38da969fd28c8a9850be4aad7a414faa0e335fd580e410beb3b784a1da221",
+    "9009": "7c9b03bb2a09efd527e3a99b740454098639619a97f1a077ec383533cba59d08",
+    "9934": "3bb1dfe492e166c780b2b73a9883046842e8918e65b894254e6cf6c81179e37a",
+    "6366": "c8539b1eacf952aa6015be113a797fb29db770faadb707283ff0f7c6de7484f4",
+    "12337": "bdbc1e786602c6ad9c0ff1d79d0f0d7c77d34f7614cd5351c46c5a0505c5b94e"
+  },
+  "test_captions": 1270,
+  "unique_test_images": 882,
+  "rank_prefix": "field-frame-confirm-753/",
+  "ranks_visited": 40,
+  "later_ranks_not_examined": 842,
+  "counts": {
+    "nominal": 8,
+    "annual": 8
+  },
+  "enrolled": [
+    "vistext-2328",
+    "vistext-3017",
+    "vistext-1957",
+    "vistext-1726",
+    "vistext-2392",
+    "vistext-2678",
+    "vistext-4764",
+    "vistext-2429",
+    "vistext-2428",
+    "vistext-3168",
+    "vistext-4106",
+    "vistext-1152",
+    "vistext-5748",
+    "vistext-5993",
+    "vistext-5044",
+    "vistext-572"
+  ],
+  "rejected": [
+    {
+      "rank": 1,
+      "img_id": "7053",
+      "caption_id": "7053_01",
+      "data_url": "multiColumn/data/305.tsv",
+      "stratum": "nominal",
+      "reason": "spec does not identify a single-column Statista series in data/[digits].tsv"
+    },
+    {
+      "rank": 2,
+      "img_id": "4227",
+      "caption_id": "4227_01",
+      "data_url": "data/3337.tsv",
+      "stratum": "nominal",
+      "reason": "chart ID in prior exclusion index"
+    },
+    {
+      "rank": 5,
+      "img_id": "7741",
+      "caption_id": "7741_01",
+      "data_url": "multiColumn/data/4776.tsv",
+      "stratum": "nominal",
+      "reason": "spec does not identify a single-column Statista series in data/[digits].tsv"
+    },
+    {
+      "rank": 6,
+      "img_id": "6031",
+      "caption_id": "6031_01",
+      "data_url": "multiColumn/data/1034.tsv",
+      "stratum": "nominal",
+      "reason": "spec does not identify a single-column Statista series in data/[digits].tsv"
+    },
+    {
+      "rank": 13,
+      "img_id": "6179",
+      "caption_id": "6179_01",
+      "data_url": "multiColumn/data/1287.tsv",
+      "stratum": "nominal",
+      "reason": "spec does not identify a single-column Statista series in data/[digits].tsv"
+    },
+    {
+      "rank": 15,
+      "img_id": "8603",
+      "caption_id": "8603_01",
+      "data_url": "multiColumn/data/690.tsv",
+      "stratum": "nominal",
+      "reason": "spec does not identify a single-column Statista series in data/[digits].tsv"
+    },
+    {
+      "rank": 16,
+      "img_id": "4795",
+      "caption_id": "4795_01",
+      "data_url": "data/5422.tsv",
+      "stratum": "annual",
+      "reason": "chart ID in prior exclusion index"
+    },
+    {
+      "rank": 17,
+      "img_id": "6581",
+      "caption_id": "6581_01",
+      "data_url": "multiColumn/data/1996.tsv",
+      "stratum": "annual",
+      "reason": "spec does not identify a single-column Statista series in data/[digits].tsv"
+    },
+    {
+      "rank": 20,
+      "img_id": "6169",
+      "caption_id": "6169_01",
+      "data_url": "multiColumn/data/1268.tsv",
+      "stratum": "annual",
+      "reason": "spec does not identify a single-column Statista series in data/[digits].tsv"
+    },
+    {
+      "rank": 21,
+      "img_id": "6942",
+      "caption_id": "6942_01",
+      "data_url": "multiColumn/data/2746.tsv",
+      "stratum": "nominal",
+      "reason": "stratum already filled; eligibility not evaluated"
+    },
+    {
+      "rank": 22,
+      "img_id": "2409",
+      "caption_id": "2409_01",
+      "data_url": "data/20250.tsv",
+      "stratum": "nominal",
+      "reason": "stratum already filled; eligibility not evaluated"
+    },
+    {
+      "rank": 23,
+      "img_id": "2740",
+      "caption_id": "2740_01",
+      "data_url": "data/21681.tsv",
+      "stratum": "nominal",
+      "reason": "stratum already filled; eligibility not evaluated"
+    },
+    {
+      "rank": 24,
+      "img_id": "3877",
+      "caption_id": "3877_01",
+      "data_url": "data/27060.tsv",
+      "stratum": "annual",
+      "reason": "chart ID in prior exclusion index"
+    },
+    {
+      "rank": 25,
+      "img_id": "2561",
+      "caption_id": "2561_01",
+      "data_url": "data/20905.tsv",
+      "stratum": "nominal",
+      "reason": "stratum already filled; eligibility not evaluated"
+    },
+    {
+      "rank": 26,
+      "img_id": "1073",
+      "caption_id": "1073_01",
+      "data_url": "data/14523.tsv",
+      "stratum": "nominal",
+      "reason": "stratum already filled; eligibility not evaluated"
+    },
+    {
+      "rank": 28,
+      "img_id": "5940",
+      "caption_id": "5940_01",
+      "data_url": "data/9733.tsv",
+      "stratum": "nominal",
+      "reason": "stratum already filled; eligibility not evaluated"
+    },
+    {
+      "rank": 31,
+      "img_id": "8629",
+      "caption_id": "8629_01",
+      "data_url": "multiColumn/data/706.tsv",
+      "stratum": "annual",
+      "reason": "spec does not identify a single-column Statista series in data/[digits].tsv"
+    },
+    {
+      "rank": 32,
+      "img_id": "8000",
+      "caption_id": "8000_01",
+      "data_url": "multiColumn/data/5418.tsv",
+      "stratum": "annual",
+      "reason": "spec does not identify a single-column Statista series in data/[digits].tsv"
+    },
+    {
+      "rank": 33,
+      "img_id": "8749",
+      "caption_id": "8749_01",
+      "data_url": "multiColumn/data/891.tsv",
+      "stratum": "annual",
+      "reason": "spec does not identify a single-column Statista series in data/[digits].tsv"
+    },
+    {
+      "rank": 34,
+      "img_id": "2609",
+      "caption_id": "2609_01",
+      "data_url": "data/21101.tsv",
+      "stratum": "nominal",
+      "reason": "stratum already filled; eligibility not evaluated"
+    },
+    {
+      "rank": 35,
+      "img_id": "1802",
+      "caption_id": "1802_01",
+      "data_url": "data/17713.tsv",
+      "stratum": "nominal",
+      "reason": "stratum already filled; eligibility not evaluated"
+    },
+    {
+      "rank": 36,
+      "img_id": "2848",
+      "caption_id": "2848_01",
+      "data_url": "data/22176.tsv",
+      "stratum": "nominal",
+      "reason": "stratum already filled; eligibility not evaluated"
+    },
+    {
+      "rank": 37,
+      "img_id": "5536",
+      "caption_id": "5536_01",
+      "data_url": "data/822.tsv",
+      "stratum": "nominal",
+      "reason": "stratum already filled; eligibility not evaluated"
+    },
+    {
+      "rank": 39,
+      "img_id": "7947",
+      "caption_id": "7947_01",
+      "data_url": "multiColumn/data/52.tsv",
+      "stratum": "annual",
+      "reason": "spec does not identify a single-column Statista series in data/[digits].tsv"
+    }
+  ],
+  "open_scenes": [
+    "vistext-2328",
+    "vistext-3017"
+  ],
+  "numeric_encoding": "Compare CSV percentages to MIT marks as exact fractions, then expose the original printed percentage magnitude and its % unit. Empty source cells require a matching missing mark. JSON null preserves missing and zero is observed.",
+  "numeric_hash_encoding": "SHA-256 of compact UTF-8 JSON vector of all exposed values in object row order, including nulls.",
+  "output_sha256": {
+    "panel/test.objects.jsonl": "cb20da9d4777445b23c5679bd05d133ed3dfb6cf25568d6f2a3b0289907718e6",
+    "open/test.objects.jsonl": "f6673d33a90ad5f9df72ee974f274fd12b79cc1ac2ad0f3f18df41a7e6c8194c",
+    "open/test.cases.jsonl": "d0f0b7759d1b25f60a97515edd54c934b1b83c80922a431693266e9721b5bc22",
+    "sentences.jsonl": "757633ccd2d2ef818030320ff922432630e93cafe4611b94e44ebb3c774053b0",
+    "source-index.json": "1d48a4d2853ddfa2f5103ff3a8e9e6aaad0ddc95a65513d133275bbaff729d7c",
+    "input-fidelity.json": "ef1eb72d5ae2ef98a30610c4d0553f0669575ebcfce1f9b6243338e6d50fb759"
+  },
+  "exclusion_index": "records/qwen-evidence/perception-744/vistext-transfer/source-index.json",
+  "exclusion_index_sha256": "44d79d424a3f2e17180e2d2fa738c90a3073f2b3b5b109df345dbda5554eca17"
+}

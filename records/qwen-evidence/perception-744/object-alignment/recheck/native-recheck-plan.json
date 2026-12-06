@@ -1,0 +1,22 @@
+[
+  {
+    "name": "native-whole-answer-recheck",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_recheck",
+      "--base9",
+      "base",
+      "--config",
+      "records/qwen-evidence/perception-744/object-alignment/recheck/conditions.json",
+      "--out",
+      "output/object-alignment/recheck"
+    ],
+    "requires": [
+      "output/object-alignment/recheck/summary.json",
+      "output/object-alignment/recheck/text_full/predictions.jsonl",
+      "output/object-alignment/recheck/trained_full/predictions.jsonl",
+      "output/object-alignment/recheck/trained_mask/predictions.jsonl"
+    ],
+    "telemetry": true
+  }
+]

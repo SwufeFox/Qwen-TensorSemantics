@@ -104,3 +104,36 @@ def test_sections_reordered_and_masks_ties_zero():
         tables[0][days[0]]['Food'], tables[1][days[0]]['Food'] = cap, equal
         _, obj = next(panel.worlds(days, assets, tables, 0))
         assert panel.judgments(panel.measures(obj), 'Food', 0)[2] is expected
+
+
+def test_product_axis_preserves_names_masks_units_and_all_field_values():
+    fields = [dict(name='F', kind='matrix', definition='First scheme.', unit='pp', values=[[0, 91]], mask=[[True, False]]),
+              dict(name='G', kind='matrix', definition='Second scheme.', unit='pp', values=[[-3, 4]], mask=[[True, True]])]
+    obj = dict(dates=['d'], assets=['A/1', 'B,2'], axes=['date', 'industry'], fields=fields)
+    expected = {('A/1', 'F'): 0, ('B,2', 'F'): None, ('A/1', 'G'): -3, ('B,2', 'G'): 4}
+    blocked, adjacent = [panel.product_columns(obj, adjacent=x) for x in (False, True)]
+    for view in (blocked, adjacent):
+        labels = [tuple(json.loads(label)) for label in view['assets']]
+        assert dict(zip(labels, view['values'][0], strict=True)) == expected
+        assert view['dates'] == ['d'] and view['unit'] == 'pp'
+        assert 'First scheme.' in view['field'] and 'Second scheme.' in view['field']
+    assert blocked['field'] == adjacent['field'] and blocked['assets'] != adjacent['assets']
+    with pytest.raises(ValueError, match='same-unit'):
+        panel.product_columns(dict(obj, fields=[fields[0], dict(fields[1], unit='USD')]), adjacent=True)
+
+
+def test_two_layout_releases_have_identical_tasks_and_recoverable_semantic_coordinates():
+    directory = RECORDS.parent / 'field-order'
+    def inputs(order, kind):
+        return [json.loads(s) for s in (directory / order / f'test.{kind}.jsonl').read_text(encoding='utf-8').splitlines()]
+    cases = inputs('blocked', 'cases')
+    assert cases == inputs('adjacent', 'cases') and len(cases) == len({c['id'] for c in cases}) == 24
+    original_dates = {d for r in json.loads((RECORDS / 'design.json').read_bytes())['enrollment'].values() for d in r['dates']}
+    for blocked, adjacent in zip(inputs('blocked', 'objects'), inputs('adjacent', 'objects'), strict=True):
+        a, b = blocked['obj'], adjacent['obj']
+        assert (blocked['scene'], blocked['world']) == (adjacent['scene'], adjacent['world'])
+        assert a['dates'] == b['dates'] and original_dates.isdisjoint(a['dates'])
+        assert a['field'] == b['field'] and a['unit'] == b['unit'] and len(set(a['assets'])) == 60
+        for left, right in zip(a['values'], b['values'], strict=True):
+            assert dict(zip(a['assets'], left, strict=True)) == dict(zip(b['assets'], right, strict=True))
+        assert a['assets'] != b['assets'] and len(a['dates']) == 5

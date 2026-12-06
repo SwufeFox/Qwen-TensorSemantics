@@ -24,8 +24,7 @@ TRAIN_SHA = '122c6c297e66f63361cfe089145a5505dd0393e684f49f6578c4cadc87865d38'
 REVISION = REVISIONS[MODEL_9B]
 
 
-def language_parameters(lm):
-    """Check the complete injection layout; export only the final adapted block."""
+def _all_language_parameters(lm):
     details = lm.tensor_semantics_lora
     blocks = {'mlp': LORA_PROJECTIONS, 'self_attn': ATTENTION_PROJECTIONS['full_attention'][1]}
     targets = {f'model.layers.{i}.{block}.{proj}': LORA_RANK for i in MARKET_LAYERS
@@ -37,11 +36,23 @@ def language_parameters(lm):
     params = {k: v for k, v in lm.named_parameters() if '.lora_' in k}
     if params.keys() != expected:
         raise ValueError('incompatible LoRA parameter names')
-    final = f'model.layers.{MARKET_LAYERS[-1]}.'
+    return params
+
+
+def _block_prefix(layer):
+    if type(layer) is not int or layer not in MARKET_LAYERS:
+        raise ValueError(f'unsupported adapted Qwen block {layer!r}')
+    return f'model.layers.{layer}.'
+
+
+def language_parameters(lm, layer=MARKET_LAYERS[-1]):
+    """Select one trainable block on a backbone with zero updates elsewhere."""
+    prefix = _block_prefix(layer)
+    params = _all_language_parameters(lm)
     for name, p in params.items():
-        if '.lora_B.' in name and not name.startswith(final) and torch.count_nonzero(p).item():
-            raise ValueError('earlier LoRA blocks must be at their initial zero update')
-    return {k: v for k, v in params.items() if k.startswith(final)}
+        if '.lora_B.' in name and not name.startswith(prefix) and torch.count_nonzero(p).item():
+            raise ValueError('unselected LoRA blocks must have zero update')
+    return {k: v for k, v in params.items() if k.startswith(prefix)}
 
 
 def _restore(lm, state, expected_numeric_sha):
@@ -54,7 +65,9 @@ def _restore(lm, state, expected_numeric_sha):
     if not re.fullmatch('[a-f0-9]{64}', state['numeric_adapter_sha256']) or (
             expected_numeric_sha is not None and state['numeric_adapter_sha256'] != expected_numeric_sha):
         raise ValueError('numeric adapter hash mismatch')
-    params = language_parameters(lm)
+    prefix = _block_prefix(state.get('language_layer', MARKET_LAYERS[-1]))
+    all_params = _all_language_parameters(lm)
+    params = {k: p for k, p in all_params.items() if k.startswith(prefix)}
     weights = state['language']
     if weights.keys() != params.keys() or any(weights[k].shape != p.shape or weights[k].dtype != p.dtype
                                               for k, p in params.items()):
@@ -63,17 +76,20 @@ def _restore(lm, state, expected_numeric_sha):
     if any(m.merged or list(m.active_adapters) != ['default'] for m in modules):
         raise ValueError('expected unmerged default adapters')
     with torch.no_grad():
-        for k, p in params.items():
-            p.copy_(weights[k])
+        for k, p in all_params.items():
+            if k in weights:
+                p.copy_(weights[k])
+            elif '.lora_B.' in k:
+                p.zero_()
         for module in modules:
             module.enable_adapters(True)
     return lm.requires_grad_(False).eval()
 
 
 def load_language(lm, path, *, expected_numeric_sha=None):
-    """Install an exported language condition on the pinned, freshly injected backbone."""
+    """Install one complete trained block, replacing the previous language condition."""
     state = torch.load(path, weights_only=True, map_location='cpu')
-    if set(state) != {'base', 'revision', 'steps', 'numeric_adapter_sha256', 'language'} or not (
+    if set(state) - {'language_layer'} != {'base', 'revision', 'steps', 'numeric_adapter_sha256', 'language'} or not (
             type(state['steps']) is int and state['steps'] > 0):
         raise ValueError('expected final language export')
     return _restore(lm, state, expected_numeric_sha)
@@ -131,7 +147,7 @@ def update(lm, adapter, tokenizer, before, after, obj, task, rng):
     suffix = encode('\n' + prompt + after)
     worlds = []
     for world, text, ids, focus in zip((obj, changed), targets, labels, positions, strict=True):
-        layout = object_layout(world, tokenizer, 'soft', before)
+        layout = object_layout(world, tokenizer, 'soft', before, adapter=adapter)
         with torch.no_grad():
             payload = layout_embeddings(layout, emb, adapter)
             inputs = torch.cat((payload, emb(torch.tensor(suffix + ids, device=device))))[None]

@@ -1,0 +1,139 @@
+{
+  "completed": {
+    "open-fit-absolute": {
+      "seconds": 439.14621472358704,
+      "argv": [
+        "-m",
+        "scripts.qwen_perception_open_fit",
+        "--base9",
+        "base",
+        "--initial",
+        "output/fit/adapter.pt",
+        "--train",
+        "records/qwen-evidence/perception-744/data/train.jsonl",
+        "--out",
+        "output/open-alignment/absolute/fit",
+        "--steps",
+        "96",
+        "--seed",
+        "749",
+        "--objective",
+        "absolute"
+      ]
+    },
+    "open-fit-contrast": {
+      "seconds": 440.11634516716003,
+      "argv": [
+        "-m",
+        "scripts.qwen_perception_open_fit",
+        "--base9",
+        "base",
+        "--initial",
+        "output/fit/adapter.pt",
+        "--train",
+        "records/qwen-evidence/perception-744/data/train.jsonl",
+        "--out",
+        "output/open-alignment/contrast/fit",
+        "--steps",
+        "96",
+        "--seed",
+        "749",
+        "--objective",
+        "contrast"
+      ]
+    },
+    "open-describe-shared": {
+      "seconds": 234.11028575897217,
+      "argv": [
+        "-m",
+        "scripts.qwen_perception_eval",
+        "--base9",
+        "base",
+        "--data",
+        "records/qwen-evidence/perception-744/open-source",
+        "--split",
+        "test",
+        "--out",
+        "output/open-alignment/descriptions/shared",
+        "--arms",
+        "text,blank,soft,place",
+        "--adapter",
+        "output/fit/adapter.pt",
+        "--codec",
+        "records/qwen-evidence/perception-744/places/codec.pt",
+        "--answer-style",
+        "evidence",
+        "--open-tokens",
+        "256",
+        "--batch-objects",
+        "--batch-size",
+        "12"
+      ]
+    },
+    "open-describe-absolute": {
+      "seconds": 57.090120792388916,
+      "argv": [
+        "-m",
+        "scripts.qwen_perception_eval",
+        "--base9",
+        "base",
+        "--data",
+        "records/qwen-evidence/perception-744/open-source",
+        "--split",
+        "test",
+        "--out",
+        "output/open-alignment/descriptions/absolute",
+        "--arm",
+        "soft",
+        "--adapter",
+        "output/open-alignment/absolute/fit/adapter.pt",
+        "--answer-style",
+        "evidence",
+        "--open-tokens",
+        "256",
+        "--batch-objects",
+        "--batch-size",
+        "12"
+      ]
+    },
+    "open-describe-contrast": {
+      "seconds": 54.04792094230652,
+      "argv": [
+        "-m",
+        "scripts.qwen_perception_eval",
+        "--base9",
+        "base",
+        "--data",
+        "records/qwen-evidence/perception-744/open-source",
+        "--split",
+        "test",
+        "--out",
+        "output/open-alignment/descriptions/contrast",
+        "--arm",
+        "soft",
+        "--adapter",
+        "output/open-alignment/contrast/fit/adapter.pt",
+        "--answer-style",
+        "evidence",
+        "--open-tokens",
+        "256",
+        "--batch-objects",
+        "--batch-size",
+        "12"
+      ]
+    }
+  },
+  "started": 1796525470.3469634,
+  "selection_sha256": "2e9bf6a6d4a0184a0eb75ab8a0dccfd73aea36898a5cce3da8efdaabac315f9b",
+  "verified_weights": {
+    "records/qwen-evidence/cell-binding/seed741/literal/adapter.pt": "ad06563cfaacaa230e75d5919a51196642db9528cd853820b6118cf3332adc03",
+    "output/fit/adapter.pt": "24cbb209b25de5d8a5248d7c714d340e8262c9a8201a8b1c38def6f6f1bf24e8",
+    "output/grounded/language.pt": "c088b22fc4e0da3c08270f4ce443cbf6926bae0e19434d82047d37e1497031e4",
+    "records/qwen-evidence/perception-744/places/codec.pt": "6a51c96e9ffe6920869cc6b9d1c20429341ad60e4886f320ff0ccd7c793f3766"
+  },
+  "selection_verified_epoch": 1796525470.3880177,
+  "status": "complete",
+  "phase": "finished",
+  "phase_started": 1796526640.8532476,
+  "ended": 1796526694.9015706
+}

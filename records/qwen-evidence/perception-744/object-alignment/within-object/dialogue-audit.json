@@ -1,0 +1,53 @@
+{
+  "input_sha256": "d42b914b2adf442479c0b66a6a5f64a7efe20a7498890c03227545241beb6ac7",
+  "chronological_values": {
+    "f": {
+      "a": [
+        4,
+        10,
+        7
+      ],
+      "b": [
+        2,
+        3,
+        2
+      ]
+    },
+    "g": {
+      "a": [
+        5,
+        11,
+        8
+      ],
+      "b": [
+        2,
+        8,
+        6
+      ]
+    }
+  },
+  "explicit_default": {
+    "generated_ids": 123,
+    "same_first_eos_ids_as_default": true
+  },
+  "trained": {
+    "language_sha256": "c1372c8a574287af07964fe967c993f67ad9023ffc15ddc10b9e6becb9581e02",
+    "actual_turns": [
+      {
+        "question": "这份记录反映了哪些值得注意的关系？请用三句话说明。",
+        "output_tokens": 124,
+        "stop": "eos"
+      },
+      {
+        "question": "哪一项判断最有证据支持？请指明所依据的字段及时间。",
+        "output_tokens": 160,
+        "stop": "eos"
+      }
+    ],
+    "observations": [
+      "The follow-up quotes 2 to 3 in f and 2 to 8 in g for asset b from August 10 to 11 correctly.",
+      "The first answer describes asset a as increasing daily, although its f and g values both fall on the final date. Neither field definition asserts independent sources."
+    ]
+  },
+  "generation_sha256": "183ffe46e97153ce4d8ed315fb6fe05efd9fe2511db8e132ddb70343d55f5034"
+}

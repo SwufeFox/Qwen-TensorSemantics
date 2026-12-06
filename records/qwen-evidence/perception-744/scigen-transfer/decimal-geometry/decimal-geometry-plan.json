@@ -1,0 +1,134 @@
+[
+  {
+    "name": "decimal-geometry-expert",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_recognition",
+      "run",
+      "--base9",
+      "base",
+      "--objects",
+      "records/qwen-evidence/perception-744/scigen-transfer/data/panel/test.objects.jsonl",
+      "--sentences",
+      "records/qwen-evidence/perception-744/scigen-transfer/data/sentences.jsonl",
+      "--arms",
+      "records/qwen-evidence/perception-744/scigen-transfer/decimal-geometry/conditions.json",
+      "--sentence-batch",
+      "1",
+      "--out",
+      "output/scigen-transfer/decimal-geometry/expert"
+    ],
+    "requires": [
+      "output/scigen-transfer/decimal-geometry/expert/summary.json",
+      "output/scigen-transfer/decimal-geometry/expert/likelihoods.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decimal-geometry-finance",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_recognition",
+      "run",
+      "--base9",
+      "base",
+      "--objects",
+      "records/qwen-evidence/perception-744/grounded-captions/open/test.objects.jsonl",
+      "--sentences",
+      "records/qwen-evidence/perception-744/grounded-captions/qualitative-recognition/statements.jsonl",
+      "--arms",
+      "records/qwen-evidence/perception-744/scigen-transfer/decimal-geometry/conditions.json",
+      "--sentence-batch",
+      "1",
+      "--out",
+      "output/scigen-transfer/decimal-geometry/finance"
+    ],
+    "requires": [
+      "output/scigen-transfer/decimal-geometry/finance/summary.json",
+      "output/scigen-transfer/decimal-geometry/finance/likelihoods.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decimal-geometry-public",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_recognition",
+      "run",
+      "--base9",
+      "base",
+      "--objects",
+      "records/qwen-evidence/perception-744/field-frame/public/panel/test.objects.jsonl",
+      "--sentences",
+      "records/qwen-evidence/perception-744/field-frame/public/sentences.jsonl",
+      "--arms",
+      "records/qwen-evidence/perception-744/scigen-transfer/decimal-geometry/conditions.json",
+      "--sentence-batch",
+      "1",
+      "--out",
+      "output/scigen-transfer/decimal-geometry/public"
+    ],
+    "requires": [
+      "output/scigen-transfer/decimal-geometry/public/summary.json",
+      "output/scigen-transfer/decimal-geometry/public/likelihoods.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decimal-geometry-open",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/scigen-transfer/data/open",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/scigen-transfer/decimal-geometry/fit/codec.pt",
+      "--batch-objects",
+      "--batch-size",
+      "12",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "384",
+      "--out",
+      "output/scigen-transfer/decimal-geometry/open"
+    ],
+    "requires": [
+      "output/scigen-transfer/decimal-geometry/open/summary.json",
+      "output/scigen-transfer/decimal-geometry/open/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decimal-geometry-chat",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_chat",
+      "--base9",
+      "base",
+      "--object",
+      "records/qwen-evidence/perception-744/serving/fields.json",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/scigen-transfer/decimal-geometry/fit/codec.pt",
+      "--max-new-tokens",
+      "384",
+      "--question",
+      "这份记录反映了哪些值得注意的关系？请用三句话说明。",
+      "--question",
+      "哪一项判断最有证据支持？请指明所依据的字段及时间。"
+    ],
+    "capture": "output/scigen-transfer/decimal-geometry/chat.jsonl",
+    "requires": [
+      "output/scigen-transfer/decimal-geometry/chat.jsonl"
+    ],
+    "telemetry": true
+  }
+]

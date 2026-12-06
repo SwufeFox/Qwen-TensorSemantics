@@ -1,0 +1,739 @@
+{
+  "program": "scripts/qwen_perception_vistext_train.py",
+  "program_sha256": "cba4d79b0d6dcb6e72f3db5b2f3eb9409d7f664cc0c4d192e8b30dbda7b0839f",
+  "source_helper": "scripts/qwen_perception_vistext.py",
+  "source_helper_sha256": "4a95b14a0363b254decddfe0cd59135af0c55420f4dafb86f3772b8a51b795d4",
+  "release_protocol_sha256": "d875c14a1945368096784f1a9c1a6f409768263581f1b1f489a37f39425fce62",
+  "release": {
+    "official_overview": "https://vis.csail.mit.edu/pubs/vistext/",
+    "tabular_sha256": "ffa5fddffb35cae4852b2fdeb09b40d9384bb98b868746cc7004052983e7a238",
+    "vl_spec_sha256": "e836bf64b2a65195e11fa59e1260dcce3113cbd1154b25788eb3173612ecdb88",
+    "scenegraphs_sha256": "a45ce78471f20c55c04ba6ba20914fe7b26d3a7ebf2fbe927dfa9fbab51a16e0",
+    "upstream_revision": "cf30579a466f79049e71a106bd7664b8a66dc6c8"
+  },
+  "archives": {
+    "tabular": {
+      "sha256": "ffa5fddffb35cae4852b2fdeb09b40d9384bb98b868746cc7004052983e7a238",
+      "url": "https://vis.csail.mit.edu/vistext/tabular.zip"
+    },
+    "vl_spec": {
+      "sha256": "e836bf64b2a65195e11fa59e1260dcce3113cbd1154b25788eb3173612ecdb88",
+      "url": "https://vis.csail.mit.edu/vistext/vl_spec.zip"
+    },
+    "scenegraphs": {
+      "sha256": "a45ce78471f20c55c04ba6ba20914fe7b26d3a7ebf2fbe927dfa9fbab51a16e0",
+      "url": "https://vis.csail.mit.edu/vistext/scenegraphs.zip"
+    }
+  },
+  "split_inventory": {
+    "data_validation.json": {
+      "sha256": "1180b22bd07aab6d6c272d0ba47aa7f57695559364fffc7e7aee23d79a27aca2",
+      "annotations": 1202,
+      "images": 883
+    },
+    "data_test.json": {
+      "sha256": "bfa5710c2352b54f6c41a1fdc0b05b01efd6c39a22137bb63af83c5e1c911fdc",
+      "annotations": 1270,
+      "images": 882
+    },
+    "data_validation_altseed.json": {
+      "sha256": "f6a735b2fafb1c7ee6337a8cc56e70069be0ff0ad6ca528d8bbcbd497facc033",
+      "annotations": 1251,
+      "images": 883
+    },
+    "data_test_altseed.json": {
+      "sha256": "2fae87938454cec807e4327163ad71e1b095ca4ebf43629e1a609b49adc0d1ca",
+      "annotations": 1199,
+      "images": 882
+    },
+    "data_train.json": {
+      "sha256": "ec402ab9b7e653340bc8f6e170216e7e567e70e2735a5f798ed690209399f82a",
+      "annotations": 9969,
+      "images": 7057
+    },
+    "L2L3_captions.json": {
+      "sha256": "d04998501d45cdc2ec3973474bc372f6d87162708c907f1b9692b19ccf64799b",
+      "annotations": 12441,
+      "images": 8822
+    }
+  },
+  "train_member": "data_train.json",
+  "rank_prefix": "published-training-754/",
+  "ranks_visited": 128,
+  "unvisited_train_charts": 6929,
+  "per_stratum": 32,
+  "counts": {
+    "annual": 32,
+    "nominal": 32
+  },
+  "enrolled": [
+    "vistext-1072",
+    "vistext-3814",
+    "vistext-2224",
+    "vistext-1951",
+    "vistext-2722",
+    "vistext-489",
+    "vistext-2601",
+    "vistext-4901",
+    "vistext-5813",
+    "vistext-5971",
+    "vistext-5092",
+    "vistext-1207",
+    "vistext-3031",
+    "vistext-4789",
+    "vistext-518",
+    "vistext-5255",
+    "vistext-5411",
+    "vistext-874",
+    "vistext-5469",
+    "vistext-4438",
+    "vistext-3313",
+    "vistext-1695",
+    "vistext-834",
+    "vistext-846",
+    "vistext-252",
+    "vistext-3590",
+    "vistext-399",
+    "vistext-3624",
+    "vistext-462",
+    "vistext-3857",
+    "vistext-3552",
+    "vistext-172",
+    "vistext-3324",
+    "vistext-4330",
+    "vistext-5692",
+    "vistext-3079",
+    "vistext-1902",
+    "vistext-2886",
+    "vistext-3084",
+    "vistext-791",
+    "vistext-535",
+    "vistext-4792",
+    "vistext-5509",
+    "vistext-5885",
+    "vistext-5334",
+    "vistext-544",
+    "vistext-4858",
+    "vistext-3873",
+    "vistext-259",
+    "vistext-5704",
+    "vistext-2546",
+    "vistext-171",
+    "vistext-4824",
+    "vistext-2289",
+    "vistext-913",
+    "vistext-1089",
+    "vistext-1767",
+    "vistext-186",
+    "vistext-5420",
+    "vistext-1934",
+    "vistext-3252",
+    "vistext-1694",
+    "vistext-3149",
+    "vistext-5683"
+  ],
+  "rejected": [
+    {
+      "rank": 3,
+      "rank_sha256": "003b9b8a1b0cca19cb9c547e5167e1dba772bb79d4fb1c24461885b25d2860c8",
+      "img_id": "6044",
+      "caption_id": "6044_01",
+      "data_url": "multiColumn/data/1058.tsv",
+      "reason": "upstream table in official validation or test"
+    },
+    {
+      "rank": 5,
+      "rank_sha256": "005b582b2888d55b6edcc603a4c2cea6c90be0e07769d481352ef659cff0aa87",
+      "img_id": "5976",
+      "caption_id": "5976_01",
+      "reason": "chart in official validation or test"
+    },
+    {
+      "rank": 6,
+      "rank_sha256": "008bb337885b50d14b7fe5848d2fd8c6cfed3377d774e35f0214debcc0b9db8e",
+      "img_id": "8208",
+      "caption_id": "8208_01",
+      "data_url": "multiColumn/data/5880.tsv",
+      "stratum": "nominal",
+      "reason": "spec does not identify a single-column Statista series in data/[digits].tsv"
+    },
+    {
+      "rank": 9,
+      "rank_sha256": "00ae7b55c781baacf4f4d6412a0de5b8d82e8dc030bb576c8fa11cc690e694f7",
+      "img_id": "6134",
+      "caption_id": "6134_01",
+      "data_url": "multiColumn/data/1205.tsv",
+      "reason": "upstream table in official validation or test"
+    },
+    {
+      "rank": 10,
+      "rank_sha256": "00b7efe6f7dd81a4152500ac9cf2343e491e205b5d227c518921f047da9865d8",
+      "img_id": "6602",
+      "caption_id": "6602_01",
+      "data_url": "multiColumn/data/2017.tsv",
+      "reason": "upstream table in official validation or test"
+    },
+    {
+      "rank": 12,
+      "rank_sha256": "00c833396040ed0b2a073c1f076013f576c1941b7e0b952be516c0e503fab6f9",
+      "img_id": "1076",
+      "caption_id": "1076_01",
+      "reason": "chart in official validation or test"
+    },
+    {
+      "rank": 13,
+      "rank_sha256": "00cb6705d939513cce64e15afdc1b58bc9ff577412383966d39defc6a636e710",
+      "img_id": "4926",
+      "caption_id": "4926_01",
+      "reason": "chart in official validation or test"
+    },
+    {
+      "rank": 14,
+      "rank_sha256": "00cc65e4684e751619a08e91e44dc93e576d282a7c91a01fee4f069b39b875d4",
+      "img_id": "7628",
+      "caption_id": "7628_01",
+      "data_url": "multiColumn/data/4475.tsv",
+      "reason": "upstream table in official validation or test"
+    },
+    {
+      "rank": 15,
+      "rank_sha256": "00d00d641c9372bbcbcbf8a31bc7412f4d1aa2cac27fb6efff146ddb24a269ac",
+      "img_id": "757",
+      "caption_id": "757_01",
+      "reason": "chart in official validation or test"
+    },
+    {
+      "rank": 16,
+      "rank_sha256": "00d4a4c62f046d88ca2523da86e5b1a7caa3c9cf794486dcfea388d11edd765e",
+      "img_id": "7172",
+      "caption_id": "7172_01",
+      "data_url": "multiColumn/data/3335.tsv",
+      "reason": "upstream table in official validation or test"
+    },
+    {
+      "rank": 17,
+      "rank_sha256": "00e287399306c22b0279db52c8e529dba9375e21693e740a47e4ab0b7ec7b05f",
+      "img_id": "8087",
+      "caption_id": "8087_01",
+      "data_url": "multiColumn/data/559.tsv",
+      "reason": "upstream table in official validation or test"
+    },
+    {
+      "rank": 20,
+      "rank_sha256": "00f0785a42aa0275d8927228130b038bdf434d74f01aaff4ef2d1478b0af4de0",
+      "img_id": "1730",
+      "caption_id": "1730_01",
+      "reason": "chart in official validation or test"
+    },
+    {
+      "rank": 22,
+      "rank_sha256": "0121a3bac96278f10905c94d5ac5f4751fa321bb1ab3d183cddfd1d680bb29eb",
+      "img_id": "7464",
+      "caption_id": "7464_01",
+      "data_url": "multiColumn/data/3995.tsv",
+      "reason": "upstream table in official validation or test"
+    },
+    {
+      "rank": 25,
+      "rank_sha256": "013b68f67a0b57ac27148ef6f6b5c49ea5a4dc6a56cd637396e159de7638dbdd",
+      "img_id": "6524",
+      "caption_id": "6524_01",
+      "reason": "chart in official validation or test"
+    },
+    {
+      "rank": 27,
+      "rank_sha256": "01842548ad1e73154a8ace95ea41f2fdded86d3f97984a201424222abef2ee6e",
+      "img_id": "6420",
+      "caption_id": "6420_01",
+      "reason": "chart in official validation or test"
+    },
+    {
+      "rank": 30,
+      "rank_sha256": "0186ca7b078222656696b9d13f11cf9bfd74d54e835bf58b80c008a9642570d3",
+      "img_id": "8729",
+      "caption_id": "8729_01",
+      "data_url": "multiColumn/data/869.tsv",
+      "stratum": "annual",
+      "reason": "spec does not identify a single-column Statista series in data/[digits].tsv"
+    },
+    {
+      "rank": 31,
+      "rank_sha256": "018c6caa5e76c0128409b24230e4c334f088c006441dc50bf3d99248c3ea814e",
+      "img_id": "4732",
+      "caption_id": "4732_01",
+      "reason": "chart in official validation or test"
+    },
+    {
+      "rank": 33,
+      "rank_sha256": "019499ad5aff3048802e39916c280e59b5f13171452ad0b7544fa7a84fd12ad4",
+      "img_id": "8256",
+      "caption_id": "8256_01",
+      "data_url": "multiColumn/data/5.tsv",
+      "reason": "upstream table in official validation or test"
+    },
+    {
+      "rank": 34,
+      "rank_sha256": "019522aa38c210910c1b686a3dfead20f7b27db874e63028ba05e3a77eb42e98",
+      "img_id": "6609",
+      "caption_id": "6609_01",
+      "data_url": "multiColumn/data/2036.tsv",
+      "stratum": "nominal",
+      "reason": "spec does not identify a single-column Statista series in data/[digits].tsv"
+    },
+    {
+      "rank": 36,
+      "rank_sha256": "01a1a3087f9f82c32ee9ed4323d5f96db219542a9359bcebf063fe19baf1f185",
+      "img_id": "8662",
+      "caption_id": "8662_01",
+      "data_url": "multiColumn/data/746.tsv",
+      "reason": "upstream table in official validation or test"
+    },
+    {
+      "rank": 38,
+      "rank_sha256": "01ae772e984b8ce0d2a04e461e999f5a073abc46c66762fde059664212c776bd",
+      "img_id": "7533",
+      "caption_id": "7533_01",
+      "data_url": "multiColumn/data/4226.tsv",
+      "stratum": "annual",
+      "reason": "spec does not identify a single-column Statista series in data/[digits].tsv"
+    },
+    {
+      "rank": 41,
+      "rank_sha256": "01c0341ce0936c52e94e64901eecb7b109f093ac542d72d1d784c5d5e2ced97c",
+      "img_id": "8120",
+      "caption_id": "8120_01",
+      "data_url": "multiColumn/data/5663.tsv",
+      "reason": "upstream table in official validation or test"
+    },
+    {
+      "rank": 42,
+      "rank_sha256": "01c625aac8496fb2df0204aa6cfd8b48e5d912b8c84d7806ac55f4d24ef47b83",
+      "img_id": "7332",
+      "caption_id": "7332_01",
+      "reason": "chart in official validation or test"
+    },
+    {
+      "rank": 43,
+      "rank_sha256": "01f7c1767ab8e053744daf293f16ee12d2b2be6afc4b48b57f0884f8f67ad87e",
+      "img_id": "125",
+      "caption_id": "125_01",
+      "data_url": "data/10503.tsv",
+      "stratum": "nominal",
+      "reason": "outside 4–40 complete source rows"
+    },
+    {
+      "rank": 45,
+      "rank_sha256": "0216852839a2953256eac8cc2c357598cb66ba5a1a4c71d22cc53768dbf4d701",
+      "img_id": "8740",
+      "caption_id": "8740_01",
+      "data_url": "multiColumn/data/882.tsv",
+      "stratum": "nominal",
+      "reason": "spec does not identify a single-column Statista series in data/[digits].tsv"
+    },
+    {
+      "rank": 46,
+      "rank_sha256": "021b098e8db8c93d16ca3ed93a50f3d7ed537b20072361e5d61473f8ab449c15",
+      "img_id": "7303",
+      "caption_id": "7303_01",
+      "data_url": "multiColumn/data/3618.tsv",
+      "stratum": "nominal",
+      "reason": "spec does not identify a single-column Statista series in data/[digits].tsv"
+    },
+    {
+      "rank": 54,
+      "rank_sha256": "024d5573e5555ee00e3179b55fa986c4864ad6aa6de0b336ec65f14300107b56",
+      "img_id": "8135",
+      "caption_id": "8135_01",
+      "data_url": "multiColumn/data/5679.tsv",
+      "reason": "upstream table in official validation or test"
+    },
+    {
+      "rank": 56,
+      "rank_sha256": "026f6054631a43a909dc7b31d51b753e670f42b84950e3d1087280adc0ec6f38",
+      "img_id": "4746",
+      "caption_id": "4746_01",
+      "reason": "chart in official validation or test"
+    },
+    {
+      "rank": 58,
+      "rank_sha256": "028497767a1f2b6329183e7ca4bf0de7bef3831f1e5545566a964658b1215c93",
+      "img_id": "2779",
+      "caption_id": "2779_01",
+      "reason": "chart in official validation or test"
+    },
+    {
+      "rank": 59,
+      "rank_sha256": "02887d25f37bdbccd5f567da0c3e2f2a986d44835e7b28d3e01dc17914fef18f",
+      "img_id": "6591",
+      "caption_id": "6591_01",
+      "data_url": "multiColumn/data/2000.tsv",
+      "reason": "upstream table in official validation or test"
+    },
+    {
+      "rank": 60,
+      "rank_sha256": "028cf372ba3b30cd7c7abf6a0249eb8b91265f687c6612779e567f5a36ed1992",
+      "img_id": "4282",
+      "caption_id": "4282_01",
+      "reason": "chart in official validation or test"
+    },
+    {
+      "rank": 63,
+      "rank_sha256": "02a4901ddcc9547d31dd7d2e874666d356e5ad169132cba9b3c30686bd9875b9",
+      "img_id": "6525",
+      "caption_id": "6525_01",
+      "data_url": "multiColumn/data/1873.tsv",
+      "stratum": "nominal",
+      "reason": "spec does not identify a single-column Statista series in data/[digits].tsv"
+    },
+    {
+      "rank": 69,
+      "rank_sha256": "02d562f02c7d39a203292f99a34b36e5b568da763a78bdf5d37140c4919a94e5",
+      "img_id": "6650",
+      "caption_id": "6650_01",
+      "data_url": "multiColumn/data/2092.tsv",
+      "stratum": "annual",
+      "reason": "spec does not identify a single-column Statista series in data/[digits].tsv"
+    },
+    {
+      "rank": 70,
+      "rank_sha256": "02e92317b33fadbf62701140c5a00faef94b1806aafa9f69fbdd1d8e57629700",
+      "img_id": "5128",
+      "caption_id": "5128_01",
+      "reason": "chart in official validation or test"
+    },
+    {
+      "rank": 71,
+      "rank_sha256": "02ee813b6054cfea37ea0f0c1fe844324ccded3cc4934ff118d187ee71a3e927",
+      "img_id": "5988",
+      "caption_id": "5988_01",
+      "reason": "chart in official validation or test"
+    },
+    {
+      "rank": 73,
+      "rank_sha256": "0310adc5a9d45f7ebbff89bcc843070210e8af3436f500e46ba69f0ac4b5766f",
+      "img_id": "6419",
+      "caption_id": "6419_01",
+      "data_url": "multiColumn/data/1744.tsv",
+      "reason": "upstream table in official validation or test"
+    },
+    {
+      "rank": 74,
+      "rank_sha256": "03188958db693f289a81dc4d1811c623eafdd3396a542510dbe45f97120dadeb",
+      "img_id": "6160",
+      "caption_id": "6160_01",
+      "reason": "chart in official validation or test"
+    },
+    {
+      "rank": 81,
+      "rank_sha256": "035d1a06ec8f205214b5a6d0c078c9ebb712008787acc09ad43cbb51c985d686",
+      "img_id": "4263",
+      "caption_id": "4263_01",
+      "reason": "chart in official validation or test"
+    },
+    {
+      "rank": 82,
+      "rank_sha256": "037184a06c1c6148217595433a55b3db23a20e50952b20a1e32e2431bf6e5b60",
+      "img_id": "6096",
+      "caption_id": "6096_01",
+      "data_url": "multiColumn/data/113.tsv",
+      "stratum": "annual",
+      "reason": "spec does not identify a single-column Statista series in data/[digits].tsv"
+    },
+    {
+      "rank": 83,
+      "rank_sha256": "037b94d28e09668b6e13f929131b8f2cedc6b2d1f6f3fcb1550cf9ef54bd6a16",
+      "img_id": "6045",
+      "caption_id": "6045_01",
+      "reason": "chart in official validation or test"
+    },
+    {
+      "rank": 84,
+      "rank_sha256": "037cb2287f8cd41cfc53074ba12b9a6b3797ece275ee98fa6eceee66cc436d9f",
+      "img_id": "7839",
+      "caption_id": "7839_01",
+      "data_url": "multiColumn/data/4977.tsv",
+      "stratum": "nominal",
+      "reason": "spec does not identify a single-column Statista series in data/[digits].tsv"
+    },
+    {
+      "rank": 86,
+      "rank_sha256": "03884c6adeeea744c902c6cc3cc62d65397dedc4408d617a08032483299e27cb",
+      "img_id": "833",
+      "caption_id": "833_01",
+      "reason": "chart in official validation or test"
+    },
+    {
+      "rank": 90,
+      "rank_sha256": "03a9447be385a53acc1e694dcc52192a590297ed186af9caa8a3565aa8e0cb0f",
+      "img_id": "379",
+      "caption_id": "379_01",
+      "reason": "chart in official validation or test"
+    },
+    {
+      "rank": 92,
+      "rank_sha256": "03b01b790bfe02111621111b2c337bc5fedc714872cd594795d4afa63201d96c",
+      "img_id": "6951",
+      "caption_id": "6951_01",
+      "data_url": "multiColumn/data/2765.tsv",
+      "stratum": "nominal",
+      "reason": "spec does not identify a single-column Statista series in data/[digits].tsv"
+    },
+    {
+      "rank": 93,
+      "rank_sha256": "03c3ff5aaf4ce77c10f9a515da3ee8b9723268b327f79d6c1a46f46ae594c579",
+      "img_id": "8100",
+      "caption_id": "8100_01",
+      "data_url": "multiColumn/data/560.tsv",
+      "reason": "upstream table in official validation or test"
+    },
+    {
+      "rank": 95,
+      "rank_sha256": "03c870edd51efcbae6096fbedf9647360272b5d2009dbbb2d98433f6be9ea674",
+      "img_id": "6493",
+      "caption_id": "6493_01",
+      "data_url": "multiColumn/data/1847.tsv",
+      "reason": "upstream table in official validation or test"
+    },
+    {
+      "rank": 96,
+      "rank_sha256": "03cc3ba15f44c76abea308aae0e4aeeb85402ee85787274bbff550d9a6750989",
+      "img_id": "7",
+      "caption_id": "7_01",
+      "reason": "chart in official validation or test"
+    },
+    {
+      "rank": 97,
+      "rank_sha256": "03d811f7149aa9df14cbcfab243b6a843189767e5121bc9fbad76f799edfdf90",
+      "img_id": "6042",
+      "caption_id": "6042_01",
+      "data_url": "multiColumn/data/1058.tsv",
+      "reason": "upstream table in official validation or test"
+    },
+    {
+      "rank": 98,
+      "rank_sha256": "03de13e2f16b88142980013bf041e48db0ae4e864cdab917c330b59a550c1224",
+      "img_id": "8509",
+      "caption_id": "8509_01",
+      "data_url": "multiColumn/data/6612.tsv",
+      "stratum": "annual",
+      "reason": "spec does not identify a single-column Statista series in data/[digits].tsv"
+    },
+    {
+      "rank": 101,
+      "rank_sha256": "03f8fbaa83ee424dbb5740f3601f5e277704721fec6b3d331af4479ebc788320",
+      "img_id": "7899",
+      "caption_id": "7899_01",
+      "data_url": "multiColumn/data/5103.tsv",
+      "stratum": "annual",
+      "reason": "spec does not identify a single-column Statista series in data/[digits].tsv"
+    },
+    {
+      "rank": 104,
+      "rank_sha256": "0415037bd1dd5c350be8ace4a5232c743ccde8f8fe47ed35aee315d9f8857a69",
+      "img_id": "8565",
+      "caption_id": "8565_01",
+      "data_url": "multiColumn/data/680.tsv",
+      "stratum": "annual",
+      "reason": "spec does not identify a single-column Statista series in data/[digits].tsv"
+    },
+    {
+      "rank": 106,
+      "rank_sha256": "042ee397d8efc223c5138434da10ba1ca51287e7734cc149df04adc7ed612e15",
+      "img_id": "6028",
+      "caption_id": "6028_01",
+      "data_url": "multiColumn/data/1020.tsv",
+      "stratum": "annual",
+      "reason": "spec does not identify a single-column Statista series in data/[digits].tsv"
+    },
+    {
+      "rank": 109,
+      "rank_sha256": "045348995a736c62999013de3dda46896708675bae93fa46f5671586bdc6ec91",
+      "img_id": "1353",
+      "caption_id": "1353_01",
+      "reason": "chart in official validation or test"
+    },
+    {
+      "rank": 113,
+      "rank_sha256": "0469538bad94e01ac90810542284bded884badfb5d10bc551bc9d6c7e745b2c9",
+      "img_id": "6757",
+      "caption_id": "6757_01",
+      "data_url": "multiColumn/data/2326.tsv",
+      "stratum": "nominal",
+      "reason": "stratum already filled; eligibility not evaluated"
+    },
+    {
+      "rank": 116,
+      "rank_sha256": "048022e78ae100cc5fda8e31ad57e9ee205d14db079861ca9dcc74168f510a95",
+      "img_id": "3464",
+      "caption_id": "3464_01",
+      "data_url": "data/25094.tsv",
+      "stratum": "nominal",
+      "reason": "stratum already filled; eligibility not evaluated"
+    },
+    {
+      "rank": 117,
+      "rank_sha256": "04999b9215e879dc5c34255b41e23b4a9019a44fd26072cc7177749c18fd474c",
+      "img_id": "4838",
+      "caption_id": "4838_01",
+      "data_url": "data/5599.tsv",
+      "stratum": "nominal",
+      "reason": "stratum already filled; eligibility not evaluated"
+    },
+    {
+      "rank": 118,
+      "rank_sha256": "049d5336bbf8334b7dda8f981320ff123471b34d98d147b01fd8d9e800bb92e7",
+      "img_id": "1193",
+      "caption_id": "1193_01",
+      "reason": "chart in official validation or test"
+    },
+    {
+      "rank": 120,
+      "rank_sha256": "04acf87ed35e26651e8624ce31910c13aa234a9425db61c908fa65345c6990b2",
+      "img_id": "3951",
+      "caption_id": "3951_01",
+      "data_url": "data/27363.tsv",
+      "stratum": "nominal",
+      "reason": "stratum already filled; eligibility not evaluated"
+    },
+    {
+      "rank": 121,
+      "rank_sha256": "04b6000ea3e848d75ab4eebd9c44b245f0167b866be53324112c64dfd5d22337",
+      "img_id": "6934",
+      "caption_id": "6934_01",
+      "data_url": "multiColumn/data/2720.tsv",
+      "stratum": "annual",
+      "reason": "spec does not identify a single-column Statista series in data/[digits].tsv"
+    },
+    {
+      "rank": 122,
+      "rank_sha256": "04c057eb44932bb2347693bf2beb290cba9e1d8c98b089889a137c9c3a777d3f",
+      "img_id": "876",
+      "caption_id": "876_01",
+      "data_url": "data/13654.tsv",
+      "stratum": "nominal",
+      "reason": "stratum already filled; eligibility not evaluated"
+    },
+    {
+      "rank": 123,
+      "rank_sha256": "04c11b8162979a82ee2018adc93a478d02f685217e46f99cfe26be328ea128c0",
+      "img_id": "1465",
+      "caption_id": "1465_01",
+      "reason": "chart in official validation or test"
+    },
+    {
+      "rank": 125,
+      "rank_sha256": "04cfd6750ee04386cd24e2d76aae11c1b89c9ffaf0f3bab167192524e7fae1e4",
+      "img_id": "7858",
+      "caption_id": "7858_01",
+      "data_url": "multiColumn/data/5003.tsv",
+      "stratum": "nominal",
+      "reason": "stratum already filled; eligibility not evaluated"
+    },
+    {
+      "rank": 126,
+      "rank_sha256": "04d0640506e0dd9e69c0776505a4e1c914553255a3c5d3851576f66826d9435d",
+      "img_id": "4691",
+      "caption_id": "4691_01",
+      "data_url": "data/5020.tsv",
+      "stratum": "nominal",
+      "reason": "stratum already filled; eligibility not evaluated"
+    },
+    {
+      "rank": 127,
+      "rank_sha256": "04d082b19e4f937495aee3f5a59751abaa79b021e2626506a487d8829c2d6d94",
+      "img_id": "4600",
+      "caption_id": "4600_01",
+      "data_url": "data/4697.tsv",
+      "stratum": "nominal",
+      "reason": "stratum already filled; eligibility not evaluated"
+    }
+  ],
+  "exposure": {
+    "training_charts": 64,
+    "published_captions": 64,
+    "object_worlds": 128,
+    "source_rows": 914,
+    "observed_measurements": 914,
+    "missing_measurements": 0,
+    "observed_zeros": 0
+  },
+  "csv_sha256": {
+    "14516": "bff8c9b48e8640e6425a785b9dc5e4612956f18a066676d6a8ac6b7495845606",
+    "26783": "6466d550201bb54a1c6d674c61d3aa0f52328dfa2d8e2fb68d2d5817b148d63f",
+    "19508": "51e93235f79f409eaeb42de656ac8b69eb6ba7abb6c9aa4c6c992ec788e77a6f",
+    "18383": "889633491f1358b717bc903f809129c69d414a04936316274c64c8614117cafb",
+    "21614": "f4e53cb48fcafd22b014d54e9b3021870c03a1ff677f439eacd4d6e63f53a51a",
+    "11963": "85fd114a64f56ef3c824b3937a02de732c3712c06bdc9de2d6629e4fad600968",
+    "21065": "2d015ba3d70f8623eaadc47d6251d006ee4e9ee396bb74da9bd2b40b05482ac9",
+    "5840": "892972afb391202bd6859b506c2f3f3ba34efe8ee1809bbc43548941d9219d8c",
+    "9230": "9976ace593d24e354aa43023f8b2f84f45788839515fab74490cc1dad1847766",
+    "9856": "2849ec41a6d2fb58f38f82e7726aa1f38ca47b1e2c5233caf2f8b9f9b995cd0a",
+    "6571": "e28066323a3ac8fb4bdb1090d7404f92b2276ab3b9949f014de2979368d536b9",
+    "15086": "23979326b3ad69b7ac1f41fe19fb3cfffae02fc586721c4015ac703f213957d8",
+    "23035": "3cbc96b0a41d9df2f8d782ea0f6768d6ed61b81f0220d66a2d3fc834d095895a",
+    "539": "d142f42b114aec36d2bdbfe0a6254f9727c3a893ad2fc3b8e33865e6478100f2",
+    "12106": "f5fe48a40895b2258d4a6b7dd8eeb95d3325ed832735d866eca206fbeef40bb4",
+    "7168": "86f1e9a1624d909432dba2ec0b2b2032775e18ac32b69fc2e555bdae81c69447",
+    "7723": "2ee6e466c5b979f0b55e1410457f3c50ef096be4fa7d34e9e606eb0bd9db972a",
+    "13647": "721619774eb978d16190cf73d24bebb76669479de78910573f7662ac956f060a",
+    "7912": "b3899640530008bff73775bed5fd741c7cb2c163218135db18691e94e45dd890",
+    "10503": "bbc83c5be0040d8465231b7e50bd244d09a74f77ce9d59c20a554b65dfe83ead",
+    "4111": "2edfdb26352768a0f8c256b96f74b16b80fa5541bb665699ad65478948a16d75",
+    "24411": "989171a2641854d6c7fc1b2bec14ded2725e0cb8ce52278d8e9192dcc513f452",
+    "17220": "f47df7b02c199abdb1cfff1af76d4c9e6c5bdc85f1af759366c85a75995847a2",
+    "13473": "19896d0b9d71c98777320b66e3262e16f770f870cd2ad964eb09c93aee09bc50",
+    "13523": "f61e5b46b96fd332faa25478bd491e4d36691dcfae5bfd6a19ba5f7e4be9610f",
+    "1097": "f529b2d45b35e7b85e6bf10c9dff27ac802f5e65609f8e54ee71874f7dcd60b1",
+    "25764": "23b75ab46ae8051c2513ddb866144db658c3bfd39286372b1b41273c14592a72",
+    "11571": "f7eedd3b56a7e70eef064c86087ae53f8456567a287197f54f0142dcdd5f620a",
+    "2592": "9c8aa3d2e5bbccde287dda55aa8ea7d7eee093cc23f23f5ab83fbcfa14f37130",
+    "11856": "d3daf56400f1a1ceba323cdf7882504550389bef307d648bc3031d78e8f79bfa",
+    "26966": "71ff7b2a29f88c2ba3d12bf5a316d81e4d17366596cab6ed1d780d42e00b8a95",
+    "25559": "bd3771af55c7f91211e640d84f12fec3751709467252c908d39be47c7405b7ec",
+    "10710": "e934d7d4c283015576b3a6e825d8c62ad86a4335f2e7f2db304d46ae51ae3b0c",
+    "2444": "11049a1b68f2568990d02aaaf2deddb8b0f96012193c5ff594ee4c817f41fea5",
+    "3726": "83a718f2d27adf925846c4a991197ee6c9addef31cf7bae41cfc63294edec042",
+    "881": "61f23ff1292dcfbf4a72590bfb2312d492027ac133ac39bf6097b38597ee02ba",
+    "23266": "a1de7ebb4f078aa0d3d0d01b2572fe79ec669c00011e303b8f4089f3656c02a0",
+    "18151": "8e4c9ce1c420b74845f90b26bf17c2a2f4e6ac75b7639be97a6d8319c5543ae2",
+    "22327": "ed58201fa7c046e5cabee6093628b69ee25076384190cbf6cb84f8892ac9009f",
+    "23296": "9118447c3bc97e5ff2135367343d2066e083b1f0e7d7b3fedfe87c3caceb4646",
+    "13304": "8e01647cc2e9dad926721512e7827d181fd8ddb425c874e877cd716f0297cc40",
+    "12182": "7ce9e32187f65bf04acc4a2ea3a27990754d877f30dc1e778321fa9779b3a66f",
+    "540": "c6a7b84916a3b6d04d116387ef84814a2aae3b139fd6f6c45a9d3cbb50e26410",
+    "8112": "9016f22c73df42b07cc47858e23f3d192ea2aa532bb33a667dcebf73a4c6f4f1",
+    "955": "d933360d38553f22444ad13de8871536af88edfb7bdb23b0cefb8faabfc0ad85",
+    "7440": "fd375fce2592559bb8ec3725693ab30c64cd1ffb057f66ac0e86ccfb55dc0213",
+    "12212": "e1bb6fe845551193a5ec00337f80065b297e82ccaab35fea2f147b969f635d95",
+    "5689": "4a5ec23265b0a00c7843792407d1a51a0cc45cfae55a269b617d3cb61493bd8d",
+    "27044": "b920be87d69e4183fe2704029f96db98a8594d22d12051b78a34507a9ca7aed8",
+    "1102": "ef6b248689bf30c7c0aeaf7010348a5717be096703ceb5d1a3a38dbc367d177b",
+    "885": "5c4d4480e18337422d2781e78b0328e56f60ff841c3da4b895d448139e3543fe",
+    "20845": "24f3c5fdc60f4ec46d2d46bc31393fd7f0994ec98b78da3bb71b83fcf0f8546b",
+    "1069": "86f751009a20ec2e9b916747b1b1aacb58081ffdbaf60ea3480195021419c919",
+    "5546": "2325214dd1f24fc2d1ed5bebd72a9919584a4421da21ce5941fc93197a317ae8",
+    "19766": "1cd579da63c64f5e169524c3207e87ae332e57a2fbf4e39749910b01401b3e21",
+    "13855": "eb551d7ebb9cfa6ee14fbb3b66a1a12c901aa94d41ab4a5efb53c96ec93f24db",
+    "14583": "3aa7bdd1844c87c69552ade1617dac0af7f17404c355e748c0dede0f89375a79",
+    "17565": "6525717c3e89f8dbbd7aa460ce84b12e573c8a5ac9c3f83bbed0e8a79710d921",
+    "10756": "ca9e394b1fcc088cc7c1df2cd12ba3c27fe6e228479316f98b6633bcf23b1e5f",
+    "7749": "2624d14c43fa5cdd4885c7db35b699691c73493756d2bae409ca517255269374",
+    "18292": "7b661f92b8597b05c8203256ed26313c49de6151df804e1b511418364480e70f",
+    "24158": "d778aab80bb59378abf909a0525af887936c86a6f9acd8a27c38d6809b697137",
+    "1721": "b4c011adacaf74b2c5f8f62df6e4d8bcc0f3d57b72f4c18102c2e0a698ef82d6",
+    "23576": "d14db04f827858e382075afb899820403d7398519e4e9af760c93ef8d1689239",
+    "8777": "37b5ab9b95b0f9de0976d72eeb83f6e74d7d7894e946625349e0baee60c70794"
+  },
+  "csv_cache": "upstream/<upstream_id>.csv",
+  "csv_url_base": "https://raw.githubusercontent.com/vis-nlp/Chart-to-text/cf30579a466f79049e71a106bd7664b8a66dc6c8/statista_dataset/dataset/data/",
+  "selection": "Minimum published caption_id for each standard train image; ascending rank SHA-256 then image ID. Held-out image and upstream identity exclusions include both official seeds.",
+  "input_scope": "Title, axis wording, printed unit, complete dimension labels and one measurement per source row. Blank CSV cells map to null only with verified corresponding missing marks. Zero is observed. The published caption is a separate training target.",
+  "numeric_hash_encoding": "SHA-256 of compact UTF-8 JSON of the complete object-order vector, including nulls.",
+  "output_sha256": {
+    "objects.jsonl": "5a9121410f839c602412d84dad95a4db2b35e074aa4c1cf18bfe12a2b8334a40",
+    "captions.jsonl": "16503cb83fa0003e2b89968b5565376428f129321e0c8aca4cbddf92f9f06f2c",
+    "source-index.json": "932edb470419c836c90074412ea031f280e8ed296c67550f53bc4e555ca7160f",
+    "source-exclusions.json": "393980f956847e35fa0c618b667a6011539cec8fa96aafea9d73a472393aea12",
+    "input-fidelity.json": "282e19e136b487d55ca5ffb63ef53c677a673df0d4df39293f390e1337a95376"
+  }
+}

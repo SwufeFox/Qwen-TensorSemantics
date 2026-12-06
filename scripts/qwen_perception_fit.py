@@ -19,8 +19,9 @@ from time import perf_counter
 import torch
 from torch.nn import functional as F
 
-from scripts.qwen_perception_interface import (FORMAT, LITERAL_CHECKPOINT, ObjectAdapter, cell_text,
-                                               layout_embeddings, load_adapter, object_layout)
+from scripts.qwen_perception_interface import (DECIMAL_FRAME, FORMAT, LITERAL_CHECKPOINT, ObjectAdapter,
+                                               cell_text, layout_embeddings, load_adapter, object_layout,
+                                               set_field_frame)
 from tensor_semantics.qwen import MODEL_9B, REVISIONS, chat_frame, load_qwen, model_runtime, model_source
 
 HISTORICAL_SHA256 = 'ad06563cfaacaa230e75d5919a51196642db9528cd853820b6118cf3332adc03'
@@ -185,7 +186,7 @@ def training_step(lm, adapter, tokenizer, before, after, obj, task, rng):
         return ids(tokenizer(text, add_special_tokens=False)['input_ids'])
 
     native = object_layout(obj, tokenizer, 'text', before)
-    soft = object_layout(obj, tokenizer, 'soft', before)
+    soft = object_layout(obj, tokenizer, 'soft', before, adapter=adapter)
     coordinates = []
     if task == 'readback':
         question, target, coordinates = readback(obj, rng)
@@ -249,6 +250,8 @@ def run(args):
     if checkpoint.exists() and not args.resume:
         raise FileExistsError('checkpoint.pt exists; pass --resume to continue its schedule')
     state = torch.load(checkpoint, map_location='cpu', weights_only=True) if args.resume else None
+    if state is not None and args.field_frame is not None and state.get('field_frame', 'raw') != args.field_frame:
+        raise ValueError('resume requires the same field frame as the optimizer checkpoint')
     if state is not None and any(state.get(k, 'none' if k == 'scale_augmentation' else None) != v
                                  for k, v in config.items()):
         raise ValueError('resume requires identical base, initializer, data, seed, objective and total steps')
@@ -268,6 +271,10 @@ def run(args):
         raise RuntimeError('expected the independently trained 9B output head')
     adapter = (load_adapter(checkpoint, device) if state is not None
                else initial_adapter(args.initial, device, initial_hash)).requires_grad_(True).train()
+    frame_mode = args.field_frame or getattr(adapter, 'field_frame', 'raw')
+    set_field_frame(adapter, frame_mode)
+    if frame_mode != 'raw':
+        config['field_frame'] = frame_mode
     optimizer = torch.optim.AdamW(adapter.parameters(), lr=FIT.lr, weight_decay=0.)
     start, trace = 0, []
     if state is not None:
@@ -339,6 +346,7 @@ def main():
     parser.add_argument('--steps', type=int, default=96)
     parser.add_argument('--seed', type=int, default=743)
     parser.add_argument('--scale-augmentation', choices=('none', 'affine'), default='none')
+    parser.add_argument('--field-frame', choices=('raw', DECIMAL_FRAME), help='default: inherit the numerical checkpoint frame')
     parser.add_argument('--resume', action='store_true')
     run(parser.parse_args())
 

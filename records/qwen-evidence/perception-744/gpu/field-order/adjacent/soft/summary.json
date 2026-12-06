@@ -1,0 +1,423 @@
+{
+  "arm": "soft",
+  "split": "test",
+  "limit_scenes": null,
+  "data_sha256": {
+    "test.cases.jsonl": "46c6e6c544cf3d51b8d77248587da256f747dc162bddc66189a12feebbc1f561",
+    "test.objects.jsonl": "bd710883d6b5d672bd1738a2e881293d5643513efe6211f8efcc3d503109cbe9",
+    "design.json": "83ba7d6c86fd828efb2146547bb90e6ff3853633117094e584a1d5ec31c69181"
+  },
+  "pretrained": {
+    "model": "Qwen/Qwen3.5-9B",
+    "requested_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "local_source": "/content/tensor-perception-744/base",
+    "loader_commit": null,
+    "torch": "2.14.1+cu130",
+    "transformers": "5.3.0",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "config_digests": {
+      "config.json": "d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05",
+      "model.safetensors.index.json": "26d3539b516be613f39563617cb9d33b3f83d401298125be392c80cefb8f7fe5",
+      "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8"
+    }
+  },
+  "adapter_sha256": "24cbb209b25de5d8a5248d7c714d340e8262c9a8201a8b1c38def6f6f1bf24e8",
+  "adapter_path": "output/fit/adapter.pt",
+  "language_sha256": null,
+  "scalar_only": false,
+  "shared_model_setup_seconds": 12.49437555500117,
+  "cache_checks": [],
+  "cache_fallback": null,
+  "independent_objects": 0,
+  "batch_objects": true,
+  "batch_checks": [
+    {
+      "id": "multifield-2025-q1-session-31/original/negative_breadth",
+      "independent": 1206,
+      "batched": 1206
+    },
+    {
+      "id": "multifield-2025-q1-session-31/original/daily_wins",
+      "independent": 1206,
+      "batched": 1206
+    },
+    {
+      "id": "multifield-2025-q1-session-31/changed/negative_breadth",
+      "independent": 1206,
+      "batched": 1206
+    }
+  ],
+  "batch_fallback": null,
+  "answer_style": "evidence",
+  "max_new_tokens": {
+    "boolean": 224,
+    "open": 96
+  },
+  "eos_token_ids": [
+    248044,
+    248046
+  ],
+  "decoding": "native full-vocabulary greedy until EOS or length",
+  "batch_size": 12,
+  "timings": {
+    "input_seconds": 3.535643394996441,
+    "generation_seconds": 24.305798568999307,
+    "cache_check_seconds": 0.48761105500307167,
+    "suffix_tokens_interleaved_with_generation": 0
+  },
+  "overall": {
+    "total": 24,
+    "boolean": 24,
+    "correct": 11,
+    "accuracy": 0.4583333333333333,
+    "invalid": 0,
+    "wrong_polarity": 13,
+    "boolean_missing": 0,
+    "open": 0,
+    "open_missing": 0,
+    "truncated": 24,
+    "open_truncated": 0
+  },
+  "paired": {
+    "flip": {
+      "total": 14,
+      "both_parsed": 14,
+      "both_correct": 4
+    },
+    "invariance": {
+      "total": 10,
+      "both_parsed": 10,
+      "both_correct": 1
+    },
+    "by_worlds": [
+      {
+        "worlds": [
+          "changed",
+          "definitions"
+        ],
+        "flip": {
+          "total": 0,
+          "both_parsed": 0,
+          "both_correct": 0
+        },
+        "invariance": {
+          "total": 8,
+          "both_parsed": 8,
+          "both_correct": 1
+        }
+      },
+      {
+        "worlds": [
+          "changed",
+          "original"
+        ],
+        "flip": {
+          "total": 7,
+          "both_parsed": 7,
+          "both_correct": 2
+        },
+        "invariance": {
+          "total": 1,
+          "both_parsed": 1,
+          "both_correct": 0
+        }
+      },
+      {
+        "worlds": [
+          "definitions",
+          "original"
+        ],
+        "flip": {
+          "total": 7,
+          "both_parsed": 7,
+          "both_correct": 2
+        },
+        "invariance": {
+          "total": 1,
+          "both_parsed": 1,
+          "both_correct": 0
+        }
+      }
+    ],
+    "full_question_groups": {
+      "total": 8,
+      "all_correct": 1,
+      "unmatched_singletons": 0
+    }
+  },
+  "format_counts": {
+    "completed_boolean": 24
+  },
+  "by_family": {
+    "negative_breadth": {
+      "total": 12,
+      "boolean": 12,
+      "correct": 3,
+      "accuracy": 0.25,
+      "invalid": 0,
+      "wrong_polarity": 9,
+      "boolean_missing": 0,
+      "open": 0,
+      "open_missing": 0,
+      "truncated": 12,
+      "open_truncated": 0,
+      "paired": {
+        "flip": {
+          "total": 8,
+          "both_parsed": 8,
+          "both_correct": 0
+        },
+        "invariance": {
+          "total": 4,
+          "both_parsed": 4,
+          "both_correct": 0
+        },
+        "by_worlds": [
+          {
+            "worlds": [
+              "changed",
+              "definitions"
+            ],
+            "flip": {
+              "total": 0,
+              "both_parsed": 0,
+              "both_correct": 0
+            },
+            "invariance": {
+              "total": 4,
+              "both_parsed": 4,
+              "both_correct": 0
+            }
+          },
+          {
+            "worlds": [
+              "changed",
+              "original"
+            ],
+            "flip": {
+              "total": 4,
+              "both_parsed": 4,
+              "both_correct": 0
+            },
+            "invariance": {
+              "total": 0,
+              "both_parsed": 0,
+              "both_correct": 0
+            }
+          },
+          {
+            "worlds": [
+              "definitions",
+              "original"
+            ],
+            "flip": {
+              "total": 4,
+              "both_parsed": 4,
+              "both_correct": 0
+            },
+            "invariance": {
+              "total": 0,
+              "both_parsed": 0,
+              "both_correct": 0
+            }
+          }
+        ],
+        "full_question_groups": {
+          "total": 4,
+          "all_correct": 0,
+          "unmatched_singletons": 0
+        }
+      }
+    },
+    "daily_wins": {
+      "total": 12,
+      "boolean": 12,
+      "correct": 8,
+      "accuracy": 0.6666666666666666,
+      "invalid": 0,
+      "wrong_polarity": 4,
+      "boolean_missing": 0,
+      "open": 0,
+      "open_missing": 0,
+      "truncated": 12,
+      "open_truncated": 0,
+      "paired": {
+        "flip": {
+          "total": 6,
+          "both_parsed": 6,
+          "both_correct": 4
+        },
+        "invariance": {
+          "total": 6,
+          "both_parsed": 6,
+          "both_correct": 1
+        },
+        "by_worlds": [
+          {
+            "worlds": [
+              "changed",
+              "definitions"
+            ],
+            "flip": {
+              "total": 0,
+              "both_parsed": 0,
+              "both_correct": 0
+            },
+            "invariance": {
+              "total": 4,
+              "both_parsed": 4,
+              "both_correct": 1
+            }
+          },
+          {
+            "worlds": [
+              "changed",
+              "original"
+            ],
+            "flip": {
+              "total": 3,
+              "both_parsed": 3,
+              "both_correct": 2
+            },
+            "invariance": {
+              "total": 1,
+              "both_parsed": 1,
+              "both_correct": 0
+            }
+          },
+          {
+            "worlds": [
+              "definitions",
+              "original"
+            ],
+            "flip": {
+              "total": 3,
+              "both_parsed": 3,
+              "both_correct": 2
+            },
+            "invariance": {
+              "total": 1,
+              "both_parsed": 1,
+              "both_correct": 0
+            }
+          }
+        ],
+        "full_question_groups": {
+          "total": 4,
+          "all_correct": 1,
+          "unmatched_singletons": 0
+        }
+      }
+    }
+  },
+  "by_shape": {
+    "matrix:5x60": {
+      "total": 24,
+      "boolean": 24,
+      "correct": 11,
+      "accuracy": 0.4583333333333333,
+      "invalid": 0,
+      "wrong_polarity": 13,
+      "boolean_missing": 0,
+      "open": 0,
+      "open_missing": 0,
+      "truncated": 24,
+      "open_truncated": 0,
+      "paired": {
+        "flip": {
+          "total": 14,
+          "both_parsed": 14,
+          "both_correct": 4
+        },
+        "invariance": {
+          "total": 10,
+          "both_parsed": 10,
+          "both_correct": 1
+        },
+        "by_worlds": [
+          {
+            "worlds": [
+              "changed",
+              "definitions"
+            ],
+            "flip": {
+              "total": 0,
+              "both_parsed": 0,
+              "both_correct": 0
+            },
+            "invariance": {
+              "total": 8,
+              "both_parsed": 8,
+              "both_correct": 1
+            }
+          },
+          {
+            "worlds": [
+              "changed",
+              "original"
+            ],
+            "flip": {
+              "total": 7,
+              "both_parsed": 7,
+              "both_correct": 2
+            },
+            "invariance": {
+              "total": 1,
+              "both_parsed": 1,
+              "both_correct": 0
+            }
+          },
+          {
+            "worlds": [
+              "definitions",
+              "original"
+            ],
+            "flip": {
+              "total": 7,
+              "both_parsed": 7,
+              "both_correct": 2
+            },
+            "invariance": {
+              "total": 1,
+              "both_parsed": 1,
+              "both_correct": 0
+            }
+          }
+        ],
+        "full_question_groups": {
+          "total": 8,
+          "all_correct": 1,
+          "unmatched_singletons": 0
+        }
+      }
+    }
+  },
+  "final_decision": {
+    "requested": 24,
+    "valid": 24,
+    "correct": 11,
+    "first_pass_correct": 0
+  },
+  "full_scenes": {
+    "total": 4,
+    "all_correct": 0
+  },
+  "full_objects": {
+    "total": 12,
+    "all_correct": 2
+  },
+  "predictions_sha256": "cd267ceff3e90bf0f4e6fe1e327dd30b4b7af9fe17f841df3db7e738a9ace172",
+  "runtime": {
+    "base": "Qwen/Qwen3.5-9B",
+    "hidden_size": 4096,
+    "peak_cuda_allocated_bytes": 22440862208,
+    "peak_cuda_reserved_bytes": 22770876416
+  },
+  "arm_seconds": 34.05549770300058,
+  "objects": 12,
+  "total_prompt_tokens": 40968,
+  "total_generated_tokens": 5376,
+  "extra_decision_input_positions": 46416,
+  "extra_decision_generated_tokens": 48
+}

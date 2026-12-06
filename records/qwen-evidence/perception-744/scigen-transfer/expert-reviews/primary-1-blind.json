@@ -1,0 +1,434 @@
+[
+  {
+    "id": "p-1-1",
+    "A": {
+      "kind": "matrix",
+      "field": "Table 3: Comparison of performance over the NOUN tag, as measured by precision (P), recall (R), and F1 scores, between our combined cipher grounder (cipher-avg) and a supervised tagger.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "CL",
+          "type": "nominal",
+          "labels": [
+            "en",
+            "fr",
+            "fa",
+            "sw"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "cipher-avg P",
+            "cipher-avg R",
+            "cipher-avg F1",
+            "Supervised P",
+            "Supervised R",
+            "Supervised F1"
+          ]
+        }
+      ],
+      "values": [
+        [
+          53.46,
+          51.82,
+          52.63,
+          98.88,
+          97.5,
+          98.18
+        ],
+        [
+          47.7,
+          64.4,
+          54.81,
+          94.04,
+          90.44,
+          92.2
+        ],
+        [
+          56.26,
+          78.82,
+          65.65,
+          96.15,
+          93.72,
+          94.92
+        ],
+        [
+          64.94,
+          51.23,
+          57.27,
+          96.48,
+          97.77,
+          97.12
+        ]
+      ]
+    },
+    "B": {
+      "kind": "matrix",
+      "field": "Table 3: Comparison of performance over the NOUN tag, as measured by precision (P), recall (R), and F1 scores, between our combined cipher grounder (cipher-avg) and a supervised tagger.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "CL",
+          "type": "nominal",
+          "labels": [
+            "en",
+            "fr",
+            "fa",
+            "sw"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "cipher-avg P",
+            "cipher-avg R",
+            "cipher-avg F1",
+            "Supervised P",
+            "Supervised R",
+            "Supervised F1"
+          ]
+        }
+      ],
+      "values": [
+        [
+          47.7,
+          64.4,
+          54.81,
+          94.04,
+          90.44,
+          92.2
+        ],
+        [
+          56.26,
+          78.82,
+          65.65,
+          96.15,
+          93.72,
+          94.92
+        ],
+        [
+          64.94,
+          51.23,
+          57.27,
+          96.48,
+          97.77,
+          97.12
+        ],
+        [
+          53.46,
+          51.82,
+          52.63,
+          98.88,
+          97.5,
+          98.18
+        ]
+      ]
+    },
+    "description": "Let us now compare the performance of CIPHER-AVG with that of a vanilla supervised neural model.11 Table 3 shows precision, recall, and F1 scores for the NOUN tag. [CONTINUE] Even though CIPHER-AVG achieved mixed results (mid to low accuracy), the model robustly achieves mid-range performance according to F1-score for all CLs. [CONTINUE] The results are even more optimistic in terms of recall for English and French, and in terms of precision for Farsi and Swahili."
+  },
+  {
+    "id": "p-1-2",
+    "A": {
+      "kind": "matrix",
+      "field": "Table 4: Better sample ratio (%) comparing with NMF/RPCA/KAM in terms of numerical metrics: SDR/SIR/LSD on the source separation benchmark (vincent2007oracle). Most ratio results are larger than 50%, which shows that our DAP can achieve overall better results than the compared methods.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "source row labels (unlabeled header)",
+          "type": "nominal",
+          "labels": [
+            "SDR",
+            "SIR",
+            "LSD"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "DAP vs. NMF",
+            "DAP vs. RPCA",
+            "DAP vs. KAM"
+          ]
+        }
+      ],
+      "values": [
+        [
+          60,
+          70,
+          50
+        ],
+        [
+          55,
+          40,
+          55
+        ],
+        [
+          70,
+          65,
+          95
+        ]
+      ]
+    },
+    "B": {
+      "kind": "matrix",
+      "field": "Table 4: Better sample ratio (%) comparing with NMF/RPCA/KAM in terms of numerical metrics: SDR/SIR/LSD on the source separation benchmark (vincent2007oracle). Most ratio results are larger than 50%, which shows that our DAP can achieve overall better results than the compared methods.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "source row labels (unlabeled header)",
+          "type": "nominal",
+          "labels": [
+            "SDR",
+            "SIR",
+            "LSD"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "DAP vs. NMF",
+            "DAP vs. RPCA",
+            "DAP vs. KAM"
+          ]
+        }
+      ],
+      "values": [
+        [
+          70,
+          65,
+          95
+        ],
+        [
+          60,
+          70,
+          50
+        ],
+        [
+          55,
+          40,
+          55
+        ]
+      ]
+    },
+    "description": "The Table 4 illustrates better ratio results. We can also find that our DAP still achieves overall better results."
+  },
+  {
+    "id": "p-1-3",
+    "A": {
+      "kind": "matrix",
+      "field": "TABLE I: Hyper-parameters for Growing Neural Gas Clustering.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "[BOLD] GNG Parameters",
+          "type": "nominal",
+          "labels": [
+            "Max No. of Nodes",
+            "Max. Edge Age",
+            "Decay Rate: After Split",
+            "Decay Rate: Error"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "[BOLD] Device Mode",
+            "[BOLD] Domain State"
+          ]
+        }
+      ],
+      "values": [
+        [
+          10000,
+          20000
+        ],
+        [
+          100,
+          50
+        ],
+        [
+          0.5,
+          0.3
+        ],
+        [
+          0.995,
+          0.9
+        ]
+      ]
+    },
+    "B": {
+      "kind": "matrix",
+      "field": "TABLE I: Hyper-parameters for Growing Neural Gas Clustering.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "[BOLD] GNG Parameters",
+          "type": "nominal",
+          "labels": [
+            "Max No. of Nodes",
+            "Max. Edge Age",
+            "Decay Rate: After Split",
+            "Decay Rate: Error"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "[BOLD] Device Mode",
+            "[BOLD] Domain State"
+          ]
+        }
+      ],
+      "values": [
+        [
+          0.995,
+          0.9
+        ],
+        [
+          10000,
+          20000
+        ],
+        [
+          100,
+          50
+        ],
+        [
+          0.5,
+          0.3
+        ]
+      ]
+    },
+    "description": "It is because of GNGs incremental nature that it is not necessary to decide on the number of nodes to use a priori, unlike the k-means clustering algorithm, where several trials may be required to determine an appropriate number of centres. GNG is, therefore, suitable for problems where we know nothing or little about the input distribution, or the cases in which deciding on network size and decaying parameters are very difficult or impossible."
+  },
+  {
+    "id": "p-1-4",
+    "A": {
+      "kind": "matrix",
+      "field": "Table 3: Number of sentences in the crowdsourced study (447 sentences) which got marked as neutral and which got the opposite of their labels in the SST2 dataset, using various thresholds. Inter-annotator agreement is computed using Fleiss’ Kappa. Average accuracies of the baseline and ELMo (over 100 seeds) on non-neutral sentences are also shown.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "Threshold",
+          "type": "nominal",
+          "labels": [
+            "Neutral Sentiment",
+            "Flipped Sentiment",
+            "Fleiss’ Kappa ( [ITALIC] κ)",
+            "no-distill, no-project",
+            "ELMo, no-project"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "0.50",
+            "0.66",
+            "0.75",
+            "0.90"
+          ]
+        }
+      ],
+      "values": [
+        [
+          87.56,
+          90,
+          91.31,
+          93.14
+        ],
+        [
+          10,
+          70,
+          95,
+          234
+        ],
+        [
+          15,
+          4,
+          2,
+          0
+        ],
+        [
+          0.38,
+          0.42,
+          0.44,
+          0.58
+        ],
+        [
+          81.32,
+          83.54,
+          84.54,
+          87.55
+        ]
+      ]
+    },
+    "B": {
+      "kind": "matrix",
+      "field": "Table 3: Number of sentences in the crowdsourced study (447 sentences) which got marked as neutral and which got the opposite of their labels in the SST2 dataset, using various thresholds. Inter-annotator agreement is computed using Fleiss’ Kappa. Average accuracies of the baseline and ELMo (over 100 seeds) on non-neutral sentences are also shown.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "Threshold",
+          "type": "nominal",
+          "labels": [
+            "Neutral Sentiment",
+            "Flipped Sentiment",
+            "Fleiss’ Kappa ( [ITALIC] κ)",
+            "no-distill, no-project",
+            "ELMo, no-project"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "0.50",
+            "0.66",
+            "0.75",
+            "0.90"
+          ]
+        }
+      ],
+      "values": [
+        [
+          10,
+          70,
+          95,
+          234
+        ],
+        [
+          15,
+          4,
+          2,
+          0
+        ],
+        [
+          0.38,
+          0.42,
+          0.44,
+          0.58
+        ],
+        [
+          81.32,
+          83.54,
+          84.54,
+          87.55
+        ],
+        [
+          87.56,
+          90,
+          91.31,
+          93.14
+        ]
+      ]
+    },
+    "description": "We present statistics of our dataset10 in Table 3. [CONTINUE] As expected, inter-annotator agreement is higher for higher thresholds (less ambiguous sentences). According to Landis and Koch (1977), κ ∈ (0.2, 0.4] corresponds to \"fair agreement\", whereas κ ∈ (0.4, 0.6] corresponds to \"moderate agreement\". [CONTINUE] We next compute the accuracy of our model for each threshold by removing the corresponding neutral sentences. Higher thresholds correspond to sets of less ambiguous sentences. Table 3 shows that ELMo's performance gains in Table 2 extends across all thresholds."
+  }
+]

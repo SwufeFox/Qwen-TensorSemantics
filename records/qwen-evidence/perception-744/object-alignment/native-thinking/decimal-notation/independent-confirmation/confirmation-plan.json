@@ -1,0 +1,166 @@
+[
+  {
+    "name": "confirm-think-raw_text",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/independent-confirmation/open",
+      "--split",
+      "test",
+      "--arm",
+      "text",
+      "--open-thinking",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "4096",
+      "--batch-objects",
+      "--batch-size",
+      "2",
+      "--out",
+      "output/independent-notation-confirmation/thinking/raw_text"
+    ],
+    "requires": [
+      "output/independent-notation-confirmation/thinking/raw_text/summary.json",
+      "output/independent-notation-confirmation/thinking/raw_text/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "confirm-final-raw_text",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_thinking_finish",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/independent-confirmation/open",
+      "--first",
+      "output/independent-notation-confirmation/thinking/raw_text",
+      "--out",
+      "output/independent-notation-confirmation/final/raw_text",
+      "--final-tokens",
+      "384"
+    ],
+    "requires": [
+      "output/independent-notation-confirmation/final/raw_text/summary.json",
+      "output/independent-notation-confirmation/final/raw_text/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "confirm-think-learned_raw",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/independent-confirmation/open",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--open-thinking",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "4096",
+      "--batch-objects",
+      "--batch-size",
+      "2",
+      "--out",
+      "output/independent-notation-confirmation/thinking/learned_raw"
+    ],
+    "requires": [
+      "output/independent-notation-confirmation/thinking/learned_raw/summary.json",
+      "output/independent-notation-confirmation/thinking/learned_raw/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "confirm-final-learned_raw",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_thinking_finish",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/independent-confirmation/open",
+      "--first",
+      "output/independent-notation-confirmation/thinking/learned_raw",
+      "--out",
+      "output/independent-notation-confirmation/final/learned_raw",
+      "--final-tokens",
+      "384",
+      "--numeric",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt"
+    ],
+    "requires": [
+      "output/independent-notation-confirmation/final/learned_raw/summary.json",
+      "output/independent-notation-confirmation/final/learned_raw/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "confirm-think-raw_mask",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/independent-confirmation/open",
+      "--split",
+      "test",
+      "--arm",
+      "place_blank",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--open-thinking",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "4096",
+      "--batch-objects",
+      "--batch-size",
+      "2",
+      "--out",
+      "output/independent-notation-confirmation/thinking/raw_mask"
+    ],
+    "requires": [
+      "output/independent-notation-confirmation/thinking/raw_mask/summary.json",
+      "output/independent-notation-confirmation/thinking/raw_mask/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "confirm-final-raw_mask",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_thinking_finish",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/independent-confirmation/open",
+      "--first",
+      "output/independent-notation-confirmation/thinking/raw_mask",
+      "--out",
+      "output/independent-notation-confirmation/final/raw_mask",
+      "--final-tokens",
+      "384",
+      "--numeric",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt"
+    ],
+    "requires": [
+      "output/independent-notation-confirmation/final/raw_mask/summary.json",
+      "output/independent-notation-confirmation/final/raw_mask/predictions.jsonl"
+    ],
+    "telemetry": true
+  }
+]

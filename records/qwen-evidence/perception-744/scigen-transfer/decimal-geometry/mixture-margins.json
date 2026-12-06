@@ -1,0 +1,160 @@
+{
+  "actual_scientific": {
+    "original_digit_positions": 1208,
+    "old_correct": 1202,
+    "symmetric_correct": 1208,
+    "mean_total_variation": 0.01132163108171707,
+    "old_error_true_weights": [
+      0.4972892347694855,
+      0.499195817336242,
+      0.499195817336242,
+      0.48345431858629495,
+      0.4972892347694855,
+      0.4788143492717964
+    ],
+    "new_true_weights_on_same_positions": [
+      0.5181114650008994,
+      0.5018119313575911,
+      0.5018119313575911,
+      0.5018119313576338,
+      0.5181114650008994,
+      0.5018119313575768
+    ],
+    "train_input_sha256": "122c6c297e66f63361cfe089145a5505dd0393e684f49f6578c4cadc87865d38"
+  },
+  "synthetic_stress": {
+    "0": {
+      "old": {
+        "positions": 10,
+        "correct_argmax": 10,
+        "min_true_weight": 1.0
+      },
+      "symmetric": {
+        "positions": 10,
+        "correct_argmax": 10,
+        "min_true_weight": 1.0
+      }
+    },
+    "1": {
+      "old": {
+        "positions": 30,
+        "correct_argmax": 30,
+        "min_true_weight": 0.9829657327558586
+      },
+      "symmetric": {
+        "positions": 30,
+        "correct_argmax": 30,
+        "min_true_weight": 0.9992878894367824
+      }
+    },
+    "3": {
+      "old": {
+        "positions": 30,
+        "correct_argmax": 22,
+        "min_true_weight": 0.07467713423956104
+      },
+      "symmetric": {
+        "positions": 30,
+        "correct_argmax": 30,
+        "min_true_weight": 0.5181114650008144
+      }
+    },
+    "6": {
+      "old": {
+        "positions": 30,
+        "correct_argmax": 20,
+        "min_true_weight": 0.07022177100536285
+      },
+      "symmetric": {
+        "positions": 30,
+        "correct_argmax": 30,
+        "min_true_weight": 0.5000181193928547
+      }
+    },
+    "9": {
+      "old": {
+        "positions": 30,
+        "correct_argmax": 20,
+        "min_true_weight": 0.0702174411296177
+      },
+      "symmetric": {
+        "positions": 30,
+        "correct_argmax": 30,
+        "min_true_weight": 0.5000000181193656
+      }
+    },
+    "12": {
+      "old": {
+        "positions": 30,
+        "correct_argmax": 20,
+        "min_true_weight": 0.07021743679986427
+      },
+      "symmetric": {
+        "positions": 30,
+        "correct_argmax": 30,
+        "min_true_weight": 0.5000000000181046
+      }
+    },
+    "15": {
+      "old": {
+        "positions": 30,
+        "correct_argmax": 20,
+        "min_true_weight": 0.07021743679553707
+      },
+      "symmetric": {
+        "positions": 30,
+        "correct_argmax": 24,
+        "min_true_weight": 0.5
+      }
+    },
+    "16": {
+      "old": {
+        "positions": 30,
+        "correct_argmax": 20,
+        "min_true_weight": 0.07021743679553707
+      },
+      "symmetric": {
+        "positions": 30,
+        "correct_argmax": 20,
+        "min_true_weight": 0.4999999999999716
+      }
+    },
+    "20": {
+      "old": {
+        "positions": 30,
+        "correct_argmax": 20,
+        "min_true_weight": 0.07021743679553707
+      },
+      "symmetric": {
+        "positions": 30,
+        "correct_argmax": 20,
+        "min_true_weight": 0.4999999999999716
+      }
+    },
+    "100": {
+      "old": {
+        "positions": 30,
+        "correct_argmax": 20,
+        "min_true_weight": 0.07021743679553707
+      },
+      "symmetric": {
+        "positions": 30,
+        "correct_argmax": 20,
+        "min_true_weight": 0.4999999999999716
+      }
+    },
+    "300": {
+      "old": {
+        "positions": 30,
+        "correct_argmax": 20,
+        "min_true_weight": 0.07021743679553707
+      },
+      "symmetric": {
+        "positions": 30,
+        "correct_argmax": 20,
+        "min_true_weight": 0.4999999999999716
+      }
+    }
+  },
+  "scope": "One interior decimal digit of (10+k)*10^e+t for all k=0..9 and distinct tails t=0,floor(10^e/2),10^e-1. Scores are pre-Qwen input-mixture argmax, not language answers. Extreme support is limited by the float64 phase."
+}

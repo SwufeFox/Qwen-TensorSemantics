@@ -1,0 +1,1312 @@
+{
+  "source_sha256": "3da50c18aa19dd953225bf0711a877969bfb750dd83bc73f27739e25b7fb91de",
+  "source_training": "Previously trained aggregate-margin model on the same 32 paired objects and unquoted verified captions. Here only the loss calculation changes; no counterfactual optimizer step is implied.",
+  "epochs": {
+    "1": {
+      "positive_average": 28,
+      "both_tables": 4,
+      "mean_original_rank_loss": 0.04843440474984466,
+      "mean_within_object_rank_loss_on_same_outputs": 0.15508049143406044
+    },
+    "2": {
+      "positive_average": 30,
+      "both_tables": 6,
+      "mean_original_rank_loss": 0.0448447698469052,
+      "mean_within_object_rank_loss_on_same_outputs": 0.13084536086612394
+    },
+    "3": {
+      "positive_average": 30,
+      "both_tables": 6,
+      "mean_original_rank_loss": 0.0443671414043519,
+      "mean_within_object_rank_loss_on_same_outputs": 0.12886409762349205
+    },
+    "4": {
+      "positive_average": 30,
+      "both_tables": 4,
+      "mean_original_rank_loss": 0.04427072223165499,
+      "mean_within_object_rank_loss_on_same_outputs": 0.12854664468691554
+    }
+  },
+  "records": [
+    {
+      "step": 1,
+      "epoch": 1,
+      "scene": "tr-0536",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.023193937527896214,
+      "within_object_loss_on_same_logits": 0.0419970500873039,
+      "worse_margin": -0.017467975616455078
+    },
+    {
+      "step": 2,
+      "epoch": 1,
+      "scene": "tr-0098",
+      "both": false,
+      "aggregate_positive": false,
+      "aggregate_loss": 0.07919526183069366,
+      "within_object_loss_on_same_logits": 0.33356633792382034,
+      "worse_margin": -0.6668205261230469
+    },
+    {
+      "step": 3,
+      "epoch": 1,
+      "scene": "tr-0394",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.02541597754702643,
+      "within_object_loss_on_same_logits": 0.16998803220123773,
+      "worse_margin": -0.33628129959106445
+    },
+    {
+      "step": 4,
+      "epoch": 1,
+      "scene": "tr-0345",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.05535598335959955,
+      "within_object_loss_on_same_logits": 0.32441455766390415,
+      "worse_margin": -0.6485934257507324
+    },
+    {
+      "step": 5,
+      "epoch": 1,
+      "scene": "tr-0287",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.021238046075961678,
+      "within_object_loss_on_same_logits": 0.11982635210254391,
+      "worse_margin": -0.22948884963989258
+    },
+    {
+      "step": 6,
+      "epoch": 1,
+      "scene": "tr-0181",
+      "both": true,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.020179247283307285,
+      "within_object_loss_on_same_logits": 0.026688533464837145,
+      "worse_margin": 0.0567014217376709
+    },
+    {
+      "step": 7,
+      "epoch": 1,
+      "scene": "tr-0413",
+      "both": false,
+      "aggregate_positive": false,
+      "aggregate_loss": 0.07195947596689899,
+      "within_object_loss_on_same_logits": 0.07946912955080776,
+      "worse_margin": -0.08372998237609863
+    },
+    {
+      "step": 8,
+      "epoch": 1,
+      "scene": "tr-0232",
+      "both": false,
+      "aggregate_positive": false,
+      "aggregate_loss": 0.08864341931979208,
+      "within_object_loss_on_same_logits": 0.09114453104721754,
+      "worse_margin": -0.08113598823547363
+    },
+    {
+      "step": 9,
+      "epoch": 1,
+      "scene": "tr-0144",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.05693615017645925,
+      "within_object_loss_on_same_logits": 0.31586420986283614,
+      "worse_margin": -0.6314411163330078
+    },
+    {
+      "step": 10,
+      "epoch": 1,
+      "scene": "tr-0532",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.06445960540054689,
+      "within_object_loss_on_same_logits": 0.1722756115506779,
+      "worse_margin": -0.33848023414611816
+    },
+    {
+      "step": 11,
+      "epoch": 1,
+      "scene": "tr-0466",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.042462433977646354,
+      "within_object_loss_on_same_logits": 0.1381902512062488,
+      "worse_margin": -0.2678346633911133
+    },
+    {
+      "step": 12,
+      "epoch": 1,
+      "scene": "tr-0378",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.06012730053287903,
+      "within_object_loss_on_same_logits": 0.2511273255993644,
+      "worse_margin": -0.5011389255523682
+    },
+    {
+      "step": 13,
+      "epoch": 1,
+      "scene": "tr-0369",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.04714177397016897,
+      "within_object_loss_on_same_logits": 0.2846766736961816,
+      "worse_margin": -0.5688929557800293
+    },
+    {
+      "step": 14,
+      "epoch": 1,
+      "scene": "tr-0123",
+      "both": true,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.02576455403078884,
+      "within_object_loss_on_same_logits": 0.025772917805318943,
+      "worse_margin": 0.11937141418457031
+    },
+    {
+      "step": 15,
+      "epoch": 1,
+      "scene": "tr-0478",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.04852546025708744,
+      "within_object_loss_on_same_logits": 0.12747536765488768,
+      "worse_margin": -0.24315404891967773
+    },
+    {
+      "step": 16,
+      "epoch": 1,
+      "scene": "tr-0368",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.0525651356741913,
+      "within_object_loss_on_same_logits": 0.14019164750774402,
+      "worse_margin": -0.27078938484191895
+    },
+    {
+      "step": 17,
+      "epoch": 1,
+      "scene": "tr-0267",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.05264186478586387,
+      "within_object_loss_on_same_logits": 0.2391988877351217,
+      "worse_margin": -0.4771488904953003
+    },
+    {
+      "step": 18,
+      "epoch": 1,
+      "scene": "tr-0307",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.04911818812812877,
+      "within_object_loss_on_same_logits": 0.05595966799932707,
+      "worse_margin": -0.03115391731262207
+    },
+    {
+      "step": 19,
+      "epoch": 1,
+      "scene": "tr-0408",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.011931242800507034,
+      "within_object_loss_on_same_logits": 0.04475042530978812,
+      "worse_margin": -0.0350649356842041
+    },
+    {
+      "step": 20,
+      "epoch": 1,
+      "scene": "tr-0415",
+      "both": true,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.024268250790702016,
+      "within_object_loss_on_same_logits": 0.02978419718548484,
+      "worse_margin": 0.048377275466918945
+    },
+    {
+      "step": 21,
+      "epoch": 1,
+      "scene": "tr-0056",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.06433022039351925,
+      "within_object_loss_on_same_logits": 0.3512555093312126,
+      "worse_margin": -0.7023494243621826
+    },
+    {
+      "step": 22,
+      "epoch": 1,
+      "scene": "tr-0446",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.06012835098654763,
+      "within_object_loss_on_same_logits": 0.12608414461775697,
+      "worse_margin": -0.2370833158493042
+    },
+    {
+      "step": 23,
+      "epoch": 1,
+      "scene": "tr-0557",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.049631289907016526,
+      "within_object_loss_on_same_logits": 0.19640439812936278,
+      "worse_margin": -0.3899714946746826
+    },
+    {
+      "step": 24,
+      "epoch": 1,
+      "scene": "tr-0018",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.03985900417859939,
+      "within_object_loss_on_same_logits": 0.05173053357969548,
+      "worse_margin": -0.03388094902038574
+    },
+    {
+      "step": 25,
+      "epoch": 1,
+      "scene": "tr-0032",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.05510182573390237,
+      "within_object_loss_on_same_logits": 0.057646391823008625,
+      "worse_margin": -0.015052556991577148
+    },
+    {
+      "step": 26,
+      "epoch": 1,
+      "scene": "tr-0143",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.027554949423046395,
+      "within_object_loss_on_same_logits": 0.22132096910856697,
+      "worse_margin": -0.4413156509399414
+    },
+    {
+      "step": 27,
+      "epoch": 1,
+      "scene": "tr-0351",
+      "both": true,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.02107200564339903,
+      "within_object_loss_on_same_logits": 0.023887358040224925,
+      "worse_margin": 0.08457636833190918
+    },
+    {
+      "step": 28,
+      "epoch": 1,
+      "scene": "tr-0379",
+      "both": false,
+      "aggregate_positive": false,
+      "aggregate_loss": 0.07129852278971847,
+      "within_object_loss_on_same_logits": 0.07905554310185009,
+      "worse_margin": -0.08374166488647461
+    },
+    {
+      "step": 29,
+      "epoch": 1,
+      "scene": "tr-0306",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.06883949232643594,
+      "within_object_loss_on_same_logits": 0.16888334367786012,
+      "worse_margin": -0.33063459396362305
+    },
+    {
+      "step": 30,
+      "epoch": 1,
+      "scene": "tr-0168",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.06696599178535047,
+      "within_object_loss_on_same_logits": 0.09982619169161489,
+      "worse_margin": -0.16642975807189941
+    },
+    {
+      "step": 31,
+      "epoch": 1,
+      "scene": "tr-0432",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.042083872285453794,
+      "within_object_loss_on_same_logits": 0.06178471479033196,
+      "worse_margin": -0.07091546058654785
+    },
+    {
+      "step": 32,
+      "epoch": 1,
+      "scene": "tr-0268",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.061912117105894095,
+      "within_object_loss_on_same_logits": 0.5123349208437953,
+      "worse_margin": -1.0246636867523193
+    },
+    {
+      "step": 33,
+      "epoch": 2,
+      "scene": "tr-0018",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.04301964923115375,
+      "within_object_loss_on_same_logits": 0.05022099581183941,
+      "worse_margin": -0.018288850784301758
+    },
+    {
+      "step": 34,
+      "epoch": 2,
+      "scene": "tr-0369",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.04135372878306943,
+      "within_object_loss_on_same_logits": 0.29202486122131915,
+      "worse_margin": -0.5836818218231201
+    },
+    {
+      "step": 35,
+      "epoch": 2,
+      "scene": "tr-0536",
+      "both": true,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.024969718176322552,
+      "within_object_loss_on_same_logits": 0.025396849177047588,
+      "worse_margin": 0.10372757911682129
+    },
+    {
+      "step": 36,
+      "epoch": 2,
+      "scene": "tr-0557",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.04409424588968691,
+      "within_object_loss_on_same_logits": 0.08941221713565964,
+      "worse_margin": -0.15271759033203125
+    },
+    {
+      "step": 37,
+      "epoch": 2,
+      "scene": "tr-0168",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.061079652576232615,
+      "within_object_loss_on_same_logits": 0.10715986531880069,
+      "worse_margin": -0.19039368629455566
+    },
+    {
+      "step": 38,
+      "epoch": 2,
+      "scene": "tr-0307",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.043233463355887645,
+      "within_object_loss_on_same_logits": 0.054527902692124534,
+      "worse_margin": -0.03965258598327637
+    },
+    {
+      "step": 39,
+      "epoch": 2,
+      "scene": "tr-0181",
+      "both": true,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.025279957980060455,
+      "within_object_loss_on_same_logits": 0.028743730629428005,
+      "worse_margin": 0.06136608123779297
+    },
+    {
+      "step": 40,
+      "epoch": 2,
+      "scene": "tr-0267",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.04346140266136829,
+      "within_object_loss_on_same_logits": 0.1891806275877006,
+      "worse_margin": -0.37535274028778076
+    },
+    {
+      "step": 41,
+      "epoch": 2,
+      "scene": "tr-0345",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.050606708834131334,
+      "within_object_loss_on_same_logits": 0.32634586549740974,
+      "worse_margin": -0.6524815559387207
+    },
+    {
+      "step": 42,
+      "epoch": 2,
+      "scene": "tr-0394",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.031150763316212624,
+      "within_object_loss_on_same_logits": 0.06657720062171946,
+      "worse_margin": -0.09562695026397705
+    },
+    {
+      "step": 43,
+      "epoch": 2,
+      "scene": "tr-0351",
+      "both": true,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.022352710230286316,
+      "within_object_loss_on_same_logits": 0.03224768790535975,
+      "worse_margin": 0.02735424041748047
+    },
+    {
+      "step": 44,
+      "epoch": 2,
+      "scene": "tr-0413",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.044749536060915585,
+      "within_object_loss_on_same_logits": 0.05138330095996699,
+      "worse_margin": -0.019351720809936523
+    },
+    {
+      "step": 45,
+      "epoch": 2,
+      "scene": "tr-0379",
+      "both": false,
+      "aggregate_positive": false,
+      "aggregate_loss": 0.07829046664412037,
+      "within_object_loss_on_same_logits": 0.11142300514227953,
+      "worse_margin": -0.18965530395507812
+    },
+    {
+      "step": 46,
+      "epoch": 2,
+      "scene": "tr-0378",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.05159380892604884,
+      "within_object_loss_on_same_logits": 0.16893091359265566,
+      "worse_margin": -0.3327118158340454
+    },
+    {
+      "step": 47,
+      "epoch": 2,
+      "scene": "tr-0368",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.04307185516419619,
+      "within_object_loss_on_same_logits": 0.054323785221671785,
+      "worse_margin": -0.03905940055847168
+    },
+    {
+      "step": 48,
+      "epoch": 2,
+      "scene": "tr-0306",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.06710641569346407,
+      "within_object_loss_on_same_logits": 0.13807679666141368,
+      "worse_margin": -0.2627817392349243
+    },
+    {
+      "step": 49,
+      "epoch": 2,
+      "scene": "tr-0415",
+      "both": true,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.02809707678438624,
+      "within_object_loss_on_same_logits": 0.032882762475799736,
+      "worse_margin": 0.040451884269714355
+    },
+    {
+      "step": 50,
+      "epoch": 2,
+      "scene": "tr-0408",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.017209816458651918,
+      "within_object_loss_on_same_logits": 0.11748603527475404,
+      "worse_margin": -0.22453415393829346
+    },
+    {
+      "step": 51,
+      "epoch": 2,
+      "scene": "tr-0144",
+      "both": true,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.03363865433052133,
+      "within_object_loss_on_same_logits": 0.04097458301995351,
+      "worse_margin": 0.00627446174621582
+    },
+    {
+      "step": 52,
+      "epoch": 2,
+      "scene": "tr-0532",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.06649062178390108,
+      "within_object_loss_on_same_logits": 0.11534034929995925,
+      "worse_margin": -0.20843887329101562
+    },
+    {
+      "step": 53,
+      "epoch": 2,
+      "scene": "tr-0232",
+      "both": false,
+      "aggregate_positive": false,
+      "aggregate_loss": 0.08444384031607091,
+      "within_object_loss_on_same_logits": 0.09601816650401962,
+      "worse_margin": -0.12726855278015137
+    },
+    {
+      "step": 54,
+      "epoch": 2,
+      "scene": "tr-0478",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.03893785034093558,
+      "within_object_loss_on_same_logits": 0.08606534566639008,
+      "worse_margin": -0.14615511894226074
+    },
+    {
+      "step": 55,
+      "epoch": 2,
+      "scene": "tr-0056",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.06439101280972485,
+      "within_object_loss_on_same_logits": 0.22778049553058954,
+      "worse_margin": -0.45362377166748047
+    },
+    {
+      "step": 56,
+      "epoch": 2,
+      "scene": "tr-0123",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.02732821527224822,
+      "within_object_loss_on_same_logits": 0.0892918070159822,
+      "worse_margin": -0.15780329704284668
+    },
+    {
+      "step": 57,
+      "epoch": 2,
+      "scene": "tr-0432",
+      "both": true,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.0461784022604162,
+      "within_object_loss_on_same_logits": 0.04926159997127863,
+      "worse_margin": 0.00162506103515625
+    },
+    {
+      "step": 58,
+      "epoch": 2,
+      "scene": "tr-0287",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.021422494298082222,
+      "within_object_loss_on_same_logits": 0.10869804094677822,
+      "worse_margin": -0.20449256896972656
+    },
+    {
+      "step": 59,
+      "epoch": 2,
+      "scene": "tr-0098",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.06156591415423843,
+      "within_object_loss_on_same_logits": 0.32915106979134096,
+      "worse_margin": -0.6580631732940674
+    },
+    {
+      "step": 60,
+      "epoch": 2,
+      "scene": "tr-0446",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.05714083643922249,
+      "within_object_loss_on_same_logits": 0.05900104345112953,
+      "worse_margin": -0.012982845306396484
+    },
+    {
+      "step": 61,
+      "epoch": 2,
+      "scene": "tr-0032",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.052645060628498414,
+      "within_object_loss_on_same_logits": 0.1341203562894947,
+      "worse_margin": -0.25728774070739746
+    },
+    {
+      "step": 62,
+      "epoch": 2,
+      "scene": "tr-0268",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.061451919542397274,
+      "within_object_loss_on_same_logits": 0.6512700426732596,
+      "worse_margin": -1.3025397062301636
+    },
+    {
+      "step": 63,
+      "epoch": 2,
+      "scene": "tr-0143",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.025536099137073623,
+      "within_object_loss_on_same_logits": 0.14361647938481328,
+      "worse_margin": -0.2808704376220703
+    },
+    {
+      "step": 64,
+      "epoch": 2,
+      "scene": "tr-0466",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.03314073702144057,
+      "within_object_loss_on_same_logits": 0.12011776524402742,
+      "worse_margin": -0.229042649269104
+    },
+    {
+      "step": 65,
+      "epoch": 3,
+      "scene": "tr-0446",
+      "both": true,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.058956558714852114,
+      "within_object_loss_on_same_logits": 0.05937602284702273,
+      "worse_margin": 0.0034732818603515625
+    },
+    {
+      "step": 66,
+      "epoch": 3,
+      "scene": "tr-0307",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.04538122630833987,
+      "within_object_loss_on_same_logits": 0.06787976753055829,
+      "worse_margin": -0.08840835094451904
+    },
+    {
+      "step": 67,
+      "epoch": 3,
+      "scene": "tr-0536",
+      "both": true,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.024672086255411882,
+      "within_object_loss_on_same_logits": 0.02642298199021032,
+      "worse_margin": 0.08207440376281738
+    },
+    {
+      "step": 68,
+      "epoch": 3,
+      "scene": "tr-0432",
+      "both": true,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.0447135073060034,
+      "within_object_loss_on_same_logits": 0.046793115538390447,
+      "worse_margin": 0.014704465866088867
+    },
+    {
+      "step": 69,
+      "epoch": 3,
+      "scene": "tr-0168",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.06047051171589635,
+      "within_object_loss_on_same_logits": 0.11413399947277969,
+      "worse_margin": -0.20827937126159668
+    },
+    {
+      "step": 70,
+      "epoch": 3,
+      "scene": "tr-0143",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.025906517245542455,
+      "within_object_loss_on_same_logits": 0.13442927467192248,
+      "worse_margin": -0.26113176345825195
+    },
+    {
+      "step": 71,
+      "epoch": 3,
+      "scene": "tr-0232",
+      "both": false,
+      "aggregate_positive": false,
+      "aggregate_loss": 0.08235199230390627,
+      "within_object_loss_on_same_logits": 0.10973956790641007,
+      "worse_margin": -0.18040931224822998
+    },
+    {
+      "step": 72,
+      "epoch": 3,
+      "scene": "tr-0144",
+      "both": true,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.0325447268026384,
+      "within_object_loss_on_same_logits": 0.03857022872147492,
+      "worse_margin": 0.01763010025024414
+    },
+    {
+      "step": 73,
+      "epoch": 3,
+      "scene": "tr-0478",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.038615411510242184,
+      "within_object_loss_on_same_logits": 0.1026559190885747,
+      "worse_margin": -0.18773317337036133
+    },
+    {
+      "step": 74,
+      "epoch": 3,
+      "scene": "tr-0368",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.04321070533904397,
+      "within_object_loss_on_same_logits": 0.09357820825035093,
+      "worse_margin": -0.16389155387878418
+    },
+    {
+      "step": 75,
+      "epoch": 3,
+      "scene": "tr-0379",
+      "both": false,
+      "aggregate_positive": false,
+      "aggregate_loss": 0.07719247796984931,
+      "within_object_loss_on_same_logits": 0.12072118480112577,
+      "worse_margin": -0.21601438522338867
+    },
+    {
+      "step": 76,
+      "epoch": 3,
+      "scene": "tr-0413",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.04272024014266482,
+      "within_object_loss_on_same_logits": 0.059203699426017733,
+      "worse_margin": -0.060335516929626465
+    },
+    {
+      "step": 77,
+      "epoch": 3,
+      "scene": "tr-0345",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.05244975138247665,
+      "within_object_loss_on_same_logits": 0.2828035785317875,
+      "worse_margin": -0.5650893449783325
+    },
+    {
+      "step": 78,
+      "epoch": 3,
+      "scene": "tr-0181",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.023833434551256527,
+      "within_object_loss_on_same_logits": 0.05253416834705904,
+      "worse_margin": -0.05571436882019043
+    },
+    {
+      "step": 79,
+      "epoch": 3,
+      "scene": "tr-0394",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.027837147219258826,
+      "within_object_loss_on_same_logits": 0.04183796547047446,
+      "worse_margin": -0.010733366012573242
+    },
+    {
+      "step": 80,
+      "epoch": 3,
+      "scene": "tr-0267",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.041396847625333195,
+      "within_object_loss_on_same_logits": 0.16602713321123297,
+      "worse_margin": -0.327345609664917
+    },
+    {
+      "step": 81,
+      "epoch": 3,
+      "scene": "tr-0408",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.017980579475641485,
+      "within_object_loss_on_same_logits": 0.09780267201889614,
+      "worse_margin": -0.17961037158966064
+    },
+    {
+      "step": 82,
+      "epoch": 3,
+      "scene": "tr-0306",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.0654986334487148,
+      "within_object_loss_on_same_logits": 0.12609978755676804,
+      "worse_margin": -0.2352917194366455
+    },
+    {
+      "step": 83,
+      "epoch": 3,
+      "scene": "tr-0056",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.06569484557061141,
+      "within_object_loss_on_same_logits": 0.21018752055005088,
+      "worse_margin": -0.41753220558166504
+    },
+    {
+      "step": 84,
+      "epoch": 3,
+      "scene": "tr-0466",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.0299388498231789,
+      "within_object_loss_on_same_logits": 0.11715253960207211,
+      "worse_margin": -0.22276461124420166
+    },
+    {
+      "step": 85,
+      "epoch": 3,
+      "scene": "tr-0369",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.042749052420496744,
+      "within_object_loss_on_same_logits": 0.28485811720539583,
+      "worse_margin": -0.5692839622497559
+    },
+    {
+      "step": 86,
+      "epoch": 3,
+      "scene": "tr-0123",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.02786096610600741,
+      "within_object_loss_on_same_logits": 0.11054588707063756,
+      "worse_margin": -0.20804369449615479
+    },
+    {
+      "step": 87,
+      "epoch": 3,
+      "scene": "tr-0268",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.05646898131426068,
+      "within_object_loss_on_same_logits": 0.6652401210700629,
+      "worse_margin": -1.3304799795150757
+    },
+    {
+      "step": 88,
+      "epoch": 3,
+      "scene": "tr-0287",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.01986297470503359,
+      "within_object_loss_on_same_logits": 0.10491108277064523,
+      "worse_margin": -0.19596123695373535
+    },
+    {
+      "step": 89,
+      "epoch": 3,
+      "scene": "tr-0415",
+      "both": true,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.026310700961362093,
+      "within_object_loss_on_same_logits": 0.032888520401448545,
+      "worse_margin": 0.033851027488708496
+    },
+    {
+      "step": 90,
+      "epoch": 3,
+      "scene": "tr-0532",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.06691078724357055,
+      "within_object_loss_on_same_logits": 0.10620510463654038,
+      "worse_margin": -0.18428421020507812
+    },
+    {
+      "step": 91,
+      "epoch": 3,
+      "scene": "tr-0557",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.04868961349384829,
+      "within_object_loss_on_same_logits": 0.05490740881771561,
+      "worse_margin": -0.026486635208129883
+    },
+    {
+      "step": 92,
+      "epoch": 3,
+      "scene": "tr-0018",
+      "both": true,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.04415623373274795,
+      "within_object_loss_on_same_logits": 0.0451655600472679,
+      "worse_margin": 0.02915823459625244
+    },
+    {
+      "step": 93,
+      "epoch": 3,
+      "scene": "tr-0098",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.05852292898206213,
+      "within_object_loss_on_same_logits": 0.31942407305849313,
+      "worse_margin": -0.638573169708252
+    },
+    {
+      "step": 94,
+      "epoch": 3,
+      "scene": "tr-0378",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.046970557193865614,
+      "within_object_loss_on_same_logits": 0.08561458018185598,
+      "worse_margin": -0.14096283912658691
+    },
+    {
+      "step": 95,
+      "epoch": 3,
+      "scene": "tr-0351",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.025827980458138767,
+      "within_object_loss_on_same_logits": 0.04819096044353649,
+      "worse_margin": -0.038933634757995605
+    },
+    {
+      "step": 96,
+      "epoch": 3,
+      "scene": "tr-0032",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.054051697617004124,
+      "within_object_loss_on_same_logits": 0.19775037271496665,
+      "worse_margin": -0.39253735542297363
+    },
+    {
+      "step": 97,
+      "epoch": 4,
+      "scene": "tr-0144",
+      "both": true,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.03581914441674266,
+      "within_object_loss_on_same_logits": 0.04284398488459855,
+      "worse_margin": 0.0019016265869140625
+    },
+    {
+      "step": 98,
+      "epoch": 4,
+      "scene": "tr-0415",
+      "both": true,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.026034310788971723,
+      "within_object_loss_on_same_logits": 0.03193541347398096,
+      "worse_margin": 0.03937959671020508
+    },
+    {
+      "step": 99,
+      "epoch": 4,
+      "scene": "tr-0181",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.02153505250954224,
+      "within_object_loss_on_same_logits": 0.04526956114848022,
+      "worse_margin": -0.03170740604400635
+    },
+    {
+      "step": 100,
+      "epoch": 4,
+      "scene": "tr-0232",
+      "both": false,
+      "aggregate_positive": false,
+      "aggregate_loss": 0.08061670644827354,
+      "within_object_loss_on_same_logits": 0.1280849347391672,
+      "worse_margin": -0.23294615745544434
+    },
+    {
+      "step": 101,
+      "epoch": 4,
+      "scene": "tr-0379",
+      "both": false,
+      "aggregate_positive": false,
+      "aggregate_loss": 0.07604651980346777,
+      "within_object_loss_on_same_logits": 0.13315830597743325,
+      "worse_margin": -0.24794697761535645
+    },
+    {
+      "step": 102,
+      "epoch": 4,
+      "scene": "tr-0413",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.041791560161486586,
+      "within_object_loss_on_same_logits": 0.05775032292056467,
+      "worse_margin": -0.0560305118560791
+    },
+    {
+      "step": 103,
+      "epoch": 4,
+      "scene": "tr-0098",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.06080732549123983,
+      "within_object_loss_on_same_logits": 0.3232168390942885,
+      "worse_margin": -0.6461682319641113
+    },
+    {
+      "step": 104,
+      "epoch": 4,
+      "scene": "tr-0478",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.038112241432896043,
+      "within_object_loss_on_same_logits": 0.11693830585100629,
+      "worse_margin": -0.22115254402160645
+    },
+    {
+      "step": 105,
+      "epoch": 4,
+      "scene": "tr-0268",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.062344377031996245,
+      "within_object_loss_on_same_logits": 0.6709567416078831,
+      "worse_margin": -1.3419132232666016
+    },
+    {
+      "step": 106,
+      "epoch": 4,
+      "scene": "tr-0446",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.060126034619318675,
+      "within_object_loss_on_same_logits": 0.062143679114612486,
+      "worse_margin": -0.021188855171203613
+    },
+    {
+      "step": 107,
+      "epoch": 4,
+      "scene": "tr-0408",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.01852533868706733,
+      "within_object_loss_on_same_logits": 0.10449458394666018,
+      "worse_margin": -0.1951143741607666
+    },
+    {
+      "step": 108,
+      "epoch": 4,
+      "scene": "tr-0345",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.0523044264936168,
+      "within_object_loss_on_same_logits": 0.25259696647322105,
+      "worse_margin": -0.5042457580566406
+    },
+    {
+      "step": 109,
+      "epoch": 4,
+      "scene": "tr-0306",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.06809999341053342,
+      "within_object_loss_on_same_logits": 0.1187537521509817,
+      "worse_margin": -0.21621668338775635
+    },
+    {
+      "step": 110,
+      "epoch": 4,
+      "scene": "tr-0018",
+      "both": true,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.043853313468361,
+      "within_object_loss_on_same_logits": 0.04408450389165176,
+      "worse_margin": 0.04549062252044678
+    },
+    {
+      "step": 111,
+      "epoch": 4,
+      "scene": "tr-0368",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.04212424296209121,
+      "within_object_loss_on_same_logits": 0.08948930269753472,
+      "worse_margin": -0.15378975868225098
+    },
+    {
+      "step": 112,
+      "epoch": 4,
+      "scene": "tr-0378",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.04465770390911654,
+      "within_object_loss_on_same_logits": 0.06460919748894645,
+      "worse_margin": -0.07785570621490479
+    },
+    {
+      "step": 113,
+      "epoch": 4,
+      "scene": "tr-0168",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.058793761292018513,
+      "within_object_loss_on_same_logits": 0.09992764128243224,
+      "worse_margin": -0.17270541191101074
+    },
+    {
+      "step": 114,
+      "epoch": 4,
+      "scene": "tr-0143",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.024714446324164613,
+      "within_object_loss_on_same_logits": 0.12151865183761526,
+      "worse_margin": -0.23298954963684082
+    },
+    {
+      "step": 115,
+      "epoch": 4,
+      "scene": "tr-0532",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.0658794215042544,
+      "within_object_loss_on_same_logits": 0.09851130037032442,
+      "worse_margin": -0.16357755661010742
+    },
+    {
+      "step": 116,
+      "epoch": 4,
+      "scene": "tr-0287",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.01886422767212457,
+      "within_object_loss_on_same_logits": 0.11624485991138243,
+      "worse_margin": -0.22167909145355225
+    },
+    {
+      "step": 117,
+      "epoch": 4,
+      "scene": "tr-0369",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.042563455754594595,
+      "within_object_loss_on_same_logits": 0.2784145949707574,
+      "worse_margin": -0.5563384294509888
+    },
+    {
+      "step": 118,
+      "epoch": 4,
+      "scene": "tr-0557",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.045930576598140656,
+      "within_object_loss_on_same_logits": 0.05624836632530253,
+      "worse_margin": -0.04161334037780762
+    },
+    {
+      "step": 119,
+      "epoch": 4,
+      "scene": "tr-0123",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.025363239251397898,
+      "within_object_loss_on_same_logits": 0.11140984861716403,
+      "worse_margin": -0.21028637886047363
+    },
+    {
+      "step": 120,
+      "epoch": 4,
+      "scene": "tr-0032",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.04876377706566505,
+      "within_object_loss_on_same_logits": 0.2017949673608928,
+      "worse_margin": -0.4010812044143677
+    },
+    {
+      "step": 121,
+      "epoch": 4,
+      "scene": "tr-0351",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.025087481730364427,
+      "within_object_loss_on_same_logits": 0.04786389061799254,
+      "worse_margin": -0.038382887840270996
+    },
+    {
+      "step": 122,
+      "epoch": 4,
+      "scene": "tr-0307",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.04427060889530394,
+      "within_object_loss_on_same_logits": 0.06344249297288093,
+      "worse_margin": -0.07413804531097412
+    },
+    {
+      "step": 123,
+      "epoch": 4,
+      "scene": "tr-0056",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.06428552207915043,
+      "within_object_loss_on_same_logits": 0.1831561207536605,
+      "worse_margin": -0.36148977279663086
+    },
+    {
+      "step": 124,
+      "epoch": 4,
+      "scene": "tr-0466",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.033365723635176384,
+      "within_object_loss_on_same_logits": 0.11177252609652717,
+      "worse_margin": -0.21010363101959229
+    },
+    {
+      "step": 125,
+      "epoch": 4,
+      "scene": "tr-0267",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.04389717596964428,
+      "within_object_loss_on_same_logits": 0.159357390958525,
+      "worse_margin": -0.31312358379364014
+    },
+    {
+      "step": 126,
+      "epoch": 4,
+      "scene": "tr-0394",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.03391023789298907,
+      "within_object_loss_on_same_logits": 0.04893429966061941,
+      "worse_margin": -0.03220081329345703
+    },
+    {
+      "step": 127,
+      "epoch": 4,
+      "scene": "tr-0432",
+      "both": false,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.044995535330694225,
+      "within_object_loss_on_same_logits": 0.10497845112725779,
+      "worse_margin": -0.19157767295837402
+    },
+    {
+      "step": 128,
+      "epoch": 4,
+      "scene": "tr-0536",
+      "both": true,
+      "aggregate_positive": true,
+      "aggregate_loss": 0.023179628782554983,
+      "within_object_loss_on_same_logits": 0.023590831656951954,
+      "worse_margin": 0.11198925971984863
+    }
+  ]
+}

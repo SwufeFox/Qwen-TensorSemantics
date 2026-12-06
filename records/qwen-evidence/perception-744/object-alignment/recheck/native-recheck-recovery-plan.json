@@ -1,0 +1,99 @@
+[
+  {
+    "name": "native-whole-answer-recheck-recovered",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_recheck",
+      "--base9",
+      "base",
+      "--config",
+      "records/qwen-evidence/perception-744/object-alignment/recheck/conditions.json",
+      "--out",
+      "output/object-alignment/recheck"
+    ],
+    "requires": [
+      "output/object-alignment/recheck/summary.json",
+      "output/object-alignment/recheck/text_full/predictions.jsonl",
+      "output/object-alignment/recheck/trained_full/predictions.jsonl",
+      "output/object-alignment/recheck/trained_mask/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "native-first-eos-centered",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/object-alignment/views/open",
+      "--split",
+      "test",
+      "--out",
+      "output/object-alignment/first-eos/centered",
+      "--arm",
+      "soft",
+      "--adapter",
+      "output/field-frame/fit/adapter.pt",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/object-alignment/first-eos/centered/summary.json",
+      "output/object-alignment/first-eos/centered/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "native-first-eos-default-chat",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_chat",
+      "--base9",
+      "base",
+      "--object",
+      "records/qwen-evidence/perception-744/serving/unordered.json",
+      "--question",
+      "Describe the institutional estimates and their availability across the dates. Cite the evidence in a short paragraph."
+    ],
+    "capture": "output/object-alignment/first-eos/default-unordered.jsonl",
+    "requires": [
+      "output/object-alignment/first-eos/default-unordered.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "native-first-eos-qualitative-chat",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_chat",
+      "--base9",
+      "base",
+      "--object",
+      "records/qwen-evidence/perception-744/serving/fields.json",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/places/codec.pt",
+      "--language",
+      "output/object-alignment/qualitative/matched/fit/language.pt",
+      "--max-new-tokens",
+      "512",
+      "--question",
+      "这份记录反映了哪些值得注意的关系？请用三句话说明。",
+      "--question",
+      "哪一项判断最有证据支持？请指明所依据的字段及时间。"
+    ],
+    "capture": "output/object-alignment/first-eos/qualitative-chat.jsonl",
+    "requires": [
+      "output/object-alignment/first-eos/qualitative-chat.jsonl"
+    ],
+    "telemetry": true
+  }
+]

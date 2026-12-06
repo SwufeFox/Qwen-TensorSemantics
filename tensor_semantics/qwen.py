@@ -178,8 +178,8 @@ def load_qwen(source, revision, device, layers, nf4, *, attention_lora=False):
     return model
 
 
-def chat_frame(tokenizer):
+def chat_frame(tokenizer, *, thinking=False):
     marker = "__tensor_semantics_input__"
     prompt = tokenizer.apply_chat_template([{"role": "user", "content": marker}], tokenize=False,
-                                           add_generation_prompt=True, enable_thinking=False)
+                                           add_generation_prompt=True, enable_thinking=thinking)
     return tuple(prompt.split(marker))

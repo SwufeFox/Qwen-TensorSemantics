@@ -1,0 +1,126 @@
+[
+  {
+    "name": "vistext-human-caption-likelihood",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_recognition",
+      "run",
+      "--base9",
+      "base",
+      "--objects",
+      "records/qwen-evidence/perception-744/vistext-transfer/panel/test.objects.jsonl",
+      "--sentences",
+      "records/qwen-evidence/perception-744/vistext-transfer/sentences.jsonl",
+      "--arms",
+      "records/qwen-evidence/perception-744/vistext-transfer/conditions.json",
+      "--out",
+      "output/vistext-transfer/likelihood",
+      "--sentence-batch",
+      "1"
+    ],
+    "requires": [
+      "output/vistext-transfer/likelihood/summary.json",
+      "output/vistext-transfer/likelihood/likelihoods.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "vistext-open-references",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/vistext-transfer/open",
+      "--split",
+      "test",
+      "--out",
+      "output/vistext-transfer/open/reference",
+      "--arms",
+      "text,blank,soft,place",
+      "--adapter",
+      "output/fit/adapter.pt",
+      "--codec",
+      "records/qwen-evidence/perception-744/places/codec.pt",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/vistext-transfer/open/reference/text/summary.json",
+      "output/vistext-transfer/open/reference/blank/summary.json",
+      "output/vistext-transfer/open/reference/soft/summary.json",
+      "output/vistext-transfer/open/reference/place/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "vistext-open-matched",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/vistext-transfer/open",
+      "--split",
+      "test",
+      "--out",
+      "output/vistext-transfer/open/matched",
+      "--arm",
+      "soft",
+      "--adapter",
+      "output/fit/adapter.pt",
+      "--language",
+      "output/grounded-captions/matched/fit/language.pt",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/vistext-transfer/open/matched/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "vistext-open-digit-matched",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/vistext-transfer/open",
+      "--split",
+      "test",
+      "--out",
+      "output/vistext-transfer/open/digit_matched",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/places/codec.pt",
+      "--language",
+      "output/grounded-captions/digit/matched/fit/language.pt",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/vistext-transfer/open/digit_matched/summary.json"
+    ],
+    "telemetry": true
+  }
+]

@@ -1,0 +1,213 @@
+{
+  "registered_utc": "2026-12-06T10:03:06.365129+00:00",
+  "status": "prepared; no model outputs on these windows",
+  "question": "Does the apparent advantage of original-unit learned digits in open financial explanations reproduce on unused source windows, and how much survives an exactly length-matched digit mask?",
+  "cases": 8,
+  "unique_physical_windows": 4,
+  "windows": {
+    "daily-2026-03-05": {
+      "group": "daily",
+      "source": "French",
+      "quarter": "2026-Q1",
+      "dates": [
+        "2026-03-05",
+        "2026-03-06",
+        "2026-03-09",
+        "2026-03-10",
+        "2026-03-11"
+      ],
+      "source_dates": [
+        "2026-03-05",
+        "2026-03-06",
+        "2026-03-09",
+        "2026-03-10",
+        "2026-03-11"
+      ],
+      "columns": [
+        "Food",
+        "Beer",
+        "Smoke",
+        "Games",
+        "Books",
+        "Hshld",
+        "Clths",
+        "Hlth",
+        "Chems",
+        "Txtls",
+        "Cnstr",
+        "Steel",
+        "FabPr",
+        "ElcEq",
+        "Autos",
+        "Carry",
+        "Mines",
+        "Coal",
+        "Oil",
+        "Util",
+        "Telcm",
+        "Servs",
+        "BusEq",
+        "Paper",
+        "Trans",
+        "Whlsl",
+        "Rtail",
+        "Meals",
+        "Fin",
+        "Other"
+      ]
+    },
+    "treasury-2016-05-23": {
+      "group": "treasury",
+      "source": "FRED",
+      "quarter": "2016-Q2",
+      "dates": [
+        "2016-05-23",
+        "2016-05-24",
+        "2016-05-25",
+        "2016-05-26",
+        "2016-05-27"
+      ],
+      "source_dates": [
+        "2016-05-23",
+        "2016-05-24",
+        "2016-05-25",
+        "2016-05-26",
+        "2016-05-27"
+      ],
+      "columns": [
+        "1-month",
+        "3-month",
+        "6-month",
+        "1-year",
+        "2-year",
+        "3-year",
+        "5-year",
+        "7-year",
+        "10-year",
+        "20-year",
+        "30-year"
+      ]
+    },
+    "two-fields-2026-06-01": {
+      "group": "two-fields",
+      "source": "French",
+      "quarter": "2026-Q2",
+      "dates": [
+        "2026-06-01",
+        "2026-06-02",
+        "2026-06-03",
+        "2026-06-04",
+        "2026-06-05"
+      ],
+      "source_dates": [
+        "2026-06-01",
+        "2026-06-02",
+        "2026-06-03",
+        "2026-06-04",
+        "2026-06-05"
+      ],
+      "columns": [
+        "Food",
+        "Beer",
+        "Smoke",
+        "Games",
+        "Books",
+        "Hshld",
+        "Clths",
+        "Hlth",
+        "Chems",
+        "Txtls",
+        "Cnstr",
+        "Steel",
+        "FabPr",
+        "ElcEq",
+        "Autos",
+        "Carry",
+        "Mines",
+        "Coal",
+        "Oil",
+        "Util",
+        "Telcm",
+        "Servs",
+        "BusEq",
+        "Paper",
+        "Trans",
+        "Whlsl",
+        "Rtail",
+        "Meals",
+        "Fin",
+        "Other"
+      ]
+    },
+    "unordered-2026-01-05": {
+      "group": "unordered",
+      "source": "French",
+      "quarter": "2026-Q1",
+      "dates": [
+        "2026-01-09",
+        "2026-01-16"
+      ],
+      "source_dates": [
+        "2026-01-05",
+        "2026-01-06",
+        "2026-01-07",
+        "2026-01-08",
+        "2026-01-09",
+        "2026-01-12",
+        "2026-01-13",
+        "2026-01-14",
+        "2026-01-15",
+        "2026-01-16"
+      ],
+      "columns": [
+        "Food",
+        "Beer",
+        "Smoke",
+        "Games",
+        "Books",
+        "Hshld",
+        "Clths",
+        "Hlth",
+        "Chems",
+        "Txtls",
+        "Cnstr",
+        "Steel",
+        "FabPr",
+        "ElcEq",
+        "Autos",
+        "Carry",
+        "Mines",
+        "Coal",
+        "Oil",
+        "Util",
+        "Telcm",
+        "Servs",
+        "BusEq",
+        "Paper",
+        "Trans",
+        "Whlsl",
+        "Rtail",
+        "Meals",
+        "Fin",
+        "Other"
+      ]
+    }
+  },
+  "selection": "The second previously enrolled window of each form. The first window per form was used for the compact financial study. Verified no scene of this panel occurs in any archived model predictions. Same source-disjoint enrollment and existing field/row assignment with published units and masks.",
+  "original_enrollment_sha256": "275592dc068b7bf7c6155e9f3bb73a6b28f05c64ce63563597c2590dd86be183",
+  "numeric_sha256": "39b412a5ff04700afc1a6c3ff7f6bd34b458f714bf65fe286a98df347bbdfbd1",
+  "original_object_sha256": "caf0f00785e087840671a3c1579d17320b7700961f73607d4e49ec44e2ac5d95",
+  "questions_sha256": "26ee101faea70d84cf8553d15596012a18cf9aaf0d5c61c785651464fcf1d405",
+  "plan_sha256": "ee4712f15a5fe0c0fcfe931c5cb4cb4e736065269534deb4a07c4fe2b43cffc2",
+  "conditions": [
+    "frozen exact raw text",
+    "same frozen Qwen with learned original-unit digit mixtures",
+    "same-length mean-digit mask retaining sign and shape"
+  ],
+  "judgment": "Two anonymous reviews of the relation and all qualitative claims in each final response against both actual numerical sources, recording numerical errors separately. All eight responses per arm retained including missing/length stops. Report complete clean pairs and samples separately. No weight or task selection.",
+  "unrun_reference_cost": {
+    "measured_seconds_for_prior_text_and_learned_arms": 2798.672990096995,
+    "approximate_previous_CU_at_9_59_per_hour": 7.455353881952828,
+    "scope": "Estimate for the first two arms only, from the previous four physical windows. The third mask arm and new setup add work. This is not incurred cost."
+  }
+}

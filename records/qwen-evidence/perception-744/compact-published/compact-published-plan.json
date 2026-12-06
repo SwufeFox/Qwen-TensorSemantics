@@ -1,0 +1,442 @@
+[
+  {
+    "name": "compact-published-fit-matched",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_brief_fit",
+      "--base9",
+      "base",
+      "--arm",
+      "soft",
+      "--adapter",
+      "output/field-frame/fit/adapter.pt",
+      "--train-numeric",
+      "--objects",
+      "records/qwen-evidence/perception-744/published-grounding/data/objects.jsonl",
+      "--captions",
+      "records/qwen-evidence/perception-744/published-grounding/data/captions.jsonl",
+      "--published-captions",
+      "--alignment",
+      "matched",
+      "--epochs",
+      "2",
+      "--seed",
+      "754",
+      "--out",
+      "output/compact-published/matched/fit"
+    ],
+    "requires": [
+      "output/compact-published/matched/fit/summary.json",
+      "output/compact-published/matched/fit/adapter.pt"
+    ],
+    "resume_if": "output/compact-published/matched/fit/checkpoint.pt",
+    "telemetry": true
+  },
+  {
+    "name": "compact-published-fit-decorrelated",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_brief_fit",
+      "--base9",
+      "base",
+      "--arm",
+      "soft",
+      "--adapter",
+      "output/field-frame/fit/adapter.pt",
+      "--train-numeric",
+      "--objects",
+      "records/qwen-evidence/perception-744/published-grounding/data/objects.jsonl",
+      "--captions",
+      "records/qwen-evidence/perception-744/published-grounding/data/captions.jsonl",
+      "--published-captions",
+      "--alignment",
+      "decorrelated",
+      "--epochs",
+      "2",
+      "--seed",
+      "754",
+      "--out",
+      "output/compact-published/decorrelated/fit"
+    ],
+    "requires": [
+      "output/compact-published/decorrelated/fit/summary.json",
+      "output/compact-published/decorrelated/fit/adapter.pt"
+    ],
+    "resume_if": "output/compact-published/decorrelated/fit/checkpoint.pt",
+    "telemetry": true
+  },
+  {
+    "name": "compact-published-scientific",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_recognition",
+      "run",
+      "--base9",
+      "base",
+      "--objects",
+      "records/qwen-evidence/perception-744/compact-published/scientific/panel/test.objects.jsonl",
+      "--sentences",
+      "records/qwen-evidence/perception-744/compact-published/scientific/sentences.jsonl",
+      "--arms",
+      "records/qwen-evidence/perception-744/compact-published/scientific-conditions.json",
+      "--sentence-batch",
+      "1",
+      "--out",
+      "output/compact-published/scientific"
+    ],
+    "requires": [
+      "output/compact-published/scientific/summary.json",
+      "output/compact-published/scientific/likelihoods.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "compact-published-finance",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_recognition",
+      "run",
+      "--base9",
+      "base",
+      "--objects",
+      "records/qwen-evidence/perception-744/grounded-captions/open/test.objects.jsonl",
+      "--sentences",
+      "records/qwen-evidence/perception-744/grounded-captions/qualitative-recognition/statements.jsonl",
+      "--arms",
+      "records/qwen-evidence/perception-744/compact-published/conditions.json",
+      "--sentence-batch",
+      "1",
+      "--out",
+      "output/compact-published/finance"
+    ],
+    "requires": [
+      "output/compact-published/finance/summary.json",
+      "output/compact-published/finance/likelihoods.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "compact-published-public",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_recognition",
+      "run",
+      "--base9",
+      "base",
+      "--objects",
+      "records/qwen-evidence/perception-744/field-frame/public/panel/test.objects.jsonl",
+      "--sentences",
+      "records/qwen-evidence/perception-744/field-frame/public/sentences.jsonl",
+      "--arms",
+      "records/qwen-evidence/perception-744/compact-published/conditions.json",
+      "--sentence-batch",
+      "1",
+      "--out",
+      "output/compact-published/public"
+    ],
+    "requires": [
+      "output/compact-published/public/summary.json",
+      "output/compact-published/public/likelihoods.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "compact-published-scientific-open-framed-parent",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/compact-published/scientific/open",
+      "--split",
+      "test",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12",
+      "--arm",
+      "soft",
+      "--out",
+      "output/compact-published/scientific-open/framed_parent",
+      "--adapter",
+      "output/field-frame/fit/adapter.pt"
+    ],
+    "requires": [
+      "output/compact-published/scientific-open/framed_parent/summary.json",
+      "output/compact-published/scientific-open/framed_parent/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "compact-published-scientific-open-matched",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/compact-published/scientific/open",
+      "--split",
+      "test",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12",
+      "--arm",
+      "soft",
+      "--out",
+      "output/compact-published/scientific-open/matched",
+      "--adapter",
+      "output/compact-published/matched/fit/adapter.pt"
+    ],
+    "requires": [
+      "output/compact-published/scientific-open/matched/summary.json",
+      "output/compact-published/scientific-open/matched/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "compact-published-scientific-open-decorrelated",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/compact-published/scientific/open",
+      "--split",
+      "test",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12",
+      "--arm",
+      "soft",
+      "--out",
+      "output/compact-published/scientific-open/decorrelated",
+      "--adapter",
+      "output/compact-published/decorrelated/fit/adapter.pt"
+    ],
+    "requires": [
+      "output/compact-published/scientific-open/decorrelated/summary.json",
+      "output/compact-published/scientific-open/decorrelated/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "compact-published-scientific-open-text",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/compact-published/scientific/open",
+      "--split",
+      "test",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12",
+      "--arm",
+      "text",
+      "--out",
+      "output/compact-published/scientific-open/text"
+    ],
+    "requires": [
+      "output/compact-published/scientific-open/text/summary.json",
+      "output/compact-published/scientific-open/text/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "compact-published-scientific-open-blank",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/compact-published/scientific/open",
+      "--split",
+      "test",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12",
+      "--arm",
+      "blank",
+      "--out",
+      "output/compact-published/scientific-open/blank"
+    ],
+    "requires": [
+      "output/compact-published/scientific-open/blank/summary.json",
+      "output/compact-published/scientific-open/blank/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "compact-published-finance-open-framed-parent",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/panel",
+      "--split",
+      "test",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "4096",
+      "--batch-objects",
+      "--batch-size",
+      "2",
+      "--arm",
+      "soft",
+      "--out",
+      "output/compact-published/finance-open/framed_parent",
+      "--adapter",
+      "output/field-frame/fit/adapter.pt"
+    ],
+    "requires": [
+      "output/compact-published/finance-open/framed_parent/summary.json",
+      "output/compact-published/finance-open/framed_parent/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "compact-published-finance-open-matched",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/panel",
+      "--split",
+      "test",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "4096",
+      "--batch-objects",
+      "--batch-size",
+      "2",
+      "--arm",
+      "soft",
+      "--out",
+      "output/compact-published/finance-open/matched",
+      "--adapter",
+      "output/compact-published/matched/fit/adapter.pt"
+    ],
+    "requires": [
+      "output/compact-published/finance-open/matched/summary.json",
+      "output/compact-published/finance-open/matched/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "compact-published-finance-open-decorrelated",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/panel",
+      "--split",
+      "test",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "4096",
+      "--batch-objects",
+      "--batch-size",
+      "2",
+      "--arm",
+      "soft",
+      "--out",
+      "output/compact-published/finance-open/decorrelated",
+      "--adapter",
+      "output/compact-published/decorrelated/fit/adapter.pt"
+    ],
+    "requires": [
+      "output/compact-published/finance-open/decorrelated/summary.json",
+      "output/compact-published/finance-open/decorrelated/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "compact-published-finance-open-blank",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/panel",
+      "--split",
+      "test",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "4096",
+      "--batch-objects",
+      "--batch-size",
+      "2",
+      "--arm",
+      "blank",
+      "--out",
+      "output/compact-published/finance-open/blank"
+    ],
+    "requires": [
+      "output/compact-published/finance-open/blank/summary.json",
+      "output/compact-published/finance-open/blank/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "compact-published-chat",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_chat",
+      "--base9",
+      "base",
+      "--object",
+      "records/qwen-evidence/perception-744/serving/fields.json",
+      "--arm",
+      "soft",
+      "--adapter",
+      "output/compact-published/matched/fit/adapter.pt",
+      "--max-new-tokens",
+      "384",
+      "--question",
+      "这份记录反映了哪些值得注意的关系？请用三句话说明。",
+      "--question",
+      "哪一项判断最有证据支持？请指明所依据的字段及时间。"
+    ],
+    "capture": "output/compact-published/chat.jsonl",
+    "requires": [
+      "output/compact-published/chat.jsonl"
+    ],
+    "telemetry": true
+  }
+]

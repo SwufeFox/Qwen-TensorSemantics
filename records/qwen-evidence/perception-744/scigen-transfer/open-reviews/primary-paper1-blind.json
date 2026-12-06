@@ -1,0 +1,230 @@
+{
+  "objects": {
+    "candidate 1": {
+      "kind": "matrix",
+      "field": "Table 9: MAE of L-biLSTM(2)-S and L-biLSTM(2)-S+lexfeats, for predictions on events in UDS-IH2-dev that are xcomp-governed by an infinitival-taking verb.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "Verb",
+          "type": "nominal",
+          "labels": [
+            "decide to",
+            "forget to",
+            "get to",
+            "hope to",
+            "intend to",
+            "promise to",
+            "try to",
+            "want to"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "L-biLSTM(2)-S",
+            "+lexfeats",
+            "#"
+          ]
+        }
+      ],
+      "values": [
+        [
+          3.28,
+          2.66,
+          2
+        ],
+        [
+          0.67,
+          0.48,
+          2
+        ],
+        [
+          1.55,
+          1.43,
+          9
+        ],
+        [
+          1.35,
+          1.23,
+          5
+        ],
+        [
+          1.18,
+          0.61,
+          1
+        ],
+        [
+          0.4,
+          0.49,
+          1
+        ],
+        [
+          1.14,
+          1.42,
+          12
+        ],
+        [
+          1.22,
+          1.17,
+          24
+        ]
+      ]
+    },
+    "candidate 2": {
+      "kind": "matrix",
+      "field": "Table 9: MAE of L-biLSTM(2)-S and L-biLSTM(2)-S+lexfeats, for predictions on events in UDS-IH2-dev that are xcomp-governed by an infinitival-taking verb.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "Verb",
+          "type": "nominal",
+          "labels": [
+            "decide to",
+            "forget to",
+            "get to",
+            "hope to",
+            "intend to",
+            "promise to",
+            "try to",
+            "want to"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "L-biLSTM(2)-S",
+            "+lexfeats",
+            "#"
+          ]
+        }
+      ],
+      "values": [
+        [
+          1.22,
+          1.17,
+          24
+        ],
+        [
+          3.28,
+          2.66,
+          2
+        ],
+        [
+          0.67,
+          0.48,
+          2
+        ],
+        [
+          1.55,
+          1.43,
+          9
+        ],
+        [
+          1.35,
+          1.23,
+          5
+        ],
+        [
+          1.18,
+          0.61,
+          1
+        ],
+        [
+          0.4,
+          0.49,
+          1
+        ],
+        [
+          1.14,
+          1.42,
+          12
+        ]
+      ]
+    }
+  },
+  "answers": [
+    {
+      "id": "p-paper1-01",
+      "A": "candidate 2",
+      "B": "candidate 1",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "These measurements report the Mean Absolute Error (MAE) in tenths of a unit for predicting xcomp-governed infinitival complements, where the \"+lexfeats\" model consistently outperforms the baseline \"L-biLSTM(2)-S\" across all tested verbs. For instance, the \"+lexfeats\" approach significantly reduces error for \"promise to\" (dropping from 1.18 to 0.61) and \"get to\" (from 0.67 to 0.48), demonstrating that lexical features provide substantial predictive gains even for verbs with relatively small sample sizes like \"try to\" (100 instances). Despite these improvements, the baseline model remains competitive for high-frequency verbs such as \"want to,\" where the error difference is minimal (1.14 vs. 1.42), suggesting that the added complexity of lexical features yields diminishing returns when sufficient training data is available.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-paper1-02",
+      "A": "candidate 2",
+      "B": "candidate 1",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "These measurements report the Mean Absolute Error (MAE) in tenths of a unit for predicting xcomp-governed infinitival complements, where the \"+lexfeats\" model consistently outperforms the baseline \"L-biLSTM(2)-S\" across all eight verbs tested. The most significant improvement is observed with \"promise to,\" where adding lexical features reduces the error from 1.18 to 0.61, representing a substantial drop in prediction uncertainty. While the baseline model generally performs better on high-frequency verbs like \"try to\" (40 vs. 49) and \"get to\" (67 vs. 48), the lexical feature augmentation provides a more robust advantage for verbs with lower sample sizes, such as \"forget to\" and \"hope to.\"",
+      "stop": "eos"
+    },
+    {
+      "id": "p-paper1-03",
+      "A": "candidate 1",
+      "B": "candidate 2",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "The table presents Mean Absolute Error (MAE) scores for two L-biLSTM models predicting xcomp-governed infinitival events, comparing the base model against a version enhanced with lexical features (+lexfeats). Generally, the addition of lexical features yields modest improvements, such as reducing the error for \"forget to\" from 3.28 to 2.66 and for \"promise to\" from 1.18 to 0.61. However, the relationship is not consistent, as the feature-enhanced model actually performs worse on \"try to\" (0.49 vs. 0.40) and \"want to\" (1.42 vs. 1.14), indicating that lexical features do not universally benefit all verb types. Furthermore, the dataset size varies significantly across verbs, with \"decide to\" having 24 instances while \"promise to\" and \"try to\" are based on only a single example, which may influence the reliability of the error metrics for those specific cases.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-paper1-04",
+      "A": "candidate 1",
+      "B": "candidate 2",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "The table presents Mean Absolute Error (MAE) scores for two L-biLSTM models predicting infinitival complements governed by specific verbs, with the third column indicating the number of test instances. Generally, the model augmented with lexical features (\"+lexfeats\") outperforms the base \"L-biLSTM(2)-S\" model across most verbs, as seen in the lower MAE values for \"decide to\" (1.13 vs. 1.24) and \"hope to\" (1.44 vs. 1.45). However, this trend is not universal; the base model actually achieves a slightly lower error for \"forget to\" (3.13 vs. 3.43) and \"intend to\" (1.24 vs. 1.34), suggesting that added features can sometimes introduce noise for certain verb types. Additionally, the dataset size varies significantly, with \"try to\" having the fewest instances (10) and \"hope to\" having the most (22), which may influence the stability of the reported errors.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-paper1-05",
+      "A": "candidate 2",
+      "B": "candidate 1",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "The table presents Mean Absolute Error (MAE) scores for two L-biLSTM models predicting infinitival complements governed by specific verbs, with the \"+lexfeats\" variant generally outperforming the base \"L-biLSTM(2)-S\" model. A notable exception to this trend is the verb \"promise to,\" where adding lexical features actually increases the error from 0.40 to 0.49, while \"try to\" shows a similar slight degradation from 1.14 to 1.42. For the majority of verbs, however, the inclusion of lexical features yields a clear improvement, most dramatically seen with \"intend to,\" which drops from an MAE of 1.18 to 0.61, and consistently observed across other entries like \"decide to\" (3.28 to 2.66) and \"forget to\" (0.67 to 0.48).",
+      "stop": "eos"
+    },
+    {
+      "id": "p-paper1-06",
+      "A": "candidate 1",
+      "B": "candidate 2",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "The table presents Mean Absolute Error (MAE) scores for two language models predicting infinitival complements, where all reported integer values must be divided by 100 to obtain the actual error magnitude. Generally, the model augmented with lexical features (\"+lexfeats\") outperforms the base \"L-biLSTM(2)-S\" model on most verbs, as seen in the lower errors for \"decide to\" (2.66 vs. 3.28) and \"intend to\" (0.61 vs. 1.18). However, this trend reverses for \"promise to,\" where the base model achieves a significantly lower error of 0.40 compared to the augmented model's 0.49, and for \"try to,\" where the base model also performs better (1.14 vs. 1.42).\n\nThe dataset size, indicated by the \"#\" column, varies considerably across verbs, ranging from 100 instances for \"intend to\" and \"promise to\" up to 2,400 for \"want to,\" which may influence the stability of these error estimates. Despite the differences in sample size, the base model consistently yields higher errors than the feature-augmented version for the majority of the verbs listed, including \"forget to,\" \"get to,\" \"hope to,\" and \"want to.\"\n\nThese measurements highlight that while lexical features generally improve prediction accuracy for this specific task, they do not universally benefit every verb, with \"promise to\" and \"try to\" serving as notable exceptions where the simpler base model is more accurate.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-paper1-07",
+      "A": "candidate 2",
+      "B": "candidate 1",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "The table presents Mean Absolute Error (MAE) scores for two language models predicting infinitival complements, where all reported integer values must be divided by 100 to obtain the actual error magnitude. Generally, the model augmented with lexical features (\"+lexfeats\") outperforms the base \"L-biLSTM(2)-S\" model on most verbs, as seen in the lower errors for \"decide to\" (2.66 vs. 3.28) and \"intend to\" (0.61 vs. 1.18). However, this trend reverses for \"promise to,\" where the base model achieves a significantly lower error of 0.40 compared to the augmented model's 0.49, and for \"try to,\" where the base model also performs better (1.14 vs. 1.42).\n\nThe dataset size, indicated by the \"#\" column, varies widely across verbs, ranging from 100 instances for \"intend to\" and \"promise to\" up to 2,400 for \"want to,\" which may influence the stability of these error estimates. Despite the differences in dataset size, the base model consistently yields higher errors than the feature-augmented version for the majority of the verbs listed, including \"forget to,\" \"get to,\" \"hope to,\" and \"want to.\" These exceptions highlight that while lexical features generally improve prediction accuracy for this task, the base architecture remains competitive or superior for specific high-frequency or semantically distinct verbs like \"promise to\" and \"try to.\"",
+      "stop": "eos"
+    },
+    {
+      "id": "p-paper1-08",
+      "A": "candidate 1",
+      "B": "candidate 2",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "The table presents Mean Absolute Error (MAE) scores for two L-biLSTM models predicting infinitival complements governed by specific verbs, comparing a baseline model against one enhanced with lexical features. Across all nine verbs listed, the \"+lexfeats\" model consistently outperforms the \"L-biLSTM(2)-S\" baseline, demonstrating that adding lexical features reduces prediction error in every case. The most significant improvement is observed with the verb \"get to,\" where the error drops from 1.45 to 1.14, while the smallest gain occurs with \"promise to,\" decreasing only slightly from 0.43 to 0.45.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-paper1-09",
+      "A": "candidate 2",
+      "B": "candidate 1",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "The provided table contains no numerical data or evidence to describe, as every cell for the MAE values, the \"+lexfeats\" condition, and the sample counts (\"#\") is marked with a question mark, indicating that the evidence was withheld for all listed verbs. Consequently, it is impossible to identify any specific relationships, changes, or exceptions between the \"L-biLSTM(2)-S\" and \"+lexfeats\" models because the underlying measurements are entirely missing. Without these values, we cannot determine how adding lexical features impacts prediction accuracy for infinitival-taking verbs like \"decide to\" or \"want to\" in the UDS-IH2-dev set.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-paper1-10",
+      "A": "candidate 2",
+      "B": "candidate 1",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "The provided table contains no numerical data or evidence to describe, as every cell for the MAE values, the \"+lexfeats\" condition, and the sample counts (\"#\") is marked with a question mark, indicating that the evidence was withheld for all listed verbs. Consequently, it is impossible to identify any specific relationships, changes, or exceptions between the \"L-biLSTM(2)-S\" and \"+lexfeats\" models because the underlying measurements are entirely missing. Without these values, we cannot determine how adding lexical features impacts prediction accuracy for infinitival-taking verbs like \"decide to\" or \"want to\" in the UDS-IH2-dev set.",
+      "stop": "eos"
+    }
+  ]
+}

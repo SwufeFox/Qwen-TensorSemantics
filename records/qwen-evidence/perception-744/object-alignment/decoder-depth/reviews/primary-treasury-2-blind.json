@@ -1,0 +1,254 @@
+{
+  "objects": {
+    "left table": {
+      "kind": "matrix",
+      "dates": [
+        "2016-05-16",
+        "2016-05-17",
+        "2016-05-18",
+        "2016-05-19",
+        "2016-05-20"
+      ],
+      "assets": [
+        "1-month",
+        "3-month",
+        "6-month",
+        "1-year",
+        "2-year",
+        "3-year",
+        "5-year",
+        "7-year",
+        "10-year",
+        "20-year",
+        "30-year"
+      ],
+      "values": [
+        [
+          0.21,
+          0.28,
+          0.38,
+          0.57,
+          0.79,
+          0.94,
+          1.26,
+          1.55,
+          1.75,
+          2.18,
+          2.59
+        ],
+        [
+          0.25,
+          0.28,
+          0.4,
+          0.58,
+          0.82,
+          0.97,
+          1.29,
+          1.57,
+          1.76,
+          2.18,
+          2.59
+        ],
+        [
+          0.25,
+          0.3,
+          0.43,
+          0.63,
+          0.9,
+          1.08,
+          1.41,
+          1.69,
+          1.87,
+          2.27,
+          2.67
+        ],
+        [
+          0.25,
+          0.31,
+          0.43,
+          0.64,
+          0.89,
+          1.06,
+          1.38,
+          1.67,
+          1.85,
+          2.24,
+          2.64
+        ],
+        [
+          0.26,
+          0.33,
+          0.46,
+          0.67,
+          0.89,
+          1.05,
+          1.38,
+          1.65,
+          1.85,
+          2.24,
+          2.63
+        ]
+      ],
+      "unit": "percent per year",
+      "field": "US Treasury constant-maturity annualized yield, quoted on an investment basis"
+    },
+    "right table": {
+      "kind": "matrix",
+      "dates": [
+        "2016-05-16",
+        "2016-05-17",
+        "2016-05-18",
+        "2016-05-19",
+        "2016-05-20"
+      ],
+      "assets": [
+        "1-month",
+        "3-month",
+        "6-month",
+        "1-year",
+        "2-year",
+        "3-year",
+        "5-year",
+        "7-year",
+        "10-year",
+        "20-year",
+        "30-year"
+      ],
+      "values": [
+        [
+          0.25,
+          1.55,
+          0.3,
+          1.85,
+          1.69,
+          0.58,
+          2.63,
+          0.9,
+          0.63,
+          1.57,
+          1.75
+        ],
+        [
+          0.67,
+          0.31,
+          0.43,
+          2.24,
+          0.79,
+          1.85,
+          2.64,
+          0.33,
+          2.59,
+          1.87,
+          0.89
+        ],
+        [
+          0.97,
+          2.18,
+          1.41,
+          2.27,
+          2.59,
+          1.08,
+          0.57,
+          1.38,
+          0.25,
+          0.21,
+          1.65
+        ],
+        [
+          0.46,
+          0.94,
+          2.67,
+          1.38,
+          0.28,
+          0.26,
+          0.64,
+          0.43,
+          0.38,
+          1.29,
+          1.26
+        ],
+        [
+          0.28,
+          1.76,
+          0.89,
+          2.24,
+          2.18,
+          1.67,
+          1.05,
+          0.82,
+          0.25,
+          1.06,
+          0.4
+        ]
+      ],
+      "unit": "percent per year",
+      "field": "US Treasury constant-maturity annualized yield, quoted on an investment basis"
+    }
+  },
+  "answers": [
+    {
+      "id": "p-treasury-2-01",
+      "A": "left table",
+      "B": "right table",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "From May 16 to 19, the 1-month yield experienced a dramatic inversion, swinging from a high of 25 to a low of 28 before spiking to 97, while the 10-year yield simultaneously fell from 63 to 25, indicating a period of extreme market volatility. Throughout the first half of the week, the 3-month and 6-month yields remained relatively stable between 30 and 141, whereas the 20-year and 30-year yields stayed consistently low, hovering between 157 and 187, suggesting a flat yield curve at the long end. The most notable exception occurred on May 18, when the 1-month yield jumped to 97 while the 10-year yield hit its weekly low of 25, highlighting a sharp divergence between short-term and long-term Treasury rates.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-treasury-2-02",
+      "A": "left table",
+      "B": "right table",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "From May 16 to 20, every Treasury yield across all maturities rose together, indicating a broad market move toward higher rates rather than a shift in the yield curve’s shape. The 1-month yield increased from 21 to 26, while the 30-year yield climbed from 259 to 263, showing that gains were relatively uniform across the spectrum. Notably, the spread between the shortest and longest maturities remained stable, as the 1-month yield gained 5 points while the 30-year yield gained only 4 points over the five-day period.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-treasury-2-03",
+      "A": "left table",
+      "B": "right table",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "From May 16 to 20, every Treasury yield across all maturities rose together, indicating a broad market move toward higher rates rather than a shift in the yield curve’s shape. The 1-month yield increased from 21 to 26, while the 30-year yield climbed from 259 to 263, showing that gains were relatively uniform across the spectrum. Notably, the spread between the shortest and longest maturities remained stable, as the 1-month yield gained 5 points while the 30-year yield gained only 4 points over the five-day period.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-treasury-2-04",
+      "A": "left table",
+      "B": "right table",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "From May 16 to May 20, every Treasury yield in the dataset increased daily, with the 1-month rate rising from 21 to 26 and the 30-year rate climbing from 259 to 263. The yield curve maintained a steep upward slope throughout the period, as the gap between the shortest and longest maturities widened from 238 basis points on the 16th to 237 basis points on the 20th. Notably, the 10-year yield grew from 175 to 185 while the 2-year yield jumped from 79 to 89, indicating a broad-based rise in interest rates across the entire spectrum.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-treasury-2-05",
+      "A": "left table",
+      "B": "right table",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "From May 16 to 19, the 1-month and 3-month yields dropped from their peaks on the 16th to their lowest recorded levels in this period on the 19th, while the 10-year yield followed a similar downward trend from 63 to 38. In contrast, the 2-year and 3-year maturities experienced a sharp inversion of their usual yield curve relationship, with the 2-year yield rising from 169 to 259 and the 3-year falling from 58 to 26 before both surged again on the 18th. Throughout the week, the 10-year yield remained the most volatile long-term benchmark, swinging between 25 and 259, whereas the 1-month and 3-month rates stayed relatively contained between 25 and 218.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-treasury-2-06",
+      "A": "right table",
+      "B": "left table",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "From May 16 to 19, the 1-month yield experienced a dramatic inversion, swinging from a high of 25 to a low of 28 before spiking to 97, while the 10-year yield remained relatively stable between 25 and 63. Throughout the period, the 3-month and 6-month yields frequently exceeded the 1-year and 2-year yields, indicating a steeply inverted short-to-medium-term curve on May 16 and 17. By May 19, the curve flattened considerably as the 1-year yield rose to 138 and the 2-year yield climbed to 28, narrowing the gap between the shortest and longest tenors shown.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-treasury-2-07",
+      "A": "right table",
+      "B": "left table",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "From May 16 to 19, the 1-month and 3-month yields dropped from their peaks on the 16th to their lowest recorded levels in this period on the 19th, while the 10-year yield followed a similar downward trend from 63 to 38. In contrast, the 2-year and 3-year maturities experienced a sharp inversion of their usual yield curve relationship, with the 2-year yield rising from 169 to 259 and the 3-year falling from 58 to 26 before both surged again on the 18th. Throughout the week, the 10-year yield remained the most volatile long-term benchmark, swinging between 25 and 259, whereas the 1-month and 3-month rates stayed relatively contained between 25 and 218.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-treasury-2-08",
+      "A": "right table",
+      "B": "left table",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "From May 16 to May 20, every Treasury yield in the dataset increased daily, with the 1-month rate rising from 21 to 26 and the 30-year rate climbing from 259 to 263. The yield curve maintained a steep upward slope throughout the period, as the 30-year yield remained consistently more than four times higher than the 1-month yield. Notably, the spread between the 1-month and 10-year yields narrowed slightly from 154 to 159, while the gap between the 1-year and 2-year yields fluctuated between 7 and 11.",
+      "stop": "eos"
+    }
+  ]
+}

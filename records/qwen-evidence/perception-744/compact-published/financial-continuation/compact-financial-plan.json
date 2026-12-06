@@ -1,0 +1,263 @@
+[
+  {
+    "name": "compact-financial-fit-matched",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_brief_fit",
+      "--base9",
+      "base",
+      "--arm",
+      "soft",
+      "--train-numeric",
+      "--adapter",
+      "output/compact-published/matched/fit/adapter.pt",
+      "--objects",
+      "records/qwen-evidence/perception-744/object-alignment/qualitative/train-pairs.jsonl",
+      "--captions",
+      "records/qwen-evidence/perception-744/object-alignment/qualitative/captions.jsonl",
+      "--within-object",
+      "--alignment",
+      "matched",
+      "--epochs",
+      "2",
+      "--seed",
+      "751",
+      "--out",
+      "output/compact-published/financial-continuation/matched/fit"
+    ],
+    "requires": [
+      "output/compact-published/financial-continuation/matched/fit/summary.json",
+      "output/compact-published/financial-continuation/matched/fit/adapter.pt"
+    ],
+    "resume_if": "output/compact-published/financial-continuation/matched/fit/checkpoint.pt",
+    "telemetry": true
+  },
+  {
+    "name": "compact-financial-fit-balanced",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_brief_fit",
+      "--base9",
+      "base",
+      "--arm",
+      "soft",
+      "--train-numeric",
+      "--adapter",
+      "output/compact-published/matched/fit/adapter.pt",
+      "--objects",
+      "records/qwen-evidence/perception-744/object-alignment/qualitative/train-pairs.jsonl",
+      "--captions",
+      "records/qwen-evidence/perception-744/object-alignment/qualitative/captions.jsonl",
+      "--within-object",
+      "--alignment",
+      "decorrelated",
+      "--epochs",
+      "2",
+      "--seed",
+      "751",
+      "--out",
+      "output/compact-published/financial-continuation/balanced/fit"
+    ],
+    "requires": [
+      "output/compact-published/financial-continuation/balanced/fit/summary.json",
+      "output/compact-published/financial-continuation/balanced/fit/adapter.pt"
+    ],
+    "resume_if": "output/compact-published/financial-continuation/balanced/fit/checkpoint.pt",
+    "telemetry": true
+  },
+  {
+    "name": "compact-financial-score-finance",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_recognition",
+      "run",
+      "--base9",
+      "base",
+      "--objects",
+      "records/qwen-evidence/perception-744/grounded-captions/open/test.objects.jsonl",
+      "--sentences",
+      "records/qwen-evidence/perception-744/grounded-captions/qualitative-recognition/statements.jsonl",
+      "--arms",
+      "records/qwen-evidence/perception-744/compact-published/financial-continuation/conditions.json",
+      "--sentence-batch",
+      "1",
+      "--out",
+      "output/compact-published/financial-continuation/finance"
+    ],
+    "requires": [
+      "output/compact-published/financial-continuation/finance/summary.json",
+      "output/compact-published/financial-continuation/finance/likelihoods.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "compact-financial-score-scientific",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_recognition",
+      "run",
+      "--base9",
+      "base",
+      "--objects",
+      "records/qwen-evidence/perception-744/compact-published/scientific/panel/test.objects.jsonl",
+      "--sentences",
+      "records/qwen-evidence/perception-744/compact-published/scientific/sentences.jsonl",
+      "--arms",
+      "records/qwen-evidence/perception-744/compact-published/financial-continuation/conditions.json",
+      "--sentence-batch",
+      "1",
+      "--out",
+      "output/compact-published/financial-continuation/scientific"
+    ],
+    "requires": [
+      "output/compact-published/financial-continuation/scientific/summary.json",
+      "output/compact-published/financial-continuation/scientific/likelihoods.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "compact-financial-score-training",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_recognition",
+      "run",
+      "--base9",
+      "base",
+      "--objects",
+      "records/qwen-evidence/perception-744/object-alignment/qualitative/training-views.jsonl",
+      "--sentences",
+      "records/qwen-evidence/perception-744/object-alignment/qualitative/training-descriptions.jsonl",
+      "--arms",
+      "records/qwen-evidence/perception-744/compact-published/financial-continuation/conditions.json",
+      "--sentence-batch",
+      "1",
+      "--out",
+      "output/compact-published/financial-continuation/training"
+    ],
+    "requires": [
+      "output/compact-published/financial-continuation/training/summary.json",
+      "output/compact-published/financial-continuation/training/likelihoods.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "compact-financial-open-reference",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/compact-published/financial-continuation/open",
+      "--split",
+      "test",
+      "--arms",
+      "text,blank,soft",
+      "--adapter",
+      "output/compact-published/matched/fit/adapter.pt",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12",
+      "--out",
+      "output/compact-published/financial-continuation/open/reference"
+    ],
+    "requires": [
+      "output/compact-published/financial-continuation/open/reference/text/summary.json",
+      "output/compact-published/financial-continuation/open/reference/blank/summary.json",
+      "output/compact-published/financial-continuation/open/reference/soft/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "compact-financial-open-matched",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/compact-published/financial-continuation/open",
+      "--split",
+      "test",
+      "--arm",
+      "soft",
+      "--adapter",
+      "output/compact-published/financial-continuation/matched/fit/adapter.pt",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12",
+      "--out",
+      "output/compact-published/financial-continuation/open/matched"
+    ],
+    "requires": [
+      "output/compact-published/financial-continuation/open/matched/predictions.jsonl",
+      "output/compact-published/financial-continuation/open/matched/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "compact-financial-open-balanced",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/compact-published/financial-continuation/open",
+      "--split",
+      "test",
+      "--arm",
+      "soft",
+      "--adapter",
+      "output/compact-published/financial-continuation/balanced/fit/adapter.pt",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12",
+      "--out",
+      "output/compact-published/financial-continuation/open/balanced"
+    ],
+    "requires": [
+      "output/compact-published/financial-continuation/open/balanced/predictions.jsonl",
+      "output/compact-published/financial-continuation/open/balanced/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "compact-financial-chat",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_chat",
+      "--base9",
+      "base",
+      "--object",
+      "records/qwen-evidence/perception-744/serving/fields.json",
+      "--arm",
+      "soft",
+      "--adapter",
+      "output/compact-published/financial-continuation/matched/fit/adapter.pt",
+      "--max-new-tokens",
+      "384",
+      "--question",
+      "这份记录反映了哪些值得注意的关系？请用三句话说明。",
+      "--question",
+      "哪一项判断最有证据支持？请指明所依据的字段及时间。"
+    ],
+    "capture": "output/compact-published/financial-continuation/chat.jsonl",
+    "requires": [
+      "output/compact-published/financial-continuation/chat.jsonl"
+    ],
+    "telemetry": true
+  }
+]

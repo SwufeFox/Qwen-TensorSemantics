@@ -9,7 +9,7 @@ from statistics import mean, median
 import numpy as np
 
 from scripts.qwen_expression_pack import checked_tokenizer
-from scripts.qwen_perception_eval import compare_arms, load_split, score_rows, summarize
+from scripts.qwen_perception_eval import compare_arms, load_split, score_rows, summarize, thinking_final_start
 
 
 def sha(path):
@@ -22,8 +22,14 @@ def verify_tokens(tokenizer, row, eos):
         return tokenizer.decode(ids, skip_special_tokens=False, clean_up_tokenization_spaces=False)
     ids = row['token_ids']
     stopped = ids[-1] in eos
+    body = ids[:-1] if stopped else ids
+    if 'thinking_final_start' in row:
+        start = thinking_final_start(tokenizer, body)
+        if start != row['thinking_final_start']:
+            raise ValueError(f"native final-answer boundary mismatch for {row['id']}")
+        body = [] if start is None else body[start:]
     if (row['stop_reason'] != ('eos' if stopped else 'length') or row['raw_text'] != decoded(ids)
-            or row['response'] != decoded(ids[:-1] if stopped else ids)):
+            or row['response'] != decoded(body)):
         raise ValueError(f"native response mismatch for {row['id']}")
     if 'decision_ids' in row:
         decision = row['decision_ids']

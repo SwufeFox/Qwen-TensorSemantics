@@ -31,3 +31,31 @@ def test_choices_follow_randomized_sources_and_keep_point_evidence_separate(tmp_
     (tmp_path / 'replicate-matrix-ratings.jsonl').write_text(json.dumps(votes[0]) + '\n')
     with pytest.raises(ValueError, match='missing 1 ratings'):
         score(tmp_path)
+
+
+def test_magnitude_error_preserves_relationship_score_and_wrong_direction_does_not(tmp_path):
+    keys, votes = {}, []
+    for world, side in [('original', 'B'), ('changed', 'A')]:
+        other = 'A' if side == 'B' else 'B'
+        keys[world] = dict(arm='model', scene='week', id=world, world=world, true_side=side,
+                           category='curve', **{side: world, other: 'original' if world == 'changed' else 'changed'})
+        vote = dict(id=world, choice=side, basis='relationship', evidence='The two quoted maturities distinguish the curve.')
+        for option in ('A', 'B'):
+            vote.update({f'supported_{option}': option == side, f'relation_supported_{option}': option == side,
+                         f'contradicted_{option}': True, f'quantity_error_{option}': True,
+                         f'qualitative_error_{option}': option == other or world == 'changed'})
+        votes.append(vote)
+    (tmp_path / 'key.json').write_text(json.dumps({'primary': keys, 'replicate': {}}))
+    file = tmp_path / 'primary-curve-ratings.jsonl'
+    file.write_text(''.join(json.dumps(v) + '\n' for v in votes))
+    result, _ = score(tmp_path)
+    outcomes = result['arms']['primary']['model']['overall']
+    assert outcomes['pairs_both_identified_by_relationship'] == 1
+    assert outcomes['pairs_both_relationally_identified_without_qualitative_error'] == 0
+    assert outcomes['supported_relation_without_qualitative_error'] == 1
+    assert outcomes['identified_by_relationship_without_contradictions'] == 0
+    assert outcomes['qualitative_errors'] == 1 and outcomes['quantity_errors'] == 2
+    del votes[0]['qualitative_error_A']
+    file.write_text(''.join(json.dumps(v) + '\n' for v in votes))
+    with pytest.raises(ValueError, match='incomplete qualitative review'):
+        score(tmp_path)

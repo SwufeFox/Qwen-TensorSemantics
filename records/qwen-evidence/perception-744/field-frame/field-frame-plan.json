@@ -1,0 +1,345 @@
+[
+  {
+    "name": "frame-parent-metadata",
+    "argv": [
+      "-c",
+      "from pathlib import Path\nimport torch\nfrom scripts.qwen_market_preflight import digest\norigin = Path('output/fit/adapter.pt')\nassert digest(origin) == '24cbb209b25de5d8a5248d7c714d340e8262c9a8201a8b1c38def6f6f1bf24e8'\nstate = torch.load(origin, map_location='cpu', weights_only=True)\nstate.update(field_frame='decimal-center-v1', frame_parent_sha256=digest(origin))\nout = Path('output/field-frame/parent/adapter.pt')\nout.parent.mkdir(parents=True, exist_ok=True)\ntorch.save(state, out)\n"
+    ],
+    "requires": [
+      "output/field-frame/parent/adapter.pt"
+    ]
+  },
+  {
+    "name": "frame-fit",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_fit",
+      "--base9",
+      "base",
+      "--initial",
+      "output/fit/adapter.pt",
+      "--train",
+      "records/qwen-evidence/perception-744/data/train.jsonl",
+      "--steps",
+      "192",
+      "--seed",
+      "747",
+      "--field-frame",
+      "decimal-center-v1",
+      "--out",
+      "output/field-frame/fit"
+    ],
+    "requires": [
+      "output/field-frame/fit/adapter.pt",
+      "output/field-frame/fit/summary.json"
+    ],
+    "resume_if": "output/field-frame/fit/checkpoint.pt",
+    "telemetry": true
+  },
+  {
+    "name": "frame-confirm-human",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_recognition",
+      "run",
+      "--base9",
+      "base",
+      "--objects",
+      "records/qwen-evidence/perception-744/field-frame/public/panel/test.objects.jsonl",
+      "--sentences",
+      "records/qwen-evidence/perception-744/field-frame/public/sentences.jsonl",
+      "--arms",
+      "records/qwen-evidence/perception-744/field-frame/confirmation-conditions.json",
+      "--out",
+      "output/field-frame/confirm",
+      "--sentence-batch",
+      "1"
+    ],
+    "requires": [
+      "output/field-frame/confirm/summary.json",
+      "output/field-frame/confirm/likelihoods.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "frame-discovery-centered",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_recognition",
+      "run",
+      "--base9",
+      "base",
+      "--objects",
+      "records/qwen-evidence/perception-744/vistext-transfer/panel/test.objects.jsonl",
+      "--sentences",
+      "records/qwen-evidence/perception-744/vistext-transfer/sentences.jsonl",
+      "--arms",
+      "records/qwen-evidence/perception-744/field-frame/discovery-framed.json",
+      "--out",
+      "output/field-frame/discovery-framed",
+      "--sentence-batch",
+      "1"
+    ],
+    "requires": [
+      "output/field-frame/discovery-framed/summary.json",
+      "output/field-frame/discovery-framed/likelihoods.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "frame-open-reference",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/field-frame/public/open",
+      "--split",
+      "test",
+      "--out",
+      "output/field-frame/open/reference",
+      "--arms",
+      "text,blank,place,soft",
+      "--codec",
+      "records/qwen-evidence/perception-744/places/codec.pt",
+      "--adapter",
+      "output/fit/adapter.pt",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/field-frame/open/reference/text/summary.json",
+      "output/field-frame/open/reference/blank/summary.json",
+      "output/field-frame/open/reference/place/summary.json",
+      "output/field-frame/open/reference/soft/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "frame-open-raw-continue",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/field-frame/public/open",
+      "--split",
+      "test",
+      "--out",
+      "output/field-frame/open/raw_continue",
+      "--arm",
+      "soft",
+      "--adapter",
+      "output/scale-continuation/none/fit/adapter.pt",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/field-frame/open/raw_continue/summary.json",
+      "output/field-frame/open/raw_continue/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "frame-open-frame-zero",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/field-frame/public/open",
+      "--split",
+      "test",
+      "--out",
+      "output/field-frame/open/frame_zero",
+      "--arm",
+      "soft",
+      "--adapter",
+      "output/field-frame/parent/adapter.pt",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/field-frame/open/frame_zero/summary.json",
+      "output/field-frame/open/frame_zero/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "frame-open-framed",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/field-frame/public/open",
+      "--split",
+      "test",
+      "--out",
+      "output/field-frame/open/framed",
+      "--arm",
+      "soft",
+      "--adapter",
+      "output/field-frame/fit/adapter.pt",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/field-frame/open/framed/summary.json",
+      "output/field-frame/open/framed/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "frame-absolute-frame-zero",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/scale",
+      "--split",
+      "test",
+      "--out",
+      "output/field-frame/absolute/frame_zero",
+      "--arm",
+      "soft",
+      "--adapter",
+      "output/field-frame/parent/adapter.pt",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12",
+      "--finish-incomplete"
+    ],
+    "requires": [
+      "output/field-frame/absolute/frame_zero/summary.json",
+      "output/field-frame/absolute/frame_zero/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "frame-treasury-frame-zero",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/fresh-treasury",
+      "--split",
+      "test",
+      "--out",
+      "output/field-frame/treasury/frame_zero",
+      "--arm",
+      "soft",
+      "--adapter",
+      "output/field-frame/parent/adapter.pt",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12",
+      "--finish-incomplete"
+    ],
+    "requires": [
+      "output/field-frame/treasury/frame_zero/summary.json",
+      "output/field-frame/treasury/frame_zero/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "frame-absolute-framed",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/scale",
+      "--split",
+      "test",
+      "--out",
+      "output/field-frame/absolute/framed",
+      "--arm",
+      "soft",
+      "--adapter",
+      "output/field-frame/fit/adapter.pt",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12",
+      "--finish-incomplete"
+    ],
+    "requires": [
+      "output/field-frame/absolute/framed/summary.json",
+      "output/field-frame/absolute/framed/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "frame-treasury-framed",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/fresh-treasury",
+      "--split",
+      "test",
+      "--out",
+      "output/field-frame/treasury/framed",
+      "--arm",
+      "soft",
+      "--adapter",
+      "output/field-frame/fit/adapter.pt",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12",
+      "--finish-incomplete"
+    ],
+    "requires": [
+      "output/field-frame/treasury/framed/summary.json",
+      "output/field-frame/treasury/framed/predictions.jsonl"
+    ],
+    "telemetry": true
+  }
+]

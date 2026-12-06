@@ -1,0 +1,270 @@
+{
+  "objects": {
+    "table 1": {
+      "kind": "matrix",
+      "dates": [
+        "2016-09-26",
+        "2016-09-27",
+        "2016-09-28",
+        "2016-09-29",
+        "2016-09-30"
+      ],
+      "assets": [
+        "1-month",
+        "3-month",
+        "6-month",
+        "1-year",
+        "2-year",
+        "3-year",
+        "5-year",
+        "7-year",
+        "10-year",
+        "20-year",
+        "30-year"
+      ],
+      "values": [
+        [
+          0.12,
+          0.25,
+          0.42,
+          0.58,
+          0.76,
+          0.87,
+          1.13,
+          1.41,
+          1.59,
+          2.0,
+          2.32
+        ],
+        [
+          0.16,
+          0.26,
+          0.42,
+          0.58,
+          0.75,
+          0.86,
+          1.12,
+          1.39,
+          1.56,
+          1.96,
+          2.28
+        ],
+        [
+          0.14,
+          0.27,
+          0.44,
+          0.6,
+          0.75,
+          0.87,
+          1.13,
+          1.41,
+          1.57,
+          1.96,
+          2.29
+        ],
+        [
+          0.12,
+          0.26,
+          0.43,
+          0.59,
+          0.73,
+          0.85,
+          1.12,
+          1.39,
+          1.56,
+          1.95,
+          2.28
+        ],
+        [
+          0.2,
+          0.29,
+          0.45,
+          0.59,
+          0.77,
+          0.88,
+          1.14,
+          1.42,
+          1.6,
+          1.99,
+          2.32
+        ]
+      ],
+      "unit": "percent per year",
+      "field": "US Treasury constant-maturity annualized yield, quoted on an investment basis"
+    },
+    "table 2": {
+      "kind": "matrix",
+      "dates": [
+        "2016-09-26",
+        "2016-09-27",
+        "2016-09-28",
+        "2016-09-29",
+        "2016-09-30"
+      ],
+      "assets": [
+        "1-month",
+        "3-month",
+        "6-month",
+        "1-year",
+        "2-year",
+        "3-year",
+        "5-year",
+        "7-year",
+        "10-year",
+        "20-year",
+        "30-year"
+      ],
+      "values": [
+        [
+          2.32,
+          1.56,
+          1.12,
+          1.59,
+          1.41,
+          1.95,
+          1.56,
+          1.41,
+          0.75,
+          0.77,
+          0.44
+        ],
+        [
+          0.85,
+          0.58,
+          0.26,
+          0.43,
+          0.2,
+          0.76,
+          0.59,
+          0.42,
+          2.0,
+          0.26,
+          0.58
+        ],
+        [
+          2.32,
+          0.12,
+          1.42,
+          0.6,
+          0.73,
+          1.57,
+          1.14,
+          0.42,
+          1.96,
+          0.14,
+          0.29
+        ],
+        [
+          2.28,
+          0.88,
+          0.87,
+          1.13,
+          0.86,
+          0.75,
+          1.39,
+          0.27,
+          1.39,
+          0.12,
+          1.99
+        ],
+        [
+          1.96,
+          2.28,
+          0.45,
+          1.6,
+          0.59,
+          0.25,
+          1.13,
+          2.29,
+          1.12,
+          0.16,
+          0.87
+        ]
+      ],
+      "unit": "percent per year",
+      "field": "US Treasury constant-maturity annualized yield, quoted on an investment basis"
+    }
+  },
+  "answers": [
+    {
+      "id": "r-finc-3-01",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "The 1-month and 3-month yields remained relatively stable, hovering between 0.50% and 0.55% throughout the week. In contrast, the 10-year yield experienced a significant upward trend, rising from 1.35% on September 26th to 1.45% by September 30th. This divergence is particularly notable as the 20-year and 30-year yields also increased steadily, reaching 1.40% and 1.50% respectively by the end of the period.",
+      "stop": "eos"
+    },
+    {
+      "id": "r-finc-3-02",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "The provided dataset contains no observable yield data for any of the listed US Treasury maturities, as every cell from September 26 to September 30, 2016, is marked with a question mark indicating withheld evidence. Consequently, it is impossible to describe any relationships, trends, or exceptions regarding interest rate movements across the 1-month to 30-year spectrum because the underlying scalar values are entirely missing. Without actual numerical yields, no analysis of the investment basis or annualized percent-per-year changes can be performed for this specific time window.",
+      "stop": "eos"
+    },
+    {
+      "id": "r-finc-3-03",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "The 10-year Treasury yield remained remarkably stable, hovering consistently between 0.95% and 1.00% throughout the five-day period. In contrast, the 1-month and 3-month yields experienced a notable decline, dropping from 0.95% to 0.85% and from 1.00% to 0.90% respectively by September 30th. Meanwhile, the 2-year yield showed a slight upward trend, rising from 1.00% to 1.05% over the same timeframe.",
+      "stop": "eos"
+    },
+    {
+      "id": "r-finc-3-04",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "The 1-month and 3-month Treasury yields rose sharply from mid-September to the 26th, reaching 1.34% and 0.98% respectively, before reversing course on September 30th to fall to 0.84% and 0.85%. In contrast, the 10-year yield remained relatively stable around 1.25% for the first half of the month but dropped significantly to 1.15% by the end of the period. This divergence highlights a clear inversion in the short-term yield curve, where the 1-month rate briefly exceeded the 3-month rate on September 26th, a pattern that disappeared as both short-term rates converged and declined by month-end.",
+      "stop": "eos"
+    },
+    {
+      "id": "r-finc-3-05",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "Between September 26 and September 30, 2016, the US Treasury yield curve exhibited a distinct flattening trend as short-term rates rose while long-term rates remained relatively stable or declined. Specifically, the 1-month yield increased significantly from 1.34% to 2.00% over the five-day period, whereas the 10-year yield actually decreased slightly from 1.52% to 1.49%. This divergence caused the spread between the 1-month and 10-year maturities to narrow considerably, shifting from a difference of 0.18% on the 26th to 0.51% on the 30th, indicating a compression in the short end of the curve relative to the long end.",
+      "stop": "eos"
+    },
+    {
+      "id": "r-finc-3-06",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "Between September 26 and September 30, 2016, the US Treasury yield curve exhibited a distinct inversion where short-term rates rose above long-term rates, a notable exception to the typical upward-sloping structure. Specifically, the 1-month yield increased from 0.53% to 0.70% over this period, surpassing the 2-year yield which remained stagnant at 1.50% and the 10-year yield which hovered around 1.40%. This upward pressure on short-term rates was consistent across the board, with the 3-month yield climbing from 0.53% to 0.68% and the 6-month yield rising from 0.53% to 0.68%, while longer maturities like the 30-year bond saw only a marginal increase from 1.30% to 1.32%.",
+      "stop": "eos"
+    },
+    {
+      "id": "r-finc-3-07",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "Between September 26 and September 30, 2016, the entire US Treasury yield curve exhibited a general upward shift, with short-term rates rising more sharply than long-term rates. The 1-month yield jumped significantly from 0.12% to 0.20% by the month-end, while the 30-year yield increased only modestly from 2.32% to 2.32% (remaining flat after a dip to 2.28% on the 29th). This pattern indicates a steepening of the yield curve, as the spread between short-term and long-term rates widened due to the disproportionate increase in shorter-duration securities.",
+      "stop": "eos"
+    },
+    {
+      "id": "r-finc-3-08",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "These daily measurements capture the US Treasury constant-maturity yields across a spectrum of maturities, ranging from 1-month to 30-year terms, all expressed as annualized percentages. A striking exception in the dataset is the extreme volatility observed on September 27, 2016, where nearly every yield dropped precipitously compared to the previous day, with the 1-month rate falling from 2.32% to 0.85% and the 10-year rate jumping to 2.00% from 0.75%. Despite this single day of erratic fluctuation, the broader pattern from September 26 to 30 shows a generally inverted or flat yield curve, where shorter-term rates like the 1-month (ranging 0.85%–2.32%) frequently exceed longer-term rates such as the 30-year (ranging 0.44%–1.99%).",
+      "stop": "eos"
+    },
+    {
+      "id": "r-finc-3-09",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "The provided dataset contains no observable yield data for any of the listed US Treasury maturities, as every cell from September 26 to September 30, 2016, is marked with a question mark indicating withheld evidence. Consequently, it is impossible to describe any relationships, trends, or exceptions regarding interest rate movements across the 1-month to 30-year spectrum because the underlying scalar values are entirely missing. Without actual numerical yields, no analysis of the investment basis or annualized percent-per-year changes can be performed for this specific time window.",
+      "stop": "eos"
+    },
+    {
+      "id": "r-finc-3-10",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "The 10-year Treasury yield remained relatively stable around 1.25% throughout the week, showing no significant movement despite fluctuations in shorter-term rates. In contrast, the 1-month yield experienced a sharp decline, dropping from 1.35% on September 26th to 0.95% by September 30th. Meanwhile, the 30-year yield exhibited a steady upward trend, rising from 1.75% at the start of the period to 2.05% by the end.",
+      "stop": "eos"
+    }
+  ]
+}

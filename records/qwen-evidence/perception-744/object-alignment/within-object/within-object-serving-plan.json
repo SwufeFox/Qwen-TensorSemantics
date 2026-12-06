@@ -1,0 +1,52 @@
+[
+  {
+    "name": "within-object-serving-explicit-default",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_chat",
+      "--base9",
+      "base",
+      "--object",
+      "records/qwen-evidence/perception-744/serving/unordered.json",
+      "--question",
+      "Describe the institutional estimates and their availability across the dates. Cite the evidence in a short paragraph.",
+      "--arm",
+      "soft",
+      "--adapter",
+      "output/fit/adapter.pt"
+    ],
+    "capture": "output/object-alignment/within-object/serving/explicit-unordered.jsonl",
+    "requires": [
+      "output/object-alignment/within-object/serving/explicit-unordered.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "within-object-serving-matched",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_chat",
+      "--base9",
+      "base",
+      "--object",
+      "records/qwen-evidence/perception-744/serving/fields.json",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/places/codec.pt",
+      "--language",
+      "output/object-alignment/within-object/matched/fit/language.pt",
+      "--max-new-tokens",
+      "512",
+      "--question",
+      "这份记录反映了哪些值得注意的关系？请用三句话说明。",
+      "--question",
+      "哪一项判断最有证据支持？请指明所依据的字段及时间。"
+    ],
+    "capture": "output/object-alignment/within-object/serving/matched-chat.jsonl",
+    "requires": [
+      "output/object-alignment/within-object/serving/matched-chat.jsonl"
+    ],
+    "telemetry": true
+  }
+]

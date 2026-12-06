@@ -1,0 +1,22 @@
+{
+  "registered_utc": "2026-12-06T07:17:49.330220+00:00",
+  "motivation": "The exact text path identified each of the 8 counterfactual source pairs but 15/16 native accounts had a qualitative contradiction. Check whether the same language model can spontaneously improve under its native reasoning template, and whether learned continuous or digit input can support the same behavior.",
+  "existing_cohort": "The first previously enrolled window of each of four forms, as prespecified for blind repeat ratings. Both physical worlds. Same already-evaluated examples, a decoding comparison rather than a fresh holdout.",
+  "physical_sources": [
+    "daily-2026-04-16",
+    "treasury-2016-02-08",
+    "two-fields-2026-02-26",
+    "unordered-2026-05-11"
+  ],
+  "cases": 8,
+  "weights": "Same pinned Qwen3.5-9B text backbone, no language LoRA for any condition; full measured text, selected continuous adapter and frozen-language digit codec. No task features supplied.",
+  "throttle": "Both modes native deterministic greedy with identical full question, length cap 4096 newly generated tokens, pairwise batches up to 2 and same existing guarded native prefill. Direct controls rerun in this configuration. Report how many close the native thinking delimiter and how many reach EOS. Retain length stops even if a final is absent and always use the full enrolled denominator.",
+  "blind": "Only the final user-facing answer goes to the review, including any fragment remaining at a length stop after the delimiter. An unclosed chain contributes no delivered or source-identifiable account. Record information absent/missing final separately from conflicts and successes. No assessor sees intermediate model reasoning.",
+  "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+  "fixed_model_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "input_sha256": {
+    "test.cases.jsonl": "2fbb9ec89f79a44bbc6cf28b8e95a03d2143a2fbb432a9decbcb9d5f63acb5ef",
+    "test.objects.jsonl": "fa76c8fe088a346f9b7658c7e50c41dc01166390261e49f1c36a0655c0e9ee7a"
+  },
+  "primary": "Pairs with two final source-identifiable descriptions free of qualitative error; also count source attribution, error flags among delivered finals, stop causes, time and tokens. Effects are at the registered decoding budget; no formal cross-domain ceiling is inferred."
+}

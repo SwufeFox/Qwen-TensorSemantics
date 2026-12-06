@@ -1,0 +1,256 @@
+[
+  {
+    "name": "qualitative-frozen-source-assignments",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_recognition",
+      "run",
+      "--base9",
+      "base",
+      "--objects",
+      "records/qwen-evidence/perception-744/object-alignment/qualitative/training-views.jsonl",
+      "--sentences",
+      "records/qwen-evidence/perception-744/object-alignment/qualitative/training-descriptions.jsonl",
+      "--arms",
+      "records/qwen-evidence/perception-744/object-alignment/qualitative/parent-condition.json",
+      "--out",
+      "output/object-alignment/qualitative/before",
+      "--sentence-batch",
+      "1"
+    ],
+    "requires": [
+      "output/object-alignment/qualitative/before/summary.json",
+      "output/object-alignment/qualitative/before/likelihoods.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "qualitative-source-fit-matched",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_brief_fit",
+      "--base9",
+      "base",
+      "--arm",
+      "place",
+      "--adapter",
+      "records/qwen-evidence/perception-744/places/codec.pt",
+      "--objects",
+      "records/qwen-evidence/perception-744/object-alignment/qualitative/train-pairs.jsonl",
+      "--captions",
+      "records/qwen-evidence/perception-744/object-alignment/qualitative/captions.jsonl",
+      "--source-contrast",
+      "--alignment",
+      "matched",
+      "--epochs",
+      "4",
+      "--seed",
+      "751",
+      "--out",
+      "output/object-alignment/qualitative/matched/fit"
+    ],
+    "requires": [
+      "output/object-alignment/qualitative/matched/fit/language.pt",
+      "output/object-alignment/qualitative/matched/fit/summary.json"
+    ],
+    "resume_if": "output/object-alignment/qualitative/matched/fit/checkpoint.pt",
+    "telemetry": true
+  },
+  {
+    "name": "qualitative-source-fit-balanced",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_brief_fit",
+      "--base9",
+      "base",
+      "--arm",
+      "place",
+      "--adapter",
+      "records/qwen-evidence/perception-744/places/codec.pt",
+      "--objects",
+      "records/qwen-evidence/perception-744/object-alignment/qualitative/train-pairs.jsonl",
+      "--captions",
+      "records/qwen-evidence/perception-744/object-alignment/qualitative/captions.jsonl",
+      "--source-contrast",
+      "--alignment",
+      "decorrelated",
+      "--epochs",
+      "4",
+      "--seed",
+      "751",
+      "--out",
+      "output/object-alignment/qualitative/balanced/fit"
+    ],
+    "requires": [
+      "output/object-alignment/qualitative/balanced/fit/language.pt",
+      "output/object-alignment/qualitative/balanced/fit/summary.json"
+    ],
+    "resume_if": "output/object-alignment/qualitative/balanced/fit/checkpoint.pt",
+    "telemetry": true
+  },
+  {
+    "name": "qualitative-source-states",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_view_state",
+      "run",
+      "--base9",
+      "base",
+      "--objects",
+      "records/qwen-evidence/perception-744/object-alignment/views/views.objects.jsonl",
+      "--arms",
+      "records/qwen-evidence/perception-744/object-alignment/qualitative/conditions.json",
+      "--out",
+      "output/object-alignment/qualitative/states"
+    ],
+    "requires": [
+      "output/object-alignment/qualitative/states/summary.json",
+      "output/object-alignment/qualitative/states/states.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "qualitative-source-human",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_recognition",
+      "run",
+      "--base9",
+      "base",
+      "--objects",
+      "records/qwen-evidence/perception-744/field-frame/public/panel/test.objects.jsonl",
+      "--sentences",
+      "records/qwen-evidence/perception-744/field-frame/public/sentences.jsonl",
+      "--arms",
+      "records/qwen-evidence/perception-744/object-alignment/qualitative/conditions.json",
+      "--out",
+      "output/object-alignment/qualitative/human",
+      "--sentence-batch",
+      "1"
+    ],
+    "requires": [
+      "output/object-alignment/qualitative/human/summary.json",
+      "output/object-alignment/qualitative/human/likelihoods.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "qualitative-source-finance",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_recognition",
+      "run",
+      "--base9",
+      "base",
+      "--objects",
+      "records/qwen-evidence/perception-744/grounded-captions/open/test.objects.jsonl",
+      "--sentences",
+      "records/qwen-evidence/perception-744/grounded-captions/qualitative-recognition/statements.jsonl",
+      "--arms",
+      "records/qwen-evidence/perception-744/object-alignment/qualitative/conditions.json",
+      "--out",
+      "output/object-alignment/qualitative/recognition",
+      "--sentence-batch",
+      "1"
+    ],
+    "requires": [
+      "output/object-alignment/qualitative/recognition/summary.json",
+      "output/object-alignment/qualitative/recognition/likelihoods.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "qualitative-source-free-matched",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/object-alignment/views/open",
+      "--split",
+      "test",
+      "--out",
+      "output/object-alignment/qualitative/open/matched",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/places/codec.pt",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12",
+      "--language",
+      "output/object-alignment/qualitative/matched/fit/language.pt"
+    ],
+    "requires": [
+      "output/object-alignment/qualitative/open/matched/summary.json",
+      "output/object-alignment/qualitative/open/matched/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "qualitative-source-free-balanced",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/object-alignment/views/open",
+      "--split",
+      "test",
+      "--out",
+      "output/object-alignment/qualitative/open/balanced",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/places/codec.pt",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12",
+      "--language",
+      "output/object-alignment/qualitative/balanced/fit/language.pt"
+    ],
+    "requires": [
+      "output/object-alignment/qualitative/open/balanced/summary.json",
+      "output/object-alignment/qualitative/open/balanced/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "qualitative-source-native-chat",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_chat",
+      "--base9",
+      "base",
+      "--object",
+      "records/qwen-evidence/perception-744/serving/fields.json",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/places/codec.pt",
+      "--language",
+      "output/object-alignment/qualitative/matched/fit/language.pt",
+      "--max-new-tokens",
+      "256",
+      "--question",
+      "这份记录反映了哪些值得注意的关系？请用三句话说明。",
+      "--question",
+      "哪一项判断最有证据支持？请指明所依据的字段及时间。"
+    ],
+    "capture": "output/object-alignment/qualitative/chat.jsonl",
+    "requires": [
+      "output/object-alignment/qualitative/chat.jsonl"
+    ],
+    "telemetry": true
+  }
+]

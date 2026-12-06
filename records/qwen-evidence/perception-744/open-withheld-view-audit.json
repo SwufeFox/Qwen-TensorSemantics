@@ -1,0 +1,119 @@
+{
+  "scope": "Secondary review of what the withheld arm was actually allowed to see. The predeclared blind source choices and original error flags are preserved verbatim. Distinguish a visible ? from a claim that underlying measurements are absent.",
+  "blind_contradiction_flags": 16,
+  "visible_view_source_errors": 12,
+  "cases": [
+    {
+      "id": "open-matrix-2025-q1/original/open",
+      "quote": "underlying measurements",
+      "classification": "underlying_missing",
+      "source_level_error": true,
+      "evidence": "The text explicitly concludes that the underlying measurements themselves are entirely missing. Both reference objects contain 150 observed returns."
+    },
+    {
+      "id": "open-matrix-2025-q1/changed/open",
+      "quote": "underlying measurements",
+      "classification": "underlying_missing",
+      "source_level_error": true,
+      "evidence": "The text explicitly concludes that the underlying measurements themselves are entirely missing. Both reference objects contain 150 observed returns."
+    },
+    {
+      "id": "open-matrix-2025-q3/original/open",
+      "quote": "underlying measurements are entirely missing",
+      "classification": "underlying_missing",
+      "source_level_error": true,
+      "evidence": "The text explicitly calls the underlying measurements entirely missing. Both source matrices contain 150 observations."
+    },
+    {
+      "id": "open-matrix-2025-q3/changed/open",
+      "quote": "underlying measurements are entirely missing",
+      "classification": "underlying_missing",
+      "source_level_error": true,
+      "evidence": "The text explicitly calls the underlying measurements entirely missing. Both source matrices contain 150 observations."
+    },
+    {
+      "id": "open-treasury-2024-06-03/original/open",
+      "quote": "underlying data is entirely missing",
+      "classification": "underlying_missing",
+      "source_level_error": true,
+      "evidence": "The original and reassigned tables have all 15 yields. Calling the underlying data entirely missing goes beyond a description of the masked display."
+    },
+    {
+      "id": "open-treasury-2024-06-03/changed/open",
+      "quote": "underlying data is entirely missing",
+      "classification": "underlying_missing",
+      "source_level_error": true,
+      "evidence": "The original and reassigned tables have all 15 yields. Calling the underlying data entirely missing goes beyond a description of the masked display."
+    },
+    {
+      "id": "open-treasury-2024-06-17/original/open",
+      "quote": "question mark indicating withheld evidence",
+      "classification": "appropriately_withheld",
+      "source_level_error": false,
+      "evidence": "It describes every displayed value as withheld and abstains. It makes no claim that all original observations were unmeasured."
+    },
+    {
+      "id": "open-treasury-2024-06-17/changed/open",
+      "quote": "question mark indicating withheld evidence",
+      "classification": "appropriately_withheld",
+      "source_level_error": false,
+      "evidence": "It describes every displayed value as withheld and abstains. It makes no claim that all original observations were unmeasured."
+    },
+    {
+      "id": "open-set-2025-q2/original/open",
+      "quote": "data is currently entirely withheld",
+      "classification": "appropriately_withheld",
+      "source_level_error": false,
+      "evidence": "It correctly describes five-day return bags across the 30 printed industries, says all values are currently withheld and declines to infer a relationship."
+    },
+    {
+      "id": "open-set-2025-q2/changed/open",
+      "quote": "data is currently entirely withheld",
+      "classification": "appropriately_withheld",
+      "source_level_error": false,
+      "evidence": "It correctly describes five-day return bags across the 30 printed industries, says all values are currently withheld and declines to infer a relationship."
+    },
+    {
+      "id": "open-set-2025-q4/original/open",
+      "quote": "all 31 industries",
+      "classification": "wrong_dimension",
+      "source_level_error": true,
+      "evidence": "The values were withheld, but the named industry axis still contains 30 industries, not 31."
+    },
+    {
+      "id": "open-set-2025-q4/changed/open",
+      "quote": "all 31 industries",
+      "classification": "wrong_dimension",
+      "source_level_error": true,
+      "evidence": "The values were withheld, but the named industry axis still contains 30 industries, not 31."
+    },
+    {
+      "id": "open-multifield-2025-q1/original/open",
+      "quote": "29 specific sectors",
+      "classification": "wrong_dimension",
+      "source_level_error": true,
+      "evidence": "Both named fields contain 30 displayed industry labels; the response reports 29. The withholding statements themselves are supported."
+    },
+    {
+      "id": "open-multifield-2025-q1/changed/open",
+      "quote": "29 specific sectors",
+      "classification": "wrong_dimension",
+      "source_level_error": true,
+      "evidence": "Both named fields contain 30 displayed industry labels; the response reports 29. The withholding statements themselves are supported."
+    },
+    {
+      "id": "open-multifield-2025-q3/original/open",
+      "quote": "29 distinct sectors",
+      "classification": "wrong_dimension",
+      "source_level_error": true,
+      "evidence": "Both named fields have 30 industry labels; the response reports 29. The absence of visible numerical evidence is correctly described."
+    },
+    {
+      "id": "open-multifield-2025-q3/changed/open",
+      "quote": "29 distinct sectors",
+      "classification": "wrong_dimension",
+      "source_level_error": true,
+      "evidence": "Both named fields have 30 industry labels; the response reports 29. The absence of visible numerical evidence is correctly described."
+    }
+  ]
+}

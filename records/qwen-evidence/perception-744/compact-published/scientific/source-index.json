@@ -1,0 +1,914 @@
+{
+  "scigen-CL-127": {
+    "stratum": "CL",
+    "index": 1,
+    "source_id": "127",
+    "rank": 120,
+    "rank_sha256": "4164df40b68c49a7d19c05ad3360c7768af23c6c1a7ab7dbf2ba6e51066faaaf",
+    "source_url": "https://github.com/UKPLab/SciGen/blob/e4c169d910c076bbe5fd2e90e7c809d8ae2f7227/dataset/test/test-CL.json",
+    "paper_url": "https://arxiv.org/abs/1702.03121v1",
+    "source": {
+      "paper": "Modeling Semantic Expectation: Using Script Knowledge for Referent Prediction",
+      "paper_id": "1702.03121v1",
+      "table_caption": "Table 3: Accuracies (in %) and perplexities for different models and scenarios. The script model substantially outperforms linguistic and base models (with p<0.001, significance tested with McNemar’s test [Everitt1992]). As expected, the human prediction model outperforms the script model (with p<0.001, significance tested by McNemar’s test).",
+      "table_column_names": [
+        "Scenario",
+        "Human Model Accuracy",
+        "Human Model Perplexity",
+        "Script Model Accuracy",
+        "Script Model Perplexity",
+        "Linguistic Model Accuracy",
+        "Linguistic Model Perplexity",
+        "Tily Model Accuracy",
+        "Tily Model Perplexity"
+      ],
+      "table_content_values": [
+        [
+          "Grocery Shopping",
+          "74.80",
+          "2.13",
+          "68.17",
+          "3.16",
+          "53.85",
+          "6.54",
+          "32.89",
+          "24.48"
+        ],
+        [
+          "Repairing a flat bicycle tyre",
+          "78.34",
+          "2.72",
+          "62.09",
+          "3.89",
+          "51.26",
+          "6.38",
+          "29.24",
+          "19.08"
+        ],
+        [
+          "Riding a public bus",
+          "72.19",
+          "2.28",
+          "64.57",
+          "3.67",
+          "52.65",
+          "6.34",
+          "32.78",
+          "23.39"
+        ],
+        [
+          "Getting a haircut",
+          "71.06",
+          "2.45",
+          "58.82",
+          "3.79",
+          "42.82",
+          "7.11",
+          "28.70",
+          "15.40"
+        ],
+        [
+          "Planting a tree",
+          "71.86",
+          "2.46",
+          "59.32",
+          "4.25",
+          "47.80",
+          "7.31",
+          "28.14",
+          "24.28"
+        ],
+        [
+          "Borrowing book from library",
+          "77.49",
+          "1.93",
+          "64.07",
+          "3.55",
+          "43.29",
+          "8.40",
+          "33.33",
+          "20.26"
+        ],
+        [
+          "Taking Bath",
+          "81.29",
+          "1.84",
+          "67.42",
+          "3.14",
+          "61.29",
+          "4.33",
+          "43.23",
+          "16.33"
+        ],
+        [
+          "Going on a train",
+          "70.79",
+          "2.39",
+          "58.73",
+          "4.20",
+          "47.62",
+          "7.68",
+          "30.16",
+          "35.11"
+        ],
+        [
+          "Baking a cake",
+          "76.43",
+          "2.16",
+          "61.79",
+          "5.11",
+          "46.40",
+          "9.16",
+          "24.07",
+          "23.67"
+        ],
+        [
+          "Flying in an airplane",
+          "62.04",
+          "3.08",
+          "61.31",
+          "4.01",
+          "48.18",
+          "7.27",
+          "30.90",
+          "30.18"
+        ],
+        [
+          "Average",
+          "73.63",
+          "2.34",
+          "62.63",
+          "3.88",
+          "49.52",
+          "7.05",
+          "31.34",
+          "23.22"
+        ]
+      ],
+      "text": "See Table 3 for the averages across 10 scenarios. [CONTINUE] As we can see from Table 3, the perplexity scores are consistent with the accuracies: the script model again outperforms other methods, and, as expected, all the models are weaker than humans."
+    },
+    "raw_grid_sha256": "b65f9f56d87d73e22a79527926490817af69599f6e7eaa7dcf8ecc3f7d568161",
+    "description_sha256": "0017034517542496d90c64d631100828ccf3d0da98bd687787fb580cf5763faf",
+    "change": "Each numeric row moves to the next named row, wrapping the last to the first."
+  },
+  "scigen-CL-294": {
+    "stratum": "CL",
+    "index": 2,
+    "source_id": "294",
+    "rank": 138,
+    "rank_sha256": "4955bac932d0d8a5490a18394cf2d5da22a76124f515516cd2c833d086cc4c58",
+    "source_url": "https://github.com/UKPLab/SciGen/blob/e4c169d910c076bbe5fd2e90e7c809d8ae2f7227/dataset/test/test-CL.json",
+    "paper_url": "https://arxiv.org/abs/1908.08528v1",
+    "source": {
+      "paper": "Unsupervised Lemmatization as Embeddings-Based Word Clustering",
+      "paper_id": "1908.08528v1",
+      "table_caption": "Table 3: Comparison of the word form similarities, in % of 1−vmeasure of the clustering. Average and median over the 28 datasets.",
+      "table_column_names": [
+        "Distance",
+        "Average",
+        "Median"
+      ],
+      "table_content_values": [
+        [
+          "[ITALIC] JW",
+          "8.17",
+          "7.92"
+        ],
+        [
+          "[ITALIC] cos",
+          "4.39",
+          "3.87"
+        ],
+        [
+          "[ITALIC] JW⋅ [ITALIC] cos",
+          "3.77",
+          "3.40"
+        ]
+      ],
+      "text": "In Table 3, we compare the combined distance measure with each of the two components used alone. The results show that combining the edit distance with the embedding similarity is stronger than using any of the measures alone. [CONTINUE] The embedding similarity alone performs much better than the edit distance alone."
+    },
+    "raw_grid_sha256": "3a0f3e3b3bb3bba1f02c5bf4f81e88dfbbcf9142deaddb4ba805dac26c46c458",
+    "description_sha256": "c78a21dc23906551d0879d146ad0888c47dd7ec43f04ddb895a2ddc0ea9a2889",
+    "change": "Each numeric row moves to the next named row, wrapping the last to the first."
+  },
+  "scigen-CL-297": {
+    "stratum": "CL",
+    "index": 3,
+    "source_id": "297",
+    "rank": 140,
+    "rank_sha256": "49eda2a1bb029c612fa9024da438358eaf326472d5873eb4212f412b5b815323",
+    "source_url": "https://github.com/UKPLab/SciGen/blob/e4c169d910c076bbe5fd2e90e7c809d8ae2f7227/dataset/test/test-CL.json",
+    "paper_url": "https://arxiv.org/abs/1910.07154v1",
+    "source": {
+      "paper": "Unsupervised Question Answering for Fact-Checking",
+      "paper_id": "1910.07154v1",
+      "table_caption": "Table 1: Performance of the question generation system on FEVER Dataset.",
+      "table_column_names": [
+        "[BOLD] Type of FEVER Set",
+        "[BOLD] Total Claims",
+        "[BOLD] Claims Converted to Questions",
+        "[BOLD] Conversion Accuracy",
+        "[BOLD] Total Questions",
+        "[BOLD] Questions per claim (Median)"
+      ],
+      "table_content_values": [
+        [
+          "Training Set",
+          "145449",
+          "131969",
+          "90.73",
+          "395717",
+          "3"
+        ],
+        [
+          "Development Set",
+          "19998",
+          "17749",
+          "88.75",
+          "54422",
+          "3"
+        ],
+        [
+          "Test Set",
+          "9999",
+          "8863",
+          "88.63",
+          "27359",
+          "3"
+        ]
+      ],
+      "text": "For the subtask of question generation, the results in Table 1 show that the system is able to generate questions given a claim with considerably good accuracy. The conversion accuracy is defined as the ratio of the number of claims in which the named entities are extracted to the number of claims. The results also support our assumption that the claims generally feature information about one or more entities. [CONTINUE] Ta"
+    },
+    "raw_grid_sha256": "db58128131dfde33691a74faf480c7de5d8b5e9341aee5835c4779074550c558",
+    "description_sha256": "50ad925500e20bb7f24676f5177345175a37648d9cd62e497f4cf6b39fd5c932",
+    "change": "Each numeric row moves to the next named row, wrapping the last to the first."
+  },
+  "scigen-CL-271": {
+    "stratum": "CL",
+    "index": 4,
+    "source_id": "271",
+    "rank": 144,
+    "rank_sha256": "4b2cbcd9a6e574645f562cb31ad6bb4c0cd3b518b0332b4c2dea7a43527cb9a2",
+    "source_url": "https://github.com/UKPLab/SciGen/blob/e4c169d910c076bbe5fd2e90e7c809d8ae2f7227/dataset/test/test-CL.json",
+    "paper_url": "https://arxiv.org/abs/1808.09943v1",
+    "source": {
+      "paper": "Revisiting Character-Based Neural Machine Translationwith Capacity and Compression",
+      "paper_id": "1808.09943v1",
+      "table_caption": "Table 4: Error counts out of 100 randomly sampled examples from the DeEn test set.",
+      "table_column_names": [
+        "Error Type",
+        "BPE",
+        "Char"
+      ],
+      "table_content_values": [
+        [
+          "Lexical Choice",
+          "19",
+          "8"
+        ],
+        [
+          "Compounds",
+          "13",
+          "1"
+        ],
+        [
+          "Proper Names",
+          "2",
+          "1"
+        ],
+        [
+          "Morphological",
+          "2",
+          "2"
+        ],
+        [
+          "Other lexical",
+          "2",
+          "4"
+        ],
+        [
+          "Dropped Content",
+          "7",
+          "0"
+        ]
+      ],
+      "text": "BPE and character sys [CONTINUE] tems differ most in the number of lexical choice errors, and in the extent to which they drop content. [CONTINUE] Regarding lexical choice, the two systems differ not only in the number of errors, but in the nature of those errors. In particular, the BPE model had more trouble handling German compound nouns. [CONTINUE] We also found that both systems occasionally mistranslate proper names."
+    },
+    "raw_grid_sha256": "f33aca7a07f15d3f3ae562e079f297462f97bfacea24ece574b4dff598e3f78b",
+    "description_sha256": "55b54da8e7f46cfddce19906475c65775c25719653f761c66564825a953a0925",
+    "change": "Each numeric row moves to the next named row, wrapping the last to the first."
+  },
+  "scigen-CL-319": {
+    "stratum": "CL",
+    "index": 5,
+    "source_id": "319",
+    "rank": 145,
+    "rank_sha256": "4c0869274c3f63045a9324160b67f35068307283b91f14cba13d9d8978dada37",
+    "source_url": "https://github.com/UKPLab/SciGen/blob/e4c169d910c076bbe5fd2e90e7c809d8ae2f7227/dataset/test/test-CL.json",
+    "paper_url": "https://arxiv.org/abs/1912.07491v1",
+    "source": {
+      "paper": "Improving Knowledge-aware Dialogue Generation via Knowledge Base Question Answering",
+      "paper_id": "1912.07491v1",
+      "table_caption": "Table 7: Ablation results of TransDG on the test set. Here, Entity represents entity score.",
+      "table_column_names": [
+        "Model",
+        "Perplexity",
+        "Entity",
+        "BLEU-1",
+        "BLEU-2"
+      ],
+      "table_content_values": [
+        [
+          "TransDG",
+          "37.53",
+          "1.207",
+          "0.1807",
+          "0.0178"
+        ],
+        [
+          "w/o QRT",
+          "42.17",
+          "1.076",
+          "0.1604",
+          "0.0171"
+        ],
+        [
+          "w/o KST",
+          "43.05",
+          "0.774",
+          "0.1643",
+          "0.0158"
+        ],
+        [
+          "w/o QRT+KST",
+          "44.15",
+          "0.772",
+          "0.1612",
+          "0.0170"
+        ],
+        [
+          "w/o RGA",
+          "38.62",
+          "1.106",
+          "0.1712",
+          "0.0170"
+        ],
+        [
+          "w/o SSD",
+          "38.18",
+          "1.114",
+          "0.1804",
+          "0.0178"
+        ]
+      ],
+      "text": "The ablation test results are reported in Table 7. From the results, we can observe that the performance of TransDG drops sharply when we discard the question representation module and the knowledge selection module transferred from KBQA. [CONTINUE] Response guiding attention also has noticeable impact on the performance of TransDG, especially on BLEU scores. [CONTINUE] In addition, the second-step decoder can improve the ability of TransDG to generate relevant entities per response."
+    },
+    "raw_grid_sha256": "ab9b4d7e0d33f676d0b9238e8a776d288a9ec19c5c06376194b7cb932cbf1420",
+    "description_sha256": "927edab783a443fd8e4bc4a5fb00f6cdaaacf8a71507f888a5088bdd56fd1b7a",
+    "change": "Each numeric row moves to the next named row, wrapping the last to the first."
+  },
+  "scigen-CL-485": {
+    "stratum": "CL",
+    "index": 6,
+    "source_id": "485",
+    "rank": 155,
+    "rank_sha256": "514d160bf61858de66002513e1f42573e9c6d62a933d4f538dd1e93b903a64b3",
+    "source_url": "https://github.com/UKPLab/SciGen/blob/e4c169d910c076bbe5fd2e90e7c809d8ae2f7227/dataset/test/test-CL.json",
+    "paper_url": "https://arxiv.org/abs/1909.06194v1",
+    "source": {
+      "paper": "Style-aware Neural Model with Application in Authorship Attribution",
+      "paper_id": "1909.06194v1",
+      "table_caption": "TABLE V: The accuracy of Different Fusion Approaches",
+      "table_column_names": [
+        "[BOLD] Dataset",
+        "[BOLD] Combined",
+        "[BOLD] Parallel"
+      ],
+      "table_content_values": [
+        [
+          "CCAT10",
+          "88.36",
+          "90.58"
+        ],
+        [
+          "CCAT50",
+          "81.21",
+          "82.35"
+        ],
+        [
+          "BLOG10",
+          "67.38",
+          "72.83"
+        ],
+        [
+          "BLOG50",
+          "58.81",
+          "61.19"
+        ]
+      ],
+      "text": "Table V reports the accuracy of the combined and the parallel fusion approaches. According to these results, training two parallel networks for lexical and syntax encoding achieves higher accuracy when compared to training the same network with combined embeddings."
+    },
+    "raw_grid_sha256": "d141d86bfe3edf78f17a7ff72606cc9a4b5b8116b18bb9c923bdabb36da6d547",
+    "description_sha256": "68676bf3ba2001dc01bc8895b59c270edbce9f0c66548f4ba1695febb5ab7708",
+    "change": "Each numeric row moves to the next named row, wrapping the last to the first."
+  },
+  "scigen-CL-400": {
+    "stratum": "CL",
+    "index": 7,
+    "source_id": "400",
+    "rank": 170,
+    "rank_sha256": "5ae7eb04c2d244e474949daa8fc182ba620d95bfdd2e2d2c0aff659a3b5949a8",
+    "source_url": "https://github.com/UKPLab/SciGen/blob/e4c169d910c076bbe5fd2e90e7c809d8ae2f7227/dataset/test/test-CL.json",
+    "paper_url": "https://arxiv.org/abs/1910.12619v1",
+    "source": {
+      "paper": "Is it a Fruit, an Apple or a Granny Smith? Predicting the Basic Level in a Concept Hierarchy",
+      "paper_id": "1910.12619v1",
+      "table_caption": "Table 2: Features ranked in order of importance.",
+      "table_column_names": [
+        "Feature",
+        "All",
+        "Tool",
+        "Fruit",
+        "Music"
+      ],
+      "table_content_values": [
+        [
+          "depth_in_hierarchy",
+          "1",
+          "1",
+          "1",
+          "3"
+        ],
+        [
+          "G.Ngrams_2008_max",
+          "2",
+          "2",
+          "5",
+          "2"
+        ],
+        [
+          "gloss_length",
+          "3",
+          "4",
+          "7",
+          "1"
+        ],
+        [
+          "polysemy_max",
+          "4",
+          "3",
+          "4",
+          "6"
+        ],
+        [
+          "word_length_min",
+          "5",
+          "5",
+          "3",
+          "4"
+        ],
+        [
+          "nr_of_partOfs",
+          "6",
+          "8",
+          "2",
+          "8"
+        ],
+        [
+          "nr_of_hyponyms",
+          "7",
+          "6",
+          "6",
+          "5"
+        ],
+        [
+          "nr_of_synonyms",
+          "8",
+          "7",
+          "8",
+          "7"
+        ],
+        [
+          "nr_of_direct_hypernyms",
+          "9",
+          "9",
+          "9",
+          "9"
+        ]
+      ],
+      "text": "Table 2 lists the importance of each variable in the global model and in the three single domain models, where the variable with the highest weight is ranked 1. The lists are relatively stable, with some marked differences, such as the importance of the gloss length and the number of partOf relations for music and fruit, respectively."
+    },
+    "raw_grid_sha256": "780579307292b4277c0ebb8270b94184daf1c5baa9b8e871932efd6f77c8bf7a",
+    "description_sha256": "32f1f49519e2a4369e18457ced9517a39212a00508a02b2afac931384c61b1db",
+    "change": "Each numeric row moves to the next named row, wrapping the last to the first."
+  },
+  "scigen-CL-75": {
+    "stratum": "CL",
+    "index": 8,
+    "source_id": "75",
+    "rank": 178,
+    "rank_sha256": "5d4e45789dd2b845f9f6dca7f2cbf8003c60bf0988f4031a4945919db933324e",
+    "source_url": "https://github.com/UKPLab/SciGen/blob/e4c169d910c076bbe5fd2e90e7c809d8ae2f7227/dataset/test/test-CL.json",
+    "paper_url": "https://arxiv.org/abs/1808.02374v1",
+    "source": {
+      "paper": "Word-Level Loss Extensions for Neural Temporal Relation Classification",
+      "paper_id": "1808.02374v1",
+      "table_caption": "Table 3: Error analysis on 50 FP and 50 FN (random from test) for different settings. Clause boundaries are: newlines and sub-clause or sentence boundaries. Error categories are not mutually exclusive.",
+      "table_column_names": [
+        "Error Type",
+        "RC + SG",
+        "RC (SG fixed)",
+        "RC (SG init.)"
+      ],
+      "table_content_values": [
+        [
+          "Cross-Clause Relations (CCR)",
+          "42",
+          "39",
+          "36"
+        ],
+        [
+          "Infrequent Arguments (<10)",
+          "11",
+          "15",
+          "26"
+        ],
+        [
+          "Frequent Arguments (>250)",
+          "37",
+          "50",
+          "40"
+        ],
+        [
+          "Mistake in Ground-Truth",
+          "10",
+          "8",
+          "5"
+        ],
+        [
+          "Other",
+          "21",
+          "15",
+          "28"
+        ]
+      ],
+      "text": "From Table 3 we can see that all models have difficulties with distant relations that cross sentence or clause boundaries (CCR). [CONTINUE] Furthermore, arguments that are frequent in the supervised data (> 250) are a dominant error category. [CONTINUE] Furthermore it can be noticed that RC+SG has less errors for infrequent arguments (< 10) in the supervised data."
+    },
+    "raw_grid_sha256": "c999531b3c414dbea989a69a8cef5f587e55c2df6d39fb19783eef580ae3c8e6",
+    "description_sha256": "e550487f302d3ac155650c01e72c38748e9a9665dad57003f80fe19e98ad15b3",
+    "change": "Each numeric row moves to the next named row, wrapping the last to the first."
+  },
+  "scigen-Other-60": {
+    "stratum": "Other",
+    "index": 1,
+    "source_id": "60",
+    "rank": 76,
+    "rank_sha256": "1f2ab9e8454bee930d84244bf8f9576b448f8bb9658336bd40e342ef9671d54c",
+    "source_url": "https://github.com/UKPLab/SciGen/blob/e4c169d910c076bbe5fd2e90e7c809d8ae2f7227/dataset/test/test-Other.json",
+    "paper_url": "https://arxiv.org/abs/2001.09136v3",
+    "source": {
+      "field": "cs.LG",
+      "paper": "A Branching and Merging Convolutional Network with Homogeneous Filter Capsules",
+      "paper_id": "2001.09136v3",
+      "table_caption": "Table 3: Ensembles",
+      "table_column_names": [
+        "Accuracy:",
+        "[BOLD] 99.84%",
+        "[BOLD] 99.83%",
+        "99.82%"
+      ],
+      "table_content_values": [
+        [
+          "Not Learnable",
+          "0",
+          "4",
+          "1,183"
+        ],
+        [
+          "Random Init.",
+          "0",
+          "21",
+          "2,069"
+        ],
+        [
+          "Ones Init.",
+          "1",
+          "19",
+          "1,292"
+        ]
+      ],
+      "text": "We matched the previous state of the art with 4,544 ensembles. We surpassed this with 44 ensembles that achieved an accuracy of 99.83% and established a new state of the art of 99.84% with one ensemble. See Table 3."
+    },
+    "raw_grid_sha256": "663e2b17982bd95c7cea29a6b6954240253baa51368c9c4d459effac33a22e80",
+    "description_sha256": "8cebb4053cca5452bd37b333a708eb81de0c13f91f0ddb42ec7e7088490569c0",
+    "change": "Each numeric row moves to the next named row, wrapping the last to the first."
+  },
+  "scigen-Other-380": {
+    "stratum": "Other",
+    "index": 2,
+    "source_id": "380",
+    "rank": 79,
+    "rank_sha256": "208b21d0a36494bb3a65b25b13ebf9cf05eff50b1e278bdde8e24e4cebcca5c5",
+    "source_url": "https://github.com/UKPLab/SciGen/blob/e4c169d910c076bbe5fd2e90e7c809d8ae2f7227/dataset/test/test-Other.json",
+    "paper_url": "https://arxiv.org/abs/1810.09343v1",
+    "source": {
+      "field": "cs.LG",
+      "paper": "Baseline Detection in Historical Documents using Convolutional U-Nets",
+      "paper_id": "1810.09343v1",
+      "table_caption": "TABLE I: Evaluation of simple document analysis (% GT).",
+      "table_column_names": [
+        "[EMPTY]",
+        "region",
+        "landscape",
+        "dbl.-page",
+        "no text",
+        "leading"
+      ],
+      "table_content_values": [
+        [
+          "CVS",
+          "90.89",
+          "100",
+          "94.74",
+          "97.37",
+          "81.58"
+        ],
+        [
+          "Test",
+          "90.21",
+          "99.29",
+          "95.93",
+          "94.19",
+          "73.85"
+        ]
+      ],
+      "text": "Table [CONTINUE] lists the results obtained on the CVS set, as well as for the test data of TRACK A, since relevant regions are provided for this track. In both cases roughly 90% of the releveant areas are correctly detected."
+    },
+    "raw_grid_sha256": "d6cc641753b97a7ccd6cf00d9ae2aa830eda86b1b6b185b8c4f657d0c77a5ebd",
+    "description_sha256": "8f496742c6ad4a83f9acd619f764c8b5c8f63d25350c2ae304ff504bb473d5d5",
+    "change": "Each numeric row moves to the next named row, wrapping the last to the first."
+  },
+  "scigen-Other-408": {
+    "stratum": "Other",
+    "index": 3,
+    "source_id": "408",
+    "rank": 91,
+    "rank_sha256": "252af08a7e94dae8ab50b503db9598f637b6fc9585833abefd9474c8e0150b01",
+    "source_url": "https://github.com/UKPLab/SciGen/blob/e4c169d910c076bbe5fd2e90e7c809d8ae2f7227/dataset/test/test-Other.json",
+    "paper_url": "https://arxiv.org/abs/1909.01304v1",
+    "source": {
+      "field": "cs.LG",
+      "paper": "Detecting Compromised Implicit Association Test Results Using Supervised Learning",
+      "paper_id": "1909.01304v1",
+      "table_caption": "TABLE V: F1 scores for TensorFlow MLP and ratio-based method from [1]",
+      "table_column_names": [
+        "[BOLD] Model",
+        "[BOLD] F1 Unpruned",
+        "[BOLD] F1 Pruned"
+      ],
+      "table_content_values": [
+        [
+          "MLP",
+          "0.78",
+          "0.81"
+        ],
+        [
+          "Ratio",
+          "0.64",
+          "0.58"
+        ]
+      ],
+      "text": "Table V shows our top performing model (the TensorFlow MLP) compared against the ratio-based model both on the unpruned and pruned data. [CONTINUE] The ratio-based model showed accuracies of 70% or lower as opposed to 80%"
+    },
+    "raw_grid_sha256": "86e04fd2a0c59ae2d074869113a91273e6de32eab942c207cc51dd518b13a19e",
+    "description_sha256": "fecd2270a1c7d56552c643ccc752878467b852e49670ff5bb197bb9b38aa9d68",
+    "change": "Each numeric row moves to the next named row, wrapping the last to the first."
+  },
+  "scigen-Other-337": {
+    "stratum": "Other",
+    "index": 4,
+    "source_id": "337",
+    "rank": 107,
+    "rank_sha256": "2b8b7fbaeab8ecb54ae6367f92f98e72388f44eb3aa09f6bb59630c5630083b4",
+    "source_url": "https://github.com/UKPLab/SciGen/blob/e4c169d910c076bbe5fd2e90e7c809d8ae2f7227/dataset/test/test-Other.json",
+    "paper_url": "https://arxiv.org/abs/1908.02570v1",
+    "source": {
+      "field": "cs.LG",
+      "paper": "Crime Rate Prediction with Region Risk and Movement Patterns",
+      "paper_id": "1908.02570v1",
+      "table_caption": "TABLE I: Number of Venues and Venue Movements for each city",
+      "table_column_names": [
+        "[BOLD] City",
+        "[BOLD] Venues",
+        "[BOLD] Unique Movements"
+      ],
+      "table_content_values": [
+        [
+          "Chicago",
+          "13,904",
+          "5,396,723"
+        ],
+        [
+          "New York",
+          "32,971",
+          "5,296,809"
+        ]
+      ],
+      "text": "The check-in information describes an aggregated count of all movements from one venue to another, separated by month and five time intervals: Morning, Midday, Afternoon, Night and Overnight. In the collected data, we focus on the two cities mentioned above for the year of 2018. The aggregated number of venues and number of total venue movements are summarised in Table I."
+    },
+    "raw_grid_sha256": "2e8319b02d2d8aaa5efdd4d3a71617b77b37e7a01d5233feea0e7b182ae110ab",
+    "description_sha256": "73baa61a6bf7c652578674ec1f2f00bbc55c7cfe42035c2ea0dddfeb91891745",
+    "change": "Each numeric row moves to the next named row, wrapping the last to the first."
+  },
+  "scigen-Other-359": {
+    "stratum": "Other",
+    "index": 5,
+    "source_id": "359",
+    "rank": 110,
+    "rank_sha256": "2ca28fbb7483ad3aca28ea65cdfefcb26146b26a7b5c39d9385060c6032ab9ac",
+    "source_url": "https://github.com/UKPLab/SciGen/blob/e4c169d910c076bbe5fd2e90e7c809d8ae2f7227/dataset/test/test-Other.json",
+    "paper_url": "https://arxiv.org/abs/1912.10107v1",
+    "source": {
+      "field": "cs.LG",
+      "paper": "Assessing Data Quality of Annotations With Krippendorff’s Alpha For Applications in Computer Vision",
+      "paper_id": "1912.10107v1",
+      "table_caption": "Table 7: RetinaNet trained with 4 datasets (Drop Antr 1, Drop Antr 2, Drop Antr 3, and Drop Antr 4) performance measured against custom ground truth gt1 dataset. Precision, recall, F1-score and number of mis-classified predictions for RetinaNet trained on four different sets of data.",
+      "table_column_names": [
+        "Training Dataset for RetinaNet",
+        "Prec.",
+        "Rec.",
+        "F1",
+        "mis-class."
+      ],
+      "table_content_values": [
+        [
+          "Drop Antr 1",
+          "0.65",
+          "0.56",
+          "0.60",
+          "380"
+        ],
+        [
+          "Drop Antr 2",
+          "0.60",
+          "0.67",
+          "0.63",
+          "781"
+        ],
+        [
+          "Drop Antr 3",
+          "0.55",
+          "0.64",
+          "0.59",
+          "838"
+        ],
+        [
+          "Drop Antr 4",
+          "0.58",
+          "0.66",
+          "0.62",
+          "738"
+        ]
+      ],
+      "text": "Results from the same experiments but using ground truth sets gt1 and gt2 are shown in tables 7 and 8 respectively. [CONTINUE] the performance looks very different. All versions of RetinaNet showed an increased level of performance for the inter annotator curated datasets, gt1 and gt2, than for the original dataset gt3. [CONTINUE] Another observation from these experiments is that for models trained with data from annotators that disagree with the majority, the model produces more candidate predictions for the same algorithm configuration (compare tables 7 and 8)."
+    },
+    "raw_grid_sha256": "831f0ef86b7475512e0004d99a4f44d789af8559c436f1e36f169e9a77990a13",
+    "description_sha256": "e083f96ed0f3bf80ec53972c27ba4113ef5438a7517a9e3331bd3c23cfee8cb6",
+    "change": "Each numeric row moves to the next named row, wrapping the last to the first."
+  },
+  "scigen-Other-25": {
+    "stratum": "Other",
+    "index": 6,
+    "source_id": "25",
+    "rank": 143,
+    "rank_sha256": "3ce0e18a13e86b217f1e12bf860650fa918b528777933e24a4e563805bab9931",
+    "source_url": "https://github.com/UKPLab/SciGen/blob/e4c169d910c076bbe5fd2e90e7c809d8ae2f7227/dataset/test/test-Other.json",
+    "paper_url": "https://arxiv.org/abs/1803.03639v3",
+    "source": {
+      "field": "cs.LG",
+      "paper": "Precision and Recall for Time Series",
+      "paper_id": "1803.03639v3",
+      "table_caption": "Table 2: Sensitivity to positional bias",
+      "table_column_names": [
+        "[EMPTY]",
+        "Numenta_Standard",
+        "F1_T_Front_Flat",
+        "F1_T_Back_Flat"
+      ],
+      "table_content_values": [
+        [
+          "Front-Predicted",
+          "0.67",
+          "0.42",
+          "0.11"
+        ],
+        [
+          "Back-Predicted",
+          "0.63",
+          "0.11",
+          "0.42"
+        ]
+      ],
+      "text": "To further illustrate, we investigated how the two models behave under two contrasting positional bias scenarios: (i) anomaly predictions overlapping with front-end portions of real anomaly ranges (Front-Predicted) and (ii) anomaly predictions overlapping with back-end portions of real anomaly ranges (Back-Predicted) as shown in Table 2. [CONTINUE] We then scored them using Numenta_Standard , F1 _T _Front_Flat, and F1 _T _Back _Flat. [CONTINUE] As shown in Table 2, NAB's scoring function is not sufficiently sensitive to distinguish between the two scenarios. [CONTINUE] However, our model distinguishes between the two scenarios when its positional bias is set appropriately."
+    },
+    "raw_grid_sha256": "787180b7e0f3c16a760e906dfdd4373f0b391d5a1d110a8b5652a50657bc0c91",
+    "description_sha256": "a71d9c0f412bf40be57740720318792b55373fe4eaa75f7f6e786846084918a4",
+    "change": "Each numeric row moves to the next named row, wrapping the last to the first."
+  },
+  "scigen-Other-258": {
+    "stratum": "Other",
+    "index": 7,
+    "source_id": "258",
+    "rank": 149,
+    "rank_sha256": "3f374288e82431baec7ddc9597e481a24e1a44af6e52fdef322e032aad0e55f3",
+    "source_url": "https://github.com/UKPLab/SciGen/blob/e4c169d910c076bbe5fd2e90e7c809d8ae2f7227/dataset/test/test-Other.json",
+    "paper_url": "https://arxiv.org/abs/2002.01113v1",
+    "source": {
+      "field": "cs.LG",
+      "paper": "Efficient Riemannian Optimization on the Stiefel Manifold via the Cayley Transform",
+      "paper_id": "2002.01113v1",
+      "table_caption": "Table 5: Checking unitariness by computing the error ||KHK−I||F for varying numbers of iterations in the iterative Cayley transform and the closed-form Cayley transform.",
+      "table_column_names": [
+        "Hidden Size",
+        "s=0",
+        "s=1",
+        "s=2",
+        "s=3",
+        "s=4",
+        "Closed-form"
+      ],
+      "table_content_values": [
+        [
+          "n=116",
+          "3.231e-3",
+          "2.852e-4",
+          "7.384e-6",
+          "7.353e-6",
+          "7.338e-6",
+          "8.273e-5"
+        ],
+        [
+          "n=512",
+          "6.787e-3",
+          "5.557e-4",
+          "2.562e-5",
+          "2.547e-5",
+          "2.544e-5",
+          "3.845e-5"
+        ]
+      ],
+      "text": "To show that the proposed algorithms are valid optimization algorithms on the Stiefel manifold, we check the unitariness of the hidden-to-hidden matrix K by computing the error term ||K H K − I||F during training. Table 5 compares average errors for varying numbers of iterations s. As can be seen, the iterative Cayley transform can approximate the unitary matrix when s = 2."
+    },
+    "raw_grid_sha256": "811b91a2aef2020f8d62f48fa9a294436e1d907efa72162abbd154b7ddd29a35",
+    "description_sha256": "a0422c49656bd7a87b7b8a3bf668c81573b9d851a98cdba04ee9aeecf350baa6",
+    "change": "Each numeric row moves to the next named row, wrapping the last to the first."
+  },
+  "scigen-Other-136": {
+    "stratum": "Other",
+    "index": 8,
+    "source_id": "136",
+    "rank": 174,
+    "rank_sha256": "45e36873200795dd1f1c2660ce743eec69705ad057a90311b2507eaa7d9611ae",
+    "source_url": "https://github.com/UKPLab/SciGen/blob/e4c169d910c076bbe5fd2e90e7c809d8ae2f7227/dataset/test/test-Other.json",
+    "paper_url": "https://arxiv.org/abs/1907.05282v1",
+    "source": {
+      "field": "cs.LG",
+      "paper": "Image Super-Resolution Using Attention Based DenseNet with Residual Deconvolution",
+      "paper_id": "1907.05282v1",
+      "table_caption": "Table 1: Investigations of WDB with different growth rates on Set5 with scaling factor 4.",
+      "table_column_names": [
+        "Index",
+        "DB-12",
+        "WDB-12",
+        "DB-24",
+        "WDB-24",
+        "DB-48",
+        "WDB-48"
+      ],
+      "table_content_values": [
+        [
+          "PSNR",
+          "31.27",
+          "31.28",
+          "31.65",
+          "31.71",
+          "31.82",
+          "31.89"
+        ],
+        [
+          "SSIM",
+          "0.8911",
+          "0.8916",
+          "0.8956",
+          "0.8957",
+          "0.8970",
+          "0.8975"
+        ]
+      ],
+      "text": "which weights are fixed and equal to 1. As shown in Table 1, by adopting a group of trainable weights, WDB can consistently achieve higher scores than DB when setting different growth rates. It achieves more apparent PSNR promotion with growth rates increased."
+    },
+    "raw_grid_sha256": "f296742c7b90bf7c0b14f88569180579f8560e1aebe2e5f6ea4d00e2a16c0819",
+    "description_sha256": "e280fb904a52bc093eed14883eee7e918bf40e65ad5d9386a9ce534a1730dda3",
+    "change": "Each numeric row moves to the next named row, wrapping the last to the first."
+  }
+}

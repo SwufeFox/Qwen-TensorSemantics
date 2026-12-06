@@ -1,0 +1,55 @@
+{
+  "revision": "e4c169d910c076bbe5fd2e90e7c809d8ae2f7227",
+  "official_test_sha256": {
+    "CL": "e52581a2d35bd1bbdc5866c3fdf64809912cbc79da571ff5603025bcde860e48",
+    "Other": "626e3880164d3a91ddbc270beb6abdec6e3baa5a97d891c71effb620db56a14e"
+  },
+  "coverage": {
+    "CL": {
+      "published": 492,
+      "structurally_eligible": 56,
+      "enrolled": 8,
+      "reasons": {
+        "requires distinct named row categories": 141,
+        "qualified, missing or non-numeric measurement": 208,
+        "fewer than two named measurement columns": 39,
+        "matrix size outside enrolled range": 6,
+        "enrolled": 8,
+        "missing or duplicate measurement header": 41,
+        "mixed numeric notation within one column": 1,
+        "split quota filled": 47,
+        "already enrolled paper, numerical grid or description": 1
+      }
+    },
+    "Other": {
+      "published": 546,
+      "structurally_eligible": 61,
+      "enrolled": 8,
+      "reasons": {
+        "missing or duplicate measurement header": 43,
+        "requires distinct named row categories": 196,
+        "matrix size outside enrolled range": 10,
+        "fewer than two named measurement columns": 23,
+        "qualified, missing or non-numeric measurement": 212,
+        "enrolled": 8,
+        "split quota filled": 49,
+        "already enrolled paper, numerical grid or description": 4,
+        "mixed numeric notation within one column": 1
+      }
+    }
+  },
+  "distinct_papers": 16,
+  "source_scalars": 337,
+  "attribution": "SciGen, Moosavi, Rücklé, Roth and Gurevych (2021), and the cited paper authors.",
+  "dataset_license": "CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)",
+  "dataset": "https://github.com/UKPLab/SciGen",
+  "adaptation": "Original text labels, published caption and original-scale values. Added complete row-vector reassignments as research controls. Both axes retain named source coordinates.",
+  "artifacts": {
+    "panel/test.objects.jsonl": "97f1b42aca3c6e914f99c39d89b5da3fbb5936c24d5cf2ed25cb29443926487d",
+    "open/test.objects.jsonl": "b19478af1f4e87a98a2c2bed76371713a9dd5ae8f46218986f18b88d5c650fe6",
+    "open/test.cases.jsonl": "f195f31b87a2c219c3c95f72fe5d58fab29eb189a272383ebf5e8fa89f1d67cd",
+    "sentences.jsonl": "c43fc4308fdd1c9b93c933f24ed92d4da153c091179ff0e7090549652652f1ca",
+    "enrollment.jsonl": "d5c8f11b5ba085f520a2dfdb6112eabdcec26e6d3fcbc07247fe2165a8f8d7fc",
+    "source-index.json": "23273575f1253754ee070debd175e360968dad55b50650ec31e0af437b9b63c7"
+  }
+}

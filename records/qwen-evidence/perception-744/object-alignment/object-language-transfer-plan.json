@@ -1,0 +1,80 @@
+[
+  {
+    "name": "whole-source-published-descriptions",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_recognition",
+      "run",
+      "--base9",
+      "base",
+      "--objects",
+      "records/qwen-evidence/perception-744/field-frame/public/panel/test.objects.jsonl",
+      "--sentences",
+      "records/qwen-evidence/perception-744/field-frame/public/sentences.jsonl",
+      "--arms",
+      "records/qwen-evidence/perception-744/object-alignment/language-conditions.json",
+      "--out",
+      "output/object-alignment/human",
+      "--sentence-batch",
+      "1"
+    ],
+    "requires": [
+      "output/object-alignment/human/summary.json",
+      "output/object-alignment/human/likelihoods.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "whole-source-finance-meaning",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_recognition",
+      "run",
+      "--base9",
+      "base",
+      "--objects",
+      "records/qwen-evidence/perception-744/grounded-captions/open/test.objects.jsonl",
+      "--sentences",
+      "records/qwen-evidence/perception-744/grounded-captions/qualitative-recognition/statements.jsonl",
+      "--arms",
+      "records/qwen-evidence/perception-744/object-alignment/contrast-conditions.json",
+      "--out",
+      "output/object-alignment/recognition",
+      "--sentence-batch",
+      "1"
+    ],
+    "requires": [
+      "output/object-alignment/recognition/summary.json",
+      "output/object-alignment/recognition/likelihoods.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "whole-source-multifield-chat",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_chat",
+      "--base9",
+      "base",
+      "--object",
+      "records/qwen-evidence/perception-744/serving/fields.json",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/places/codec.pt",
+      "--language",
+      "output/object-alignment/matched/fit/language.pt",
+      "--max-new-tokens",
+      "256",
+      "--question",
+      "这份记录反映了哪些值得注意的关系？请用三句话说明。",
+      "--question",
+      "哪一项判断最有证据支持？请指明所依据的字段及时间。"
+    ],
+    "capture": "output/object-alignment/chat.jsonl",
+    "requires": [
+      "output/object-alignment/chat.jsonl"
+    ],
+    "telemetry": true
+  }
+]

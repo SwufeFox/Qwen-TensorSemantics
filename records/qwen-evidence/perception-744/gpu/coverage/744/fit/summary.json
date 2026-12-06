@@ -1,0 +1,47 @@
+{
+  "format": "qwen-perception-object-v1",
+  "base": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "initial_sha256": "ad06563cfaacaa230e75d5919a51196642db9528cd853820b6118cf3332adc03",
+  "train_sha256": "122c6c297e66f63361cfe089145a5505dd0393e684f49f6578c4cadc87865d38",
+  "steps": 576,
+  "seed": 744,
+  "fit": {
+    "lr": 0.0003,
+    "warmup": 8,
+    "temperature": 2.0,
+    "kl_weight": 0.5,
+    "state_weight": 1.0,
+    "ce_weight": 1.0,
+    "state_layer": 7,
+    "coordinates": 3,
+    "open_tokens": 12,
+    "max_cells": 96,
+    "max_members": 144,
+    "checkpoint_every": 16,
+    "grad_clip": 1.0
+  },
+  "adapter_sha256": "5272502b43e004b50db3ee4fc991ac9b15020ae95f0fbf60322033d17ac4ddc3",
+  "optimizer_steps": 576,
+  "native_tokens": 196916,
+  "soft_tokens": 154832,
+  "target_tokens": 14937,
+  "kind_counts": {
+    "matrix": 288,
+    "set": 288
+  },
+  "task_counts": {
+    "readback": 288,
+    "open": 288
+  },
+  "peak_cuda_allocated_bytes": 18781137920,
+  "fit_seconds": 492.6416640979787,
+  "last_invocation_seconds": 505.93055869899945,
+  "runtime": {
+    "base": "Qwen/Qwen3.5-9B",
+    "hidden_size": 4096,
+    "peak_cuda_allocated_bytes": 18781137920,
+    "peak_cuda_reserved_bytes": 18905825280
+  },
+  "checkpoint_selection": "final fixed step"
+}

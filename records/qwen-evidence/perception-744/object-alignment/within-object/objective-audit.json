@@ -1,0 +1,79 @@
+{
+  "derivation": "For each within-object margin g, tau*(softplus(g/tau)-softplus(-g/tau)) equals g. Relative to a single signed penalty on the mean margin, averaging signed penalties separately over the two objects adds the same nonnegative Jensen gap for either label polarity on fixed logits. It penalizes dispersion in per-object preferences. Model updates can still differ over the two fitted trajectories.",
+  "compared_updates": 256,
+  "max_absolute_difference_across_polarities": 5.551115123125783e-17,
+  "training": {
+    "matched": {
+      "epochs": {
+        "1": {
+          "both": 4,
+          "positive": 27,
+          "mean_worse": -0.26912280172109604,
+          "max_rank_replay_error": 2.5460756947204288e-08
+        },
+        "2": {
+          "both": 8,
+          "positive": 30,
+          "mean_worse": -0.18158117681741714,
+          "max_rank_replay_error": 2.9542234436519266e-08
+        },
+        "3": {
+          "both": 8,
+          "positive": 30,
+          "mean_worse": -0.14570115879178047,
+          "max_rank_replay_error": 1.5594250363237805e-08
+        },
+        "4": {
+          "both": 7,
+          "positive": 29,
+          "mean_worse": -0.11931060627102852,
+          "max_rank_replay_error": 7.2025633235384134e-09
+        }
+      },
+      "training_seconds": 50.855829935018846,
+      "optimizer_steps": 128,
+      "target_tokens": 17992,
+      "matched_target_tokens": 8996,
+      "processed_positions": 197208,
+      "peak_cuda_bytes": 18991024128,
+      "optimizer_sha256": "503b9a1a8f4c86bd2fd22f5fa14c79c83a47aea86f6498ab0c0deef93aeeffb0",
+      "export_sha256": "c1372c8a574287af07964fe967c993f67ad9023ffc15ddc10b9e6becb9581e02"
+    },
+    "balanced": {
+      "epochs": {
+        "1": {
+          "both": 4,
+          "positive": 27,
+          "mean_worse": -0.26925108954310417,
+          "max_rank_replay_error": 4.1737215905612857e-08
+        },
+        "2": {
+          "both": 7,
+          "positive": 29,
+          "mean_worse": -0.18514087423682213,
+          "max_rank_replay_error": 3.162045125737478e-08
+        },
+        "3": {
+          "both": 7,
+          "positive": 30,
+          "mean_worse": -0.1472480595111847,
+          "max_rank_replay_error": 6.286909448594002e-08
+        },
+        "4": {
+          "both": 7,
+          "positive": 30,
+          "mean_worse": -0.12522612512111664,
+          "max_rank_replay_error": 1.783575245828395e-08
+        }
+      },
+      "training_seconds": 50.80562380201445,
+      "optimizer_steps": 128,
+      "target_tokens": 17992,
+      "matched_target_tokens": 8996,
+      "processed_positions": 197208,
+      "peak_cuda_bytes": 18991024128,
+      "optimizer_sha256": "8201453130a72729ba1266fb315b32696953a3d3f5e3b6c0682af83f07443977",
+      "export_sha256": "1c32a170c7bbe1341141a6d59243fff7d1c13cd67a1532a3c26ad7efbd8fa487"
+    }
+  }
+}

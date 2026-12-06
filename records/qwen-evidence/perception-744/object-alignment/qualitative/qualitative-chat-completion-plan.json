@@ -1,0 +1,30 @@
+[
+  {
+    "name": "qualitative-native-self-correction",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_chat",
+      "--base9",
+      "base",
+      "--object",
+      "records/qwen-evidence/perception-744/serving/fields.json",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/places/codec.pt",
+      "--language",
+      "output/object-alignment/qualitative/matched/fit/language.pt",
+      "--max-new-tokens",
+      "512",
+      "--question",
+      "这份记录反映了哪些值得注意的关系？请用三句话说明。",
+      "--question",
+      "哪一项判断最有证据支持？请指明所依据的字段及时间。"
+    ],
+    "capture": "output/object-alignment/qualitative/chat-extended.jsonl",
+    "requires": [
+      "output/object-alignment/qualitative/chat-extended.jsonl"
+    ],
+    "telemetry": true
+  }
+]

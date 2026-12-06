@@ -1,0 +1,19 @@
+{
+  "reason": "A pre-inference inspection found that six charts exposed fractional chart internals without explicitly recovering the source percentage magnitudes. Version 1.1 exposes each CSV percent as written alongside an explicit % unit. Both original and changed objects use exactly the same correction.",
+  "affected_charts": [
+    "vistext-3737",
+    "vistext-4795",
+    "vistext-2258",
+    "vistext-3746",
+    "vistext-1231",
+    "vistext-4003"
+  ],
+  "affected_original_cells": 93,
+  "unchanged_charts": 26,
+  "same_32_ids_and_32_captions": true,
+  "first_panel_sha256": "8153a74af529995b17c6de4dde6c4e2bdbf54932dd1f7788c8e31e3680954ff6",
+  "first_open_panel_sha256": "77447189be139cdae43460d80f1a1b073e4a9ad905dcd4e75cddbfe027ccfc05",
+  "final_panel_sha256": "eca809f4a194fe37296c8aa43adb3e19cde48c31c9350d2505bd2b72d490250d",
+  "final_open_panel_sha256": "f4ec3aad014e19b94ba14ef707f38d45819c2f0a2a03f885713e3d1f67621c0b",
+  "old_human_review": "Keep votes only on the 26 charts whose actual source objects are unchanged. Re-shuffle and independently reassess both corrected numeric worlds for all six percentage charts. No Qwen scores had been generated."
+}

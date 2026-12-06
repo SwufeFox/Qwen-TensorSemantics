@@ -1,0 +1,396 @@
+[
+  {
+    "id": "p-4-1",
+    "A": {
+      "kind": "matrix",
+      "field": "TABLE I: Evaluation of simple document analysis (% GT).",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "source row labels (unlabeled header)",
+          "type": "nominal",
+          "labels": [
+            "CVS",
+            "Test"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "region",
+            "landscape",
+            "dbl.-page",
+            "no text",
+            "leading"
+          ]
+        }
+      ],
+      "values": [
+        [
+          90.89,
+          100,
+          94.74,
+          97.37,
+          81.58
+        ],
+        [
+          90.21,
+          99.29,
+          95.93,
+          94.19,
+          73.85
+        ]
+      ]
+    },
+    "B": {
+      "kind": "matrix",
+      "field": "TABLE I: Evaluation of simple document analysis (% GT).",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "source row labels (unlabeled header)",
+          "type": "nominal",
+          "labels": [
+            "CVS",
+            "Test"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "region",
+            "landscape",
+            "dbl.-page",
+            "no text",
+            "leading"
+          ]
+        }
+      ],
+      "values": [
+        [
+          90.21,
+          99.29,
+          95.93,
+          94.19,
+          73.85
+        ],
+        [
+          90.89,
+          100,
+          94.74,
+          97.37,
+          81.58
+        ]
+      ]
+    },
+    "description": "Table [CONTINUE] lists the results obtained on the CVS set, as well as for the test data of TRACK A, since relevant regions are provided for this track. In both cases roughly 90% of the releveant areas are correctly detected."
+  },
+  {
+    "id": "p-4-2",
+    "A": {
+      "kind": "matrix",
+      "field": "Table 7: Ablation results of TransDG on the test set. Here, Entity represents entity score.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "Model",
+          "type": "nominal",
+          "labels": [
+            "TransDG",
+            "w/o QRT",
+            "w/o KST",
+            "w/o QRT+KST",
+            "w/o RGA",
+            "w/o SSD"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "Perplexity",
+            "Entity",
+            "BLEU-1",
+            "BLEU-2"
+          ]
+        }
+      ],
+      "values": [
+        [
+          38.18,
+          1.114,
+          0.1804,
+          0.0178
+        ],
+        [
+          37.53,
+          1.207,
+          0.1807,
+          0.0178
+        ],
+        [
+          42.17,
+          1.076,
+          0.1604,
+          0.0171
+        ],
+        [
+          43.05,
+          0.774,
+          0.1643,
+          0.0158
+        ],
+        [
+          44.15,
+          0.772,
+          0.1612,
+          0.017
+        ],
+        [
+          38.62,
+          1.106,
+          0.1712,
+          0.017
+        ]
+      ]
+    },
+    "B": {
+      "kind": "matrix",
+      "field": "Table 7: Ablation results of TransDG on the test set. Here, Entity represents entity score.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "Model",
+          "type": "nominal",
+          "labels": [
+            "TransDG",
+            "w/o QRT",
+            "w/o KST",
+            "w/o QRT+KST",
+            "w/o RGA",
+            "w/o SSD"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "Perplexity",
+            "Entity",
+            "BLEU-1",
+            "BLEU-2"
+          ]
+        }
+      ],
+      "values": [
+        [
+          37.53,
+          1.207,
+          0.1807,
+          0.0178
+        ],
+        [
+          42.17,
+          1.076,
+          0.1604,
+          0.0171
+        ],
+        [
+          43.05,
+          0.774,
+          0.1643,
+          0.0158
+        ],
+        [
+          44.15,
+          0.772,
+          0.1612,
+          0.017
+        ],
+        [
+          38.62,
+          1.106,
+          0.1712,
+          0.017
+        ],
+        [
+          38.18,
+          1.114,
+          0.1804,
+          0.0178
+        ]
+      ]
+    },
+    "description": "The ablation test results are reported in Table 7. From the results, we can observe that the performance of TransDG drops sharply when we discard the question representation module and the knowledge selection module transferred from KBQA. [CONTINUE] Response guiding attention also has noticeable impact on the performance of TransDG, especially on BLEU scores. [CONTINUE] In addition, the second-step decoder can improve the ability of TransDG to generate relevant entities per response."
+  },
+  {
+    "id": "p-4-3",
+    "A": {
+      "kind": "matrix",
+      "field": "Table 3: Comparison of the word form similarities, in % of 1−vmeasure of the clustering. Average and median over the 28 datasets.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "Distance",
+          "type": "nominal",
+          "labels": [
+            "[ITALIC] JW",
+            "[ITALIC] cos",
+            "[ITALIC] JW⋅ [ITALIC] cos"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "Average",
+            "Median"
+          ]
+        }
+      ],
+      "values": [
+        [
+          8.17,
+          7.92
+        ],
+        [
+          4.39,
+          3.87
+        ],
+        [
+          3.77,
+          3.4
+        ]
+      ]
+    },
+    "B": {
+      "kind": "matrix",
+      "field": "Table 3: Comparison of the word form similarities, in % of 1−vmeasure of the clustering. Average and median over the 28 datasets.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "Distance",
+          "type": "nominal",
+          "labels": [
+            "[ITALIC] JW",
+            "[ITALIC] cos",
+            "[ITALIC] JW⋅ [ITALIC] cos"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "Average",
+            "Median"
+          ]
+        }
+      ],
+      "values": [
+        [
+          3.77,
+          3.4
+        ],
+        [
+          8.17,
+          7.92
+        ],
+        [
+          4.39,
+          3.87
+        ]
+      ]
+    },
+    "description": "In Table 3, we compare the combined distance measure with each of the two components used alone. The results show that combining the edit distance with the embedding similarity is stronger than using any of the measures alone. [CONTINUE] The embedding similarity alone performs much better than the edit distance alone."
+  },
+  {
+    "id": "p-4-4",
+    "A": {
+      "kind": "matrix",
+      "field": "Table 3: Ensembles",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "Accuracy:",
+          "type": "nominal",
+          "labels": [
+            "Not Learnable",
+            "Random Init.",
+            "Ones Init."
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "[BOLD] 99.84%",
+            "[BOLD] 99.83%",
+            "99.82%"
+          ]
+        }
+      ],
+      "values": [
+        [
+          0,
+          4,
+          1183
+        ],
+        [
+          0,
+          21,
+          2069
+        ],
+        [
+          1,
+          19,
+          1292
+        ]
+      ]
+    },
+    "B": {
+      "kind": "matrix",
+      "field": "Table 3: Ensembles",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "Accuracy:",
+          "type": "nominal",
+          "labels": [
+            "Not Learnable",
+            "Random Init.",
+            "Ones Init."
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "[BOLD] 99.84%",
+            "[BOLD] 99.83%",
+            "99.82%"
+          ]
+        }
+      ],
+      "values": [
+        [
+          1,
+          19,
+          1292
+        ],
+        [
+          0,
+          4,
+          1183
+        ],
+        [
+          0,
+          21,
+          2069
+        ]
+      ]
+    },
+    "description": "We matched the previous state of the art with 4,544 ensembles. We surpassed this with 44 ensembles that achieved an accuracy of 99.83% and established a new state of the art of 99.84% with one ensemble. See Table 3."
+  }
+]

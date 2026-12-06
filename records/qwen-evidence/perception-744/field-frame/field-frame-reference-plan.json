@@ -1,0 +1,59 @@
+[
+  {
+    "name": "frame-discovery-raw",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_recognition",
+      "run",
+      "--base9",
+      "base",
+      "--objects",
+      "records/qwen-evidence/perception-744/vistext-transfer/panel/test.objects.jsonl",
+      "--sentences",
+      "records/qwen-evidence/perception-744/vistext-transfer/sentences.jsonl",
+      "--arms",
+      "records/qwen-evidence/perception-744/field-frame/discovery-control.json",
+      "--out",
+      "output/field-frame/discovery-raw",
+      "--sentence-batch",
+      "1"
+    ],
+    "requires": [
+      "output/field-frame/discovery-raw/summary.json",
+      "output/field-frame/discovery-raw/likelihoods.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "frame-absolute-raw",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/scale",
+      "--split",
+      "test",
+      "--out",
+      "output/field-frame/absolute/raw",
+      "--arm",
+      "soft",
+      "--adapter",
+      "output/scale-continuation/none/fit/adapter.pt",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12",
+      "--finish-incomplete"
+    ],
+    "requires": [
+      "output/field-frame/absolute/raw/summary.json",
+      "output/field-frame/absolute/raw/predictions.jsonl"
+    ],
+    "telemetry": true
+  }
+]

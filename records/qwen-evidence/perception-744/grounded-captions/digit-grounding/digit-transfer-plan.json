@@ -1,0 +1,293 @@
+[
+  {
+    "name": "digit-industry-reference",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/fresh-industry",
+      "--split",
+      "test",
+      "--out",
+      "output/grounded-captions/digit/transfer/industry/reference",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/places/codec.pt",
+      "--answer-style",
+      "evidence",
+      "--finish-incomplete",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/grounded-captions/digit/transfer/industry/reference/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "digit-industry-matched",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/fresh-industry",
+      "--split",
+      "test",
+      "--out",
+      "output/grounded-captions/digit/transfer/industry/matched",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/places/codec.pt",
+      "--language",
+      "output/grounded-captions/digit/matched/fit/language.pt",
+      "--answer-style",
+      "evidence",
+      "--finish-incomplete",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/grounded-captions/digit/transfer/industry/matched/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "digit-industry-decorrelated",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/fresh-industry",
+      "--split",
+      "test",
+      "--out",
+      "output/grounded-captions/digit/transfer/industry/decorrelated",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/places/codec.pt",
+      "--language",
+      "output/grounded-captions/digit/decorrelated/fit/language.pt",
+      "--answer-style",
+      "evidence",
+      "--finish-incomplete",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/grounded-captions/digit/transfer/industry/decorrelated/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "digit-treasury-reference",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/fresh-treasury",
+      "--split",
+      "test",
+      "--out",
+      "output/grounded-captions/digit/transfer/treasury/reference",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/places/codec.pt",
+      "--answer-style",
+      "evidence",
+      "--finish-incomplete",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/grounded-captions/digit/transfer/treasury/reference/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "digit-treasury-matched",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/fresh-treasury",
+      "--split",
+      "test",
+      "--out",
+      "output/grounded-captions/digit/transfer/treasury/matched",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/places/codec.pt",
+      "--language",
+      "output/grounded-captions/digit/matched/fit/language.pt",
+      "--answer-style",
+      "evidence",
+      "--finish-incomplete",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/grounded-captions/digit/transfer/treasury/matched/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "digit-treasury-decorrelated",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/fresh-treasury",
+      "--split",
+      "test",
+      "--out",
+      "output/grounded-captions/digit/transfer/treasury/decorrelated",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/places/codec.pt",
+      "--language",
+      "output/grounded-captions/digit/decorrelated/fit/language.pt",
+      "--answer-style",
+      "evidence",
+      "--finish-incomplete",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/grounded-captions/digit/transfer/treasury/decorrelated/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "digit-fields-reference",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/field-order/adjacent",
+      "--split",
+      "test",
+      "--out",
+      "output/grounded-captions/digit/transfer/fields/reference",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/places/codec.pt",
+      "--answer-style",
+      "evidence",
+      "--finish-incomplete",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/grounded-captions/digit/transfer/fields/reference/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "digit-fields-matched",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/field-order/adjacent",
+      "--split",
+      "test",
+      "--out",
+      "output/grounded-captions/digit/transfer/fields/matched",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/places/codec.pt",
+      "--language",
+      "output/grounded-captions/digit/matched/fit/language.pt",
+      "--answer-style",
+      "evidence",
+      "--finish-incomplete",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/grounded-captions/digit/transfer/fields/matched/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "digit-fields-decorrelated",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/field-order/adjacent",
+      "--split",
+      "test",
+      "--out",
+      "output/grounded-captions/digit/transfer/fields/decorrelated",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/places/codec.pt",
+      "--language",
+      "output/grounded-captions/digit/decorrelated/fit/language.pt",
+      "--answer-style",
+      "evidence",
+      "--finish-incomplete",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/grounded-captions/digit/transfer/fields/decorrelated/summary.json"
+    ],
+    "telemetry": true
+  }
+]

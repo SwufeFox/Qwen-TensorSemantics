@@ -59,7 +59,7 @@
 
 ## 复现
 
-从仓库根目录运行。CPU 可以直接核验已提交的冻结包及评分入口。重新构造输入时，`INDUSTRY_ZIP` 指向清单指定摘要的 French 日收益 ZIP，`QWEN_TOKENIZER` 目录包含 `tokenizer.json`、`tokenizer_config.json` 和 `chat_template.jinja`。准备命令逐个核对这些文件与归档 9B 快照的摘要。[CPU 环境与测试命令](../README.md#在-cpu-上核验冻结包) · [9B 快照清单](../records/qwen-evidence/full-matrix-qa/9b-a100-seed741/download.json)
+从仓库根目录运行。CPU 可以直接核验已提交的冻结包及评分入口。重新构造输入时，`INDUSTRY_ZIP` 指向清单指定摘要的 French 日收益 ZIP，`QWEN_TOKENIZER` 目录包含 `tokenizer.json`、`tokenizer_config.json` 和 `chat_template.jinja`。准备命令逐个核对这些文件与归档 9B 快照的摘要。[CPU 环境与测试命令](../README.md#在-cpu-上核验数据输入与评分) · [9B 快照清单](../records/qwen-evidence/full-matrix-qa/9b-a100-seed741/download.json)
 
 ```bash
 python -m scripts.qwen_expression_transfer prepare \

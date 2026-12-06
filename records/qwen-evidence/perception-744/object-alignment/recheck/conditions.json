@@ -1,0 +1,36 @@
+{
+  "data": "records/qwen-evidence/perception-744/object-alignment/views/open",
+  "data_sha256": {
+    "test.cases.jsonl": "4ecb846de40b666d77dd08b65df39d390387c0cd2291a46131c6e327d8480c92",
+    "test.objects.jsonl": "5c0b6c74d48333ad162e03062408de1da46cc38669d8a5267a6a6c4b8aaf16a1"
+  },
+  "scenes": [
+    "daily-2025-07-16",
+    "treasury-2016-09-12",
+    "two-fields-2025-12-18",
+    "unordered-2025-10-27"
+  ],
+  "sources": {
+    "text": {
+      "directory": "output/object-alignment/open/reference/text",
+      "arm": "text",
+      "predictions_sha256": "84f72c10ef9a459b8df7dbf7bb84f2eed91ab4e0efd9f844abdb9832820a7a96",
+      "views": {
+        "text_full": "text"
+      }
+    },
+    "trained": {
+      "directory": "output/object-alignment/open/matched",
+      "arm": "place",
+      "predictions_sha256": "033cb4904d7930a14d54bab01ac590af63eb1cb875ad4f7be97350c16b40dc12",
+      "numeric": "records/qwen-evidence/perception-744/places/codec.pt",
+      "language": "output/object-alignment/matched/fit/language.pt",
+      "views": {
+        "trained_full": "place",
+        "trained_mask": "place_blank"
+      }
+    }
+  },
+  "question": "Check your previous account against the measurements. Give the colleague your final account in three sentences. Keep the relationships you can support, correct any factual errors, and avoid speculation.",
+  "max_new_tokens": 384
+}

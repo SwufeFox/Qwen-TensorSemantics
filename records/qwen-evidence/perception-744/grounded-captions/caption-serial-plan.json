@@ -1,0 +1,27 @@
+[
+  {
+    "name": "brief-serial-meaning-scores",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_recognition",
+      "run",
+      "--base9",
+      "base",
+      "--objects",
+      "records/qwen-evidence/perception-744/grounded-captions/open/test.objects.jsonl",
+      "--sentences",
+      "records/qwen-evidence/perception-744/grounded-captions/qualitative-recognition/statements.jsonl",
+      "--arms",
+      "records/qwen-evidence/perception-744/grounded-captions/qualitative-recognition/conditions.json",
+      "--out",
+      "output/grounded-captions/recognition-serial",
+      "--sentence-batch",
+      "1"
+    ],
+    "requires": [
+      "output/grounded-captions/recognition-serial/summary.json",
+      "output/grounded-captions/recognition-serial/likelihoods.jsonl"
+    ],
+    "telemetry": true
+  }
+]

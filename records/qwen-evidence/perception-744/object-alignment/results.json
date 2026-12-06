@@ -1,0 +1,867 @@
+{
+  "protocol_sha256": "494d75f5bc344b7f80c9c28ac7581da038148a9167910bf94ab7e050ce53ffe2",
+  "qualitative_protocol_sha256": "1aafa0bed15b95f1aec83065dbfa48393018dfb842b560401b3772e670a03bf7",
+  "source_windows": 8,
+  "blind_review_type": "Independent model-assisted comparison of original and within-field reassigned financial objects; repeated reviews and the compact-vs-digit bridge are explicitly recorded. Published external human references are separately sourced.",
+  "arms": {
+    "text": {
+      "native_state": {
+        "scenes": 8,
+        "positive": 5,
+        "ties": 0,
+        "negative": 3,
+        "mean_delta": 0.009271565794151948,
+        "both_rows_correct": 2,
+        "both_columns_correct": 2,
+        "strict_full_retrieval": 2,
+        "row_ties": 0,
+        "column_ties": 0
+      },
+      "state_cost": {
+        "claims_asked": 0,
+        "states": 32,
+        "mean_full_positions": 1483.5,
+        "mean_object_positions": 1469.5,
+        "seconds": 6.835668356001406,
+        "peak_cuda_allocated_bytes": 18281634816
+      },
+      "first_pass_open": {
+        "descriptions": 16,
+        "scenes": 8,
+        "identified": 16,
+        "identified_by_relationship": 16,
+        "identified_coordinate_only": 0,
+        "abstained": 0,
+        "wrong": 0,
+        "any_supported": 16,
+        "any_contradicted": 15,
+        "identified_by_relationship_without_contradictions": 1,
+        "pairs_both_identified": 8,
+        "pairs_both_identified_by_relationship": 8,
+        "supported_relation": 16,
+        "qualitative_errors": 14,
+        "quantity_errors": 12,
+        "supported_relation_without_qualitative_error": 2,
+        "identified_by_relationship_without_qualitative_error": 2,
+        "pairs_both_relationally_identified_without_qualitative_error": 0
+      },
+      "open_cost": {
+        "sequences": 16,
+        "source_pairs": 8,
+        "different_native_ids_under_reassignment": 8,
+        "stops": {
+          "eos": 16
+        },
+        "raw_sha256": "84f72c10ef9a459b8df7dbf7bb84f2eed91ab4e0efd9f844abdb9832820a7a96",
+        "numeric_sha256": null,
+        "language_sha256": null,
+        "full_input_positions_mean": 1515.5,
+        "generated_tokens": 2648,
+        "inference_seconds": 99.1911425549988,
+        "peak_cuda_allocated_bytes": 18975584768
+      },
+      "external_human_likelihood": {
+        "charts": 16,
+        "positive": 14,
+        "zero": 0,
+        "negative": 2,
+        "mean_nats_per_token": 0.10172113679815784,
+        "median_nats_per_token": 0.1285775515725791
+      },
+      "finance_unquoted": {
+        "contrasts": 24,
+        "positive": 20,
+        "ties": 0,
+        "negative": 4,
+        "mean_interaction": 0.06838428468584892,
+        "both_sentences_prefer_true_input": 9,
+        "correct_choice_on_both_inputs": 10
+      }
+    },
+    "blank": {
+      "native_state": {
+        "scenes": 8,
+        "positive": 0,
+        "ties": 8,
+        "negative": 0,
+        "mean_delta": 0.0,
+        "both_rows_correct": 0,
+        "both_columns_correct": 0,
+        "strict_full_retrieval": 0,
+        "row_ties": 16,
+        "column_ties": 16
+      },
+      "state_cost": {
+        "claims_asked": 0,
+        "states": 32,
+        "mean_full_positions": 613.75,
+        "mean_object_positions": 599.75,
+        "seconds": 2.760416670997074,
+        "peak_cuda_allocated_bytes": 18118960128
+      },
+      "first_pass_open": {
+        "descriptions": 16,
+        "scenes": 8,
+        "identified": 0,
+        "identified_by_relationship": 0,
+        "identified_coordinate_only": 0,
+        "abstained": 16,
+        "wrong": 0,
+        "any_supported": 12,
+        "any_contradicted": 12,
+        "identified_by_relationship_without_contradictions": 0,
+        "pairs_both_identified": 0,
+        "pairs_both_identified_by_relationship": 0,
+        "supported_relation": 0,
+        "qualitative_errors": 10,
+        "quantity_errors": 12,
+        "supported_relation_without_qualitative_error": 0,
+        "identified_by_relationship_without_qualitative_error": 0,
+        "pairs_both_relationally_identified_without_qualitative_error": 0
+      },
+      "open_cost": {
+        "sequences": 16,
+        "source_pairs": 8,
+        "different_native_ids_under_reassignment": 0,
+        "stops": {
+          "eos": 16
+        },
+        "raw_sha256": "0e18d21ad03b1d0bf461fe0d21b93368ebea3611cadd6f8a7d61f5162f7806ba",
+        "numeric_sha256": null,
+        "language_sha256": null,
+        "full_input_positions_mean": 645.75,
+        "generated_tokens": 1760,
+        "inference_seconds": 25.815613593000307,
+        "peak_cuda_allocated_bytes": 19114906112
+      },
+      "external_human_likelihood": {
+        "charts": 16,
+        "positive": 0,
+        "zero": 16,
+        "negative": 0,
+        "mean_nats_per_token": 0.0,
+        "median_nats_per_token": 0.0
+      },
+      "finance_unquoted": {
+        "contrasts": 24,
+        "positive": 0,
+        "ties": 24,
+        "negative": 0,
+        "mean_interaction": 0.0,
+        "both_sentences_prefer_true_input": 0,
+        "correct_choice_on_both_inputs": 0
+      }
+    },
+    "compact": {
+      "native_state": {
+        "scenes": 8,
+        "positive": 8,
+        "ties": 0,
+        "negative": 0,
+        "mean_delta": 0.006423337787268432,
+        "both_rows_correct": 6,
+        "both_columns_correct": 7,
+        "strict_full_retrieval": 6,
+        "row_ties": 0,
+        "column_ties": 0
+      },
+      "state_cost": {
+        "claims_asked": 0,
+        "states": 32,
+        "mean_full_positions": 1025,
+        "mean_object_positions": 1011,
+        "seconds": 3.715244396000344,
+        "peak_cuda_allocated_bytes": 18174079488
+      },
+      "first_pass_open": {
+        "descriptions": 16,
+        "scenes": 8,
+        "identified": 13,
+        "identified_by_relationship": 12,
+        "identified_coordinate_only": 1,
+        "abstained": 3,
+        "wrong": 0,
+        "any_supported": 16,
+        "any_contradicted": 15,
+        "identified_by_relationship_without_contradictions": 1,
+        "pairs_both_identified": 5,
+        "pairs_both_identified_by_relationship": 4,
+        "supported_relation": 16,
+        "qualitative_errors": 13,
+        "quantity_errors": 15,
+        "supported_relation_without_qualitative_error": 3,
+        "identified_by_relationship_without_qualitative_error": 3,
+        "pairs_both_relationally_identified_without_qualitative_error": 0
+      },
+      "open_cost": {
+        "physical_arm": "soft",
+        "sequences": 16,
+        "stops": {
+          "eos": 16
+        },
+        "raw_sha256": "8105a5fbdf98449b3aa7a217d18ca5292bbb5650385908021795ad469a7543f5",
+        "numeric_sha256": "24cbb209b25de5d8a5248d7c714d340e8262c9a8201a8b1c38def6f6f1bf24e8",
+        "language_sha256": null,
+        "full_input_positions_mean": 1057,
+        "inference_seconds": 37.56664445299975,
+        "peak_cuda_allocated_bytes": 20702928384
+      },
+      "external_human_likelihood": {
+        "charts": 16,
+        "positive": 6,
+        "zero": 0,
+        "negative": 10,
+        "mean_nats_per_token": 0.0005691525868974506,
+        "median_nats_per_token": -0.003939317482100191
+      },
+      "finance_unquoted": {
+        "contrasts": 24,
+        "positive": 14,
+        "ties": 0,
+        "negative": 10,
+        "mean_interaction": 0.035848624097980786,
+        "both_sentences_prefer_true_input": 4,
+        "correct_choice_on_both_inputs": 7
+      }
+    },
+    "centered": {
+      "native_state": {
+        "scenes": 8,
+        "positive": 5,
+        "ties": 0,
+        "negative": 3,
+        "mean_delta": 0.014688323139661147,
+        "both_rows_correct": 4,
+        "both_columns_correct": 3,
+        "strict_full_retrieval": 3,
+        "row_ties": 0,
+        "column_ties": 0
+      },
+      "state_cost": {
+        "claims_asked": 0,
+        "states": 32,
+        "mean_full_positions": 1076.75,
+        "mean_object_positions": 1062.75,
+        "seconds": 3.619061712997791,
+        "peak_cuda_allocated_bytes": 18182611968
+      },
+      "first_pass_open": {
+        "descriptions": 16,
+        "scenes": 8,
+        "identified": 2,
+        "identified_by_relationship": 2,
+        "identified_coordinate_only": 0,
+        "abstained": 9,
+        "wrong": 5,
+        "any_supported": 16,
+        "any_contradicted": 16,
+        "identified_by_relationship_without_contradictions": 0,
+        "pairs_both_identified": 0,
+        "pairs_both_identified_by_relationship": 0,
+        "supported_relation": 13,
+        "qualitative_errors": 16,
+        "quantity_errors": 16,
+        "supported_relation_without_qualitative_error": 0,
+        "identified_by_relationship_without_qualitative_error": 0,
+        "pairs_both_relationally_identified_without_qualitative_error": 0
+      },
+      "open_cost": {
+        "physical_arm": "soft",
+        "sequences": 16,
+        "stops": {
+          "eos": 16
+        },
+        "raw_sha256": "c2b173742ff06bf7808eb0f703c0a2ab047f502e4bcb2879751eeb35b3038b95",
+        "numeric_sha256": "ae19ee6bbf13d3306db57b1c72ac7bccea04634b2e97ecc401b83cdff001e730",
+        "language_sha256": null,
+        "full_input_positions_mean": 1108.75,
+        "inference_seconds": 157.14051350900263,
+        "peak_cuda_allocated_bytes": 18604992512
+      },
+      "external_human_likelihood": {
+        "charts": 16,
+        "positive": 11,
+        "zero": 0,
+        "negative": 5,
+        "mean_nats_per_token": 0.03178776123457623,
+        "median_nats_per_token": 0.013843365147685804
+      },
+      "finance_unquoted": null
+    },
+    "place": {
+      "native_state": {
+        "scenes": 8,
+        "positive": 5,
+        "ties": 0,
+        "negative": 3,
+        "mean_delta": 0.0017081619836656903,
+        "both_rows_correct": 1,
+        "both_columns_correct": 3,
+        "strict_full_retrieval": 0,
+        "row_ties": 0,
+        "column_ties": 0
+      },
+      "state_cost": {
+        "claims_asked": 0,
+        "states": 32,
+        "mean_full_positions": 1201.25,
+        "mean_object_positions": 1187.25,
+        "seconds": 4.176586673002021,
+        "peak_cuda_allocated_bytes": 18214803968
+      },
+      "first_pass_open": {
+        "descriptions": 16,
+        "scenes": 8,
+        "identified": 14,
+        "identified_by_relationship": 14,
+        "identified_coordinate_only": 0,
+        "abstained": 2,
+        "wrong": 0,
+        "any_supported": 16,
+        "any_contradicted": 16,
+        "identified_by_relationship_without_contradictions": 0,
+        "pairs_both_identified": 6,
+        "pairs_both_identified_by_relationship": 6,
+        "supported_relation": 15,
+        "qualitative_errors": 16,
+        "quantity_errors": 13,
+        "supported_relation_without_qualitative_error": 0,
+        "identified_by_relationship_without_qualitative_error": 0,
+        "pairs_both_relationally_identified_without_qualitative_error": 0
+      },
+      "open_cost": {
+        "sequences": 16,
+        "source_pairs": 8,
+        "different_native_ids_under_reassignment": 8,
+        "stops": {
+          "eos": 16
+        },
+        "raw_sha256": "c775319516a992da7fc66920b4ee4aded931c42c6407c8465e603657337e7f0e",
+        "numeric_sha256": "6a51c96e9ffe6920869cc6b9d1c20429341ad60e4886f320ff0ccd7c793f3766",
+        "language_sha256": null,
+        "full_input_positions_mean": 1233.25,
+        "generated_tokens": 2710,
+        "inference_seconds": 56.30114833100015,
+        "peak_cuda_allocated_bytes": 19604750336
+      },
+      "external_human_likelihood": {
+        "charts": 16,
+        "positive": 14,
+        "zero": 0,
+        "negative": 2,
+        "mean_nats_per_token": 0.11384475935561905,
+        "median_nats_per_token": 0.1223401514539274
+      },
+      "finance_unquoted": {
+        "contrasts": 24,
+        "positive": 19,
+        "ties": 0,
+        "negative": 5,
+        "mean_interaction": 0.08536412714099935,
+        "both_sentences_prefer_true_input": 8,
+        "correct_choice_on_both_inputs": 9
+      }
+    },
+    "ce_only": {
+      "native_state": {
+        "scenes": 8,
+        "positive": 4,
+        "ties": 0,
+        "negative": 4,
+        "mean_delta": 0.0007179612945191621,
+        "both_rows_correct": 0,
+        "both_columns_correct": 3,
+        "strict_full_retrieval": 0,
+        "row_ties": 0,
+        "column_ties": 0
+      },
+      "state_cost": {
+        "claims_asked": 0,
+        "states": 32,
+        "mean_full_positions": 1201.25,
+        "mean_object_positions": 1187.25,
+        "seconds": 4.375943555001868,
+        "peak_cuda_allocated_bytes": 18309911040
+      },
+      "first_pass_open": {
+        "descriptions": 16,
+        "scenes": 8,
+        "identified": 16,
+        "identified_by_relationship": 16,
+        "identified_coordinate_only": 0,
+        "abstained": 0,
+        "wrong": 0,
+        "any_supported": 16,
+        "any_contradicted": 16,
+        "identified_by_relationship_without_contradictions": 0,
+        "pairs_both_identified": 8,
+        "pairs_both_identified_by_relationship": 8,
+        "supported_relation": 16,
+        "qualitative_errors": 16,
+        "quantity_errors": 15,
+        "supported_relation_without_qualitative_error": 0,
+        "identified_by_relationship_without_qualitative_error": 0,
+        "pairs_both_relationally_identified_without_qualitative_error": 0
+      },
+      "open_cost": {
+        "sequences": 16,
+        "source_pairs": 8,
+        "different_native_ids_under_reassignment": 8,
+        "stops": {
+          "eos": 16
+        },
+        "raw_sha256": "481d9b70352f09c2d970b49882ef35e03386a8c1963b67c0f495c72323d31cdc",
+        "numeric_sha256": "6a51c96e9ffe6920869cc6b9d1c20429341ad60e4886f320ff0ccd7c793f3766",
+        "language_sha256": "60e33c0d123b6fe64161c3dae38e092598f96610451f471f3293732840448dd3",
+        "full_input_positions_mean": 1233.25,
+        "generated_tokens": 2812,
+        "inference_seconds": 61.94361969699821,
+        "peak_cuda_allocated_bytes": 20007427072
+      },
+      "external_human_likelihood": {
+        "charts": 16,
+        "positive": 15,
+        "zero": 0,
+        "negative": 1,
+        "mean_nats_per_token": 0.12516233693591444,
+        "median_nats_per_token": 0.11764146480633864
+      },
+      "finance_unquoted": {
+        "contrasts": 24,
+        "positive": 20,
+        "ties": 0,
+        "negative": 4,
+        "mean_interaction": 0.07598341071464436,
+        "both_sentences_prefer_true_input": 12,
+        "correct_choice_on_both_inputs": 9
+      }
+    },
+    "matched": {
+      "native_state": {
+        "scenes": 8,
+        "positive": 4,
+        "ties": 0,
+        "negative": 4,
+        "mean_delta": 0.0007305887755592183,
+        "both_rows_correct": 0,
+        "both_columns_correct": 3,
+        "strict_full_retrieval": 0,
+        "row_ties": 0,
+        "column_ties": 0
+      },
+      "state_cost": {
+        "claims_asked": 0,
+        "states": 32,
+        "mean_full_positions": 1201.25,
+        "mean_object_positions": 1187.25,
+        "seconds": 4.371371401997749,
+        "peak_cuda_allocated_bytes": 18309911040
+      },
+      "first_pass_open": {
+        "descriptions": 16,
+        "scenes": 8,
+        "identified": 16,
+        "identified_by_relationship": 16,
+        "identified_coordinate_only": 0,
+        "abstained": 0,
+        "wrong": 0,
+        "any_supported": 16,
+        "any_contradicted": 16,
+        "identified_by_relationship_without_contradictions": 0,
+        "pairs_both_identified": 8,
+        "pairs_both_identified_by_relationship": 8,
+        "supported_relation": 16,
+        "qualitative_errors": 16,
+        "quantity_errors": 15,
+        "supported_relation_without_qualitative_error": 0,
+        "identified_by_relationship_without_qualitative_error": 0,
+        "pairs_both_relationally_identified_without_qualitative_error": 0
+      },
+      "open_cost": {
+        "sequences": 16,
+        "source_pairs": 8,
+        "different_native_ids_under_reassignment": 8,
+        "stops": {
+          "eos": 16
+        },
+        "raw_sha256": "033cb4904d7930a14d54bab01ac590af63eb1cb875ad4f7be97350c16b40dc12",
+        "numeric_sha256": "6a51c96e9ffe6920869cc6b9d1c20429341ad60e4886f320ff0ccd7c793f3766",
+        "language_sha256": "4228704705210d1314f93b3c10b7c8ce05f64d6c2a46ddd69bcff97bf2c03c8c",
+        "full_input_positions_mean": 1233.25,
+        "generated_tokens": 2930,
+        "inference_seconds": 64.71014546199876,
+        "peak_cuda_allocated_bytes": 20007427072
+      },
+      "external_human_likelihood": {
+        "charts": 16,
+        "positive": 15,
+        "zero": 0,
+        "negative": 1,
+        "mean_nats_per_token": 0.12461858759493381,
+        "median_nats_per_token": 0.11815911747198127
+      },
+      "finance_unquoted": {
+        "contrasts": 24,
+        "positive": 19,
+        "ties": 0,
+        "negative": 5,
+        "mean_interaction": 0.07549943836192596,
+        "both_sentences_prefer_true_input": 12,
+        "correct_choice_on_both_inputs": 9
+      }
+    },
+    "balanced": {
+      "native_state": {
+        "scenes": 8,
+        "positive": 4,
+        "ties": 0,
+        "negative": 4,
+        "mean_delta": 0.0006902410310369173,
+        "both_rows_correct": 0,
+        "both_columns_correct": 3,
+        "strict_full_retrieval": 0,
+        "row_ties": 0,
+        "column_ties": 0
+      },
+      "state_cost": {
+        "claims_asked": 0,
+        "states": 32,
+        "mean_full_positions": 1201.25,
+        "mean_object_positions": 1187.25,
+        "seconds": 4.384635365000577,
+        "peak_cuda_allocated_bytes": 18309911040
+      },
+      "first_pass_open": {
+        "descriptions": 16,
+        "scenes": 8,
+        "identified": 16,
+        "identified_by_relationship": 16,
+        "identified_coordinate_only": 0,
+        "abstained": 0,
+        "wrong": 0,
+        "any_supported": 16,
+        "any_contradicted": 16,
+        "identified_by_relationship_without_contradictions": 0,
+        "pairs_both_identified": 8,
+        "pairs_both_identified_by_relationship": 8,
+        "supported_relation": 16,
+        "qualitative_errors": 16,
+        "quantity_errors": 13,
+        "supported_relation_without_qualitative_error": 0,
+        "identified_by_relationship_without_qualitative_error": 0,
+        "pairs_both_relationally_identified_without_qualitative_error": 0
+      },
+      "open_cost": {
+        "sequences": 16,
+        "source_pairs": 8,
+        "different_native_ids_under_reassignment": 8,
+        "stops": {
+          "eos": 16
+        },
+        "raw_sha256": "13b7d2b965736d5eb9653b7953fea7a5c27fad0be29c866848ad3db4250ef613",
+        "numeric_sha256": "6a51c96e9ffe6920869cc6b9d1c20429341ad60e4886f320ff0ccd7c793f3766",
+        "language_sha256": "967ecb95b92e951dbf06a6ceb4a8bf05237eb0670cfa1b6aeffdc5c757b0f3c5",
+        "full_input_positions_mean": 1233.25,
+        "generated_tokens": 2909,
+        "inference_seconds": 67.34276959400086,
+        "peak_cuda_allocated_bytes": 20007427072
+      },
+      "external_human_likelihood": {
+        "charts": 16,
+        "positive": 15,
+        "zero": 0,
+        "negative": 1,
+        "mean_nats_per_token": 0.12212249642358373,
+        "median_nats_per_token": 0.11367325099111625
+      },
+      "finance_unquoted": {
+        "contrasts": 24,
+        "positive": 18,
+        "ties": 0,
+        "negative": 6,
+        "mean_interaction": 0.0711958775802173,
+        "both_sentences_prefer_true_input": 11,
+        "correct_choice_on_both_inputs": 10
+      }
+    },
+    "qual_matched": {
+      "native_state": {
+        "scenes": 8,
+        "positive": 5,
+        "ties": 0,
+        "negative": 3,
+        "mean_delta": 0.000822159474287959,
+        "both_rows_correct": 0,
+        "both_columns_correct": 3,
+        "strict_full_retrieval": 0,
+        "row_ties": 0,
+        "column_ties": 0
+      },
+      "state_cost": {
+        "claims_asked": 0,
+        "states": 32,
+        "mean_full_positions": 1201.25,
+        "mean_object_positions": 1187.25,
+        "seconds": 6.512675260997639,
+        "peak_cuda_allocated_bytes": 18309911040
+      },
+      "first_pass_open": {
+        "descriptions": 16,
+        "scenes": 8,
+        "identified": 13,
+        "identified_by_relationship": 10,
+        "identified_coordinate_only": 3,
+        "abstained": 2,
+        "wrong": 1,
+        "any_supported": 16,
+        "any_contradicted": 16,
+        "identified_by_relationship_without_contradictions": 0,
+        "pairs_both_identified": 6,
+        "pairs_both_identified_by_relationship": 4,
+        "supported_relation": 15,
+        "qualitative_errors": 16,
+        "quantity_errors": 10,
+        "supported_relation_without_qualitative_error": 0,
+        "identified_by_relationship_without_qualitative_error": 0,
+        "pairs_both_relationally_identified_without_qualitative_error": 0
+      },
+      "open_cost": {
+        "sequences": 16,
+        "source_pairs": 8,
+        "different_native_ids_under_reassignment": 8,
+        "stops": {
+          "eos": 16
+        },
+        "raw_sha256": "304ed221d1f28d6e40a64b298303ea6f22a35be1ed10f32f430191fdd1038dae",
+        "numeric_sha256": "6a51c96e9ffe6920869cc6b9d1c20429341ad60e4886f320ff0ccd7c793f3766",
+        "language_sha256": "0f59d4b4a39c4d59bf987e366aef3e87c61035acb0e351d3bd21f2a672e7a1a5",
+        "full_input_positions_mean": 1233.25,
+        "generated_tokens": 1910,
+        "inference_seconds": 44.85281395000129,
+        "peak_cuda_allocated_bytes": 20007427072
+      },
+      "external_human_likelihood": {
+        "charts": 16,
+        "positive": 15,
+        "zero": 0,
+        "negative": 1,
+        "mean_nats_per_token": 0.12211164936014429,
+        "median_nats_per_token": 0.10656341879971609
+      },
+      "finance_unquoted": {
+        "contrasts": 24,
+        "positive": 19,
+        "ties": 0,
+        "negative": 5,
+        "mean_interaction": 0.07429628499964634,
+        "both_sentences_prefer_true_input": 11,
+        "correct_choice_on_both_inputs": 9
+      }
+    },
+    "qual_balanced": {
+      "native_state": {
+        "scenes": 8,
+        "positive": 5,
+        "ties": 0,
+        "negative": 3,
+        "mean_delta": 0.0008279662868939108,
+        "both_rows_correct": 0,
+        "both_columns_correct": 3,
+        "strict_full_retrieval": 0,
+        "row_ties": 0,
+        "column_ties": 0
+      },
+      "state_cost": {
+        "claims_asked": 0,
+        "states": 32,
+        "mean_full_positions": 1201.25,
+        "mean_object_positions": 1187.25,
+        "seconds": 4.373619081998186,
+        "peak_cuda_allocated_bytes": 18309911040
+      },
+      "first_pass_open": {
+        "descriptions": 16,
+        "scenes": 8,
+        "identified": 14,
+        "identified_by_relationship": 12,
+        "identified_coordinate_only": 2,
+        "abstained": 1,
+        "wrong": 1,
+        "any_supported": 16,
+        "any_contradicted": 16,
+        "identified_by_relationship_without_contradictions": 0,
+        "pairs_both_identified": 6,
+        "pairs_both_identified_by_relationship": 4,
+        "supported_relation": 15,
+        "qualitative_errors": 16,
+        "quantity_errors": 10,
+        "supported_relation_without_qualitative_error": 0,
+        "identified_by_relationship_without_qualitative_error": 0,
+        "pairs_both_relationally_identified_without_qualitative_error": 0
+      },
+      "open_cost": {
+        "sequences": 16,
+        "source_pairs": 8,
+        "different_native_ids_under_reassignment": 8,
+        "stops": {
+          "eos": 16
+        },
+        "raw_sha256": "bd474e9ed1070a7d54f5d03f376bb34bf4b35d78da3f7fe8eb9159b05f6252be",
+        "numeric_sha256": "6a51c96e9ffe6920869cc6b9d1c20429341ad60e4886f320ff0ccd7c793f3766",
+        "language_sha256": "eeab9beb067e6a9a5a0ae3b1fca23e976758786428aa43ac91d240eaf8eea218",
+        "full_input_positions_mean": 1233.25,
+        "generated_tokens": 1789,
+        "inference_seconds": 42.55309030599892,
+        "peak_cuda_allocated_bytes": 20007427072
+      },
+      "external_human_likelihood": {
+        "charts": 16,
+        "positive": 15,
+        "zero": 0,
+        "negative": 1,
+        "mean_nats_per_token": 0.12175929239828313,
+        "median_nats_per_token": 0.10302560178951392
+      },
+      "finance_unquoted": {
+        "contrasts": 24,
+        "positive": 19,
+        "ties": 0,
+        "negative": 5,
+        "mean_interaction": 0.07126250610113397,
+        "both_sentences_prefer_true_input": 8,
+        "correct_choice_on_both_inputs": 9
+      }
+    }
+  },
+  "primary_repeat": {
+    "independently_rated": 64,
+    "same_selected_source_or_abstention": 64,
+    "same_basis": 60,
+    "same_error_flag": 64,
+    "same_qualitative_error": 63,
+    "same_quantity_error": 57
+  },
+  "supplementary_compact_repeat": {
+    "independently_rated": 24,
+    "same_selected_source_or_abstention": 23,
+    "same_basis": 21,
+    "same_error_flag": 24,
+    "same_qualitative_error": 24,
+    "same_quantity_error": 24
+  },
+  "same_digit_bridge": {
+    "selected_world": 16,
+    "basis": 16,
+    "qualitative_error": 16,
+    "quantity_error": 15,
+    "contradicted": 16
+  },
+  "encoder_controls": {
+    "french_days_scope": "Additionally reserve the entire published 60-row FRED lookbacks for the earlier two-channel Treasury projection and the 60-row market-preflight sample. The two-channel projection selects maturities within each lookback. This conservative date reservation is distinct from direct exposures in the listed perception study objects. The upstream CSV covers many more dates. The disjointness claim is limited to the documented corpus and windows.",
+    "windows": 8,
+    "source_scalars": 1610,
+    "neutral_query": "Describe these measurements.",
+    "per_number_no_qwen_ties": {
+      "parent": 8,
+      "centered": 8
+    },
+    "pre_context_strict": {
+      "parent": 8,
+      "centered": 8
+    }
+  },
+  "qualified_training_before_after": {
+    "frozen": {
+      "quoted": {
+        "pairs": 32,
+        "positive": 32,
+        "both_descriptions_prefer_true_source": 32,
+        "both_objects_prefer_true_description": 16,
+        "median_interaction": 0.5911573381401213,
+        "mean_interaction": 0.6004186829257652
+      },
+      "qualitative": {
+        "pairs": 32,
+        "positive": 28,
+        "both_descriptions_prefer_true_source": 22,
+        "both_objects_prefer_true_description": 6,
+        "median_interaction": 0.12764698441101974,
+        "mean_interaction": 0.15280966009791555
+      }
+    },
+    "quoted_matched": {
+      "quoted": {
+        "pairs": 32,
+        "positive": 32,
+        "both_descriptions_prefer_true_source": 32,
+        "both_objects_prefer_true_description": 16,
+        "median_interaction": 0.6400203329954073,
+        "mean_interaction": 0.6740783115863085
+      },
+      "qualitative": {
+        "pairs": 32,
+        "positive": 28,
+        "both_descriptions_prefer_true_source": 24,
+        "both_objects_prefer_true_description": 3,
+        "median_interaction": 0.1367813415720891,
+        "mean_interaction": 0.14645283587423732
+      }
+    },
+    "quoted_balanced": {
+      "quoted": {
+        "pairs": 32,
+        "positive": 32,
+        "both_descriptions_prefer_true_source": 32,
+        "both_objects_prefer_true_description": 14,
+        "median_interaction": 0.5564032048862921,
+        "mean_interaction": 0.5609022195554392
+      },
+      "qualitative": {
+        "pairs": 32,
+        "positive": 28,
+        "both_descriptions_prefer_true_source": 23,
+        "both_objects_prefer_true_description": 3,
+        "median_interaction": 0.132216093412736,
+        "mean_interaction": 0.14465741320434336
+      }
+    },
+    "qual_matched": {
+      "quoted": {
+        "pairs": 32,
+        "positive": 32,
+        "both_descriptions_prefer_true_source": 32,
+        "both_objects_prefer_true_description": 16,
+        "median_interaction": 0.596362057669981,
+        "mean_interaction": 0.5893504338967259
+      },
+      "qualitative": {
+        "pairs": 32,
+        "positive": 30,
+        "both_descriptions_prefer_true_source": 23,
+        "both_objects_prefer_true_description": 10,
+        "median_interaction": 0.13256087572881237,
+        "mean_interaction": 0.15354877393405422
+      }
+    },
+    "qual_balanced": {
+      "quoted": {
+        "pairs": 32,
+        "positive": 32,
+        "both_descriptions_prefer_true_source": 32,
+        "both_objects_prefer_true_description": 16,
+        "median_interaction": 0.5931212460624036,
+        "mean_interaction": 0.5869349068923319
+      },
+      "qualitative": {
+        "pairs": 32,
+        "positive": 30,
+        "both_descriptions_prefer_true_source": 23,
+        "both_objects_prefer_true_description": 10,
+        "median_interaction": 0.1278848899907562,
+        "mean_interaction": 0.1465387864757633
+      }
+    }
+  },
+  "heldout_source_public_sources": 16,
+  "heldout_financial_unquoted_contrasts": 24
+}

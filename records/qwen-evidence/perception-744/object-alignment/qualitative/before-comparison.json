@@ -1,0 +1,23 @@
+{
+  "frozen_numerical_sha256": "6a51c96e9ffe6920869cc6b9d1c20429341ad60e4886f320ff0ccd7c793f3766",
+  "prompt": "State an observation that is supported by this object.",
+  "note": "Fixed neutral generation prompt; mean native log probability of the exact captions excludes EOS. This is a separate pretraining diagnostic from the optimizer loss.",
+  "arms": {
+    "quoted": {
+      "pairs": 32,
+      "positive": 32,
+      "both_descriptions_prefer_true_source": 32,
+      "both_objects_prefer_true_description": 16,
+      "median_interaction": 0.5911573381401213,
+      "mean_interaction": 0.6004186829257652
+    },
+    "qualitative": {
+      "pairs": 32,
+      "positive": 28,
+      "both_descriptions_prefer_true_source": 22,
+      "both_objects_prefer_true_description": 6,
+      "median_interaction": 0.12764698441101974,
+      "mean_interaction": 0.15280966009791555
+    }
+  }
+}

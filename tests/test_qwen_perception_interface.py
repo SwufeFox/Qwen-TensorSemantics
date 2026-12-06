@@ -8,8 +8,8 @@ import pytest
 torch = pytest.importorskip('torch')
 from scripts.qwen_literal_alignment import load_value_adapter
 from scripts.qwen_perception_fit import HISTORICAL_SHA256, readback, schedule, training_pool
-from scripts.qwen_perception_interface import (FORMAT, LITERAL_CHECKPOINT, ObjectAdapter, cell_text,
-                                               load_adapter, object_layout, render_object)
+from scripts.qwen_perception_interface import (DECIMAL_FRAME, FORMAT, LITERAL_CHECKPOINT, ObjectAdapter,
+                                               cell_text, load_adapter, object_layout, render_object)
 from tensor_semantics.qwen import MODEL_9B, REVISIONS
 
 
@@ -117,6 +117,35 @@ def test_archived_checkpoint_exact_and_trained_object_export_roundtrips(tmp_path
     loaded = load_adapter(path, 'cpu')
     assert not any(p.requires_grad for p in loaded.parameters())
     torch.testing.assert_close(loaded(x, visible, cell_ids, (2, 2)), y, rtol=0, atol=0)
+    torch.save(dict(format=FORMAT, base=MODEL_9B, revision=REVISIONS[MODEL_9B], field_frame=DECIMAL_FRAME,
+                    adapter=trained.state_dict()), path)
+    framed = load_adapter(path)
+    assert framed.field_frame == framed.literal.field_frame == DECIMAL_FRAME
+    assert old.field_frame == loaded.field_frame == 'raw'
+
+
+def test_framed_rendering_preserves_large_adjacent_values_masks_and_native_cells():
+    class Probe(torch.nn.Module):
+        field_frame = DECIMAL_FRAME
+
+        def forward(self, values, observed):
+            return torch.stack((values, observed.float()), dim=1).unsqueeze(-1)
+
+    obj = sample('set')
+    obj['values'] = [[[-10**17, 10**17, 10**17 + 1, None], []], [[0], [None]]]
+    adapter, tok, emb = Probe(), ByteTokenizer(), byte_embedding()
+    layout = object_layout(obj, tok, 'soft', '', adapter=adapter)
+    payload = render_object(obj, tok, 'soft', adapter=adapter, embedding=emb, before='')
+    assert payload[layout.slots, 0].tolist() == [-1., 1., 1., 0., 0., 0.]
+    assert layout.observed == [True, True, True, False, True, False]
+    scaffold = bytes(layout.ids).decode()
+    assert scaffold.count('(raw 100000000000000001)') == 1 and '[] |' in scaffold
+    assert 'nearest multiple of 1,' in scaffold and 'Rows are dates.' in scaffold
+    text = bytes_text(render_object(obj, tok, 'text', adapter=adapter, embedding=emb, before=''))
+    assert '100000000000000000, 100000000000000001, null' in text and 'numerical slot' not in text
+    shuffled = copy.deepcopy(obj)
+    shuffled['values'][0][0].reverse()
+    assert torch.equal(payload, render_object(shuffled, tok, 'soft', adapter=adapter, embedding=emb, before=''))
 
 
 def test_fit_targets_and_balanced_schedule_use_only_raw_training_objects(tmp_path):
@@ -153,3 +182,18 @@ def test_native_financial_fields_apply_masks_lengths_and_keep_both_definitions()
     assert all(s not in text for s in ('900', '999', '123'))
     with pytest.raises(ValueError, match='unsupported field kind'):
         render_object(dict(obj, fields=[dict(bag, kind='ordered')]), ByteTokenizer(), 'text', **kwargs)
+
+
+def test_named_nominal_axes_keep_category_coordinates_and_observed_zero():
+    obj = dict(kind='matrix', field='Registrations', unit='thousands', values=[[0], [None], [12.5]],
+               axes=[dict(name='market segment', type='nominal', labels=['Small', 'Two\nlines', 'Compact']),
+                     dict(name='measure', type='nominal', labels=['Registrations in thousands'])])
+    kw = dict(adapter=None, embedding=byte_embedding(), before='')
+    text = bytes_text(render_object(obj, ByteTokenizer(), 'text', **kw))
+    assert 'Row axis: "market segment" (nominal).' in text and 'Rows are dates' not in text
+    assert '\n"Small" | 0 |' in text and '\n"Two\\nlines" | null |' in text and '\n"Compact" | 12.5 |' in text
+    soft = object_layout(obj, ByteTokenizer(), 'soft', '')
+    assert soft.raw == [0, 0, 12.5] and soft.observed == [True, False, True] and soft.shape == (3, 1)
+    broken = dict(obj, axes=[obj['axes'][0]])
+    with pytest.raises(ValueError, match='two named axes'):
+        render_object(broken, ByteTokenizer(), 'text', **kw)

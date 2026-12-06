@@ -1,0 +1,568 @@
+[
+  {
+    "id": "r-1-1",
+    "A": {
+      "kind": "matrix",
+      "field": "TABLE IV: Performance Evaluation of IDS on CICIDS2017 Dataset",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "[BOLD] Method",
+          "type": "nominal",
+          "labels": [
+            "KNN ",
+            "SVM ",
+            "DT",
+            "RF",
+            "ET",
+            "XGBoost",
+            "Stacking",
+            "FS XGBoost",
+            "FS Stacking"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "[BOLD] Acc (%)",
+            "[BOLD] DR (%)",
+            "[BOLD] FAR (%)",
+            "[BOLD] F1 Score",
+            "[BOLD] Execution Time (S)"
+          ]
+        }
+      ],
+      "values": [
+        [
+          96.6,
+          96.4,
+          5.6,
+          0.966,
+          9243.6
+        ],
+        [
+          98.01,
+          97.58,
+          1.48,
+          0.978,
+          49953.1
+        ],
+        [
+          99.72,
+          99.3,
+          0.029,
+          0.998,
+          126.7
+        ],
+        [
+          98.37,
+          98.29,
+          0.039,
+          0.983,
+          2421.6
+        ],
+        [
+          93.43,
+          93.35,
+          0.001,
+          0.934,
+          2349.6
+        ],
+        [
+          99.78,
+          99.76,
+          0.069,
+          0.997,
+          1637.2
+        ],
+        [
+          99.86,
+          99.8,
+          0.012,
+          0.998,
+          4519.3
+        ],
+        [
+          99.7,
+          99.55,
+          0.077,
+          0.996,
+          995.9
+        ],
+        [
+          99.82,
+          99.75,
+          0.011,
+          0.997,
+          2774.8
+        ]
+      ]
+    },
+    "B": {
+      "kind": "matrix",
+      "field": "TABLE IV: Performance Evaluation of IDS on CICIDS2017 Dataset",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "[BOLD] Method",
+          "type": "nominal",
+          "labels": [
+            "KNN ",
+            "SVM ",
+            "DT",
+            "RF",
+            "ET",
+            "XGBoost",
+            "Stacking",
+            "FS XGBoost",
+            "FS Stacking"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "[BOLD] Acc (%)",
+            "[BOLD] DR (%)",
+            "[BOLD] FAR (%)",
+            "[BOLD] F1 Score",
+            "[BOLD] Execution Time (S)"
+          ]
+        }
+      ],
+      "values": [
+        [
+          99.82,
+          99.75,
+          0.011,
+          0.997,
+          2774.8
+        ],
+        [
+          96.6,
+          96.4,
+          5.6,
+          0.966,
+          9243.6
+        ],
+        [
+          98.01,
+          97.58,
+          1.48,
+          0.978,
+          49953.1
+        ],
+        [
+          99.72,
+          99.3,
+          0.029,
+          0.998,
+          126.7
+        ],
+        [
+          98.37,
+          98.29,
+          0.039,
+          0.983,
+          2421.6
+        ],
+        [
+          93.43,
+          93.35,
+          0.001,
+          0.934,
+          2349.6
+        ],
+        [
+          99.78,
+          99.76,
+          0.069,
+          0.997,
+          1637.2
+        ],
+        [
+          99.86,
+          99.8,
+          0.012,
+          0.998,
+          4519.3
+        ],
+        [
+          99.7,
+          99.55,
+          0.077,
+          0.996,
+          995.9
+        ]
+      ]
+    },
+    "description": "Similarly in CICIDS2017 data set, as shown in Table IV, most of the used tree-based algorithms shows 1.8-3.2% higher accuracy, detection rate and F1 score than KNN  and SVM  except for ET. Hence, only DT, RF, and XGBoost were chosen in the proposed stacking method, and XGBoost was selected to be the meta-classifier of the stacking model. Although the execution time of stacking is longer than any singular tree-based models, it reaches the highest accuracy among the models (99.86%). [CONTINUE] For CICIDS2017 data set, 36 out of 78 features were selected and the accuracy of XGBoost and stacking models only decreased by 0.08% and 0.04% while saving 39.2% and 38.6% of the execution time, respectively, as shown in Table IV."
+  },
+  {
+    "id": "r-1-2",
+    "A": {
+      "kind": "matrix",
+      "field": "Table 3: Number of sentences in the crowdsourced study (447 sentences) which got marked as neutral and which got the opposite of their labels in the SST2 dataset, using various thresholds. Inter-annotator agreement is computed using Fleiss’ Kappa. Average accuracies of the baseline and ELMo (over 100 seeds) on non-neutral sentences are also shown.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "Threshold",
+          "type": "nominal",
+          "labels": [
+            "Neutral Sentiment",
+            "Flipped Sentiment",
+            "Fleiss’ Kappa ( [ITALIC] κ)",
+            "no-distill, no-project",
+            "ELMo, no-project"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "0.50",
+            "0.66",
+            "0.75",
+            "0.90"
+          ]
+        }
+      ],
+      "values": [
+        [
+          10,
+          70,
+          95,
+          234
+        ],
+        [
+          15,
+          4,
+          2,
+          0
+        ],
+        [
+          0.38,
+          0.42,
+          0.44,
+          0.58
+        ],
+        [
+          81.32,
+          83.54,
+          84.54,
+          87.55
+        ],
+        [
+          87.56,
+          90,
+          91.31,
+          93.14
+        ]
+      ]
+    },
+    "B": {
+      "kind": "matrix",
+      "field": "Table 3: Number of sentences in the crowdsourced study (447 sentences) which got marked as neutral and which got the opposite of their labels in the SST2 dataset, using various thresholds. Inter-annotator agreement is computed using Fleiss’ Kappa. Average accuracies of the baseline and ELMo (over 100 seeds) on non-neutral sentences are also shown.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "Threshold",
+          "type": "nominal",
+          "labels": [
+            "Neutral Sentiment",
+            "Flipped Sentiment",
+            "Fleiss’ Kappa ( [ITALIC] κ)",
+            "no-distill, no-project",
+            "ELMo, no-project"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "0.50",
+            "0.66",
+            "0.75",
+            "0.90"
+          ]
+        }
+      ],
+      "values": [
+        [
+          87.56,
+          90,
+          91.31,
+          93.14
+        ],
+        [
+          10,
+          70,
+          95,
+          234
+        ],
+        [
+          15,
+          4,
+          2,
+          0
+        ],
+        [
+          0.38,
+          0.42,
+          0.44,
+          0.58
+        ],
+        [
+          81.32,
+          83.54,
+          84.54,
+          87.55
+        ]
+      ]
+    },
+    "description": "We present statistics of our dataset10 in Table 3. [CONTINUE] As expected, inter-annotator agreement is higher for higher thresholds (less ambiguous sentences). According to Landis and Koch (1977), κ ∈ (0.2, 0.4] corresponds to \"fair agreement\", whereas κ ∈ (0.4, 0.6] corresponds to \"moderate agreement\". [CONTINUE] We next compute the accuracy of our model for each threshold by removing the corresponding neutral sentences. Higher thresholds correspond to sets of less ambiguous sentences. Table 3 shows that ELMo's performance gains in Table 2 extends across all thresholds."
+  },
+  {
+    "id": "r-1-3",
+    "A": {
+      "kind": "matrix",
+      "field": "Table 1: Average embedding similarity scores between the output and the target output in terms of Real target output list.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "[BOLD] Length",
+          "type": "nominal",
+          "labels": [
+            "Real Input",
+            "Pre-trained Greedy",
+            "RL Greedy",
+            "RL BeamSearch(50)",
+            "RL BeamSearch(200)"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "1-3",
+            "4-6",
+            "7-10"
+          ]
+        }
+      ],
+      "values": [
+        [
+          0.621,
+          0.694,
+          0.726
+        ],
+        [
+          0.439,
+          0.518,
+          0.566
+        ],
+        [
+          0.446,
+          0.529,
+          0.559
+        ],
+        [
+          0.486,
+          0.56,
+          0.588
+        ],
+        [
+          0.599,
+          0.678,
+          0.709
+        ]
+      ]
+    },
+    "B": {
+      "kind": "matrix",
+      "field": "Table 1: Average embedding similarity scores between the output and the target output in terms of Real target output list.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "[BOLD] Length",
+          "type": "nominal",
+          "labels": [
+            "Real Input",
+            "Pre-trained Greedy",
+            "RL Greedy",
+            "RL BeamSearch(50)",
+            "RL BeamSearch(200)"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "1-3",
+            "4-6",
+            "7-10"
+          ]
+        }
+      ],
+      "values": [
+        [
+          0.439,
+          0.518,
+          0.566
+        ],
+        [
+          0.446,
+          0.529,
+          0.559
+        ],
+        [
+          0.486,
+          0.56,
+          0.588
+        ],
+        [
+          0.599,
+          0.678,
+          0.709
+        ],
+        [
+          0.621,
+          0.694,
+          0.726
+        ]
+      ]
+    },
+    "description": "We calculate these similarity scores for each Real targeted output for the real inputs and the inputs found by the proposed model and report the average value in Table 1. According to the table, we observe that even inputting the real inputs, the similarity scores between the outputs and the target outputs are not high. Besides, with the crafted inputs from the proposed framework, these similarity scores are significantly improved. For example, for RL BeamSearch(200), the similarity is improved by 41.5%, 34.0% and 28.3% for the target outputs with length 1-3, 4-6 and 7-10, respectively."
+  },
+  {
+    "id": "r-1-4",
+    "A": {
+      "kind": "matrix",
+      "field": "Table 3: Comparison of performance over the NOUN tag, as measured by precision (P), recall (R), and F1 scores, between our combined cipher grounder (cipher-avg) and a supervised tagger.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "CL",
+          "type": "nominal",
+          "labels": [
+            "en",
+            "fr",
+            "fa",
+            "sw"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "cipher-avg P",
+            "cipher-avg R",
+            "cipher-avg F1",
+            "Supervised P",
+            "Supervised R",
+            "Supervised F1"
+          ]
+        }
+      ],
+      "values": [
+        [
+          53.46,
+          51.82,
+          52.63,
+          98.88,
+          97.5,
+          98.18
+        ],
+        [
+          47.7,
+          64.4,
+          54.81,
+          94.04,
+          90.44,
+          92.2
+        ],
+        [
+          56.26,
+          78.82,
+          65.65,
+          96.15,
+          93.72,
+          94.92
+        ],
+        [
+          64.94,
+          51.23,
+          57.27,
+          96.48,
+          97.77,
+          97.12
+        ]
+      ]
+    },
+    "B": {
+      "kind": "matrix",
+      "field": "Table 3: Comparison of performance over the NOUN tag, as measured by precision (P), recall (R), and F1 scores, between our combined cipher grounder (cipher-avg) and a supervised tagger.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "CL",
+          "type": "nominal",
+          "labels": [
+            "en",
+            "fr",
+            "fa",
+            "sw"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "cipher-avg P",
+            "cipher-avg R",
+            "cipher-avg F1",
+            "Supervised P",
+            "Supervised R",
+            "Supervised F1"
+          ]
+        }
+      ],
+      "values": [
+        [
+          47.7,
+          64.4,
+          54.81,
+          94.04,
+          90.44,
+          92.2
+        ],
+        [
+          56.26,
+          78.82,
+          65.65,
+          96.15,
+          93.72,
+          94.92
+        ],
+        [
+          64.94,
+          51.23,
+          57.27,
+          96.48,
+          97.77,
+          97.12
+        ],
+        [
+          53.46,
+          51.82,
+          52.63,
+          98.88,
+          97.5,
+          98.18
+        ]
+      ]
+    },
+    "description": "Let us now compare the performance of CIPHER-AVG with that of a vanilla supervised neural model.11 Table 3 shows precision, recall, and F1 scores for the NOUN tag. [CONTINUE] Even though CIPHER-AVG achieved mixed results (mid to low accuracy), the model robustly achieves mid-range performance according to F1-score for all CLs. [CONTINUE] The results are even more optimistic in terms of recall for English and French, and in terms of precision for Farsi and Swahili."
+  }
+]

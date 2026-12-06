@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from time import perf_counter
 
-from scripts.qwen_perception_eval import decoder_context, greedy
+from scripts.qwen_perception_eval import decoder_context, generation_end_ids, greedy, thinking_final_start
 from scripts.qwen_perception_interface import load_adapter, render_object
 from tensor_semantics.qwen import MODEL_9B, REVISIONS, chat_frame, load_qwen, model_source
 
@@ -13,40 +13,47 @@ DEFAULT_ADAPTER = Path(__file__).resolve().parents[1] / 'records/qwen-evidence/p
 MARKER = '__tensor_semantics_input__'
 
 
-def turn_suffix(tokenizer, before, questions, answers):
+def turn_suffix(tokenizer, before, questions, answers, *, thinking=False):
     if len(questions) != len(answers) + 1:
         raise ValueError('the next question must follow the completed dialogue')
     messages = [{'role': 'user', 'content': MARKER + '\n' + questions[0]}]
     for answer, question in zip(answers, questions[1:], strict=True):
         messages.extend(({'role': 'assistant', 'content': answer}, {'role': 'user', 'content': question}))
-    native = tokenizer.apply_chat_template(messages, tokenize=False, enable_thinking=False, add_generation_prompt=True)
+    native = tokenizer.apply_chat_template(messages, tokenize=False, enable_thinking=thinking, add_generation_prompt=True)
     if not native.startswith(before + MARKER):
         raise ValueError('chat template changed the placement of the raw object')
     return native[len(before + MARKER):]
 
 
-def converse(lm, tokenizer, obj, questions, arm, adapter, max_tokens):
+def converse(lm, tokenizer, obj, questions, arm, adapter, max_tokens, *, thinking=False):
     import torch
-    before, _ = chat_frame(tokenizer)
+    before, _ = chat_frame(tokenizer, thinking=thinking)
     embedding = lm.get_input_embeddings()
     prefix = render_object(obj, tokenizer, arm, adapter=adapter, embedding=embedding, before=before)
+    eos = generation_end_ids(lm, tokenizer)
     past_questions, answers = [], []
     for question in questions:
         past_questions.append(question)
-        tail = turn_suffix(tokenizer, before, past_questions, answers)
+        tail = turn_suffix(tokenizer, before, past_questions, answers, thinking=thinking)
         suffix_ids = tokenizer.encode(tail, add_special_tokens=False)
         torch.cuda.synchronize(embedding.weight.device)
         started = perf_counter()
-        generated = greedy(lm, prefix, suffix_ids, max_new_tokens=max_tokens)
+        generated = greedy(lm, prefix, suffix_ids, eos_token_ids=eos, max_new_tokens=max_tokens)
         torch.cuda.synchronize(embedding.weight.device)
-        answer = tokenizer.decode(generated, skip_special_tokens=True, clean_up_tokenization_spaces=False)
+        visible = generated
+        extra = {}
+        if thinking:
+            start = thinking_final_start(tokenizer, generated)
+            extra['thinking_final_start'] = start
+            visible = [] if start is None else generated[start:]
+        answer = tokenizer.decode(visible, skip_special_tokens=True, clean_up_tokenization_spaces=False)
         answers.append(answer)
-        end_ids = lm.generation_config.eos_token_id
-        end_ids = [end_ids] if isinstance(end_ids, int) else end_ids or []
         yield dict(question=question, answer=answer, input_positions=len(prefix) + len(suffix_ids),
                    object_positions=len(prefix), output_ids=generated,
-                   stop='eos' if generated[-1] in {*end_ids, tokenizer.eos_token_id} else 'length',
-                   seconds=perf_counter() - started)
+                   stop='eos' if generated[-1] in eos else 'length',
+                   seconds=perf_counter() - started, **extra)
+        if thinking and not answer.strip():
+            return
 
 
 def main():
@@ -61,8 +68,9 @@ def main():
     cli.add_argument('--arm', choices=('text', 'soft', 'place', 'coefficients', 'place_blank'), default='soft')
     cli.add_argument('--adapter', type=Path, help='override the selected tensor-perception checkpoint for the soft arm')
     cli.add_argument('--language', type=Path, help='optional grounded decoder LoRA checkpoint')
-    cli.add_argument('--codec', type=Path, help='learned fixed-point digit embedding checkpoint')
+    cli.add_argument('--codec', type=Path, help='digit embedding checkpoint, also selects its notation for a digit mask')
     cli.add_argument('--max-new-tokens', type=int, default=192)
+    cli.add_argument('--thinking', action='store_true', help='use native reasoning and carry the delivered final answers into subsequent turns')
     args = cli.parse_args()
     if args.max_new_tokens <= 0:
         cli.error('--max-new-tokens must be positive')
@@ -78,11 +86,12 @@ def main():
     lm = load_qwen(source, revision, device, MARKET_LAYERS, False, attention_lora=True).requires_grad_(False).eval()
     numeric_path = (args.adapter or DEFAULT_ADAPTER) if args.arm == 'soft' else None
     adapter = load_adapter(numeric_path, device) if numeric_path is not None else None
-    if args.arm == 'place':
+    if args.arm in ('place', 'place_blank') and args.codec:
         from scripts.qwen_perception_places import load_places
         adapter = load_places(args.codec, device)
-    with torch.inference_mode(), decoder_context(lm, args.language, numeric_path):
-        for row in converse(lm, tok, obj, args.question, args.arm, adapter, args.max_new_tokens):
+    language_parent = args.codec if args.arm in ('place', 'place_blank') else numeric_path
+    with torch.inference_mode(), decoder_context(lm, args.language, language_parent):
+        for row in converse(lm, tok, obj, args.question, args.arm, adapter, args.max_new_tokens, thinking=args.thinking):
             print(json.dumps(row, ensure_ascii=False, allow_nan=False), flush=True)
 
 

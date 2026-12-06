@@ -1,0 +1,62 @@
+[
+  {
+    "name": "scigen-author-scores",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_recognition",
+      "run",
+      "--base9",
+      "base",
+      "--objects",
+      "records/qwen-evidence/perception-744/scigen-transfer/data/panel/test.objects.jsonl",
+      "--sentences",
+      "records/qwen-evidence/perception-744/scigen-transfer/data/sentences.jsonl",
+      "--arms",
+      "records/qwen-evidence/perception-744/scigen-transfer/conditions.json",
+      "--sentence-batch",
+      "1",
+      "--out",
+      "output/scigen-transfer/expert"
+    ],
+    "requires": [
+      "output/scigen-transfer/expert/summary.json",
+      "output/scigen-transfer/expert/likelihoods.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "scigen-complete-open",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/scigen-transfer/data/open",
+      "--split",
+      "test",
+      "--arms",
+      "text,blank,place,soft",
+      "--codec",
+      "records/qwen-evidence/perception-744/places/codec.pt",
+      "--adapter",
+      "output/fit/adapter.pt",
+      "--batch-objects",
+      "--batch-size",
+      "12",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "384",
+      "--out",
+      "output/scigen-transfer/open"
+    ],
+    "requires": [
+      "output/scigen-transfer/open/text/summary.json",
+      "output/scigen-transfer/open/blank/summary.json",
+      "output/scigen-transfer/open/place/summary.json",
+      "output/scigen-transfer/open/soft/summary.json"
+    ],
+    "telemetry": true
+  }
+]

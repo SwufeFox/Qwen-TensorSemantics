@@ -1,0 +1,181 @@
+{
+  "base": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "splits": [
+    {
+      "file": "records\\qwen-evidence\\perception-744\\scigen-transfer\\data\\panel\\test.objects.jsonl",
+      "sha256": "97f1b42aca3c6e914f99c39d89b5da3fbb5936c24d5cf2ed25cb29443926487d",
+      "objects": 32,
+      "cells": 674,
+      "observed": 674,
+      "missing": 0,
+      "observed_zero": 2,
+      "empty_cells": 0,
+      "numeric_positions": 1348,
+      "float32_roundoff": 478,
+      "outside_knot_interval": 386,
+      "text_positions": 9004,
+      "soft_positions": 7696,
+      "blank_positions": 7022,
+      "exact_fixed_point_values": 674,
+      "digit_positions": 2416,
+      "correct_argmax_digits": 2404,
+      "correct_argmax_coefficients": 662,
+      "max_abs_float32_roundoff": 0.0015625000014551915
+    }
+  ],
+  "position_scope": "Complete object_layout token positions including chat preamble and header.",
+  "adapter_sha256": "24cbb209b25de5d8a5248d7c714d340e8262c9a8201a8b1c38def6f6f1bf24e8",
+  "literal_knot_interval": [
+    -18.079999923706055,
+    21.34000015258789
+  ],
+  "bf16_probe": {
+    "values": [
+      null,
+      0,
+      -1,
+      1,
+      0.01,
+      0.010001
+    ],
+    "context": [
+      [
+        "probe",
+        2
+      ],
+      [
+        -2,
+        3
+      ]
+    ],
+    "collisions": [],
+    "zero_and_missing_distinct": true,
+    "limitation": "Exact BF16 pair equality at one cell with fixed neighbors. Other inputs may collide. Native null markers are excluded. Decoder use or numerical accuracy is unmeasured."
+  },
+  "center_cell_bf16_resolution": [
+    {
+      "baseline": -4.5,
+      "increment": 0.01,
+      "changed_components": 5903,
+      "total": 8192,
+      "l2_relative_to_original": 0.005224526712661039,
+      "cosine_distance": 6.139278411865234e-06
+    },
+    {
+      "baseline": -4.5,
+      "increment": 0.1,
+      "changed_components": 8030,
+      "total": 8192,
+      "l2_relative_to_original": 0.04924778651720952,
+      "cosine_distance": 0.0005022883415222168
+    },
+    {
+      "baseline": -4.5,
+      "increment": 1.0,
+      "changed_components": 8171,
+      "total": 8192,
+      "l2_relative_to_original": 0.3892480422984065,
+      "cosine_distance": 0.051161110401153564
+    },
+    {
+      "baseline": -1.0,
+      "increment": 0.01,
+      "changed_components": 8084,
+      "total": 8192,
+      "l2_relative_to_original": 0.13340183320527343,
+      "cosine_distance": 0.007071793079376221
+    },
+    {
+      "baseline": -1.0,
+      "increment": 0.1,
+      "changed_components": 8167,
+      "total": 8192,
+      "l2_relative_to_original": 0.4701267285716308,
+      "cosine_distance": 0.11554878950119019
+    },
+    {
+      "baseline": -1.0,
+      "increment": 1.0,
+      "changed_components": 8183,
+      "total": 8192,
+      "l2_relative_to_original": 0.7245207173330518,
+      "cosine_distance": 0.30954694747924805
+    },
+    {
+      "baseline": 0.0,
+      "increment": 0.01,
+      "changed_components": 8168,
+      "total": 8192,
+      "l2_relative_to_original": 0.7175721791999898,
+      "cosine_distance": 0.2052755355834961
+    },
+    {
+      "baseline": 0.0,
+      "increment": 0.1,
+      "changed_components": 8172,
+      "total": 8192,
+      "l2_relative_to_original": 0.831113886713794,
+      "cosine_distance": 0.2172892689704895
+    },
+    {
+      "baseline": 0.0,
+      "increment": 1.0,
+      "changed_components": 8177,
+      "total": 8192,
+      "l2_relative_to_original": 0.8833190342707997,
+      "cosine_distance": 0.24039554595947266
+    },
+    {
+      "baseline": 1.0,
+      "increment": 0.01,
+      "changed_components": 8047,
+      "total": 8192,
+      "l2_relative_to_original": 0.1033138373263,
+      "cosine_distance": 0.004726707935333252
+    },
+    {
+      "baseline": 1.0,
+      "increment": 0.1,
+      "changed_components": 8188,
+      "total": 8192,
+      "l2_relative_to_original": 1.4689699078478935,
+      "cosine_distance": 0.10316753387451172
+    },
+    {
+      "baseline": 1.0,
+      "increment": 1.0,
+      "changed_components": 8165,
+      "total": 8192,
+      "l2_relative_to_original": 0.5685549376463896,
+      "cosine_distance": 0.11741596460342407
+    },
+    {
+      "baseline": 4.5,
+      "increment": 0.01,
+      "changed_components": 4852,
+      "total": 8192,
+      "l2_relative_to_original": 0.004007773949991606,
+      "cosine_distance": 4.0531158447265625e-06
+    },
+    {
+      "baseline": 4.5,
+      "increment": 0.1,
+      "changed_components": 7816,
+      "total": 8192,
+      "l2_relative_to_original": 0.0300728989944844,
+      "cosine_distance": 0.00025904178619384766
+    },
+    {
+      "baseline": 4.5,
+      "increment": 1.0,
+      "changed_components": 8039,
+      "total": 8192,
+      "l2_relative_to_original": 0.06369056504555998,
+      "cosine_distance": 0.0008919835090637207
+    }
+  ],
+  "center_cell_bf16_resolution_scope": "Baseline and increment are adapter-input coordinates supplied directly to the center cell. Source fields are not reframed.",
+  "codec_sha256": "6a51c96e9ffe6920869cc6b9d1c20429341ad60e4886f320ff0ccd7c793f3766",
+  "coefficient_scope": "Exact decimal reconstruction and digit-mixture argmax; Qwen receives the soft mixture."
+}

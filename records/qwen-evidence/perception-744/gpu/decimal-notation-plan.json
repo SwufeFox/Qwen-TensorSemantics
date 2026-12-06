@@ -1,0 +1,125 @@
+{
+  "completed": {
+    "decimal-notation-scientific": {
+      "seconds": 33.07508039474487,
+      "argv": [
+        "-m",
+        "scripts.qwen_perception_recognition",
+        "run",
+        "--base9",
+        "base",
+        "--objects",
+        "records/qwen-evidence/perception-744/compact-published/scientific/panel/test.objects.jsonl",
+        "--sentences",
+        "records/qwen-evidence/perception-744/compact-published/scientific/sentences.jsonl",
+        "--arms",
+        "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/conditions.json",
+        "--sentence-batch",
+        "1",
+        "--out",
+        "output/object-alignment/native-thinking/decimal-notation/scientific"
+      ]
+    },
+    "decimal-notation-think-soft-raw": {
+      "seconds": 1356.343371629715,
+      "argv": [
+        "-m",
+        "scripts.qwen_perception_eval",
+        "--base9",
+        "base",
+        "--data",
+        "records/qwen-evidence/perception-744/object-alignment/native-thinking/panel",
+        "--split",
+        "test",
+        "--answer-style",
+        "evidence",
+        "--open-tokens",
+        "4096",
+        "--batch-objects",
+        "--batch-size",
+        "2",
+        "--arm",
+        "place",
+        "--out",
+        "output/object-alignment/native-thinking/decimal-notation/thinking/soft_raw",
+        "--codec",
+        "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+        "--open-thinking"
+      ]
+    },
+    "decimal-notation-finish-soft-raw": {
+      "seconds": 104.0971667766571,
+      "argv": [
+        "-m",
+        "scripts.qwen_perception_thinking_finish",
+        "--base9",
+        "base",
+        "--data",
+        "records/qwen-evidence/perception-744/object-alignment/native-thinking/panel",
+        "--first",
+        "output/object-alignment/native-thinking/decimal-notation/thinking/soft_raw",
+        "--out",
+        "output/object-alignment/native-thinking/decimal-notation/final/soft_raw",
+        "--final-tokens",
+        "384",
+        "--numeric",
+        "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt"
+      ]
+    },
+    "decimal-notation-think-exact-shared": {
+      "seconds": 905.2552011013031,
+      "argv": [
+        "-m",
+        "scripts.qwen_perception_eval",
+        "--base9",
+        "base",
+        "--data",
+        "records/qwen-evidence/perception-744/object-alignment/native-thinking/panel",
+        "--split",
+        "test",
+        "--answer-style",
+        "evidence",
+        "--open-tokens",
+        "4096",
+        "--batch-objects",
+        "--batch-size",
+        "2",
+        "--arm",
+        "coefficients",
+        "--out",
+        "output/object-alignment/native-thinking/decimal-notation/thinking/exact_shared",
+        "--open-thinking"
+      ]
+    },
+    "decimal-notation-finish-exact-shared": {
+      "seconds": 97.06802034378052,
+      "argv": [
+        "-m",
+        "scripts.qwen_perception_thinking_finish",
+        "--base9",
+        "base",
+        "--data",
+        "records/qwen-evidence/perception-744/object-alignment/native-thinking/panel",
+        "--first",
+        "output/object-alignment/native-thinking/decimal-notation/thinking/exact_shared",
+        "--out",
+        "output/object-alignment/native-thinking/decimal-notation/final/exact_shared",
+        "--final-tokens",
+        "384"
+      ]
+    }
+  },
+  "started": 1796547646.2772563,
+  "selection_sha256": "2e9bf6a6d4a0184a0eb75ab8a0dccfd73aea36898a5cce3da8efdaabac315f9b",
+  "verified_weights": {
+    "records/qwen-evidence/cell-binding/seed741/literal/adapter.pt": "ad06563cfaacaa230e75d5919a51196642db9528cd853820b6118cf3332adc03",
+    "output/fit/adapter.pt": "24cbb209b25de5d8a5248d7c714d340e8262c9a8201a8b1c38def6f6f1bf24e8",
+    "output/grounded/language.pt": "c088b22fc4e0da3c08270f4ce443cbf6926bae0e19434d82047d37e1497031e4",
+    "records/qwen-evidence/perception-744/places/codec.pt": "6a51c96e9ffe6920869cc6b9d1c20429341ad60e4886f320ff0ccd7c793f3766"
+  },
+  "selection_verified_epoch": 1796547646.3169882,
+  "status": "complete",
+  "phase": "finished",
+  "phase_started": 1796550045.0896,
+  "ended": 1796550142.158063
+}

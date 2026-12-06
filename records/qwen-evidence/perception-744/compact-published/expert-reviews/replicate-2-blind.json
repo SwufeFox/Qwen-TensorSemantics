@@ -1,0 +1,354 @@
+[
+  {
+    "id": "r-2-1",
+    "A": {
+      "kind": "matrix",
+      "field": "TABLE I: Number of Venues and Venue Movements for each city",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "[BOLD] City",
+          "type": "nominal",
+          "labels": [
+            "Chicago",
+            "New York"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "[BOLD] Venues",
+            "[BOLD] Unique Movements"
+          ]
+        }
+      ],
+      "values": [
+        [
+          32971,
+          5296809
+        ],
+        [
+          13904,
+          5396723
+        ]
+      ]
+    },
+    "B": {
+      "kind": "matrix",
+      "field": "TABLE I: Number of Venues and Venue Movements for each city",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "[BOLD] City",
+          "type": "nominal",
+          "labels": [
+            "Chicago",
+            "New York"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "[BOLD] Venues",
+            "[BOLD] Unique Movements"
+          ]
+        }
+      ],
+      "values": [
+        [
+          13904,
+          5396723
+        ],
+        [
+          32971,
+          5296809
+        ]
+      ]
+    },
+    "description": "The check-in information describes an aggregated count of all movements from one venue to another, separated by month and five time intervals: Morning, Midday, Afternoon, Night and Overnight. In the collected data, we focus on the two cities mentioned above for the year of 2018. The aggregated number of venues and number of total venue movements are summarised in Table I."
+  },
+  {
+    "id": "r-2-2",
+    "A": {
+      "kind": "matrix",
+      "field": "Table 3: Comparison of the word form similarities, in % of 1−vmeasure of the clustering. Average and median over the 28 datasets.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "Distance",
+          "type": "nominal",
+          "labels": [
+            "[ITALIC] JW",
+            "[ITALIC] cos",
+            "[ITALIC] JW⋅ [ITALIC] cos"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "Average",
+            "Median"
+          ]
+        }
+      ],
+      "values": [
+        [
+          8.17,
+          7.92
+        ],
+        [
+          4.39,
+          3.87
+        ],
+        [
+          3.77,
+          3.4
+        ]
+      ]
+    },
+    "B": {
+      "kind": "matrix",
+      "field": "Table 3: Comparison of the word form similarities, in % of 1−vmeasure of the clustering. Average and median over the 28 datasets.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "Distance",
+          "type": "nominal",
+          "labels": [
+            "[ITALIC] JW",
+            "[ITALIC] cos",
+            "[ITALIC] JW⋅ [ITALIC] cos"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "Average",
+            "Median"
+          ]
+        }
+      ],
+      "values": [
+        [
+          3.77,
+          3.4
+        ],
+        [
+          8.17,
+          7.92
+        ],
+        [
+          4.39,
+          3.87
+        ]
+      ]
+    },
+    "description": "In Table 3, we compare the combined distance measure with each of the two components used alone. The results show that combining the edit distance with the embedding similarity is stronger than using any of the measures alone. [CONTINUE] The embedding similarity alone performs much better than the edit distance alone."
+  },
+  {
+    "id": "r-2-3",
+    "A": {
+      "kind": "matrix",
+      "field": "TABLE V: The accuracy of Different Fusion Approaches",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "[BOLD] Dataset",
+          "type": "nominal",
+          "labels": [
+            "CCAT10",
+            "CCAT50",
+            "BLOG10",
+            "BLOG50"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "[BOLD] Combined",
+            "[BOLD] Parallel"
+          ]
+        }
+      ],
+      "values": [
+        [
+          88.36,
+          90.58
+        ],
+        [
+          81.21,
+          82.35
+        ],
+        [
+          67.38,
+          72.83
+        ],
+        [
+          58.81,
+          61.19
+        ]
+      ]
+    },
+    "B": {
+      "kind": "matrix",
+      "field": "TABLE V: The accuracy of Different Fusion Approaches",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "[BOLD] Dataset",
+          "type": "nominal",
+          "labels": [
+            "CCAT10",
+            "CCAT50",
+            "BLOG10",
+            "BLOG50"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "[BOLD] Combined",
+            "[BOLD] Parallel"
+          ]
+        }
+      ],
+      "values": [
+        [
+          58.81,
+          61.19
+        ],
+        [
+          88.36,
+          90.58
+        ],
+        [
+          81.21,
+          82.35
+        ],
+        [
+          67.38,
+          72.83
+        ]
+      ]
+    },
+    "description": "Table V reports the accuracy of the combined and the parallel fusion approaches. According to these results, training two parallel networks for lexical and syntax encoding achieves higher accuracy when compared to training the same network with combined embeddings."
+  },
+  {
+    "id": "r-2-4",
+    "A": {
+      "kind": "matrix",
+      "field": "Table 3: Error analysis on 50 FP and 50 FN (random from test) for different settings. Clause boundaries are: newlines and sub-clause or sentence boundaries. Error categories are not mutually exclusive.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "Error Type",
+          "type": "nominal",
+          "labels": [
+            "Cross-Clause Relations (CCR)",
+            "Infrequent Arguments (<10)",
+            "Frequent Arguments (>250)",
+            "Mistake in Ground-Truth",
+            "Other"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "RC + SG",
+            "RC (SG fixed)",
+            "RC (SG init.)"
+          ]
+        }
+      ],
+      "values": [
+        [
+          21,
+          15,
+          28
+        ],
+        [
+          42,
+          39,
+          36
+        ],
+        [
+          11,
+          15,
+          26
+        ],
+        [
+          37,
+          50,
+          40
+        ],
+        [
+          10,
+          8,
+          5
+        ]
+      ]
+    },
+    "B": {
+      "kind": "matrix",
+      "field": "Table 3: Error analysis on 50 FP and 50 FN (random from test) for different settings. Clause boundaries are: newlines and sub-clause or sentence boundaries. Error categories are not mutually exclusive.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "Error Type",
+          "type": "nominal",
+          "labels": [
+            "Cross-Clause Relations (CCR)",
+            "Infrequent Arguments (<10)",
+            "Frequent Arguments (>250)",
+            "Mistake in Ground-Truth",
+            "Other"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "RC + SG",
+            "RC (SG fixed)",
+            "RC (SG init.)"
+          ]
+        }
+      ],
+      "values": [
+        [
+          42,
+          39,
+          36
+        ],
+        [
+          11,
+          15,
+          26
+        ],
+        [
+          37,
+          50,
+          40
+        ],
+        [
+          10,
+          8,
+          5
+        ],
+        [
+          21,
+          15,
+          28
+        ]
+      ]
+    },
+    "description": "From Table 3 we can see that all models have difficulties with distant relations that cross sentence or clause boundaries (CCR). [CONTINUE] Furthermore, arguments that are frequent in the supervised data (> 250) are a dominant error category. [CONTINUE] Furthermore it can be noticed that RC+SG has less errors for infrequent arguments (< 10) in the supervised data."
+  }
+]

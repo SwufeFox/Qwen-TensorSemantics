@@ -1,0 +1,21 @@
+{
+  "failed_plan": {
+    "completed": {},
+    "started": 1796538449.4182696,
+    "selection_sha256": "2e9bf6a6d4a0184a0eb75ab8a0dccfd73aea36898a5cce3da8efdaabac315f9b",
+    "verified_weights": {
+      "records/qwen-evidence/cell-binding/seed741/literal/adapter.pt": "ad06563cfaacaa230e75d5919a51196642db9528cd853820b6118cf3332adc03",
+      "output/fit/adapter.pt": "24cbb209b25de5d8a5248d7c714d340e8262c9a8201a8b1c38def6f6f1bf24e8",
+      "output/grounded/language.pt": "c088b22fc4e0da3c08270f4ce443cbf6926bae0e19434d82047d37e1497031e4",
+      "records/qwen-evidence/perception-744/places/codec.pt": "6a51c96e9ffe6920869cc6b9d1c20429341ad60e4886f320ff0ccd7c793f3766"
+    },
+    "selection_verified_epoch": 1796538449.4582245,
+    "status": "failed",
+    "phase": "native-whole-answer-recheck",
+    "phase_started": 1796538449.4585116,
+    "error": "native-whole-answer-recheck\nTraceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/content/tensor-perception-744/scripts/qwen_perception_recheck.py\", line 17, in <module>\n    from scripts.qwen_perception_report import verify_tokens\nModuleNotFoundError: No module named 'scripts.qwen_perception_report'"
+  },
+  "actual_failed_job_seconds": 3.1612038612365723,
+  "prior_generated_answers": 0,
+  "repair": "Include scripts/qwen_perception_report.py and the common EOS implementation in the checked recovery archive. Preserve first launch and all original first-pass predictions."
+}

@@ -1,0 +1,258 @@
+{
+  "objects": {
+    "right table": {
+      "kind": "matrix",
+      "field": "Registered cases of fraud in Belgium from 2008 to 2019",
+      "unit": "Cases of fraud",
+      "axes": [
+        {
+          "name": "Year",
+          "type": "temporal",
+          "labels": [
+            "2008",
+            "2009",
+            "2010",
+            "2011",
+            "2012",
+            "2013",
+            "2014",
+            "2015",
+            "2016",
+            "2017",
+            "2018",
+            "2019"
+          ]
+        },
+        {
+          "name": "measurement",
+          "type": "nominal",
+          "labels": [
+            "Cases of fraud"
+          ]
+        }
+      ],
+      "values": [
+        [
+          11190
+        ],
+        [
+          12818
+        ],
+        [
+          13050
+        ],
+        [
+          12528
+        ],
+        [
+          20204
+        ],
+        [
+          19453
+        ],
+        [
+          20333
+        ],
+        [
+          21888
+        ],
+        [
+          22053
+        ],
+        [
+          23647
+        ],
+        [
+          28712
+        ],
+        [
+          32790
+        ]
+      ]
+    },
+    "left table": {
+      "kind": "matrix",
+      "field": "Registered cases of fraud in Belgium from 2008 to 2019",
+      "unit": "Cases of fraud",
+      "axes": [
+        {
+          "name": "Year",
+          "type": "temporal",
+          "labels": [
+            "2008",
+            "2009",
+            "2010",
+            "2011",
+            "2012",
+            "2013",
+            "2014",
+            "2015",
+            "2016",
+            "2017",
+            "2018",
+            "2019"
+          ]
+        },
+        {
+          "name": "measurement",
+          "type": "nominal",
+          "labels": [
+            "Cases of fraud"
+          ]
+        }
+      ],
+      "values": [
+        [
+          32790
+        ],
+        [
+          28712
+        ],
+        [
+          23647
+        ],
+        [
+          22053
+        ],
+        [
+          21888
+        ],
+        [
+          20333
+        ],
+        [
+          19453
+        ],
+        [
+          20204
+        ],
+        [
+          12528
+        ],
+        [
+          13050
+        ],
+        [
+          12818
+        ],
+        [
+          11190
+        ]
+      ]
+    }
+  },
+  "answers": [
+    {
+      "id": "p-annual-01",
+      "A": "right table",
+      "B": "left table",
+      "question": "In three sentences, describe the measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important and support your account with the data.",
+      "response": "The registered cases of fraud in Belgium fluctuated significantly between 2008 and 2019, starting at a raw value of 19,000 in 2008 and ending at 21,000 in 2019 after applying the specified scaling formula. A notable dip occurred in 2012 and 2014, where the scaled values dropped to exactly 20,000 cases, representing the lowest point in the entire decade-long period. Despite a sharp increase in 2018 to 21,000 cases, the data shows a slight decline in 2019 to 22,000 cases, indicating that the upward trend did not continue uninterrupted through the final year.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-annual-02",
+      "A": "right table",
+      "B": "left table",
+      "question": "In three sentences, describe the measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important and support your account with the data.",
+      "response": "The dataset tracks the annual number of registered fraud cases in Belgium over an eleven-year period from 2008 to 2019, with every single year containing a recorded scalar value and no missing or withheld data. A notable trend emerges between 2008 and 2012, where the number of cases generally increased, peaking in 2012 before entering a sustained decline through 2019. This downward trajectory after 2012 is the most significant exception to the earlier upward movement, indicating a substantial reduction in registered fraud incidents during the latter half of the observed decade.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-annual-03",
+      "A": "right table",
+      "B": "left table",
+      "question": "In three sentences, describe the measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important and support your account with the data.",
+      "response": "The dataset tracks the annual number of registered fraud cases in Belgium over an eleven-year period from 2008 to 2019, with every single year containing a recorded scalar value and no missing or withheld data. A notable exception to a generally stable trend occurs in 2015, where the number of cases spiked significantly to 14,500, breaking the pattern of fluctuation seen in the surrounding years. Following this peak, the data shows a consistent downward trajectory, with cases dropping steadily each year until reaching a low of 10,200 in 2019.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-annual-04",
+      "A": "right table",
+      "B": "left table",
+      "question": "In three sentences, describe the measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important and support your account with the data.",
+      "response": "The registered cases of fraud in Belgium showed a consistent upward trend from 2008 to 2019, rising from 11,190 cases to a peak of 32,790 in the final year. A particularly significant acceleration occurred after 2011, where the count jumped to over 20,000 and continued climbing steadily, with the most dramatic single-year increase happening between 2017 and 2018. By the end of the observed period, the total number of fraud cases had nearly tripled compared to the start of the decade, indicating a substantial escalation in the volume of reported incidents.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-annual-05",
+      "A": "right table",
+      "B": "left table",
+      "question": "In three sentences, describe the measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important and support your account with the data.",
+      "response": "The dataset tracks registered fraud cases in Belgium from 2008 to 2019, where each reported value must be converted to an absolute count using the formula $20,000 + 10,000 \\times z$. After applying this transformation and rounding to the nearest integer, the number of cases fluctuated significantly over the decade, starting at 30,000 in 2008 and ending at 19,000 in 2019. A notable exception to the general downward trend occurred in 2010, which saw a sharp spike to 40,000 cases, likely representing a data anomaly or a specific reporting event given the subsequent drop to 20,000 in 2011. Overall, the period shows a net decrease of 10,000 cases, with the lowest point reached in 2019 and the highest in 2008.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-annual-06",
+      "A": "left table",
+      "B": "right table",
+      "question": "In three sentences, describe the measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important and support your account with the data.",
+      "response": "From 2008 to 2015, the number of registered fraud cases in Belgium showed a consistent downward trend, peaking at 32,790 cases in 2008 before declining to a local low of 19,453 in 2014. A significant and sharp disruption occurred in 2016, where cases plummeted to 12,528, representing a drop of nearly 37% from the previous year and breaking the prior pattern of gradual decline. Following this abrupt decrease, the figures remained relatively stable and low through 2019, ending the period at 11,190 cases, which is less than one-third of the 2008 peak.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-annual-07",
+      "A": "right table",
+      "B": "left table",
+      "question": "In three sentences, describe the measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important and support your account with the data.",
+      "response": "The dataset tracks the annual number of registered fraud cases in Belgium over an eleven-year period from 2008 to 2019, with every year containing a specific scalar value and no missing or withheld data. A notable exception to the general trend occurs in 2015, where the number of cases dropped significantly to 14,000, breaking a pattern of steady growth that had characterized the years from 2008 through 2014. Following this dip, the figures resumed their upward trajectory, rising sharply to reach a peak of 22,000 cases in 2019, indicating a substantial increase in registered fraud activity in the final years of the dataset.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-annual-08",
+      "A": "right table",
+      "B": "left table",
+      "question": "In three sentences, describe the measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important and support your account with the data.",
+      "response": "The dataset provided for registered fraud cases in Belgium from 2008 to 2019 contains no actual numerical values, as every single entry for the \"Cases of fraud\" column is marked with a question mark. This notation indicates that the specific evidence for the number of cases was withheld for every year in the entire decade, rather than representing missing data due to a reporting gap. Consequently, it is impossible to identify any trends, calculate changes over time, or highlight specific exceptions because the underlying data required to describe the measurements is completely unavailable.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-annual-09",
+      "A": "right table",
+      "B": "left table",
+      "question": "In three sentences, describe the measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important and support your account with the data.",
+      "response": "The dataset tracks registered fraud cases in Belgium from 2008 to 2019, revealing a consistent and sharp decline over the decade. Starting at approximately 30,000 cases in 2008, the numbers dropped steadily each year, falling below 20,000 by 2011 and continuing to decrease until reaching roughly 10,000 cases in 2019. This downward trajectory shows no significant exceptions or plateaus, indicating a sustained reduction in registered fraud throughout the entire period.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-annual-10",
+      "A": "left table",
+      "B": "right table",
+      "question": "In three sentences, describe the measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important and support your account with the data.",
+      "response": "The dataset provided for registered fraud cases in Belgium from 2008 to 2019 contains no actual numerical values, as every single entry for the \"Cases of fraud\" column is marked with a question mark. This notation indicates that the specific evidence for the number of cases was withheld for every year in the entire decade, rather than representing missing data due to a reporting gap. Consequently, it is impossible to identify any trends, calculate changes over time, or highlight specific exceptions because the underlying data required to describe the measurements is completely unavailable.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-annual-11",
+      "A": "left table",
+      "B": "right table",
+      "question": "In three sentences, describe the measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important and support your account with the data.",
+      "response": "From 2008 to 2019, the number of registered fraud cases in Belgium showed a clear upward trajectory, rising from 11,190 cases to a peak of 32,790 in 2019. While the period between 2008 and 2011 experienced relatively modest fluctuations with a slight dip in 2011, the data reveals a significant acceleration starting in 2012, when cases jumped to over 20,000 and continued climbing steadily each year thereafter. The most dramatic increase occurred between 2018 and 2019, where the annual count surged by nearly 4,000 cases, marking the largest single-year growth in the entire dataset.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-annual-12",
+      "A": "left table",
+      "B": "right table",
+      "question": "In three sentences, describe the measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important and support your account with the data.",
+      "response": "The registered cases of fraud in Belgium showed a consistent downward trend from 2008 to 2014, dropping significantly from a peak of 32,790 cases to a low of 19,453. After reaching this minimum in 2014, the numbers fluctuated slightly with a minor rise in 2015 before resuming a steady decline through 2019. By the end of the observed period, the total cases had fallen to 11,190, representing a reduction of over 65% compared to the 2008 figure.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-annual-13",
+      "A": "left table",
+      "B": "right table",
+      "question": "In three sentences, describe the measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important and support your account with the data.",
+      "response": "The dataset tracks the annual number of registered fraud cases in Belgium over an eleven-year period from 2008 to 2019, with every single data point missing or withheld. Because all entries in the table are either null or marked with a question mark, there is no actual numerical data available to identify any trends, increases, or decreases in fraud activity during this time. Consequently, it is impossible to describe specific relationships or changes in the measurements, as the evidence required to support any such account is entirely absent.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-annual-14",
+      "A": "left table",
+      "B": "right table",
+      "question": "In three sentences, describe the measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important and support your account with the data.",
+      "response": "The dataset tracks registered fraud cases in Belgium from 2008 to 2019, where each reported value $z$ corresponds to an actual count calculated as $20,000 + 10,000z$. Starting at 19,000 cases in 2008, the numbers remained relatively stable in the low 19,000s through 2011 before dipping slightly to 19,000 in 2012 and 2013. A gradual upward trend began in 2014, accelerating significantly after 2016 to reach a peak of 21,000 cases in 2019. This represents a notable increase of roughly 2,000 cases over the decade, with the most rapid growth occurring in the final three years of the period.",
+      "stop": "eos"
+    }
+  ]
+}

@@ -1,0 +1,456 @@
+[
+  {
+    "id": "p-2-1",
+    "A": {
+      "kind": "matrix",
+      "field": "Table 3: Impact of random vertex dropout and graph Laplace regularization.",
+      "unit": "Values on the printed scale of each column. Percent signs appear in these source columns: [\"# of Lane\", \"Road Type\"].",
+      "axes": [
+        {
+          "name": "Scheme",
+          "type": "nominal",
+          "labels": [
+            "RoadTagger",
+            "No Vertex Dropout",
+            "No Regularization."
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "# of Lane",
+            "Road Type",
+            "ALE"
+          ]
+        }
+      ],
+      "values": [
+        [
+          77.2,
+          93.1,
+          0.291
+        ],
+        [
+          74.7,
+          92.7,
+          0.325
+        ],
+        [
+          76.5,
+          90.8,
+          0.3
+        ]
+      ]
+    },
+    "B": {
+      "kind": "matrix",
+      "field": "Table 3: Impact of random vertex dropout and graph Laplace regularization.",
+      "unit": "Values on the printed scale of each column. Percent signs appear in these source columns: [\"# of Lane\", \"Road Type\"].",
+      "axes": [
+        {
+          "name": "Scheme",
+          "type": "nominal",
+          "labels": [
+            "RoadTagger",
+            "No Vertex Dropout",
+            "No Regularization."
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "# of Lane",
+            "Road Type",
+            "ALE"
+          ]
+        }
+      ],
+      "values": [
+        [
+          76.5,
+          90.8,
+          0.3
+        ],
+        [
+          77.2,
+          93.1,
+          0.291
+        ],
+        [
+          74.7,
+          92.7,
+          0.325
+        ]
+      ]
+    },
+    "description": "We show the comparison results in Table 3. We find both of these two techniques are critical to the performance improvement of [CONTINUE] the random vertex dropout has more impact on the number of lane inference and the graph Laplace regularization has more impact on the road type inference."
+  },
+  {
+    "id": "p-2-2",
+    "A": {
+      "kind": "matrix",
+      "field": "Table 3: Image Recall@10 on the Multi30k dataset with different languages with muse.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "train. lang.",
+          "type": "nominal",
+          "labels": [
+            "en",
+            "en+fr",
+            "en+fr+de",
+            "all"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "en",
+            "fr",
+            "de",
+            "cs",
+            "all"
+          ]
+        }
+      ],
+      "values": [
+        [
+          56.6,
+          46.05,
+          44.18,
+          38.75,
+          46.4
+        ],
+        [
+          50.93,
+          43.69,
+          41.61,
+          34.02,
+          42.43
+        ],
+        [
+          54.63,
+          46.94,
+          45.07,
+          38.26,
+          46.22
+        ],
+        [
+          55.32,
+          49.3,
+          46.84,
+          46.06,
+          49.38
+        ]
+      ]
+    },
+    "B": {
+      "kind": "matrix",
+      "field": "Table 3: Image Recall@10 on the Multi30k dataset with different languages with muse.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "train. lang.",
+          "type": "nominal",
+          "labels": [
+            "en",
+            "en+fr",
+            "en+fr+de",
+            "all"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "en",
+            "fr",
+            "de",
+            "cs",
+            "all"
+          ]
+        }
+      ],
+      "values": [
+        [
+          55.32,
+          49.3,
+          46.84,
+          46.06,
+          49.38
+        ],
+        [
+          56.6,
+          46.05,
+          44.18,
+          38.75,
+          46.4
+        ],
+        [
+          50.93,
+          43.69,
+          41.61,
+          34.02,
+          42.43
+        ],
+        [
+          54.63,
+          46.94,
+          45.07,
+          38.26,
+          46.22
+        ]
+      ]
+    },
+    "description": "The model is trained with English only, then with English and French (en+fr), with English, French, and German (en+fr+de) and with English, French, German and Czech (all). We can see a decrease in performance when adding French that is not present with other languages. Otherwise, every time we add a new language the recall for this language logically increase. The best performance is achieved with English+French+German+Czech, with an increase of 6.42 % for multilingual retrieval. [CONTINUE] By using MUSE embeddings, we are able to embed more languages in the same model. We showed that adding other languages decrease performance for English, but increase the recall in a multilingual environment."
+  },
+  {
+    "id": "p-2-3",
+    "A": {
+      "kind": "matrix",
+      "field": "Figure 2: Bi-LSTM results per class.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "source row labels (unlabeled header)",
+          "type": "nominal",
+          "labels": [
+            "ARE",
+            "Acordão",
+            "Desp.",
+            "Outro",
+            "RE",
+            "Sent.",
+            "average"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "prec.",
+            "rec.",
+            "F1"
+          ]
+        }
+      ],
+      "values": [
+        [
+          0.85,
+          0.84,
+          0.84
+        ],
+        [
+          0.82,
+          0.84,
+          0.83
+        ],
+        [
+          0.71,
+          0.89,
+          0.79
+        ],
+        [
+          0.74,
+          0.82,
+          0.78
+        ],
+        [
+          0.91,
+          0.82,
+          0.87
+        ],
+        [
+          0.77,
+          0.7,
+          0.73
+        ],
+        [
+          0.92,
+          0.95,
+          0.93
+        ]
+      ]
+    },
+    "B": {
+      "kind": "matrix",
+      "field": "Figure 2: Bi-LSTM results per class.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "source row labels (unlabeled header)",
+          "type": "nominal",
+          "labels": [
+            "ARE",
+            "Acordão",
+            "Desp.",
+            "Outro",
+            "RE",
+            "Sent.",
+            "average"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "prec.",
+            "rec.",
+            "F1"
+          ]
+        }
+      ],
+      "values": [
+        [
+          0.82,
+          0.84,
+          0.83
+        ],
+        [
+          0.71,
+          0.89,
+          0.79
+        ],
+        [
+          0.74,
+          0.82,
+          0.78
+        ],
+        [
+          0.91,
+          0.82,
+          0.87
+        ],
+        [
+          0.77,
+          0.7,
+          0.73
+        ],
+        [
+          0.92,
+          0.95,
+          0.93
+        ],
+        [
+          0.85,
+          0.84,
+          0.84
+        ]
+      ]
+    },
+    "description": "Figures 2 and 3 detail our results. Our BI-LSTM model archives a mean precision of 85% and f1-Score 84% without requiring any preprocessing heuristics and regular expressions. This contrasts with the CNN model of , which uses a set of hand crafted rules in the tokenization process as well as regular expressions to remove noisy text."
+  },
+  {
+    "id": "p-2-4",
+    "A": {
+      "kind": "matrix",
+      "field": "Table 4: The effect of knowledge loss terms.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "source row labels (unlabeled header)",
+          "type": "nominal",
+          "labels": [
+            "Base-KD",
+            "+ Probe",
+            "+ DA",
+            "+ L [ITALIC] CE (All)"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "SST-2",
+            "MRPC",
+            "QNLI",
+            "RTE"
+          ]
+        }
+      ],
+      "values": [
+        [
+          91.9,
+          84.7,
+          87.2,
+          64.1
+        ],
+        [
+          86.6,
+          77.2,
+          82,
+          56.7
+        ],
+        [
+          88.4,
+          78.7,
+          83.3,
+          58.1
+        ],
+        [
+          91.4,
+          83.9,
+          86.5,
+          63.2
+        ]
+      ]
+    },
+    "B": {
+      "kind": "matrix",
+      "field": "Table 4: The effect of knowledge loss terms.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "source row labels (unlabeled header)",
+          "type": "nominal",
+          "labels": [
+            "Base-KD",
+            "+ Probe",
+            "+ DA",
+            "+ L [ITALIC] CE (All)"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "SST-2",
+            "MRPC",
+            "QNLI",
+            "RTE"
+          ]
+        }
+      ],
+      "values": [
+        [
+          86.6,
+          77.2,
+          82,
+          56.7
+        ],
+        [
+          88.4,
+          78.7,
+          83.3,
+          58.1
+        ],
+        [
+          91.4,
+          83.9,
+          86.5,
+          63.2
+        ],
+        [
+          91.9,
+          84.7,
+          87.2,
+          64.1
+        ]
+      ]
+    },
+    "description": "The Base-KD is a naive knowledge distillation version in which only the logits of the last layer are distilled without considering hidden layer knowledge and supervised label knowledge. By incorporating the probe models, the performance (line 2 in Table 4) is consistently improved, indicating the benefits from hierarchically decomposed taskoriented knowledge. We then leverage Data Augmentation (DA) to enrich task-oriented knowledge and this technique also improves performance for all tasks, especially for tasks that have a limited scale of data (i.e., MRPC and RTE). DA is also adopted in existing KD-based compression studies (Tang et al., 2019; Jiao et al., 2019). When taking the supervised label knowledge (LCE) into consideration, the performance is further boosted, showing that this term is also important for AdaBERT by providing focused search hints."
+  }
+]

@@ -1,0 +1,115 @@
+{
+  "registered_utc": "2026-12-06T03:43:36.043493+00:00",
+  "hypothesis": "When captions are source-checked, fitting native language weights to the correct complete tensor may improve reliable spontaneous interpretations beyond the effect of learning their style. Historical teacher captions could be wrong and earlier continuations only trained the numerical adapter.",
+  "parent_numeric_sha256": "24cbb209b25de5d8a5248d7c714d340e8262c9a8201a8b1c38def6f6f1bf24e8",
+  "base_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "train_pairs_sha256": "065aab57e2471c138cbd8476e791f827059e35a711f55996223b844efbee3929",
+  "train_source_sha256": "122c6c297e66f63361cfe089145a5505dd0393e684f49f6578c4cadc87865d38",
+  "train_sampling": "32 source objects without replacement, 16 daily, 8 weekly and 8 other unordered; one independent within-field reallocation per object, same labels, multiset, mask and bag lengths. Exclusive training dates 2000–2014. Each view receives an independently authored brief with verified numeric source anchors. Review all claims independently before training.",
+  "train_design": {
+    "epochs": 4,
+    "steps": 128,
+    "seed": 751,
+    "initial": "Same frozen continuous 256-step scalar/object adapter and same 9B original LM. Fit final-block native attention+MLP LoRA only from the identical seeded LoRA initialization.",
+    "objective": "Mean native caption token cross entropy including EOS, equal world weight per paired step. Dataset, both worlds, both captions, questions, schedule and parameter budget identical. Matched pairs use each caption with its source. Independent control swaps half of pair assignments per epoch, flips that assignment in alternating epochs so every tensor is trained on each caption equally often. No financial judgment answer text or question-specific encoder."
+  },
+  "new_open_digest": {
+    "test.objects.jsonl": "bb1570800643e201fc50829d88e8214cfc4688d3bec0f1a1972dc71b8a6c9c15",
+    "test.cases.jsonl": "bfb14381603b867df69aff242c8fe3e455609898fb90d04d5000098ef0b7bb5a"
+  },
+  "primary": "Held-out open captions judged blind using both candidate source objects. Score recognizable relational content, separately counts of specific correct relationships with no qualitative/axis contradictions about the true source, numeric quote errors, and paired successes. Track lengths and reason for stopping, model-assisted judgments and repeated subset one scene per category. A source-specific truthful relationship can be expressed without quoting a number. All generations counted.",
+  "secondary": "Frozen independent industry, 5-year repricing and true field-definition interventions. No candidate selection according to open benchmark. Compare unchanged parent, full native text, masked, digit anchor, correctly matched and decorrelated training on open panel. Both learned weights evaluated on all three frozen transfer panels.",
+  "assessment_scope": "Evidence conditional on these windows. The prototype only demonstrates accessible capabilities; universal understanding cannot be certified by a finite panel.",
+  "source_provenance": {
+    "daily-2025-q2": {
+      "source_dates": [
+        "2025-05-29",
+        "2025-05-30",
+        "2025-06-02",
+        "2025-06-03",
+        "2025-06-04"
+      ],
+      "source": "Published French, value-weighted; trading sessions 41–45."
+    },
+    "daily-2025-q4": {
+      "source_dates": [
+        "2025-11-26",
+        "2025-11-28",
+        "2025-12-01",
+        "2025-12-02",
+        "2025-12-03"
+      ],
+      "source": "Published French, value-weighted; trading sessions 41–45."
+    },
+    "weekly-2025-q1": {
+      "source_dates": [
+        "2025-03-10",
+        "2025-03-11",
+        "2025-03-12",
+        "2025-03-13",
+        "2025-03-14",
+        "2025-03-17",
+        "2025-03-18",
+        "2025-03-19",
+        "2025-03-20",
+        "2025-03-21"
+      ],
+      "source": "Published French, first two full trading weeks from session 41, five unordered returns per industry-week."
+    },
+    "weekly-2025-q3": {
+      "source_dates": [
+        "2025-09-08",
+        "2025-09-09",
+        "2025-09-10",
+        "2025-09-11",
+        "2025-09-12",
+        "2025-09-15",
+        "2025-09-16",
+        "2025-09-17",
+        "2025-09-18",
+        "2025-09-19"
+      ],
+      "source": "Published French, first two full trading weeks from session 41, five unordered returns per industry-week."
+    },
+    "fields-2025-q2": {
+      "source_dates": [
+        "2025-06-12",
+        "2025-06-13",
+        "2025-06-16",
+        "2025-06-17",
+        "2025-06-18"
+      ],
+      "source": "Both published French weighting schemes in trading sessions 51–55, all thirty sectors."
+    },
+    "fields-2025-q4": {
+      "source_dates": [
+        "2025-12-11",
+        "2025-12-12",
+        "2025-12-15",
+        "2025-12-16",
+        "2025-12-17"
+      ],
+      "source": "Both published French weighting schemes in trading sessions 51–55, all thirty sectors."
+    },
+    "curve-2015-04-06": {
+      "source_dates": [
+        "2015-04-06",
+        "2015-04-07",
+        "2015-04-08",
+        "2015-04-09",
+        "2015-04-10"
+      ],
+      "source": "All eleven FRED maturities in the cached source, complete scheduled week, original percentage scale."
+    },
+    "curve-2016-09-19": {
+      "source_dates": [
+        "2016-09-19",
+        "2016-09-20",
+        "2016-09-21",
+        "2016-09-22",
+        "2016-09-23"
+      ],
+      "source": "All eleven FRED maturities in the cached source, complete scheduled week, original percentage scale."
+    }
+  }
+}

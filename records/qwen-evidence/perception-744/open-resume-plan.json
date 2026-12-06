@@ -1,0 +1,13 @@
+[
+  {
+    "name": "resume-open-optimizer",
+    "argv": [
+      "-c",
+      "import hashlib, json, os, subprocess, sys, tempfile, time\nfrom pathlib import Path\nimport torch\nsrc=Path('output/open-alignment/absolute/fit')\ndef sha(p):\n    with p.open('rb') as f: return hashlib.file_digest(f,'sha256').hexdigest()\nassert (src/'summary.json').is_file()\nstarted=time.time();source_state=sha(src/'checkpoint.pt')\nwith tempfile.TemporaryDirectory(prefix='verified-open-resume-',dir='.') as tmp:\n    dest=Path(tmp);os.link(src/'checkpoint.pt',dest/'checkpoint.pt')\n    argv=['-m','scripts.qwen_perception_open_fit','--base9','base','--initial','output/fit/adapter.pt','--train','records/qwen-evidence/perception-744/data/train.jsonl','--out',str(dest),'--steps','96','--seed','749','--objective','absolute','--resume']\n    subprocess.run([sys.executable,*argv],check=True)\n    saved=torch.load(src/'adapter.pt',map_location='cpu',weights_only=True);reloaded=torch.load(dest/'adapter.pt',map_location='cpu',weights_only=True)\n    assert saved['step']==reloaded['step']==96 and saved['adapter'].keys()==reloaded['adapter'].keys()\n    assert all(torch.equal(t,reloaded['adapter'][k]) for k,t in saved['adapter'].items())\n    assert {k:v for k,v in saved.items() if k!='adapter'}=={k:v for k,v in reloaded.items() if k!='adapter'}\n    assert sha(src/'checkpoint.pt')==sha(dest/'checkpoint.pt')==source_state and sha(src/'train.jsonl')==sha(dest/'train.jsonl')\n    result={'steps_loaded':96,'new_optimizer_updates':0,'optimizer_sha256':source_state,'source_export_sha256':sha(src/'adapter.pt'),'resumed_export_sha256':sha(dest/'adapter.pt'),'bitwise_equal_state_tensors':len(saved['adapter']),'training_trace_sha256':sha(src/'train.jsonl'),'resume_seconds':time.time()-started,'scope':'Run the normal --resume path from the final optimizer state in an isolated directory. Model tensors, config and all prior updates were preserved.'}\nPath('output/open-resume-verification.json').write_text(json.dumps(result,indent=2)+'\\n')\n"
+    ],
+    "requires": [
+      "output/open-resume-verification.json"
+    ],
+    "telemetry": true
+  }
+]

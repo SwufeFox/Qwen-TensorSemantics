@@ -1,0 +1,19 @@
+{
+  "registered_utc": "2026-12-06T05:22:29.269643+00:00",
+  "base": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "numeric_checkpoint_sha256": "6a51c96e9ffe6920869cc6b9d1c20429341ad60e4886f320ff0ccd7c793f3766",
+  "design": "Freeze the learned numerical digit interface. Fit only the same last-block Qwen LoRA on independently published free-form descriptions of whole quantitative tables. No numeric target, formula, field-choice, benchmark question or case label is supplied. The two arms see identical words, titles, axes, units, numeric multisets, prompts, order, update counts and learning rates.",
+  "source": "64 source-verified official VisText TRAIN charts (32 annual, 32 nominal; precommitted hash prefix published-training-754/). No output of the model determines eligibility. Check upstream ID, caption and raw numeric signatures against held out data. Human captions can conflict with the source. Report a source-only quality audit on a prespecified 8 charts (first four ranked per stratum), without dropping them.",
+  "updates": {
+    "arm": "place",
+    "seed": 754,
+    "epochs": 2,
+    "steps_per_arm": 128,
+    "optimizer": "existing single-example teacher-forced caption CE including EOS",
+    "conditions": "matched: every view is real; decorrelated: for each chart exactly one original and one repositioned full value multiset presentation, same published words"
+  },
+  "test": "Keep all source-authored descriptions for 16 held-out tables enrolled before fitting. For spontaneous descriptions include their 2 prespecified charts and 4 financial windows (matrix, unordered bag, multiple fields, Treasury), original and changed. Blindly score each against both worlds, audit complete-text relational errors and stop reason; reuse parent generations. In finance also test 24 unquoted qualitative alternatives and real field definitions and values in seven three-world groups. No task/training prompts overlap with finance question labels.",
+  "use": "Run native two-turn Chinese dialogue from a real multi-field repository object using the correctly paired head; both turns use the same full numerical context. Preserve all generation IDs and complete input costs.",
+  "selection": "No best-checkpoint selection on any of these results. Compare the observed effect of true pairing to both the already-trained digit reference and the equal-budget decorrelated head. Keep any training regression. Publish evidence supported by unrelated finance behavior apart from within-corpus transfer."
+}

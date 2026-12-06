@@ -1,0 +1,506 @@
+[
+  {
+    "id": "r-3-1",
+    "A": {
+      "kind": "matrix",
+      "field": "Table 2: Sensitivity to positional bias",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "source row labels (unlabeled header)",
+          "type": "nominal",
+          "labels": [
+            "Front-Predicted",
+            "Back-Predicted"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "Numenta_Standard",
+            "F1_T_Front_Flat",
+            "F1_T_Back_Flat"
+          ]
+        }
+      ],
+      "values": [
+        [
+          0.67,
+          0.42,
+          0.11
+        ],
+        [
+          0.63,
+          0.11,
+          0.42
+        ]
+      ]
+    },
+    "B": {
+      "kind": "matrix",
+      "field": "Table 2: Sensitivity to positional bias",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "source row labels (unlabeled header)",
+          "type": "nominal",
+          "labels": [
+            "Front-Predicted",
+            "Back-Predicted"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "Numenta_Standard",
+            "F1_T_Front_Flat",
+            "F1_T_Back_Flat"
+          ]
+        }
+      ],
+      "values": [
+        [
+          0.63,
+          0.11,
+          0.42
+        ],
+        [
+          0.67,
+          0.42,
+          0.11
+        ]
+      ]
+    },
+    "description": "To further illustrate, we investigated how the two models behave under two contrasting positional bias scenarios: (i) anomaly predictions overlapping with front-end portions of real anomaly ranges (Front-Predicted) and (ii) anomaly predictions overlapping with back-end portions of real anomaly ranges (Back-Predicted) as shown in Table 2. [CONTINUE] We then scored them using Numenta_Standard , F1 _T _Front_Flat, and F1 _T _Back _Flat. [CONTINUE] As shown in Table 2, NAB's scoring function is not sufficiently sensitive to distinguish between the two scenarios. [CONTINUE] However, our model distinguishes between the two scenarios when its positional bias is set appropriately."
+  },
+  {
+    "id": "r-3-2",
+    "A": {
+      "kind": "matrix",
+      "field": "Table 7: Ablation results of TransDG on the test set. Here, Entity represents entity score.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "Model",
+          "type": "nominal",
+          "labels": [
+            "TransDG",
+            "w/o QRT",
+            "w/o KST",
+            "w/o QRT+KST",
+            "w/o RGA",
+            "w/o SSD"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "Perplexity",
+            "Entity",
+            "BLEU-1",
+            "BLEU-2"
+          ]
+        }
+      ],
+      "values": [
+        [
+          37.53,
+          1.207,
+          0.1807,
+          0.0178
+        ],
+        [
+          42.17,
+          1.076,
+          0.1604,
+          0.0171
+        ],
+        [
+          43.05,
+          0.774,
+          0.1643,
+          0.0158
+        ],
+        [
+          44.15,
+          0.772,
+          0.1612,
+          0.017
+        ],
+        [
+          38.62,
+          1.106,
+          0.1712,
+          0.017
+        ],
+        [
+          38.18,
+          1.114,
+          0.1804,
+          0.0178
+        ]
+      ]
+    },
+    "B": {
+      "kind": "matrix",
+      "field": "Table 7: Ablation results of TransDG on the test set. Here, Entity represents entity score.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "Model",
+          "type": "nominal",
+          "labels": [
+            "TransDG",
+            "w/o QRT",
+            "w/o KST",
+            "w/o QRT+KST",
+            "w/o RGA",
+            "w/o SSD"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "Perplexity",
+            "Entity",
+            "BLEU-1",
+            "BLEU-2"
+          ]
+        }
+      ],
+      "values": [
+        [
+          38.18,
+          1.114,
+          0.1804,
+          0.0178
+        ],
+        [
+          37.53,
+          1.207,
+          0.1807,
+          0.0178
+        ],
+        [
+          42.17,
+          1.076,
+          0.1604,
+          0.0171
+        ],
+        [
+          43.05,
+          0.774,
+          0.1643,
+          0.0158
+        ],
+        [
+          44.15,
+          0.772,
+          0.1612,
+          0.017
+        ],
+        [
+          38.62,
+          1.106,
+          0.1712,
+          0.017
+        ]
+      ]
+    },
+    "description": "The ablation test results are reported in Table 7. From the results, we can observe that the performance of TransDG drops sharply when we discard the question representation module and the knowledge selection module transferred from KBQA. [CONTINUE] Response guiding attention also has noticeable impact on the performance of TransDG, especially on BLEU scores. [CONTINUE] In addition, the second-step decoder can improve the ability of TransDG to generate relevant entities per response."
+  },
+  {
+    "id": "r-3-3",
+    "A": {
+      "kind": "matrix",
+      "field": "Table 7: RetinaNet trained with 4 datasets (Drop Antr 1, Drop Antr 2, Drop Antr 3, and Drop Antr 4) performance measured against custom ground truth gt1 dataset. Precision, recall, F1-score and number of mis-classified predictions for RetinaNet trained on four different sets of data.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "Training Dataset for RetinaNet",
+          "type": "nominal",
+          "labels": [
+            "Drop Antr 1",
+            "Drop Antr 2",
+            "Drop Antr 3",
+            "Drop Antr 4"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "Prec.",
+            "Rec.",
+            "F1",
+            "mis-class."
+          ]
+        }
+      ],
+      "values": [
+        [
+          0.58,
+          0.66,
+          0.62,
+          738
+        ],
+        [
+          0.65,
+          0.56,
+          0.6,
+          380
+        ],
+        [
+          0.6,
+          0.67,
+          0.63,
+          781
+        ],
+        [
+          0.55,
+          0.64,
+          0.59,
+          838
+        ]
+      ]
+    },
+    "B": {
+      "kind": "matrix",
+      "field": "Table 7: RetinaNet trained with 4 datasets (Drop Antr 1, Drop Antr 2, Drop Antr 3, and Drop Antr 4) performance measured against custom ground truth gt1 dataset. Precision, recall, F1-score and number of mis-classified predictions for RetinaNet trained on four different sets of data.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "Training Dataset for RetinaNet",
+          "type": "nominal",
+          "labels": [
+            "Drop Antr 1",
+            "Drop Antr 2",
+            "Drop Antr 3",
+            "Drop Antr 4"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "Prec.",
+            "Rec.",
+            "F1",
+            "mis-class."
+          ]
+        }
+      ],
+      "values": [
+        [
+          0.65,
+          0.56,
+          0.6,
+          380
+        ],
+        [
+          0.6,
+          0.67,
+          0.63,
+          781
+        ],
+        [
+          0.55,
+          0.64,
+          0.59,
+          838
+        ],
+        [
+          0.58,
+          0.66,
+          0.62,
+          738
+        ]
+      ]
+    },
+    "description": "Results from the same experiments but using ground truth sets gt1 and gt2 are shown in tables 7 and 8 respectively. [CONTINUE] the performance looks very different. All versions of RetinaNet showed an increased level of performance for the inter annotator curated datasets, gt1 and gt2, than for the original dataset gt3. [CONTINUE] Another observation from these experiments is that for models trained with data from annotators that disagree with the majority, the model produces more candidate predictions for the same algorithm configuration (compare tables 7 and 8)."
+  },
+  {
+    "id": "r-3-4",
+    "A": {
+      "kind": "matrix",
+      "field": "Table 2: Features ranked in order of importance.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "Feature",
+          "type": "nominal",
+          "labels": [
+            "depth_in_hierarchy",
+            "G.Ngrams_2008_max",
+            "gloss_length",
+            "polysemy_max",
+            "word_length_min",
+            "nr_of_partOfs",
+            "nr_of_hyponyms",
+            "nr_of_synonyms",
+            "nr_of_direct_hypernyms"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "All",
+            "Tool",
+            "Fruit",
+            "Music"
+          ]
+        }
+      ],
+      "values": [
+        [
+          9,
+          9,
+          9,
+          9
+        ],
+        [
+          1,
+          1,
+          1,
+          3
+        ],
+        [
+          2,
+          2,
+          5,
+          2
+        ],
+        [
+          3,
+          4,
+          7,
+          1
+        ],
+        [
+          4,
+          3,
+          4,
+          6
+        ],
+        [
+          5,
+          5,
+          3,
+          4
+        ],
+        [
+          6,
+          8,
+          2,
+          8
+        ],
+        [
+          7,
+          6,
+          6,
+          5
+        ],
+        [
+          8,
+          7,
+          8,
+          7
+        ]
+      ]
+    },
+    "B": {
+      "kind": "matrix",
+      "field": "Table 2: Features ranked in order of importance.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "Feature",
+          "type": "nominal",
+          "labels": [
+            "depth_in_hierarchy",
+            "G.Ngrams_2008_max",
+            "gloss_length",
+            "polysemy_max",
+            "word_length_min",
+            "nr_of_partOfs",
+            "nr_of_hyponyms",
+            "nr_of_synonyms",
+            "nr_of_direct_hypernyms"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "All",
+            "Tool",
+            "Fruit",
+            "Music"
+          ]
+        }
+      ],
+      "values": [
+        [
+          1,
+          1,
+          1,
+          3
+        ],
+        [
+          2,
+          2,
+          5,
+          2
+        ],
+        [
+          3,
+          4,
+          7,
+          1
+        ],
+        [
+          4,
+          3,
+          4,
+          6
+        ],
+        [
+          5,
+          5,
+          3,
+          4
+        ],
+        [
+          6,
+          8,
+          2,
+          8
+        ],
+        [
+          7,
+          6,
+          6,
+          5
+        ],
+        [
+          8,
+          7,
+          8,
+          7
+        ],
+        [
+          9,
+          9,
+          9,
+          9
+        ]
+      ]
+    },
+    "description": "Table 2 lists the importance of each variable in the global model and in the three single domain models, where the variable with the highest weight is ranked 1. The lists are relatively stable, with some marked differences, such as the importance of the gloss length and the number of partOf relations for music and fruit, respectively."
+  }
+]

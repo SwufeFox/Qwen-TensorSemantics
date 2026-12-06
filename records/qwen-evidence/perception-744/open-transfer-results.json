@@ -1,0 +1,221 @@
+{
+  "scope": "Both finalized caption models, original parent and cached same-base references. Open relation pairs /8, industry judgments /60 and pure flips /20, Treasury judgments /72 and pure flips /16, field judgments /24 and original plus both genuine interventions /7.",
+  "results": {
+    "blank": {
+      "open_relation_pairs": 0,
+      "industry_correct": 30,
+      "industry_pure_flip_pairs": 0,
+      "treasury_correct": 32,
+      "treasury_pure_flip_pairs": 0,
+      "field_correct": 10,
+      "field_all_three_when_flip": 0
+    },
+    "text": {
+      "open_relation_pairs": 6,
+      "industry_correct": 46,
+      "industry_pure_flip_pairs": 12,
+      "treasury_correct": 72,
+      "treasury_pure_flip_pairs": 16,
+      "field_correct": 14,
+      "field_all_three_when_flip": 3
+    },
+    "trained": {
+      "open_relation_pairs": 3,
+      "industry_correct": 46,
+      "industry_pure_flip_pairs": 12,
+      "treasury_correct": 58,
+      "treasury_pure_flip_pairs": 6,
+      "field_correct": 11,
+      "field_all_three_when_flip": 1
+    },
+    "absolute": {
+      "open_relation_pairs": 6,
+      "industry_correct": 47,
+      "industry_pure_flip_pairs": 11,
+      "treasury_correct": 52,
+      "treasury_pure_flip_pairs": 4,
+      "field_correct": 16,
+      "field_all_three_when_flip": 1
+    },
+    "contrast": {
+      "open_relation_pairs": 6,
+      "industry_correct": 42,
+      "industry_pure_flip_pairs": 10,
+      "treasury_correct": 56,
+      "treasury_pure_flip_pairs": 8,
+      "field_correct": 13,
+      "field_all_three_when_flip": 1
+    }
+  },
+  "verified_bindings": {
+    "industry": {
+      "absolute": {
+        "records": 72,
+        "judgments": 60,
+        "same_first_pass_positions": true,
+        "numeric_sha256": "cac2127f80cb476bbf9d4167edc31e281d03e50b0128fcbcccab151f0db5b47d"
+      },
+      "contrast": {
+        "records": 72,
+        "judgments": 60,
+        "same_first_pass_positions": true,
+        "numeric_sha256": "1dd76069dcfd3f4c756d1f9a5809ad02ddf4a7112adc74c8a8b16638610a5817"
+      }
+    },
+    "treasury": {
+      "absolute": {
+        "records": 81,
+        "judgments": 72,
+        "same_first_pass_positions": true,
+        "numeric_sha256": "cac2127f80cb476bbf9d4167edc31e281d03e50b0128fcbcccab151f0db5b47d"
+      },
+      "contrast": {
+        "records": 81,
+        "judgments": 72,
+        "same_first_pass_positions": true,
+        "numeric_sha256": "1dd76069dcfd3f4c756d1f9a5809ad02ddf4a7112adc74c8a8b16638610a5817"
+      }
+    },
+    "fields": {
+      "absolute": {
+        "records": 24,
+        "judgments": 24,
+        "same_first_pass_positions": true,
+        "numeric_sha256": "cac2127f80cb476bbf9d4167edc31e281d03e50b0128fcbcccab151f0db5b47d"
+      },
+      "contrast": {
+        "records": 24,
+        "judgments": 24,
+        "same_first_pass_positions": true,
+        "numeric_sha256": "1dd76069dcfd3f4c756d1f9a5809ad02ddf4a7112adc74c8a8b16638610a5817"
+      }
+    }
+  },
+  "field_pairs": {
+    "text": {
+      "changed": {
+        "flip": {
+          "total": 7,
+          "both_correct": 3
+        },
+        "stable": {
+          "total": 1,
+          "both_correct": 0
+        }
+      },
+      "definitions": {
+        "flip": {
+          "total": 7,
+          "both_correct": 3
+        },
+        "stable": {
+          "total": 1,
+          "both_correct": 0
+        }
+      },
+      "all_three_when_flip": 3,
+      "all_three_all_questions": 3
+    },
+    "blank": {
+      "changed": {
+        "flip": {
+          "total": 7,
+          "both_correct": 0
+        },
+        "stable": {
+          "total": 1,
+          "both_correct": 1
+        }
+      },
+      "definitions": {
+        "flip": {
+          "total": 7,
+          "both_correct": 0
+        },
+        "stable": {
+          "total": 1,
+          "both_correct": 1
+        }
+      },
+      "all_three_when_flip": 0,
+      "all_three_all_questions": 1
+    },
+    "trained": {
+      "changed": {
+        "flip": {
+          "total": 7,
+          "both_correct": 2
+        },
+        "stable": {
+          "total": 1,
+          "both_correct": 0
+        }
+      },
+      "definitions": {
+        "flip": {
+          "total": 7,
+          "both_correct": 2
+        },
+        "stable": {
+          "total": 1,
+          "both_correct": 0
+        }
+      },
+      "all_three_when_flip": 1,
+      "all_three_all_questions": 1
+    },
+    "absolute": {
+      "changed": {
+        "flip": {
+          "total": 7,
+          "both_correct": 3
+        },
+        "stable": {
+          "total": 1,
+          "both_correct": 1
+        }
+      },
+      "definitions": {
+        "flip": {
+          "total": 7,
+          "both_correct": 3
+        },
+        "stable": {
+          "total": 1,
+          "both_correct": 0
+        }
+      },
+      "all_three_when_flip": 1,
+      "all_three_all_questions": 1
+    },
+    "contrast": {
+      "changed": {
+        "flip": {
+          "total": 7,
+          "both_correct": 1
+        },
+        "stable": {
+          "total": 1,
+          "both_correct": 1
+        }
+      },
+      "definitions": {
+        "flip": {
+          "total": 7,
+          "both_correct": 2
+        },
+        "stable": {
+          "total": 1,
+          "both_correct": 1
+        }
+      },
+      "all_three_when_flip": 1,
+      "all_three_all_questions": 2
+    }
+  },
+  "report_sha256": {
+    "industry": "6a08a4204c7f83d90a7fbe9d5b2c36a0a4cd5774307049e57d6cc7691a6180f5",
+    "treasury": "9c4779ee43ef81a0ffcec19e576f5fa95ae0ebf2af6027640057c936218e809c",
+    "fields": "640fe9495e0b01f6c0c678ae406ad252ef4a2fc5e667ebb662ce9d563e808d50"
+  }
+}

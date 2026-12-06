@@ -1,0 +1,184 @@
+[
+  {
+    "name": "open-transfer-industry-absolute",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/fresh-industry",
+      "--split",
+      "test",
+      "--out",
+      "output/open-transfer/industry/absolute",
+      "--arm",
+      "soft",
+      "--adapter",
+      "output/open-alignment/absolute/fit/adapter.pt",
+      "--answer-style",
+      "evidence",
+      "--finish-incomplete",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/open-transfer/industry/absolute/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "open-transfer-industry-contrast",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/fresh-industry",
+      "--split",
+      "test",
+      "--out",
+      "output/open-transfer/industry/contrast",
+      "--arm",
+      "soft",
+      "--adapter",
+      "output/open-alignment/contrast/fit/adapter.pt",
+      "--answer-style",
+      "evidence",
+      "--finish-incomplete",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/open-transfer/industry/contrast/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "open-transfer-treasury-absolute",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/fresh-treasury",
+      "--split",
+      "test",
+      "--out",
+      "output/open-transfer/treasury/absolute",
+      "--arm",
+      "soft",
+      "--adapter",
+      "output/open-alignment/absolute/fit/adapter.pt",
+      "--answer-style",
+      "evidence",
+      "--finish-incomplete",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/open-transfer/treasury/absolute/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "open-transfer-treasury-contrast",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/fresh-treasury",
+      "--split",
+      "test",
+      "--out",
+      "output/open-transfer/treasury/contrast",
+      "--arm",
+      "soft",
+      "--adapter",
+      "output/open-alignment/contrast/fit/adapter.pt",
+      "--answer-style",
+      "evidence",
+      "--finish-incomplete",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/open-transfer/treasury/contrast/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "open-transfer-fields-absolute",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/field-order/adjacent",
+      "--split",
+      "test",
+      "--out",
+      "output/open-transfer/fields/absolute",
+      "--arm",
+      "soft",
+      "--adapter",
+      "output/open-alignment/absolute/fit/adapter.pt",
+      "--answer-style",
+      "evidence",
+      "--finish-incomplete",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/open-transfer/fields/absolute/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "open-transfer-fields-contrast",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/field-order/adjacent",
+      "--split",
+      "test",
+      "--out",
+      "output/open-transfer/fields/contrast",
+      "--arm",
+      "soft",
+      "--adapter",
+      "output/open-alignment/contrast/fit/adapter.pt",
+      "--answer-style",
+      "evidence",
+      "--finish-incomplete",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/open-transfer/fields/contrast/summary.json"
+    ],
+    "telemetry": true
+  }
+]

@@ -1,0 +1,200 @@
+[
+  {
+    "name": "brief-industry-matched",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/fresh-industry",
+      "--split",
+      "test",
+      "--out",
+      "output/grounded-captions/transfer/industry/matched",
+      "--arm",
+      "soft",
+      "--adapter",
+      "output/fit/adapter.pt",
+      "--language",
+      "output/grounded-captions/matched/fit/language.pt",
+      "--answer-style",
+      "evidence",
+      "--finish-incomplete",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/grounded-captions/transfer/industry/matched/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "brief-industry-decorrelated",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/fresh-industry",
+      "--split",
+      "test",
+      "--out",
+      "output/grounded-captions/transfer/industry/decorrelated",
+      "--arm",
+      "soft",
+      "--adapter",
+      "output/fit/adapter.pt",
+      "--language",
+      "output/grounded-captions/decorrelated/fit/language.pt",
+      "--answer-style",
+      "evidence",
+      "--finish-incomplete",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/grounded-captions/transfer/industry/decorrelated/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "brief-treasury-matched",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/fresh-treasury",
+      "--split",
+      "test",
+      "--out",
+      "output/grounded-captions/transfer/treasury/matched",
+      "--arm",
+      "soft",
+      "--adapter",
+      "output/fit/adapter.pt",
+      "--language",
+      "output/grounded-captions/matched/fit/language.pt",
+      "--answer-style",
+      "evidence",
+      "--finish-incomplete",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/grounded-captions/transfer/treasury/matched/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "brief-treasury-decorrelated",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/fresh-treasury",
+      "--split",
+      "test",
+      "--out",
+      "output/grounded-captions/transfer/treasury/decorrelated",
+      "--arm",
+      "soft",
+      "--adapter",
+      "output/fit/adapter.pt",
+      "--language",
+      "output/grounded-captions/decorrelated/fit/language.pt",
+      "--answer-style",
+      "evidence",
+      "--finish-incomplete",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/grounded-captions/transfer/treasury/decorrelated/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "brief-fields-matched",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/field-order/adjacent",
+      "--split",
+      "test",
+      "--out",
+      "output/grounded-captions/transfer/fields/matched",
+      "--arm",
+      "soft",
+      "--adapter",
+      "output/fit/adapter.pt",
+      "--language",
+      "output/grounded-captions/matched/fit/language.pt",
+      "--answer-style",
+      "evidence",
+      "--finish-incomplete",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/grounded-captions/transfer/fields/matched/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "brief-fields-decorrelated",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/field-order/adjacent",
+      "--split",
+      "test",
+      "--out",
+      "output/grounded-captions/transfer/fields/decorrelated",
+      "--arm",
+      "soft",
+      "--adapter",
+      "output/fit/adapter.pt",
+      "--language",
+      "output/grounded-captions/decorrelated/fit/language.pt",
+      "--answer-style",
+      "evidence",
+      "--finish-incomplete",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/grounded-captions/transfer/fields/decorrelated/summary.json"
+    ],
+    "telemetry": true
+  }
+]

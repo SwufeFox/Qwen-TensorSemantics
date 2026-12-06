@@ -1,0 +1,73 @@
+{
+  "first_reference_bundle_sha256": "9ba11aa6a97639a98ba5c7ea10fe997cb7556be78f885645faba7fdc5deed92a",
+  "reference_copy_sha256": "9ba11aa6a97639a98ba5c7ea10fe997cb7556be78f885645faba7fdc5deed92a",
+  "first_upload_kernel_acknowledgment": "Timed out after three requests. Contents API returned the correct original archive. Extraction had not provided the evaluator inputs when it first opened the dataset.",
+  "first_fit_job": "Both fits completed normally; first subsequent evaluation stopped before model loading because the separate open input file was missing.",
+  "original_control_receipt": {
+    "completed": {
+      "brief-fit-matched": {
+        "seconds": 48.085471391677856,
+        "argv": [
+          "-m",
+          "scripts.qwen_perception_brief_fit",
+          "--base9",
+          "base",
+          "--adapter",
+          "output/fit/adapter.pt",
+          "--objects",
+          "records/qwen-evidence/perception-744/grounded-captions/train-pairs.jsonl",
+          "--captions",
+          "records/qwen-evidence/perception-744/grounded-captions/captions.jsonl",
+          "--out",
+          "output/grounded-captions/matched/fit",
+          "--epochs",
+          "4",
+          "--seed",
+          "751",
+          "--alignment",
+          "matched"
+        ]
+      },
+      "brief-fit-decorrelated": {
+        "seconds": 48.08852577209473,
+        "argv": [
+          "-m",
+          "scripts.qwen_perception_brief_fit",
+          "--base9",
+          "base",
+          "--adapter",
+          "output/fit/adapter.pt",
+          "--objects",
+          "records/qwen-evidence/perception-744/grounded-captions/train-pairs.jsonl",
+          "--captions",
+          "records/qwen-evidence/perception-744/grounded-captions/captions.jsonl",
+          "--out",
+          "output/grounded-captions/decorrelated/fit",
+          "--epochs",
+          "4",
+          "--seed",
+          "751",
+          "--alignment",
+          "decorrelated"
+        ]
+      }
+    },
+    "started": 1796528958.4375682,
+    "selection_sha256": "2e9bf6a6d4a0184a0eb75ab8a0dccfd73aea36898a5cce3da8efdaabac315f9b",
+    "verified_weights": {
+      "records/qwen-evidence/cell-binding/seed741/literal/adapter.pt": "ad06563cfaacaa230e75d5919a51196642db9528cd853820b6118cf3332adc03",
+      "output/fit/adapter.pt": "24cbb209b25de5d8a5248d7c714d340e8262c9a8201a8b1c38def6f6f1bf24e8",
+      "output/grounded/language.pt": "c088b22fc4e0da3c08270f4ce443cbf6926bae0e19434d82047d37e1497031e4",
+      "records/qwen-evidence/perception-744/places/codec.pt": "6a51c96e9ffe6920869cc6b9d1c20429341ad60e4886f320ff0ccd7c793f3766"
+    },
+    "selection_verified_epoch": 1796528958.4773223,
+    "status": "failed",
+    "phase": "brief-fresh-open-matched",
+    "phase_started": 1796529054.652463,
+    "error": "brief-fresh-open-matched\n  File \"/content/tensor-perception-744/scripts/qwen_perception_eval.py\", line 67, in load_split\n    objects = _indexed(_jsonl(objects_path), lambda r: (r['scene'], r['world']), 'object')\n                       ~~~~~~^^^^^^^^^^^^^^\n  File \"/content/tensor-perception-744/scripts/qwen_perception_eval.py\", line 42, in _jsonl\n    with Path(path).open(encoding='utf-8') as stream:\n         ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.13/pathlib/_local.py\", line 537, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'records/qwen-evidence/perception-744/grounded-captions/open/test.objects.jsonl'"
+  },
+  "failed_evaluation_seconds": 6.076400279998779,
+  "first_fit_job_end_epoch": 1796529060.7288632,
+  "recovery_input_sha256": "329ca0cd966dda6f5c1fc804904195663dd338e0abfd274036b8db3afb55ba49",
+  "retrained_steps": 0
+}

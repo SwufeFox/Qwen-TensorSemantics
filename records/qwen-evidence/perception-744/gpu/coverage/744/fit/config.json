@@ -1,0 +1,54 @@
+{
+  "format": "qwen-perception-object-v1",
+  "base": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "initial_sha256": "ad06563cfaacaa230e75d5919a51196642db9528cd853820b6118cf3332adc03",
+  "train_sha256": "122c6c297e66f63361cfe089145a5505dd0393e684f49f6578c4cadc87865d38",
+  "steps": 576,
+  "seed": 744,
+  "fit": {
+    "lr": 0.0003,
+    "warmup": 8,
+    "temperature": 2.0,
+    "kl_weight": 0.5,
+    "state_weight": 1.0,
+    "ce_weight": 1.0,
+    "state_layer": 7,
+    "coordinates": 3,
+    "open_tokens": 12,
+    "max_cells": 96,
+    "max_members": 144,
+    "checkpoint_every": 16,
+    "grad_clip": 1.0
+  },
+  "source": "/content/tensor-perception-744/base",
+  "eligible_rows": {
+    "matrix": 288,
+    "set": 288
+  },
+  "excluded_rows": {},
+  "object_order": "shuffled epochs by kind; matrix, matrix, set, set",
+  "tasks": "odd: raw readback; even: native open greedy response distribution",
+  "objective": "every cell layer-7 cosine + 0.5*T^2*completion KL + readback-only token CE",
+  "open_prompts": [
+    "Describe the observations in this table in your own words.",
+    "What stands out to you in these measurements?",
+    "Explain what this collection of measurements shows.",
+    "Write a short description of the data for someone who cannot see the table."
+  ],
+  "checkpoint_selection": "fixed final step",
+  "optimized_parameters": {
+    "literal.table": 802816,
+    "literal.missing": 8192,
+    "encode.weight": 262144,
+    "encode.bias": 32,
+    "mix.weight": 4096,
+    "mix.bias": 32,
+    "decode.weight": 262144
+  },
+  "frozen_lm_parameters": 8958915072,
+  "optimizer": "AdamW, zero weight decay",
+  "lr_schedule": "linear warmup then cosine to 15%",
+  "lora": "disabled",
+  "trainable_lm_parameters": 0
+}

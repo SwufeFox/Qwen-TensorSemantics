@@ -1,0 +1,320 @@
+{
+  "objects": {
+    "candidate 1": {
+      "kind": "matrix",
+      "field": "Table 2: Isomorphic metrics for Top-10 data sets based on the proportion of isomorphic graphs I%. IP% is the proportion of isomorphic pairs of graphs, Mismatched % is the proportion of mismatched labels.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "data set",
+          "type": "nominal",
+          "labels": [
+            "SYNTHETIC",
+            "Cuneiform",
+            "Letter-low",
+            "DHFR_MD",
+            "COIL-RAG",
+            "COX2_MD",
+            "ER_MD",
+            "Fingerprint",
+            "BZR_MD",
+            "Letter-med"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "Size,  [ITALIC] N",
+            "Num. orbits",
+            "Iso. graphs,  [ITALIC] I",
+            "[ITALIC] I%",
+            "[ITALIC] IP%",
+            "Mismatched %"
+          ]
+        }
+      ],
+      "values": [
+        [
+          2250,
+          39,
+          2226,
+          98.93,
+          8.05,
+          92.93
+        ],
+        [
+          300,
+          2,
+          300,
+          100,
+          100,
+          100
+        ],
+        [
+          267,
+          8,
+          267,
+          100,
+          20.46,
+          100
+        ],
+        [
+          2250,
+          32,
+          2245,
+          99.78,
+          8.72,
+          96.22
+        ],
+        [
+          393,
+          25,
+          392,
+          99.75,
+          6.87,
+          94.91
+        ],
+        [
+          3900,
+          20,
+          3890,
+          99.74,
+          25.22,
+          99.31
+        ],
+        [
+          303,
+          13,
+          301,
+          99.34,
+          11.83,
+          98.68
+        ],
+        [
+          446,
+          31,
+          442,
+          99.1,
+          5.57,
+          82.74
+        ],
+        [
+          2800,
+          69,
+          2774,
+          99.07,
+          16.86,
+          89.29
+        ],
+        [
+          306,
+          22,
+          303,
+          99.02,
+          7.16,
+          95.75
+        ]
+      ]
+    },
+    "candidate 2": {
+      "kind": "matrix",
+      "field": "Table 2: Isomorphic metrics for Top-10 data sets based on the proportion of isomorphic graphs I%. IP% is the proportion of isomorphic pairs of graphs, Mismatched % is the proportion of mismatched labels.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "data set",
+          "type": "nominal",
+          "labels": [
+            "SYNTHETIC",
+            "Cuneiform",
+            "Letter-low",
+            "DHFR_MD",
+            "COIL-RAG",
+            "COX2_MD",
+            "ER_MD",
+            "Fingerprint",
+            "BZR_MD",
+            "Letter-med"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "Size,  [ITALIC] N",
+            "Num. orbits",
+            "Iso. graphs,  [ITALIC] I",
+            "[ITALIC] I%",
+            "[ITALIC] IP%",
+            "Mismatched %"
+          ]
+        }
+      ],
+      "values": [
+        [
+          300,
+          2,
+          300,
+          100,
+          100,
+          100
+        ],
+        [
+          267,
+          8,
+          267,
+          100,
+          20.46,
+          100
+        ],
+        [
+          2250,
+          32,
+          2245,
+          99.78,
+          8.72,
+          96.22
+        ],
+        [
+          393,
+          25,
+          392,
+          99.75,
+          6.87,
+          94.91
+        ],
+        [
+          3900,
+          20,
+          3890,
+          99.74,
+          25.22,
+          99.31
+        ],
+        [
+          303,
+          13,
+          301,
+          99.34,
+          11.83,
+          98.68
+        ],
+        [
+          446,
+          31,
+          442,
+          99.1,
+          5.57,
+          82.74
+        ],
+        [
+          2800,
+          69,
+          2774,
+          99.07,
+          16.86,
+          89.29
+        ],
+        [
+          306,
+          22,
+          303,
+          99.02,
+          7.16,
+          95.75
+        ],
+        [
+          2250,
+          39,
+          2226,
+          98.93,
+          8.05,
+          92.93
+        ]
+      ]
+    }
+  },
+  "answers": [
+    {
+      "id": "r-paper4-01",
+      "A": "candidate 1",
+      "B": "candidate 2",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "This table presents isomorphic metrics for ten distinct graph data sets, quantifying the proportion of isomorphic pairs (IP%) and mismatched labels alongside the total number of orbits and isomorphic graphs. A critical observation is that the \"Mismatched %\" column is uniformly null across all entries, indicating that no mismatched label evidence was reported or present in this specific analysis. Furthermore, while the \"Num. orbits\" and \"Iso. graphs\" values vary significantly between data sets like \"SYNTHETIC\" and \"DHFR_MD,\" the \"IP%\" column consistently shows withheld evidence (marked with \"?\") for every single dataset, preventing any direct comparison of isomorphism proportions.",
+      "stop": "eos"
+    },
+    {
+      "id": "r-paper4-02",
+      "A": "candidate 2",
+      "B": "candidate 1",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "The table presents isomorphic metrics for ten datasets, where the \"Size\" and \"Num. orbits\" columns show substantial variation, ranging from 200 orbits in the SYNTHETIC set to 6,900 in the Fingerprint set. A critical observation is that the proportion of isomorphic graphs (I%) remains consistently high across all datasets, hovering between 98.93% and 99.78%, which suggests a strong underlying structural similarity in the generated graphs. However, the proportion of mismatched labels varies significantly, dropping as low as 557% for the ER_MD dataset while reaching 1686% for Fingerprint, indicating that label consistency is highly dependent on the specific data source rather than graph size alone.",
+      "stop": "eos"
+    },
+    {
+      "id": "r-paper4-03",
+      "A": "candidate 1",
+      "B": "candidate 2",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "This table presents isomorphic metrics for ten distinct data sets, ranging from synthetic examples to specific molecular structures like DHFR_MD and COX2_MD, alongside text-based datasets such as Cuneiform and Letter-low. A critical observation is that the \"Num. orbits\" and \"Iso. graphs\" columns are entirely obscured by formatting artifacts (displayed as \"3\"), making it impossible to determine the specific counts of graph orbits or isomorphic graphs for any dataset. Despite these missing values, the table successfully reports the proportion of isomorphic graphs (I%) and isomorphic pairs (IP%), which consistently hover around 30% across most datasets, with notable exceptions like \"Letter-low\" reaching 42.5% and \"COIL-RAG\" dropping to 10.5%. Additionally, the \"Mismatched %\" column reveals significant label inconsistencies, particularly in the \"Letter-low\" and \"Letter-med\" sets where mismatch rates exceed 40%, suggesting potential issues with label alignment in those specific text-based collections.",
+      "stop": "eos"
+    },
+    {
+      "id": "r-paper4-04",
+      "A": "candidate 1",
+      "B": "candidate 2",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "This table presents isomorphic metrics for ten distinct data sets, revealing that the \"Size\" (N) and \"Num. orbits\" vary significantly, ranging from 200 to 393,000 and 800 to 6,900 respectively. A critical observation is that the proportion of isomorphic graphs (I%) is consistently high across all sets, hovering between 98.93% and 99.78%, which suggests a strong underlying structural similarity in the generated graphs. Despite this high isomorphism rate, the \"Mismatched %\" column shows substantial variation, with \"COX2_MD\" exhibiting the highest mismatch at 99.31% while \"SYNTHETIC\" has the lowest at 92.93%, indicating that label consistency does not perfectly correlate with graph isomorphism.",
+      "stop": "eos"
+    },
+    {
+      "id": "r-paper4-05",
+      "A": "candidate 2",
+      "B": "candidate 1",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "The table presents isomorphic metrics for ten datasets, where every single data point across all columns and rows is either explicitly marked as missing (\"?\") or withheld (\"?\"), rendering the specific numerical values for size, orbits, isomorphic graphs, and mismatched labels completely inaccessible. Consequently, no relationships, trends, or exceptions regarding the proportion of isomorphic pairs (IP%) or mismatched labels can be identified or supported by evidence within this specific object. The uniform presence of \"?\" throughout the entire grid suggests that either the underlying data has not been computed, the evidence was systematically withheld for all entries, or the table represents a template rather than a populated results set.",
+      "stop": "eos"
+    },
+    {
+      "id": "r-paper4-06",
+      "A": "candidate 2",
+      "B": "candidate 1",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "The table presents isomorphic metrics for ten datasets, where every single data point across all columns and rows is either explicitly marked as missing (\"?\") or withheld (\"?\"), rendering the specific numerical values for size, orbits, isomorphic graphs, and mismatched labels completely inaccessible. Consequently, no relationships, trends, or exceptions regarding the proportion of isomorphic pairs (IP%) or mismatched labels can be identified or supported by evidence within this specific object. The uniform presence of \"?\" throughout the entire grid suggests that either the underlying data has not been computed, the evidence was systematically withheld for all entries, or the table represents a template rather than a populated results set.",
+      "stop": "eos"
+    },
+    {
+      "id": "r-paper4-07",
+      "A": "candidate 2",
+      "B": "candidate 1",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "The table presents isomorphic metrics for ten datasets, revealing that while the total number of graphs ($N$) varies significantly from 26,700 to 390,000, the proportion of isomorphic graphs ($I\\%$) remains consistently high, ranging narrowly between 98.93% and 99.78%. A critical exception is the \"SYNTHETIC\" dataset, which displays an anomalously high $I\\%$ of 19,000 (likely a data entry error given the column header implies a percentage) alongside identical values for $IP\\%$ and \"Mismatched %,\" suggesting a lack of variation or a reporting artifact. Across the other nine real-world datasets, the proportion of mismatched labels (\"Mismatched %\") fluctuates inversely with the number of orbits, dropping as low as 82.74% for \"ER_MD\" (which has the most orbits at 3,100) and rising to 99.31% for \"COIL-RAG\" (with fewer orbits at 2,000).",
+      "stop": "eos"
+    },
+    {
+      "id": "r-paper4-08",
+      "A": "candidate 2",
+      "B": "candidate 1",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "The table presents isomorphic metrics for ten datasets, revealing that the \"Size\" and \"Num. orbits\" columns contain integer values that must be multiplied by 10^-2 to recover the original counts, whereas the percentage columns are already on a standard scale. A critical exception is the \"Cuneiform\" dataset, where the \"Num. orbits\" value of 200 (representing 20,000) is identical to its \"Size\" of 30,000 (3,000) only after applying the scaling factor, indicating a unique structural property compared to other sets like \"SYNTHETIC\" where orbits are significantly fewer. Across most datasets, the proportion of isomorphic graphs (\"I%\") remains extremely high, ranging from 98.93% to 99.78%, while the \"IP%\" values fluctuate widely, suggesting variable levels of label mismatch despite the high overall graph isomorphism.",
+      "stop": "eos"
+    },
+    {
+      "id": "r-paper4-09",
+      "A": "candidate 1",
+      "B": "candidate 2",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "The dataset sizes vary significantly, ranging from 267 graphs in \"Letter-low\" to 4,460 in \"COX2_MD,\" yet nearly all datasets exhibit extremely high proportions of isomorphic graphs (I%), with values consistently above 98.93% and reaching 100% for \"Cuneiform\" and \"Letter-low.\" While the proportion of isomorphic pairs (IP%) fluctuates widely between 6.87% for \"COIL-RAG\" and 100% for \"Cuneiform,\" the mismatched label rate remains the dominant metric, exceeding 90% in most cases and peaking at 100% for \"Cuneiform,\" \"Letter-low,\" and \"COX2_MD.\" A notable exception is the \"Fingerprint\" dataset, which shows a substantially lower mismatched percentage of 82.74% compared to the others, suggesting a higher degree of label consistency or fewer isomorphic mismatches in that specific group.",
+      "stop": "eos"
+    },
+    {
+      "id": "r-paper4-10",
+      "A": "candidate 1",
+      "B": "candidate 2",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "The dataset sizes range significantly from 267 to 4,460 nodes, yet nearly all datasets exhibit extremely high proportions of isomorphic graphs (I%), with values consistently above 98.93% and reaching 100% for the SYNTHETIC and Cuneiform sets. Despite this high structural similarity, the proportion of mismatched labels varies dramatically across datasets, ranging from a low of 82.74% in the ER_MD set to a high of 100% in both SYNTHETIC and Cuneiform, indicating that structural isomorphism does not guarantee label consistency. Notably, the COIL-RAG dataset presents a unique exception where a substantial 25.22% of graph pairs are isomorphic, yet it maintains a very high mismatched label rate of 99.31%, suggesting that even in large-scale datasets with many identical structures, label errors can remain pervasive.",
+      "stop": "eos"
+    }
+  ]
+}

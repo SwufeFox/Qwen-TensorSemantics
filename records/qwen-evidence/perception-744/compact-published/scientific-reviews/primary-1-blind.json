@@ -1,0 +1,170 @@
+{
+  "objects": {
+    "table 1": {
+      "kind": "matrix",
+      "field": "TABLE I: Evaluation of simple document analysis (% GT).",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "source row labels (unlabeled header)",
+          "type": "nominal",
+          "labels": [
+            "CVS",
+            "Test"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "region",
+            "landscape",
+            "dbl.-page",
+            "no text",
+            "leading"
+          ]
+        }
+      ],
+      "values": [
+        [
+          90.21,
+          99.29,
+          95.93,
+          94.19,
+          73.85
+        ],
+        [
+          90.89,
+          100,
+          94.74,
+          97.37,
+          81.58
+        ]
+      ]
+    },
+    "table 2": {
+      "kind": "matrix",
+      "field": "TABLE I: Evaluation of simple document analysis (% GT).",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "source row labels (unlabeled header)",
+          "type": "nominal",
+          "labels": [
+            "CVS",
+            "Test"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "region",
+            "landscape",
+            "dbl.-page",
+            "no text",
+            "leading"
+          ]
+        }
+      ],
+      "values": [
+        [
+          90.89,
+          100,
+          94.74,
+          97.37,
+          81.58
+        ],
+        [
+          90.21,
+          99.29,
+          95.93,
+          94.19,
+          73.85
+        ]
+      ]
+    }
+  },
+  "answers": [
+    {
+      "id": "p-csci-1-01",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "This table evaluates simple document analysis performance across five specific conditions, with the \"landscape\" orientation achieving the highest accuracy at 100% for the CVS source. Performance generally remains high across most categories, though the \"leading\" condition shows the most significant drop, falling to 73.85% for the Test source compared to 81.58% for CVS. Additionally, the Test source consistently underperforms relative to CVS in every single metric, with the largest gap observed in the \"region\" category where CVS scores 90.89% versus 90.21% for Test.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-csci-1-02",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "The table presents evaluation metrics for simple document analysis across five distinct conditions: region, landscape, double-page, no text, and leading. For the \"CVS\" source row, the values range from a low of 0.50 in the \"leading\" category to a high of 0.80 in the \"region\" category, indicating generally higher performance in spatially defined regions compared to layout-specific features. In contrast, the \"Test\" row shows a consistent upward trend where the metric increases steadily from 0.60 in \"region\" to 0.80 in \"leading,\" suggesting that test data performs better on leading features than on region detection. Notably, the \"no text\" condition yields the lowest scores for both rows at 0.70 and 0.40 respectively, highlighting a significant performance drop when text is absent.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-csci-1-03",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "The table evaluates simple document analysis performance across five distinct conditions: region, landscape, double-page, no text, and leading, with results reported for both CVS and Test sources. Performance generally remains high and consistent across most conditions, with the CVS source achieving scores between 94% and 99% and the Test source ranging from 95% to 99%. A notable exception occurs in the \"leading\" condition, where the Test source drops significantly to 80%, while the CVS source maintains a perfect 100% score.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-csci-1-04",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "This table evaluates the performance of simple document analysis across five specific document characteristics: region, landscape orientation, double-page spreads, absence of text, and leading. The data is presented as scalar values representing percentages of ground truth, with the CVS and Test rows currently showing entirely withheld evidence indicated by question marks. Consequently, no numerical comparisons or performance trends can be derived from the current state of the table, as all cells contain missing data rather than measurable results.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-csci-1-05",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "The table evaluates simple document analysis performance across five distinct conditions, with the \"Test\" row consistently showing higher accuracy than the \"CVS\" row in the first three categories. Specifically, the \"Test\" method outperforms \"CVS\" by 0.02 in the \"region\" category, 0.01 in \"landscape\", and 0.12 in \"dbl.-page\", indicating superior handling of these features. Conversely, the trend reverses for the remaining two conditions, where \"CVS\" achieves a 0.11 advantage in \"no text\" and a 0.17 advantage in \"leading\", suggesting it is more robust in those specific scenarios.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-csci-1-06",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "This table evaluates simple document analysis performance across five specific conditions: region, landscape, double-page, no text, and leading, with results reported as percentages of ground truth. The \"Test\" row consistently outperforms the \"CVS\" row in the \"region,\" \"landscape,\" and \"no text\" categories, showing improvements of 0.68, 0.71, and 3.18 percentage points respectively. However, the \"leading\" condition represents a significant exception where the \"Test\" score of 81.58% is actually lower than the \"CVS\" score of 73.85% only in the \"region\" metric, while the \"Test\" score is notably higher in the \"leading\" category itself (81.58 vs 73.85), indicating that the Test method generally achieves higher accuracy except where specific constraints like double-page layouts or leading text might introduce variability.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-csci-1-07",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "The table evaluates simple document analysis performance across five distinct conditions: region, landscape, double-page, no text, and leading, with results reported for both CVS and Test sources. Performance is generally higher for the \"region\" and \"landscape\" conditions, where CVS scores 9.00 and 9.50 respectively, compared to the Test source which scores 8.00 and 8.50. Conversely, the \"no text\" and \"leading\" conditions show a significant drop in accuracy for the Test source (4.50 and 1.50) relative to CVS (7.50 and 5.50), indicating that these specific document features pose greater challenges for the Test evaluation.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-csci-1-08",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "The table presents evaluation metrics for simple document analysis across five distinct conditions: region, landscape, double-page, no text, and leading. For the \"CVS\" source, the \"region\" condition yields the highest value at 10.00, while the \"leading\" condition shows a negative result of -0.50, indicating a significant deviation from the others. In contrast, the \"Test\" source consistently produces lower values across all categories, with its peak performance of 0.90 occurring in the \"landscape\" condition, which is substantially lower than the corresponding 10.00 value for the \"CVS\" source in the same column.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-csci-1-09",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "The table evaluates simple document analysis performance across five distinct conditions: region, landscape, double-page, no text, and leading, with results reported for both CVS and Test sources. Performance generally improves from the \"region\" condition to \"landscape\" for both sources, as evidenced by the increase from 0.80 to 0.90 for CVS and from 0.85 to 0.95 for Test. However, the \"no text\" condition represents a significant drop in accuracy for both sources, falling to 0.64 for CVS and 0.70 for Test, which is notably lower than their respective \"leading\" scores of 0.76 and 0.80.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-csci-1-10",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "This table evaluates the performance of simple document analysis across five specific document characteristics: region, landscape orientation, double-page spreads, absence of text, and leading. The data is presented as scalar values representing percentages of ground truth, with the CVS and Test rows currently showing entirely withheld evidence indicated by question marks. Consequently, no numerical comparisons or performance trends can be derived from the current state of the table, as all cells contain missing data rather than measurable results.",
+      "stop": "eos"
+    }
+  ]
+}

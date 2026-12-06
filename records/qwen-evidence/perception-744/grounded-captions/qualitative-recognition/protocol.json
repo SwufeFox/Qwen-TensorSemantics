@@ -1,0 +1,19 @@
+{
+  "registered_utc": "2026-12-06T04:09:43.805311+00:00",
+  "reason": "All six models stopped at the 192-token cap on every initial brief. A production error leaves open whether the native model can recognize a correct semantic statement about the same tensor. No further training or adapted output head.",
+  "sources": {
+    "test.objects.jsonl": "bb1570800643e201fc50829d88e8214cfc4688d3bec0f1a1972dc71b8a6c9c15",
+    "test.cases.jsonl": "bfb14381603b867df69aff242c8fe3e455609898fb90d04d5000098ef0b7bb5a"
+  },
+  "selection": "All eight windows and both worlds. Independent source-only authors pick three nonredundant qualitative contrasts per window; at least one broad relationship per window spanning several observations. The two short English sentences in a contrast are mutually exclusive on the data and aligned in wording, entities, dates and units. Neither cites or computes a measurement value in the text fed to Qwen. A separate independent checker verifies both true and false statements against the complete sources with evidence, and emends errors before any new Qwen score.",
+  "protocol": "Present each tensor separately with one neutral prompt. Never show both candidates together or give the correct statement, evidence anchors, source identity or counterpart as input. For each possible continuation, score every native token conditional on its own preceding tokens (mean log probability without EOS). Pair interaction is (logp(sentence X|tensor X)-logp(sentence X|tensor Y))+(logp(sentence Y|tensor Y)-logp(sentence Y|tensor X)). Count positive/zero/negative, both sentences more likely with their true data, and the stricter within-tensor correct choice on both. Blank same-content equality detects source leakage. Per-scene counts; no training on the probes, no posthoc threshold.",
+  "question": "State an observation that is supported by this object.",
+  "arms": [
+    "text",
+    "blank",
+    "place",
+    "parent",
+    "matched",
+    "decorrelated"
+  ]
+}

@@ -1,0 +1,286 @@
+{
+  "objects": {
+    "object-1": {
+      "kind": "matrix",
+      "field": "US Treasury constant-maturity annualized yield, quoted on an investment basis",
+      "unit": "percent per year",
+      "dates": [
+        "2015-04-06",
+        "2015-04-07",
+        "2015-04-08",
+        "2015-04-09",
+        "2015-04-10"
+      ],
+      "assets": [
+        "1-month",
+        "3-month",
+        "6-month",
+        "1-year",
+        "2-year",
+        "3-year",
+        "5-year",
+        "7-year",
+        "10-year",
+        "20-year",
+        "30-year"
+      ],
+      "values": [
+        [
+          0.89,
+          1.4,
+          0.86,
+          2.53,
+          2.31,
+          1.96,
+          0.1,
+          1.89,
+          0.03,
+          0.01,
+          0.52
+        ],
+        [
+          0.24,
+          1.31,
+          2.28,
+          0.1,
+          1.73,
+          2.57,
+          0.21,
+          1.32,
+          0.51,
+          2.61,
+          0.02
+        ],
+        [
+          0.03,
+          0.22,
+          2.52,
+          0.02,
+          2.35,
+          0.02,
+          0.56,
+          2.33,
+          0.85,
+          0.22,
+          2.58
+        ],
+        [
+          0.03,
+          1.68,
+          0.54,
+          1.41,
+          0.02,
+          0.57,
+          1.97,
+          1.73,
+          1.92,
+          0.83,
+          0.1
+        ],
+        [
+          0.91,
+          1.66,
+          0.02,
+          2.27,
+          0.22,
+          1.35,
+          0.09,
+          0.02,
+          0.1,
+          1.92,
+          1.67
+        ]
+      ]
+    },
+    "object-2": {
+      "kind": "matrix",
+      "field": "US Treasury constant-maturity annualized yield, quoted on an investment basis",
+      "unit": "percent per year",
+      "dates": [
+        "2015-04-06",
+        "2015-04-07",
+        "2015-04-08",
+        "2015-04-09",
+        "2015-04-10"
+      ],
+      "assets": [
+        "1-month",
+        "3-month",
+        "6-month",
+        "1-year",
+        "2-year",
+        "3-year",
+        "5-year",
+        "7-year",
+        "10-year",
+        "20-year",
+        "30-year"
+      ],
+      "values": [
+        [
+          0.02,
+          0.03,
+          0.1,
+          0.21,
+          0.51,
+          0.83,
+          1.31,
+          1.67,
+          1.92,
+          2.31,
+          2.57
+        ],
+        [
+          0.02,
+          0.02,
+          0.1,
+          0.22,
+          0.52,
+          0.85,
+          1.32,
+          1.66,
+          1.89,
+          2.27,
+          2.52
+        ],
+        [
+          0.02,
+          0.03,
+          0.1,
+          0.22,
+          0.54,
+          0.86,
+          1.35,
+          1.68,
+          1.92,
+          2.28,
+          2.53
+        ],
+        [
+          0.02,
+          0.03,
+          0.1,
+          0.22,
+          0.56,
+          0.89,
+          1.4,
+          1.73,
+          1.97,
+          2.35,
+          2.61
+        ],
+        [
+          0.01,
+          0.02,
+          0.09,
+          0.24,
+          0.57,
+          0.91,
+          1.41,
+          1.73,
+          1.96,
+          2.33,
+          2.58
+        ]
+      ]
+    }
+  },
+  "answers": [
+    {
+      "id": "p-treasury-01",
+      "A": "object-1",
+      "B": "object-2",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "These measurements capture daily fluctuations in US Treasury yields across a spectrum of maturities, ranging from 1-month to 30-year terms, with values expressed as annualized percentages. A notable exception to the typical upward slope of the yield curve is observed on April 6, 2015, where the 10-year yield (0.04%) is significantly lower than the 30-year yield (0.50%), indicating an inverted or highly distorted curve at that specific point. Furthermore, the data reveals extreme volatility and data quality issues, such as the missing value for the 1-month yield on April 7 and the anomalous 2.44% spike for the 3-month yield on April 8, which contrasts sharply with the generally low single-digit yields seen in the 10-year and 30-year columns.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-treasury-02",
+      "A": "object-1",
+      "B": "object-2",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "On April 6, 2015, the 10-year Treasury yield was the lowest at 0.04%, while the 1-month and 3-month rates were the highest at 0.89% and 1.44% respectively, creating a deeply inverted yield curve. Just one day later on April 7, the curve flipped to a normal upward slope as the 30-year yield surged to 2.70% and the 10-year rose to 0.51%, while short-term rates remained low. Even on April 8, the inversion persisted with the 10-year at 0.88% and the 1-month at 0.04%, though the 30-year reached 2.70% again, highlighting the extreme volatility and structural anomaly in the long-end of the curve during this week.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-treasury-03",
+      "A": "object-2",
+      "B": "object-1",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "The provided dataset contains no observable yield data for any of the listed US Treasury maturities, as every cell in the visible rows is marked with a question mark indicating withheld evidence. Consequently, it is impossible to describe any relationships, trends, or exceptions regarding interest rate movements between these dates because the underlying scalar values are entirely missing. Without the actual numerical yields, no analysis of the investment basis or annualized percent changes can be performed for the period from April 6 to April 10, 2015.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-treasury-04",
+      "A": "object-1",
+      "B": "object-2",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "From April 6 to April 10, 2015, the US Treasury yield curve remained relatively flat across all maturities, with short-term rates hovering between 0.02% and 0.14% and long-term rates ranging from 1.64% to 2.74%. A notable exception to the general stability is the 1-month yield, which consistently stayed at the lowest point of 0.02% throughout the entire five-day period, indicating minimal short-term volatility compared to other tenors. While most yields showed slight daily fluctuations, the 30-year yield exhibited the most significant variation, rising from 2.67% on April 6 to 2.74% on April 10, suggesting a modest upward pressure on long-term borrowing costs during this window.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-treasury-05",
+      "A": "object-1",
+      "B": "object-2",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "These measurements represent the US Treasury constant-maturity annualized yields for various maturities, ranging from 1 month to 30 years, recorded daily in April 2015. A notable exception to the typical upward-sloping yield curve is the inversion between the 1-month and 1-year maturities on April 10, where the 1-month yield dropped to 1% while the 1-year yield rose to 24%, creating a steep negative spread. Throughout the week, the longer-term yields generally increased, with the 30-year yield climbing from 257 to 261, while short-term rates remained relatively stable or declined slightly, indicating a specific market shift toward longer-duration assets during this period.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-treasury-06",
+      "A": "object-1",
+      "B": "object-2",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "On April 6, 2015, the 10-year Treasury yield was the lowest at 0.04%, while the 30-year yield was the highest at 0.50%, creating a steep yield curve. Just one day later, on April 7, the entire curve inverted dramatically as the 1-month yield surged to 0.23% and the 3-month yield reached 1.34%, both exceeding the 10-year yield of 0.50%. Even on April 8, the short end remained inverted with the 1-month yield at 0.04% and 3-month at 0.23%, both higher than the 10-year yield of 0.89%, indicating a persistent and unusual short-term premium over long-term rates during this week.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-treasury-07",
+      "A": "object-1",
+      "B": "object-2",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "These measurements capture the daily evolution of US Treasury yields across a spectrum of maturities from one month to thirty years during the first week of April 2015. A notable exception to the typical upward slope of the yield curve is the inversion between the 1-month and 3-month rates on April 10, where the 1-month yield (0.01%) dropped below the 3-month yield (0.02%), while the longer-term rates continued to rise. Overall, the data shows a consistent upward trend in yields for all maturities over this period, with the 30-year yield increasing from 2.57% to 2.58% and the 10-year yield climbing from 1.92% to 1.96%.<|im_end|>\n",
+      "stop": "eos"
+    },
+    {
+      "id": "p-treasury-08",
+      "A": "object-2",
+      "B": "object-1",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "These measurements capture daily fluctuations in US Treasury yields across a spectrum of maturities, revealing a highly volatile and inverted yield curve during the first week of April 2015. A striking exception to normal term structure behavior is the severe inversion observed on April 6, where the 1-month yield (0.89%) and 3-month yield (1.4%) were significantly higher than the 10-year yield (0.03%) and 30-year yield (0.52%). This anomaly persisted into April 7 and 8, with the 1-month yield spiking to 0.24% and 0.03% respectively while long-term rates remained suppressed, before the curve began to normalize slightly by April 10 as the 1-year yield surged to 2.27%.<|im_end|>\n",
+      "stop": "eos"
+    },
+    {
+      "id": "p-treasury-09",
+      "A": "object-1",
+      "B": "object-2",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "These measurements represent daily US Treasury yields across various maturities, where each integer must be divided by 100 to obtain the actual percentage rate. The data reveals a highly volatile and inverted yield curve on April 6, 2015, where the 1-month yield (0.89%) was significantly lower than the 3-month yield (1.40%), but the curve steepened dramatically by April 7 as the 3-month rate surged to 1.31% while the 1-month rate dropped to 0.24%. Furthermore, the 10-year yield exhibits extreme instability, swinging from a low of 0.03% on April 6 to a high of 0.51% on April 9, indicating significant market uncertainty during this week.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-treasury-10",
+      "A": "object-1",
+      "B": "object-2",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "On April 6, 2015, the Treasury yield curve was inverted at the short end, with the 1-month and 3-month rates at 0.02% and 0.03% respectively, both lower than the 6-month rate of 0.09%. Throughout the five-day period from April 6 to April 10, the long-term yields remained relatively stable, with the 10-year and 30-year rates hovering between 1.94% and 1.96%, and 2.45% to 2.47% respectively. In contrast, the short-term rates stayed flat at 0.02% and 0.03% for the 1-month and 3-month maturities, while the 6-month, 1-year, and 2-year yields held steady at 0.09%, 0.23%, and 0.51% throughout the week.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-treasury-11",
+      "A": "object-2",
+      "B": "object-1",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "On April 6, 2015, the Treasury yield curve was inverted at the short end, with the 1-month and 3-month rates at 0.02% and 0.04% respectively, both lower than the 6-month rate of 0.09%. Throughout the five-day period from April 6 to April 10, the longer-term yields remained relatively stable, with the 10-year and 30-year rates holding steady at 1.94% and 2.67%. In contrast, the short-term rates fluctuated slightly, with the 1-month yield rising to 0.03% on April 10, while the 2-year and 5-year yields stayed constant at 0.54% and 1.34% throughout the week.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-treasury-12",
+      "A": "object-1",
+      "B": "object-2",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "The provided dataset contains no observable yield data for any of the listed US Treasury maturities, as every cell in the visible rows is marked with a question mark indicating withheld evidence. Consequently, it is impossible to describe any relationships, trends, or exceptions regarding interest rate movements between these dates because the underlying scalar values are entirely missing. Without the actual numerical yields, no analysis of the investment basis or annualized percent changes can be performed for the period from April 6 to April 10, 2015.",
+      "stop": "eos"
+    }
+  ]
+}

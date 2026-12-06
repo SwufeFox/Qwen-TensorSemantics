@@ -1,0 +1,31 @@
+{
+  "base": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "seed": 751,
+  "epochs": 2,
+  "steps": 64,
+  "arm": "soft",
+  "alignment": "decorrelated",
+  "objects_sha256": "065aab57e2471c138cbd8476e791f827059e35a711f55996223b844efbee3929",
+  "captions_sha256": "8c9e99e67d05ee8d67d4b41a821c305941d38909a38ee0fee98c692e36888ce9",
+  "numeric_adapter_sha256": "85e5f9272cb80436091a4a351c77cfe2d38c3bd37bcc0f341d98748faf0034d5",
+  "peak_lr": 0.0001,
+  "published_captions": false,
+  "objective": "correct-pair caption CE including EOS plus signed within-object preference",
+  "train_numeric": true,
+  "source_contrast": true,
+  "tau": 0.1,
+  "within_object": true,
+  "initial_numeric_parameters_sha256": "0b753c393b6cb1052c3f6c552b6385b0635179fb9ad94e6f7615a1b502e7a68a",
+  "field_frame": "decimal-center-v1",
+  "trainable_lm_parameters": 0,
+  "trainable": {
+    "literal.table": 802816,
+    "literal.missing": 8192,
+    "encode.weight": 262144,
+    "encode.bias": 32,
+    "mix.weight": 4096,
+    "mix.bias": 32,
+    "decode.weight": 262144
+  }
+}

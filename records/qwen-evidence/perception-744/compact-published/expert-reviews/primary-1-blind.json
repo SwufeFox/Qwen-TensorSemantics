@@ -1,0 +1,388 @@
+[
+  {
+    "id": "p-1-1",
+    "A": {
+      "kind": "matrix",
+      "field": "Table 4: Error counts out of 100 randomly sampled examples from the DeEn test set.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "Error Type",
+          "type": "nominal",
+          "labels": [
+            "Lexical Choice",
+            "Compounds",
+            "Proper Names",
+            "Morphological",
+            "Other lexical",
+            "Dropped Content"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "BPE",
+            "Char"
+          ]
+        }
+      ],
+      "values": [
+        [
+          7,
+          0
+        ],
+        [
+          19,
+          8
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    "B": {
+      "kind": "matrix",
+      "field": "Table 4: Error counts out of 100 randomly sampled examples from the DeEn test set.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "Error Type",
+          "type": "nominal",
+          "labels": [
+            "Lexical Choice",
+            "Compounds",
+            "Proper Names",
+            "Morphological",
+            "Other lexical",
+            "Dropped Content"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "BPE",
+            "Char"
+          ]
+        }
+      ],
+      "values": [
+        [
+          19,
+          8
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          7,
+          0
+        ]
+      ]
+    },
+    "description": "BPE and character sys [CONTINUE] tems differ most in the number of lexical choice errors, and in the extent to which they drop content. [CONTINUE] Regarding lexical choice, the two systems differ not only in the number of errors, but in the nature of those errors. In particular, the BPE model had more trouble handling German compound nouns. [CONTINUE] We also found that both systems occasionally mistranslate proper names."
+  },
+  {
+    "id": "p-1-2",
+    "A": {
+      "kind": "matrix",
+      "field": "Table 1: Investigations of WDB with different growth rates on Set5 with scaling factor 4.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "Index",
+          "type": "nominal",
+          "labels": [
+            "PSNR",
+            "SSIM"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "DB-12",
+            "WDB-12",
+            "DB-24",
+            "WDB-24",
+            "DB-48",
+            "WDB-48"
+          ]
+        }
+      ],
+      "values": [
+        [
+          31.27,
+          31.28,
+          31.65,
+          31.71,
+          31.82,
+          31.89
+        ],
+        [
+          0.8911,
+          0.8916,
+          0.8956,
+          0.8957,
+          0.897,
+          0.8975
+        ]
+      ]
+    },
+    "B": {
+      "kind": "matrix",
+      "field": "Table 1: Investigations of WDB with different growth rates on Set5 with scaling factor 4.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "Index",
+          "type": "nominal",
+          "labels": [
+            "PSNR",
+            "SSIM"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "DB-12",
+            "WDB-12",
+            "DB-24",
+            "WDB-24",
+            "DB-48",
+            "WDB-48"
+          ]
+        }
+      ],
+      "values": [
+        [
+          0.8911,
+          0.8916,
+          0.8956,
+          0.8957,
+          0.897,
+          0.8975
+        ],
+        [
+          31.27,
+          31.28,
+          31.65,
+          31.71,
+          31.82,
+          31.89
+        ]
+      ]
+    },
+    "description": "which weights are fixed and equal to 1. As shown in Table 1, by adopting a group of trainable weights, WDB can consistently achieve higher scores than DB when setting different growth rates. It achieves more apparent PSNR promotion with growth rates increased."
+  },
+  {
+    "id": "p-1-3",
+    "A": {
+      "kind": "matrix",
+      "field": "Table 3: Error analysis on 50 FP and 50 FN (random from test) for different settings. Clause boundaries are: newlines and sub-clause or sentence boundaries. Error categories are not mutually exclusive.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "Error Type",
+          "type": "nominal",
+          "labels": [
+            "Cross-Clause Relations (CCR)",
+            "Infrequent Arguments (<10)",
+            "Frequent Arguments (>250)",
+            "Mistake in Ground-Truth",
+            "Other"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "RC + SG",
+            "RC (SG fixed)",
+            "RC (SG init.)"
+          ]
+        }
+      ],
+      "values": [
+        [
+          42,
+          39,
+          36
+        ],
+        [
+          11,
+          15,
+          26
+        ],
+        [
+          37,
+          50,
+          40
+        ],
+        [
+          10,
+          8,
+          5
+        ],
+        [
+          21,
+          15,
+          28
+        ]
+      ]
+    },
+    "B": {
+      "kind": "matrix",
+      "field": "Table 3: Error analysis on 50 FP and 50 FN (random from test) for different settings. Clause boundaries are: newlines and sub-clause or sentence boundaries. Error categories are not mutually exclusive.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "Error Type",
+          "type": "nominal",
+          "labels": [
+            "Cross-Clause Relations (CCR)",
+            "Infrequent Arguments (<10)",
+            "Frequent Arguments (>250)",
+            "Mistake in Ground-Truth",
+            "Other"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "RC + SG",
+            "RC (SG fixed)",
+            "RC (SG init.)"
+          ]
+        }
+      ],
+      "values": [
+        [
+          21,
+          15,
+          28
+        ],
+        [
+          42,
+          39,
+          36
+        ],
+        [
+          11,
+          15,
+          26
+        ],
+        [
+          37,
+          50,
+          40
+        ],
+        [
+          10,
+          8,
+          5
+        ]
+      ]
+    },
+    "description": "From Table 3 we can see that all models have difficulties with distant relations that cross sentence or clause boundaries (CCR). [CONTINUE] Furthermore, arguments that are frequent in the supervised data (> 250) are a dominant error category. [CONTINUE] Furthermore it can be noticed that RC+SG has less errors for infrequent arguments (< 10) in the supervised data."
+  },
+  {
+    "id": "p-1-4",
+    "A": {
+      "kind": "matrix",
+      "field": "TABLE I: Number of Venues and Venue Movements for each city",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "[BOLD] City",
+          "type": "nominal",
+          "labels": [
+            "Chicago",
+            "New York"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "[BOLD] Venues",
+            "[BOLD] Unique Movements"
+          ]
+        }
+      ],
+      "values": [
+        [
+          13904,
+          5396723
+        ],
+        [
+          32971,
+          5296809
+        ]
+      ]
+    },
+    "B": {
+      "kind": "matrix",
+      "field": "TABLE I: Number of Venues and Venue Movements for each city",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "[BOLD] City",
+          "type": "nominal",
+          "labels": [
+            "Chicago",
+            "New York"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "[BOLD] Venues",
+            "[BOLD] Unique Movements"
+          ]
+        }
+      ],
+      "values": [
+        [
+          32971,
+          5296809
+        ],
+        [
+          13904,
+          5396723
+        ]
+      ]
+    },
+    "description": "The check-in information describes an aggregated count of all movements from one venue to another, separated by month and five time intervals: Morning, Midday, Afternoon, Night and Overnight. In the collected data, we focus on the two cities mentioned above for the year of 2018. The aggregated number of venues and number of total venue movements are summarised in Table I."
+  }
+]

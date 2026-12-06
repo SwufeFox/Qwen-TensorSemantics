@@ -1,0 +1,24 @@
+{
+  "completed": {
+    "resume-open-optimizer": {
+      "seconds": 77.08909487724304,
+      "argv": [
+        "-c",
+        "import hashlib, json, os, subprocess, sys, tempfile, time\nfrom pathlib import Path\nimport torch\nsrc=Path('output/open-alignment/absolute/fit')\ndef sha(p):\n    with p.open('rb') as f: return hashlib.file_digest(f,'sha256').hexdigest()\nassert (src/'summary.json').is_file()\nstarted=time.time();source_state=sha(src/'checkpoint.pt')\nwith tempfile.TemporaryDirectory(prefix='verified-open-resume-',dir='.') as tmp:\n    dest=Path(tmp);os.link(src/'checkpoint.pt',dest/'checkpoint.pt')\n    argv=['-m','scripts.qwen_perception_open_fit','--base9','base','--initial','output/fit/adapter.pt','--train','records/qwen-evidence/perception-744/data/train.jsonl','--out',str(dest),'--steps','96','--seed','749','--objective','absolute','--resume']\n    subprocess.run([sys.executable,*argv],check=True)\n    saved=torch.load(src/'adapter.pt',map_location='cpu',weights_only=True);reloaded=torch.load(dest/'adapter.pt',map_location='cpu',weights_only=True)\n    assert saved['step']==reloaded['step']==96 and saved['adapter'].keys()==reloaded['adapter'].keys()\n    assert all(torch.equal(t,reloaded['adapter'][k]) for k,t in saved['adapter'].items())\n    assert {k:v for k,v in saved.items() if k!='adapter'}=={k:v for k,v in reloaded.items() if k!='adapter'}\n    assert sha(src/'checkpoint.pt')==sha(dest/'checkpoint.pt')==source_state and sha(src/'train.jsonl')==sha(dest/'train.jsonl')\n    result={'steps_loaded':96,'new_optimizer_updates':0,'optimizer_sha256':source_state,'source_export_sha256':sha(src/'adapter.pt'),'resumed_export_sha256':sha(dest/'adapter.pt'),'bitwise_equal_state_tensors':len(saved['adapter']),'training_trace_sha256':sha(src/'train.jsonl'),'resume_seconds':time.time()-started,'scope':'Run the normal --resume path from the final optimizer state in an isolated directory. Model tensors, config and all prior updates were preserved.'}\nPath('output/open-resume-verification.json').write_text(json.dumps(result,indent=2)+'\\n')\n"
+      ]
+    }
+  },
+  "started": 1796526694.9738774,
+  "selection_sha256": "2e9bf6a6d4a0184a0eb75ab8a0dccfd73aea36898a5cce3da8efdaabac315f9b",
+  "verified_weights": {
+    "records/qwen-evidence/cell-binding/seed741/literal/adapter.pt": "ad06563cfaacaa230e75d5919a51196642db9528cd853820b6118cf3332adc03",
+    "output/fit/adapter.pt": "24cbb209b25de5d8a5248d7c714d340e8262c9a8201a8b1c38def6f6f1bf24e8",
+    "output/grounded/language.pt": "c088b22fc4e0da3c08270f4ce443cbf6926bae0e19434d82047d37e1497031e4",
+    "records/qwen-evidence/perception-744/places/codec.pt": "6a51c96e9ffe6920869cc6b9d1c20429341ad60e4886f320ff0ccd7c793f3766"
+  },
+  "selection_verified_epoch": 1796526695.0136175,
+  "status": "complete",
+  "phase": "finished",
+  "phase_started": 1796526695.0138443,
+  "ended": 1796526772.1032834
+}

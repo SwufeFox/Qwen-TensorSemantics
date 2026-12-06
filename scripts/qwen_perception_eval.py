@@ -21,6 +21,8 @@ import re
 import sys
 from time import perf_counter
 
+from tensor_semantics.protocol import panel_axis_labels
+
 
 ARMS = ('facts', 'text', 'blank', 'soft', 'place', 'coefficients', 'place_blank')
 BOOL_TOKENS = 24
@@ -81,7 +83,8 @@ def load_split(directory, split, limit_scenes=None):
         kind = 'fields' if 'fields' in obj else obj['kind']
         field_axis = f"{len(obj['fields'])}x" if kind == 'fields' else ''
         case['kind'] = kind
-        case['shape'] = f"{kind}:{field_axis}{len(obj['dates'])}x{len(obj['assets'])}"
+        row_labels, column_labels = panel_axis_labels(obj)
+        case['shape'] = f"{kind}:{field_axis}{len(row_labels)}x{len(column_labels)}"
     hashes = {p.name: _digest(p) for p in (cases_path, objects_path)}
     manifest = directory / 'design.json'
     if manifest.is_file():
@@ -269,12 +272,27 @@ def question_suffix(question, is_open, after, answer_style='direct'):
     return '\n' + question + ('' if is_open else instruction) + after
 
 
+def thinking_final_start(tokenizer, ids):
+    """Return the first final-answer position, or None while reasoning is unclosed."""
+    close = tokenizer.convert_tokens_to_ids('</think>')
+    if close is None or close == tokenizer.unk_token_id:
+        raise ValueError('expected a native Qwen thinking delimiter')
+    try:
+        return ids.index(close) + 1
+    except ValueError:
+        return None
+
+
 def _end_tokens(*values):
     result = set()
     for ids in values:
         if ids is not None:
             result.update([ids] if isinstance(ids, int) else ids)
     return result
+
+
+def generation_end_ids(lm, tokenizer):
+    return _end_tokens(tokenizer.eos_token_id, lm.config.eos_token_id, lm.generation_config.eos_token_id)
 
 
 def _prefill(lm, prefix, suffix_ids, use_cache):
@@ -343,7 +361,7 @@ def decoder_context(lm, language, numeric_checkpoint):
 
 
 class _Runner:
-    def __init__(self, lm, tok, device, batch_size, answer_style, open_tokens):
+    def __init__(self, lm, tok, device, batch_size, answer_style, open_tokens, *, open_thinking=False):
         import torch
         from tensor_semantics.qwen import chat_frame
         self.torch = torch
@@ -354,8 +372,19 @@ class _Runner:
         self.embedding = lm.get_input_embeddings()
         self.head = lm.get_output_embeddings()
         self.before, self.after = chat_frame(tok)
+        self.open_thinking = open_thinking
+        self.open_after = self.after
+        if open_thinking:
+            before, self.open_after = chat_frame(tok, thinking=True)
+            if before != self.before:
+                raise ValueError('native reasoning changed the whole-object prefix')
         self.encode = lru_cache(maxsize=8192)(lambda text: tok.encode(text, add_special_tokens=False))
-        self.eos = _end_tokens(tok.eos_token_id, lm.config.eos_token_id, lm.generation_config.eos_token_id)
+        self.eos = generation_end_ids(lm, tok)
+
+    def suffix(self, case):
+        is_open = case['gold'] is None
+        after = self.open_after if is_open else self.after
+        return self.encode(question_suffix(case['question'], is_open, after, self.answer_style))
 
     def ids(self, values):
         return self.torch.tensor(values, device=self.device, dtype=self.torch.long)
@@ -442,7 +471,7 @@ class _Runner:
         began = self.now()
         if prefix is None:
             prefix = self.prefix(record, arm, adapter)
-        suffixes = [self.encode(question_suffix(c['question'], c['gold'] is None, self.after, self.answer_style)) for c in cases]
+        suffixes = [self.suffix(c) for c in cases]
         timings['input_seconds'] += self.now() - began
         answers = None
         if len(prefix) >= 2048 and len(cases) > 1 and report['cache_fallback'] is None:
@@ -483,10 +512,18 @@ class _Runner:
             return self.tok.decode(tokens, clean_up_tokenization_spaces=False, skip_special_tokens=False)
         stopped = ids[-1] in self.eos
         raw = decode(ids)
+        body = ids[:-1] if stopped else ids
+        extra = {}
+        if self.open_thinking and case['gold'] is None:
+            offset = thinking_final_start(self.tok, body)
+            extra['thinking_final_start'] = offset
+            response = '' if offset is None else decode(body[offset:])
+        else:
+            response = decode(body) if stopped else raw
         return dict(id=case['id'], arm=arm, token_ids=ids, raw_text=raw,
-                    response=decode(ids[:-1]) if stopped else raw, stop_reason='eos' if stopped else 'length',
+                    response=response, stop_reason='eos' if stopped else 'length',
                     answer_style=self.answer_style, prefix_tokens=prefix_length, suffix_tokens=suffix_length,
-                    cache_mode=cache_mode)
+                    cache_mode=cache_mode, **extra)
 
     def grouped_rows(self, objects, by_object, arm, adapter, report):
         # Every branch has its own object and recurrent state. Restrict the shared
@@ -502,7 +539,7 @@ class _Runner:
                 continue
             for case in cases:
                 is_open = case['gold'] is None
-                suffix = self.encode(question_suffix(case['question'], is_open, self.after, self.answer_style))
+                suffix = self.suffix(case)
                 pending[is_open].append((len(prefix) + len(suffix), key, prefix, suffix, case))
         for is_open, items in pending.items():
             items.sort(key=lambda entry: entry[0])
@@ -545,7 +582,8 @@ class _Runner:
                     mode = 'independent_objects_batched'
                 if report['batch_fallback'] is not None:
                     began = self.now()
-                    answers = [greedy(self.lm, prefix, suffix, max_new_tokens=cap) for _, _, prefix, suffix, _ in chunk]
+                    answers = [greedy(self.lm, prefix, suffix, eos_token_ids=self.eos, max_new_tokens=cap)
+                               for _, _, prefix, suffix, _ in chunk]
                     timings['generation_seconds'] += self.now() - began
                     mode = 'independent'
                 for (_, key, prefix, suffix, case), ids in zip(chunk, answers, strict=True):
@@ -577,6 +615,7 @@ def prior_generations(directory, cases, arm, report):
     keys = ('arm', 'split', 'data_sha256', 'adapter_sha256', 'language_sha256', 'answer_style')
     if (any(summary.get(k) != report.get(k) for k in keys) or summary['predictions_sha256'] != _digest(source)
             or summary.get('scalar_only', False) != report.get('scalar_only', False)
+            or summary.get('open_thinking', False) != report.get('open_thinking', False)
             or summary['pretrained']['config_digests'] != report['pretrained']['config_digests']):
         raise ValueError('saved generation identities differ from this experiment')
     matched = score_rows(cases, _jsonl(source), arm)
@@ -614,9 +653,11 @@ def run_gpu(args):
     tok = transformers.AutoTokenizer.from_pretrained(source, revision=revision, use_fast=True)
     lm = load_qwen(source, revision, device, MARKET_LAYERS, False, attention_lora=True).requires_grad_(False).eval()
     numeric_path = (args.adapter or LITERAL_CHECKPOINT) if 'soft' in arms else None
-    decoder = decoder_context(lm, args.language, numeric_path)
+    language_parent = numeric_path or (args.codec if 'place' in arms or 'place_blank' in arms else None)
+    decoder = decoder_context(lm, args.language, language_parent)
     language_sha = _digest(args.language) if args.language is not None else None
-    runner = _Runner(lm, tok, device, args.batch_size, args.answer_style, args.open_tokens)
+    runner = _Runner(lm, tok, device, args.batch_size, args.answer_style, args.open_tokens,
+                     open_thinking=getattr(args, 'open_thinking', False))
     identity = dict(model=MODEL_9B, requested_revision=revision, local_source=str(source),
                     loader_commit=getattr(lm.config, '_commit_hash', None), torch=torch.__version__,
                     transformers=transformers.__version__, gpu=torch.cuda.get_device_name(device),
@@ -642,15 +683,17 @@ def run_gpu(args):
                     if not isinstance(adapter, ObjectAdapter):
                         raise ValueError('this checkpoint has no object-context residual to ablate')
                     adapter = adapter.literal
-            elif arm == 'place':
+            elif arm == 'place' or (arm == 'place_blank' and args.codec is not None):
                 from scripts.qwen_perception_places import load_places
-                adapter_path = args.codec
-                adapter_sha = _digest(adapter_path)
-                adapter = load_places(adapter_path, device)
+                codec = load_places(args.codec, device)
+                if arm == 'place' or codec.native_notation:
+                    adapter = codec
+                    adapter_path = args.codec
+                    adapter_sha = _digest(adapter_path)
             report = dict(arm=arm, split=args.split, limit_scenes=args.limit_scenes, data_sha256=hashes,
                           pretrained=identity, adapter_sha256=adapter_sha, adapter_path=str(adapter_path) if adapter_path else None,
                           language_sha256=language_sha,
-                          scalar_only=args.scalar_only,
+                          scalar_only=args.scalar_only, open_thinking=runner.open_thinking,
                           shared_model_setup_seconds=setup_seconds, cache_checks=[], cache_fallback=None, independent_objects=0,
                           batch_objects=args.batch_objects, batch_checks=[], batch_fallback=None,
                           answer_style=args.answer_style, max_new_tokens=dict(boolean=runner.bool_tokens, open=runner.open_tokens),
@@ -737,6 +780,7 @@ def main(argv=None):
         parser.add_argument('--codec', type=Path, help='learned fixed-point digit embedding checkpoint')
         parser.add_argument('--answer-style', choices=('direct', 'evidence'), default='direct')
         parser.add_argument('--open-tokens', type=int, default=OPEN_TOKENS)
+        parser.add_argument('--open-thinking', action='store_true', help='use native reasoning for open questions and expose the delivered final answer')
         parser.add_argument('--language', type=Path, help='optional grounded decoder LoRA checkpoint')
         parser.add_argument('--finish-incomplete', action='store_true', help='ask for a native final token after unparseable rationale')
         parser.add_argument('--replay', type=Path, help='reuse first-pass generations and only complete unparseable rationales')

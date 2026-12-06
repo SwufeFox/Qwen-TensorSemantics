@@ -1,0 +1,54 @@
+{
+  "local_train_environment": {
+    "transformers": "4.49.0",
+    "torch": "2.6.0+cpu",
+    "targeted_command": "pytest -q tests/test_protocol.py tests/test_qwen_perception_*.py tests/test_qwen_cell_binding.py tests/test_qwen_cell_comparison_trace.py tests/test_qwen_generic_readout.py tests/test_qwen_literal_alignment.py tests/test_qwen_expression_transfer.py tests/test_qwen_expression_panel.py tests/test_qwen_expression_score.py tests/test_qwen_tensor_layout.py tests/test_tensor_qa.py",
+    "passed": 249,
+    "failed": 1,
+    "skipped": 2,
+    "environmental_cause": "The local train extra lacks transformers.models.qwen3_5. The skipped cases require Transformers >=5.3.0."
+  },
+  "target_runtime_cpu": {
+    "transformers": "5.3.0",
+    "torch": "2.14.1+cu130",
+    "CUDA_VISIBLE_DEVICES": "",
+    "checks": [
+      {
+        "files": [
+          "tests/test_qwen_cell_binding.py"
+        ],
+        "passed": 2,
+        "seconds": 7.5,
+        "test_file_sha256": "d7aedbb484412f88081320ac1e4271bdb8f640ccd06e9b00888cfe3481a3b651"
+      },
+      {
+        "files": [
+          "tests/test_tensor_qa.py",
+          "tests/test_qwen_perception_eval.py"
+        ],
+        "passed": 30,
+        "seconds": 7.92,
+        "sha256": {
+          "test_tensor_qa.py": "0fff6484c08cc79ceb1510ae185858bb164d8a233e882f6bec80de2b6a03be41",
+          "test_qwen_perception_eval.py": "8d5230cf8f0c708531e4053976a668e8c8cccead2f615f32d3eeb1846a17d0b7"
+        }
+      }
+    ]
+  },
+  "local_real_tokenizer": {
+    "native_close_token": 248069,
+    "direct_after_positions": 9,
+    "thinking_after_positions": 7,
+    "empty_previous_answer_rejected": true
+  },
+  "actual_stored_cpu_replays": {
+    "state_results_sha256": "01a9b4b7e29b923d3d2dbd290a98be54c252aa1f6a750fdef3944bb244228960",
+    "published_confirmation_sha256": "9be1bf2041889ef2edfa2ca3061713746cfc4439d82315e8ace6b360326570e9"
+  },
+  "final_local_perception_and_protocol": {
+    "command": "pytest -q tests/test_protocol.py tests/test_qwen_perception_*.py",
+    "passed": 207,
+    "elapsed_pytest_seconds": 17.81,
+    "includes_budgeted_final_replay_branches": true
+  }
+}

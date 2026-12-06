@@ -1,0 +1,845 @@
+{
+  "arms": {
+    "raw_digits_masked": {
+      "overall": {
+        "charts": 16,
+        "positive": 7,
+        "zero": 6,
+        "negative": 3,
+        "mean_nats_per_token": 0.007853954466656987,
+        "median_nats_per_token": 0.0
+      },
+      "by_stratum": {
+        "CL": {
+          "charts": 8,
+          "positive": 5,
+          "zero": 2,
+          "negative": 1,
+          "mean_nats_per_token": 0.006236932781746196,
+          "median_nats_per_token": 0.0026232452774517245
+        },
+        "Other": {
+          "charts": 8,
+          "positive": 2,
+          "zero": 4,
+          "negative": 2,
+          "mean_nats_per_token": 0.009470976151567778,
+          "median_nats_per_token": 0.0
+        }
+      },
+      "relational": {
+        "charts": 9,
+        "positive": 5,
+        "zero": 3,
+        "negative": 1,
+        "mean_nats_per_token": 0.010740609998375561,
+        "median_nats_per_token": 0.001449158318185706
+      },
+      "clean_relational_count": 8,
+      "numeric_sha256": "39b412a5ff04700afc1a6c3ff7f6bd34b458f714bf65fe286a98df347bbdfbd1",
+      "language_sha256": null
+    },
+    "shared_digits_masked": {
+      "overall": {
+        "charts": 16,
+        "positive": 5,
+        "zero": 8,
+        "negative": 3,
+        "mean_nats_per_token": 0.004487060825751704,
+        "median_nats_per_token": 0.0
+      },
+      "by_stratum": {
+        "CL": {
+          "charts": 8,
+          "positive": 2,
+          "zero": 4,
+          "negative": 2,
+          "mean_nats_per_token": 0.0012861167061292145,
+          "median_nats_per_token": 0.0
+        },
+        "Other": {
+          "charts": 8,
+          "positive": 3,
+          "zero": 4,
+          "negative": 1,
+          "mean_nats_per_token": 0.007688004945374194,
+          "median_nats_per_token": 0.0
+        }
+      },
+      "relational": {
+        "charts": 9,
+        "positive": 2,
+        "zero": 5,
+        "negative": 2,
+        "mean_nats_per_token": 0.002067037269516033,
+        "median_nats_per_token": 0.0
+      },
+      "clean_relational_count": 8,
+      "numeric_sha256": null,
+      "language_sha256": null
+    },
+    "exact_raw": {
+      "overall": {
+        "charts": 16,
+        "positive": 10,
+        "zero": 0,
+        "negative": 6,
+        "mean_nats_per_token": 0.01178637461733048,
+        "median_nats_per_token": 0.0022234402177685464
+      },
+      "by_stratum": {
+        "CL": {
+          "charts": 8,
+          "positive": 6,
+          "zero": 0,
+          "negative": 2,
+          "mean_nats_per_token": 0.014211687559333996,
+          "median_nats_per_token": 0.003693554006410249
+        },
+        "Other": {
+          "charts": 8,
+          "positive": 4,
+          "zero": 0,
+          "negative": 4,
+          "mean_nats_per_token": 0.009361061675326965,
+          "median_nats_per_token": -0.0010697449357357502
+        }
+      },
+      "relational": {
+        "charts": 9,
+        "positive": 8,
+        "zero": 0,
+        "negative": 1,
+        "mean_nats_per_token": 0.03206214285783382,
+        "median_nats_per_token": 0.004727094351256067
+      },
+      "clean_relational_count": 8,
+      "numeric_sha256": null,
+      "language_sha256": null
+    }
+  },
+  "per_chart": [
+    {
+      "model": "raw_digits_masked",
+      "scene": "scigen-CL-127",
+      "id": "scigen-CL-127/author",
+      "stratum": "CL",
+      "audit": {
+        "choice": "original",
+        "basis": "relationship",
+        "original_contradicted": false
+      },
+      "tokens": 60,
+      "original_mean_logp": -2.6338430713512935,
+      "changed_mean_logp": -2.635292229669479,
+      "margin_nats_per_token": 0.001449158318185706
+    },
+    {
+      "model": "raw_digits_masked",
+      "scene": "scigen-CL-294",
+      "id": "scigen-CL-294/author",
+      "stratum": "CL",
+      "audit": {
+        "choice": "original",
+        "basis": "relationship",
+        "original_contradicted": false
+      },
+      "tokens": 59,
+      "original_mean_logp": -2.502594569740892,
+      "changed_mean_logp": -2.51106798312463,
+      "margin_nats_per_token": 0.00847341338373786
+    },
+    {
+      "model": "raw_digits_masked",
+      "scene": "scigen-CL-297",
+      "id": "scigen-CL-297/author",
+      "stratum": "CL",
+      "audit": {
+        "choice": "undetermined",
+        "basis": "none",
+        "original_contradicted": false
+      },
+      "tokens": 80,
+      "original_mean_logp": -2.845900836790679,
+      "changed_mean_logp": -2.857368396644597,
+      "margin_nats_per_token": 0.011467559853918008
+    },
+    {
+      "model": "raw_digits_masked",
+      "scene": "scigen-CL-271",
+      "id": "scigen-CL-271/author",
+      "stratum": "CL",
+      "audit": {
+        "choice": "original",
+        "basis": "relationship",
+        "original_contradicted": true
+      },
+      "tokens": 91,
+      "original_mean_logp": -2.489120376102209,
+      "changed_mean_logp": -2.5376343305127063,
+      "margin_nats_per_token": 0.04851395441049711
+    },
+    {
+      "model": "raw_digits_masked",
+      "scene": "scigen-CL-319",
+      "id": "scigen-CL-319/author",
+      "stratum": "CL",
+      "audit": {
+        "choice": "original",
+        "basis": "relationship",
+        "original_contradicted": false
+      },
+      "tokens": 93,
+      "original_mean_logp": -2.925965348571559,
+      "changed_mean_logp": -2.902159392622472,
+      "margin_nats_per_token": -0.023805955949086854
+    },
+    {
+      "model": "raw_digits_masked",
+      "scene": "scigen-CL-485",
+      "id": "scigen-CL-485/author",
+      "stratum": "CL",
+      "audit": {
+        "choice": "undetermined",
+        "basis": "none",
+        "original_contradicted": false
+      },
+      "tokens": 42,
+      "original_mean_logp": -2.947289407098045,
+      "changed_mean_logp": -2.947289407098045,
+      "margin_nats_per_token": 0.0
+    },
+    {
+      "model": "raw_digits_masked",
+      "scene": "scigen-CL-400",
+      "id": "scigen-CL-400/author",
+      "stratum": "CL",
+      "audit": {
+        "choice": "original",
+        "basis": "relationship",
+        "original_contradicted": false
+      },
+      "tokens": 66,
+      "original_mean_logp": -2.4703643577963565,
+      "changed_mean_logp": -2.4703643577963565,
+      "margin_nats_per_token": 0.0
+    },
+    {
+      "model": "raw_digits_masked",
+      "scene": "scigen-CL-75",
+      "id": "scigen-CL-75/author",
+      "stratum": "CL",
+      "audit": {
+        "choice": "original",
+        "basis": "relationship",
+        "original_contradicted": false
+      },
+      "tokens": 80,
+      "original_mean_logp": -2.4805128556072304,
+      "changed_mean_logp": -2.484310187843948,
+      "margin_nats_per_token": 0.003797332236717743
+    },
+    {
+      "model": "raw_digits_masked",
+      "scene": "scigen-Other-60",
+      "id": "scigen-Other-60/author",
+      "stratum": "Other",
+      "audit": {
+        "choice": "undetermined",
+        "basis": "none",
+        "original_contradicted": false
+      },
+      "tokens": 64,
+      "original_mean_logp": -2.2169676174917186,
+      "changed_mean_logp": -2.21017669880257,
+      "margin_nats_per_token": -0.006790918689148384
+    },
+    {
+      "model": "raw_digits_masked",
+      "scene": "scigen-Other-380",
+      "id": "scigen-Other-380/author",
+      "stratum": "Other",
+      "audit": {
+        "choice": "undetermined",
+        "basis": "none",
+        "original_contradicted": false
+      },
+      "tokens": 52,
+      "original_mean_logp": -3.775252800103492,
+      "changed_mean_logp": -3.8027768504376023,
+      "margin_nats_per_token": 0.027524050334110317
+    },
+    {
+      "model": "raw_digits_masked",
+      "scene": "scigen-Other-408",
+      "id": "scigen-Other-408/author",
+      "stratum": "Other",
+      "audit": {
+        "choice": "original",
+        "basis": "relationship",
+        "original_contradicted": false
+      },
+      "tokens": 54,
+      "original_mean_logp": -2.814549255592283,
+      "changed_mean_logp": -2.814549255592283,
+      "margin_nats_per_token": 0.0
+    },
+    {
+      "model": "raw_digits_masked",
+      "scene": "scigen-Other-337",
+      "id": "scigen-Other-337/author",
+      "stratum": "Other",
+      "audit": {
+        "choice": "undetermined",
+        "basis": "none",
+        "original_contradicted": false
+      },
+      "tokens": 78,
+      "original_mean_logp": -2.855522171647933,
+      "changed_mean_logp": -2.855522171647933,
+      "margin_nats_per_token": 0.0
+    },
+    {
+      "model": "raw_digits_masked",
+      "scene": "scigen-Other-359",
+      "id": "scigen-Other-359/author",
+      "stratum": "Other",
+      "audit": {
+        "choice": "undetermined",
+        "basis": "none",
+        "original_contradicted": false
+      },
+      "tokens": 115,
+      "original_mean_logp": -2.845815201667542,
+      "changed_mean_logp": -2.842612291649794,
+      "margin_nats_per_token": -0.003202910017748195
+    },
+    {
+      "model": "raw_digits_masked",
+      "scene": "scigen-Other-25",
+      "id": "scigen-Other-25/author",
+      "stratum": "Other",
+      "audit": {
+        "choice": "original",
+        "basis": "relationship",
+        "original_contradicted": false
+      },
+      "tokens": 148,
+      "original_mean_logp": -2.274407977162834,
+      "changed_mean_logp": -2.274407977162834,
+      "margin_nats_per_token": 0.0
+    },
+    {
+      "model": "raw_digits_masked",
+      "scene": "scigen-Other-258",
+      "id": "scigen-Other-258/author",
+      "stratum": "Other",
+      "audit": {
+        "choice": "undetermined",
+        "basis": "none",
+        "original_contradicted": false
+      },
+      "tokens": 81,
+      "original_mean_logp": -2.31120853103772,
+      "changed_mean_logp": -2.31120853103772,
+      "margin_nats_per_token": 0.0
+    },
+    {
+      "model": "raw_digits_masked",
+      "scene": "scigen-Other-136",
+      "id": "scigen-Other-136/author",
+      "stratum": "Other",
+      "audit": {
+        "choice": "original",
+        "basis": "relationship",
+        "original_contradicted": false
+      },
+      "tokens": 52,
+      "original_mean_logp": -3.314993339751919,
+      "changed_mean_logp": -3.3732309273372474,
+      "margin_nats_per_token": 0.05823758758532849
+    },
+    {
+      "model": "shared_digits_masked",
+      "scene": "scigen-CL-127",
+      "id": "scigen-CL-127/author",
+      "stratum": "CL",
+      "audit": {
+        "choice": "original",
+        "basis": "relationship",
+        "original_contradicted": false
+      },
+      "tokens": 60,
+      "original_mean_logp": -2.596014040588246,
+      "changed_mean_logp": -2.596014040588246,
+      "margin_nats_per_token": 0.0
+    },
+    {
+      "model": "shared_digits_masked",
+      "scene": "scigen-CL-294",
+      "id": "scigen-CL-294/author",
+      "stratum": "CL",
+      "audit": {
+        "choice": "original",
+        "basis": "relationship",
+        "original_contradicted": false
+      },
+      "tokens": 59,
+      "original_mean_logp": -2.5304299631317333,
+      "changed_mean_logp": -2.5304299631317333,
+      "margin_nats_per_token": 0.0
+    },
+    {
+      "model": "shared_digits_masked",
+      "scene": "scigen-CL-297",
+      "id": "scigen-CL-297/author",
+      "stratum": "CL",
+      "audit": {
+        "choice": "undetermined",
+        "basis": "none",
+        "original_contradicted": false
+      },
+      "tokens": 80,
+      "original_mean_logp": -2.8539150286727817,
+      "changed_mean_logp": -2.8547113227308727,
+      "margin_nats_per_token": 0.0007962940580910072
+    },
+    {
+      "model": "shared_digits_masked",
+      "scene": "scigen-CL-271",
+      "id": "scigen-CL-271/author",
+      "stratum": "CL",
+      "audit": {
+        "choice": "original",
+        "basis": "relationship",
+        "original_contradicted": true
+      },
+      "tokens": 91,
+      "original_mean_logp": -2.4939500843715257,
+      "changed_mean_logp": -2.5134876231775825,
+      "margin_nats_per_token": 0.019537538806056798
+    },
+    {
+      "model": "shared_digits_masked",
+      "scene": "scigen-CL-319",
+      "id": "scigen-CL-319/author",
+      "stratum": "CL",
+      "audit": {
+        "choice": "original",
+        "basis": "relationship",
+        "original_contradicted": false
+      },
+      "tokens": 93,
+      "original_mean_logp": -3.004571455657252,
+      "changed_mean_logp": -3.0004052272227955,
+      "margin_nats_per_token": -0.004166228434456354
+    },
+    {
+      "model": "shared_digits_masked",
+      "scene": "scigen-CL-485",
+      "id": "scigen-CL-485/author",
+      "stratum": "CL",
+      "audit": {
+        "choice": "undetermined",
+        "basis": "none",
+        "original_contradicted": false
+      },
+      "tokens": 42,
+      "original_mean_logp": -3.0743409690746506,
+      "changed_mean_logp": -3.0743409690746506,
+      "margin_nats_per_token": 0.0
+    },
+    {
+      "model": "shared_digits_masked",
+      "scene": "scigen-CL-400",
+      "id": "scigen-CL-400/author",
+      "stratum": "CL",
+      "audit": {
+        "choice": "original",
+        "basis": "relationship",
+        "original_contradicted": false
+      },
+      "tokens": 66,
+      "original_mean_logp": -2.4545370379187674,
+      "changed_mean_logp": -2.4545370379187674,
+      "margin_nats_per_token": 0.0
+    },
+    {
+      "model": "shared_digits_masked",
+      "scene": "scigen-CL-75",
+      "id": "scigen-CL-75/author",
+      "stratum": "CL",
+      "audit": {
+        "choice": "original",
+        "basis": "relationship",
+        "original_contradicted": false
+      },
+      "tokens": 80,
+      "original_mean_logp": -2.6001830459914346,
+      "changed_mean_logp": -2.594304375210777,
+      "margin_nats_per_token": -0.005878670780657735
+    },
+    {
+      "model": "shared_digits_masked",
+      "scene": "scigen-Other-60",
+      "id": "scigen-Other-60/author",
+      "stratum": "Other",
+      "audit": {
+        "choice": "undetermined",
+        "basis": "none",
+        "original_contradicted": false
+      },
+      "tokens": 64,
+      "original_mean_logp": -2.2363394097101263,
+      "changed_mean_logp": -2.235612475047674,
+      "margin_nats_per_token": -0.0007269346624525497
+    },
+    {
+      "model": "shared_digits_masked",
+      "scene": "scigen-Other-380",
+      "id": "scigen-Other-380/author",
+      "stratum": "Other",
+      "audit": {
+        "choice": "undetermined",
+        "basis": "none",
+        "original_contradicted": false
+      },
+      "tokens": 52,
+      "original_mean_logp": -3.809060375421093,
+      "changed_mean_logp": -3.851824979414232,
+      "margin_nats_per_token": 0.04276460399313908
+    },
+    {
+      "model": "shared_digits_masked",
+      "scene": "scigen-Other-408",
+      "id": "scigen-Other-408/author",
+      "stratum": "Other",
+      "audit": {
+        "choice": "original",
+        "basis": "relationship",
+        "original_contradicted": false
+      },
+      "tokens": 54,
+      "original_mean_logp": -2.8841469222518046,
+      "changed_mean_logp": -2.8841469222518046,
+      "margin_nats_per_token": 0.0
+    },
+    {
+      "model": "shared_digits_masked",
+      "scene": "scigen-Other-337",
+      "id": "scigen-Other-337/author",
+      "stratum": "Other",
+      "audit": {
+        "choice": "undetermined",
+        "basis": "none",
+        "original_contradicted": false
+      },
+      "tokens": 78,
+      "original_mean_logp": -2.8499006843582415,
+      "changed_mean_logp": -2.8499006843582415,
+      "margin_nats_per_token": 0.0
+    },
+    {
+      "model": "shared_digits_masked",
+      "scene": "scigen-Other-359",
+      "id": "scigen-Other-359/author",
+      "stratum": "Other",
+      "audit": {
+        "choice": "undetermined",
+        "basis": "none",
+        "original_contradicted": false
+      },
+      "tokens": 115,
+      "original_mean_logp": -2.853267540403075,
+      "changed_mean_logp": -2.853267540403075,
+      "margin_nats_per_token": 0.0
+    },
+    {
+      "model": "shared_digits_masked",
+      "scene": "scigen-Other-25",
+      "id": "scigen-Other-25/author",
+      "stratum": "Other",
+      "audit": {
+        "choice": "original",
+        "basis": "relationship",
+        "original_contradicted": false
+      },
+      "tokens": 148,
+      "original_mean_logp": -2.273731741856274,
+      "changed_mean_logp": -2.273731741856274,
+      "margin_nats_per_token": 0.0
+    },
+    {
+      "model": "shared_digits_masked",
+      "scene": "scigen-Other-258",
+      "id": "scigen-Other-258/author",
+      "stratum": "Other",
+      "audit": {
+        "choice": "undetermined",
+        "basis": "none",
+        "original_contradicted": false
+      },
+      "tokens": 81,
+      "original_mean_logp": -2.42043820074163,
+      "changed_mean_logp": -2.4307938751392353,
+      "margin_nats_per_token": 0.01035567439760543
+    },
+    {
+      "model": "shared_digits_masked",
+      "scene": "scigen-Other-136",
+      "id": "scigen-Other-136/author",
+      "stratum": "Other",
+      "audit": {
+        "choice": "original",
+        "basis": "relationship",
+        "original_contradicted": false
+      },
+      "tokens": 52,
+      "original_mean_logp": -3.404138888939857,
+      "changed_mean_logp": -3.4132495847745585,
+      "margin_nats_per_token": 0.009110695834701588
+    },
+    {
+      "model": "exact_raw",
+      "scene": "scigen-CL-127",
+      "id": "scigen-CL-127/author",
+      "stratum": "CL",
+      "audit": {
+        "choice": "original",
+        "basis": "relationship",
+        "original_contradicted": false
+      },
+      "tokens": 60,
+      "original_mean_logp": -2.6442155492530826,
+      "changed_mean_logp": -2.646875562914647,
+      "margin_nats_per_token": 0.002660013661564431
+    },
+    {
+      "model": "exact_raw",
+      "scene": "scigen-CL-294",
+      "id": "scigen-CL-294/author",
+      "stratum": "CL",
+      "audit": {
+        "choice": "original",
+        "basis": "relationship",
+        "original_contradicted": false
+      },
+      "tokens": 59,
+      "original_mean_logp": -2.483918262335326,
+      "changed_mean_logp": -2.512981496149377,
+      "margin_nats_per_token": 0.02906323381405107
+    },
+    {
+      "model": "exact_raw",
+      "scene": "scigen-CL-297",
+      "id": "scigen-CL-297/author",
+      "stratum": "CL",
+      "audit": {
+        "choice": "undetermined",
+        "basis": "none",
+        "original_contradicted": false
+      },
+      "tokens": 80,
+      "original_mean_logp": -2.858423928084085,
+      "changed_mean_logp": -2.8746946515631864,
+      "margin_nats_per_token": 0.016270723479101523
+    },
+    {
+      "model": "exact_raw",
+      "scene": "scigen-CL-271",
+      "id": "scigen-CL-271/author",
+      "stratum": "CL",
+      "audit": {
+        "choice": "original",
+        "basis": "relationship",
+        "original_contradicted": true
+      },
+      "tokens": 91,
+      "original_mean_logp": -2.4749123120295384,
+      "changed_mean_logp": -2.475701069032996,
+      "margin_nats_per_token": 0.0007887570034577074
+    },
+    {
+      "model": "exact_raw",
+      "scene": "scigen-CL-319",
+      "id": "scigen-CL-319/author",
+      "stratum": "CL",
+      "audit": {
+        "choice": "original",
+        "basis": "relationship",
+        "original_contradicted": false
+      },
+      "tokens": 93,
+      "original_mean_logp": -2.961194093526912,
+      "changed_mean_logp": -2.947083046002644,
+      "margin_nats_per_token": -0.014111047524267839
+    },
+    {
+      "model": "exact_raw",
+      "scene": "scigen-CL-485",
+      "id": "scigen-CL-485/author",
+      "stratum": "CL",
+      "audit": {
+        "choice": "undetermined",
+        "basis": "none",
+        "original_contradicted": false
+      },
+      "tokens": 42,
+      "original_mean_logp": -2.9355616438136036,
+      "changed_mean_logp": -2.9349961832187894,
+      "margin_nats_per_token": -0.0005654605948142155
+    },
+    {
+      "model": "exact_raw",
+      "scene": "scigen-CL-400",
+      "id": "scigen-CL-400/author",
+      "stratum": "CL",
+      "audit": {
+        "choice": "original",
+        "basis": "relationship",
+        "original_contradicted": false
+      },
+      "tokens": 66,
+      "original_mean_logp": -2.3690806049677176,
+      "changed_mean_logp": -2.443940791252041,
+      "margin_nats_per_token": 0.07486018628432323
+    },
+    {
+      "model": "exact_raw",
+      "scene": "scigen-CL-75",
+      "id": "scigen-CL-75/author",
+      "stratum": "CL",
+      "audit": {
+        "choice": "original",
+        "basis": "relationship",
+        "original_contradicted": false
+      },
+      "tokens": 80,
+      "original_mean_logp": -2.4983724038291255,
+      "changed_mean_logp": -2.5030994981803816,
+      "margin_nats_per_token": 0.004727094351256067
+    },
+    {
+      "model": "exact_raw",
+      "scene": "scigen-Other-60",
+      "id": "scigen-Other-60/author",
+      "stratum": "Other",
+      "audit": {
+        "choice": "undetermined",
+        "basis": "none",
+        "original_contradicted": false
+      },
+      "tokens": 64,
+      "original_mean_logp": -2.226745356367246,
+      "changed_mean_logp": -2.161081877464312,
+      "margin_nats_per_token": -0.065663478902934
+    },
+    {
+      "model": "exact_raw",
+      "scene": "scigen-Other-380",
+      "id": "scigen-Other-380/author",
+      "stratum": "Other",
+      "audit": {
+        "choice": "undetermined",
+        "basis": "none",
+        "original_contradicted": false
+      },
+      "tokens": 52,
+      "original_mean_logp": -3.7470306794678505,
+      "changed_mean_logp": -3.7431043228224063,
+      "margin_nats_per_token": -0.003926356645444162
+    },
+    {
+      "model": "exact_raw",
+      "scene": "scigen-Other-408",
+      "id": "scigen-Other-408/author",
+      "stratum": "Other",
+      "audit": {
+        "choice": "original",
+        "basis": "relationship",
+        "original_contradicted": false
+      },
+      "tokens": 54,
+      "original_mean_logp": -2.7772699590358467,
+      "changed_mean_logp": -2.931382728070107,
+      "margin_nats_per_token": 0.1541127690342603
+    },
+    {
+      "model": "exact_raw",
+      "scene": "scigen-Other-337",
+      "id": "scigen-Other-337/author",
+      "stratum": "Other",
+      "audit": {
+        "choice": "undetermined",
+        "basis": "none",
+        "original_contradicted": false
+      },
+      "tokens": 78,
+      "original_mean_logp": -2.8239059933440354,
+      "changed_mean_logp": -2.814467817734485,
+      "margin_nats_per_token": -0.009438175609550292
+    },
+    {
+      "model": "exact_raw",
+      "scene": "scigen-Other-359",
+      "id": "scigen-Other-359/author",
+      "stratum": "Other",
+      "audit": {
+        "choice": "undetermined",
+        "basis": "none",
+        "original_contradicted": false
+      },
+      "tokens": 115,
+      "original_mean_logp": -2.833217604066569,
+      "changed_mean_logp": -2.8350044708405417,
+      "margin_nats_per_token": 0.0017868667739726618
+    },
+    {
+      "model": "exact_raw",
+      "scene": "scigen-Other-25",
+      "id": "scigen-Other-25/author",
+      "stratum": "Other",
+      "audit": {
+        "choice": "original",
+        "basis": "relationship",
+        "original_contradicted": false
+      },
+      "tokens": 148,
+      "original_mean_logp": -2.2435995394064134,
+      "changed_mean_logp": -2.247636095503072,
+      "margin_nats_per_token": 0.00403655609665865
+    },
+    {
+      "model": "exact_raw",
+      "scene": "scigen-Other-258",
+      "id": "scigen-Other-258/author",
+      "stratum": "Other",
+      "audit": {
+        "choice": "undetermined",
+        "basis": "none",
+        "original_contradicted": false
+      },
+      "tokens": 81,
+      "original_mean_logp": -2.4105851156450235,
+      "changed_mean_logp": -2.3721437053014753,
+      "margin_nats_per_token": -0.0384414103435482
+    },
+    {
+      "model": "exact_raw",
+      "scene": "scigen-Other-136",
+      "id": "scigen-Other-136/author",
+      "stratum": "Other",
+      "audit": {
+        "choice": "original",
+        "basis": "relationship",
+        "original_contradicted": false
+      },
+      "tokens": 52,
+      "original_mean_logp": -3.3067889515973197,
+      "changed_mean_logp": -3.3392106745965204,
+      "margin_nats_per_token": 0.032421722999200764
+    }
+  ],
+  "sentences_sha256": "5c54d62d09158254037e5d082a88699c28ad94cb24955e5de81e151f296bb286",
+  "likelihoods_sha256": "4e9d5ba983700ecaf5f3a818542aff9a4c11891f853414eab286cc5859996aff"
+}

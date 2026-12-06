@@ -1,0 +1,52 @@
+{
+  "conditions": {
+    "matched": {
+      "steps": 128,
+      "charts": 64,
+      "source_views": {
+        "original": 128
+      },
+      "target_tokens": 6320,
+      "actual_seconds": 14.97165505997691,
+      "peak_cuda_bytes": 18612084736,
+      "language_sha256": "4f9c444fb0915690d4a3934454f2a1154e6ee24cab35eb6cc7aca8d96aae65d2",
+      "trace_sha256": "4e160e45bd172742eee1b9d54dbf685529b52db5950a87f0db95f6a69ddcda76",
+      "trainable_parameters": 1277952
+    },
+    "decorrelated": {
+      "steps": 128,
+      "charts": 64,
+      "source_views": {
+        "changed": 64,
+        "original": 64
+      },
+      "target_tokens": 6320,
+      "actual_seconds": 15.103032570008509,
+      "peak_cuda_bytes": 18612084736,
+      "language_sha256": "93c9a78e0113c340f52d5858bfea260734e984ea157f762060e9f3a17506b131",
+      "trace_sha256": "c2401c3b258ded446c86b66c887188c9e351d98c16a69a1ff90e3f9d590f01b9",
+      "trainable_parameters": 1277952
+    }
+  },
+  "matched_steps": 128,
+  "identical": [
+    "initial LoRA bytes",
+    "seed",
+    "optimizer",
+    "order",
+    "prompt",
+    "caption",
+    "token target including EOS",
+    "complete object position count",
+    "learning rate"
+  ],
+  "initial_lora_sha256": "edb5eb6f2b4804b0657cf77b47c812e66259a01459a8c9e971e7affe6ccbc951",
+  "train_payload_sha256": {
+    "objects.jsonl": "5a9121410f839c602412d84dad95a4db2b35e074aa4c1cf18bfe12a2b8334a40",
+    "captions.jsonl": "16503cb83fa0003e2b89968b5565376428f129321e0c8aca4cbddf92f9f06f2c",
+    "source-index.json": "932edb470419c836c90074412ea031f280e8ed296c67550f53bc4e555ca7160f",
+    "source-exclusions.json": "393980f956847e35fa0c618b667a6011539cec8fa96aafea9d73a472393aea12",
+    "input-fidelity.json": "282e19e136b487d55ca5ffb63ef53c677a673df0d4df39293f390e1337a95376"
+  },
+  "numeric_sha256": "6a51c96e9ffe6920869cc6b9d1c20429341ad60e4886f320ff0ccd7c793f3766"
+}

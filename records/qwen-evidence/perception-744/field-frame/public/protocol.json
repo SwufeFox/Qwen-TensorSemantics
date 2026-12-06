@@ -1,0 +1,26 @@
+{
+  "registered_utc": "2026-12-06T05:13:01.963648+00:00",
+  "purpose": "Enroll new tables from the same public VisText standard test corpus for a confirmatory field-frame panel. Enrollment uses only released source data and the frozen prior cohort index.",
+  "release": "Tang, Boggust & Satyanarayan, VisText (ACL 2023), official standard data_test.json split. Single-series Statista CSVs from Kantharaj et al., Chart-to-Text (ACL 2022).",
+  "sources": {
+    "official_overview": "https://vis.csail.mit.edu/pubs/vistext/",
+    "tabular_sha256": "ffa5fddffb35cae4852b2fdeb09b40d9384bb98b868746cc7004052983e7a238",
+    "vl_spec_sha256": "e836bf64b2a65195e11fa59e1260dcce3113cbd1154b25788eb3173612ecdb88",
+    "scenegraphs_sha256": "a45ce78471f20c55c04ba6ba20914fe7b26d3a7ebf2fbe927dfa9fbab51a16e0",
+    "upstream_revision": "cf30579a466f79049e71a106bd7664b8a66dc6c8"
+  },
+  "prior_protocol": "records/qwen-evidence/perception-744/vistext-transfer/protocol.json",
+  "prior_protocol_sha256": "d875c14a1945368096784f1a9c1a6f409768263581f1b1f489a37f39425fce62",
+  "prior_converter_version": "1.1",
+  "prior_converter_sha256": "042737e5d8a87d9edc9f8115d7678e6e0743c6198e213abc8a5257a6ed2051b1",
+  "exclusion_index": "records/qwen-evidence/perception-744/vistext-transfer/source-index.json",
+  "exclusion_index_sha256": "44d79d424a3f2e17180e2d2fa738c90a3073f2b3b5b109df345dbda5554eca17",
+  "rank_prefix": "field-frame-confirm-753/",
+  "per_stratum": 8,
+  "open_per_stratum": 1,
+  "membership": "Group test annotations by image ID, retain the smallest published caption ID and its verbatim caption_L2L3. Rank by ascending SHA-256 of UTF-8 rank_prefix + image ID, breaking ties by image ID. Take the first eligible charts in each stratum. Exclude any chart ID, upstream CSV ID or CSV byte hash, or compact JSON numeric vector hash in either world of the earlier 32 charts or an already enrolled chart. Stop when both strata fill. If exhausted, report the exact counts without substitution.",
+  "tables": "Use the published exact-scale converter. Annual temporal line/area and nominal bar charts with one quantitative axis and one dimension. Require 4–40 complete source rows, unique nonempty labels, at least two distinct observed values, no aggregate, bin, time unit or transform. All mark layers must agree with all CSV coordinates. The full released test datatable must agree with the labelled marks. Retain the quantitative axis wording, use original percentage magnitudes and distinguish missing cells from zero. Sort annual rows by source year and retain source CSV order for nominal rows.",
+  "worlds": "Reverse observed annual values. Rotate observed nominal values left by 1 + unsigned rank hash modulo (observed count minus one). Preserve every missing position, the value multiset, metadata, labels and units. Exclude an unchanged vector. Record row counts, world signatures, and membership and fidelity checks for each source.",
+  "open_selection": "Use both worlds of the first enrolled chart per stratum in the same rank order and the inherited neutral three-sentence question.",
+  "bindings": "enrollment.json binds this protocol and the exclusion index by SHA-256 to source-index.json, sentences.jsonl, panel/test.objects.jsonl, open/test.objects.jsonl, open/test.cases.jsonl and input-fidelity.json. The full panel holds both worlds for all 16 sources. The open panel holds four objects."
+}

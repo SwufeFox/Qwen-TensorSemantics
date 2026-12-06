@@ -1,0 +1,64 @@
+{
+  "completed": {
+    "frame-discovery-raw": {
+      "seconds": 27.049906730651855,
+      "argv": [
+        "-m",
+        "scripts.qwen_perception_recognition",
+        "run",
+        "--base9",
+        "base",
+        "--objects",
+        "records/qwen-evidence/perception-744/vistext-transfer/panel/test.objects.jsonl",
+        "--sentences",
+        "records/qwen-evidence/perception-744/vistext-transfer/sentences.jsonl",
+        "--arms",
+        "records/qwen-evidence/perception-744/field-frame/discovery-control.json",
+        "--out",
+        "output/field-frame/discovery-raw",
+        "--sentence-batch",
+        "1"
+      ]
+    },
+    "frame-absolute-raw": {
+      "seconds": 47.05120253562927,
+      "argv": [
+        "-m",
+        "scripts.qwen_perception_eval",
+        "--base9",
+        "base",
+        "--data",
+        "records/qwen-evidence/perception-744/scale",
+        "--split",
+        "test",
+        "--out",
+        "output/field-frame/absolute/raw",
+        "--arm",
+        "soft",
+        "--adapter",
+        "output/scale-continuation/none/fit/adapter.pt",
+        "--answer-style",
+        "evidence",
+        "--open-tokens",
+        "384",
+        "--batch-objects",
+        "--batch-size",
+        "12",
+        "--finish-incomplete"
+      ]
+    }
+  },
+  "started": 1796534195.311532,
+  "selection_sha256": "2e9bf6a6d4a0184a0eb75ab8a0dccfd73aea36898a5cce3da8efdaabac315f9b",
+  "verified_weights": {
+    "records/qwen-evidence/cell-binding/seed741/literal/adapter.pt": "ad06563cfaacaa230e75d5919a51196642db9528cd853820b6118cf3332adc03",
+    "output/fit/adapter.pt": "24cbb209b25de5d8a5248d7c714d340e8262c9a8201a8b1c38def6f6f1bf24e8",
+    "output/grounded/language.pt": "c088b22fc4e0da3c08270f4ce443cbf6926bae0e19434d82047d37e1497031e4",
+    "records/qwen-evidence/perception-744/places/codec.pt": "6a51c96e9ffe6920869cc6b9d1c20429341ad60e4886f320ff0ccd7c793f3766"
+  },
+  "selection_verified_epoch": 1796534195.3511696,
+  "status": "complete",
+  "phase": "finished",
+  "phase_started": 1796534222.401704,
+  "ended": 1796534269.4532704
+}

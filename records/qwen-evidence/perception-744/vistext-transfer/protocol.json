@@ -1,0 +1,17 @@
+{
+  "registered_utc": "2026-12-06T04:46:14.698765+00:00",
+  "purpose": "External transfer on independently crowd-written L2/L3 summaries of full real numeric tables. No VisText data or answers enter financial adapter fitting. Exact tables checked against the upstream numeric CSV as well as the MIT release.",
+  "release": "Tang, Boggust & Satyanarayan, VisText (ACL 2023). Original Statista tables distributed with Kantharaj et al., Chart-to-Text (ACL 2022).",
+  "sources": {
+    "official_overview": "https://vis.csail.mit.edu/pubs/vistext/",
+    "tabular_sha256": "ffa5fddffb35cae4852b2fdeb09b40d9384bb98b868746cc7004052983e7a238",
+    "vl_spec_sha256": "e836bf64b2a65195e11fa59e1260dcce3113cbd1154b25788eb3173612ecdb88",
+    "scenegraphs_sha256": "a45ce78471f20c55c04ba6ba20914fe7b26d3a7ebf2fbe927dfa9fbab51a16e0",
+    "upstream_revision": "cf30579a466f79049e71a106bd7664b8a66dc6c8"
+  },
+  "cohort": "Official standard test split, first published caption ID per chart. Within each stratum take the first 16 eligible in SHA-256 order of vistext-transfer-752/<image ID>. Distinct upstream tables and full numeric signatures. Annual temporal line/area and nominal bar strata. Complete two-column source with one quantitative and one labelled dimension, 4–40 observations, distinct nonempty labels, nonconstant observed values, no truncation. Preserve original source years, categorical labels, values and axis measure wording. Record rejected candidates and all exposed source cells.",
+  "intervention": "For annual series, exchange the ordering of all observed values by chronological reversal, without filling gaps. For nominal categories, rotate the observed value vector by a nonzero deterministic offset. Labels, units, raw-value multiset and missing positions stay fixed. A human caption can remain true for both; blind external-source audit before evaluating models.",
+  "native": "All eight pre-existing conditions receive one table and neutral prompt at a time, with the exact published human continuation scored separately on the true and changed numerical evidence. Primary count: mean native log probability higher for the original. Also disclose ties and category, and pre-audited relationally distinguishing subset. No classifier, reference text, values scraped from pixels or prior answers enter prompts.",
+  "open": "First two enrolled per stratum, plus their alterations. Six arms: native text, masked, continuous parent and matched head, digit parent and matched head. Common unconstrained subject, three-sentence instruction, 384-token max. Blind check independently for source-specific reliable relations.",
+  "scope": "Numerical input is the data underlying a chart. Visual marks, height, vertices, scene graph positions, L1 captions and human references never enter the model object. Existing Qwen pretraining exposure cannot be ruled out."
+}

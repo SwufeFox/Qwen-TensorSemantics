@@ -1,0 +1,344 @@
+[
+  {
+    "name": "published-fit-matched",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_brief_fit",
+      "--base9",
+      "base",
+      "--arm",
+      "place",
+      "--adapter",
+      "records/qwen-evidence/perception-744/places/codec.pt",
+      "--objects",
+      "records/qwen-evidence/perception-744/published-grounding/data/objects.jsonl",
+      "--captions",
+      "records/qwen-evidence/perception-744/published-grounding/data/captions.jsonl",
+      "--published-captions",
+      "--out",
+      "output/published-grounding/matched/fit",
+      "--alignment",
+      "matched",
+      "--epochs",
+      "2",
+      "--seed",
+      "754"
+    ],
+    "requires": [
+      "output/published-grounding/matched/fit/summary.json",
+      "output/published-grounding/matched/fit/language.pt"
+    ],
+    "resume_if": "output/published-grounding/matched/fit/checkpoint.pt",
+    "telemetry": true
+  },
+  {
+    "name": "published-fit-decorrelated",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_brief_fit",
+      "--base9",
+      "base",
+      "--arm",
+      "place",
+      "--adapter",
+      "records/qwen-evidence/perception-744/places/codec.pt",
+      "--objects",
+      "records/qwen-evidence/perception-744/published-grounding/data/objects.jsonl",
+      "--captions",
+      "records/qwen-evidence/perception-744/published-grounding/data/captions.jsonl",
+      "--published-captions",
+      "--out",
+      "output/published-grounding/decorrelated/fit",
+      "--alignment",
+      "decorrelated",
+      "--epochs",
+      "2",
+      "--seed",
+      "754"
+    ],
+    "requires": [
+      "output/published-grounding/decorrelated/fit/summary.json",
+      "output/published-grounding/decorrelated/fit/language.pt"
+    ],
+    "resume_if": "output/published-grounding/decorrelated/fit/checkpoint.pt",
+    "telemetry": true
+  },
+  {
+    "name": "published-human-transfer",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_recognition",
+      "run",
+      "--base9",
+      "base",
+      "--objects",
+      "records/qwen-evidence/perception-744/field-frame/public/panel/test.objects.jsonl",
+      "--sentences",
+      "records/qwen-evidence/perception-744/field-frame/public/sentences.jsonl",
+      "--arms",
+      "records/qwen-evidence/perception-744/published-grounding/conditions.json",
+      "--out",
+      "output/published-grounding/human",
+      "--sentence-batch",
+      "1"
+    ],
+    "requires": [
+      "output/published-grounding/human/summary.json",
+      "output/published-grounding/human/likelihoods.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "published-finance-recognition",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_recognition",
+      "run",
+      "--base9",
+      "base",
+      "--objects",
+      "records/qwen-evidence/perception-744/grounded-captions/open/test.objects.jsonl",
+      "--sentences",
+      "records/qwen-evidence/perception-744/grounded-captions/qualitative-recognition/statements.jsonl",
+      "--arms",
+      "records/qwen-evidence/perception-744/published-grounding/conditions.json",
+      "--out",
+      "output/published-grounding/recognition",
+      "--sentence-batch",
+      "1"
+    ],
+    "requires": [
+      "output/published-grounding/recognition/summary.json",
+      "output/published-grounding/recognition/likelihoods.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "published-public-open-matched",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/field-frame/public/open",
+      "--split",
+      "test",
+      "--out",
+      "output/published-grounding/public-open/matched",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/places/codec.pt",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12",
+      "--language",
+      "output/published-grounding/matched/fit/language.pt"
+    ],
+    "requires": [
+      "output/published-grounding/public-open/matched/summary.json",
+      "output/published-grounding/public-open/matched/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "published-public-open-decorrelated",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/field-frame/public/open",
+      "--split",
+      "test",
+      "--out",
+      "output/published-grounding/public-open/decorrelated",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/places/codec.pt",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12",
+      "--language",
+      "output/published-grounding/decorrelated/fit/language.pt"
+    ],
+    "requires": [
+      "output/published-grounding/public-open/decorrelated/summary.json",
+      "output/published-grounding/public-open/decorrelated/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "published-finance-open-matched",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/grounded-captions/short-open",
+      "--split",
+      "test",
+      "--out",
+      "output/published-grounding/finance-open/matched",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/places/codec.pt",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12",
+      "--language",
+      "output/published-grounding/matched/fit/language.pt"
+    ],
+    "requires": [
+      "output/published-grounding/finance-open/matched/summary.json",
+      "output/published-grounding/finance-open/matched/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "published-finance-open-decorrelated",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/grounded-captions/short-open",
+      "--split",
+      "test",
+      "--out",
+      "output/published-grounding/finance-open/decorrelated",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/places/codec.pt",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12",
+      "--language",
+      "output/published-grounding/decorrelated/fit/language.pt"
+    ],
+    "requires": [
+      "output/published-grounding/finance-open/decorrelated/summary.json",
+      "output/published-grounding/finance-open/decorrelated/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "published-fields-matched",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/field-order/adjacent",
+      "--split",
+      "test",
+      "--out",
+      "output/published-grounding/fields/matched",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/places/codec.pt",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12",
+      "--finish-incomplete",
+      "--language",
+      "output/published-grounding/matched/fit/language.pt"
+    ],
+    "requires": [
+      "output/published-grounding/fields/matched/summary.json",
+      "output/published-grounding/fields/matched/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "published-fields-decorrelated",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/field-order/adjacent",
+      "--split",
+      "test",
+      "--out",
+      "output/published-grounding/fields/decorrelated",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/places/codec.pt",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12",
+      "--finish-incomplete",
+      "--language",
+      "output/published-grounding/decorrelated/fit/language.pt"
+    ],
+    "requires": [
+      "output/published-grounding/fields/decorrelated/summary.json",
+      "output/published-grounding/fields/decorrelated/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "published-multifield-chat",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_chat",
+      "--base9",
+      "base",
+      "--object",
+      "records/qwen-evidence/perception-744/serving/fields.json",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/places/codec.pt",
+      "--language",
+      "output/published-grounding/matched/fit/language.pt",
+      "--max-new-tokens",
+      "256",
+      "--question",
+      "这份记录反映了哪些值得注意的关系？请用三句话说明。",
+      "--question",
+      "哪一项判断最有证据支持？请指明所依据的字段及时间。"
+    ],
+    "capture": "output/published-grounding/chat.jsonl",
+    "requires": [
+      "output/published-grounding/chat.jsonl"
+    ],
+    "telemetry": true
+  }
+]

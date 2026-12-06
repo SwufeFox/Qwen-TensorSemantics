@@ -1,0 +1,64 @@
+[
+  {
+    "name": "whole-free-compact",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/object-alignment/views/open",
+      "--split",
+      "test",
+      "--out",
+      "output/object-alignment/compact-open/compact",
+      "--arm",
+      "soft",
+      "--adapter",
+      "output/fit/adapter.pt",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/object-alignment/compact-open/compact/summary.json",
+      "output/object-alignment/compact-open/compact/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "whole-free-centered",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/object-alignment/views/open",
+      "--split",
+      "test",
+      "--out",
+      "output/object-alignment/compact-open/centered",
+      "--arm",
+      "soft",
+      "--adapter",
+      "output/field-frame/fit/adapter.pt",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "384",
+      "--batch-objects",
+      "--batch-size",
+      "12"
+    ],
+    "requires": [
+      "output/object-alignment/compact-open/centered/summary.json",
+      "output/object-alignment/compact-open/centered/predictions.jsonl"
+    ],
+    "telemetry": true
+  }
+]

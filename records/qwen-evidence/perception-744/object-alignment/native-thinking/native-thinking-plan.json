@@ -1,0 +1,241 @@
+[
+  {
+    "name": "native-deliberation-direct-text",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/panel",
+      "--split",
+      "test",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "4096",
+      "--batch-objects",
+      "--batch-size",
+      "2",
+      "--arm",
+      "text",
+      "--out",
+      "output/object-alignment/native-thinking/direct/text"
+    ],
+    "requires": [
+      "output/object-alignment/native-thinking/direct/text/predictions.jsonl",
+      "output/object-alignment/native-thinking/direct/text/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "native-deliberation-direct-soft",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/panel",
+      "--split",
+      "test",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "4096",
+      "--batch-objects",
+      "--batch-size",
+      "2",
+      "--arm",
+      "soft",
+      "--out",
+      "output/object-alignment/native-thinking/direct/soft",
+      "--adapter",
+      "output/fit/adapter.pt"
+    ],
+    "requires": [
+      "output/object-alignment/native-thinking/direct/soft/predictions.jsonl",
+      "output/object-alignment/native-thinking/direct/soft/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "native-deliberation-direct-place",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/panel",
+      "--split",
+      "test",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "4096",
+      "--batch-objects",
+      "--batch-size",
+      "2",
+      "--arm",
+      "place",
+      "--out",
+      "output/object-alignment/native-thinking/direct/place",
+      "--codec",
+      "records/qwen-evidence/perception-744/places/codec.pt"
+    ],
+    "requires": [
+      "output/object-alignment/native-thinking/direct/place/predictions.jsonl",
+      "output/object-alignment/native-thinking/direct/place/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "native-deliberation-thinking-text",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/panel",
+      "--split",
+      "test",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "4096",
+      "--batch-objects",
+      "--batch-size",
+      "2",
+      "--arm",
+      "text",
+      "--out",
+      "output/object-alignment/native-thinking/thinking/text",
+      "--open-thinking"
+    ],
+    "requires": [
+      "output/object-alignment/native-thinking/thinking/text/predictions.jsonl",
+      "output/object-alignment/native-thinking/thinking/text/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "native-deliberation-thinking-soft",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/panel",
+      "--split",
+      "test",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "4096",
+      "--batch-objects",
+      "--batch-size",
+      "2",
+      "--arm",
+      "soft",
+      "--out",
+      "output/object-alignment/native-thinking/thinking/soft",
+      "--adapter",
+      "output/fit/adapter.pt",
+      "--open-thinking"
+    ],
+    "requires": [
+      "output/object-alignment/native-thinking/thinking/soft/predictions.jsonl",
+      "output/object-alignment/native-thinking/thinking/soft/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "native-deliberation-thinking-place",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/panel",
+      "--split",
+      "test",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "4096",
+      "--batch-objects",
+      "--batch-size",
+      "2",
+      "--arm",
+      "place",
+      "--out",
+      "output/object-alignment/native-thinking/thinking/place",
+      "--codec",
+      "records/qwen-evidence/perception-744/places/codec.pt",
+      "--open-thinking"
+    ],
+    "requires": [
+      "output/object-alignment/native-thinking/thinking/place/predictions.jsonl",
+      "output/object-alignment/native-thinking/thinking/place/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "native-deliberation-cli-dialogue",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_chat",
+      "--base9",
+      "base",
+      "--object",
+      "records/qwen-evidence/perception-744/serving/fields.json",
+      "--arm",
+      "soft",
+      "--adapter",
+      "output/fit/adapter.pt",
+      "--thinking",
+      "--max-new-tokens",
+      "4096",
+      "--question",
+      "请概括这份记录中可以由数据支持的关系。",
+      "--question",
+      "如果只保留一个判断，你会保留哪项？"
+    ],
+    "requires": [
+      "output/object-alignment/native-thinking/dialogue.jsonl"
+    ],
+    "capture": "output/object-alignment/native-thinking/dialogue.jsonl",
+    "telemetry": true
+  },
+  {
+    "name": "native-deliberation-cli-one-token",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_chat",
+      "--base9",
+      "base",
+      "--object",
+      "records/qwen-evidence/perception-744/serving/fields.json",
+      "--arm",
+      "soft",
+      "--adapter",
+      "output/fit/adapter.pt",
+      "--thinking",
+      "--max-new-tokens",
+      "1",
+      "--question",
+      "请概括这份记录中可以由数据支持的关系。",
+      "--question",
+      "如果只保留一个判断，你会保留哪项？"
+    ],
+    "requires": [
+      "output/object-alignment/native-thinking/one-token.jsonl"
+    ],
+    "capture": "output/object-alignment/native-thinking/one-token.jsonl",
+    "telemetry": true
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "completed": {
+    "brief-all-qualitative-scores": {
+      "seconds": 79.09486556053162,
+      "argv": [
+        "-m",
+        "scripts.qwen_perception_recognition",
+        "run",
+        "--base9",
+        "base",
+        "--objects",
+        "records/qwen-evidence/perception-744/grounded-captions/open/test.objects.jsonl",
+        "--sentences",
+        "records/qwen-evidence/perception-744/grounded-captions/qualitative-recognition/statements.jsonl",
+        "--arms",
+        "records/qwen-evidence/perception-744/grounded-captions/qualitative-recognition/conditions.json",
+        "--out",
+        "output/grounded-captions/recognition"
+      ]
+    }
+  },
+  "started": 1796530663.8274274,
+  "selection_sha256": "2e9bf6a6d4a0184a0eb75ab8a0dccfd73aea36898a5cce3da8efdaabac315f9b",
+  "verified_weights": {
+    "records/qwen-evidence/cell-binding/seed741/literal/adapter.pt": "ad06563cfaacaa230e75d5919a51196642db9528cd853820b6118cf3332adc03",
+    "output/fit/adapter.pt": "24cbb209b25de5d8a5248d7c714d340e8262c9a8201a8b1c38def6f6f1bf24e8",
+    "output/grounded/language.pt": "c088b22fc4e0da3c08270f4ce443cbf6926bae0e19434d82047d37e1497031e4",
+    "records/qwen-evidence/perception-744/places/codec.pt": "6a51c96e9ffe6920869cc6b9d1c20429341ad60e4886f320ff0ccd7c793f3766"
+  },
+  "selection_verified_epoch": 1796530663.8671575,
+  "status": "complete",
+  "phase": "finished",
+  "phase_started": 1796530663.8673859,
+  "ended": 1796530742.9625971
+}

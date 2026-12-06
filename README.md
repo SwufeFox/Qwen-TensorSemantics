@@ -4,7 +4,17 @@
 
 ## 当前实验
 
-在冻结的 Qwen3.5-9B 上训练问题无关的连续数值接口。行业与无序集合留出覆盖 24 个场景、六种用途。预先选定的检查点和完整原值文本各答对 122/144 道，同预算独立复训答对 97/144 道。保持问题和数值槽结构不变、只替换数值时，40 对中两侧都对的分别为 26、28、12 对，遮住数值为 0 对。跨来源国债留出中，主检查点答对 53/72，完整文本答对 72/72。[张量感知实测与边界](docs/qwen_tensor_perception.md) · [主模型权重](records/qwen-evidence/perception-744/gpu/fit/adapter.pt) · [训练和逐样本记录](records/qwen-evidence/perception-744)
+Qwen3.5-9B 可以在看到问题前读入整份金融张量，保留数值、坐标、缺失位置和字段定义。两批互不重叠的 16 个窗口都做了同题改数。盲评者凭冻结语言权重、使用数位嵌入的模型主动描述的关系，能认回 13/16 对来源。完整文本通过 16/16，遮值通过 0/16。逐段核对时，数位模型的 32 段说明全部含定性错误，完整文本也有 29 段含错。换列并同步换列名的独立检查中，连续接口的 Qwen 隐状态认回 6/8 个对象，编码器在进入 Qwen 前通过 8/8。[两批逐类结果](records/qwen-evidence/perception-744/object-alignment/disjoint-financial-open.json) · [整张量表示、自由说明与训练对照](docs/qwen_tensor_perception.md#跨重排认回整份张量)
+
+行业与无序集合留出的 144 道判断中，默认检查点和完整原值文本各答对 122 道，独立种子复训答对 97 道。保持文字、遮罩和槽位不变的 40 对数值干预中，三者两侧都对的分别为 26、28、12 对。主权重在留出前选定，开放描述续训权重可通过 `--adapter` 单独加载。[默认权重](records/qwen-evidence/perception-744/gpu/fit/adapter.pt) · [开放描述续训权重](records/qwen-evidence/perception-744/gpu/open-alignment/absolute/fit/adapter.pt) · [训练与逐样本记录](records/qwen-evidence/perception-744)
+
+外部 VisText 人写描述提供了独立的数据来源。保留相同的标题、轴标签和数值集合，只改变数值归属，冻结语言权重的数位嵌入在首批 32 张表上有 29 张更偏好真实来源，在后来独立入组的 16 张表上有 14 张。遮值在两批数据上都精确打平。 [来源、真值与实测](docs/qwen_tensor_perception.md#已发表的人类描述与外部数值表)
+
+两批互不重叠的 SciGen 论文各取 16 篇，每次向同一模型提供完整原表或保持每列取值集合的改数表。在作者原文本身足以靠关系区分两表的 20 篇中，冻结的 9B 读原值文本时有 18 篇更偏好真表，原数位接口有 16 篇，对称数位接口有 17 篇。完全遮值时，32 篇的两份输入全部打平。让同一基座自己描述这批论文中的八对输入时，原值文本的 16 段都带有足以识别来源的关系，但有 14 段还含其他定性错误。[两批逐篇结果、相同权重及分母](records/qwen-evidence/perception-744/scigen-transfer/two-disjoint-cohorts.json)
+
+在四个金融窗口的八份输入上，给冻结 9B 同样的原生思考和最终回答预算。按完整结束、凭关系认出来源且全段无定性错误计，原单位精确文本通过 6/8，同样写法的学习数位通过 5/8。把整表换成共享尺度的整数系数后，精确词元通过 5/8，学习数位通过 2/8。两个学习条件的数值权重逐位相同。原单位学习输入与文本等长，较紧凑的共享尺度平均少用 259 个首轮位置。[数值写法与嵌入的同题对照](docs/qwen_tensor_perception.md#数值表示与书写方式分别贡献多少) · [原单位数位权重](records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt)
+
+本轮已在 Colab 余额降至 0.00 CU 时封存。最后启动的独立复验在首个条件中停止，未产出可评分回答。完整报告列出已验证的模型能力、算力消耗、逐样本结果及可加载权重。[封存记录](docs/qwen_tensor_perception.md#本轮结论与停机记录)
 
 在支持原生 BF16 的 CUDA 环境中，`QWEN9` 指向固定版本 `c202236235762e1c871ad0ccb60c8ee5ba337b9a` 的 `Qwen/Qwen3.5-9B` 快照。对话程序默认加载上面的数值检查点，`--adapter` 可指定其他已训练权重。以下命令读取原有的多字段金融输入，第二个问题会带上第一轮回答。[快照清单](records/qwen-evidence/full-matrix-qa/9b-a100-seed741/download.json) · [输入示例](records/qwen-evidence/perception-744/serving/fields.json)
 
@@ -14,6 +24,18 @@ python -m scripts.qwen_perception_chat --base9 "$QWEN9" \
   --question '这份记录中有哪些量？请用表中证据说明它们的关系。' \
   --question '你的哪项判断最有把握？请给出对应的日期和字段。'
 ```
+
+要复跑经过整体来源配对训练的数位模型，可直接在同一入口加载数位权重和对应的语言权重。末层 LoRA 共 1,277,952 个参数，完整基座仍取上面的固定快照。[数位权重](records/qwen-evidence/perception-744/places/codec.pt) · [语言权重](records/qwen-evidence/perception-744/gpu/object-alignment/matched/fit/language.pt) · [中文对话原答](records/qwen-evidence/perception-744/gpu/object-alignment/chat.jsonl)
+
+```bash
+R=records/qwen-evidence/perception-744
+python -m scripts.qwen_perception_chat --base9 "$QWEN9" --arm place \
+  --codec "$R/places/codec.pt" --language "$R/gpu/object-alignment/matched/fit/language.pt" \
+  --object "$R/serving/fields.json" --question '这份记录反映了哪些值得注意的关系？请用三句话说明。' \
+  --question '哪一项判断最有证据支持？请指明所依据的字段及时间。'
+```
+
+A100 实测环境为 PyTorch `2.14.1+cu130`、Transformers `5.3.0`、PEFT `0.18.1`、Accelerate `1.13.0` 和 `fla-core 0.6.1`。在原生 Vector 上，默认入口与显式加载同一权重均在第 123 个生成 token 遇到聊天结束标记，两次输出逐 token 相同。[实际输入](records/qwen-evidence/perception-744/serving/unordered.json) · [默认入口原答](records/qwen-evidence/perception-744/gpu/object-alignment/first-eos/default-unordered.jsonl) · [显式加载复核](records/qwen-evidence/perception-744/object-alignment/within-object/dialogue-audit.json)
 
 ## 在 CPU 上核验数据、输入与评分
 

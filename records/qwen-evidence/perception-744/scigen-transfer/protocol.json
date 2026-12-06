@@ -1,0 +1,16 @@
+{
+  "registered_utc": "2026-12-06T08:19:19.973195+00:00",
+  "citation": "Moosavi, Rücklé, Roth & Gurevych. SciGen: a Dataset for Reasoning-Aware Text Generation from Scientific Tables. NeurIPS Datasets and Benchmarks 2021.",
+  "repository": "https://github.com/UKPLab/SciGen",
+  "revision": "e4c169d910c076bbe5fd2e90e7c809d8ae2f7227",
+  "dataset_license": "CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/. Evaluation only. Original authors retain attribution. The selected table/description data and numerical counterfactuals retain this license.",
+  "test_partitions": [
+    "CL",
+    "Other"
+  ],
+  "eligibility": "Use an entire table with one distinct row label per row and at least two distinct labeled numerical measurement columns. All value cells must parse at their original displayed scale, with no removal of subrows, columns, qualifiers or significance markers. Require at least two rows with different numeric vectors; limit to at most 512 scalar cells to bound this low-cost experiment. Keep the complete expert description and original table caption as published. Retain unsupported formats in the exclusion ledger; no search by author conclusion or model success.",
+  "sampling": "Use hash order SHA256(\"expert-tables/760|\"+split+\"|\"+source table id), at most 8 unique papers in each official test split, with no shared paper, unchanged table content or description across selected sources. Use up to the available eligible population without padding. All selected author qualifications remain in the primary denominator.",
+  "intervention": "Cyclically move full row value vectors forward one row through the fixed row labels. Preserve column order, each column multiset, and cross-metric covariance. Keep both coordinate labels and table caption unchanged. No model is given the source identity or a selected answer-related field.",
+  "models": "Same pinned 9B, text, blank, selected continuous adapter, frozen-language digit codec, and matched depth-23 digit decoder. Do not train on SciGen. Reuse the native one-description likelihood scorer, scoring the same complete original expert description on both tables. Report unfiltered and independently audited source-identifiable subsets. These published data may have occurred in foundation-model pretraining.",
+  "primary": "Source preference per independent paper, exact ties, mean native log probability, raw per-token scores, display cost, and whether the expert text actually distinguishes originals based on measurable relationships. Free description on the previously registered first 2 eligible tables of each stratum (if available), using text, blank and frozen digit and selected compact controls. Keep raw answers and count any errors separately."
+}

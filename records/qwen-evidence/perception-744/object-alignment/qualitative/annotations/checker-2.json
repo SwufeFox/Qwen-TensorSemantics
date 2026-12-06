@@ -1,0 +1,1140 @@
+[
+  {
+    "id": "check-2-01",
+    "X": {
+      "kind": "matrix",
+      "dates": [
+        "2000-12-20",
+        "2000-12-21",
+        "2000-12-22"
+      ],
+      "assets": [
+        "Hshld",
+        "Hlth",
+        "Autos",
+        "ElcEq",
+        "Servs",
+        "Meals"
+      ],
+      "values": [
+        [
+          -0.64,
+          -1.18,
+          -3.4,
+          -3.55,
+          -7.2,
+          -3.39
+        ],
+        [
+          1.82,
+          -1.54,
+          5.15,
+          -1.32,
+          0.61,
+          1.42
+        ],
+        [
+          0.11,
+          1.1,
+          -1.32,
+          4.51,
+          7.73,
+          0.47
+        ]
+      ],
+      "unit": "percentage points",
+      "field": "daily value-weighted industry portfolio return"
+    },
+    "Y": {
+      "kind": "matrix",
+      "dates": [
+        "2000-12-20",
+        "2000-12-21",
+        "2000-12-22"
+      ],
+      "assets": [
+        "Hshld",
+        "Hlth",
+        "Autos",
+        "ElcEq",
+        "Servs",
+        "Meals"
+      ],
+      "values": [
+        [
+          5.15,
+          -1.32,
+          -3.39,
+          -3.4,
+          1.42,
+          0.47
+        ],
+        [
+          -3.55,
+          -1.18,
+          -0.64,
+          -7.2,
+          7.73,
+          -1.54
+        ],
+        [
+          1.1,
+          -1.32,
+          0.11,
+          4.51,
+          1.82,
+          0.61
+        ]
+      ],
+      "unit": "percentage points",
+      "field": "daily value-weighted industry portfolio return"
+    },
+    "first": "Servs and ElcEq diverged most on December 21, when Servs led the industries and ElcEq trailed them all. Their returns drew closer on December 22 as both posted gains.",
+    "second": "Daily returns for Servs and ElcEq rose together from December 20 through 22. They finished ahead of every other industry."
+  },
+  {
+    "id": "check-2-02",
+    "X": {
+      "kind": "set",
+      "dates": [
+        "2012-08-10",
+        "2012-08-11"
+      ],
+      "assets": [
+        "Oak",
+        "Pine",
+        "Willow",
+        "Cedar"
+      ],
+      "values": [
+        [
+          [],
+          [
+            9.2,
+            -18.1
+          ],
+          [
+            null,
+            -34.0
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        [
+          [
+            -22.2,
+            24.2,
+            -31.8,
+            -32.9,
+            null
+          ],
+          [],
+          [
+            null,
+            -31.2
+          ],
+          []
+        ]
+      ],
+      "unit": "milliseconds",
+      "field": "synthetic timing offsets in station sample batches"
+    },
+    "Y": {
+      "kind": "set",
+      "dates": [
+        "2012-08-10",
+        "2012-08-11"
+      ],
+      "assets": [
+        "Oak",
+        "Pine",
+        "Willow",
+        "Cedar"
+      ],
+      "values": [
+        [
+          [],
+          [
+            -18.1,
+            -32.9
+          ],
+          [
+            null,
+            24.2
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        [
+          [
+            -22.2,
+            -31.2,
+            -34.0,
+            9.2,
+            null
+          ],
+          [],
+          [
+            null,
+            -31.8
+          ],
+          []
+        ]
+      ],
+      "unit": "milliseconds",
+      "field": "synthetic timing offsets in station sample batches"
+    },
+    "first": "Across August 10–11, the recorded timing offsets at Oak and Pine each spanned both signs, while Willow’s offsets were consistently negative.",
+    "second": "Across August 10–11, the recorded timing offsets at Oak and Willow each spanned both signs, while Pine’s offsets were consistently negative."
+  },
+  {
+    "id": "check-2-03",
+    "X": {
+      "kind": "matrix",
+      "dates": [
+        "2007-10-23",
+        "2007-10-24",
+        "2007-10-25",
+        "2007-10-26",
+        "2007-10-29"
+      ],
+      "assets": [
+        "Cnstr",
+        "Telcm",
+        "Chems",
+        "Paper",
+        "Mines",
+        "Other"
+      ],
+      "values": [
+        [
+          1.57,
+          0.06,
+          -0.37,
+          -0.04,
+          3.25,
+          0.19
+        ],
+        [
+          0.12,
+          1.45,
+          0.0,
+          0.08,
+          0.01,
+          -0.36
+        ],
+        [
+          -1.97,
+          0.85,
+          0.89,
+          1.14,
+          0.36,
+          0.81
+        ],
+        [
+          1.25,
+          -0.19,
+          0.51,
+          3.17,
+          0.88,
+          0.26
+        ],
+        [
+          1.15,
+          -0.36,
+          0.78,
+          null,
+          1.1,
+          0.73
+        ]
+      ],
+      "unit": "percentage points",
+      "field": "daily value-weighted industry portfolio return with synthetic missing and zero measurement controls"
+    },
+    "Y": {
+      "kind": "matrix",
+      "dates": [
+        "2007-10-23",
+        "2007-10-24",
+        "2007-10-25",
+        "2007-10-26",
+        "2007-10-29"
+      ],
+      "assets": [
+        "Cnstr",
+        "Telcm",
+        "Chems",
+        "Paper",
+        "Mines",
+        "Other"
+      ],
+      "values": [
+        [
+          0.88,
+          0.0,
+          1.45,
+          0.12,
+          3.25,
+          0.85
+        ],
+        [
+          0.78,
+          -0.37,
+          0.81,
+          0.26,
+          -0.36,
+          -0.36
+        ],
+        [
+          -0.19,
+          -1.97,
+          0.01,
+          -0.04,
+          0.19,
+          0.06
+        ],
+        [
+          1.14,
+          1.15,
+          1.1,
+          0.73,
+          3.17,
+          0.08
+        ],
+        [
+          1.25,
+          0.36,
+          0.89,
+          null,
+          1.57,
+          0.51
+        ]
+      ],
+      "unit": "percentage points",
+      "field": "daily value-weighted industry portfolio return with synthetic missing and zero measurement controls"
+    },
+    "first": "Telcm recovered from its midweek losses and posted gains on October 26 and 29. Every other reported industry return on those dates was positive as well.",
+    "second": "Telcm followed a run of gains with losses on October 26 and 29. Every other reported industry return on those dates was positive."
+  },
+  {
+    "id": "check-2-04",
+    "X": {
+      "kind": "set",
+      "dates": [
+        "2012-11-26",
+        "2012-11-27",
+        "2012-11-28"
+      ],
+      "assets": [
+        "Cedar",
+        "Maple",
+        "Pine",
+        "Hazel"
+      ],
+      "values": [
+        [
+          [
+            18.8,
+            -18.2,
+            19.5
+          ],
+          [],
+          [
+            30.2,
+            -18.0
+          ],
+          [
+            -22.3
+          ]
+        ],
+        [
+          [
+            -28.6,
+            34.7,
+            -5.4,
+            -30.9
+          ],
+          [
+            30.5,
+            31.2,
+            4.9,
+            -13.6
+          ],
+          [
+            -31.8,
+            18.9
+          ],
+          [
+            null,
+            -19.2,
+            10.9,
+            34.6
+          ]
+        ],
+        [
+          [
+            -19.7,
+            -12.3,
+            -15.9,
+            25.8,
+            1.4
+          ],
+          [
+            -0.8
+          ],
+          [
+            20.1
+          ],
+          [
+            -8.3,
+            -1.2
+          ]
+        ]
+      ],
+      "unit": "degrees Celsius",
+      "field": "synthetic temperature deviations from a reference at each station"
+    },
+    "Y": {
+      "kind": "set",
+      "dates": [
+        "2012-11-26",
+        "2012-11-27",
+        "2012-11-28"
+      ],
+      "assets": [
+        "Cedar",
+        "Maple",
+        "Pine",
+        "Hazel"
+      ],
+      "values": [
+        [
+          [
+            10.9,
+            1.4,
+            19.5
+          ],
+          [],
+          [
+            -19.7,
+            -5.4
+          ],
+          [
+            18.8
+          ]
+        ],
+        [
+          [
+            20.1,
+            -31.8,
+            -1.2,
+            25.8
+          ],
+          [
+            -28.6,
+            -8.3,
+            34.7,
+            30.5
+          ],
+          [
+            -12.3,
+            31.2
+          ],
+          [
+            null,
+            -0.8,
+            18.9,
+            -22.3
+          ]
+        ],
+        [
+          [
+            -18.0,
+            4.9,
+            -15.9,
+            -30.9,
+            -19.2
+          ],
+          [
+            -18.2
+          ],
+          [
+            34.6
+          ],
+          [
+            30.2,
+            -13.6
+          ]
+        ]
+      ],
+      "unit": "degrees Celsius",
+      "field": "synthetic temperature deviations from a reference at each station"
+    },
+    "first": "On November 26, all Cedar temperature readings were above reference and all Pine readings were below. By November 27, readings at each station spanned both sides of the reference.",
+    "second": "Cedar and Pine each had temperature readings on both sides of the reference on November 26, and that mix persisted at both stations on November 27."
+  },
+  {
+    "id": "check-2-05",
+    "X": {
+      "kind": "matrix",
+      "dates": [
+        "2008-06-03",
+        "2008-06-04",
+        "2008-06-05",
+        "2008-06-06",
+        "2008-06-09",
+        "2008-06-10",
+        "2008-06-11"
+      ],
+      "assets": [
+        "Paper",
+        "ElcEq",
+        "Clths",
+        "Chems",
+        "Mines",
+        "Carry"
+      ],
+      "values": [
+        [
+          -0.67,
+          -1.97,
+          -0.8,
+          -0.81,
+          -0.94,
+          0.15
+        ],
+        [
+          1.15,
+          -0.55,
+          0.0,
+          1.18,
+          0.0,
+          -0.54
+        ],
+        [
+          0.43,
+          0.36,
+          -4.67,
+          -1.49,
+          0.47,
+          -2.52
+        ],
+        [
+          -3.19,
+          -0.14,
+          -3.7,
+          2.91,
+          -2.37,
+          1.66
+        ],
+        [
+          0.31,
+          -0.84,
+          1.82,
+          -0.5,
+          -0.49,
+          -1.7
+        ],
+        [
+          -2.39,
+          -0.1,
+          -3.61,
+          2.31,
+          0.35,
+          -0.22
+        ],
+        [
+          -3.63,
+          3.82,
+          0.31,
+          0.01,
+          null,
+          -1.68
+        ]
+      ],
+      "unit": "percentage points",
+      "field": "daily value-weighted industry portfolio return with synthetic missing and zero measurement controls"
+    },
+    "Y": {
+      "kind": "matrix",
+      "dates": [
+        "2008-06-03",
+        "2008-06-04",
+        "2008-06-05",
+        "2008-06-06",
+        "2008-06-09",
+        "2008-06-10",
+        "2008-06-11"
+      ],
+      "assets": [
+        "Paper",
+        "ElcEq",
+        "Clths",
+        "Chems",
+        "Mines",
+        "Carry"
+      ],
+      "values": [
+        [
+          -0.67,
+          -0.49,
+          -0.1,
+          0.35,
+          -1.68,
+          -2.39
+        ],
+        [
+          0.43,
+          -0.22,
+          1.18,
+          0.15,
+          -1.7,
+          -0.84
+        ],
+        [
+          1.15,
+          1.82,
+          2.31,
+          2.91,
+          3.82,
+          0.31
+        ],
+        [
+          -3.7,
+          -3.61,
+          -3.63,
+          -2.52,
+          -0.81,
+          -4.67
+        ],
+        [
+          0.0,
+          0.36,
+          -0.5,
+          0.0,
+          1.66,
+          0.47
+        ],
+        [
+          -0.54,
+          0.01,
+          0.31,
+          -0.55,
+          -1.97,
+          -0.8
+        ],
+        [
+          -1.49,
+          -2.37,
+          -3.19,
+          -0.14,
+          null,
+          -0.94
+        ]
+      ],
+      "unit": "percentage points",
+      "field": "daily value-weighted industry portfolio return with synthetic missing and zero measurement controls"
+    },
+    "first": "The June 5 gains in Paper, ElcEq, Clths, Chems, Mines and Carry all gave way to losses on June 6.",
+    "second": "From June 5 to June 6, Chems and Carry swung from losses to gains while Paper, ElcEq and Mines swung from gains to losses. Clths lost ground on both days."
+  },
+  {
+    "id": "check-2-06",
+    "X": {
+      "kind": "set",
+      "dates": [
+        "2014-06-18",
+        "2014-06-19",
+        "2014-06-20",
+        "2014-06-21"
+      ],
+      "assets": [
+        "Yew",
+        "Elm",
+        "Cedar",
+        "Birch"
+      ],
+      "values": [
+        [
+          [
+            33.6,
+            20.0
+          ],
+          [
+            8.1,
+            -4.1,
+            -29.4,
+            -3.7,
+            null
+          ],
+          [
+            -33.0,
+            19.8
+          ],
+          [
+            -24.3,
+            18.1
+          ]
+        ],
+        [
+          [],
+          [
+            9.9,
+            23.8,
+            -21.4,
+            30.2,
+            24.6
+          ],
+          [],
+          [
+            -6.4
+          ]
+        ],
+        [
+          [
+            -20.2
+          ],
+          [
+            33.2,
+            null,
+            9.1
+          ],
+          [
+            null,
+            19.2,
+            28.5
+          ],
+          [
+            -19.8
+          ]
+        ],
+        [
+          [
+            -14.5,
+            12.0,
+            8.5
+          ],
+          [
+            -27.7
+          ],
+          [
+            -16.6,
+            30.1,
+            -19.9,
+            -28.5,
+            null
+          ],
+          []
+        ]
+      ],
+      "unit": "degrees Celsius",
+      "field": "synthetic temperature deviations from a reference at each station"
+    },
+    "Y": {
+      "kind": "set",
+      "dates": [
+        "2014-06-18",
+        "2014-06-19",
+        "2014-06-20",
+        "2014-06-21"
+      ],
+      "assets": [
+        "Yew",
+        "Elm",
+        "Cedar",
+        "Birch"
+      ],
+      "values": [
+        [
+          [
+            -28.5,
+            33.6
+          ],
+          [
+            30.1,
+            24.6,
+            -21.4,
+            -16.6,
+            null
+          ],
+          [
+            23.8,
+            -33.0
+          ],
+          [
+            12.0,
+            30.2
+          ]
+        ],
+        [
+          [],
+          [
+            -29.4,
+            -19.8,
+            -24.3,
+            9.1,
+            -20.2
+          ],
+          [],
+          [
+            19.2
+          ]
+        ],
+        [
+          [
+            19.8
+          ],
+          [
+            8.5,
+            null,
+            20.0
+          ],
+          [
+            null,
+            28.5,
+            -27.7
+          ],
+          [
+            9.9
+          ]
+        ],
+        [
+          [
+            -6.4,
+            -19.9,
+            8.1
+          ],
+          [
+            -14.5
+          ],
+          [
+            18.1,
+            -4.1,
+            -3.7,
+            33.2,
+            null
+          ],
+          []
+        ]
+      ],
+      "unit": "degrees Celsius",
+      "field": "synthetic temperature deviations from a reference at each station"
+    },
+    "first": "Elm shifted from mostly below reference on June 19 to entirely above reference among its readings on June 20. Birch’s readings were above reference on both dates.",
+    "second": "On June 19 and 20, most of Elm’s temperature readings were above reference on each date, while Birch’s readings stayed below reference."
+  },
+  {
+    "id": "check-2-07",
+    "X": {
+      "kind": "set",
+      "dates": [
+        "2000-02-04",
+        "2000-02-11"
+      ],
+      "assets": [
+        "Carry",
+        "Beer",
+        "Hlth",
+        "FabPr"
+      ],
+      "values": [
+        [
+          [
+            -0.47,
+            0.74,
+            -1.46,
+            0.15,
+            0.23
+          ],
+          [
+            0.16,
+            1.71,
+            0.19,
+            1.29,
+            1.58
+          ],
+          [
+            -1.76,
+            2.0,
+            0.97,
+            0.04,
+            1.32
+          ],
+          [
+            -3.23,
+            -1.75,
+            -2.84,
+            0.44,
+            -2.56
+          ]
+        ],
+        [
+          [
+            1.18,
+            0.59,
+            -3.41,
+            1.58,
+            2.2
+          ],
+          [
+            0.08,
+            1.55,
+            -2.31,
+            0.59,
+            0.64
+          ],
+          [
+            -0.32,
+            -1.56,
+            0.97,
+            2.57,
+            -1.74
+          ],
+          [
+            -0.21,
+            -0.98,
+            -0.85,
+            2.02,
+            -2.8
+          ]
+        ]
+      ],
+      "unit": "percentage points",
+      "field": "unordered daily value-weighted industry portfolio returns grouped by week and industry; date is the last trading date of the week"
+    },
+    "Y": {
+      "kind": "set",
+      "dates": [
+        "2000-02-04",
+        "2000-02-11"
+      ],
+      "assets": [
+        "Carry",
+        "Beer",
+        "Hlth",
+        "FabPr"
+      ],
+      "values": [
+        [
+          [
+            1.18,
+            -0.32,
+            1.58,
+            -1.76,
+            -0.21
+          ],
+          [
+            0.59,
+            1.29,
+            -1.56,
+            0.97,
+            -2.31
+          ],
+          [
+            0.19,
+            0.44,
+            2.57,
+            0.08,
+            0.04
+          ],
+          [
+            1.32,
+            2.02,
+            -0.98,
+            0.97,
+            1.58
+          ]
+        ],
+        [
+          [
+            0.16,
+            -3.23,
+            -1.46,
+            -2.8,
+            -0.85
+          ],
+          [
+            0.23,
+            0.59,
+            0.15,
+            -1.75,
+            0.74
+          ],
+          [
+            -1.74,
+            -2.84,
+            -2.56,
+            1.71,
+            1.55
+          ],
+          [
+            0.64,
+            -0.47,
+            2.2,
+            2.0,
+            -3.41
+          ]
+        ]
+      ],
+      "unit": "percentage points",
+      "field": "unordered daily value-weighted industry portfolio returns grouped by week and industry; date is the last trading date of the week"
+    },
+    "first": "Gains outnumbered losses for Carry in both weeks ending February 4 and 11, while losses outnumbered gains for FabPr in both.",
+    "second": "Losses outnumbered gains for Carry in both weeks ending February 4 and 11, while gains outnumbered losses for FabPr in both."
+  },
+  {
+    "id": "check-2-08",
+    "X": {
+      "kind": "set",
+      "dates": [
+        "2003-11-28",
+        "2003-12-05"
+      ],
+      "assets": [
+        "Txtls",
+        "FabPr",
+        "Coal",
+        "BusEq"
+      ],
+      "values": [
+        [
+          [
+            0.97,
+            1.11,
+            -0.09,
+            0.36
+          ],
+          [
+            1.62,
+            0.81,
+            1.85,
+            -0.21
+          ],
+          [
+            0.95,
+            -0.33,
+            0.06,
+            1.97
+          ],
+          [
+            0.65,
+            3.06,
+            0.44,
+            -0.3
+          ]
+        ],
+        [
+          [
+            -0.67,
+            1.88,
+            -0.69,
+            -0.03,
+            -0.78
+          ],
+          [
+            -0.6,
+            0.98,
+            -0.04,
+            -0.69,
+            -0.36
+          ],
+          [
+            2.67,
+            1.33,
+            0.4,
+            4.97,
+            -1.13
+          ],
+          [
+            -2.18,
+            -1.09,
+            0.61,
+            1.13,
+            -0.36
+          ]
+        ]
+      ],
+      "unit": "percentage points",
+      "field": "unordered daily value-weighted industry portfolio returns grouped by week and industry; date is the last trading date of the week"
+    },
+    "Y": {
+      "kind": "set",
+      "dates": [
+        "2003-11-28",
+        "2003-12-05"
+      ],
+      "assets": [
+        "Txtls",
+        "FabPr",
+        "Coal",
+        "BusEq"
+      ],
+      "values": [
+        [
+          [
+            1.88,
+            0.97,
+            0.36,
+            -0.36
+          ],
+          [
+            0.65,
+            0.4,
+            -0.67,
+            -0.36
+          ],
+          [
+            0.95,
+            0.98,
+            -0.69,
+            2.67
+          ],
+          [
+            1.13,
+            -0.03,
+            -1.13,
+            1.11
+          ]
+        ],
+        [
+          [
+            0.06,
+            -0.6,
+            1.85,
+            3.06,
+            -1.09
+          ],
+          [
+            -0.04,
+            -0.09,
+            1.33,
+            1.97,
+            4.97
+          ],
+          [
+            -0.69,
+            0.44,
+            1.62,
+            -0.78,
+            0.81
+          ],
+          [
+            -0.3,
+            0.61,
+            -0.21,
+            -2.18,
+            -0.33
+          ]
+        ]
+      ],
+      "unit": "percentage points",
+      "field": "unordered daily value-weighted industry portfolio returns grouped by week and industry; date is the last trading date of the week"
+    },
+    "first": "In the week ending November 28, Txtls had mostly gains while FabPr split evenly between gains and losses. Gains predominated for both in the week ending December 5.",
+    "second": "Gains predominated for both Txtls and FabPr in the week ending November 28. By the week ending December 5, losses predominated for both."
+  }
+]

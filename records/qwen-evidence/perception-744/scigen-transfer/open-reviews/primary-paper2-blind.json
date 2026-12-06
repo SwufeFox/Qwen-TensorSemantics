@@ -1,0 +1,192 @@
+{
+  "objects": {
+    "candidate 1": {
+      "kind": "matrix",
+      "field": "Table 4: The effect of knowledge loss terms.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "source row labels (unlabeled header)",
+          "type": "nominal",
+          "labels": [
+            "Base-KD",
+            "+ Probe",
+            "+ DA",
+            "+ L [ITALIC] CE (All)"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "SST-2",
+            "MRPC",
+            "QNLI",
+            "RTE"
+          ]
+        }
+      ],
+      "values": [
+        [
+          91.9,
+          84.7,
+          87.2,
+          64.1
+        ],
+        [
+          86.6,
+          77.2,
+          82,
+          56.7
+        ],
+        [
+          88.4,
+          78.7,
+          83.3,
+          58.1
+        ],
+        [
+          91.4,
+          83.9,
+          86.5,
+          63.2
+        ]
+      ]
+    },
+    "candidate 2": {
+      "kind": "matrix",
+      "field": "Table 4: The effect of knowledge loss terms.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "source row labels (unlabeled header)",
+          "type": "nominal",
+          "labels": [
+            "Base-KD",
+            "+ Probe",
+            "+ DA",
+            "+ L [ITALIC] CE (All)"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "SST-2",
+            "MRPC",
+            "QNLI",
+            "RTE"
+          ]
+        }
+      ],
+      "values": [
+        [
+          86.6,
+          77.2,
+          82,
+          56.7
+        ],
+        [
+          88.4,
+          78.7,
+          83.3,
+          58.1
+        ],
+        [
+          91.4,
+          83.9,
+          86.5,
+          63.2
+        ],
+        [
+          91.9,
+          84.7,
+          87.2,
+          64.1
+        ]
+      ]
+    }
+  },
+  "answers": [
+    {
+      "id": "p-paper2-01",
+      "A": "candidate 2",
+      "B": "candidate 1",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "This table presents the performance scores of four model configurations—Base-KD, + Probe, + DA, and + L [ITALIC] CE (All)—across four natural language inference datasets: SST-2, MRPC, QNLI, and RTE. The Base-KD configuration achieves the highest scores on SST-2 (919), MRPC (847), and QNLI (872), while the + L [ITALIC] CE (All) variant performs best on the RTE dataset with a score of 632. Notably, the + Probe configuration consistently yields the lowest results across all four columns, indicating it is the least effective modification among those tested.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-paper2-02",
+      "A": "candidate 2",
+      "B": "candidate 1",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "This table presents the performance scores of a model under various conditions, where each integer value must be divided by 10 to obtain the actual metric. The data shows a consistent positive trend where adding components sequentially—specifically moving from the \"Base-KD\" baseline to the inclusion of probes, data augmentation, and finally labeled contrastive evidence—results in higher scores across all four datasets. For instance, the \"+ L [ITALIC] CE (All)\" configuration achieves the highest performance in every column, reaching 91.9 on SST-2 and 64.1 on RTE, which represents a substantial improvement over the initial 86.6 and 56.7 baseline scores respectively.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-paper2-03",
+      "A": "candidate 1",
+      "B": "candidate 2",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "This table quantifies the performance impact of various knowledge loss terms across four natural language inference datasets (SST-2, MRPC, QNLI, and RTE), showing that adding these terms consistently improves scores. The most significant gains are observed in the SST-2 dataset, where the \"+ DA\" method achieves a score of 91.4, surpassing the \"+ L [ITALIC] CE (All)\" approach at 91.9 only slightly, while the base model starts much lower at 86.6. Across all metrics, the \"+ DA\" configuration generally provides the strongest boost relative to the base model, particularly in RTE where it increases the score from 56.7 to 63.2, indicating that data augmentation is a highly effective strategy for mitigating knowledge loss in this context.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-paper2-04",
+      "A": "candidate 1",
+      "B": "candidate 2",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "This table presents the effect of various knowledge loss terms on four natural language inference datasets (SST-2, MRPC, QNLI, and RTE), where each value must be multiplied by 10^-1 to obtain the actual score. The data shows a consistent positive trend where adding components sequentially—starting from \"Base-KD\" and progressing through \"+ Probe,\" \"+ DA,\" and finally \"+ L [ITALIC] CE (All)\"—results in higher scores across all four tasks. For instance, the SST-2 score improves steadily from 86.6 to 91.9, while the most significant relative gains appear in the RTE column, which jumps from 56.7 to 64.1 after the inclusion of the final term.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-paper2-05",
+      "A": "candidate 1",
+      "B": "candidate 2",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "The table presents a comparative analysis of knowledge loss effects across four natural language inference datasets (SST-2, MRPC, QNLI, and RTE) using a Base-KD model, though the specific numerical values are currently missing or withheld. Every single data point in the grid is either marked as null or explicitly denoted with a question mark, indicating that the evidence for these specific measurements was either not reported or intentionally concealed. Consequently, no quantitative relationships, performance changes, or exceptions can be identified or supported because the underlying scalar values required to interpret the \"effect of knowledge loss terms\" are entirely absent from the provided object.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-paper2-06",
+      "A": "candidate 2",
+      "B": "candidate 1",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "Table 4 presents the effect of knowledge loss terms across four natural language inference datasets (SST-2, MRPC, QNLI, and RTE), where each cell contains a scalar value representing the performance on the printed scale. The data reveals a consistent pattern where adding probes, data augmentation, and label correction (L CE) to the Base-KD model yields identical scalar improvements across all four tasks, suggesting these interventions have a uniform positive impact regardless of the specific dataset. For instance, the \"+ Probe\" row shows a value of 33.0 for SST-2, MRPC, and QNLI, while RTE shows 22.0, indicating that while the relative gains are stable, the absolute performance levels vary by task.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-paper2-07",
+      "A": "candidate 2",
+      "B": "candidate 1",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "The table presents a comparative analysis of knowledge loss effects across four natural language inference datasets (SST-2, MRPC, QNLI, and RTE) using a Base-KD model, though the specific numerical values are currently missing or withheld. Every single data point in the grid is either marked as null or explicitly denoted with a question mark, indicating that the evidence for these specific measurements was either not reported or intentionally concealed. Consequently, no quantitative relationships, performance changes, or exceptions can be identified or supported because the underlying scalar values required to interpret the \"effect of knowledge loss terms\" are entirely absent from the provided object.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-paper2-08",
+      "A": "candidate 2",
+      "B": "candidate 1",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "Table 4 presents the performance impact of various knowledge loss terms across four NLP tasks (SST-2, MRPC, QNLI, and RTE), where higher values indicate better results. The \"Base-KD\" configuration serves as the strongest baseline, achieving the highest scores in all categories, particularly 91.9 on SST-2 and 87.2 on QNLI. Introducing a probe (\"+ Probe\") causes a significant performance drop across the board, with the most severe degradation observed in the RTE task, which falls to 56.7.\n\nSubsequent modifications show mixed recovery; adding \"DA\" partially restores performance compared to the probe-only model but remains below the base, while the combination of \"L CE (All)\" recovers most of the lost accuracy, reaching 91.4 on SST-2 and 83.9 on MRPC. Despite this recovery, the \"L CE (All)\" approach still underperforms relative to the original \"Base-KD\" in every single metric, suggesting that the cumulative effect of these knowledge loss terms is detrimental even when mitigated.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-paper2-09",
+      "A": "candidate 1",
+      "B": "candidate 2",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "Table 4 presents the effect of knowledge loss terms across four natural language inference datasets (SST-2, MRPC, QNLI, and RTE), where each cell contains a scalar value representing the performance on the printed scale. The data reveals a consistent pattern where adding probes, data augmentation, and label correction (L CE) to the Base-KD model yields identical or nearly identical improvements across all tested datasets. Specifically, the \"+ Probe\" row shows a uniform increase to 33.3 for SST-2, MRPC, and QNLI, while the \"+ DA\" and \"+ L [ITALIC] CE (All)\" rows maintain these exact values, indicating that these specific modifications do not alter the outcome relative to the probe addition in this context.",
+      "stop": "eos"
+    },
+    {
+      "id": "p-paper2-10",
+      "A": "candidate 2",
+      "B": "candidate 1",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "This table presents the performance scores of four model configurations—Base-KD, + Probe, + DA, and + L [ITALIC] CE (All)—across four natural language inference datasets: SST-2, MRPC, QNLI, and RTE. The Base-KD configuration achieves the highest scores on SST-2 (919), MRPC (847), and QNLI (872), while the + DA variant performs best on the RTE dataset with a score of 581. Notably, the + Probe configuration consistently yields the lowest results across all four tasks, indicating it is the least effective modification among those tested.",
+      "stop": "eos"
+    }
+  ]
+}

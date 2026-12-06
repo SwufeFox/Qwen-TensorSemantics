@@ -1,0 +1,135 @@
+[
+  {
+    "name": "decimal-notation-scientific",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_recognition",
+      "run",
+      "--base9",
+      "base",
+      "--objects",
+      "records/qwen-evidence/perception-744/compact-published/scientific/panel/test.objects.jsonl",
+      "--sentences",
+      "records/qwen-evidence/perception-744/compact-published/scientific/sentences.jsonl",
+      "--arms",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/conditions.json",
+      "--sentence-batch",
+      "1",
+      "--out",
+      "output/object-alignment/native-thinking/decimal-notation/scientific"
+    ],
+    "requires": [
+      "output/object-alignment/native-thinking/decimal-notation/scientific/summary.json",
+      "output/object-alignment/native-thinking/decimal-notation/scientific/likelihoods.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decimal-notation-think-soft-raw",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/panel",
+      "--split",
+      "test",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "4096",
+      "--batch-objects",
+      "--batch-size",
+      "2",
+      "--arm",
+      "place",
+      "--out",
+      "output/object-alignment/native-thinking/decimal-notation/thinking/soft_raw",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--open-thinking"
+    ],
+    "requires": [
+      "output/object-alignment/native-thinking/decimal-notation/thinking/soft_raw/summary.json",
+      "output/object-alignment/native-thinking/decimal-notation/thinking/soft_raw/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decimal-notation-finish-soft-raw",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_thinking_finish",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/panel",
+      "--first",
+      "output/object-alignment/native-thinking/decimal-notation/thinking/soft_raw",
+      "--out",
+      "output/object-alignment/native-thinking/decimal-notation/final/soft_raw",
+      "--final-tokens",
+      "384",
+      "--numeric",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt"
+    ],
+    "requires": [
+      "output/object-alignment/native-thinking/decimal-notation/final/soft_raw/summary.json",
+      "output/object-alignment/native-thinking/decimal-notation/final/soft_raw/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decimal-notation-think-exact-shared",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/panel",
+      "--split",
+      "test",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "4096",
+      "--batch-objects",
+      "--batch-size",
+      "2",
+      "--arm",
+      "coefficients",
+      "--out",
+      "output/object-alignment/native-thinking/decimal-notation/thinking/exact_shared",
+      "--open-thinking"
+    ],
+    "requires": [
+      "output/object-alignment/native-thinking/decimal-notation/thinking/exact_shared/summary.json",
+      "output/object-alignment/native-thinking/decimal-notation/thinking/exact_shared/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decimal-notation-finish-exact-shared",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_thinking_finish",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/panel",
+      "--first",
+      "output/object-alignment/native-thinking/decimal-notation/thinking/exact_shared",
+      "--out",
+      "output/object-alignment/native-thinking/decimal-notation/final/exact_shared",
+      "--final-tokens",
+      "384"
+    ],
+    "requires": [
+      "output/object-alignment/native-thinking/decimal-notation/final/exact_shared/summary.json",
+      "output/object-alignment/native-thinking/decimal-notation/final/exact_shared/predictions.jsonl"
+    ],
+    "telemetry": true
+  }
+]

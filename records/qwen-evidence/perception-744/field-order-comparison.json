@@ -1,0 +1,177 @@
+{
+  "same_input_positions_for_every_paired_question": true,
+  "all_world_pairs": {
+    "blocked": {
+      "text": {
+        "changed": {
+          "flip": {
+            "total": 7,
+            "both_correct": 0
+          },
+          "stable": {
+            "total": 1,
+            "both_correct": 1
+          }
+        },
+        "definitions": {
+          "flip": {
+            "total": 7,
+            "both_correct": 3
+          },
+          "stable": {
+            "total": 1,
+            "both_correct": 1
+          }
+        },
+        "all_three_when_flip": 0,
+        "all_three_all_questions": 1
+      },
+      "blank": {
+        "changed": {
+          "flip": {
+            "total": 7,
+            "both_correct": 0
+          },
+          "stable": {
+            "total": 1,
+            "both_correct": 1
+          }
+        },
+        "definitions": {
+          "flip": {
+            "total": 7,
+            "both_correct": 0
+          },
+          "stable": {
+            "total": 1,
+            "both_correct": 1
+          }
+        },
+        "all_three_when_flip": 0,
+        "all_three_all_questions": 1
+      },
+      "trained": {
+        "changed": {
+          "flip": {
+            "total": 7,
+            "both_correct": 1
+          },
+          "stable": {
+            "total": 1,
+            "both_correct": 1
+          }
+        },
+        "definitions": {
+          "flip": {
+            "total": 7,
+            "both_correct": 4
+          },
+          "stable": {
+            "total": 1,
+            "both_correct": 1
+          }
+        },
+        "all_three_when_flip": 1,
+        "all_three_all_questions": 2
+      }
+    },
+    "adjacent": {
+      "text": {
+        "changed": {
+          "flip": {
+            "total": 7,
+            "both_correct": 3
+          },
+          "stable": {
+            "total": 1,
+            "both_correct": 0
+          }
+        },
+        "definitions": {
+          "flip": {
+            "total": 7,
+            "both_correct": 3
+          },
+          "stable": {
+            "total": 1,
+            "both_correct": 0
+          }
+        },
+        "all_three_when_flip": 3,
+        "all_three_all_questions": 3
+      },
+      "blank": {
+        "changed": {
+          "flip": {
+            "total": 7,
+            "both_correct": 0
+          },
+          "stable": {
+            "total": 1,
+            "both_correct": 1
+          }
+        },
+        "definitions": {
+          "flip": {
+            "total": 7,
+            "both_correct": 0
+          },
+          "stable": {
+            "total": 1,
+            "both_correct": 1
+          }
+        },
+        "all_three_when_flip": 0,
+        "all_three_all_questions": 1
+      },
+      "trained": {
+        "changed": {
+          "flip": {
+            "total": 7,
+            "both_correct": 2
+          },
+          "stable": {
+            "total": 1,
+            "both_correct": 0
+          }
+        },
+        "definitions": {
+          "flip": {
+            "total": 7,
+            "both_correct": 2
+          },
+          "stable": {
+            "total": 1,
+            "both_correct": 0
+          }
+        },
+        "all_three_when_flip": 1,
+        "all_three_all_questions": 1
+      }
+    }
+  },
+  "adjacent_vs_blocked": {
+    "text": {
+      "planned": 24,
+      "both_correct": 6,
+      "newly_correct": 8,
+      "newly_wrong": 7,
+      "changed_answer": 15
+    },
+    "blank": {
+      "planned": 24,
+      "both_correct": 10,
+      "newly_correct": 0,
+      "newly_wrong": 0,
+      "changed_answer": 0
+    },
+    "trained": {
+      "planned": 24,
+      "both_correct": 8,
+      "newly_correct": 3,
+      "newly_wrong": 6,
+      "changed_answer": 9
+    }
+  },
+  "source": "Fixed 256-step parent or same native language base on four unseen quarter windows. Numerical and definition flips include only cases whose correct answer actually changes."
+}

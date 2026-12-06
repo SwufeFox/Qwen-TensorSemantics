@@ -1,0 +1,18 @@
+{
+  "registered_utc": "2026-12-06T07:01:01.090364+00:00",
+  "source_of_decision": {
+    "within_matched_correct_on_both_training_inputs": 11,
+    "within_balanced_correct_on_both_training_inputs": 11,
+    "within_matched_financial": 7,
+    "within_balanced_financial": 7,
+    "fresh_open_outputs_seen": false
+  },
+  "purpose": "Test whether relocating the same trainable numerical-to-language adaptation eight blocks upstream changes what the same Qwen can learn and express from a complete numerical object.",
+  "design": "Only location changes. Train the exact four native probabilities with within-object ranking and correct-pair generation in Qwen full-attention block index 23 instead of 31. Copy the actual initial A and zero B matrices of block 31 by projection name into block 23. Keep 1,277,952 trainable parameters, base, raw digit codec, verified training captions, order, optimizer rates and seed. Matched and balanced-direction controls repeat; existing block 31 results are the comparator. No fresh output is used for selecting the block or fitted weight.",
+  "choice": "Use the nearest earlier full-attention block in the already injected MARKET_LAYERS (11,19,23,31). This leaves eight native decoder blocks after the update. Encoder, original data, missingness and axes are unchanged.",
+  "open": "Use all eight already selected fresh physical windows, same generic open prompt, true and changed tables. Reuse unmodified block-31 outputs. First window per form double-rated. Score native source-identifying relations, material qualitative errors, quantity errors and complete clean pairs. This comparison is additional to the already registered seven primary conditions.",
+  "transfer": "Neutral training preference, previous 24 unsupervised financial sentence comparisons, published 16-chart recognition panel, plus one real Chinese two-turn conversation through the ordinary restored CLI. Report whether both worlds are selected correctly and signed cross-world interactions separately.",
+  "limitations": "Changing location changes the frozen suffix traversed by gradients, so time and memory may differ. Position comparison cannot attribute any effect exclusively to one attention head or prove universal tensor comprehension.",
+  "same_training_protocol_sha256": "e6c8ea388473adc4539e1a4f4e3a5d4ee6a2865bca3ad73a297b1fc711434b6d",
+  "fresh_input_enrollment_sha256": "81afef13f5357020125e5c66a675be7e791dd4d5a4b79227f6856a2e547f9c41"
+}

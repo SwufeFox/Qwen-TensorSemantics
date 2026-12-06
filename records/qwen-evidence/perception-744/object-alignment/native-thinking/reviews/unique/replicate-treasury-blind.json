@@ -1,0 +1,294 @@
+{
+  "objects": {
+    "left table": {
+      "kind": "matrix",
+      "dates": [
+        "2016-02-08",
+        "2016-02-09",
+        "2016-02-10",
+        "2016-02-11",
+        "2016-02-12"
+      ],
+      "assets": [
+        "1-month",
+        "3-month",
+        "6-month",
+        "1-year",
+        "2-year",
+        "3-year",
+        "5-year",
+        "7-year",
+        "10-year",
+        "20-year",
+        "30-year"
+      ],
+      "values": [
+        [
+          0.21,
+          0.32,
+          0.42,
+          0.51,
+          0.66,
+          0.83,
+          1.16,
+          1.48,
+          1.75,
+          2.17,
+          2.56
+        ],
+        [
+          0.27,
+          0.3,
+          0.43,
+          0.52,
+          0.69,
+          0.85,
+          1.15,
+          1.47,
+          1.74,
+          2.16,
+          2.55
+        ],
+        [
+          0.27,
+          0.31,
+          0.42,
+          0.52,
+          0.71,
+          0.85,
+          1.15,
+          1.46,
+          1.71,
+          2.13,
+          2.53
+        ],
+        [
+          0.27,
+          0.28,
+          0.39,
+          0.47,
+          0.64,
+          0.81,
+          1.11,
+          1.39,
+          1.63,
+          2.06,
+          2.5
+        ],
+        [
+          0.26,
+          0.3,
+          0.39,
+          0.51,
+          0.71,
+          0.89,
+          1.2,
+          1.5,
+          1.74,
+          2.15,
+          2.6
+        ]
+      ],
+      "unit": "percent per year",
+      "field": "US Treasury constant-maturity annualized yield, quoted on an investment basis"
+    },
+    "right table": {
+      "kind": "matrix",
+      "dates": [
+        "2016-02-08",
+        "2016-02-09",
+        "2016-02-10",
+        "2016-02-11",
+        "2016-02-12"
+      ],
+      "assets": [
+        "1-month",
+        "3-month",
+        "6-month",
+        "1-year",
+        "2-year",
+        "3-year",
+        "5-year",
+        "7-year",
+        "10-year",
+        "20-year",
+        "30-year"
+      ],
+      "values": [
+        [
+          1.48,
+          0.71,
+          0.52,
+          0.27,
+          2.13,
+          0.85,
+          1.75,
+          0.69,
+          2.17,
+          1.11,
+          0.83
+        ],
+        [
+          0.3,
+          0.27,
+          1.15,
+          1.2,
+          0.71,
+          0.21,
+          1.63,
+          0.64,
+          0.39,
+          0.85,
+          1.47
+        ],
+        [
+          2.16,
+          0.28,
+          2.06,
+          2.6,
+          2.56,
+          0.27,
+          0.43,
+          2.15,
+          0.31,
+          1.16,
+          1.46
+        ],
+        [
+          0.51,
+          0.32,
+          1.39,
+          2.5,
+          0.42,
+          1.15,
+          0.26,
+          0.51,
+          1.74,
+          1.5,
+          2.53
+        ],
+        [
+          0.52,
+          0.39,
+          1.71,
+          0.66,
+          1.74,
+          0.81,
+          0.42,
+          0.89,
+          2.55,
+          0.3,
+          0.47
+        ]
+      ],
+      "unit": "percent per year",
+      "field": "US Treasury constant-maturity annualized yield, quoted on an investment basis"
+    }
+  },
+  "answers": [
+    {
+      "id": "r-treasury-01",
+      "A": "left table",
+      "B": "right table",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "From February 8th to 12th, 2016, the US Treasury yield curve remained remarkably stable with negligible fluctuations across most maturities over the five trading days. The data shows a consistent upward slope, where short-term rates like the 1-month yield at 0.23% were significantly lower than long-term rates such as the 30-year yield at 2.47%. A minor exception occurred on February 11th, when the 30-year yield briefly dipped to 2.45% before returning to 2.47% the following day.",
+      "stop": "eos"
+    },
+    {
+      "id": "r-treasury-02",
+      "A": "left table",
+      "B": "right table",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "Over the five-day period from February 8th to 12th, the Treasury yields exhibit extreme volatility, with the 1-month rate swinging between 0.23% and 2.14%. The 10-year yield follows a distinct V-shaped trajectory, dropping precipitously to 0.34% on February 9th before recovering sharply to 2.47% by February 12th. This volatility causes the yield curve to shift between inverted and normal configurations, as the 1-month yield surpassed the 30-year yield on both the first and last days of the dataset.",
+      "stop": "eos"
+    },
+    {
+      "id": "r-treasury-03",
+      "A": "left table",
+      "B": "right table",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "These measurements capture daily fluctuations in US Treasury yields across a spectrum of maturities, revealing a highly volatile and inverted yield curve during the first week of February 2016. The most striking exception is the dramatic inversion between short-term and long-term rates, where the 1-month yield spiked to 2.16% on February 10th while the 10-year yield plummeted to 0.31% on the same day. This anomaly is further evidenced by the 30-year yield reaching 2.53% on February 11th, significantly higher than the 1-month yield of 0.51%, indicating a complete reversal of the typical upward-sloping term structure.",
+      "stop": "eos"
+    },
+    {
+      "id": "r-treasury-04",
+      "A": "right table",
+      "B": "left table",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "Between February 8 and February 12, 2016, the US Treasury yield curve exhibited a distinct inversion at the short end, where the 1-month yield dropped to 0.26% while the 30-year yield remained elevated at 2.60%. This period was marked by a sharp decline in short-term rates, particularly the 1-month and 3-month yields which fell from 0.21% and 0.32% on the 8th to 0.26% and 0.30% on the 12th, contrasting with a more stable or slightly rising trend in long-term maturities. The data highlights a significant compression of the spread between the shortest and longest terms, as the 1-month rate became nearly half the size of the 30-year rate, signaling a specific anomaly in the short-term investment basis during these five trading days.",
+      "stop": "eos"
+    },
+    {
+      "id": "r-treasury-05",
+      "A": "right table",
+      "B": "left table",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "These measurements represent the US Treasury constant-maturity yields for various maturities, where each integer value must be divided by 100 to express the annualized percentage rate. A notable exception to the typical upward-sloping yield curve is observed on February 8, 2016, where the 1-month yield (21) is significantly lower than the 3-month yield (32), yet the curve steepens dramatically as maturity extends to the 30-year mark (256). Over the subsequent four days, the short-term yields fluctuate between 26 and 32 while the long-end of the curve remains relatively stable, causing the spread between the 1-month and 30-year rates to narrow from 235 basis points to 229 basis points.",
+      "stop": "eos"
+    },
+    {
+      "id": "r-treasury-06",
+      "A": "right table",
+      "B": "left table",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "",
+      "stop": "length"
+    },
+    {
+      "id": "r-treasury-07",
+      "A": "left table",
+      "B": "right table",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "These measurements represent daily fluctuations in US Treasury yields across various maturities, where each integer must be divided by 100 to obtain the actual percentage rate. The data reveals a highly volatile and inverted yield curve on February 10, 2016, where short-term rates like the 1-month yield spiked to 2.16% while long-term rates such as the 30-year yield dropped to 1.46%, creating a significant negative spread. This inversion is further highlighted on February 11, where the 1-year yield reached 2.50% compared to a 30-year yield of 2.53%, indicating a temporary market expectation of economic slowdown or policy shifts despite the overall erratic daily movements.",
+      "stop": "eos"
+    },
+    {
+      "id": "r-treasury-10",
+      "A": "right table",
+      "B": "left table",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "These five rows of data represent daily US Treasury yields from February 8th to 12th, 2016, where each integer coefficient must be multiplied by 0.01 to convert the values into percent per year. The yield curve exhibits a consistent upward slope across all maturities, with short-term rates like the 1-month yield fluctuating between 0.21% and 0.27% while long-term rates like the 30-year yield remain between 2.50% and 2.60%. A notable exception to the steady trend occurs in the 10-year maturity, which dipped to 1.63% on February 11th before rebounding to 1.74% on the final recorded day.",
+      "stop": "eos"
+    },
+    {
+      "id": "r-treasury-12",
+      "A": "right table",
+      "B": "left table",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "From February 8th to 12th, 2016, the US Treasury yield curve remained remarkably stable, with most maturities fluctuating by less than 0.05 percentage points. The short end of the curve, particularly the 1-month and 3-month rates, hovered consistently between 0.25% and 0.30%, while longer-term yields like the 10-year and 30-year bonds stayed flat around 1.70% to 2.75%. Notably, the 7-year maturity on February 11th stands out as a minor exception, dipping to 1.40% before rebounding to 1.45% the following day, whereas all other dates show near-identical values across the entire period.",
+      "stop": "eos"
+    },
+    {
+      "id": "r-treasury-13",
+      "A": "left table",
+      "B": "right table",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "These five days of Treasury yields exhibit extreme volatility, with the 1-month rate swinging from 1.48% on February 8th to a high of 2.16% on February 10th. The yield curve frequently inverts during this period, notably on February 10th when the 1-month yield (2.16%) vastly exceeds the 10-year yield (0.31%), contrasting with the normal upward slope observed on February 8th. By the final recorded date, February 12th, the curve steepens significantly as the 10-year yield rises to 2.55% while the 1-month yield stabilizes around 0.52%.",
+      "stop": "eos"
+    },
+    {
+      "id": "r-treasury-15",
+      "A": "right table",
+      "B": "left table",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "    These measurements depict a standard upward-sloping yield curve for US Treasuries from February 8th to 12th, 2016, with rates ranging from a low of 0.21% for the 1-month instrument to a high of 2.56% for the 30-year bond. Over the five-day period, most maturities saw yields rise, evidenced by the 2-year rate rising from 0.66% to 0.71% and the 30-year rate increasing from 2.56% to 2.60%. In contrast, the 10-year and 20-year yields remained relatively flat, ending at 1.74% and 2.15% respectively, despite the general upward pressure on the rest of the curve.",
+      "stop": "eos"
+    },
+    {
+      "id": "r-treasury-16",
+      "A": "right table",
+      "B": "left table",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "    These measurements represent US Treasury yields in percent per year, characterized by significant volatility in the 1-month rate compared to the more stable longer-term maturities. The yield curve shifted from a flat configuration on February 8th, where the 2-year and 10-year rates were nearly identical at 2.13% and 2.17%, to a steep upward slope by February 12th with the 10-year rate at 2.55% and the 2-year rate at 0.71%. A distinct exception occurred on February 10th, where the 1-month yield surged to 2.16% while the 10-year yield fell to 0.31%, creating a sharp inversion between short and long-term assets.",
+      "stop": "eos"
+    },
+    {
+      "id": "r-treasury-18",
+      "A": "right table",
+      "B": "left table",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "Between February 8 and 12, 2016, the US Treasury yield curve experienced significant volatility, characterized by a sharp inversion where short-term rates surged while long-term rates remained relatively stable or declined. Most notably, the 1-month yield spiked dramatically from 0.15% to 2.10% on February 10, far outpacing the 10-year yield which only rose slightly to 0.53% before dropping to 0.30% by February 12. This created a pronounced negative spread, with the 1-month rate exceeding the 10-year rate by over 1.8 percentage points on February 10, indicating a temporary market anomaly rather than a standard upward-sloping term structure.",
+      "stop": "eos"
+    }
+  ]
+}

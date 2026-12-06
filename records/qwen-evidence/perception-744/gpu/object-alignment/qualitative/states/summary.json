@@ -1,0 +1,75 @@
+{
+  "base": {
+    "model": "Qwen/Qwen3.5-9B",
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "base_sha256": "2384e8ef3084e64f12056620249e011609a2cfa813227ad3c8b9050bc68d1474",
+    "loader_commit": null
+  },
+  "prompt": {
+    "query": "\nDescribe these measurements.",
+    "before": "<|im_start|>user\n",
+    "after": "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "suffix": "\nDescribe these measurements.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "suffix_token_ids": [
+      198,
+      72240,
+      1439,
+      20934,
+      13,
+      248046,
+      198,
+      248045,
+      74455,
+      198,
+      248068,
+      271,
+      248069,
+      271
+    ]
+  },
+  "objects_sha256": "67b06c8c7ff0947f85a5f87651ab9f306180ebb31cafdc2b7be3002117aec7ee",
+  "configuration_sha256": "b6621d9b1d337fbc1dfd692e134585f059393d41a897f88a002c5a8daa7f9918",
+  "source": "/content/tensor-perception-744/base",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.3.0",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "arms": {
+    "matched": {
+      "identity": {
+        "model": "matched",
+        "configuration": {
+          "arm": "place",
+          "numeric": "records/qwen-evidence/perception-744/places/codec.pt",
+          "language": "output/object-alignment/qualitative/matched/fit/language.pt"
+        },
+        "base_sha256": "f0c78678e8a47922892521cc60921511bf3558d3820442dd24380feb71a7d998",
+        "prompt_sha256": "88ed37eb04e6f3c70884b1746a911c8ad75a6d2dc6a7bdd5269e783c13860f4f",
+        "numeric_sha256": "6a51c96e9ffe6920869cc6b9d1c20429341ad60e4886f320ff0ccd7c793f3766",
+        "language_sha256": "0f59d4b4a39c4d59bf987e366aef3e87c61035acb0e351d3bd21f2a672e7a1a5"
+      },
+      "identity_sha256": "c19c9f821637e750771fdd65c5e04e7ce6a6255963a4c36b84c656f90785441e",
+      "rows": 32,
+      "seconds": 6.512675260997639,
+      "peak_cuda_allocated_bytes": 18309911040
+    },
+    "balanced": {
+      "identity": {
+        "model": "balanced",
+        "configuration": {
+          "arm": "place",
+          "numeric": "records/qwen-evidence/perception-744/places/codec.pt",
+          "language": "output/object-alignment/qualitative/balanced/fit/language.pt"
+        },
+        "base_sha256": "f0c78678e8a47922892521cc60921511bf3558d3820442dd24380feb71a7d998",
+        "prompt_sha256": "88ed37eb04e6f3c70884b1746a911c8ad75a6d2dc6a7bdd5269e783c13860f4f",
+        "numeric_sha256": "6a51c96e9ffe6920869cc6b9d1c20429341ad60e4886f320ff0ccd7c793f3766",
+        "language_sha256": "eeab9beb067e6a9a5a0ae3b1fca23e976758786428aa43ac91d240eaf8eea218"
+      },
+      "identity_sha256": "f068801beb5c9893190c4f5819c6e24d0c78125bfb11c003aec153a756fdf569",
+      "rows": 32,
+      "seconds": 4.373619081998186,
+      "peak_cuda_allocated_bytes": 18309911040
+    }
+  },
+  "states_sha256": "319576131b74a2355b7e46ce9c178a23867d80fe6414ed5eda228b0e7d21c692"
+}

@@ -1,0 +1,57 @@
+{
+  "completed": {
+    "within-object-serving-explicit-default": {
+      "seconds": 29.040407180786133,
+      "argv": [
+        "-m",
+        "scripts.qwen_perception_chat",
+        "--base9",
+        "base",
+        "--object",
+        "records/qwen-evidence/perception-744/serving/unordered.json",
+        "--question",
+        "Describe the institutional estimates and their availability across the dates. Cite the evidence in a short paragraph.",
+        "--arm",
+        "soft",
+        "--adapter",
+        "output/fit/adapter.pt"
+      ]
+    },
+    "within-object-serving-matched": {
+      "seconds": 39.03516864776611,
+      "argv": [
+        "-m",
+        "scripts.qwen_perception_chat",
+        "--base9",
+        "base",
+        "--object",
+        "records/qwen-evidence/perception-744/serving/fields.json",
+        "--arm",
+        "place",
+        "--codec",
+        "records/qwen-evidence/perception-744/places/codec.pt",
+        "--language",
+        "output/object-alignment/within-object/matched/fit/language.pt",
+        "--max-new-tokens",
+        "512",
+        "--question",
+        "\u8fd9\u4efd\u8bb0\u5f55\u53cd\u6620\u4e86\u54ea\u4e9b\u503c\u5f97\u6ce8\u610f\u7684\u5173\u7cfb\uff1f\u8bf7\u7528\u4e09\u53e5\u8bdd\u8bf4\u660e\u3002",
+        "--question",
+        "\u54ea\u4e00\u9879\u5224\u65ad\u6700\u6709\u8bc1\u636e\u652f\u6301\uff1f\u8bf7\u6307\u660e\u6240\u4f9d\u636e\u7684\u5b57\u6bb5\u53ca\u65f6\u95f4\u3002"
+      ]
+    }
+  },
+  "started": 1796540620.0779996,
+  "selection_sha256": "2e9bf6a6d4a0184a0eb75ab8a0dccfd73aea36898a5cce3da8efdaabac315f9b",
+  "verified_weights": {
+    "records/qwen-evidence/cell-binding/seed741/literal/adapter.pt": "ad06563cfaacaa230e75d5919a51196642db9528cd853820b6118cf3332adc03",
+    "output/fit/adapter.pt": "24cbb209b25de5d8a5248d7c714d340e8262c9a8201a8b1c38def6f6f1bf24e8",
+    "output/grounded/language.pt": "c088b22fc4e0da3c08270f4ce443cbf6926bae0e19434d82047d37e1497031e4",
+    "records/qwen-evidence/perception-744/places/codec.pt": "6a51c96e9ffe6920869cc6b9d1c20429341ad60e4886f320ff0ccd7c793f3766"
+  },
+  "selection_verified_epoch": 1796540620.1177242,
+  "status": "complete",
+  "phase": "finished",
+  "phase_started": 1796540649.1587837,
+  "ended": 1796540688.1943023
+}

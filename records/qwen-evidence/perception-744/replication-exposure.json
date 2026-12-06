@@ -1,0 +1,40 @@
+{
+  "common_training_rows": 126,
+  "common_row_objective_pairs": 52,
+  "population_types": {
+    "industry_weekly_bag": 144,
+    "industry_daily": 288,
+    "synthetic_measurement_bag": 144
+  },
+  "fits": {
+    "744": {
+      "rows": 256,
+      "distinct_rows": 256,
+      "row_task_counts": {
+        "industry_daily/open": 64,
+        "industry_daily/readback": 64,
+        "industry_weekly_bag/open": 35,
+        "industry_weekly_bag/readback": 30,
+        "synthetic_measurement_bag/open": 29,
+        "synthetic_measurement_bag/readback": 34
+      },
+      "observed_scalar_exposures": 7972,
+      "native_teacher_target_tokens": 6522
+    },
+    "746": {
+      "rows": 256,
+      "distinct_rows": 256,
+      "row_task_counts": {
+        "industry_daily/open": 64,
+        "industry_daily/readback": 64,
+        "industry_weekly_bag/open": 33,
+        "industry_weekly_bag/readback": 30,
+        "synthetic_measurement_bag/open": 31,
+        "synthetic_measurement_bag/readback": 34
+      },
+      "observed_scalar_exposures": 8006,
+      "native_teacher_target_tokens": 6648
+    }
+  },
+  "scope": "The seed changes parameter initialization, row order and target draws. Counts constrain interpretation but do not separately identify these causes."
+}

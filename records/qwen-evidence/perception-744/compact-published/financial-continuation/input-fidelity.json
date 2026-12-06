@@ -1,0 +1,227 @@
+{
+  "base": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "splits": [
+    {
+      "file": "records\\qwen-evidence\\perception-744\\compact-published\\financial-continuation\\open\\test.objects.jsonl",
+      "sha256": "726a71fc55609f57de8439641d4bb7336d010e61a96336bf823a1a2cf2cd2d9b",
+      "objects": 8,
+      "cells": 1130,
+      "observed": 1610,
+      "missing": 0,
+      "observed_zero": 10,
+      "empty_cells": 0,
+      "numeric_positions": 3220,
+      "literal_corrections": 0,
+      "exact_source_reconstructions": 1610,
+      "outside_knot_residuals": 0,
+      "text_positions": 11960,
+      "framed_fields": 10,
+      "soft_positions": 8502,
+      "blank_positions": 4798,
+      "by_world": {
+        "original": {
+          "objects": 4,
+          "cells": 565,
+          "observed": 805,
+          "missing": 0,
+          "observed_zero": 5,
+          "empty_cells": 0,
+          "numeric_positions": 1610,
+          "literal_corrections": 0,
+          "exact_source_reconstructions": 805,
+          "outside_knot_residuals": 0,
+          "text_positions": 5980,
+          "framed_fields": 5,
+          "soft_positions": 4251,
+          "blank_positions": 2399
+        },
+        "changed": {
+          "objects": 4,
+          "cells": 565,
+          "observed": 805,
+          "missing": 0,
+          "observed_zero": 5,
+          "empty_cells": 0,
+          "numeric_positions": 1610,
+          "literal_corrections": 0,
+          "exact_source_reconstructions": 805,
+          "outside_knot_residuals": 0,
+          "text_positions": 5980,
+          "framed_fields": 5,
+          "soft_positions": 4251,
+          "blank_positions": 2399
+        }
+      }
+    }
+  ],
+  "position_scope": "Complete object input positions including chat preamble, field definitions, native frame metadata and literal corrections in the soft arm.",
+  "field_frame": "decimal-center-v1",
+  "adapter_sha256": "85e5f9272cb80436091a4a351c77cfe2d38c3bd37bcc0f341d98748faf0034d5",
+  "literal_knot_interval": [
+    -18.079999923706055,
+    21.34000015258789
+  ],
+  "bf16_probe": {
+    "values": [
+      null,
+      0,
+      -1,
+      1,
+      0.01,
+      0.010001
+    ],
+    "context": [
+      [
+        "probe",
+        2
+      ],
+      [
+        -2,
+        3
+      ]
+    ],
+    "collisions": [],
+    "zero_and_missing_distinct": true,
+    "limitation": "BF16 pairs from separately framed objects with fixed neighbors. Pair equality excludes native frame metadata, literal corrections and null markers.",
+    "rendered_residuals": [
+      0.0,
+      0.0,
+      -1.0,
+      1.0,
+      0.009999999776482582,
+      0.010001000016927719
+    ],
+    "rendered_observed": [
+      false,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "center_cell_bf16_resolution": [
+    {
+      "baseline": -4.5,
+      "increment": 0.01,
+      "changed_components": 5514,
+      "total": 8192,
+      "l2_relative_to_original": 0.00493067891728728,
+      "cosine_distance": 8.881092071533203e-06
+    },
+    {
+      "baseline": -4.5,
+      "increment": 0.1,
+      "changed_components": 7923,
+      "total": 8192,
+      "l2_relative_to_original": 0.04246530001246775,
+      "cosine_distance": 0.0007081031799316406
+    },
+    {
+      "baseline": -4.5,
+      "increment": 1.0,
+      "changed_components": 8136,
+      "total": 8192,
+      "l2_relative_to_original": 0.26820890556041865,
+      "cosine_distance": 0.031149864196777344
+    },
+    {
+      "baseline": -1.0,
+      "increment": 0.01,
+      "changed_components": 7990,
+      "total": 8192,
+      "l2_relative_to_original": 0.056259943815943854,
+      "cosine_distance": 0.0010858774185180664
+    },
+    {
+      "baseline": -1.0,
+      "increment": 0.1,
+      "changed_components": 8178,
+      "total": 8192,
+      "l2_relative_to_original": 0.4753231790050439,
+      "cosine_distance": 0.05010157823562622
+    },
+    {
+      "baseline": -1.0,
+      "increment": 1.0,
+      "changed_components": 8189,
+      "total": 8192,
+      "l2_relative_to_original": 0.6862487697395219,
+      "cosine_distance": 0.14445042610168457
+    },
+    {
+      "baseline": 0.0,
+      "increment": 0.01,
+      "changed_components": 8168,
+      "total": 8192,
+      "l2_relative_to_original": 0.6907087344456291,
+      "cosine_distance": 0.2591278553009033
+    },
+    {
+      "baseline": 0.0,
+      "increment": 0.1,
+      "changed_components": 8179,
+      "total": 8192,
+      "l2_relative_to_original": 1.1519915627085882,
+      "cosine_distance": 0.22621643543243408
+    },
+    {
+      "baseline": 0.0,
+      "increment": 1.0,
+      "changed_components": 8177,
+      "total": 8192,
+      "l2_relative_to_original": 0.8071881716622933,
+      "cosine_distance": 0.2520486116409302
+    },
+    {
+      "baseline": 1.0,
+      "increment": 0.01,
+      "changed_components": 8079,
+      "total": 8192,
+      "l2_relative_to_original": 0.12580943911489045,
+      "cosine_distance": 0.007328689098358154
+    },
+    {
+      "baseline": 1.0,
+      "increment": 0.1,
+      "changed_components": 8186,
+      "total": 8192,
+      "l2_relative_to_original": 1.5128695988613596,
+      "cosine_distance": 0.1326429843902588
+    },
+    {
+      "baseline": 1.0,
+      "increment": 1.0,
+      "changed_components": 8177,
+      "total": 8192,
+      "l2_relative_to_original": 0.7081334726979369,
+      "cosine_distance": 0.10126388072967529
+    },
+    {
+      "baseline": 4.5,
+      "increment": 0.01,
+      "changed_components": 4554,
+      "total": 8192,
+      "l2_relative_to_original": 0.003689882552251941,
+      "cosine_distance": 3.5762786865234375e-06
+    },
+    {
+      "baseline": 4.5,
+      "increment": 0.1,
+      "changed_components": 7738,
+      "total": 8192,
+      "l2_relative_to_original": 0.027197378995772042,
+      "cosine_distance": 0.0002492070198059082
+    },
+    {
+      "baseline": 4.5,
+      "increment": 1.0,
+      "changed_components": 8004,
+      "total": 8192,
+      "l2_relative_to_original": 0.05569426210197275,
+      "cosine_distance": 0.0008127093315124512
+    }
+  ],
+  "center_cell_bf16_resolution_scope": "Baseline and increment are adapter-input coordinates supplied directly to the center cell. Source fields are not reframed."
+}

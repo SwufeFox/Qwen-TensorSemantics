@@ -1,0 +1,27 @@
+[
+  {
+    "name": "qualitative-after-source-assignments",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_recognition",
+      "run",
+      "--base9",
+      "base",
+      "--objects",
+      "records/qwen-evidence/perception-744/object-alignment/qualitative/training-views.jsonl",
+      "--sentences",
+      "records/qwen-evidence/perception-744/object-alignment/qualitative/training-descriptions.jsonl",
+      "--arms",
+      "records/qwen-evidence/perception-744/object-alignment/qualitative/postfit-conditions.json",
+      "--out",
+      "output/object-alignment/qualitative/after",
+      "--sentence-batch",
+      "1"
+    ],
+    "requires": [
+      "output/object-alignment/qualitative/after/summary.json",
+      "output/object-alignment/qualitative/after/likelihoods.jsonl"
+    ],
+    "telemetry": true
+  }
+]

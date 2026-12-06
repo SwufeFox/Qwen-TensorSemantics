@@ -1,0 +1,454 @@
+[
+  {
+    "id": "r-3-1",
+    "A": {
+      "kind": "matrix",
+      "field": "TABLE I: Similarity of attention estimates. KL-D denotes Kullback-Leibler divergence and CC denotes Correlation Coefficient.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "source row labels (unlabeled header)",
+          "type": "nominal",
+          "labels": [
+            "Predicted attention weights",
+            "Distance related weights",
+            "Self-attention weights in "
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "KL-D",
+            "CC"
+          ]
+        }
+      ],
+      "values": [
+        [
+          0.49,
+          0.74
+        ],
+        [
+          0.99,
+          0.61
+        ],
+        [
+          0.92,
+          0.63
+        ]
+      ]
+    },
+    "B": {
+      "kind": "matrix",
+      "field": "TABLE I: Similarity of attention estimates. KL-D denotes Kullback-Leibler divergence and CC denotes Correlation Coefficient.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "source row labels (unlabeled header)",
+          "type": "nominal",
+          "labels": [
+            "Predicted attention weights",
+            "Distance related weights",
+            "Self-attention weights in "
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "KL-D",
+            "CC"
+          ]
+        }
+      ],
+      "values": [
+        [
+          0.92,
+          0.63
+        ],
+        [
+          0.49,
+          0.74
+        ],
+        [
+          0.99,
+          0.61
+        ]
+      ]
+    },
+    "description": "As shown in Table. IVA, the KL divergence for the predicted attention weights is 50.5% smaller than for the distance related weights and 46.7% smaller than for the self-attention weights. Similarly, the CC for the predicted attention weights is 21.3% larger than for the distance related weights and 17.5 % larger than for the self-attention weights."
+  },
+  {
+    "id": "r-3-2",
+    "A": {
+      "kind": "matrix",
+      "field": "Table 4: Better sample ratio (%) comparing with NMF/RPCA/KAM in terms of numerical metrics: SDR/SIR/LSD on the source separation benchmark (vincent2007oracle). Most ratio results are larger than 50%, which shows that our DAP can achieve overall better results than the compared methods.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "source row labels (unlabeled header)",
+          "type": "nominal",
+          "labels": [
+            "SDR",
+            "SIR",
+            "LSD"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "DAP vs. NMF",
+            "DAP vs. RPCA",
+            "DAP vs. KAM"
+          ]
+        }
+      ],
+      "values": [
+        [
+          70,
+          65,
+          95
+        ],
+        [
+          60,
+          70,
+          50
+        ],
+        [
+          55,
+          40,
+          55
+        ]
+      ]
+    },
+    "B": {
+      "kind": "matrix",
+      "field": "Table 4: Better sample ratio (%) comparing with NMF/RPCA/KAM in terms of numerical metrics: SDR/SIR/LSD on the source separation benchmark (vincent2007oracle). Most ratio results are larger than 50%, which shows that our DAP can achieve overall better results than the compared methods.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "source row labels (unlabeled header)",
+          "type": "nominal",
+          "labels": [
+            "SDR",
+            "SIR",
+            "LSD"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "DAP vs. NMF",
+            "DAP vs. RPCA",
+            "DAP vs. KAM"
+          ]
+        }
+      ],
+      "values": [
+        [
+          60,
+          70,
+          50
+        ],
+        [
+          55,
+          40,
+          55
+        ],
+        [
+          70,
+          65,
+          95
+        ]
+      ]
+    },
+    "description": "The Table 4 illustrates better ratio results. We can also find that our DAP still achieves overall better results."
+  },
+  {
+    "id": "r-3-3",
+    "A": {
+      "kind": "matrix",
+      "field": "Table 9: MAE of L-biLSTM(2)-S and L-biLSTM(2)-S+lexfeats, for predictions on events in UDS-IH2-dev that are xcomp-governed by an infinitival-taking verb.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "Verb",
+          "type": "nominal",
+          "labels": [
+            "decide to",
+            "forget to",
+            "get to",
+            "hope to",
+            "intend to",
+            "promise to",
+            "try to",
+            "want to"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "L-biLSTM(2)-S",
+            "+lexfeats",
+            "#"
+          ]
+        }
+      ],
+      "values": [
+        [
+          1.22,
+          1.17,
+          24
+        ],
+        [
+          3.28,
+          2.66,
+          2
+        ],
+        [
+          0.67,
+          0.48,
+          2
+        ],
+        [
+          1.55,
+          1.43,
+          9
+        ],
+        [
+          1.35,
+          1.23,
+          5
+        ],
+        [
+          1.18,
+          0.61,
+          1
+        ],
+        [
+          0.4,
+          0.49,
+          1
+        ],
+        [
+          1.14,
+          1.42,
+          12
+        ]
+      ]
+    },
+    "B": {
+      "kind": "matrix",
+      "field": "Table 9: MAE of L-biLSTM(2)-S and L-biLSTM(2)-S+lexfeats, for predictions on events in UDS-IH2-dev that are xcomp-governed by an infinitival-taking verb.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "Verb",
+          "type": "nominal",
+          "labels": [
+            "decide to",
+            "forget to",
+            "get to",
+            "hope to",
+            "intend to",
+            "promise to",
+            "try to",
+            "want to"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "L-biLSTM(2)-S",
+            "+lexfeats",
+            "#"
+          ]
+        }
+      ],
+      "values": [
+        [
+          3.28,
+          2.66,
+          2
+        ],
+        [
+          0.67,
+          0.48,
+          2
+        ],
+        [
+          1.55,
+          1.43,
+          9
+        ],
+        [
+          1.35,
+          1.23,
+          5
+        ],
+        [
+          1.18,
+          0.61,
+          1
+        ],
+        [
+          0.4,
+          0.49,
+          1
+        ],
+        [
+          1.14,
+          1.42,
+          12
+        ],
+        [
+          1.22,
+          1.17,
+          24
+        ]
+      ]
+    },
+    "description": "Despite the underperformance of these features overall, Table 9 shows that they may still improve performance in the subset of instances where they appear."
+  },
+  {
+    "id": "r-3-4",
+    "A": {
+      "kind": "matrix",
+      "field": "Figure 2: Bi-LSTM results per class.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "source row labels (unlabeled header)",
+          "type": "nominal",
+          "labels": [
+            "ARE",
+            "Acordão",
+            "Desp.",
+            "Outro",
+            "RE",
+            "Sent.",
+            "average"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "prec.",
+            "rec.",
+            "F1"
+          ]
+        }
+      ],
+      "values": [
+        [
+          0.85,
+          0.84,
+          0.84
+        ],
+        [
+          0.82,
+          0.84,
+          0.83
+        ],
+        [
+          0.71,
+          0.89,
+          0.79
+        ],
+        [
+          0.74,
+          0.82,
+          0.78
+        ],
+        [
+          0.91,
+          0.82,
+          0.87
+        ],
+        [
+          0.77,
+          0.7,
+          0.73
+        ],
+        [
+          0.92,
+          0.95,
+          0.93
+        ]
+      ]
+    },
+    "B": {
+      "kind": "matrix",
+      "field": "Figure 2: Bi-LSTM results per class.",
+      "unit": "Values on the printed scale of each column.",
+      "axes": [
+        {
+          "name": "source row labels (unlabeled header)",
+          "type": "nominal",
+          "labels": [
+            "ARE",
+            "Acordão",
+            "Desp.",
+            "Outro",
+            "RE",
+            "Sent.",
+            "average"
+          ]
+        },
+        {
+          "name": "reported columns",
+          "type": "nominal",
+          "labels": [
+            "prec.",
+            "rec.",
+            "F1"
+          ]
+        }
+      ],
+      "values": [
+        [
+          0.82,
+          0.84,
+          0.83
+        ],
+        [
+          0.71,
+          0.89,
+          0.79
+        ],
+        [
+          0.74,
+          0.82,
+          0.78
+        ],
+        [
+          0.91,
+          0.82,
+          0.87
+        ],
+        [
+          0.77,
+          0.7,
+          0.73
+        ],
+        [
+          0.92,
+          0.95,
+          0.93
+        ],
+        [
+          0.85,
+          0.84,
+          0.84
+        ]
+      ]
+    },
+    "description": "Figures 2 and 3 detail our results. Our BI-LSTM model archives a mean precision of 85% and f1-Score 84% without requiring any preprocessing heuristics and regular expressions. This contrasts with the CNN model of , which uses a set of hand crafted rules in the tokenization process as well as regular expressions to remove noisy text."
+  }
+]

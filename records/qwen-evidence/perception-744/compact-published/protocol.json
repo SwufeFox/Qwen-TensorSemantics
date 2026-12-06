@@ -1,0 +1,21 @@
+{
+  "registered_utc": "2026-12-06T08:43:24.384765+00:00",
+  "question": "Can independently written descriptions of full quantitative objects teach a compact, question-independent numerical input interface to support general understanding by a completely frozen 9B decoder?",
+  "reason": "The raw compact parent split 8/16 on scientific author descriptions, compared to 14/16 from original decimal text. Correct digit geometry did not make free scientific accounts consistently faithful. Previous published-caption fits updated only the language decoder on digit inputs.",
+  "training": {
+    "parent": "records/qwen-evidence/perception-744/gpu/field-frame/fit/adapter.pt",
+    "parent_sha256": "ae19ee6bbf13d3306db57b1c72ac7bccea04634b2e97ecc401b83cdff001e730",
+    "field_frame": "Existing trained reversible decimal per-field frame. A source table can exceed eight million, so preserve scale and masks while presenting bounded slots; inherit exact corrections and the displayed reversible header.",
+    "optimizer": "Only the complete ObjectAdapter parameters. The Qwen model, token table and language adapters stay frozen; language adapters are disabled. Existing AdamW, lr=1e-4, seed 754, two epochs. Full two-slot grid and published human caption CE including EOS.",
+    "inputs": {
+      "objects.jsonl": "5a9121410f839c602412d84dad95a4db2b35e074aa4c1cf18bfe12a2b8334a40",
+      "captions.jsonl": "16503cb83fa0003e2b89968b5565376428f129321e0c8aca4cbddf92f9f06f2c"
+    },
+    "comparators": "The matched arm sees the published source table twice. The source-balanced arm sees original and a within-table numerical reassignment once each on exactly the same caption, prompt, steps and axes. Compare both to the unchanged framed parent. Source-only known limitations of the 64 public TRAIN captions apply."
+  },
+  "fresh_external": "Use the same official SciGen rank order and full-table structural eligibility. Exclude all 16 previously enrolled arXiv papers after removing versions, raw grid digests and human text digests before choosing eight additional papers per split. Primary is all 16 paired author conditional probabilities, with output-blind fact checking of the published descriptions. Open description of both worlds on the first two new papers per split using unchanged complete questions, scored twice by anonymous reviewers; all new models, raw text and total mask are retained. Symmetric digits are an additional recognition comparator.",
+  "financial": "Reuse 24 unquoted qualitative recognition contrasts with a separate score for choosing the right description on both inputs. Also ask the unchanged free question on four financial windows (all eight input worlds from the native reasoning study), with equivalent direct decoding for both trained weights and framed parent. Reuse exact-text and masked predictions only when objects, questions, decoding and weights match, explicitly flag protocol differences.",
+  "within_domain": "Repeat the held-out independently-published 16-chart VisText panel with the frozen parent and both trained adapters. This is a transfer diagnostic, not a new confirmatory sample.",
+  "outcomes": "Report every arm, comparison by object, disagreement between correct-pair and balanced training, specific evidence supporting a clean entire response, cost, final states and limits. No improvement target, no result-based stopping or condition switching.",
+  "ordinary_use": "Two-turn Chinese dialogue on the existing native multifield object, persisted generated IDs; export each numerical checkpoint and resumable state. No fit or model-selection on SciGen or financial responses."
+}

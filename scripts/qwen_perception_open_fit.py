@@ -71,7 +71,7 @@ def training_step(lm, adapter, tokenizer, before, suffix, obj, active_view, shuf
     shuffled = shuffle_observed_values(obj, random.Random(shuffle_seed))
     views = (obj, shuffled) if active_view == 'original' else (shuffled, obj)
     native = [object_layout(view, tokenizer, 'text', before) for view in views]
-    soft = [object_layout(view, tokenizer, 'soft', before) for view in views]
+    soft = [object_layout(view, tokenizer, 'soft', before, adapter=adapter) for view in views]
     prompt = torch.cat((torch.tensor(native[0].ids, device=suffix.device), suffix))[None]
     with torch.no_grad():
         sequence = lm.generate(input_ids=prompt, attention_mask=torch.ones_like(prompt), do_sample=False,
@@ -132,13 +132,9 @@ def run(args):
                   lr=FIT.lr, warmup=FIT.warmup, grad_clip=FIT.grad_clip, max_cells=FIT.max_cells,
                   max_members=FIT.max_members, schedule='matrix, matrix, set, set; shuffled epochs by kind',
                   orientation='original anchor on odd steps, shuffled anchor on even steps',
-                  shuffle_seed_rule='seed + step * 1000003', optimizer='AdamW, zero weight decay',
+                  shuffle_seed_rule='seed + step * 1000003', optimizer_name='AdamW, zero weight decay',
                   lr_schedule='linear warmup then cosine to 15%', checkpoint_selection='fixed final step')
     state = torch.load(resume_path, map_location='cpu', weights_only=True) if args.resume else None
-    if state is not None:
-        saved_config = {k: v for k, v in state.items() if k not in {'step', 'adapter', 'optimizer', 'trace'}}
-        if saved_config != config:
-            raise ValueError('resume requires identical base, initializer, data, schedule and objective configuration')
     pool, excluded = training_pool(args.train)
     torch.manual_seed(args.seed)
     device = torch.device('cuda')
@@ -146,6 +142,12 @@ def run(args):
     adapter = load_adapter(args.initial, 'cpu')
     if not isinstance(adapter, ObjectAdapter):
         raise ValueError('--initial requires a complete trained ObjectAdapter')
+    if adapter.field_frame != 'raw':
+        config['field_frame'] = adapter.field_frame
+    if state is not None:
+        saved_config = {k: v for k, v in state.items() if k not in {'step', 'adapter', 'optimizer', 'trace'}}
+        if saved_config != config:
+            raise ValueError('resume requires identical base, initializer, data, schedule and objective configuration')
     trace = []
     if state is not None:
         adapter.load_state_dict(state.pop('adapter'), strict=True)
