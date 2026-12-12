@@ -1,0 +1,52 @@
+[
+  {
+    "name": "decoder-746-words-training",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_recognition",
+      "run",
+      "--base9",
+      "base",
+      "--objects",
+      "records/qwen-evidence/perception-decoder-746/lexical/training/objects.jsonl",
+      "--sentences",
+      "records/qwen-evidence/perception-decoder-746/lexical/training/sentences.jsonl",
+      "--arms",
+      "records/qwen-evidence/perception-decoder-746/lexical/conditions.json",
+      "--sentence-batch",
+      "1",
+      "--out",
+      "output/decoder-746/lexical/training"
+    ],
+    "requires": [
+      "output/decoder-746/lexical/training/summary.json",
+      "output/decoder-746/lexical/training/likelihoods.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-words-prior",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_recognition",
+      "run",
+      "--base9",
+      "base",
+      "--objects",
+      "records/qwen-evidence/perception-decoder-746/lexical/prior/objects.jsonl",
+      "--sentences",
+      "records/qwen-evidence/perception-decoder-746/lexical/prior/sentences.jsonl",
+      "--arms",
+      "records/qwen-evidence/perception-decoder-746/lexical/conditions.json",
+      "--sentence-batch",
+      "1",
+      "--out",
+      "output/decoder-746/lexical/prior"
+    ],
+    "requires": [
+      "output/decoder-746/lexical/prior/summary.json",
+      "output/decoder-746/lexical/prior/likelihoods.jsonl"
+    ],
+    "telemetry": true
+  }
+]

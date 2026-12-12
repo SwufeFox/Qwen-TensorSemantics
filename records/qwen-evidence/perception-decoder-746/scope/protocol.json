@@ -1,0 +1,280 @@
+{
+  "registered_utc": "2026-12-12T06:22:40.503146+00:00",
+  "parent_sha256": "39b412a5ff04700afc1a6c3ff7f6bd34b458f714bf65fe286a98df347bbdfbd1",
+  "data": {
+    "records/qwen-evidence/perception-decoder-746/fit/pairs.jsonl": "8053864b32cddceaabd950b612a43c1e6a322c9fb014c4029dfd7084b3c69595"
+  },
+  "why": "A first-sentence check found most qualitative errors already in the opening claim. Test whether the causal direction of autoregressive training matters when the two sentences cover the same named cells and only the evidence can support a changed conclusion. This changes both the comparison scope and the order relative to prior prose. Compare orders within these materials. It is not a direct ablation of an earlier training loss.",
+  "authorship": "Write two short, independent English accounts of measurements for a colleague, one on each of the two complete panels P and Q. Each reader sees exactly one panel. Select an informative relationship that is different on the two panels. Use the very same named rows and columns (date and field) in both, and write about the same phenomenon with contrasting conclusions. Read each field definition carefully. Choose the part worth explaining yourself. Stay within the scope of the evidence. Think about what the labels mean. Do not claim a global ranking, superlative, persistence across unmentioned dates, population inference or a cause. A null is unobserved. A set is unordered, with possible duplicates and missing values; a week-ending label dates the group, not an individual member.\nWrite exactly two independent sentences of natural prose per table. Evidence: a short factual sentence with the exact signed readings, labels, dates and units needed to support the finding, no comparison or inference. Relation: a self-contained qualitative sentence about those named quantities. It must follow from the given evidence, be true on its table and false (in meaning, not merely the quoted values) on the other. Avoid pronouns or connectives depending on sentence order; both orders should read naturally. Do not name the tables, other versions or the writing process. No heading. Use the exact case-sensitive row labels, and make the weighting method explicit when there are multiple fields. Write 30–60 words total per table. For each reading quoted in evidence include a structured anchor with exact row label, zero-based column index and signed cell value. Use 2 to 6 readings from at least two distinct cells. For the two versions include the same row and column locations. Do not collapse a multiset into a time series or select arbitrary members as if ordered. In the two-field data columns are the explicit date/field pairs, indexed from zero.",
+  "format": {
+    "type": "object",
+    "properties": {
+      "P": {
+        "type": "object",
+        "properties": {
+          "evidence": {
+            "type": "string"
+          },
+          "relation": {
+            "type": "string"
+          },
+          "anchors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "row": {
+                  "type": "string"
+                },
+                "column": {
+                  "type": "integer"
+                },
+                "value": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "row",
+                "column",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "evidence",
+          "relation",
+          "anchors"
+        ],
+        "additionalProperties": false
+      },
+      "Q": {
+        "type": "object",
+        "properties": {
+          "evidence": {
+            "type": "string"
+          },
+          "relation": {
+            "type": "string"
+          },
+          "anchors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "row": {
+                  "type": "string"
+                },
+                "column": {
+                  "type": "integer"
+                },
+                "value": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "row",
+                "column",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "evidence",
+          "relation",
+          "anchors"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "P",
+      "Q"
+    ],
+    "additionalProperties": false
+  },
+  "order_key": {
+    "unordered-2002-08-05": {
+      "P": "changed",
+      "Q": "original"
+    },
+    "daily-2002-01-28": {
+      "P": "changed",
+      "Q": "original"
+    },
+    "two-fields-2002-05-13": {
+      "P": "changed",
+      "Q": "original"
+    },
+    "unordered-2003-09-15": {
+      "P": "changed",
+      "Q": "original"
+    },
+    "daily-2003-10-13": {
+      "P": "original",
+      "Q": "changed"
+    },
+    "two-fields-2003-08-04": {
+      "P": "original",
+      "Q": "changed"
+    },
+    "unordered-2004-06-21": {
+      "P": "changed",
+      "Q": "original"
+    },
+    "daily-2004-09-27": {
+      "P": "original",
+      "Q": "changed"
+    },
+    "two-fields-2004-08-23": {
+      "P": "original",
+      "Q": "changed"
+    },
+    "unordered-2005-04-25": {
+      "P": "original",
+      "Q": "changed"
+    },
+    "daily-2005-12-05": {
+      "P": "original",
+      "Q": "changed"
+    },
+    "two-fields-2005-01-03": {
+      "P": "original",
+      "Q": "changed"
+    },
+    "unordered-2006-03-13": {
+      "P": "original",
+      "Q": "changed"
+    },
+    "daily-2006-09-18": {
+      "P": "changed",
+      "Q": "original"
+    },
+    "two-fields-2006-05-01": {
+      "P": "changed",
+      "Q": "original"
+    },
+    "unordered-2007-08-06": {
+      "P": "changed",
+      "Q": "original"
+    },
+    "daily-2007-11-26": {
+      "P": "changed",
+      "Q": "original"
+    },
+    "two-fields-2007-12-10": {
+      "P": "changed",
+      "Q": "original"
+    },
+    "unordered-2008-12-08": {
+      "P": "original",
+      "Q": "changed"
+    },
+    "daily-2008-02-04": {
+      "P": "original",
+      "Q": "changed"
+    },
+    "two-fields-2008-03-31": {
+      "P": "original",
+      "Q": "changed"
+    },
+    "unordered-2009-06-15": {
+      "P": "changed",
+      "Q": "original"
+    },
+    "daily-2009-08-10": {
+      "P": "changed",
+      "Q": "original"
+    },
+    "two-fields-2009-08-03": {
+      "P": "original",
+      "Q": "changed"
+    },
+    "unordered-2010-04-19": {
+      "P": "changed",
+      "Q": "original"
+    },
+    "daily-2010-08-16": {
+      "P": "changed",
+      "Q": "original"
+    },
+    "two-fields-2010-04-05": {
+      "P": "changed",
+      "Q": "original"
+    },
+    "unordered-2011-05-02": {
+      "P": "changed",
+      "Q": "original"
+    },
+    "daily-2011-03-21": {
+      "P": "changed",
+      "Q": "original"
+    },
+    "two-fields-2011-04-11": {
+      "P": "original",
+      "Q": "changed"
+    },
+    "unordered-2012-04-16": {
+      "P": "original",
+      "Q": "changed"
+    },
+    "daily-2012-11-26": {
+      "P": "changed",
+      "Q": "original"
+    },
+    "two-fields-2012-06-25": {
+      "P": "original",
+      "Q": "changed"
+    },
+    "unordered-2013-04-15": {
+      "P": "changed",
+      "Q": "original"
+    },
+    "daily-2013-06-10": {
+      "P": "changed",
+      "Q": "original"
+    },
+    "two-fields-2013-07-22": {
+      "P": "changed",
+      "Q": "original"
+    },
+    "tr-0379": {
+      "P": "original",
+      "Q": "changed"
+    },
+    "tr-0307": {
+      "P": "original",
+      "Q": "changed"
+    },
+    "tr-0267": {
+      "P": "original",
+      "Q": "changed"
+    },
+    "tr-0123": {
+      "P": "changed",
+      "Q": "original"
+    },
+    "tr-0143": {
+      "P": "changed",
+      "Q": "original"
+    },
+    "tr-0287": {
+      "P": "changed",
+      "Q": "original"
+    },
+    "tr-0351": {
+      "P": "original",
+      "Q": "changed"
+    },
+    "tr-0415": {
+      "P": "original",
+      "Q": "changed"
+    }
+  },
+  "admission": "Exact locator check on the complete training panels followed by separate anonymized review of attribution and qualitative scope. Correct violations before training only, keep audit. No selection by model performance. Sentence pairs are reused in both orders. Same teacher-generated targets and all evidence text only appear as supervision. No coordinates, anchors, tasks or reviews as input. No financial test date or Treasury in training.",
+  "training": "Matched evidence then relation CE. Matched relation then evidence CE with the identical sentences and objects, plus evidence then relation rotating their assignment over the two epochs. All train index 23 with fixed numeric weights, same initialization, optimizer, prompts, learning rates, and last checkpoint as the ordinary fit. Register exact token counts. Compare both order and source effects versus frozen numeric, exact text and masking. Do not select a winner on the evaluation panel.",
+  "transfer": "Independent new complete dates and retained diagnostic expressions. No requested order in model prompt. Reordering labels and rows jointly tests whether quality survives relocation, not whether the model selects the identical topic. Include at least one new kind of request with different wording. Distinguish statements tied to the data from fluency and quoted values. Report negative transfer and replicate disagreement. Confirm any gains before recommending a checkpoint."
+}

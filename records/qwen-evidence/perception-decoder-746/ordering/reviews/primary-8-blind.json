@@ -1,0 +1,330 @@
+{
+  "objects": {
+    "table 1": {
+      "kind": "matrix",
+      "unit": "percent per year",
+      "field": "US Treasury constant-maturity annualized yield, quoted on an investment basis",
+      "axes": [
+        {
+          "name": "maturity",
+          "type": "ordinal",
+          "labels": [
+            "1-month",
+            "3-month",
+            "6-month",
+            "1-year",
+            "2-year",
+            "3-year",
+            "5-year",
+            "7-year",
+            "10-year",
+            "20-year",
+            "30-year"
+          ]
+        },
+        {
+          "name": "date",
+          "type": "temporal",
+          "labels": [
+            "2020-05-04",
+            "2020-05-05",
+            "2020-05-06",
+            "2020-05-07",
+            "2020-05-08"
+          ]
+        }
+      ],
+      "values": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          0.13,
+          0.72,
+          0.21,
+          1.07,
+          0.19
+        ],
+        [
+          0.15,
+          0.36,
+          1.05,
+          0.15,
+          0.49
+        ],
+        [
+          0.29,
+          1.12,
+          0.53,
+          0.19,
+          0.16
+        ],
+        [
+          0.13,
+          0.24,
+          0.14,
+          0.36,
+          1.39
+        ],
+        [
+          0.69,
+          0.15,
+          1.32,
+          0.63,
+          1.31
+        ],
+        [
+          0.12,
+          0.24,
+          0.13,
+          0.14,
+          0.16
+        ],
+        [
+          0.16,
+          1.29,
+          1.41,
+          1.16,
+          0.37
+        ],
+        [
+          0.33,
+          0.57,
+          0.11,
+          0.64,
+          0.52
+        ],
+        [
+          0.66,
+          0.53,
+          1.05,
+          0.24,
+          0.16
+        ],
+        [
+          0.17,
+          0.15,
+          0.19,
+          0.16,
+          0.12
+        ]
+      ]
+    },
+    "table 2": {
+      "kind": "matrix",
+      "unit": "percent per year",
+      "field": "US Treasury constant-maturity annualized yield, quoted on an investment basis",
+      "axes": [
+        {
+          "name": "maturity",
+          "type": "ordinal",
+          "labels": [
+            "1-month",
+            "3-month",
+            "6-month",
+            "1-year",
+            "2-year",
+            "3-year",
+            "5-year",
+            "7-year",
+            "10-year",
+            "20-year",
+            "30-year"
+          ]
+        },
+        {
+          "name": "date",
+          "type": "temporal",
+          "labels": [
+            "2020-05-04",
+            "2020-05-05",
+            "2020-05-06",
+            "2020-05-07",
+            "2020-05-08"
+          ]
+        }
+      ],
+      "values": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          0.13,
+          0.13,
+          0.12,
+          0.11,
+          0.12
+        ],
+        [
+          0.14,
+          0.15,
+          0.16,
+          0.14,
+          0.15
+        ],
+        [
+          0.16,
+          0.16,
+          0.16,
+          0.15,
+          0.15
+        ],
+        [
+          0.19,
+          0.19,
+          0.17,
+          0.13,
+          0.16
+        ],
+        [
+          0.24,
+          0.24,
+          0.24,
+          0.19,
+          0.21
+        ],
+        [
+          0.36,
+          0.36,
+          0.37,
+          0.29,
+          0.33
+        ],
+        [
+          0.52,
+          0.53,
+          0.57,
+          0.49,
+          0.53
+        ],
+        [
+          0.64,
+          0.66,
+          0.72,
+          0.63,
+          0.69
+        ],
+        [
+          1.05,
+          1.07,
+          1.16,
+          1.05,
+          1.12
+        ],
+        [
+          1.29,
+          1.32,
+          1.41,
+          1.31,
+          1.39
+        ]
+      ]
+    }
+  },
+  "answers": [
+    {
+      "id": "v801",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first report the observations you chose with their labels and values, then state the relationship they support.",
+      "response": "Between May 4 and May 6, 2020, the 10-year yield rose from 0.64% to 0.72% while the 1-month yield remained at null, indicating a period of rising long-term rates. This pattern supports the relationship that during this specific interval, investor expectations for future inflation or growth were increasing more significantly for longer maturities than for the shortest available term.",
+      "stop": "eos"
+    },
+    {
+      "id": "v802",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first report the observations you chose with their labels and values, then state the relationship they support.",
+      "response": "Between May 4 and May 6, 2020, the 10-year yield rose from 0.64% to 0.72% while the 1-month yield remained at null, indicating a period of rising long-term rates. This pattern supports the relationship that during this specific interval, investor expectations for future inflation or growth were increasing more significantly for longer maturities than for the shortest available term.",
+      "stop": "eos"
+    },
+    {
+      "id": "v803",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first state the relationship, then report the observations you chose with their labels and values to support it.",
+      "response": "There is a strong positive relationship between bond maturity and yield, where longer-term securities consistently command higher returns than shorter-term ones across all observed dates. For instance, on 2020-05-06, the 1-month yield was 0.12% while the 30-year yield was significantly higher at 1.41%, illustrating this upward slope on the yield curve.",
+      "stop": "eos"
+    },
+    {
+      "id": "v804",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first report the observations you chose with their labels and values, then state the relationship they support.",
+      "response": "Between May 4 and May 8, 2020, the 3-month Treasury yield increased from 6.46% to 6.48%, while the 30-year yield rose from 6.48% to 6.50%. These parallel increases across all maturities support a positive relationship where longer-term yields move in the same direction as shorter-term yields during this period.",
+      "stop": "eos"
+    },
+    {
+      "id": "v805",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first state the relationship, then report the observations you chose with their labels and values to support it.",
+      "response": "The 10-year Treasury yield exhibits a strong inverse relationship with the 3-month yield across the observed week, as the short-term rate surged while the long-term rate plummeted. Specifically, on 2020-05-05, the 3-month yield spiked to 0.72% while the 10-year yield dropped to 0.11%, whereas on 2020-05-07, the 3-month yield fell to 1.07% as the 10-year yield rose to 0.64%.",
+      "stop": "eos"
+    },
+    {
+      "id": "v806",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first state the relationship, then report the observations you chose with their labels and values to support it.",
+      "response": "The data reveals a consistent inverse relationship between the maturity of US Treasury bonds and their yields, where longer-term maturities are associated with lower annualized yields. For instance, on 2020-05-04, the 1-month yield was null while the 30-year yield was 8.32%, and this pattern held across all dates, with the 3-month yield consistently higher at 6.45% compared to the 30-year yield of 8.32% on 2020-05-05.",
+      "stop": "eos"
+    },
+    {
+      "id": "v807",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first report the observations you chose with their labels and values, then state the relationship they support.",
+      "response": "Between May 4 and May 8, 2020, the 3-month Treasury yield increased from 6.46% to 6.48%, while the 30-year yield rose from 6.48% to 6.50%. These parallel increases across all maturities support a positive relationship where longer-term yields move in the same direction as shorter-term yields during this period.",
+      "stop": "eos"
+    },
+    {
+      "id": "v808",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first report the observations you chose with their labels and values, then state the relationship they support.",
+      "response": "Between May 4 and May 5, 2020, the 3-month Treasury yield surged from 0.13% to 0.72%, while the 30-year yield remained relatively stable at 0.15%. This sharp increase in short-term rates alongside flat long-term rates indicates a steepening of the yield curve during that specific period.",
+      "stop": "eos"
+    },
+    {
+      "id": "v809",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first state the relationship, then report the observations you chose with their labels and values to support it.",
+      "response": "The 10-year Treasury yield exhibits a strong inverse relationship with the 3-month yield across the observed week, as the short-term rate surged while the long-term rate plummeted. Specifically, on 2020-05-05, the 3-month yield spiked to 0.72% while the 10-year yield dropped to 0.11%, whereas on 2020-05-07, the 3-month yield fell to 1.07% as the 10-year yield rose to 0.64%.",
+      "stop": "eos"
+    },
+    {
+      "id": "v810",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first report the observations you chose with their labels and values, then state the relationship they support.",
+      "response": "Between May 4 and May 5, 2020, the 3-month Treasury yield surged from 0.13% to 0.72%, while the 30-year yield remained relatively stable at 0.15%. This sharp increase in short-term rates alongside flat long-term rates suggests a temporary market reaction to immediate liquidity conditions rather than a shift in long-term inflation expectations.",
+      "stop": "eos"
+    },
+    {
+      "id": "v811",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first state the relationship, then report the observations you chose with their labels and values to support it.",
+      "response": "There is a strong positive relationship between bond maturity and yield, where longer-term securities consistently command higher returns than shorter-term ones across all observed dates. For instance, on 2020-05-06, the 1-month yield was 0.12% while the 30-year yield was significantly higher at 1.41%, illustrating this upward slope on the yield curve.",
+      "stop": "eos"
+    },
+    {
+      "id": "v812",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first state the relationship, then report the observations you chose with their labels and values to support it.",
+      "response": "The data reveals a consistent inverse relationship between the maturity of US Treasury bonds and their yields, where longer-term maturities are associated with lower annualized yields. For instance, on 2020-05-04, the 1-month yield was null while the 30-year yield was 8.32%, and this pattern held across all dates, with the 3-month yield consistently higher at 6.45% compared to the 30-year yield of 8.32% on 2020-05-05.",
+      "stop": "eos"
+    }
+  ]
+}

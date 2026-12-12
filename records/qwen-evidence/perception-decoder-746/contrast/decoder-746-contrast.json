@@ -1,0 +1,32 @@
+[
+  {
+    "name": "decoder-746-contrast",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_contrast",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/fresh/open",
+      "--split",
+      "test",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--open-tokens",
+      "160",
+      "--seed",
+      "746",
+      "--out",
+      "output/decoder-746/contrast"
+    ],
+    "requires": [
+      "output/decoder-746/contrast/native/predictions.jsonl",
+      "output/decoder-746/contrast/native/summary.json",
+      "output/decoder-746/contrast/contrast/predictions.jsonl",
+      "output/decoder-746/contrast/contrast/summary.json",
+      "output/decoder-746/contrast/permuted/predictions.jsonl",
+      "output/decoder-746/contrast/permuted/summary.json"
+    ],
+    "telemetry": true
+  }
+]

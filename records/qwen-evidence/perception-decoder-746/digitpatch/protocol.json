@@ -1,0 +1,28 @@
+{
+  "utc": "2026-12-12T09:55:36.501507+00:00",
+  "references": [
+    "https://arxiv.org/html/2309.16042",
+    "https://arxiv.org/html/2404.15255"
+  ],
+  "scope": "Post hoc localization of one recurring transcription error. One source window, both tensors; no test of prevalence and no endpoint selection. The only position where the old and calibrated top-weight digits differ in each input is the units place of the same moved observation. No label, coordinate or answer data choose positions during model execution.",
+  "protocol": "Use the same frozen language model and identical full input layout for both sources in independent serial decoding. Compare the original, new, original with only top-digit disagreements replaced by new, and new with only those positions restored to original. Verify crosswise equality of all other embedded positions, compare unmodified baselines token by token. No format constraint, response prompt or label at free generation. Separately replay the original prefix before 1.98 incrementally through the same cache API. Save full-vocabulary top prediction and log probability for each decimal digit; report logit(0)-logit(1) and token alignment at fixed history, whether the erroneous numeral appears in a new free answer, and whether statements are correct. Losing a citation alone does not fix a claim.",
+  "full_inputs": "records/qwen-evidence/perception-decoder-746/logicalhold/open",
+  "parent_sha256": "39b412a5ff04700afc1a6c3ff7f6bd34b458f714bf65fe286a98df347bbdfbd1",
+  "symmetric_sha256": "efea32248bbe1077fa71377874722e74253839a184bd0e298850a308aa71b12d",
+  "parent_tokens": "2a346a1aac8e853e47e5074a0c3b637640eb92de53efacaab94823a43d4953bc",
+  "histories": "470478364fcf58aea94f48e717bb4e2b229f3b251c88402f5dc16cf62a3f1c5c",
+  "observed": {
+    "original": [
+      [
+        "Hshld",
+        0.98
+      ]
+    ],
+    "changed": [
+      [
+        "Games",
+        0.98
+      ]
+    ]
+  }
+}

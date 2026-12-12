@@ -1,0 +1,25 @@
+[
+  {
+    "name": "fixed-layout-745",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_recognition",
+      "run",
+      "--base9",
+      "base",
+      "--objects",
+      "records/qwen-evidence/perception-confirm-745/fixed-layout/objects.jsonl",
+      "--sentences",
+      "records/qwen-evidence/perception-confirm-745/fixed-layout/sentences.jsonl",
+      "--arms",
+      "records/qwen-evidence/perception-confirm-745/fixed-layout/conditions.json",
+      "--out",
+      "output/fixed-layout-745"
+    ],
+    "requires": [
+      "output/fixed-layout-745/summary.json",
+      "output/fixed-layout-745/likelihoods.jsonl"
+    ],
+    "telemetry": true
+  }
+]

@@ -1,0 +1,267 @@
+[
+  {
+    "name": "decoder-746-logictransfer-qualitative",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_recognition",
+      "run",
+      "--base9",
+      "base",
+      "--objects",
+      "records/qwen-evidence/perception-confirm-745/fixed-layout/objects.jsonl",
+      "--sentences",
+      "records/qwen-evidence/perception-confirm-745/fixed-layout/sentences.jsonl",
+      "--arms",
+      "records/qwen-evidence/perception-decoder-746/logictransfer/arms.json",
+      "--sentence-batch",
+      "1",
+      "--out",
+      "output/decoder-746/logictransfer/qualitative"
+    ],
+    "requires": [
+      "output/decoder-746/logictransfer/qualitative/summary.json",
+      "output/decoder-746/logictransfer/qualitative/likelihoods.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-logictransfer-expression-structured-746",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/transfer/expression",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--language",
+      "output/decoder-746/logicfine/structured-746/language.pt",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "4",
+      "--out",
+      "output/decoder-746/logictransfer/expression/structured-746"
+    ],
+    "requires": [
+      "output/decoder-746/logictransfer/expression/structured-746/summary.json",
+      "output/decoder-746/logictransfer/expression/structured-746/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-logictransfer-expression-sentences-746",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/transfer/expression",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--language",
+      "output/decoder-746/logicfine/sentences-746/language.pt",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "4",
+      "--out",
+      "output/decoder-746/logictransfer/expression/sentences-746"
+    ],
+    "requires": [
+      "output/decoder-746/logictransfer/expression/sentences-746/summary.json",
+      "output/decoder-746/logictransfer/expression/sentences-746/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-logictransfer-expression-structured-747",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/transfer/expression",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--language",
+      "output/decoder-746/logicfine/structured-747/language.pt",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "4",
+      "--out",
+      "output/decoder-746/logictransfer/expression/structured-747"
+    ],
+    "requires": [
+      "output/decoder-746/logictransfer/expression/structured-747/summary.json",
+      "output/decoder-746/logictransfer/expression/structured-747/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-logictransfer-expression-sentences-747",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/transfer/expression",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--language",
+      "output/decoder-746/logicfine/sentences-747/language.pt",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "4",
+      "--out",
+      "output/decoder-746/logictransfer/expression/sentences-747"
+    ],
+    "requires": [
+      "output/decoder-746/logictransfer/expression/sentences-747/summary.json",
+      "output/decoder-746/logictransfer/expression/sentences-747/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-logictransfer-expression-direct-747",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/transfer/expression",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--language",
+      "output/decoder-746/logical/direct-747/language.pt",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "4",
+      "--out",
+      "output/decoder-746/logictransfer/expression/direct-747"
+    ],
+    "requires": [
+      "output/decoder-746/logictransfer/expression/direct-747/summary.json",
+      "output/decoder-746/logictransfer/expression/direct-747/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-logictransfer-expression-structured-748",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/transfer/expression",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--language",
+      "output/decoder-746/logicfine/structured-748/language.pt",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "4",
+      "--out",
+      "output/decoder-746/logictransfer/expression/structured-748"
+    ],
+    "requires": [
+      "output/decoder-746/logictransfer/expression/structured-748/summary.json",
+      "output/decoder-746/logictransfer/expression/structured-748/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-logictransfer-expression-sentences-748",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/transfer/expression",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--language",
+      "output/decoder-746/logicfine/sentences-748/language.pt",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "4",
+      "--out",
+      "output/decoder-746/logictransfer/expression/sentences-748"
+    ],
+    "requires": [
+      "output/decoder-746/logictransfer/expression/sentences-748/summary.json",
+      "output/decoder-746/logictransfer/expression/sentences-748/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-logictransfer-expression-direct-748",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/transfer/expression",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--language",
+      "output/decoder-746/logical/direct-748/language.pt",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "4",
+      "--out",
+      "output/decoder-746/logictransfer/expression/direct-748"
+    ],
+    "requires": [
+      "output/decoder-746/logictransfer/expression/direct-748/summary.json",
+      "output/decoder-746/logictransfer/expression/direct-748/predictions.jsonl"
+    ],
+    "telemetry": true
+  }
+]

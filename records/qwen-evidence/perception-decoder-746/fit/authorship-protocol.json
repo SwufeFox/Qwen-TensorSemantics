@@ -1,0 +1,233 @@
+{
+  "scope": "Each training pair independently presented to a stateless captioning model. No evaluated Qwen outputs, no holdout inputs or examples of downstream question forms.",
+  "utc": "2026-12-12T05:03:04.907273+00:00",
+  "assignment": {
+    "unordered-2002-08-05": [
+      "original",
+      "changed"
+    ],
+    "daily-2002-01-28": [
+      "changed",
+      "original"
+    ],
+    "two-fields-2002-05-13": [
+      "changed",
+      "original"
+    ],
+    "unordered-2003-09-15": [
+      "changed",
+      "original"
+    ],
+    "daily-2003-10-13": [
+      "changed",
+      "original"
+    ],
+    "two-fields-2003-08-04": [
+      "original",
+      "changed"
+    ],
+    "unordered-2004-06-21": [
+      "original",
+      "changed"
+    ],
+    "daily-2004-09-27": [
+      "original",
+      "changed"
+    ],
+    "two-fields-2004-08-23": [
+      "changed",
+      "original"
+    ],
+    "unordered-2005-04-25": [
+      "changed",
+      "original"
+    ],
+    "daily-2005-12-05": [
+      "original",
+      "changed"
+    ],
+    "two-fields-2005-01-03": [
+      "changed",
+      "original"
+    ],
+    "unordered-2006-03-13": [
+      "changed",
+      "original"
+    ],
+    "daily-2006-09-18": [
+      "changed",
+      "original"
+    ],
+    "two-fields-2006-05-01": [
+      "changed",
+      "original"
+    ],
+    "unordered-2007-08-06": [
+      "changed",
+      "original"
+    ],
+    "daily-2007-11-26": [
+      "original",
+      "changed"
+    ],
+    "two-fields-2007-12-10": [
+      "changed",
+      "original"
+    ],
+    "unordered-2008-12-08": [
+      "original",
+      "changed"
+    ],
+    "daily-2008-02-04": [
+      "changed",
+      "original"
+    ],
+    "two-fields-2008-03-31": [
+      "original",
+      "changed"
+    ],
+    "unordered-2009-06-15": [
+      "original",
+      "changed"
+    ],
+    "daily-2009-08-10": [
+      "changed",
+      "original"
+    ],
+    "two-fields-2009-08-03": [
+      "original",
+      "changed"
+    ],
+    "unordered-2010-04-19": [
+      "original",
+      "changed"
+    ],
+    "daily-2010-08-16": [
+      "original",
+      "changed"
+    ],
+    "two-fields-2010-04-05": [
+      "original",
+      "changed"
+    ],
+    "unordered-2011-05-02": [
+      "changed",
+      "original"
+    ],
+    "daily-2011-03-21": [
+      "original",
+      "changed"
+    ],
+    "two-fields-2011-04-11": [
+      "changed",
+      "original"
+    ],
+    "unordered-2012-04-16": [
+      "changed",
+      "original"
+    ],
+    "daily-2012-11-26": [
+      "original",
+      "changed"
+    ],
+    "two-fields-2012-06-25": [
+      "original",
+      "changed"
+    ],
+    "unordered-2013-04-15": [
+      "original",
+      "changed"
+    ],
+    "daily-2013-06-10": [
+      "changed",
+      "original"
+    ],
+    "two-fields-2013-07-22": [
+      "original",
+      "changed"
+    ]
+  },
+  "prompt": "Write two independent short analytical captions about the complete financial tensors below, one per table. Each caption will be used separately. The reader receives only the table, not the other table or a specific question. State one informative, clearly verifiable relationship across several cells that holds only on its own tensor. Give the important measured evidence first or alongside it. Each caption should have at most two succinct sentences (about 30–55 words), in polished natural English, no headings or list. Use the exact industry codes. Cite at least two exact return values with a date or identifiable time reference and percentage-point units. Say what the data actually shows, avoid causal speculation, unverifiable claims about the entire market or a global extreme you haven't checked. Draw on different industries or periods freely. For sets, a date is a week ending label and members are unordered, never assign member order or a day. For two fields, connect the evidence to the actual weighting methods from the definitions; the fields can be in EITHER order. Do not mention a second table, candidate, counterfactual, or assignment. For each quoted observation return a separate list of anchors giving its exact row label, column index counting from 0, and the signed value. All anchors must be quoted in your caption. Verify that the relationship fails for the other table as given. Use JSON only.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "P": {
+        "type": "object",
+        "properties": {
+          "caption": {
+            "type": "string"
+          },
+          "anchors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "row": {
+                  "type": "string"
+                },
+                "column": {
+                  "type": "integer"
+                },
+                "value": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "row",
+                "column",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "caption",
+          "anchors"
+        ],
+        "additionalProperties": false
+      },
+      "Q": {
+        "type": "object",
+        "properties": {
+          "caption": {
+            "type": "string"
+          },
+          "anchors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "row": {
+                  "type": "string"
+                },
+                "column": {
+                  "type": "integer"
+                },
+                "value": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "row",
+                "column",
+                "value"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "caption",
+          "anchors"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "P",
+      "Q"
+    ],
+    "additionalProperties": false
+  }
+}

@@ -1,0 +1,355 @@
+{
+  "arms": {
+    "raw_text": {
+      "new_generations": 6,
+      "reused_unchanged": 2,
+      "batch_fallback": null,
+      "seconds_new_only": 937.262790021,
+      "peak_bytes": 19104350208,
+      "generated_tokens_new": 25410,
+      "mean_input_all": 1522.25,
+      "first_ended": 0,
+      "first_delivery": 1,
+      "final_complete": 8,
+      "modes": {
+        "insert_native_boundary": 7,
+        "continue_existing_final": 1
+      }
+    },
+    "learned_raw": {
+      "new_generations": 6,
+      "reused_unchanged": 2,
+      "batch_fallback": null,
+      "seconds_new_only": 947.5184705950005,
+      "peak_bytes": 19104350720,
+      "generated_tokens_new": 25359,
+      "mean_input_all": 1522.25,
+      "first_ended": 1,
+      "first_delivery": 1,
+      "final_complete": 7,
+      "modes": {
+        "insert_native_boundary": 7,
+        "natural_eos": 1
+      }
+    },
+    "raw_trained": {
+      "new_generations": 8,
+      "reused_unchanged": 0,
+      "batch_fallback": null,
+      "seconds_new_only": 966.3350569310005,
+      "peak_bytes": 18984295424,
+      "generated_tokens_new": 34080,
+      "mean_input_all": 1055,
+      "first_ended": 0,
+      "first_delivery": 0,
+      "final_complete": 7,
+      "modes": {
+        "insert_native_boundary": 8
+      }
+    }
+  },
+  "anchors": {
+    "raw_text": [
+      {
+        "scene": "daily-2026-03-05",
+        "first_same": false,
+        "final_same": false
+      },
+      {
+        "scene": "treasury-2016-05-23",
+        "first_same": true,
+        "final_same": true
+      }
+    ],
+    "learned_raw": [
+      {
+        "scene": "daily-2026-03-05",
+        "first_same": false,
+        "final_same": false
+      },
+      {
+        "scene": "treasury-2016-05-23",
+        "first_same": true,
+        "final_same": true
+      }
+    ],
+    "raw_trained": []
+  },
+  "paired_tokens": {
+    "raw_text": [
+      {
+        "scene": "daily-2026-03-05",
+        "source_same_schedule_repeated": {
+          "thinking": {
+            "identical": false,
+            "common_prefix_tokens": 307,
+            "length_a": 4096,
+            "length_b": 4096
+          },
+          "final": {
+            "identical": false,
+            "common_prefix_tokens": 0,
+            "length_a": 129,
+            "length_b": 128
+          }
+        },
+        "original_vs_digits_reassigned": {
+          "thinking": {
+            "identical": false,
+            "common_prefix_tokens": 75,
+            "length_a": 4096,
+            "length_b": 4096
+          },
+          "final": {
+            "identical": false,
+            "common_prefix_tokens": 0,
+            "length_a": 128,
+            "length_b": 155
+          }
+        }
+      },
+      {
+        "scene": "unordered-2026-01-05",
+        "source_same_schedule_repeated": null,
+        "original_vs_digits_reassigned": {
+          "thinking": {
+            "identical": false,
+            "common_prefix_tokens": 23,
+            "length_a": 4096,
+            "length_b": 4096
+          },
+          "final": {
+            "identical": false,
+            "common_prefix_tokens": 0,
+            "length_a": 121,
+            "length_b": 194
+          }
+        }
+      },
+      {
+        "scene": "two-fields-2026-06-01",
+        "source_same_schedule_repeated": null,
+        "original_vs_digits_reassigned": {
+          "thinking": {
+            "identical": false,
+            "common_prefix_tokens": 36,
+            "length_a": 4096,
+            "length_b": 4096
+          },
+          "final": {
+            "identical": false,
+            "common_prefix_tokens": 5,
+            "length_a": 129,
+            "length_b": 140
+          }
+        }
+      },
+      {
+        "scene": "treasury-2016-05-23",
+        "source_same_schedule_repeated": {
+          "thinking": {
+            "identical": true,
+            "common_prefix_tokens": 4096,
+            "length_a": 4096,
+            "length_b": 4096
+          },
+          "final": {
+            "identical": true,
+            "common_prefix_tokens": 142,
+            "length_a": 142,
+            "length_b": 142
+          }
+        },
+        "original_vs_digits_reassigned": {
+          "thinking": {
+            "identical": false,
+            "common_prefix_tokens": 55,
+            "length_a": 4096,
+            "length_b": 4096
+          },
+          "final": {
+            "identical": false,
+            "common_prefix_tokens": 0,
+            "length_a": 142,
+            "length_b": 173
+          }
+        }
+      }
+    ],
+    "learned_raw": [
+      {
+        "scene": "daily-2026-03-05",
+        "source_same_schedule_repeated": {
+          "thinking": {
+            "identical": false,
+            "common_prefix_tokens": 734,
+            "length_a": 4096,
+            "length_b": 4096
+          },
+          "final": {
+            "identical": false,
+            "common_prefix_tokens": 0,
+            "length_a": 135,
+            "length_b": 140
+          }
+        },
+        "original_vs_digits_reassigned": {
+          "thinking": {
+            "identical": false,
+            "common_prefix_tokens": 75,
+            "length_a": 4096,
+            "length_b": 4096
+          },
+          "final": {
+            "identical": false,
+            "common_prefix_tokens": 0,
+            "length_a": 140,
+            "length_b": 384
+          }
+        }
+      },
+      {
+        "scene": "unordered-2026-01-05",
+        "source_same_schedule_repeated": null,
+        "original_vs_digits_reassigned": {
+          "thinking": {
+            "identical": false,
+            "common_prefix_tokens": 141,
+            "length_a": 4096,
+            "length_b": 4096
+          },
+          "final": {
+            "identical": false,
+            "common_prefix_tokens": 0,
+            "length_a": 109,
+            "length_b": 153
+          }
+        }
+      },
+      {
+        "scene": "two-fields-2026-06-01",
+        "source_same_schedule_repeated": null,
+        "original_vs_digits_reassigned": {
+          "thinking": {
+            "identical": false,
+            "common_prefix_tokens": 96,
+            "length_a": 4096,
+            "length_b": 4096
+          },
+          "final": {
+            "identical": false,
+            "common_prefix_tokens": 2,
+            "length_a": 156,
+            "length_b": 128
+          }
+        }
+      },
+      {
+        "scene": "treasury-2016-05-23",
+        "source_same_schedule_repeated": {
+          "thinking": {
+            "identical": true,
+            "common_prefix_tokens": 3918,
+            "length_a": 3918,
+            "length_b": 3918
+          },
+          "final": {
+            "identical": true,
+            "common_prefix_tokens": 152,
+            "length_a": 152,
+            "length_b": 152
+          }
+        },
+        "original_vs_digits_reassigned": {
+          "thinking": {
+            "identical": false,
+            "common_prefix_tokens": 55,
+            "length_a": 3918,
+            "length_b": 4096
+          },
+          "final": {
+            "identical": false,
+            "common_prefix_tokens": 0,
+            "length_a": 152,
+            "length_b": 156
+          }
+        }
+      }
+    ],
+    "raw_trained": [
+      {
+        "scene": "daily-2026-03-05",
+        "source_same_schedule_repeated": null,
+        "original_vs_digits_reassigned": {
+          "thinking": {
+            "identical": false,
+            "common_prefix_tokens": 86,
+            "length_a": 4096,
+            "length_b": 4096
+          },
+          "final": {
+            "identical": false,
+            "common_prefix_tokens": 0,
+            "length_a": 122,
+            "length_b": 138
+          }
+        }
+      },
+      {
+        "scene": "unordered-2026-01-05",
+        "source_same_schedule_repeated": null,
+        "original_vs_digits_reassigned": {
+          "thinking": {
+            "identical": false,
+            "common_prefix_tokens": 19,
+            "length_a": 4096,
+            "length_b": 4096
+          },
+          "final": {
+            "identical": false,
+            "common_prefix_tokens": 0,
+            "length_a": 141,
+            "length_b": 384
+          }
+        }
+      },
+      {
+        "scene": "two-fields-2026-06-01",
+        "source_same_schedule_repeated": null,
+        "original_vs_digits_reassigned": {
+          "thinking": {
+            "identical": false,
+            "common_prefix_tokens": 96,
+            "length_a": 4096,
+            "length_b": 4096
+          },
+          "final": {
+            "identical": false,
+            "common_prefix_tokens": 0,
+            "length_a": 126,
+            "length_b": 129
+          }
+        }
+      },
+      {
+        "scene": "treasury-2016-05-23",
+        "source_same_schedule_repeated": null,
+        "original_vs_digits_reassigned": {
+          "thinking": {
+            "identical": false,
+            "common_prefix_tokens": 52,
+            "length_a": 4096,
+            "length_b": 4096
+          },
+          "final": {
+            "identical": false,
+            "common_prefix_tokens": 0,
+            "length_a": 124,
+            "length_b": 148
+          }
+        }
+      }
+    ]
+  },
+  "note": "Greedy raw predictions and token hashes verified for all 20 fresh generations and 4 unchanged long-prompt originals. Source timing only for fresh calls. Mean input positions count all eight."
+}

@@ -1,0 +1,34 @@
+{
+  "registered_utc": "2026-12-12T05:00:35.308784+00:00",
+  "design": "Use the unmodified 9B native-decimal interface. Stage 746 moves complete series next to their labels, and learns evidence-backed accounts about full-width tensors without seeing a training question about any specific industry, time interval, choice or computation. Only train the index-23 full-attention block of Qwen using the existing caption fitter. Do not change numerical parameters or train on a recognition test. Test all declared windows without selection by score.",
+  "input_digests": {
+    "French": "e9278f00793c8b6d59f2ef6fd813af97d02ec601bfe8a835b111c6b65c1b24c6",
+    "FRED": "4a14be1c5a03e5072411af6b0d58b19fe903aa6e85d46e8f857868b898295d1f",
+    "prior_pairs": "065aab57e2471c138cbd8476e791f827059e35a711f55996223b844efbee3929",
+    "prior_captions": "d08c242a478c7c492d869eb0c7f15d296b165e70fbff6f4107e23fb352a711d4"
+  },
+  "parent": {
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "numeric_sha256": "39b412a5ff04700afc1a6c3ff7f6bd34b458f714bf65fe286a98df347bbdfbd1",
+    "paths": "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt"
+  },
+  "train": "2002 through 2013, independently select one full 30-industry daily window, two-week multiset window and same-date two-field window each year. Do not reuse a physical date in the new source set. Fixed non-digit layout perturbations, all cells kept. Use independent writers and verifiers for every new source. Also reuse eight already annotated nonfinancial missing-data and measurement-set training pairs from 744. Allow corrections only for verified false or unsupported references on the exact same inputs, before any model learning. Do not use harvested evaluation predictions.",
+  "selection": "Use lexicographically least SHA256 of 746|group|yyyy-mm-dd (starting date), within year among eligible full Mon-Fri weeks for daily, fields, Treasury and two consecutive full weeks for unordered returns. Reserve unordered first, then daily, then two-fields. Require disjoint dates within source. Both labels and values move together if axis order changes. Preserve missing quotes. Use order in the original archive within each window, independent of outcomes.",
+  "fitting": "Same frozen numerical weights, data, identical initialization and prompt schedule for both arms. Two epochs of full caption CE incl. EOS per pair, no ranking or answer labels. Matched pairs in both epochs vs each caption assigned to each view once. Both views and both statements presented in every step. Single prespecified seed 746. Compare frozen parent, equal-budget control and matched checkpoint. Keep both exported final steps.",
+  "evaluation": "New windows from 1997 and 2020, same physical rules. Four per year, digital layouts matched. Never include Treasury in training. Columns typed ordinal for Treasury, nominal for industries. Also use all 14 already observed fixed-layout contrasts with mirrored options to measure recognition. Diagnostic only. Report truncations, format failures and retrieval errors. Never count a prompt length or isolated readback as understanding.",
+  "open": {
+    "request": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+    "arms": [
+      "text",
+      "place",
+      "place_blank",
+      "matched",
+      "decorrelated"
+    ],
+    "generations": 80,
+    "per_answer_budget": 160,
+    "mode": "Unconstrained direct greedy vocabulary, no candidate answer or suggested relationship. No extended reasoning on this short panel. Independently swapped source attribution and quality flags in two anonymous passes. Strict pair = both finals end with EOS, identify source from a true distinguishing relationship, and have no qualitative error. Also report unsupported numbers separately and a stricter fully clean count. Grade every answer, including truncated ones. State counts by source and year."
+  },
+  "expression": "Build paired application statements for each of the eight independent windows. Use the complete displayed object. Vary the interpretation of a generic vector or time-series or cross-field expression and its comparison. Both worlds and both answer orders, balanced, all arms. Expression values and gold are local-only from exact Python Fractions and the whitelisted AST. No direct supervision or evaluator tool shown to Qwen.",
+  "interpretation": "These are unseen dates for the present adapter training, unrelated earlier finance work and base pretraining may contain these years. The prior 745 contexts are not fresh evidence. Do not pool prompts as independent windows. No early selection or same-test retry for quality. Report possible learning from output style and prior temporal biases separately."
+}

@@ -1,0 +1,110 @@
+[
+  {
+    "name": "decoder-746-fields-place",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_chat",
+      "--base9",
+      "base",
+      "--object",
+      "records/qwen-evidence/perception-decoder-746/chat/fields.json",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--max-new-tokens",
+      "240",
+      "--question",
+      "这两组估计值随时间有什么共同点和差异？请用两句话说明，并引用原表中的证据。",
+      "--question",
+      "对同一对象和同一天，g 是否总大于 f？请说明例外。"
+    ],
+    "requires": [
+      "output/decoder-746/chat/fields-place.jsonl"
+    ],
+    "capture": "output/decoder-746/chat/fields-place.jsonl",
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-fields-matched",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_chat",
+      "--base9",
+      "base",
+      "--object",
+      "records/qwen-evidence/perception-decoder-746/chat/fields.json",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--language",
+      "output/decoder-746/fit/matched/language.pt",
+      "--max-new-tokens",
+      "240",
+      "--question",
+      "这两组估计值随时间有什么共同点和差异？请用两句话说明，并引用原表中的证据。",
+      "--question",
+      "对同一对象和同一天，g 是否总大于 f？请说明例外。"
+    ],
+    "requires": [
+      "output/decoder-746/chat/fields-matched.jsonl"
+    ],
+    "capture": "output/decoder-746/chat/fields-matched.jsonl",
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-unordered-place",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_chat",
+      "--base9",
+      "base",
+      "--object",
+      "records/qwen-evidence/perception-decoder-746/chat/unordered.json",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--max-new-tokens",
+      "240",
+      "--question",
+      "请用中文说明这三个日期的观测有什么区别。保留未观测和零的区别。",
+      "--question",
+      "不能把每组内部当成时间序列。哪些日期可以算出观测均值？各是多少？"
+    ],
+    "requires": [
+      "output/decoder-746/chat/unordered-place.jsonl"
+    ],
+    "capture": "output/decoder-746/chat/unordered-place.jsonl",
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-unordered-matched",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_chat",
+      "--base9",
+      "base",
+      "--object",
+      "records/qwen-evidence/perception-decoder-746/chat/unordered.json",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--language",
+      "output/decoder-746/fit/matched/language.pt",
+      "--max-new-tokens",
+      "240",
+      "--question",
+      "请用中文说明这三个日期的观测有什么区别。保留未观测和零的区别。",
+      "--question",
+      "不能把每组内部当成时间序列。哪些日期可以算出观测均值？各是多少？"
+    ],
+    "requires": [
+      "output/decoder-746/chat/unordered-matched.jsonl"
+    ],
+    "capture": "output/decoder-746/chat/unordered-matched.jsonl",
+    "telemetry": true
+  }
+]

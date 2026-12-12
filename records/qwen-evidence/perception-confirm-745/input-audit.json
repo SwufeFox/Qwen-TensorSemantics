@@ -1,0 +1,243 @@
+{
+  "verified_at": "2026-12-12T00:44:30.847708+00:00",
+  "objects": {
+    "test.cases.jsonl": "26ee101faea70d84cf8553d15596012a18cf9aaf0d5c61c785651464fcf1d405",
+    "test.objects.jsonl": "caf0f00785e087840671a3c1579d17320b7700961f73607d4e49ec44e2ac5d95"
+  },
+  "windows": {
+    "daily-2026-03-05": {
+      "masked_pair_identical": false,
+      "source_rows": [
+        {
+          "scene": "daily-2026-03-05",
+          "world": "original",
+          "observed": 150,
+          "missing": 0,
+          "prefix_positions": 1088,
+          "suffix_positions": 44,
+          "digit_positions": 429,
+          "correct_argmax_digits": 428,
+          "native_decimal_values": 150,
+          "correct_argmax_values": 149
+        },
+        {
+          "scene": "daily-2026-03-05",
+          "world": "changed",
+          "observed": 150,
+          "missing": 0,
+          "prefix_positions": 1088,
+          "suffix_positions": 44,
+          "digit_positions": 429,
+          "correct_argmax_digits": 428,
+          "native_decimal_values": 150,
+          "correct_argmax_values": 149
+        }
+      ]
+    },
+    "unordered-2026-01-05": {
+      "masked_pair_identical": false,
+      "source_rows": [
+        {
+          "scene": "unordered-2026-01-05",
+          "world": "original",
+          "observed": 300,
+          "missing": 0,
+          "prefix_positions": 2171,
+          "suffix_positions": 44,
+          "digit_positions": 860,
+          "correct_argmax_digits": 856,
+          "native_decimal_values": 300,
+          "correct_argmax_values": 296
+        },
+        {
+          "scene": "unordered-2026-01-05",
+          "world": "changed",
+          "observed": 300,
+          "missing": 0,
+          "prefix_positions": 2171,
+          "suffix_positions": 44,
+          "digit_positions": 860,
+          "correct_argmax_digits": 856,
+          "native_decimal_values": 300,
+          "correct_argmax_values": 296
+        }
+      ]
+    },
+    "two-fields-2026-06-01": {
+      "masked_pair_identical": false,
+      "source_rows": [
+        {
+          "scene": "two-fields-2026-06-01",
+          "world": "original",
+          "observed": 300,
+          "missing": 0,
+          "prefix_positions": 2198,
+          "suffix_positions": 44,
+          "digit_positions": 859,
+          "correct_argmax_digits": 853,
+          "native_decimal_values": 300,
+          "correct_argmax_values": 294
+        },
+        {
+          "scene": "two-fields-2026-06-01",
+          "world": "changed",
+          "observed": 300,
+          "missing": 0,
+          "prefix_positions": 2198,
+          "suffix_positions": 44,
+          "digit_positions": 859,
+          "correct_argmax_digits": 853,
+          "native_decimal_values": 300,
+          "correct_argmax_values": 294
+        }
+      ]
+    },
+    "treasury-2016-05-23": {
+      "masked_pair_identical": false,
+      "source_rows": [
+        {
+          "scene": "treasury-2016-05-23",
+          "world": "original",
+          "observed": 55,
+          "missing": 0,
+          "prefix_positions": 456,
+          "suffix_positions": 44,
+          "digit_positions": 163,
+          "correct_argmax_digits": 163,
+          "native_decimal_values": 55,
+          "correct_argmax_values": 55
+        },
+        {
+          "scene": "treasury-2016-05-23",
+          "world": "changed",
+          "observed": 55,
+          "missing": 0,
+          "prefix_positions": 456,
+          "suffix_positions": 44,
+          "digit_positions": 163,
+          "correct_argmax_digits": 163,
+          "native_decimal_values": 55,
+          "correct_argmax_values": 55
+        }
+      ]
+    }
+  },
+  "per_window_sha256": {
+    "daily-2026-03-05": {
+      "test.cases.jsonl": "0c3f569861b05b09afe6bf9b8793bc9f0461605364ba18df7d384ca7b0a01347",
+      "test.objects.jsonl": "78b1d32bc9d5af0a364b53c1c4bb982b2c9e19ab513cbcddab4b41f89d535e57"
+    },
+    "unordered-2026-01-05": {
+      "test.cases.jsonl": "6e18ed3c1246e350b5fe5b210c13a97cbecab113e52bf33f05369853b27992d8",
+      "test.objects.jsonl": "5614e1916f6eea1a37a4d6109ff3a5ecc7fc8f64fb162fd33dad8ab71488819f"
+    },
+    "two-fields-2026-06-01": {
+      "test.cases.jsonl": "43a17213f501df53429ca62f7ebe2f1e5115f9f321aa0f8b5f6cebab3d28bde6",
+      "test.objects.jsonl": "1ffd25a38c55913241253992fba873d753a90b7efb5cdb179d0bf828cb82e4f6"
+    },
+    "treasury-2016-05-23": {
+      "test.cases.jsonl": "2e65dbb6b71a5544af40125aa4da038455532a80172342d4769ae61cf2150d9e",
+      "test.objects.jsonl": "12160a30b772671a48e503b9701f63d2ae241d2ecde3048f2354f8c096b8020a"
+    }
+  },
+  "totals": {
+    "digit_positions": 4622,
+    "correct_argmax_digits": 4600,
+    "native_decimal_values": 1610,
+    "correct_argmax_values": 1588
+  },
+  "all_native_layouts_equal_in_length": true,
+  "only_source_numerical_digit_positions_changed": true,
+  "mask_equals_mean_of_10_digit_embeddings": true,
+  "scope": "CPU symbolic token basis with one independent coordinate per numerical digit and one unique scalar code per other vocabulary token. Does not measure arithmetic or understanding.",
+  "published_hashes": {
+    "records/qwen-evidence/full-matrix-qa/9b-a100-seed741/download.json": "bf4be76ee461105d24da21c4d2be40fc71eaa69793950df84be825f80709f4b4",
+    "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt": "39b412a5ff04700afc1a6c3ff7f6bd34b458f714bf65fe286a98df347bbdfbd1",
+    "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/independent-confirmation/protocol.json": "dd7962c29b529244ec4e704de1f196c39d0f1a3a44b359762146d9e554d80fd5",
+    "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/independent-confirmation/execution-order.json": "cb2b8e3689995bdf6558e5cc318eaf166b1cf57f067503c2919eac7e864e98ad",
+    "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/independent-confirmation/independent-confirmation-plan.json": "0436483fcd8f0156d8937de7681ff893510d85fad7618c2e7db652a760082e38",
+    "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/independent-confirmation/stop-receipt.json": "121f74aee4a8b64c16ae72d1b5ac5d5a86b3ee9d276204c30112a9612fc5a001",
+    "records/qwen-evidence/perception-744/compact-published/financial-continuation/views/design.json": "275592dc068b7bf7c6155e9f3bb73a6b28f05c64ce63563597c2590dd86be183",
+    "records/qwen-evidence/perception-744/compact-published/financial-continuation/views/provenance.json": "cc64fc01449215f3ad691403d3fb61cfdb157523ecba2e8c313776fb6e7358d0",
+    "records/qwen-evidence/expression-transfer/seed743/panel.json": "3458a83e5cf90e98ca9da13ba400faa299d23e39aee922f9d52ff27c33b7ce98"
+  },
+  "source_exposure": {
+    "daily-2026-03-05": {
+      "physical_dates": [
+        "2026-03-05",
+        "2026-03-06",
+        "2026-03-09",
+        "2026-03-10",
+        "2026-03-11"
+      ],
+      "overlap_with_declared_perception_sources": [],
+      "overlap_earlier_inference_only_expression_panel": [
+        "2026-03-05",
+        "2026-03-06",
+        "2026-03-09",
+        "2026-03-10",
+        "2026-03-11"
+      ],
+      "kind": "daily"
+    },
+    "unordered-2026-01-05": {
+      "physical_dates": [
+        "2026-01-05",
+        "2026-01-06",
+        "2026-01-07",
+        "2026-01-08",
+        "2026-01-09",
+        "2026-01-12",
+        "2026-01-13",
+        "2026-01-14",
+        "2026-01-15",
+        "2026-01-16"
+      ],
+      "overlap_with_declared_perception_sources": [],
+      "overlap_earlier_inference_only_expression_panel": [
+        "2026-01-05",
+        "2026-01-06",
+        "2026-01-07",
+        "2026-01-08",
+        "2026-01-09",
+        "2026-01-12",
+        "2026-01-13",
+        "2026-01-14",
+        "2026-01-15",
+        "2026-01-16"
+      ],
+      "kind": "unordered"
+    },
+    "two-fields-2026-06-01": {
+      "physical_dates": [
+        "2026-06-01",
+        "2026-06-02",
+        "2026-06-03",
+        "2026-06-04",
+        "2026-06-05"
+      ],
+      "overlap_with_declared_perception_sources": [],
+      "overlap_earlier_inference_only_expression_panel": [
+        "2026-06-01",
+        "2026-06-02",
+        "2026-06-03",
+        "2026-06-04",
+        "2026-06-05"
+      ],
+      "kind": "two-fields"
+    },
+    "treasury-2016-05-23": {
+      "physical_dates": [
+        "2016-05-23",
+        "2016-05-24",
+        "2016-05-25",
+        "2016-05-26",
+        "2016-05-27"
+      ],
+      "overlap_with_declared_perception_sources": [],
+      "overlap_earlier_inference_only_expression_panel": [],
+      "kind": "treasury"
+    }
+  },
+  "scope_of_disjointness": "Dates are disjoint within the prior declared perception training and comparison panels. Days are present in the full 2026 grids of a separate inference-only expression diagnostic. The exact two-view inputs of this confirmation have no previous scored output. Foundation pretraining overlap unknown."
+}

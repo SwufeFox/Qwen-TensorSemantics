@@ -304,7 +304,7 @@ def _prefill(lm, prefix, suffix_ids, use_cache):
     return lm.model(inputs_embeds=prompt[None], use_cache=use_cache)
 
 
-def _decode(lm, output, tails, cap, eos):
+def _decode(lm, output, tails, cap, eos, *, on_first=None):
     import torch
     state, hidden = output.past_key_values, output.last_hidden_state[:, -1]
     head = lm.get_output_embeddings()
@@ -315,6 +315,8 @@ def _decode(lm, output, tails, cap, eos):
         active = [i for i, tail in enumerate(tails) if step >= len(tail) and not done[i]]
         if active:
             logits = head(hidden if len(active) == len(tails) else hidden[active])
+            if step == 0 and on_first is not None:
+                on_first(logits)
             for i, token in zip(active, logits.argmax(dim=-1).tolist(), strict=True):
                 generated[i].append(token)
                 done[i] = token in eos or len(generated[i]) == cap
@@ -361,7 +363,8 @@ def decoder_context(lm, language, numeric_checkpoint):
 
 
 class _Runner:
-    def __init__(self, lm, tok, device, batch_size, answer_style, open_tokens, *, open_thinking=False):
+    def __init__(self, lm, tok, device, batch_size, answer_style, open_tokens, *, open_thinking=False,
+                 record_first_tokens=()):
         import torch
         from tensor_semantics.qwen import chat_frame
         self.torch = torch
@@ -380,6 +383,12 @@ class _Runner:
                 raise ValueError('native reasoning changed the whole-object prefix')
         self.encode = lru_cache(maxsize=8192)(lambda text: tok.encode(text, add_special_tokens=False))
         self.eos = generation_end_ids(lm, tok)
+        self.first_tokens = {}
+        for token in record_first_tokens:
+            ids = self.encode(token)
+            if len(ids) != 1:
+                raise ValueError(f'expected a single vocabulary token for {token!r}')
+            self.first_tokens[token] = ids[0]
 
     def suffix(self, case):
         is_open = case['gold'] is None
@@ -435,16 +444,22 @@ class _Runner:
 
     def independent(self, prefix, suffixes, cases, timings):
         answers = []
+        scores = [] if self.first_tokens else None
+
+        def record(logits):
+            logps = logits[0].float().log_softmax(-1)
+            scores.append(dict(zip(self.first_tokens, logps[list(self.first_tokens.values())].tolist(), strict=True)))
+
         for suffix, case in zip(suffixes, cases, strict=True):
             began = self.now()
             out = _prefill(self.lm, prefix, suffix, use_cache=True)
             started_decode = self.now()
             timings['input_seconds'] += started_decode - began
             cap = self.open_tokens if case['gold'] is None else self.bool_tokens
-            answers.extend(_decode(self.lm, out, [[]], cap, self.eos))
+            answers.extend(_decode(self.lm, out, [[]], cap, self.eos, on_first=record if self.first_tokens else None))
             timings['generation_seconds'] += self.now() - started_decode
             del out
-        return answers
+        return answers, scores
 
     def compact_batch(self, prefix, suffixes, cases, timings):
         answers = [None] * len(cases)
@@ -473,8 +488,8 @@ class _Runner:
             prefix = self.prefix(record, arm, adapter)
         suffixes = [self.suffix(c) for c in cases]
         timings['input_seconds'] += self.now() - began
-        answers = None
-        if len(prefix) >= 2048 and len(cases) > 1 and report['cache_fallback'] is None:
+        answers = scores = None
+        if not self.first_tokens and len(prefix) >= 2048 and len(cases) > 1 and report['cache_fallback'] is None:
             try:
                 answers = self.cached(prefix, suffixes, cases, timings)
                 # Spread checks across short, long and open requests when present.
@@ -492,19 +507,22 @@ class _Runner:
                 timings['cache_check_seconds'] += self.now() - began
             except (_CacheUnavailable, self.torch.cuda.OutOfMemoryError) as e:
                 report['cache_fallback'] = f'{type(e).__name__}: {e}'
-        if len(prefix) < 2048 and self.answer_style == 'evidence' and len(cases) > 1:
+        if not self.first_tokens and len(prefix) < 2048 and self.answer_style == 'evidence' and len(cases) > 1:
             answers = self.compact_batch(prefix, suffixes, cases, timings)
             cache_mode = 'native_batched_prefill'
         elif answers is None or report['cache_fallback'] is not None:
             if report['cache_fallback'] is not None and (answers is not None or report['independent_objects'] == 0):
                 self.torch.cuda.empty_cache()
-            answers = self.independent(prefix, suffixes, cases, timings)
+            answers, scores = self.independent(prefix, suffixes, cases, timings)
             report['independent_objects'] += 1
             cache_mode = 'independent'
         else:
             cache_mode = 'shared_object_prefix'
         rows = [self.prediction(case, arm, ids, len(prefix), len(suffix), cache_mode)
                 for case, suffix, ids in zip(cases, suffixes, answers, strict=True)]
+        if scores is not None:
+            for row, logps in zip(rows, scores, strict=True):
+                row['first_token_logps'] = logps
         return score_rows(cases, rows, arm)
 
     def prediction(self, case, arm, ids, prefix_length, suffix_length, cache_mode):
@@ -642,6 +660,8 @@ def run_gpu(args):
         raise ValueError('batch-size and open-tokens must be positive')
     if (args.finish_incomplete or args.replay) and args.answer_style != 'evidence':
         raise ValueError('native finalization requires evidence-first answers')
+    if args.record_first_token and (args.batch_objects or args.replay):
+        raise ValueError('first-token scores require independently generated answers')
     cases, objects, hashes = load_split(args.data, args.split, args.limit_scenes)
     if not cases:
         raise ValueError('no cases selected')
@@ -657,7 +677,7 @@ def run_gpu(args):
     decoder = decoder_context(lm, args.language, language_parent)
     language_sha = _digest(args.language) if args.language is not None else None
     runner = _Runner(lm, tok, device, args.batch_size, args.answer_style, args.open_tokens,
-                     open_thinking=getattr(args, 'open_thinking', False))
+                     open_thinking=getattr(args, 'open_thinking', False), record_first_tokens=args.record_first_token)
     identity = dict(model=MODEL_9B, requested_revision=revision, local_source=str(source),
                     loader_commit=getattr(lm.config, '_commit_hash', None), torch=torch.__version__,
                     transformers=transformers.__version__, gpu=torch.cuda.get_device_name(device),
@@ -701,6 +721,8 @@ def run_gpu(args):
                           decoding='native full-vocabulary greedy until EOS or length', batch_size=args.batch_size,
                           timings=dict(input_seconds=0., generation_seconds=0., cache_check_seconds=0.,
                                        suffix_tokens_interleaved_with_generation=0))
+            if runner.first_tokens:
+                report['first_token_ids'] = runner.first_tokens
             path = target / 'predictions.jsonl'
             prior = None
             if args.replay:
@@ -780,6 +802,8 @@ def main(argv=None):
         parser.add_argument('--codec', type=Path, help='learned fixed-point digit embedding checkpoint')
         parser.add_argument('--answer-style', choices=('direct', 'evidence'), default='direct')
         parser.add_argument('--open-tokens', type=int, default=OPEN_TOKENS)
+        parser.add_argument('--record-first-token', action='append', default=[],
+                            help='record a single token’s log probability before native decoding, repeatable')
         parser.add_argument('--open-thinking', action='store_true', help='use native reasoning for open questions and expose the delivered final answer')
         parser.add_argument('--language', type=Path, help='optional grounded decoder LoRA checkpoint')
         parser.add_argument('--finish-incomplete', action='store_true', help='ask for a native final token after unparseable rationale')

@@ -1,0 +1,23 @@
+{
+  "registered_utc": "2026-12-12T05:44:54.773643+00:00",
+  "why": "The held direct choice answers often failed even when exact text was available. A Chinese answer on a separate fixture also reversed 8 and 7 in the same sentence. Test how often prompts, source evidence, evaluated numbers and final decision come apart.",
+  "scope": "Follow-up diagnosis of the 16 previously used expression contrasts. Fixed polarity by SHA256, eight higher, eight lower, balanced truth per two-world object. Every presentation alone. Complete tensors precede each question. The two public files have no golds or helper-computed operands. No chaining or external scoring at prediction time. Independent serial native greedy decoding. All wrong or incomplete output formats stay in denominator.",
+  "arms": [
+    "text",
+    "place",
+    "place_blank",
+    "matched",
+    "decorrelated"
+  ],
+  "prompts": {
+    "direct": "Reply with just true or false.",
+    "supported": "First quote the observations and calculate the two values being compared, then give your verdict. Reply with one JSON object in the form {\"left_values\":[...],\"right_values\":[...],\"left\":number,\"right\":number,\"answer\":true or false}. Here left and right follow the order of the two quantities in the statement. For a change quote the first and last values in that order. For a mean quote all observed members, in date order when applicable. Use the original units and give exact results. No other text."
+  },
+  "limits": [
+    6,
+    192
+  ],
+  "criteria": "Require EOS and a standalone true or false in direct mode. For the evidence protocol report strict JSON validity, conclusion, raw cited inputs, exact computed quantities, consistency with own operands, and all jointly. Preserve multiplicity without order for multisets. Compare decimals exactly by Fraction, no rounding allowance for these terminating results. Report failures to retrieve, arithmetic errors despite good retrieval, and comparison errors given correct operands separately. No tuning based on this diagnostic.",
+  "answer_key_sha256": "3c109c96f12f5350f707fc899014c00b1db693d4846de9fd1a34bd2503bcce11",
+  "oracle_sha256": "c5cd92b34bf7dddbb480f71742adbb9e5afb8fdc7925856ce89969bd567e0da3"
+}

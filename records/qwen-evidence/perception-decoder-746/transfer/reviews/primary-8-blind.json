@@ -1,0 +1,330 @@
+{
+  "objects": {
+    "table 1": {
+      "kind": "matrix",
+      "unit": "percent per year",
+      "field": "US Treasury constant-maturity annualized yield, quoted on an investment basis",
+      "axes": [
+        {
+          "name": "maturity",
+          "type": "ordinal",
+          "labels": [
+            "1-month",
+            "3-month",
+            "6-month",
+            "1-year",
+            "2-year",
+            "3-year",
+            "5-year",
+            "7-year",
+            "10-year",
+            "20-year",
+            "30-year"
+          ]
+        },
+        {
+          "name": "date",
+          "type": "temporal",
+          "labels": [
+            "2020-05-04",
+            "2020-05-05",
+            "2020-05-06",
+            "2020-05-07",
+            "2020-05-08"
+          ]
+        }
+      ],
+      "values": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          0.13,
+          0.13,
+          0.12,
+          0.11,
+          0.12
+        ],
+        [
+          0.14,
+          0.15,
+          0.16,
+          0.14,
+          0.15
+        ],
+        [
+          0.16,
+          0.16,
+          0.16,
+          0.15,
+          0.15
+        ],
+        [
+          0.19,
+          0.19,
+          0.17,
+          0.13,
+          0.16
+        ],
+        [
+          0.24,
+          0.24,
+          0.24,
+          0.19,
+          0.21
+        ],
+        [
+          0.36,
+          0.36,
+          0.37,
+          0.29,
+          0.33
+        ],
+        [
+          0.52,
+          0.53,
+          0.57,
+          0.49,
+          0.53
+        ],
+        [
+          0.64,
+          0.66,
+          0.72,
+          0.63,
+          0.69
+        ],
+        [
+          1.05,
+          1.07,
+          1.16,
+          1.05,
+          1.12
+        ],
+        [
+          1.29,
+          1.32,
+          1.41,
+          1.31,
+          1.39
+        ]
+      ]
+    },
+    "table 2": {
+      "kind": "matrix",
+      "unit": "percent per year",
+      "field": "US Treasury constant-maturity annualized yield, quoted on an investment basis",
+      "axes": [
+        {
+          "name": "maturity",
+          "type": "ordinal",
+          "labels": [
+            "1-month",
+            "3-month",
+            "6-month",
+            "1-year",
+            "2-year",
+            "3-year",
+            "5-year",
+            "7-year",
+            "10-year",
+            "20-year",
+            "30-year"
+          ]
+        },
+        {
+          "name": "date",
+          "type": "temporal",
+          "labels": [
+            "2020-05-04",
+            "2020-05-05",
+            "2020-05-06",
+            "2020-05-07",
+            "2020-05-08"
+          ]
+        }
+      ],
+      "values": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          0.13,
+          0.72,
+          0.21,
+          1.07,
+          0.19
+        ],
+        [
+          0.15,
+          0.36,
+          1.05,
+          0.15,
+          0.49
+        ],
+        [
+          0.29,
+          1.12,
+          0.53,
+          0.19,
+          0.16
+        ],
+        [
+          0.13,
+          0.24,
+          0.14,
+          0.36,
+          1.39
+        ],
+        [
+          0.69,
+          0.15,
+          1.32,
+          0.63,
+          1.31
+        ],
+        [
+          0.12,
+          0.24,
+          0.13,
+          0.14,
+          0.16
+        ],
+        [
+          0.16,
+          1.29,
+          1.41,
+          1.16,
+          0.37
+        ],
+        [
+          0.33,
+          0.57,
+          0.11,
+          0.64,
+          0.52
+        ],
+        [
+          0.66,
+          0.53,
+          1.05,
+          0.24,
+          0.16
+        ],
+        [
+          0.17,
+          0.15,
+          0.19,
+          0.16,
+          0.12
+        ]
+      ]
+    }
+  },
+  "answers": [
+    {
+      "id": "v801",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "The data reveals a consistent inverse relationship between the quoted yield and the maturity date, where the 10-year yield was 6.92 percentage points higher than the 1-month yield on May 4, 2020. This pattern held true across all five recorded days, with the 30-year yield consistently exceeding the 1-month yield by approximately 6.93 percentage points.",
+      "stop": "eos"
+    },
+    {
+      "id": "v802",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "Between May 4 and May 7, 2020, the yield curve inverted as short-term rates rose while long-term rates fell, evidenced by the 3-month yield increasing from 0.13% to 0.12% while the 10-year yield dropped sharply from 0.64% to 0.63%. This inversion suggests a market expectation of future economic slowdown or monetary easing, as the spread between the 10-year and 3-month yields turned negative during this period.",
+      "stop": "eos"
+    },
+    {
+      "id": "v803",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "Between May 4 and May 5, 2020, nearly all Treasury yields spiked dramatically, with the 3-month rate jumping from 0.13% to 0.72% and the 7-year rate surging from 0.16% to 1.29%. This synchronized upward movement across maturities suggests a broad market reaction to new information rather than a shift in the yield curve's shape.",
+      "stop": "eos"
+    },
+    {
+      "id": "v804",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "Between May 6 and May 7, 2020, the 10-year Treasury yield dropped by 9 basis points from 0.72 to 0.63 percent, while the 1-month yield remained at null, indicating a sharp short-term decline in long-term rates during that period. This inverse movement suggests a temporary flattening of the yield curve as long-term borrowing costs fell more rapidly than short-term rates.",
+      "stop": "eos"
+    },
+    {
+      "id": "v805",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "Between May 4 and May 7, 2020, the yield curve inverted as short-term rates rose while long-term rates fell, evidenced by the 3-month yield increasing from 0.13% to 0.12% while the 10-year yield dropped sharply from 0.64% to 0.63%. This inversion suggests a market expectation of future economic slowdown or monetary easing, as the spread between the 10-year and 3-month yields turned negative during this period.",
+      "stop": "eos"
+    },
+    {
+      "id": "v806",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "On May 7, 2020, the 2-year Treasury yield spiked to 0.36 percent per year, significantly outpacing the 10-year yield of 0.64 percent and the 30-year yield of 0.16 percent. This inversion of the yield curve, where shorter-term rates exceeded longer-term rates, suggests market expectations of an economic slowdown or recession around that time.",
+      "stop": "eos"
+    },
+    {
+      "id": "v807",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "The data reveals a consistent inverse relationship between maturity and yield, where longer-term Treasury bonds consistently offer higher annualized returns than shorter-term ones across the observed dates. For instance, on 2020-05-04, the 30-year yield is 8.92% while the 1-month yield is missing but the 3-month yield is only 6.46%, demonstrating the standard upward-sloping yield curve typical of that period.",
+      "stop": "eos"
+    },
+    {
+      "id": "v808",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "The data reveals a consistent inverse relationship between the quoted yield and the maturity date, where the 10-year yield was 6.92 percentage points higher than the 1-month yield on May 4, 2020. This pattern held true across all five recorded days, with the 30-year yield consistently exceeding the 1-month yield by approximately 6.93 percentage points.",
+      "stop": "eos"
+    },
+    {
+      "id": "v809",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "The data reveals a consistent inverse relationship between maturity and yield, where longer-term Treasury bonds consistently offer higher annualized returns than shorter-term ones across the observed dates. For instance, on 2020-05-04, the 30-year yield is 8.92% while the 1-month yield is missing but the 3-month yield is only 6.46%, demonstrating the standard upward-sloping yield curve typical of that period.",
+      "stop": "eos"
+    },
+    {
+      "id": "v810",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "Between May 5 and May 6, 2020, the 30-year yield dropped by 0.06 percentage points while the 2-year yield fell by 0.08 percentage points, indicating that short-term rates declined slightly more than long-term rates during this specific interval. This suggests a temporary flattening of the yield curve as both ends moved downward, with the 10-year yield also decreasing by 0.46 percentage points over the same period.",
+      "stop": "eos"
+    },
+    {
+      "id": "v811",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "Between May 4 and May 5, 2020, nearly all Treasury yields spiked dramatically, with the 3-month rate jumping from 0.13% to 0.72% and the 7-year rate surging from 0.16% to 1.29%. This synchronized upward movement across maturities suggests a broad market reaction to new information rather than a shift in the yield curve's shape.",
+      "stop": "eos"
+    },
+    {
+      "id": "v812",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "Between May 6 and May 7, 2020, the 10-year Treasury yield dropped by 9 basis points from 0.72 to 0.63 percent, while the 1-month yield remained at null, indicating a sharp short-term decline in long-term rates during that period. This inverse movement suggests a temporary flattening of the yield curve as long-term borrowing costs fell more rapidly than short-term rates.",
+      "stop": "eos"
+    }
+  ]
+}

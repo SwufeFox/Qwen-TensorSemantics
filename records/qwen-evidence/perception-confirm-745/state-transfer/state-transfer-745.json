@@ -1,0 +1,216 @@
+[
+  {
+    "name": "state-transfer-745-fit",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_state_fit",
+      "--base9",
+      "base",
+      "--train",
+      "records/qwen-evidence/perception-confirm-745/state-transfer/train-pairs.jsonl",
+      "--dev",
+      "records/qwen-evidence/perception-confirm-745/state-transfer/dev-pairs.jsonl",
+      "--seed",
+      "745",
+      "--initial",
+      "records/qwen-evidence/perception-744/gpu/fit/adapter.pt",
+      "--out",
+      "output/state-transfer-745/fit"
+    ],
+    "requires": [
+      "output/state-transfer-745/fit/summary.json",
+      "output/state-transfer-745/fit/train.jsonl",
+      "output/state-transfer-745/fit/dev.jsonl",
+      "output/state-transfer-745/fit/absolute.pt",
+      "output/state-transfer-745/fit/difference.pt"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "state-transfer-745-fixed",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_recognition",
+      "run",
+      "--base9",
+      "base",
+      "--objects",
+      "records/qwen-evidence/perception-confirm-745/fixed-layout/objects.jsonl",
+      "--sentences",
+      "records/qwen-evidence/perception-confirm-745/fixed-layout/sentences.jsonl",
+      "--arms",
+      "records/qwen-evidence/perception-confirm-745/state-transfer/conditions.json",
+      "--out",
+      "output/state-transfer-745/fixed"
+    ],
+    "requires": [
+      "output/state-transfer-745/fixed/summary.json",
+      "output/state-transfer-745/fixed/likelihoods.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "state-transfer-745-finance",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_recognition",
+      "run",
+      "--base9",
+      "base",
+      "--objects",
+      "records/qwen-evidence/perception-744/grounded-captions/open/test.objects.jsonl",
+      "--sentences",
+      "records/qwen-evidence/perception-744/grounded-captions/qualitative-recognition/statements.jsonl",
+      "--arms",
+      "records/qwen-evidence/perception-confirm-745/state-transfer/conditions.json",
+      "--sentence-batch",
+      "1",
+      "--out",
+      "output/state-transfer-745/finance"
+    ],
+    "requires": [
+      "output/state-transfer-745/finance/summary.json",
+      "output/state-transfer-745/finance/likelihoods.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "state-transfer-745-science",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_recognition",
+      "run",
+      "--base9",
+      "base",
+      "--objects",
+      "records/qwen-evidence/perception-744/compact-published/scientific/panel/test.objects.jsonl",
+      "--sentences",
+      "records/qwen-evidence/perception-744/compact-published/scientific/sentences.jsonl",
+      "--arms",
+      "records/qwen-evidence/perception-confirm-745/state-transfer/science-conditions.json",
+      "--sentence-batch",
+      "1",
+      "--out",
+      "output/state-transfer-745/science"
+    ],
+    "requires": [
+      "output/state-transfer-745/science/summary.json",
+      "output/state-transfer-745/science/likelihoods.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "state-transfer-745-open-text",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-confirm-745/state-transfer/open",
+      "--split",
+      "test",
+      "--arm",
+      "text",
+      "--open-tokens",
+      "192",
+      "--batch-objects",
+      "--batch-size",
+      "8",
+      "--out",
+      "output/state-transfer-745/open/text"
+    ],
+    "requires": [
+      "output/state-transfer-745/open/text/summary.json",
+      "output/state-transfer-745/open/text/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "state-transfer-745-open-raw_trained",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-confirm-745/state-transfer/open",
+      "--split",
+      "test",
+      "--arm",
+      "soft",
+      "--adapter",
+      "records/qwen-evidence/perception-744/gpu/fit/adapter.pt",
+      "--open-tokens",
+      "192",
+      "--batch-objects",
+      "--batch-size",
+      "8",
+      "--out",
+      "output/state-transfer-745/open/raw_trained"
+    ],
+    "requires": [
+      "output/state-transfer-745/open/raw_trained/summary.json",
+      "output/state-transfer-745/open/raw_trained/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "state-transfer-745-open-absolute",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-confirm-745/state-transfer/open",
+      "--split",
+      "test",
+      "--arm",
+      "soft",
+      "--adapter",
+      "output/state-transfer-745/fit/absolute.pt",
+      "--open-tokens",
+      "192",
+      "--batch-objects",
+      "--batch-size",
+      "8",
+      "--out",
+      "output/state-transfer-745/open/absolute"
+    ],
+    "requires": [
+      "output/state-transfer-745/open/absolute/summary.json",
+      "output/state-transfer-745/open/absolute/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "state-transfer-745-open-difference",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-confirm-745/state-transfer/open",
+      "--split",
+      "test",
+      "--arm",
+      "soft",
+      "--adapter",
+      "output/state-transfer-745/fit/difference.pt",
+      "--open-tokens",
+      "192",
+      "--batch-objects",
+      "--batch-size",
+      "8",
+      "--out",
+      "output/state-transfer-745/open/difference"
+    ],
+    "requires": [
+      "output/state-transfer-745/open/difference/summary.json",
+      "output/state-transfer-745/open/difference/predictions.jsonl"
+    ],
+    "telemetry": true
+  }
+]

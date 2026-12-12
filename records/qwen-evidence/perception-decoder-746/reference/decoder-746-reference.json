@@ -1,0 +1,66 @@
+[
+  {
+    "name": "decoder-746-reference-expression",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/transfer/expression",
+      "--split",
+      "test",
+      "--arms",
+      "text,place,place_blank",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "4",
+      "--out",
+      "output/decoder-746/reference/expression"
+    ],
+    "requires": [
+      "output/decoder-746/reference/expression/text/summary.json",
+      "output/decoder-746/reference/expression/text/predictions.jsonl",
+      "output/decoder-746/reference/expression/place/summary.json",
+      "output/decoder-746/reference/expression/place/predictions.jsonl",
+      "output/decoder-746/reference/expression/place_blank/summary.json",
+      "output/decoder-746/reference/expression/place_blank/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-reference-open",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/transfer/open",
+      "--split",
+      "test",
+      "--arms",
+      "text,place,place_blank",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "160",
+      "--out",
+      "output/decoder-746/reference/open"
+    ],
+    "requires": [
+      "output/decoder-746/reference/open/text/summary.json",
+      "output/decoder-746/reference/open/text/predictions.jsonl",
+      "output/decoder-746/reference/open/place/summary.json",
+      "output/decoder-746/reference/open/place/predictions.jsonl",
+      "output/decoder-746/reference/open/place_blank/summary.json",
+      "output/decoder-746/reference/open/place_blank/predictions.jsonl"
+    ],
+    "telemetry": true
+  }
+]

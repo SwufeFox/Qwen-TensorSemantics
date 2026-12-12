@@ -161,6 +161,14 @@ def test_native_greedy_uses_full_vocabulary_and_ends_each_ragged_branch_at_eos()
         [(_, [row])] = runner.grouped_rows({key: {}}, {key: [query]}, 'text', None, report)
         assert (row['token_ids'], row['response'], row['stop_reason']) == ([7], '', 'eos')
 
+        # An unlisted EOS still wins. Scores must use the entire vocabulary denominator.
+        runner.first_tokens = {'a': 4, 'b': 5}
+        report.update(independent_objects=0, cache_fallback=None)
+        [scored] = runner.object_rows({}, [query], 'text', None, report, prefix)
+        assert scored['token_ids'] == [7]
+        expected = lm(inputs_embeds=prefix[None]).logits[0, -1].log_softmax(-1)
+        assert scored['first_token_logps'] == pytest.approx({'a': expected[4].item(), 'b': expected[5].item()})
+
 
 @pytest.mark.parametrize('ids,expected_start,expected_answer', [
     ([2, 3, 5, 4, 6], 3, '4'), ([5, 4], 1, '4'), ([2, 3, 6], None, ''), ([2, 3], None, ''), ([5, 6], 1, ''),

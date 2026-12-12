@@ -1,0 +1,264 @@
+{
+  "results": {
+    "native": {
+      "total_prompt_tokens": 24684,
+      "processed_prompt_positions": 49368,
+      "total_generated_tokens": 1584,
+      "overrides": 0,
+      "arm_seconds": 90.91487519500151,
+      "peak_gib": 17.595447063446045,
+      "eos": 16,
+      "identical_to_previous_single": 4
+    },
+    "contrast": {
+      "total_prompt_tokens": 24684,
+      "processed_prompt_positions": 49368,
+      "total_generated_tokens": 1362,
+      "overrides": 183,
+      "arm_seconds": 76.42681176300175,
+      "peak_gib": 17.595447063446045,
+      "eos": 16,
+      "identical_to_previous_single": 0
+    },
+    "permuted": {
+      "total_prompt_tokens": 24684,
+      "processed_prompt_positions": 49368,
+      "total_generated_tokens": 1513,
+      "overrides": 160,
+      "arm_seconds": 85.04085339900121,
+      "peak_gib": 17.595447063446045,
+      "eos": 16,
+      "identical_to_previous_single": 0
+    }
+  },
+  "prefix_check": {
+    "contrast": [
+      {
+        "id": "unordered-1998-12-07/original/open",
+        "first_divergence": 1,
+        "common_prefix": "Across",
+        "native": " all",
+        "chosen": " the"
+      },
+      {
+        "id": "unordered-1998-12-07/changed/open",
+        "first_divergence": 0,
+        "common_prefix": "",
+        "native": "The",
+        "chosen": "Between"
+      },
+      {
+        "id": "daily-1998-03-23/original/open",
+        "first_divergence": 0,
+        "common_prefix": "",
+        "native": "The",
+        "chosen": "Mining"
+      },
+      {
+        "id": "daily-1998-03-23/changed/open",
+        "first_divergence": 0,
+        "common_prefix": "",
+        "native": "The",
+        "chosen": "Energy"
+      },
+      {
+        "id": "two-fields-1998-03-16/original/open",
+        "first_divergence": 0,
+        "common_prefix": "",
+        "native": "The",
+        "chosen": "Energy"
+      },
+      {
+        "id": "two-fields-1998-03-16/changed/open",
+        "first_divergence": 0,
+        "common_prefix": "",
+        "native": "The",
+        "chosen": "Tele"
+      },
+      {
+        "id": "treasury-1998-04-27/original/open",
+        "first_divergence": 3,
+        "common_prefix": "Between April ",
+        "native": "2",
+        "chosen": "3"
+      },
+      {
+        "id": "treasury-1998-04-27/changed/open",
+        "first_divergence": 6,
+        "common_prefix": "Between April 29 and",
+        "native": " May",
+        "chosen": " April"
+      },
+      {
+        "id": "unordered-2019-05-13/original/open",
+        "first_divergence": 0,
+        "common_prefix": "",
+        "native": "The",
+        "chosen": "Consumer"
+      },
+      {
+        "id": "unordered-2019-05-13/changed/open",
+        "first_divergence": 0,
+        "common_prefix": "",
+        "native": "The",
+        "chosen": "Tele"
+      },
+      {
+        "id": "daily-2019-10-21/original/open",
+        "first_divergence": 0,
+        "common_prefix": "",
+        "native": "The",
+        "chosen": "Energy"
+      },
+      {
+        "id": "daily-2019-10-21/changed/open",
+        "first_divergence": 0,
+        "common_prefix": "",
+        "native": "The",
+        "chosen": "Retail"
+      },
+      {
+        "id": "two-fields-2019-09-16/original/open",
+        "first_divergence": 0,
+        "common_prefix": "",
+        "native": "The",
+        "chosen": "Coal"
+      },
+      {
+        "id": "two-fields-2019-09-16/changed/open",
+        "first_divergence": 3,
+        "common_prefix": "The Oil industry",
+        "native": " exhibits",
+        "chosen": " demonstrates"
+      },
+      {
+        "id": "treasury-2019-06-17/original/open",
+        "first_divergence": 4,
+        "common_prefix": "Between June 1",
+        "native": "7",
+        "chosen": "9"
+      },
+      {
+        "id": "treasury-2019-06-17/changed/open",
+        "first_divergence": 11,
+        "common_prefix": "Between June 17 and June 18,",
+        "native": " ",
+        "chosen": " most"
+      }
+    ],
+    "permuted": [
+      {
+        "id": "unordered-1998-12-07/original/open",
+        "first_divergence": 4,
+        "common_prefix": "Across all industries,",
+        "native": " the",
+        "chosen": " there"
+      },
+      {
+        "id": "unordered-1998-12-07/changed/open",
+        "first_divergence": 0,
+        "common_prefix": "",
+        "native": "The",
+        "chosen": "A"
+      },
+      {
+        "id": "daily-1998-03-23/original/open",
+        "first_divergence": 1,
+        "common_prefix": "The",
+        "native": " \"",
+        "chosen": " mining"
+      },
+      {
+        "id": "daily-1998-03-23/changed/open",
+        "first_divergence": 6,
+        "common_prefix": "The \"Smoke\" industry exhibits",
+        "native": " extreme",
+        "chosen": " the"
+      },
+      {
+        "id": "two-fields-1998-03-16/original/open",
+        "first_divergence": 1,
+        "common_prefix": "The",
+        "native": " \"",
+        "chosen": " market"
+      },
+      {
+        "id": "two-fields-1998-03-16/changed/open",
+        "first_divergence": 1,
+        "common_prefix": "The",
+        "native": " \"",
+        "chosen": " Tele"
+      },
+      {
+        "id": "treasury-1998-04-27/original/open",
+        "first_divergence": 21,
+        "common_prefix": "Between April 27 and May 1, 1998, the US Treasury yield curve",
+        "native": " exhibited",
+        "chosen": " inverted"
+      },
+      {
+        "id": "treasury-1998-04-27/changed/open",
+        "first_divergence": 16,
+        "common_prefix": "Between April 29 and May 1, 1998,",
+        "native": " the",
+        "chosen": " most"
+      },
+      {
+        "id": "unordered-2019-05-13/original/open",
+        "first_divergence": 0,
+        "common_prefix": "",
+        "native": "The",
+        "chosen": "Across"
+      },
+      {
+        "id": "unordered-2019-05-13/changed/open",
+        "first_divergence": 0,
+        "common_prefix": "",
+        "native": "The",
+        "chosen": "Across"
+      },
+      {
+        "id": "daily-2019-10-21/original/open",
+        "first_divergence": 1,
+        "common_prefix": "The",
+        "native": " \"",
+        "chosen": " energy"
+      },
+      {
+        "id": "daily-2019-10-21/changed/open",
+        "first_divergence": 7,
+        "common_prefix": "The Retail (\"Rtail\") industry",
+        "native": " exhibited",
+        "chosen": " shows"
+      },
+      {
+        "id": "two-fields-2019-09-16/original/open",
+        "first_divergence": 1,
+        "common_prefix": "The",
+        "native": " \"",
+        "chosen": " Oil"
+      },
+      {
+        "id": "two-fields-2019-09-16/changed/open",
+        "first_divergence": 12,
+        "common_prefix": "The Oil industry exhibits extreme volatility compared to most other sectors,",
+        "native": " with",
+        "chosen": " as"
+      },
+      {
+        "id": "treasury-2019-06-17/original/open",
+        "first_divergence": 20,
+        "common_prefix": "Between June 17 and June 20, 2019, short-term yields",
+        "native": " generally",
+        "chosen": " ("
+      },
+      {
+        "id": "treasury-2019-06-17/changed/open",
+        "first_divergence": 17,
+        "common_prefix": "Between June 17 and June 18, 2019,",
+        "native": " the",
+        "chosen": " most"
+      }
+    ]
+  }
+}

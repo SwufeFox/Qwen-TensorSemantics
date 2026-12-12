@@ -1,0 +1,19 @@
+{
+  "registered": "2026-12-12T09:16:06.598253+00:00",
+  "related": [
+    "https://aclanthology.org/2026.conll-main.41.pdf",
+    "https://aclanthology.org/2021.emnlp-main.779.pdf"
+  ],
+  "purpose": "After 44/48 wrong arities of the intermediate formal group with a neutral natural-language request, isolate format adherence from truth. This is a post-hoc capability probe; the unmodified, previously enrolled transfer outcomes are separate. No constrained vocabulary or gold selection during generation. No automatic repair.",
+  "stage1": "Write one true comparison about any two observed series from this table. Output only a JSON array [\"greater\", [op, row, field], [op, row, field]]. Replace op on both sides by the same quoted name, one of \"maximum\", \"minimum\", \"median\", \"range\". Use two distinct series. Each row must be an exact quoted row label. For (date, field) columns use the exact quoted field code, otherwise use \"\". Each statistic includes all observed values for that row and field, including all unordered observations, excluding missing entries. Range is maximum minus minimum. The first statistic must exceed the second. Choose the subject yourself.",
+  "measures": "All 16 held objects, first EOS or same 160-token cap. Require exact executable grammar, correct on generating tensor and false on its partner, count coverage, failures and response pairs separately. Every model may choose any two series including the same row with different method; distinct labels and identical operators required. Compare untrained digit, exact text, masked and all three intermediate formal checkpoints. In a separate neutral-prompt diagnostic, independently score true and false candidate log probabilities using all four pretraining families on each held window, in both representations. Include all three verbal checkpoints. Keys and execution results local only. Report whether same conclusions transfer across wordings. Window-level interpretation only.",
+  "inputs": {
+    "records/qwen-evidence/perception-decoder-746/syntax/inputs/test.objects.jsonl": "8ad99066d50da25e8ae1c087d7ff993e272b3d68daa67c87a13a77617dd404a8",
+    "records/qwen-evidence/perception-decoder-746/syntax/inputs/test.cases.jsonl": "c2b957cb6ba4eccd66f00345679cd0bef905b853bd4c2c2e03d995fb4bdbfc33",
+    "records/qwen-evidence/perception-decoder-746/syntax/sentences.jsonl": "55726b28fb51d36ec56f62ce484e2a5b0753f9296210b799b460734d34b07ecb",
+    "records/qwen-evidence/perception-decoder-746/syntax/conditions.json": "81cf7cd90bff269a37c96eb0cc34a4806bca16c7a02c500558d6e269583f6035"
+  },
+  "key": "a97034560ac16127adcbc5cf110ec0f77c1c3e7434a14e211265ebbe7022e42f",
+  "starts": "2026-12-12T09:15:20.721730+00:00",
+  "independently_checked_truth_evaluations": 256
+}

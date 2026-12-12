@@ -1,0 +1,426 @@
+{
+  "objects": {
+    "table 1": {
+      "kind": "matrix",
+      "unit": "percent per year",
+      "field": "US Treasury constant-maturity annualized yield, quoted on an investment basis",
+      "axes": [
+        {
+          "name": "maturity",
+          "type": "ordinal",
+          "labels": [
+            "1-month",
+            "3-month",
+            "6-month",
+            "1-year",
+            "2-year",
+            "3-year",
+            "5-year",
+            "7-year",
+            "10-year",
+            "20-year",
+            "30-year"
+          ]
+        },
+        {
+          "name": "date",
+          "type": "temporal",
+          "labels": [
+            "2017-05-01",
+            "2017-05-02",
+            "2017-05-03",
+            "2017-05-04",
+            "2017-05-05"
+          ]
+        }
+      ],
+      "values": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          0.85,
+          1.52,
+          0.82,
+          1.08,
+          2.7
+        ],
+        [
+          2.14,
+          1.01,
+          3.0,
+          3.0,
+          0.98
+        ],
+        [
+          2.97,
+          1.51,
+          1.1,
+          2.29,
+          1.5
+        ],
+        [
+          2.36,
+          1.89,
+          0.9,
+          1.28,
+          2.99
+        ],
+        [
+          2.17,
+          2.36,
+          1.3,
+          2.09,
+          1.09
+        ],
+        [
+          1.11,
+          2.13,
+          1.88,
+          0.99,
+          2.17
+        ],
+        [
+          2.68,
+          2.73,
+          2.73,
+          1.32,
+          1.84
+        ],
+        [
+          1.86,
+          2.97,
+          0.83,
+          2.33,
+          0.86
+        ],
+        [
+          1.45,
+          1.32,
+          1.1,
+          2.71,
+          1.48
+        ],
+        [
+          1.0,
+          2.33,
+          1.81,
+          1.0,
+          1.27
+        ]
+      ]
+    },
+    "table 2": {
+      "kind": "matrix",
+      "unit": "percent per year",
+      "field": "US Treasury constant-maturity annualized yield, quoted on an investment basis",
+      "axes": [
+        {
+          "name": "maturity",
+          "type": "ordinal",
+          "labels": [
+            "1-month",
+            "3-month",
+            "6-month",
+            "1-year",
+            "2-year",
+            "3-year",
+            "5-year",
+            "7-year",
+            "10-year",
+            "20-year",
+            "30-year"
+          ]
+        },
+        {
+          "name": "date",
+          "type": "temporal",
+          "labels": [
+            "2017-05-01",
+            "2017-05-02",
+            "2017-05-03",
+            "2017-05-04",
+            "2017-05-05"
+          ]
+        }
+      ],
+      "values": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          0.83,
+          0.82,
+          0.85,
+          0.86,
+          0.9
+        ],
+        [
+          0.98,
+          0.99,
+          1.0,
+          1.0,
+          1.01
+        ],
+        [
+          1.09,
+          1.08,
+          1.1,
+          1.11,
+          1.1
+        ],
+        [
+          1.28,
+          1.27,
+          1.3,
+          1.32,
+          1.32
+        ],
+        [
+          1.48,
+          1.45,
+          1.5,
+          1.51,
+          1.52
+        ],
+        [
+          1.84,
+          1.81,
+          1.86,
+          1.88,
+          1.89
+        ],
+        [
+          2.13,
+          2.09,
+          2.14,
+          2.17,
+          2.17
+        ],
+        [
+          2.33,
+          2.29,
+          2.33,
+          2.36,
+          2.36
+        ],
+        [
+          2.71,
+          2.68,
+          2.7,
+          2.73,
+          2.73
+        ],
+        [
+          3.0,
+          2.97,
+          2.97,
+          3.0,
+          2.99
+        ]
+      ]
+    }
+  },
+  "answers": [
+    {
+      "id": "v801",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "The US Treasury yield curve is steep and upward-sloping, as the 30-year yield (ranging from 2.97% to 3.00%) is consistently more than double the 3-month yield (ranging from 0.82% to 0.90%) across all observed dates. This pattern indicates that long-term borrowing costs were significantly higher than short-term rates during this period in May 2017.",
+      "stop": "eos"
+    },
+    {
+      "id": "v802",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "The 10-year Treasury yield exhibited the most extreme volatility during this period, swinging from a low of 0.83 percentage points on 2017-05-03 to a high of 2.97 percentage points on 2017-05-02. This sharp fluctuation contrasts with the relatively stable yields for shorter maturities, such as the 1-month rate which remained null or the 3-month rate which varied between 0.82 and 2.7 percentage points.",
+      "stop": "eos"
+    },
+    {
+      "id": "v803",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "The yield curve is upward sloping, as the constant-maturity annualized yield increases consistently with longer maturities on any given day. For instance, on 2017-05-05, the 1-month yield was 0.9% while the 30-year yield was 2.99%, demonstrating that longer-term Treasury bonds offered higher returns than shorter-term ones during this period.",
+      "stop": "eos"
+    },
+    {
+      "id": "v804",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "The 3-month Treasury yield exhibited extreme volatility in May 2017, swinging from a low of 0.82% on May 3rd to a high of 2.7% on May 5th, while the 30-year yield remained relatively stable between 1.0% and 2.33% during the same period. This contrast highlights a sharp, short-term fluctuation in the money market that did not immediately translate into equivalent volatility for long-term government debt.",
+      "stop": "eos"
+    },
+    {
+      "id": "v805",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "The 10-year Treasury yield exhibited the most extreme volatility over the observed period, swinging from a low of 0.83 percentage points on 2017-05-03 to a high of 2.97 percentage points on 2017-05-02. This sharp fluctuation contrasts with the relatively stable yields for shorter maturities, such as the 1-month rate which remained null or the 3-month rate which varied between 0.82 and 3.0 percentage points.",
+      "stop": "eos"
+    },
+    {
+      "id": "v806",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "The yield curve for the US Treasury was inverted on 2017-05-01, as the 1-month yield (missing but implied lower by context) and 3-month yield of 0.83% were significantly lower than the 10-year yield of 2.33%. This inversion persisted through the observed period, with short-term rates remaining well below long-term rates, such as the 3-month rate of 0.90% on 2017-05-05 compared to the 10-year rate of 2.36%.",
+      "stop": "eos"
+    },
+    {
+      "id": "v807",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "The data reveals a consistent upward slope across all maturities from May 1st to May 5th, 2017, indicating a uniform rise in yields as the market adjusted. For instance, the 10-year yield increased steadily from 6.82% to 6.86%, mirroring similar percentage-point gains observed in shorter-term instruments like the 3-month and 30-year notes.",
+      "stop": "eos"
+    },
+    {
+      "id": "v808",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "The yield curve is inverted, as the yields for shorter maturities like the 3-month (0.82–0.90%) and 6-month (1.00–1.01%) notes are lower than those for longer maturities such as the 10-year (2.29–2.36%) and 30-year (2.97–3.00%) bonds. This inversion, where long-term rates exceed short-term rates, suggests market expectations of future economic slowdown or potential Federal Reserve rate cuts.",
+      "stop": "eos"
+    },
+    {
+      "id": "v809",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "On 2017-05-02, the 3-month Treasury yield spiked to 1.52%, significantly outpacing the 30-year yield of 2.33% and the 10-year yield of 2.97% to create a steeper short-term curve than usual. This suggests a temporary market anomaly or data irregularity on that specific date, as the 3-month rate is typically lower than or equal to longer-term rates in a normal yield curve environment.",
+      "stop": "eos"
+    },
+    {
+      "id": "v810",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "The yield curve is upward sloping, as the 30-year yield consistently exceeds the 3-month yield across the observed period. For instance, on 2017-05-05, the long-term 30-year rate was 2.99%, while the short-term 3-month rate was only 0.9%.",
+      "stop": "eos"
+    },
+    {
+      "id": "v811",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "The yield curve is upward sloping, as the constant-maturity annualized yield increases consistently with longer maturities on any given day. For instance, on 2017-05-05, the 1-month yield was 0.9 percentage points while the 30-year yield was 2.99 percentage points.",
+      "stop": "eos"
+    },
+    {
+      "id": "v812",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "The US Treasury yield curve is positively sloped, as yields consistently increase with maturity on 2017-05-01, rising from 0.83% for the 3-month bill to 3.00% for the 30-year bond. This pattern indicates that investors demanded a higher return for locking up capital over longer periods during this week.",
+      "stop": "eos"
+    },
+    {
+      "id": "v813",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "The data reveals a consistent upward slope across all maturities from May 1st to May 5th, 2017, indicating a uniform rise in yields as the market adjusted. For instance, the 10-year yield increased steadily from 6.82% to 6.86%, mirroring similar percentage-point gains observed in shorter-term instruments like the 3-month and 30-year notes.",
+      "stop": "eos"
+    },
+    {
+      "id": "v814",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "On 2017-05-05, the 3-month Treasury yield surged to 2.7 percentage points, significantly outpacing the 10-year yield of 0.86 percentage points on the same day. This inversion, where short-term rates exceeded long-term rates, suggests a temporary market anomaly or expectation of future rate cuts rather than a standard upward-sloping yield curve.",
+      "stop": "eos"
+    },
+    {
+      "id": "v815",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "The yield curve is upward sloping, as the 30-year Treasury yield (ranging from 2.97% to 3.00%) is consistently higher than the 1-month yield (which is null or effectively zero). This positive slope indicates that investors demanded a higher return for locking up capital over longer maturities during this period.",
+      "stop": "eos"
+    },
+    {
+      "id": "v816",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "On 2017-05-05, the 3-month Treasury yield spiked to 2.7%, significantly outpacing the 10-year yield of 0.86% and reversing the typical yield curve inversion observed on 2017-05-03. This suggests a sharp, short-term market reaction on that specific date, as the 3-month rate rose from 0.82% to 2.7% while longer-term rates remained relatively subdued.",
+      "stop": "eos"
+    },
+    {
+      "id": "v817",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "The 3-month Treasury yield exhibits extreme volatility over the observed week, swinging from a low of 0.82 percentage points on 2017-05-03 to a high of 2.7 percentage points on 2017-05-05. In contrast, the 30-year yield remained relatively stable, fluctuating only between 1.0 and 1.81 percentage points during the same period.",
+      "stop": "eos"
+    },
+    {
+      "id": "v818",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "Between May 1 and May 5, 2017, the 3-month Treasury yield exhibited extreme volatility, swinging from a low of 0.82% to a high of 2.7%, while longer-term maturities like the 10-year showed a more moderate fluctuation between 0.83% and 2.97%. This suggests that short-term rates were particularly sensitive to market conditions during this specific week compared to the relatively stable trajectory of the 30-year yield, which ranged only from 1.0% to 2.33%.",
+      "stop": "eos"
+    },
+    {
+      "id": "v819",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "On 2017-05-05, the 3-month Treasury yield surged to +2.7 percentage points, significantly outpacing the +1.98 percentage points recorded for the 6-month maturity on the same day. This sharp increase in short-term rates relative to slightly longer tenors suggests a temporary steepening of the yield curve's lower end during that specific trading period.",
+      "stop": "eos"
+    },
+    {
+      "id": "v820",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "The yield curve is upward sloping, as the constant-maturity annualized yield increases with longer maturities on any given day, for example rising from 0.83% for the 3-month yield to 3.0% for the 30-year yield on 2017-05-01. Additionally, the spread between long-term and short-term rates widened over the five-day period, with the 30-year yield increasing by 0.02 percentage points while the 3-month yield rose by 0.08 percentage points.",
+      "stop": "eos"
+    },
+    {
+      "id": "v821",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "The data reveals a strong positive correlation between bond maturity and yield, where longer-term Treasury securities consistently command higher returns than shorter-term ones across all observed dates. For instance, on May 5, 2017, the 30-year yield was 2.99%, significantly exceeding the 1-month yield of 0.9%, which illustrates the standard upward-sloping yield curve typical of that period.",
+      "stop": "eos"
+    },
+    {
+      "id": "v822",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "On 2017-05-02, the 3-month Treasury yield spiked to 1.52 percent, significantly outpacing the 30-year yield of 2.33 percent and the 10-year yield of 2.97 percent, which suggests a temporary inversion or steepening anomaly in the yield curve for that specific day. Conversely, on 2017-05-05, the 30-year yield rose to 1.27 percent while the 3-month yield increased to 2.7 percent, indicating a persistent pattern where short-term rates remained higher than long-term rates during the observed period.",
+      "stop": "eos"
+    },
+    {
+      "id": "v823",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "Between May 1 and May 2, 2017, the 3-month Treasury yield experienced a sharp increase from 0.85% to 1.52%, while the 10-year yield simultaneously surged from 1.86% to 2.97%, indicating a broad-based rise in short-to-medium term interest rates during that period. This upward movement was not uniform across all maturities, as the 1-month yield remained missing and the 30-year yield actually decreased from 2.33% to 1.81% over the same interval.",
+      "stop": "eos"
+    },
+    {
+      "id": "v824",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "The data reveals a clear positive correlation between bond maturity and yield, where longer-term Treasury securities consistently command higher returns than shorter-term ones across the observed dates. For instance, on 2017-05-05, the 30-year yield was 2.99%, significantly exceeding the 1-month yield of 0.9%, which illustrates the standard upward-sloping yield curve typical of that period.",
+      "stop": "eos"
+    }
+  ]
+}

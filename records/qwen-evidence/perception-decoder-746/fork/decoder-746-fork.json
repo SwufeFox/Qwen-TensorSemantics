@@ -1,0 +1,72 @@
+[
+  {
+    "name": "decoder-746-fork-paired",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_brief_fit",
+      "--base9",
+      "base",
+      "--arm",
+      "place",
+      "--adapter",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--objects",
+      "records/qwen-evidence/perception-decoder-746/fit/pairs.jsonl",
+      "--captions",
+      "records/qwen-evidence/perception-decoder-746/scope/relation.jsonl",
+      "--alignment",
+      "matched",
+      "--language-layer",
+      "23",
+      "--epochs",
+      "2",
+      "--seed",
+      "746",
+      "--first-difference",
+      "--out",
+      "output/decoder-746/fork/paired"
+    ],
+    "requires": [
+      "output/decoder-746/fork/paired/config.json",
+      "output/decoder-746/fork/paired/summary.json",
+      "output/decoder-746/fork/paired/train.jsonl",
+      "output/decoder-746/fork/paired/language.pt"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-fork-rotated",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_brief_fit",
+      "--base9",
+      "base",
+      "--arm",
+      "place",
+      "--adapter",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--objects",
+      "records/qwen-evidence/perception-decoder-746/fit/pairs.jsonl",
+      "--captions",
+      "records/qwen-evidence/perception-decoder-746/scope/relation.jsonl",
+      "--alignment",
+      "decorrelated",
+      "--language-layer",
+      "23",
+      "--epochs",
+      "2",
+      "--seed",
+      "746",
+      "--first-difference",
+      "--out",
+      "output/decoder-746/fork/rotated"
+    ],
+    "requires": [
+      "output/decoder-746/fork/rotated/config.json",
+      "output/decoder-746/fork/rotated/summary.json",
+      "output/decoder-746/fork/rotated/train.jsonl",
+      "output/decoder-746/fork/rotated/language.pt"
+    ],
+    "telemetry": true
+  }
+]

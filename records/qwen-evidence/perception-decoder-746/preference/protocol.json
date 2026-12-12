@@ -1,0 +1,19 @@
+{
+  "registered_utc": "2026-12-12T05:54:09.555967+00:00",
+  "reason": "On the 44 training sources ordinary supervised fitting raised mean caption log-probability across both worlds by 0.473 nats/token, with a source preference change of only 0.00006. Early transfer was negative. Test whether explicitly targeting just the source effect prevents this deterioration.",
+  "inspiration": [
+    "https://arxiv.org/abs/2305.18290",
+    "https://arxiv.org/abs/2406.11839",
+    "https://arxiv.org/abs/2506.11712"
+  ],
+  "scope": "A tensor-specific test of reference-relative assignment gains, not an implementation of any of those paper objectives. For each example compute four per-token cross entropies incl EOS under the current decoder and the same frozen decoder with adapters disabled. Shift is current CE minus reference CE. Gain is the mean off-diagonal shift minus mean diagonal shift. Use tau=0.1, loss tau*softplus(-polarity*gain/tau) plus the mean squared across-view shift per caption divided by 2*tau. No positive caption imitation term, no reward model or task heads. Source-positive treatment against exactly one positive and one negative assignment per physical pair in the control. Keep the original decoder and numeric parent for reference scoring. Cache reference scalar costs only for identical pair and prompt.",
+  "design": "Same 44 verified pairs, two epochs, index 23, seed 746, learning rate and initial state of ordinary teaching. Both new arms pay four pairings per optimizer step and one separate reference evaluation per training source. No reselection of updates or examples. Compare relative probabilities on train captions and new held explanations. Report inference, wrong-answer types and completion.",
+  "enrollment": "Fresh 1998 and 2019 sources via the same physical rules as the 1997 and 2020 study, with digit-only exchanges, all four categories. No training overlap. Freeze enrollment before outputs. 1997 and 2020 remain previously audited diagnostics. Reuse prior expressions unchanged for direct evidence comparison. Do not let these probes or captions enter train inputs.",
+  "open": "Same automatic prompt and 160-token budget on fresh pairs, independent per object. Frozen exact text, original-unit learned digits, matched CE from the previous experiment, matched preference and balanced preference, and matched preference with masked digits. Grade all final replies in two independently blinded passes with the same strict source and qualitative criteria. For nominal industry windows additionally permute the rows together with labels, freeze both-source comparisons for the untreated and new matched model. No new source may be substituted based on accuracy.",
+  "parent": "39b412a5ff04700afc1a6c3ff7f6bd34b458f714bf65fe286a98df347bbdfbd1",
+  "training_data": {
+    "records/qwen-evidence/perception-decoder-746/fit/pairs.jsonl": "8053864b32cddceaabd950b612a43c1e6a322c9fb014c4029dfd7084b3c69595",
+    "records/qwen-evidence/perception-decoder-746/fit/targets.jsonl": "1a1b2faa9d1268d862449a294df7d130c64396e2a98d1ba2a55e7db1f16fb493"
+  },
+  "negative_result": "records/qwen-evidence/perception-decoder-746/transfer/outcomes.json"
+}

@@ -1,0 +1,339 @@
+{
+  "summary": {
+    "text": {
+      "answers": 16,
+      "accepted_by_seed": {
+        "text": 1
+      },
+      "accepted_distinct_inputs": 1,
+      "accepted_distinct_sources": 1,
+      "both_per_run": 0,
+      "mean_prompt_tokens": 1523.375,
+      "gpu_seconds": 86.24252906999754,
+      "errors_and_attribution": {
+        "relation_attributed": 14,
+        "clean_paired": 3,
+        "single_table": 1,
+        "accepted": 1,
+        "false_quote": 5,
+        "false_direction_or_scope": 13,
+        "unsupported_inference": 8,
+        "supported_relation": 15,
+        "single_clean_but_not_identified": 0,
+        "true_but_also_false_relation": 12
+      },
+      "if_quote_flags_ignored": 1,
+      "complete": 16,
+      "qualitative_or_scope_error": 14
+    },
+    "place": {
+      "answers": 16,
+      "accepted_by_seed": {
+        "place": 1
+      },
+      "accepted_distinct_inputs": 1,
+      "accepted_distinct_sources": 1,
+      "both_per_run": 0,
+      "mean_prompt_tokens": 1523.375,
+      "gpu_seconds": 85.83759955599817,
+      "errors_and_attribution": {
+        "relation_attributed": 15,
+        "clean_paired": 2,
+        "single_table": 1,
+        "accepted": 1,
+        "false_quote": 8,
+        "false_direction_or_scope": 13,
+        "unsupported_inference": 5,
+        "supported_relation": 16,
+        "single_clean_but_not_identified": 0,
+        "true_but_also_false_relation": 13
+      },
+      "if_quote_flags_ignored": 1,
+      "complete": 16,
+      "qualitative_or_scope_error": 14
+    },
+    "blank": {
+      "answers": 16,
+      "accepted_by_seed": {
+        "blank": 0
+      },
+      "accepted_distinct_inputs": 0,
+      "accepted_distinct_sources": 0,
+      "both_per_run": 0,
+      "mean_prompt_tokens": 1523.375,
+      "gpu_seconds": 96.53349613499813,
+      "errors_and_attribution": {
+        "relation_attributed": 2,
+        "clean_paired": 0,
+        "single_table": 0,
+        "accepted": 0,
+        "false_quote": 16,
+        "false_direction_or_scope": 16,
+        "unsupported_inference": 10,
+        "supported_relation": 14,
+        "single_clean_but_not_identified": 0,
+        "true_but_also_false_relation": 14
+      },
+      "if_quote_flags_ignored": 0,
+      "complete": 16,
+      "qualitative_or_scope_error": 16
+    },
+    "structured": {
+      "answers": 48,
+      "accepted_by_seed": {
+        "structured-746": 1,
+        "structured-747": 1,
+        "structured-748": 1
+      },
+      "accepted_distinct_inputs": 1,
+      "accepted_distinct_sources": 1,
+      "both_per_run": 0,
+      "mean_prompt_tokens": 1523.375,
+      "gpu_seconds": 307.04881624399786,
+      "errors_and_attribution": {
+        "relation_attributed": 28,
+        "clean_paired": 4,
+        "single_table": 5,
+        "accepted": 3,
+        "false_quote": 24,
+        "false_direction_or_scope": 37,
+        "unsupported_inference": 22,
+        "supported_relation": 36,
+        "single_clean_but_not_identified": 1,
+        "true_but_also_false_relation": 28
+      },
+      "if_quote_flags_ignored": 3,
+      "complete": 43,
+      "qualitative_or_scope_error": 40
+    },
+    "sentences": {
+      "answers": 48,
+      "accepted_by_seed": {
+        "sentences-746": 1,
+        "sentences-747": 1,
+        "sentences-748": 1
+      },
+      "accepted_distinct_inputs": 3,
+      "accepted_distinct_sources": 2,
+      "both_per_run": 0,
+      "mean_prompt_tokens": 1523.375,
+      "gpu_seconds": 319.72617321699727,
+      "errors_and_attribution": {
+        "relation_attributed": 30,
+        "clean_paired": 4,
+        "single_table": 5,
+        "accepted": 3,
+        "false_quote": 19,
+        "false_direction_or_scope": 38,
+        "unsupported_inference": 31,
+        "supported_relation": 42,
+        "single_clean_but_not_identified": 2,
+        "true_but_also_false_relation": 32
+      },
+      "if_quote_flags_ignored": 3,
+      "complete": 44,
+      "qualitative_or_scope_error": 41
+    },
+    "direct": {
+      "answers": 48,
+      "accepted_by_seed": {
+        "direct-746": 0,
+        "direct-747": 1,
+        "direct-748": 2
+      },
+      "accepted_distinct_inputs": 3,
+      "accepted_distinct_sources": 3,
+      "both_per_run": 0,
+      "mean_prompt_tokens": 1523.375,
+      "gpu_seconds": 292.9140537969979,
+      "errors_and_attribution": {
+        "relation_attributed": 27,
+        "clean_paired": 7,
+        "single_table": 4,
+        "accepted": 3,
+        "false_quote": 28,
+        "false_direction_or_scope": 36,
+        "unsupported_inference": 25,
+        "supported_relation": 40,
+        "single_clean_but_not_identified": 1,
+        "true_but_also_false_relation": 28
+      },
+      "if_quote_flags_ignored": 3,
+      "complete": 48,
+      "qualitative_or_scope_error": 40
+    }
+  },
+  "design": "e974d8889b6675163454078ba1f58913b93b60f07497511a730846d249d0da9d",
+  "physical_windows": 8,
+  "primary_report": "5dd5e8b7af23ea823f01ee9c2c9b68b91262136d0cb96780571037e29a29e7f9",
+  "training": {
+    "logic": {
+      "training_s": 371.4835022060288,
+      "tokens": [
+        6420,
+        6420,
+        6420
+      ],
+      "peaks": [
+        32343377408,
+        32331269632,
+        32367684096
+      ],
+      "updates": [
+        144,
+        144,
+        144
+      ]
+    },
+    "verbal": {
+      "training_s": 373.87066870102717,
+      "tokens": [
+        5276,
+        5276,
+        5276
+      ],
+      "peaks": [
+        32306991616,
+        32294797312,
+        32331269632
+      ],
+      "updates": [
+        144,
+        144,
+        144
+      ]
+    },
+    "structured": {
+      "training_s": 215.17050286901576,
+      "tokens": [
+        15238,
+        15238,
+        15238
+      ],
+      "peaks": [
+        32723134976,
+        32723134976,
+        32723134976
+      ],
+      "updates": [
+        88,
+        88,
+        88
+      ]
+    },
+    "sentences": {
+      "training_s": 214.85867438294372,
+      "tokens": [
+        15238,
+        15238,
+        15238
+      ],
+      "peaks": [
+        32723134976,
+        32723134976,
+        32723134976
+      ],
+      "updates": [
+        88,
+        88,
+        88
+      ]
+    },
+    "direct": {
+      "training_s": 214.99274363399672,
+      "tokens": [
+        15238,
+        15238,
+        15238
+      ],
+      "peaks": [
+        32723134976,
+        32723134976,
+        32723134976
+      ],
+      "updates": [
+        88,
+        88,
+        88
+      ]
+    }
+  },
+  "reused_checkpoint": "5167af75d622b5fd0aaedefdefe69a31604c3efe824ff293dc60333599609bb7",
+  "reused_training_seconds": 71.31965497699639,
+  "new_training_seconds": 1319.0564368160158,
+  "untrained_tasks": {
+    "structured-746": {
+      "positive_change": 11,
+      "matched_both": 2,
+      "correct_on_both": 1,
+      "expression_right": 35,
+      "expression_all_four": 0,
+      "same_choices_as_parent": 50
+    },
+    "sentences-746": {
+      "positive_change": 12,
+      "matched_both": 3,
+      "correct_on_both": 2,
+      "expression_right": 39,
+      "expression_all_four": 2,
+      "same_choices_as_parent": 62
+    },
+    "direct-746": {
+      "positive_change": 13,
+      "matched_both": 2,
+      "correct_on_both": 0,
+      "expression_right": 37,
+      "expression_all_four": 1,
+      "same_choices_as_parent": 64
+    },
+    "structured-747": {
+      "positive_change": 11,
+      "matched_both": 1,
+      "correct_on_both": 1,
+      "expression_right": 40,
+      "expression_all_four": 2,
+      "same_choices_as_parent": 59
+    },
+    "sentences-747": {
+      "positive_change": 12,
+      "matched_both": 2,
+      "correct_on_both": 1,
+      "expression_right": 39,
+      "expression_all_four": 2,
+      "same_choices_as_parent": 62
+    },
+    "direct-747": {
+      "positive_change": 12,
+      "matched_both": 1,
+      "correct_on_both": 1,
+      "expression_right": 37,
+      "expression_all_four": 1,
+      "same_choices_as_parent": 64
+    },
+    "structured-748": {
+      "positive_change": 11,
+      "matched_both": 2,
+      "correct_on_both": 1,
+      "expression_right": 37,
+      "expression_all_four": 2,
+      "same_choices_as_parent": 51
+    },
+    "sentences-748": {
+      "positive_change": 12,
+      "matched_both": 3,
+      "correct_on_both": 2,
+      "expression_right": 39,
+      "expression_all_four": 2,
+      "same_choices_as_parent": 60
+    },
+    "direct-748": {
+      "positive_change": 13,
+      "matched_both": 2,
+      "correct_on_both": 0,
+      "expression_right": 36,
+      "expression_all_four": 1,
+      "same_choices_as_parent": 63
+    }
+  },
+  "unit": "Three seeds share the same eight sources and two worlds. No pooling as independent experiments. Primary outcomes include the single-table check. The quote-only exclusion is exploratory."
+}

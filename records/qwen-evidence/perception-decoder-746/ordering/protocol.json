@@ -1,0 +1,22 @@
+{
+  "registered_utc": "2026-12-12T06:21:00.739399+00:00",
+  "purpose": "After 13 of 14 qualitative failures under matched CE were also flagged in the first sentence, test a change to the order of freely generated evidence and claims. Grounding and mere verbosity can both change. No suggested phenomenon, field, answer, tool or external selection. Compare requests with the same content in opposite orders, not response fragments or post-filtered samples.",
+  "design": "Use the full earlier 1997 and 2020 series cohort (diagnostic, already seen). Eight pairs, both requests, text and unmodified learned place-value inputs and a masked control. All objects keep axes, units, definitions and missing information. The original open request remains a separate descriptive baseline. Greedy independent generation maximum 160 new tokens for all. The masking check must give identical IDs within each pair per prompt. Control shows presence of values but does not alone show order effects. Equal instructions do not ensure compliance: report the realized ordering separately.",
+  "grading": "Two blind passes on all replies using the preexisting relationship, qualitative and quantity errors, denominators and natural stop rules. Jointly shuffle treatment and control. Primary contrast is number of strict both-world windows and completed, distinctively grounded qualitatively correct replies by arm. Count numerical contradictions and number-correct subset, types of relation, order compliance and scope errors separately. Keep noncompliers. Preserve raw prompts and token IDs. Inspect repeat-model changes under ordinary open prompts on a separate cohort if training proceeds; no selection of a winning checkpoint on the test set.",
+  "parent_sha256": "39b412a5ff04700afc1a6c3ff7f6bd34b458f714bf65fe286a98df347bbdfbd1",
+  "source": "597063b523e8d3dae5ffb098c2d93616838b007fb3f19739e39998256eda7781",
+  "question": {
+    "observations": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first report the observations you chose with their labels and values, then state the relationship they support.",
+    "claim": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first state the relationship, then report the observations you chose with their labels and values to support it."
+  },
+  "groups": [
+    "place",
+    "text",
+    "place_blank"
+  ],
+  "request_tokens": {
+    "observations": 38,
+    "claim": 39
+  },
+  "prior": "1ad5eb4f37aca42971535cad3d70599290a28a1225468d221647c8af52a406f0"
+}

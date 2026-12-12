@@ -1,0 +1,42 @@
+{
+  "utc": "2026-12-12T08:04:33.886583+00:00",
+  "rationale": "Pilot testing of a published table-to-logic intermediate pretraining principle on complete tensor inputs. Prior work and open claims suggested pervasive spurious extrapolation and entity prior shifts. Evaluate whether verified structured training targets improve data-dependent content planning compared with equally truthful prose before identical natural-language fine-tuning.",
+  "primary_paper": {
+    "source": "https://aclanthology.org/2022.emnlp-main.373.pdf",
+    "implementation": "https://github.com/microsoft/PLOG",
+    "links": [
+      "https://github.com/microsoft/PLOG/blob/main/train_logicnlg.py",
+      "https://github.com/microsoft/PLOG/blob/main/Datasets.py"
+    ],
+    "adopt": "Section 4, 5 and 6. Generate logical forms bottom-up, verify them by execution, predict the form on the same full input as subsequent generation, then initialize natural-language generation training from this checkpoint with a fresh optimizer. Frozen input embeddings. Test statements chosen by the generator. Compare logical fidelity and partial errors independently of stylistic reference overlap.",
+    "differences": "Use Qwen3.5-9B with its trained digit modality, only the existing rank-16 language adapter in full-attention block index 23. Full raw tensors instead of selected columns or highlights. No rank, sum, mean, caption, evidence or query-related metadata supplied as input. No beam search, new vocabulary or pre-computed features. Smaller custom grammar and paired statements grounded in real financial data, not a reproduction of paper scores. The pretraining examples here are sparse and there is no assumption results scale to large corpora."
+  },
+  "related": [
+    {
+      "url": "https://aclanthology.org/2020.findings-emnlp.27.pdf",
+      "use": "Counterfactual statements of comparable scope, table-dependent execution truth and repeated seeds. Do not use column pruning or a classifier."
+    },
+    {
+      "url": "https://aclanthology.org/2022.emnlp-main.615.pdf",
+      "use": "Typed template sampling and balancing skill families; retain a different application and source family outside all intermediate tasks."
+    },
+    {
+      "url": "https://arxiv.org/abs/2411.02059",
+      "use": "Context for Qwen-based table representation, architecture not reproduced. Apply label-preserving permutations only to nominal axes."
+    }
+  ],
+  "hypothesis": "Learning to produce executable true relations as an intermediate language target improves the accuracy of autonomous claims on new panels, beyond training first on the same propositions in words. The active contrast is logic minus aligned verbal pretraining. Also compare directly fine-tuning and the unchanged numeric model; gains vs an inferior format alone do not demonstrate an improvement over the parent.",
+  "data": "Only the 36 financial pairs in 2002–2013 from fit/pairs. Use four families per pair and two worlds per family. Matched content: same operation, operand order, row label, dates, units, semantic field and truth in both target forms. Train the existing full objects under generic prompts. Require opposite truth for each partner input; no retrieval, data masking, claim choices or procedure at inference. Generate and verify with two independent implementations. Do not resample based on model scores. Source 36 remains the unit, not 288 iid examples.",
+  "training": "For each of three seeds, 144 intermediate updates per branch followed by independent AdamW initialization and 88 ordinary CE steps on identical scope/evidence supervision over 44 pairs. The two intermediate groups share sampled examples, initial matrices, prompt schedule, tensor positions, optimizer schedule, and update count. Target token counts may differ by serialization; report them. Direct controls perform the same 88 steps without intermediate pretraining, reusing the exact matching seed-746 scope checkpoint. No early stopping or selection by score. Freeze all numerical parameters and Qwen except the 1277952 LoRA parameters. Do not use the highest-performing seed as the reported model.",
+  "seeds": [
+    746,
+    747,
+    748
+  ],
+  "weights": "39b412a5ff04700afc1a6c3ff7f6bd34b458f714bf65fe286a98df347bbdfbd1",
+  "objects": "8053864b32cddceaabd950b612a43c1e6a322c9fb014c4029dfd7084b3c69595",
+  "captions": "3d0b90b5bd91ea8191c1a6d55aad5e78cf25304c632f653dd0a3edbd1b973c2a",
+  "evaluation": "New physical windows for 1996 and 2017 by the same full-week hash rule, one per family per year. Never train on Treasury. Retain masked and exact parent controls. An unchanged request about one freely chosen relationship, no highlighted cell, no volunteered plan given to the model. Independent generation on both digit-only worlds, EOS and 160-token budget. Score with two anonymous complete-panel reviewers. Primary criterion per response requires natural end, correct source by a relationship, no qualitative error, no material numeric error and no ungrounded inference; also report semantic attribution alone, partial errors and strict both-world successes. Independently check source-specific statements. Three seed-specific counts and sign of paired physical-window differences averaged over seeds. Enumerate all window sign flips and report an uncertainty interval for the observed difference, no treating multiple seeds, regenerated responses or statements as new windows. Additional transfer test uses previously unsupervised expression comparisons and previous number-free relation preferences; diagnostic only. Check intermediate execution on held sources before interpreting failures as failure of transfer. Disclose deviations, keep truncated or malformed outputs in denominators.",
+  "interpretation": "Same-fact verbal training isolates linguistic form from extra data. A stable positive difference in both single-table fidelity and paired sensitivity over controls would warrant independent confirmation. A sign reversal between seeds, dependence on citations or errors increasing at comparable coverage weakens this hypothesis. Uncertainty spanning zero is inconclusive. A failed intermediate task can explain a failed transfer and cannot refute the method in general. Do not alter the primary comparator post hoc.",
+  "uses": "Qwen is the only inference model; execution and derived annotations are used offline for data and verification. This adaptation intentionally leaves the task free of highlighted inputs and manually precomputed numeric features."
+}

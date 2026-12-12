@@ -1,0 +1,422 @@
+{
+  "base": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "device": "NVIDIA A100-SXM4-80GB, 81920 MiB, 81153 MiB, 0 %",
+  "original_allocation": {
+    "observed_utc": "2026-12-12T04:51:30.294236+00:00",
+    "usage": [
+      "Current balance: 899.15 compute units",
+      "Usage rate: 13.10/hr",
+      "Active assignments: 1"
+    ],
+    "balance_cu": 899.15,
+    "none_active": false,
+    "named_session": "tensor-confirm-745b",
+    "listed_hardware": "A100"
+  },
+  "latest": {
+    "observed_utc": "2026-12-12T08:20:01.966864+00:00",
+    "usage": [
+      "Current balance: 854.39 compute units",
+      "Usage rate: 13.10/hr",
+      "Active assignments: 1"
+    ],
+    "balance_cu": 854.39,
+    "none_active": false,
+    "named_session": "tensor-confirm-745b",
+    "listed_hardware": "A100"
+  },
+  "execution_seconds": 8422.227068185806,
+  "compute_unit_change": 44.76,
+  "files": 216,
+  "stages": [
+    {
+      "stage": "context",
+      "protocol": "b2c03177a1d73f0f1e64a886c0841add056365b70fdddce0737757524bdae177",
+      "outputs": 8,
+      "receipt_sha256": "0a7ae6cf2457a3b74189d8b742e4b8345861b6f071f2f9a594f3238c17f7bcf0",
+      "phases": 1,
+      "seconds": 66.16215348243713,
+      "after": {
+        "observed_utc": "2026-12-12T04:57:40.747352+00:00",
+        "usage": [
+          "Current balance: 898.06 compute units",
+          "Usage rate: 13.10/hr",
+          "Active assignments: 1"
+        ],
+        "balance_cu": 898.06,
+        "none_active": false,
+        "named_session": "tensor-confirm-745b",
+        "listed_hardware": "A100"
+      },
+      "from_epoch": 1797051368.0789623
+    },
+    {
+      "stage": "orientation",
+      "protocol": "229b44beca3c57cb7b843f9998267be3f04f4c4a632831243c5865417eb902b4",
+      "outputs": 16,
+      "receipt_sha256": "7a3fc1f34afdb2d5390c4fd40122854dee9e7603af27d6b593bb97a871e52e3f",
+      "phases": 2,
+      "seconds": 133.22637343406677,
+      "after": {
+        "observed_utc": "2026-12-12T05:07:30.994551+00:00",
+        "usage": [
+          "Current balance: 895.89 compute units",
+          "Usage rate: 13.10/hr",
+          "Active assignments: 1"
+        ],
+        "balance_cu": 895.89,
+        "none_active": false,
+        "named_session": "tensor-confirm-745b",
+        "listed_hardware": "A100"
+      },
+      "from_epoch": 1797051890.4320445
+    },
+    {
+      "stage": "reference",
+      "protocol": "51018bf684023d34740cfbe81cf0aa2df92a6e89b723e69d004f053cc4a9e485",
+      "outputs": 12,
+      "receipt_sha256": "89444ae07098a382edc03fc20597bd87cb023fbde092c6778e1ba845ba99e9f9",
+      "phases": 2,
+      "seconds": 358.3254177570343,
+      "after": {
+        "observed_utc": "2026-12-12T05:16:54.787241+00:00",
+        "usage": [
+          "Current balance: 893.68 compute units",
+          "Usage rate: 13.10/hr",
+          "Active assignments: 1"
+        ],
+        "balance_cu": 893.68,
+        "none_active": false,
+        "named_session": "tensor-confirm-745b",
+        "listed_hardware": "A100"
+      },
+      "from_epoch": 1797052214.126272
+    },
+    {
+      "stage": "fit",
+      "protocol": "edcf691b8aee298b480208ef12824425a8dd8c1a5f0cb4d4f7b67245c549aeb1",
+      "outputs": 8,
+      "receipt_sha256": "bf5dc062b5b87f08cee44ae352c90024b49001dac19133be1d8df09cb50bcea1",
+      "phases": 2,
+      "seconds": 186.22762322425842,
+      "after": {
+        "observed_utc": "2026-12-12T05:22:39.234863+00:00",
+        "usage": [
+          "Current balance: 892.59 compute units",
+          "Usage rate: 13.10/hr",
+          "Active assignments: 1"
+        ],
+        "balance_cu": 892.59,
+        "none_active": false,
+        "named_session": "tensor-confirm-745b",
+        "listed_hardware": "A100"
+      },
+      "from_epoch": 1797052699.7503572
+    },
+    {
+      "stage": "transfer",
+      "protocol": "8389a008ab98975ab3b207509360e9ec7746a3479ea8a7c37ad6164084ea03e4",
+      "outputs": 18,
+      "receipt_sha256": "fd4eae72698d62da814b565e07212c17ce09004725595dae24ee45c6e341bb1b",
+      "phases": 9,
+      "seconds": 658.7143321037292,
+      "after": {
+        "observed_utc": "2026-12-12T05:37:25.475990+00:00",
+        "usage": [
+          "Current balance: 889.33 compute units",
+          "Usage rate: 13.10/hr",
+          "Active assignments: 1"
+        ],
+        "balance_cu": 889.33,
+        "none_active": false,
+        "named_session": "tensor-confirm-745b",
+        "listed_hardware": "A100"
+      },
+      "from_epoch": 1797053157.6461246
+    },
+    {
+      "stage": "chat",
+      "protocol": "6eb6c51a4709f8fb12ccbb01a28501caf3c37c53cf6b7863df6e2f13c724f813",
+      "outputs": 4,
+      "receipt_sha256": "0425b724003dd4dae33cbd00bf11d5ab2c3b47222f1cca22e7df67725a8f8891",
+      "phases": 4,
+      "seconds": 171.40747499465942,
+      "after": {
+        "observed_utc": "2026-12-12T05:41:04.802433+00:00",
+        "usage": [
+          "Current balance: 888.24 compute units",
+          "Usage rate: 13.10/hr",
+          "Active assignments: 1"
+        ],
+        "balance_cu": 888.24,
+        "none_active": false,
+        "named_session": "tensor-confirm-745b",
+        "listed_hardware": "A100"
+      },
+      "from_epoch": 1797053863.4482322
+    },
+    {
+      "stage": "lexical",
+      "protocol": "2258ed2cc39a75189b13265e30f1f8324ab38d02459d8af1c22e410fedcb8826",
+      "outputs": 4,
+      "receipt_sha256": "988270da07cba2736cc7bdeb206b07ad2a89128f3296db413827da580aa35238",
+      "phases": 2,
+      "seconds": 167.2765817642212,
+      "after": {
+        "observed_utc": "2026-12-12T05:50:46.894193+00:00",
+        "usage": [
+          "Current balance: 886.06 compute units",
+          "Usage rate: 13.10/hr",
+          "Active assignments: 1"
+        ],
+        "balance_cu": 886.06,
+        "none_active": false,
+        "named_session": "tensor-confirm-745b",
+        "listed_hardware": "A100"
+      },
+      "from_epoch": 1797054305.3062327
+    },
+    {
+      "stage": "evidence",
+      "protocol": "5274bf1b2a8eaa7da0836a58bfd1467460ebf33d9167e4cd1c1882321e559791",
+      "outputs": 20,
+      "receipt_sha256": "5bd433a2b456ddc561f4602d1ee34a0dcffae7cb4399e727010ee69320c07029",
+      "phases": 6,
+      "seconds": 918.6810929775238,
+      "after": {
+        "observed_utc": "2026-12-12T06:07:00.058680+00:00",
+        "usage": [
+          "Current balance: 882.78 compute units",
+          "Usage rate: 13.10/hr",
+          "Active assignments: 1"
+        ],
+        "balance_cu": 882.78,
+        "none_active": false,
+        "named_session": "tensor-confirm-745b",
+        "listed_hardware": "A100"
+      },
+      "from_epoch": 1797054671.2353065
+    },
+    {
+      "stage": "preference",
+      "protocol": "f250c700063118f82fec1154d13645b381b8b5368cd33c403748a9ba854cbc54",
+      "outputs": 8,
+      "receipt_sha256": "e615acbc0f9b9f366fa56bd99802f0fd811a556e73ca565001c1ae087e333632",
+      "phases": 2,
+      "seconds": 380.2994303703308,
+      "after": {
+        "observed_utc": "2026-12-12T06:14:02.249991+00:00",
+        "usage": [
+          "Current balance: 881.66 compute units",
+          "Usage rate: 13.10/hr",
+          "Active assignments: 1"
+        ],
+        "balance_cu": 881.66,
+        "none_active": false,
+        "named_session": "tensor-confirm-745b",
+        "listed_hardware": "A100"
+      },
+      "from_epoch": 1797055633.409642
+    },
+    {
+      "stage": "fresh",
+      "protocol": "1f3b7e62ce353f144a9db81ea4c6231d04f217b3f632ff77cc52cb8405b7fcc4",
+      "outputs": 24,
+      "receipt_sha256": "ee876ea9891c7dfddb1068b9b7d5e9bb76516903a46a770b9f0e3f9021366a3d",
+      "phases": 11,
+      "seconds": 1029.9196436405182,
+      "after": {
+        "observed_utc": "2026-12-12T06:33:59.949339+00:00",
+        "usage": [
+          "Current balance: 877.30 compute units",
+          "Usage rate: 13.10/hr",
+          "Active assignments: 1"
+        ],
+        "balance_cu": 877.3,
+        "none_active": false,
+        "named_session": "tensor-confirm-745b",
+        "listed_hardware": "A100"
+      },
+      "from_epoch": 1797056138.3565893
+    },
+    {
+      "stage": "ordering",
+      "protocol": "9f001a79371b1d62d190ef65e2944b9f67ba75239fe358e65c47a0c7b51c8ae5",
+      "outputs": 12,
+      "receipt_sha256": "169dced1172979652b437dcb92f97292a81a300007cbc1b5f19dd82a5740cc77",
+      "phases": 2,
+      "seconds": 649.3290972709656,
+      "after": {
+        "observed_utc": "2026-12-12T06:46:03.246518+00:00",
+        "usage": [
+          "Current balance: 874.02 compute units",
+          "Usage rate: 13.10/hr",
+          "Active assignments: 1"
+        ],
+        "balance_cu": 874.02,
+        "none_active": false,
+        "named_session": "tensor-confirm-745b",
+        "listed_hardware": "A100"
+      },
+      "from_epoch": 1797057274.4719398
+    },
+    {
+      "stage": "scope",
+      "protocol": "ac95e70f754c8d6524635fa2b0e6026038e824fa7ab35b0d4fddefe0f805ecea",
+      "outputs": 12,
+      "receipt_sha256": "90fc35c008e10a2ae5393e3a9da0bddfe24272f4574ef4260be2d57d3c61bbc3",
+      "phases": 3,
+      "seconds": 278.32076811790466,
+      "after": {
+        "observed_utc": "2026-12-12T06:52:12.232074+00:00",
+        "usage": [
+          "Current balance: 872.93 compute units",
+          "Usage rate: 13.10/hr",
+          "Active assignments: 1"
+        ],
+        "balance_cu": 872.93,
+        "none_active": false,
+        "named_session": "tensor-confirm-745b",
+        "listed_hardware": "A100"
+      },
+      "from_epoch": 1797058011.478374
+    },
+    {
+      "stage": "nocitations",
+      "protocol": "5176a0a50778cf8d3ce03c8e7f30f01458a1bb3f10ea6ad619d01736bfb11d09",
+      "outputs": 2,
+      "receipt_sha256": "f313aea485b0769d786d058c9556624a0726265f0678f3933dad375eae3a37d5",
+      "phases": 1,
+      "seconds": 82.25348496437073,
+      "after": {
+        "observed_utc": "2026-12-12T06:59:22.551937+00:00",
+        "usage": [
+          "Current balance: 871.85 compute units",
+          "Usage rate: 13.10/hr",
+          "Active assignments: 1"
+        ],
+        "balance_cu": 871.85,
+        "none_active": false,
+        "named_session": "tensor-confirm-745b",
+        "listed_hardware": "A100"
+      },
+      "from_epoch": 1797058445.0780642
+    },
+    {
+      "stage": "scopehold",
+      "protocol": "23a259aa0a4c4e71ecd7a12645b353948c5e130f44d54b076341efc42cd3bf4f",
+      "outputs": 34,
+      "receipt_sha256": "7b691d36e0445c322c1faf36dc06df4548ec7b89bbcd368e51c56d493818fd3d",
+      "phases": 17,
+      "seconds": 1796.5474183559418,
+      "after": {
+        "observed_utc": "2026-12-12T07:39:10.639690+00:00",
+        "usage": [
+          "Current balance: 863.12 compute units",
+          "Usage rate: 13.10/hr",
+          "Active assignments: 1"
+        ],
+        "balance_cu": 863.12,
+        "none_active": false,
+        "named_session": "tensor-confirm-745b",
+        "listed_hardware": "A100"
+      },
+      "from_epoch": 1797059323.5047252
+    },
+    {
+      "stage": "fieldmeaning",
+      "protocol": "f11424d1f4e2c34649994a4a0dc8ad97cf8181144287c9a9d55e37df96a987f7",
+      "outputs": 12,
+      "receipt_sha256": "cb22afebc40ec0043a62ce61842ee742015434c7362192137976184beb6153a6",
+      "phases": 6,
+      "seconds": 684.5972361564636,
+      "after": {
+        "observed_utc": "2026-12-12T07:52:15.106651+00:00",
+        "usage": [
+          "Current balance: 859.84 compute units",
+          "Usage rate: 13.10/hr",
+          "Active assignments: 1"
+        ],
+        "balance_cu": 859.84,
+        "none_active": false,
+        "named_session": "tensor-confirm-745b",
+        "listed_hardware": "A100"
+      },
+      "from_epoch": 1797061197.9581747
+    },
+    {
+      "stage": "contrast",
+      "protocol": "c24bb82df2295494aba315f4dd7955b4d84f9b94052508b01e8013c267eb0de3",
+      "outputs": 6,
+      "receipt_sha256": "0aff2b7e1024b9286b8346833a52f29477d9c3da4880c036b555ac1cddd71da3",
+      "phases": 1,
+      "seconds": 273.2123622894287,
+      "after": {
+        "observed_utc": "2026-12-12T07:59:37.521870+00:00",
+        "usage": [
+          "Current balance: 858.76 compute units",
+          "Usage rate: 13.10/hr",
+          "Active assignments: 1"
+        ],
+        "balance_cu": 858.76,
+        "none_active": false,
+        "named_session": "tensor-confirm-745b",
+        "listed_hardware": "A100"
+      },
+      "from_epoch": 1797062056.9723563
+    },
+    {
+      "stage": "fork",
+      "protocol": "61819ba39e48ed145372446499e27f1acf21769edaae37d7c5cd1ce2dcc51ffd",
+      "outputs": 8,
+      "receipt_sha256": "8ad970db22de608bfa616e6e0d51b5e473d2f78a234171ae386a65bd42d3fb20",
+      "phases": 2,
+      "seconds": 182.27504181861877,
+      "after": {
+        "observed_utc": "2026-12-12T08:10:02.747261+00:00",
+        "usage": [
+          "Current balance: 856.57 compute units",
+          "Usage rate: 13.10/hr",
+          "Active assignments: 1"
+        ],
+        "balance_cu": 856.57,
+        "none_active": false,
+        "named_session": "tensor-confirm-745b",
+        "listed_hardware": "A100"
+      },
+      "from_epoch": 1797062407.2292843
+    },
+    {
+      "stage": "forkhold",
+      "protocol": "63dd962f396e8039bd02bf662f613752caa00ac47f7751301f55cff21c409a75",
+      "outputs": 8,
+      "receipt_sha256": "651a6ebfaeb49b548f1ed47b9abd1df491556e266621d77ca0bd8382e0eeeee6",
+      "phases": 4,
+      "seconds": 405.45153546333313,
+      "after": {
+        "observed_utc": "2026-12-12T08:20:01.966864+00:00",
+        "usage": [
+          "Current balance: 854.39 compute units",
+          "Usage rate: 13.10/hr",
+          "Active assignments: 1"
+        ],
+        "balance_cu": 854.39,
+        "none_active": false,
+        "named_session": "tensor-confirm-745b",
+        "listed_hardware": "A100"
+      },
+      "from_epoch": 1797063132.5702865
+    }
+  ],
+  "differing_source_revisions": {
+    "scripts/qwen_perception_brief_fit.py": {
+      "executed": [
+        "39083eb7e5b8fd9e4cdcb6bfcf1aa87f82d1693a52ce86ab41ae2f73bbe576b0",
+        "6194b29e08ec6d9b5bf0d18a54469d9111aa3968fbe41d4c3e2ebbbc8f0104ce",
+        "a5b23304ac198ff90b6e1ef8f8ea114b3cfae54f8b2e0cef62205faff359ef87"
+      ],
+      "local": "ecbf26bafbedac0ed3a0d44931c36f53b817722b42f67d60e00514a3bcb70732"
+    }
+  },
+  "description": "Time sums the observed remote execution duration for complete stages including model load and scoring. Account balance change includes time holding this already allocated A100 between stages. It is not the cost of the optimizer steps alone. Data and checkpoint digests and remote command selection are independently checked. Older source hashes record versions executed before in-place changes, not a claim all phases used identical code. The GPU remains under manual release."
+}

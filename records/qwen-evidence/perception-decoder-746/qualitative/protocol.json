@@ -1,0 +1,56 @@
+{
+  "utc": "2026-12-12T10:27:55.344156+00:00",
+  "reason": "Newly authored qualitative contrasts for checking the generality of a 14/14 direction but 0/14 selection result and exploratory masking score. The previously used eight sources and the eight used for formal comparisons are excluded here. No changes to language or numerical parameters. These 24 input pairs were used for other inference, including earlier free description; this is a new task on reused arrays, not an unseen benchmark.",
+  "links": [
+    "records/qwen-evidence/perception-decoder-746/symmetry/calibration/protocol.json",
+    "records/qwen-evidence/perception-decoder-746/symmetry/protocol.json"
+  ],
+  "by_file": {
+    "records/qwen-evidence/perception-decoder-746/transfer/open/test.objects.jsonl": "597063b523e8d3dae5ffb098c2d93616838b007fb3f19739e39998256eda7781",
+    "records/qwen-evidence/perception-decoder-746/fresh/open/test.objects.jsonl": "131f14d58471adbf66eb9fd5ee0f758c1c74cf0c0f9383abb973bd8bee1a0f32",
+    "records/qwen-evidence/perception-decoder-746/scopehold/open/test.objects.jsonl": "652134848ddb049c495844f8be75d83a26d2ad1aacaa94111560168d18d410fa"
+  },
+  "cohorts": {
+    "transfer": [
+      "unordered-1997-03-10",
+      "daily-1997-03-31",
+      "two-fields-1997-08-11",
+      "treasury-1997-05-12",
+      "unordered-2020-11-09",
+      "daily-2020-12-14",
+      "two-fields-2020-08-31",
+      "treasury-2020-05-04"
+    ],
+    "fresh": [
+      "unordered-1998-12-07",
+      "daily-1998-03-23",
+      "two-fields-1998-03-16",
+      "treasury-1998-04-27",
+      "unordered-2019-05-13",
+      "daily-2019-10-21",
+      "two-fields-2019-09-16",
+      "treasury-2019-06-17"
+    ],
+    "scopehold": [
+      "unordered-1999-10-18",
+      "daily-1999-11-15",
+      "two-fields-1999-05-24",
+      "treasury-1999-11-15",
+      "unordered-2018-04-23",
+      "daily-2018-12-17",
+      "two-fields-2018-09-17",
+      "treasury-2018-04-23"
+    ]
+  },
+  "objects_sha256": "dfbc7a316ba32b75d064b4cf476ba18072df35051aa7989fbf2d8bbce720266b",
+  "weight_sha256": [
+    "39b412a5ff04700afc1a6c3ff7f6bd34b458f714bf65fe286a98df347bbdfbd1",
+    "efea32248bbe1077fa71377874722e74253839a184bd0e298850a308aa71b12d"
+  ],
+  "configs": "e577988b7cf27cc18f626108922620520a7afbf4c82569ff426d19f47158fc64",
+  "author": "Write two DIFFERENT contrasting pairs of natural, high-level English relationship descriptions. Each pair has one sentence true only of A and one true only of B, short, matched for wording, comparable scope and length. The two FULL tables represent distinct inputs, with all units and row/column order given. No digit, number word, dates, quoted values or arithmetic in either sentence. Use exact row/industry labels as written if needed, refer to dates by relative position. For Treasury use verbal maturity groups without digits. No mention of A/B, modification, data generation, sorting, or the existence of alternatives. Ground a nontrivial qualitative relationship (co-movement, concentrations, opposing profiles, exception to a broader pattern, different regions of the curve etc.) in MULTIPLE observations and locations. Avoid a single-cell comparison or just naming an extreme. Both worlds have exactly matched sign and digit shapes at every coordinate. A bag in a set is UNORDERED, no temporal order inside it. In multifield inputs consider how the fields relate to one another. An analyst with only one table should be able to tell that its own caption is definitely true and the opposite one definitely false. Use two genuinely distinct relationships for the two pairs. In proof_A, proof_B (separate from sentences) show actual values and coordinates supporting each and demonstrate exclusivity. No extra commentary. Rows are industries or maturities. Columns are dates in order or explicitly labeled (date, field) pairs. Preserve field meaning and missingness. Do not report exact counts or use number words. The labels first and last refer to relative times.",
+  "verifier": "Independently fact-check each statement against BOTH complete financial tables A and B. Their order is random. The statements are in random order and may all be false. Do not assume balance or infer an answer from other statements. Read each row by its exact industry or maturity label. Dates increase across columns. A date with two fields appears twice, with one column per field. Honor field definitions. Missing entries convey no measured value. Each cell of kind set is an unordered bag; the entries have no aligned dates within a bag. Verify every part including exceptions or a claimed scope. Report A or B only if the entire relationship is unambiguously supported in that table and materially contradicted in the other, otherwise both, neither, or unclear. Set relational true for a genuine comparison or pattern across observations, not a quoted point. Cite the concrete coordinates and values for both tables that decide each judgment. Require an interpretable pattern or a relation involving several observations, not merely identifying an extreme or comparing individual cells. A wrong label or unsupported temporal inference is a material error.",
+  "eligibility": "Two different candidate pairs on every source. Model-assisted authorship. No Qwen responses, source key, target metadata or earlier outputs to authors. Two additional independent blinded model calls randomize table and claim order separately and never see authorship proofs. All four side judgments per pair must identify the exact source and mark each sentence relational; reject digits, explicit cardinal counts, duplicate strings and ambiguous or non-exclusive readings. No new claim, rewording or imputation in place of a rejected pair. Archive all 48 enrolled pairs and report verification coverage. If both fail a window has no qualified contrasts and stays in enrollment reporting. Natural relative positions like first and last are permitted.",
+  "metrics": "Primary test is the symmetric native-digit model choosing its own claim on both inputs. Main contrast subtracts per-token masked log probability at coefficient one versus unadjusted mean token probability for each of two candidates per tensor. Also report positive, zero and negative movement without requiring a switch. Include exact text, earlier decimal codec and masking blind control. Raw sums sensitivity. Every accepted pair receives equal descriptive weight, paired effects average within physical source, then across represented sources. Also group by calendar year for sign-flip sensitivity with overlapping dates. Retain every failure, no label-aware tuning, no question claims or formulas supplied as inputs, no free generation claim. Report exclusions separately.",
+  "normalization": "The neutral request matches the previous 14-pair test. Single-sequence scoring, no EOS in teacher forcing. Only the complete original tensor and its own masked presentation may be used to compute a score. Neither partner array nor key is used for normalization. New panel is transposed relative to the earlier 14-pair series and includes a second independent verification pass."
+}

@@ -111,3 +111,26 @@ def test_switching_language_depth_replaces_the_entire_previous_update(tmp_path):
     with pytest.raises(ValueError, match='weights'):
         load_language(lm, path)
     assert all(torch.equal(p, saved[last]['language'][name]) for name, p in language_parameters(lm).items())
+
+
+def test_transfer_preserves_the_intermediate_block_instead_of_overwriting_it(tmp_path):
+    from scripts.qwen_perception_brief_fit import _start_language
+
+    lm = backbone()
+    layer = MARKET_LAYERS[-2]
+    params = _start_language(lm, layer, 'a'*64, None)
+    for name, tensor in params.items():
+        last = name.replace(f'layers.{layer}.', f'layers.{MARKET_LAYERS[-1]}.')
+        torch.testing.assert_close(tensor, lm.get_parameter(last))
+    weights = {name: torch.full_like(p, 0.125) for name, p in params.items()}
+    checkpoint = tmp_path / 'language.pt'
+    torch.save(dict(base=MODEL_9B, revision=REVISION, steps=5, language_layer=layer,
+                    numeric_adapter_sha256='a'*64, language=weights), checkpoint)
+    transferred = _start_language(lm, layer, 'a'*64, checkpoint)
+    assert transferred.keys() == weights.keys()
+    for name, param in transferred.items():
+        torch.testing.assert_close(param, weights[name])
+    with pytest.raises(ValueError, match='unselected'):
+        _start_language(lm, MARKET_LAYERS[-1], 'a'*64, checkpoint)
+    with pytest.raises(ValueError, match='hash'):
+        _start_language(lm, layer, 'b'*64, checkpoint)

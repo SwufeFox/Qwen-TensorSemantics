@@ -1,0 +1,18 @@
+{
+  "utc": "2026-12-12T07:20:02.602149+00:00",
+  "purpose": "Contrast prompted and autonomous use of numerical evidence. Full caption identity is highly sensitive to digits, yet the original Qwen rarely changes the preferred first differing token. Move all token CE to the one point where paired verified statements first diverge, holding linguistic history constant across views. Direct diagnostic of sparse supervision, not a generic success criterion.",
+  "reuse": {
+    "records/qwen-evidence/perception-decoder-746/fit/pairs.jsonl": "8053864b32cddceaabd950b612a43c1e6a322c9fb014c4029dfd7084b3c69595",
+    "records/qwen-evidence/perception-decoder-746/scope/relation.jsonl": "c72c52284a88f67e91012079976490ae67d03faa1d4f6d66da03a752d37659e7",
+    "records/qwen-evidence/perception-decoder-746/scope/independent-verdicts.json": "bd3707d0874ab1ffb40d7ad6e133954a06d571b0dfbcc3f098ecc5e193c152a2",
+    "records/qwen-evidence/perception-decoder-746/fork/training-positions.jsonl": "3a40b5956d7d9a757b1c6961205ae72ed22cec679c66bbd9cfbc2918d814bc20",
+    "records/qwen-evidence/perception-decoder-746/nocitations/first-divergence/summary.json": "2e2c9c24f71f76397c983293928474b945463b722eb4bd485732abcd536c5060"
+  },
+  "eligibility": "All 44 source pairs, including an empty shared phrase, subwords and syntactic changes. No filtering or recoding. Both matched and rotated supervision receive the complete arrays, same prompt and exact shared response history, with the initially divergent token as the only gold. Full 9B output vocabulary. No answer choices or task-specific head, no later tokens or dates from the test cohorts. The same camera on full tensors as the paired caption experiments. First-token probability is 88 out of 7615 supervised positions per full-caption epoch if counted without length weighting.",
+  "arms": {
+    "paired": "matched",
+    "rotated": "decorrelated"
+  },
+  "schedule": "Two epochs, 88 updates per arm, same index 23, LR, prompts, seed 746 and initialization. Control swaps assignments exactly once for each physical pair. No checkpoint selection. Reference for complete CE is the relation-first scope model. Training cost and exposure differ versus full CE. Score the final weights only.",
+  "evaluation": "Measure change on own training contexts; compare old independent, number-free 14 qualitative pairs in the other layout, using observed per-token log probabilities. Also test the same 8 independent 1999/2018 open financial comparison pairs in English without a supplied continuation or order instruction. Use earlier full-model generations with the verified same objects, no truncation removal. Blind randomize the new arms with parent and full relation CE replay. Check abstention, numerical errors, shifts on error-free current outputs, and claims requiring external knowledge. Do not claim new dates on repeated probes. Distinguish matched versus rotated gains on autonomous generation from familiar continuations. No changes to inference from these scores."
+}

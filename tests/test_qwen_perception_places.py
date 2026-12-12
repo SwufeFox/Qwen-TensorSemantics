@@ -187,3 +187,28 @@ def test_native_notation_learns_all_digits_and_preserves_exact_text_structure(tm
         if ch.isdigit():
             expected[i] = basis.weight[ord('0'):ord('9') + 1].mean(dim=0)
     torch.testing.assert_close(masked, expected, rtol=0, atol=0)
+
+
+def test_bidirectional_digit_patch_changes_only_disagreements_in_complete_bags():
+    from scripts.qwen_perception_digit_patch import swap_prefixes
+
+    with torch.random.fork_rng(devices=[]), torch.inference_mode():
+        basis = native_basis()
+        old, new = (PlaceCodec(native_notation=True) for _ in range(2))
+        # A shifted decision boundary changes the leading digit of 0.98. A different
+        # scale also changes the mixture at 0.97, without changing its leading digit.
+        for codec, scale, shift in [(old, 120, -0.002), (new, 150, 0)]:
+            angles = ((torch.arange(10, dtype=torch.float64) + 0.5) / 10 + shift) * (2 * torch.pi)
+            codec.linear.weight.copy_(scale * torch.stack([angles.cos(), angles.sin()], dim=-1))
+        obj = panel('set', [[[None, 0.98, -0.98, 0.97], []]])
+        views, at = swap_prefixes(lambda c: render(obj, 'place', basis, c)[0], old, new)
+        plain = decoded(views['calibrated'])
+        assert rows(plain) == [['row0', '[-0.98, 0.97, 0.98, null]', '[]']]
+        assert at == [plain.index('0.98'), plain.rindex('0.98')]
+        assert rows(decoded(views['parent'])) == [['row0', '[-1.98, 0.97, 1.98, null]', '[]']]
+        assert decoded(views['patched']) == plain
+        assert decoded(views['restored']) == decoded(views['parent'])
+        assert not torch.equal(views['parent'][plain.index('0.97')], views['calibrated'][plain.index('0.97')])
+        for name, baseline in [('patched', 'parent'), ('restored', 'calibrated')]:
+            assert (views[name] != views[baseline]).any(dim=1).nonzero().flatten().tolist() == at
+        assert decoded(render(obj, 'place', basis, old)[0]) == decoded(views['parent'])

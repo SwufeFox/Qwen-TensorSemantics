@@ -1,0 +1,186 @@
+[
+  {
+    "name": "decoder-746-evidence-direct",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/evidence/direct",
+      "--split",
+      "test",
+      "--arms",
+      "text,place,place_blank",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "6",
+      "--out",
+      "output/decoder-746/evidence/direct"
+    ],
+    "requires": [
+      "output/decoder-746/evidence/direct/text/summary.json",
+      "output/decoder-746/evidence/direct/text/predictions.jsonl",
+      "output/decoder-746/evidence/direct/place/summary.json",
+      "output/decoder-746/evidence/direct/place/predictions.jsonl",
+      "output/decoder-746/evidence/direct/place_blank/summary.json",
+      "output/decoder-746/evidence/direct/place_blank/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-evidence-direct-matched",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/evidence/direct",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--language",
+      "output/decoder-746/fit/matched/language.pt",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "6",
+      "--out",
+      "output/decoder-746/evidence/direct/matched"
+    ],
+    "requires": [
+      "output/decoder-746/evidence/direct/matched/summary.json",
+      "output/decoder-746/evidence/direct/matched/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-evidence-direct-decorrelated",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/evidence/direct",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--language",
+      "output/decoder-746/fit/decorrelated/language.pt",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "6",
+      "--out",
+      "output/decoder-746/evidence/direct/decorrelated"
+    ],
+    "requires": [
+      "output/decoder-746/evidence/direct/decorrelated/summary.json",
+      "output/decoder-746/evidence/direct/decorrelated/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-evidence-supported",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/evidence/supported",
+      "--split",
+      "test",
+      "--arms",
+      "text,place,place_blank",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "192",
+      "--out",
+      "output/decoder-746/evidence/supported"
+    ],
+    "requires": [
+      "output/decoder-746/evidence/supported/text/summary.json",
+      "output/decoder-746/evidence/supported/text/predictions.jsonl",
+      "output/decoder-746/evidence/supported/place/summary.json",
+      "output/decoder-746/evidence/supported/place/predictions.jsonl",
+      "output/decoder-746/evidence/supported/place_blank/summary.json",
+      "output/decoder-746/evidence/supported/place_blank/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-evidence-supported-matched",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/evidence/supported",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--language",
+      "output/decoder-746/fit/matched/language.pt",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "192",
+      "--out",
+      "output/decoder-746/evidence/supported/matched"
+    ],
+    "requires": [
+      "output/decoder-746/evidence/supported/matched/summary.json",
+      "output/decoder-746/evidence/supported/matched/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-evidence-supported-decorrelated",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/evidence/supported",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--language",
+      "output/decoder-746/fit/decorrelated/language.pt",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "192",
+      "--out",
+      "output/decoder-746/evidence/supported/decorrelated"
+    ],
+    "requires": [
+      "output/decoder-746/evidence/supported/decorrelated/summary.json",
+      "output/decoder-746/evidence/supported/decorrelated/predictions.jsonl"
+    ],
+    "telemetry": true
+  }
+]

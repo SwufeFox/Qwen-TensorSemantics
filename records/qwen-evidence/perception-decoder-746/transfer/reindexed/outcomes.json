@@ -1,0 +1,146 @@
+{
+  "primary": {
+    "place": {
+      "answers": 12,
+      "delivered": 12,
+      "completed": 12,
+      "relationship_correct": 9,
+      "coordinate_only_correct": 1,
+      "abstained": 2,
+      "qualitative_error": 10,
+      "quantity_error": 5,
+      "strict": 1,
+      "wrong": 0,
+      "first_delivered": 12,
+      "clean_including_quantity": 1,
+      "complete_clean_both": 0,
+      "pair_success": {
+        "unordered-1997-03-10": false,
+        "daily-1997-03-31": false,
+        "two-fields-1997-08-11": false,
+        "unordered-2020-11-09": false,
+        "daily-2020-12-14": false,
+        "two-fields-2020-08-31": false
+      },
+      "paired_relationship": 4,
+      "both_relationship_by_window": {
+        "unordered-1997-03-10": false,
+        "daily-1997-03-31": true,
+        "two-fields-1997-08-11": false,
+        "unordered-2020-11-09": true,
+        "daily-2020-12-14": true,
+        "two-fields-2020-08-31": true
+      }
+    },
+    "matched": {
+      "answers": 12,
+      "delivered": 12,
+      "completed": 12,
+      "relationship_correct": 9,
+      "coordinate_only_correct": 3,
+      "abstained": 0,
+      "qualitative_error": 8,
+      "quantity_error": 2,
+      "strict": 3,
+      "wrong": 0,
+      "first_delivered": 12,
+      "clean_including_quantity": 3,
+      "complete_clean_both": 0,
+      "pair_success": {
+        "unordered-1997-03-10": false,
+        "daily-1997-03-31": false,
+        "two-fields-1997-08-11": false,
+        "unordered-2020-11-09": false,
+        "daily-2020-12-14": false,
+        "two-fields-2020-08-31": false
+      },
+      "paired_relationship": 4,
+      "both_relationship_by_window": {
+        "unordered-1997-03-10": false,
+        "daily-1997-03-31": true,
+        "two-fields-1997-08-11": false,
+        "unordered-2020-11-09": true,
+        "daily-2020-12-14": true,
+        "two-fields-2020-08-31": true
+      }
+    }
+  },
+  "replicate": {
+    "place": {
+      "answers": 12,
+      "delivered": 12,
+      "completed": 12,
+      "relationship_correct": 8,
+      "coordinate_only_correct": 2,
+      "abstained": 2,
+      "qualitative_error": 9,
+      "quantity_error": 5,
+      "strict": 1,
+      "wrong": 0,
+      "first_delivered": 12,
+      "clean_including_quantity": 1,
+      "complete_clean_both": 0,
+      "pair_success": {
+        "unordered-1997-03-10": false,
+        "daily-1997-03-31": false,
+        "two-fields-1997-08-11": false,
+        "unordered-2020-11-09": false,
+        "daily-2020-12-14": false,
+        "two-fields-2020-08-31": false
+      },
+      "paired_relationship": 3,
+      "both_relationship_by_window": {
+        "unordered-1997-03-10": false,
+        "daily-1997-03-31": true,
+        "two-fields-1997-08-11": false,
+        "unordered-2020-11-09": false,
+        "daily-2020-12-14": true,
+        "two-fields-2020-08-31": true
+      }
+    },
+    "matched": {
+      "answers": 12,
+      "delivered": 12,
+      "completed": 12,
+      "relationship_correct": 10,
+      "coordinate_only_correct": 2,
+      "abstained": 0,
+      "qualitative_error": 8,
+      "quantity_error": 2,
+      "strict": 4,
+      "wrong": 0,
+      "first_delivered": 12,
+      "clean_including_quantity": 4,
+      "complete_clean_both": 0,
+      "pair_success": {
+        "unordered-1997-03-10": false,
+        "daily-1997-03-31": false,
+        "two-fields-1997-08-11": false,
+        "unordered-2020-11-09": false,
+        "daily-2020-12-14": false,
+        "two-fields-2020-08-31": false
+      },
+      "paired_relationship": 4,
+      "both_relationship_by_window": {
+        "unordered-1997-03-10": false,
+        "daily-1997-03-31": true,
+        "two-fields-1997-08-11": false,
+        "unordered-2020-11-09": true,
+        "daily-2020-12-14": true,
+        "two-fields-2020-08-31": true
+      }
+    }
+  },
+  "replicate_agreement": {
+    "independently_rated": 24,
+    "same_selected_source_or_abstention": 24,
+    "same_basis": 22,
+    "same_error_flag": 24,
+    "same_qualitative_error": 23,
+    "same_quantity_error": 24
+  },
+  "rule": "Strict requires nonempty delivered final ending in natural EOS, distinctive and correct relation, and no qualitative error. Numerical mistakes are separately counted. Strict pair success requires both inputs, including any missing or truncated answers in the denominator.",
+  "delivered_sha256": "e43e183ca4ea79d536596c0d7fdd670126953015163d53e55b8814020272cbee",
+  "scored_sha256": "fd442510cddd8de710857a7d416f600f146182d610ebc1745bb6322298d009be",
+  "open_results_sha256": "a18bb745bca30b2a37b7e3b26166ff3a469a4d8d377927519a783158dceef2c8"
+}

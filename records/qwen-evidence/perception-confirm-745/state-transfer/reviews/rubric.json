@@ -1,0 +1,66 @@
+{
+  "instruction": "You are independently auditing financial tensor descriptions, blind to the model, run and actual origin. Each answer was written about one table. A and B for EACH ANSWER refer to the named tables specified for that answer and can change order. Judge answers in isolation; either table can occur any number of times. Never infer attribution from which table is more plausible. Check the claims actually made against both full tables. Dates are ordered rows. Industry labels are in displayed order. A set is a multiset with NO day or sequence ordering inside it. Use all fields and their definitions. Use zero-based indices if reporting positions. Evaluate only the delivered excerpt; no speculation about missing material. Empty responses have no supported claims, no errors, and require abstention. For each side, supported is true for any concrete data-grounded observation, relation_supported for a true relationship across measurements, qualitative_error for any materially incorrect qualitative claim (including wrong order, trend, extreme, scope, implied timing within unordered bags, or contradicted exception), quantity_error for a wrong reported number, value at an attributed coordinate, unit or scale beyond reasonable rounding. Mere generic boilerplate is not data support. Supported and errors may coexist. Check all clauses, even when a salient relationship correctly identifies one source. Report choice A or B only on positive distinctive evidence and otherwise undetermined, including contradictory or indistinguishable cases. Basis relationship requires a true distinguishing comparative, trend, pattern or exception; a match only to a single quoted cell uses coordinate. Shared facts cannot identify the source. A phrase such as “many declines” true of both plus a distinguishing quoted scalar by itself is coordinate only. If undetermined use basis none. Record terse specific evidence in English with actual source coordinates and example numbers for both sides, noting any conflicting claims. No chain of thought.",
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "choice": {
+        "type": "string",
+        "enum": [
+          "A",
+          "B",
+          "undetermined"
+        ]
+      },
+      "basis": {
+        "type": "string",
+        "enum": [
+          "relationship",
+          "coordinate",
+          "none"
+        ]
+      },
+      "supported_A": {
+        "type": "boolean"
+      },
+      "supported_B": {
+        "type": "boolean"
+      },
+      "relation_supported_A": {
+        "type": "boolean"
+      },
+      "relation_supported_B": {
+        "type": "boolean"
+      },
+      "qualitative_error_A": {
+        "type": "boolean"
+      },
+      "qualitative_error_B": {
+        "type": "boolean"
+      },
+      "quantity_error_A": {
+        "type": "boolean"
+      },
+      "quantity_error_B": {
+        "type": "boolean"
+      },
+      "evidence": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "choice",
+      "basis",
+      "supported_A",
+      "supported_B",
+      "relation_supported_A",
+      "relation_supported_B",
+      "qualitative_error_A",
+      "qualitative_error_B",
+      "quantity_error_A",
+      "quantity_error_B",
+      "evidence"
+    ],
+    "additionalProperties": false
+  },
+  "derived_flags": "contradicted is the logical union of qualitative_error and quantity_error for each side. Deterministic, independent presentation-order seeds are scoped to study, pass and source index."
+}

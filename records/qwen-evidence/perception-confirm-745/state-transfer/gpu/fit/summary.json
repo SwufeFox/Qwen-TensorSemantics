@@ -1,0 +1,35 @@
+{
+  "format": "qwen-perception-object-v1",
+  "base": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "seed": 745,
+  "steps": 128,
+  "initial_sha256": "24cbb209b25de5d8a5248d7c714d340e8262c9a8201a8b1c38def6f6f1bf24e8",
+  "train_sha256": "9153b304b10ef852b132bebd328b6aa01a79ce822e7410f834722920f401ac74",
+  "dev_sha256": "977971572c83f6966abf87a9d918a417f8e4079d0d4b5046814cba9ba552b3e8",
+  "blocks": [
+    8,
+    24
+  ],
+  "prompts": [
+    "Describe the observations in this table in your own words.",
+    "What stands out to you in these measurements?",
+    "Explain what this collection of measurements shows.",
+    "Write a short description of the data for someone who cannot see the table."
+  ],
+  "lr": 0.0003,
+  "warmup": 8,
+  "grad_clip": 1.0,
+  "elapsed_seconds": 293.0534309960003,
+  "fit_seconds": 273.7172349350003,
+  "peak_cuda_allocated_bytes": 23678347776,
+  "trainable_numeric_per_arm": 1339456,
+  "trainable_language": 0,
+  "errors": "[cosine distance, normalized squared view difference error] at block 8, block 24, final prompt",
+  "sha256": {
+    "train.jsonl": "d274ba5db219c291ce5c07b2f6ca576b707ee8e22714bff91764e8f7c32d62f5",
+    "dev.jsonl": "f45ce4abdde75a6eba74f4c64abed8210c89900b918d46017ed6463d6391b2fd",
+    "absolute.pt": "70cb3ecb4abdae37cf5fd53f34db1e3002f9897b4bb49ea2b1a8ca52c79de07f",
+    "difference.pt": "601107da473b4b0004951a37a2883bede9914b3b1e1258e1a115ba4cea10ff08"
+  }
+}

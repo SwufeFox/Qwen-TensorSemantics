@@ -1,0 +1,263 @@
+{
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "numeric": "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+  "numeric_sha256": "39b412a5ff04700afc1a6c3ff7f6bd34b458f714bf65fe286a98df347bbdfbd1",
+  "models": {
+    "fit/matched": {
+      "path": "records/qwen-evidence/perception-decoder-746/gpu/fit/matched/language.pt",
+      "sha256": "a9ed50c50a0747070015d559236a7e737e2d6ac37cc9c42d2154e4a02104f84b",
+      "seed": 746,
+      "objective": "equal-view caption CE including EOS",
+      "source_sha256": null,
+      "trainable": 1277952,
+      "steps": 88,
+      "train_seconds": 73.00382920699667,
+      "numeric_parent": "39b412a5ff04700afc1a6c3ff7f6bd34b458f714bf65fe286a98df347bbdfbd1"
+    },
+    "fit/decorrelated": {
+      "path": "records/qwen-evidence/perception-decoder-746/gpu/fit/decorrelated/language.pt",
+      "sha256": "da2243ffc9123d49e95258fcd64b40ad5ddabbab584efbd3329378f5e13a25b0",
+      "seed": 746,
+      "objective": "equal-view caption CE including EOS",
+      "source_sha256": null,
+      "trainable": 1277952,
+      "steps": 88,
+      "train_seconds": 71.29673477601682,
+      "numeric_parent": "39b412a5ff04700afc1a6c3ff7f6bd34b458f714bf65fe286a98df347bbdfbd1"
+    },
+    "preference/preference": {
+      "path": "records/qwen-evidence/perception-decoder-746/gpu/preference/preference/language.pt",
+      "sha256": "f84482a07c242fd3b70a499e81e2f29ef806a567af3c5736dcbe1dc7d0527e16",
+      "seed": 746,
+      "objective": "reference-relative assignment preference with per-caption drift penalty",
+      "source_sha256": null,
+      "trainable": 1277952,
+      "steps": 88,
+      "train_seconds": 168.59147840699916,
+      "numeric_parent": "39b412a5ff04700afc1a6c3ff7f6bd34b458f714bf65fe286a98df347bbdfbd1"
+    },
+    "preference/balanced": {
+      "path": "records/qwen-evidence/perception-decoder-746/gpu/preference/balanced/language.pt",
+      "sha256": "873f42b9c0625d47acb9876278b3413dd5935d3d50d6b71e6859632f99d3833e",
+      "seed": 746,
+      "objective": "reference-relative assignment preference with per-caption drift penalty",
+      "source_sha256": null,
+      "trainable": 1277952,
+      "steps": 88,
+      "train_seconds": 168.65686076299608,
+      "numeric_parent": "39b412a5ff04700afc1a6c3ff7f6bd34b458f714bf65fe286a98df347bbdfbd1"
+    },
+    "scope/evidence": {
+      "path": "records/qwen-evidence/perception-decoder-746/gpu/scope/evidence/language.pt",
+      "sha256": "5167af75d622b5fd0aaedefdefe69a31604c3efe824ff293dc60333599609bb7",
+      "seed": 746,
+      "objective": "equal-view caption CE including EOS",
+      "source_sha256": null,
+      "trainable": 1277952,
+      "steps": 88,
+      "train_seconds": 71.31965497699639,
+      "numeric_parent": "39b412a5ff04700afc1a6c3ff7f6bd34b458f714bf65fe286a98df347bbdfbd1"
+    },
+    "scope/relation": {
+      "path": "records/qwen-evidence/perception-decoder-746/gpu/scope/relation/language.pt",
+      "sha256": "049cc8f2a45ca47535ca3952097c6aa1a97d8769e53339643dd3a2e2bb44d0da",
+      "seed": 746,
+      "objective": "equal-view caption CE including EOS",
+      "source_sha256": null,
+      "trainable": 1277952,
+      "steps": 88,
+      "train_seconds": 71.52377299600448,
+      "numeric_parent": "39b412a5ff04700afc1a6c3ff7f6bd34b458f714bf65fe286a98df347bbdfbd1"
+    },
+    "scope/balanced": {
+      "path": "records/qwen-evidence/perception-decoder-746/gpu/scope/balanced/language.pt",
+      "sha256": "18acadf4611b42ab5ab8348d004c21cba490e9af85b856ae9a9d5294c86ac7dd",
+      "seed": 746,
+      "objective": "equal-view caption CE including EOS",
+      "source_sha256": null,
+      "trainable": 1277952,
+      "steps": 88,
+      "train_seconds": 71.73859021700264,
+      "numeric_parent": "39b412a5ff04700afc1a6c3ff7f6bd34b458f714bf65fe286a98df347bbdfbd1"
+    },
+    "fork/paired": {
+      "path": "records/qwen-evidence/perception-decoder-746/gpu/fork/paired/language.pt",
+      "sha256": "f25ab9443ea09fadd595de9c745867c6301f9619baf6d80ae6c1cc6f002f5cac",
+      "seed": 746,
+      "objective": "full-vocabulary CE at the first different caption token",
+      "source_sha256": null,
+      "trainable": 1277952,
+      "steps": 88,
+      "train_seconds": 69.34811643799549,
+      "numeric_parent": "39b412a5ff04700afc1a6c3ff7f6bd34b458f714bf65fe286a98df347bbdfbd1"
+    },
+    "fork/rotated": {
+      "path": "records/qwen-evidence/perception-decoder-746/gpu/fork/rotated/language.pt",
+      "sha256": "ad4a06a2a02881f6e4ff7575b206fe6df722c91a6882b1c2b530f00d2e9df827",
+      "seed": 746,
+      "objective": "full-vocabulary CE at the first different caption token",
+      "source_sha256": null,
+      "trainable": 1277952,
+      "steps": 88,
+      "train_seconds": 69.59938367596988,
+      "numeric_parent": "39b412a5ff04700afc1a6c3ff7f6bd34b458f714bf65fe286a98df347bbdfbd1"
+    },
+    "paper/logic-746": {
+      "path": "records/qwen-evidence/perception-decoder-746/gpu/logical/logic-746/language.pt",
+      "sha256": "3105faae500b1481e5ceaa8fafb8ed0416e1c2cfb28ccb265572b3d06d47dfa8",
+      "seed": 746,
+      "objective": "equal-view caption CE including EOS",
+      "source_sha256": null,
+      "trainable": 1277952,
+      "steps": 144,
+      "train_seconds": 123.56628432898651,
+      "numeric_parent": "39b412a5ff04700afc1a6c3ff7f6bd34b458f714bf65fe286a98df347bbdfbd1"
+    },
+    "paper/verbal-746": {
+      "path": "records/qwen-evidence/perception-decoder-746/gpu/logical/verbal-746/language.pt",
+      "sha256": "1b16c96f51302f0e7728eaf1cd5459228ba7db2860793c1096968d02ebbf4375",
+      "seed": 746,
+      "objective": "equal-view caption CE including EOS",
+      "source_sha256": null,
+      "trainable": 1277952,
+      "steps": 144,
+      "train_seconds": 124.6168110450053,
+      "numeric_parent": "39b412a5ff04700afc1a6c3ff7f6bd34b458f714bf65fe286a98df347bbdfbd1"
+    },
+    "paper/verbal-747": {
+      "path": "records/qwen-evidence/perception-decoder-746/gpu/logical/verbal-747/language.pt",
+      "sha256": "8f6e7c1de8575a75b2cdd36848a48e40d85ab996fa731c94205281ca291339fe",
+      "seed": 747,
+      "objective": "equal-view caption CE including EOS",
+      "source_sha256": null,
+      "trainable": 1277952,
+      "steps": 144,
+      "train_seconds": 124.60910056001012,
+      "numeric_parent": "39b412a5ff04700afc1a6c3ff7f6bd34b458f714bf65fe286a98df347bbdfbd1"
+    },
+    "paper/logic-747": {
+      "path": "records/qwen-evidence/perception-decoder-746/gpu/logical/logic-747/language.pt",
+      "sha256": "912c19c89f2d57fa10e24888fbaff81dfb3c2475053f40ae8a04db7db3a3ed20",
+      "seed": 747,
+      "objective": "equal-view caption CE including EOS",
+      "source_sha256": null,
+      "trainable": 1277952,
+      "steps": 144,
+      "train_seconds": 123.97380806702859,
+      "numeric_parent": "39b412a5ff04700afc1a6c3ff7f6bd34b458f714bf65fe286a98df347bbdfbd1"
+    },
+    "paper/direct-747": {
+      "path": "records/qwen-evidence/perception-decoder-746/gpu/logical/direct-747/language.pt",
+      "sha256": "d5bd5dbe6cbc4255dca3c5566ea6d395116608fe159365fe98fc2b63aadee8be",
+      "seed": 747,
+      "objective": "equal-view caption CE including EOS",
+      "source_sha256": null,
+      "trainable": 1277952,
+      "steps": 88,
+      "train_seconds": 71.82527526899503,
+      "numeric_parent": "39b412a5ff04700afc1a6c3ff7f6bd34b458f714bf65fe286a98df347bbdfbd1"
+    },
+    "paper/logic-748": {
+      "path": "records/qwen-evidence/perception-decoder-746/gpu/logical/logic-748/language.pt",
+      "sha256": "6271a18f7884f679abe3f4efe85112d46d60edfc108fc6c749c1576c032017ec",
+      "seed": 748,
+      "objective": "equal-view caption CE including EOS",
+      "source_sha256": null,
+      "trainable": 1277952,
+      "steps": 144,
+      "train_seconds": 123.94340981001369,
+      "numeric_parent": "39b412a5ff04700afc1a6c3ff7f6bd34b458f714bf65fe286a98df347bbdfbd1"
+    },
+    "paper/verbal-748": {
+      "path": "records/qwen-evidence/perception-decoder-746/gpu/logical/verbal-748/language.pt",
+      "sha256": "7d62ce2465eda838c3899c4d7dab68fd2611e365b2b3cfc4e31729ac9fd9220a",
+      "seed": 748,
+      "objective": "equal-view caption CE including EOS",
+      "source_sha256": null,
+      "trainable": 1277952,
+      "steps": 144,
+      "train_seconds": 124.64475709601174,
+      "numeric_parent": "39b412a5ff04700afc1a6c3ff7f6bd34b458f714bf65fe286a98df347bbdfbd1"
+    },
+    "paper/direct-748": {
+      "path": "records/qwen-evidence/perception-decoder-746/gpu/logical/direct-748/language.pt",
+      "sha256": "f7b01011cab86bc61c842546283b2ceaa28ff05e39e6f32a79d8d7eee0336a27",
+      "seed": 748,
+      "objective": "equal-view caption CE including EOS",
+      "source_sha256": null,
+      "trainable": 1277952,
+      "steps": 88,
+      "train_seconds": 71.8478133880053,
+      "numeric_parent": "39b412a5ff04700afc1a6c3ff7f6bd34b458f714bf65fe286a98df347bbdfbd1"
+    },
+    "paper/sentences-746": {
+      "path": "records/qwen-evidence/perception-decoder-746/gpu/logicfine/sentences-746/language.pt",
+      "sha256": "d10e9f351749b63876a427ba6c443cdee2c494a437960a576276be1f217a2588",
+      "seed": 746,
+      "objective": "equal-view caption CE including EOS",
+      "source_sha256": "1b16c96f51302f0e7728eaf1cd5459228ba7db2860793c1096968d02ebbf4375",
+      "trainable": 1277952,
+      "steps": 88,
+      "train_seconds": 71.57752236098531,
+      "numeric_parent": "39b412a5ff04700afc1a6c3ff7f6bd34b458f714bf65fe286a98df347bbdfbd1"
+    },
+    "paper/structured-746": {
+      "path": "records/qwen-evidence/perception-decoder-746/gpu/logicfine/structured-746/language.pt",
+      "sha256": "04a5e48c5f1aee96bf3aa6de511ca2cc6013120f28c567dcd94a8988ce96c7d3",
+      "seed": 746,
+      "objective": "equal-view caption CE including EOS",
+      "source_sha256": "3105faae500b1481e5ceaa8fafb8ed0416e1c2cfb28ccb265572b3d06d47dfa8",
+      "trainable": 1277952,
+      "steps": 88,
+      "train_seconds": 71.62809653698423,
+      "numeric_parent": "39b412a5ff04700afc1a6c3ff7f6bd34b458f714bf65fe286a98df347bbdfbd1"
+    },
+    "paper/structured-747": {
+      "path": "records/qwen-evidence/perception-decoder-746/gpu/logicfine/structured-747/language.pt",
+      "sha256": "d995d91995cd29b1d2a66da9b17f2f33913b2db4ed0c482db355e887ee177999",
+      "seed": 747,
+      "objective": "equal-view caption CE including EOS",
+      "source_sha256": "912c19c89f2d57fa10e24888fbaff81dfb3c2475053f40ae8a04db7db3a3ed20",
+      "trainable": 1277952,
+      "steps": 88,
+      "train_seconds": 71.78550499801713,
+      "numeric_parent": "39b412a5ff04700afc1a6c3ff7f6bd34b458f714bf65fe286a98df347bbdfbd1"
+    },
+    "paper/sentences-747": {
+      "path": "records/qwen-evidence/perception-decoder-746/gpu/logicfine/sentences-747/language.pt",
+      "sha256": "5644684724720f4fb66ba4bcab69191d192f59cdb51a09c039b9d586a6f2afe4",
+      "seed": 747,
+      "objective": "equal-view caption CE including EOS",
+      "source_sha256": "8f6e7c1de8575a75b2cdd36848a48e40d85ab996fa731c94205281ca291339fe",
+      "trainable": 1277952,
+      "steps": 88,
+      "train_seconds": 71.6537111529833,
+      "numeric_parent": "39b412a5ff04700afc1a6c3ff7f6bd34b458f714bf65fe286a98df347bbdfbd1"
+    },
+    "paper/sentences-748": {
+      "path": "records/qwen-evidence/perception-decoder-746/gpu/logicfine/sentences-748/language.pt",
+      "sha256": "84a2bfc402279c2309f0567d0dbd39c625afb10db5b7aec89c4eef456d246208",
+      "seed": 748,
+      "objective": "equal-view caption CE including EOS",
+      "source_sha256": "7d62ce2465eda838c3899c4d7dab68fd2611e365b2b3cfc4e31729ac9fd9220a",
+      "trainable": 1277952,
+      "steps": 88,
+      "train_seconds": 71.6274408689751,
+      "numeric_parent": "39b412a5ff04700afc1a6c3ff7f6bd34b458f714bf65fe286a98df347bbdfbd1"
+    },
+    "paper/structured-748": {
+      "path": "records/qwen-evidence/perception-decoder-746/gpu/logicfine/structured-748/language.pt",
+      "sha256": "5cd28bd47c67e0539c5f696aa04069257ce0edd281276ee58e0cd211908b5b92",
+      "seed": 748,
+      "objective": "equal-view caption CE including EOS",
+      "source_sha256": "6271a18f7884f679abe3f4efe85112d46d60edfc108fc6c749c1576c032017ec",
+      "trainable": 1277952,
+      "steps": 88,
+      "train_seconds": 71.7569013340144,
+      "numeric_parent": "39b412a5ff04700afc1a6c3ff7f6bd34b458f714bf65fe286a98df347bbdfbd1"
+    }
+  },
+  "direct_746": "scope/evidence",
+  "default_changed": false,
+  "load": "python -m scripts.qwen_perception_chat --base9 \"$QWEN9\" --arm place --codec \"records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt\" --language \"$LANGUAGE\" --object \"$OBJECT\" --question \"$QUESTION\""
+}

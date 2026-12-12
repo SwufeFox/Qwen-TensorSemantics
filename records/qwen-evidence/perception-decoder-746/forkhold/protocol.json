@@ -1,0 +1,20 @@
+{
+  "registered_utc": "2026-12-12T07:23:56.670947+00:00",
+  "linked": "61819ba39e48ed145372446499e27f1acf21769edaae37d7c5cd1ce2dcc51ffd",
+  "data": {
+    "records/qwen-evidence/perception-decoder-746/forkhold/arms.json": "ef75465ac2ec638cdfb74222b2c0ddeb727b75aa2eaa8ccf4f29f4ea81539fcb",
+    "records/qwen-evidence/perception-decoder-746/forkhold/fit-readout.json": "8c19d95986a2a456d63028d314c4fc0fe28edf88ad108c617d15a9c4075749db",
+    "records/qwen-evidence/perception-decoder-746/forkhold/training.objects.jsonl": "4e0beffac7e18256814daa7864096cc2e47e6ce7ca8d0eb026b428dcdfc8935f",
+    "records/qwen-evidence/perception-decoder-746/forkhold/training.sentences.jsonl": "c5215a393eb71500a76bcd405b04b03cef076719b13b0636fc7cc6e102074b21",
+    "records/qwen-evidence/perception-confirm-745/fixed-layout/objects.jsonl": "1448020af1f582b4f66aa7d4ad1b39728969be668251ffb3fe7a6efef8be1024",
+    "records/qwen-evidence/perception-confirm-745/fixed-layout/sentences.jsonl": "137a01616e1efedb4abc5780fd2637c67bcc9159ffefe15cb5de796be7ec8ee2",
+    "records/qwen-evidence/perception-decoder-746/scopehold/open/test.objects.jsonl": "652134848ddb049c495844f8be75d83a26d2ad1aacaa94111560168d18d410fa",
+    "records/qwen-evidence/perception-decoder-746/scopehold/open/test.cases.jsonl": "d16a11df7cfa1c9e1ab58b8c67a0d6a211b50fa3e4eb0888919cd438bce126d5",
+    "records/qwen-evidence/perception-decoder-746/forkhold/training-key.jsonl": "e909ca7dd7d467b5c9ca435f3a65d19c0062c5cbea6b459c819814decdaa4456",
+    "records/qwen-evidence/perception-confirm-745/fixed-layout/key.jsonl": "5caa14934331e5dcd5e36b1702645b748e8a0d20e0c3f6e6ec723cce462173fd"
+  },
+  "measure": "Natural full-vocabulary response versus a neutral withheld prefix contrast. Likelihood stage uses a neutral instruction, not fixed training prompts. Do signs reverse at the earliest divergent token? Does a statement that is true under each input become preferred when taking its whole probability? Compute native scores with no digit-bearing statements on the held, cross-layout panel and compare the same complete training examples with 44 matched descriptions. Assess whether any effect is carried into free generation on neutral prompts without caption prefixes. Score all model outputs in two blind readings; reuse unmodified scopehold parent and full CE responses, retain both scores when an identical answer gets different evaluations.",
+  "controls": "The rotated control sees the same two labels at every update with identical training step count and target-token budget. Results on familiar sentences do not count as independent transfer. Response length, formula tasks and ability to generate an explanation were never direct targets in this sparse update. All current evaluations remain exploratory.",
+  "base_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "parent": "39b412a5ff04700afc1a6c3ff7f6bd34b458f714bf65fe286a98df347bbdfbd1"
+}

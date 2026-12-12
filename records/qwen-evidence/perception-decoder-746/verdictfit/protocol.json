@@ -1,0 +1,35 @@
+{
+  "registered": "2026-12-12T10:55:43.065818+00:00",
+  "question": "Can supervision for truth of a statement ground the language block in the tensor, more than equal exposure to identical assertions and answers? Does the effect transfer to untrained qualitative relationships and autonomous description?",
+  "literature": [
+    {
+      "url": "https://aclanthology.org/2020.findings-emnlp.27.pdf",
+      "use": "Study table entailment as intermediate supervision with executable positive and negative claims. Test another task separately."
+    },
+    {
+      "url": "https://aclanthology.org/2021.eacl-main.201.pdf",
+      "use": "Distinguish learning table fact verification from detecting errors in self-generated descriptions. Do not provide ranks, engineered features or a separate decision head."
+    }
+  ],
+  "differences": "Qwen receives the full financial object in original units followed by a claim. The symmetric codec and all base weights are frozen. Train a single full-attention language LoRA at zero-based layer 23 with normal full-vocabulary next-token CE, the one-word verdict and EOS. No table pruning or external checking at inference.",
+  "snapshot": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "codec": "efea32248bbe1077fa71377874722e74253839a184bd0e298850a308aa71b12d",
+  "seed": 749,
+  "design": "Use the previously executed training pairs on 36 sources and four different comparisons per source. Choose one of the two true assertions by a seeded balanced schedule before fitting. Keep that assertion in both prompts, with truth turned over by exchanging only numerical evidence. Exactly two of four assertions are true on each original, and each operation is true on 18 originals. Both worlds trained on every update. Use the same initialization, training schedule, prompt, target multiset, learning rate, loss and 288 updates for the two conditions. Matched uses true labels twice; decorrelated exposes each input to each verdict exactly once in two epochs, direction counterbalanced. Single fixed seed pilot, both final checkpoints. No quality-based selection. Do not infer run-to-run stability.",
+  "prompt": "Is the following statement supported by the observations?\n{}\nReply with only true or false.",
+  "principal": "All 44 prior unquoted relationship pairs from 24 windows, 2 assertions by 2 arrays each. Treat affirmative and negative predictions jointly. Primary endpoint per pair requires all four raw responses correct with independent native greedy decode, exactly true or false after case normalization and whitespace trimming, including EOS within 4 tokens. Missing, refusal, truncated or extra content count as wrong. Compare matched versus decorrelated and both against the frozen symmetric parent. Also report single-object counts, answer bias, both inputs per fixed assertion, and relative log-probability change. Aggregate first within source then over the 24 sources. Group paired sign flips at year level due to reused dates. Do not use the likelihood change alone as success.",
+  "diagnostics": "Use all 32 already verified aggregate families on 8 dates as in-family transfer. Sample one comparison from each of 3 source types by 4 operations by a hash on the 36 training sources; on each test both the training assertion and the swapped one (seen objects only). No grading labels supplied during prediction. Compare exact text, masked parent, symmetric parent, matched, decorrelated and matched with digits masked. The 44 qualitative and 32 formal pairs were used only for earlier likelihood measurements; these are new questions on reused arrays and claims.",
+  "open_transfer": "No claim or example given. Ask the prior 16 autonomously generated colleague requests from 1996 and 2017 on full panels. Reuse frozen text, symmetric and masked outputs. Add final trained and decorrelated outputs. For each of two randomized readings and a single-table review, require EOS, attribution by a true distinguishing relation, no qualitative, numerical, scope or unsupported claim. Report raw responses, all 8 paired outcomes, errors and any grading instability on repeats. These arrays are held out from training, reused for earlier inference. The open endpoint is necessary for claims beyond verification.",
+  "effects": "Counterbalanced matched and decorrelated contrast is the primary test. Prior use of this diagnostic set, one seed and six year clusters limit inference. No causal attribution to the codec from different native inputs alone. Preserve negative outcomes and investigate whether learning occurred at all on the training controls.",
+  "sources": {
+    "records/qwen-evidence/perception-decoder-746/logical/source.jsonl": "19efce0c2cf38e41256438b07f619973a079e722d72ec5200ee2aee90805d9d8",
+    "records/qwen-evidence/perception-decoder-746/logical/verbal.jsonl": "34b77f93ffa56c4257430ce211a080ff70b797c7e2cc9115eb5a619f1370e88d",
+    "records/qwen-evidence/perception-decoder-746/logical/logic.jsonl": "f889561d285b945ebf4b68b831dab551606c45ebb4a9122b49d3c2122b0da800",
+    "records/qwen-evidence/perception-decoder-746/logical/execution-audit.json": "3f13f96d306763eaeee36f6392005acce3fd4688ab9f1d9fc5a3435735ce016d",
+    "records/qwen-evidence/perception-decoder-746/qualitative/key.jsonl": "6524a66fea61b4cd795f887c446d9e3c665487b3e681662d5dcf73b4b811e9c8",
+    "records/qwen-evidence/perception-decoder-746/qualitative/eligible.objects.jsonl": "dfbc7a316ba32b75d064b4cf476ba18072df35051aa7989fbf2d8bbce720266b",
+    "records/qwen-evidence/perception-decoder-746/syntax/key.jsonl": "a97034560ac16127adcbc5cf110ec0f77c1c3e7434a14e211265ebbe7022e42f",
+    "records/qwen-evidence/perception-decoder-746/logicalhold/open/test.objects.jsonl": "8ad99066d50da25e8ae1c087d7ff993e272b3d68daa67c87a13a77617dd404a8",
+    "records/qwen-evidence/perception-decoder-746/logicalhold/open/test.cases.jsonl": "221c0f7fb096550a9e880c08451dffdc41662ab770c71b09ac1e40f7cbc88a93"
+  }
+}

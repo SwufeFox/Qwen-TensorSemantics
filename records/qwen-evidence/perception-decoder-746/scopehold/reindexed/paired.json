@@ -1,0 +1,1472 @@
+{
+  "explanation": "Each case combines the original display followed by the display with every row name moved with its data. A 1 means the named flag is true, including when this represents an error. A free response may describe a different phenomenon on permutation. Do not count two orders as separate source windows.",
+  "panels": {
+    "primary": {
+      "place": {
+        "relationship_correct": {
+          "transitions": {
+            "10": 1,
+            "00": 3,
+            "11": 7,
+            "01": 1
+          },
+          "both_worlds_both_orders": 3,
+          "same_outcome_windows": [
+            "daily-1999-11-15",
+            "two-fields-1999-05-24",
+            "daily-2018-12-17"
+          ],
+          "per_response": [
+            {
+              "scene": "unordered-1999-10-18",
+              "world": "original",
+              "code": "10"
+            },
+            {
+              "scene": "unordered-1999-10-18",
+              "world": "changed",
+              "code": "00"
+            },
+            {
+              "scene": "daily-1999-11-15",
+              "world": "original",
+              "code": "11"
+            },
+            {
+              "scene": "daily-1999-11-15",
+              "world": "changed",
+              "code": "11"
+            },
+            {
+              "scene": "two-fields-1999-05-24",
+              "world": "original",
+              "code": "11"
+            },
+            {
+              "scene": "two-fields-1999-05-24",
+              "world": "changed",
+              "code": "11"
+            },
+            {
+              "scene": "unordered-2018-04-23",
+              "world": "original",
+              "code": "00"
+            },
+            {
+              "scene": "unordered-2018-04-23",
+              "world": "changed",
+              "code": "00"
+            },
+            {
+              "scene": "daily-2018-12-17",
+              "world": "original",
+              "code": "11"
+            },
+            {
+              "scene": "daily-2018-12-17",
+              "world": "changed",
+              "code": "11"
+            },
+            {
+              "scene": "two-fields-2018-09-17",
+              "world": "original",
+              "code": "01"
+            },
+            {
+              "scene": "two-fields-2018-09-17",
+              "world": "changed",
+              "code": "11"
+            }
+          ]
+        },
+        "strict": {
+          "transitions": {
+            "00": 9,
+            "11": 3
+          },
+          "both_worlds_both_orders": 0,
+          "same_outcome_windows": [],
+          "per_response": [
+            {
+              "scene": "unordered-1999-10-18",
+              "world": "original",
+              "code": "00"
+            },
+            {
+              "scene": "unordered-1999-10-18",
+              "world": "changed",
+              "code": "00"
+            },
+            {
+              "scene": "daily-1999-11-15",
+              "world": "original",
+              "code": "11"
+            },
+            {
+              "scene": "daily-1999-11-15",
+              "world": "changed",
+              "code": "00"
+            },
+            {
+              "scene": "two-fields-1999-05-24",
+              "world": "original",
+              "code": "11"
+            },
+            {
+              "scene": "two-fields-1999-05-24",
+              "world": "changed",
+              "code": "00"
+            },
+            {
+              "scene": "unordered-2018-04-23",
+              "world": "original",
+              "code": "00"
+            },
+            {
+              "scene": "unordered-2018-04-23",
+              "world": "changed",
+              "code": "00"
+            },
+            {
+              "scene": "daily-2018-12-17",
+              "world": "original",
+              "code": "00"
+            },
+            {
+              "scene": "daily-2018-12-17",
+              "world": "changed",
+              "code": "11"
+            },
+            {
+              "scene": "two-fields-2018-09-17",
+              "world": "original",
+              "code": "00"
+            },
+            {
+              "scene": "two-fields-2018-09-17",
+              "world": "changed",
+              "code": "00"
+            }
+          ]
+        },
+        "quantity_error": {
+          "transitions": {
+            "00": 5,
+            "10": 4,
+            "11": 3
+          },
+          "both_worlds_both_orders": 1,
+          "same_outcome_windows": [
+            "unordered-2018-04-23"
+          ],
+          "per_response": [
+            {
+              "scene": "unordered-1999-10-18",
+              "world": "original",
+              "code": "00"
+            },
+            {
+              "scene": "unordered-1999-10-18",
+              "world": "changed",
+              "code": "00"
+            },
+            {
+              "scene": "daily-1999-11-15",
+              "world": "original",
+              "code": "00"
+            },
+            {
+              "scene": "daily-1999-11-15",
+              "world": "changed",
+              "code": "10"
+            },
+            {
+              "scene": "two-fields-1999-05-24",
+              "world": "original",
+              "code": "00"
+            },
+            {
+              "scene": "two-fields-1999-05-24",
+              "world": "changed",
+              "code": "10"
+            },
+            {
+              "scene": "unordered-2018-04-23",
+              "world": "original",
+              "code": "11"
+            },
+            {
+              "scene": "unordered-2018-04-23",
+              "world": "changed",
+              "code": "11"
+            },
+            {
+              "scene": "daily-2018-12-17",
+              "world": "original",
+              "code": "10"
+            },
+            {
+              "scene": "daily-2018-12-17",
+              "world": "changed",
+              "code": "00"
+            },
+            {
+              "scene": "two-fields-2018-09-17",
+              "world": "original",
+              "code": "11"
+            },
+            {
+              "scene": "two-fields-2018-09-17",
+              "world": "changed",
+              "code": "10"
+            }
+          ]
+        },
+        "qualitative_error": {
+          "transitions": {
+            "11": 8,
+            "00": 3,
+            "01": 1
+          },
+          "both_worlds_both_orders": 2,
+          "same_outcome_windows": [
+            "unordered-1999-10-18",
+            "two-fields-2018-09-17"
+          ],
+          "per_response": [
+            {
+              "scene": "unordered-1999-10-18",
+              "world": "original",
+              "code": "11"
+            },
+            {
+              "scene": "unordered-1999-10-18",
+              "world": "changed",
+              "code": "11"
+            },
+            {
+              "scene": "daily-1999-11-15",
+              "world": "original",
+              "code": "00"
+            },
+            {
+              "scene": "daily-1999-11-15",
+              "world": "changed",
+              "code": "11"
+            },
+            {
+              "scene": "two-fields-1999-05-24",
+              "world": "original",
+              "code": "00"
+            },
+            {
+              "scene": "two-fields-1999-05-24",
+              "world": "changed",
+              "code": "11"
+            },
+            {
+              "scene": "unordered-2018-04-23",
+              "world": "original",
+              "code": "11"
+            },
+            {
+              "scene": "unordered-2018-04-23",
+              "world": "changed",
+              "code": "01"
+            },
+            {
+              "scene": "daily-2018-12-17",
+              "world": "original",
+              "code": "11"
+            },
+            {
+              "scene": "daily-2018-12-17",
+              "world": "changed",
+              "code": "00"
+            },
+            {
+              "scene": "two-fields-2018-09-17",
+              "world": "original",
+              "code": "11"
+            },
+            {
+              "scene": "two-fields-2018-09-17",
+              "world": "changed",
+              "code": "11"
+            }
+          ]
+        },
+        "including_numeric": {
+          "transitions": {
+            "00": 9,
+            "11": 3
+          },
+          "both_worlds_both_orders": 0,
+          "same_outcome_windows": [],
+          "per_response": [
+            {
+              "scene": "unordered-1999-10-18",
+              "world": "original",
+              "code": "00"
+            },
+            {
+              "scene": "unordered-1999-10-18",
+              "world": "changed",
+              "code": "00"
+            },
+            {
+              "scene": "daily-1999-11-15",
+              "world": "original",
+              "code": "11"
+            },
+            {
+              "scene": "daily-1999-11-15",
+              "world": "changed",
+              "code": "00"
+            },
+            {
+              "scene": "two-fields-1999-05-24",
+              "world": "original",
+              "code": "11"
+            },
+            {
+              "scene": "two-fields-1999-05-24",
+              "world": "changed",
+              "code": "00"
+            },
+            {
+              "scene": "unordered-2018-04-23",
+              "world": "original",
+              "code": "00"
+            },
+            {
+              "scene": "unordered-2018-04-23",
+              "world": "changed",
+              "code": "00"
+            },
+            {
+              "scene": "daily-2018-12-17",
+              "world": "original",
+              "code": "00"
+            },
+            {
+              "scene": "daily-2018-12-17",
+              "world": "changed",
+              "code": "11"
+            },
+            {
+              "scene": "two-fields-2018-09-17",
+              "world": "original",
+              "code": "00"
+            },
+            {
+              "scene": "two-fields-2018-09-17",
+              "world": "changed",
+              "code": "00"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "relationship_correct": {
+          "transitions": {
+            "11": 3,
+            "10": 4,
+            "01": 3,
+            "00": 2
+          },
+          "both_worlds_both_orders": 0,
+          "same_outcome_windows": [],
+          "per_response": [
+            {
+              "scene": "unordered-1999-10-18",
+              "world": "original",
+              "code": "11"
+            },
+            {
+              "scene": "unordered-1999-10-18",
+              "world": "changed",
+              "code": "10"
+            },
+            {
+              "scene": "daily-1999-11-15",
+              "world": "original",
+              "code": "11"
+            },
+            {
+              "scene": "daily-1999-11-15",
+              "world": "changed",
+              "code": "01"
+            },
+            {
+              "scene": "two-fields-1999-05-24",
+              "world": "original",
+              "code": "10"
+            },
+            {
+              "scene": "two-fields-1999-05-24",
+              "world": "changed",
+              "code": "10"
+            },
+            {
+              "scene": "unordered-2018-04-23",
+              "world": "original",
+              "code": "00"
+            },
+            {
+              "scene": "unordered-2018-04-23",
+              "world": "changed",
+              "code": "00"
+            },
+            {
+              "scene": "daily-2018-12-17",
+              "world": "original",
+              "code": "11"
+            },
+            {
+              "scene": "daily-2018-12-17",
+              "world": "changed",
+              "code": "01"
+            },
+            {
+              "scene": "two-fields-2018-09-17",
+              "world": "original",
+              "code": "10"
+            },
+            {
+              "scene": "two-fields-2018-09-17",
+              "world": "changed",
+              "code": "01"
+            }
+          ]
+        },
+        "strict": {
+          "transitions": {
+            "00": 7,
+            "01": 2,
+            "10": 3
+          },
+          "both_worlds_both_orders": 0,
+          "same_outcome_windows": [],
+          "per_response": [
+            {
+              "scene": "unordered-1999-10-18",
+              "world": "original",
+              "code": "00"
+            },
+            {
+              "scene": "unordered-1999-10-18",
+              "world": "changed",
+              "code": "00"
+            },
+            {
+              "scene": "daily-1999-11-15",
+              "world": "original",
+              "code": "01"
+            },
+            {
+              "scene": "daily-1999-11-15",
+              "world": "changed",
+              "code": "00"
+            },
+            {
+              "scene": "two-fields-1999-05-24",
+              "world": "original",
+              "code": "10"
+            },
+            {
+              "scene": "two-fields-1999-05-24",
+              "world": "changed",
+              "code": "10"
+            },
+            {
+              "scene": "unordered-2018-04-23",
+              "world": "original",
+              "code": "00"
+            },
+            {
+              "scene": "unordered-2018-04-23",
+              "world": "changed",
+              "code": "00"
+            },
+            {
+              "scene": "daily-2018-12-17",
+              "world": "original",
+              "code": "00"
+            },
+            {
+              "scene": "daily-2018-12-17",
+              "world": "changed",
+              "code": "00"
+            },
+            {
+              "scene": "two-fields-2018-09-17",
+              "world": "original",
+              "code": "10"
+            },
+            {
+              "scene": "two-fields-2018-09-17",
+              "world": "changed",
+              "code": "01"
+            }
+          ]
+        },
+        "quantity_error": {
+          "transitions": {
+            "10": 3,
+            "00": 5,
+            "11": 2,
+            "01": 2
+          },
+          "both_worlds_both_orders": 0,
+          "same_outcome_windows": [],
+          "per_response": [
+            {
+              "scene": "unordered-1999-10-18",
+              "world": "original",
+              "code": "10"
+            },
+            {
+              "scene": "unordered-1999-10-18",
+              "world": "changed",
+              "code": "00"
+            },
+            {
+              "scene": "daily-1999-11-15",
+              "world": "original",
+              "code": "00"
+            },
+            {
+              "scene": "daily-1999-11-15",
+              "world": "changed",
+              "code": "11"
+            },
+            {
+              "scene": "two-fields-1999-05-24",
+              "world": "original",
+              "code": "01"
+            },
+            {
+              "scene": "two-fields-1999-05-24",
+              "world": "changed",
+              "code": "00"
+            },
+            {
+              "scene": "unordered-2018-04-23",
+              "world": "original",
+              "code": "10"
+            },
+            {
+              "scene": "unordered-2018-04-23",
+              "world": "changed",
+              "code": "01"
+            },
+            {
+              "scene": "daily-2018-12-17",
+              "world": "original",
+              "code": "00"
+            },
+            {
+              "scene": "daily-2018-12-17",
+              "world": "changed",
+              "code": "10"
+            },
+            {
+              "scene": "two-fields-2018-09-17",
+              "world": "original",
+              "code": "00"
+            },
+            {
+              "scene": "two-fields-2018-09-17",
+              "world": "changed",
+              "code": "11"
+            }
+          ]
+        },
+        "qualitative_error": {
+          "transitions": {
+            "11": 7,
+            "10": 2,
+            "01": 2,
+            "00": 1
+          },
+          "both_worlds_both_orders": 3,
+          "same_outcome_windows": [
+            "unordered-1999-10-18",
+            "unordered-2018-04-23",
+            "daily-2018-12-17"
+          ],
+          "per_response": [
+            {
+              "scene": "unordered-1999-10-18",
+              "world": "original",
+              "code": "11"
+            },
+            {
+              "scene": "unordered-1999-10-18",
+              "world": "changed",
+              "code": "11"
+            },
+            {
+              "scene": "daily-1999-11-15",
+              "world": "original",
+              "code": "10"
+            },
+            {
+              "scene": "daily-1999-11-15",
+              "world": "changed",
+              "code": "11"
+            },
+            {
+              "scene": "two-fields-1999-05-24",
+              "world": "original",
+              "code": "01"
+            },
+            {
+              "scene": "two-fields-1999-05-24",
+              "world": "changed",
+              "code": "00"
+            },
+            {
+              "scene": "unordered-2018-04-23",
+              "world": "original",
+              "code": "11"
+            },
+            {
+              "scene": "unordered-2018-04-23",
+              "world": "changed",
+              "code": "11"
+            },
+            {
+              "scene": "daily-2018-12-17",
+              "world": "original",
+              "code": "11"
+            },
+            {
+              "scene": "daily-2018-12-17",
+              "world": "changed",
+              "code": "11"
+            },
+            {
+              "scene": "two-fields-2018-09-17",
+              "world": "original",
+              "code": "01"
+            },
+            {
+              "scene": "two-fields-2018-09-17",
+              "world": "changed",
+              "code": "10"
+            }
+          ]
+        },
+        "including_numeric": {
+          "transitions": {
+            "00": 8,
+            "01": 1,
+            "10": 3
+          },
+          "both_worlds_both_orders": 0,
+          "same_outcome_windows": [],
+          "per_response": [
+            {
+              "scene": "unordered-1999-10-18",
+              "world": "original",
+              "code": "00"
+            },
+            {
+              "scene": "unordered-1999-10-18",
+              "world": "changed",
+              "code": "00"
+            },
+            {
+              "scene": "daily-1999-11-15",
+              "world": "original",
+              "code": "01"
+            },
+            {
+              "scene": "daily-1999-11-15",
+              "world": "changed",
+              "code": "00"
+            },
+            {
+              "scene": "two-fields-1999-05-24",
+              "world": "original",
+              "code": "10"
+            },
+            {
+              "scene": "two-fields-1999-05-24",
+              "world": "changed",
+              "code": "10"
+            },
+            {
+              "scene": "unordered-2018-04-23",
+              "world": "original",
+              "code": "00"
+            },
+            {
+              "scene": "unordered-2018-04-23",
+              "world": "changed",
+              "code": "00"
+            },
+            {
+              "scene": "daily-2018-12-17",
+              "world": "original",
+              "code": "00"
+            },
+            {
+              "scene": "daily-2018-12-17",
+              "world": "changed",
+              "code": "00"
+            },
+            {
+              "scene": "two-fields-2018-09-17",
+              "world": "original",
+              "code": "10"
+            },
+            {
+              "scene": "two-fields-2018-09-17",
+              "world": "changed",
+              "code": "00"
+            }
+          ]
+        }
+      }
+    },
+    "replicate": {
+      "place": {
+        "relationship_correct": {
+          "transitions": {
+            "10": 1,
+            "00": 2,
+            "11": 8,
+            "01": 1
+          },
+          "both_worlds_both_orders": 4,
+          "same_outcome_windows": [
+            "daily-1999-11-15",
+            "two-fields-1999-05-24",
+            "daily-2018-12-17",
+            "two-fields-2018-09-17"
+          ],
+          "per_response": [
+            {
+              "scene": "unordered-1999-10-18",
+              "world": "original",
+              "code": "10"
+            },
+            {
+              "scene": "unordered-1999-10-18",
+              "world": "changed",
+              "code": "00"
+            },
+            {
+              "scene": "daily-1999-11-15",
+              "world": "original",
+              "code": "11"
+            },
+            {
+              "scene": "daily-1999-11-15",
+              "world": "changed",
+              "code": "11"
+            },
+            {
+              "scene": "two-fields-1999-05-24",
+              "world": "original",
+              "code": "11"
+            },
+            {
+              "scene": "two-fields-1999-05-24",
+              "world": "changed",
+              "code": "11"
+            },
+            {
+              "scene": "unordered-2018-04-23",
+              "world": "original",
+              "code": "01"
+            },
+            {
+              "scene": "unordered-2018-04-23",
+              "world": "changed",
+              "code": "00"
+            },
+            {
+              "scene": "daily-2018-12-17",
+              "world": "original",
+              "code": "11"
+            },
+            {
+              "scene": "daily-2018-12-17",
+              "world": "changed",
+              "code": "11"
+            },
+            {
+              "scene": "two-fields-2018-09-17",
+              "world": "original",
+              "code": "11"
+            },
+            {
+              "scene": "two-fields-2018-09-17",
+              "world": "changed",
+              "code": "11"
+            }
+          ]
+        },
+        "strict": {
+          "transitions": {
+            "00": 9,
+            "11": 3
+          },
+          "both_worlds_both_orders": 0,
+          "same_outcome_windows": [],
+          "per_response": [
+            {
+              "scene": "unordered-1999-10-18",
+              "world": "original",
+              "code": "00"
+            },
+            {
+              "scene": "unordered-1999-10-18",
+              "world": "changed",
+              "code": "00"
+            },
+            {
+              "scene": "daily-1999-11-15",
+              "world": "original",
+              "code": "11"
+            },
+            {
+              "scene": "daily-1999-11-15",
+              "world": "changed",
+              "code": "00"
+            },
+            {
+              "scene": "two-fields-1999-05-24",
+              "world": "original",
+              "code": "11"
+            },
+            {
+              "scene": "two-fields-1999-05-24",
+              "world": "changed",
+              "code": "00"
+            },
+            {
+              "scene": "unordered-2018-04-23",
+              "world": "original",
+              "code": "00"
+            },
+            {
+              "scene": "unordered-2018-04-23",
+              "world": "changed",
+              "code": "00"
+            },
+            {
+              "scene": "daily-2018-12-17",
+              "world": "original",
+              "code": "00"
+            },
+            {
+              "scene": "daily-2018-12-17",
+              "world": "changed",
+              "code": "11"
+            },
+            {
+              "scene": "two-fields-2018-09-17",
+              "world": "original",
+              "code": "00"
+            },
+            {
+              "scene": "two-fields-2018-09-17",
+              "world": "changed",
+              "code": "00"
+            }
+          ]
+        },
+        "quantity_error": {
+          "transitions": {
+            "00": 5,
+            "10": 4,
+            "11": 3
+          },
+          "both_worlds_both_orders": 1,
+          "same_outcome_windows": [
+            "unordered-2018-04-23"
+          ],
+          "per_response": [
+            {
+              "scene": "unordered-1999-10-18",
+              "world": "original",
+              "code": "00"
+            },
+            {
+              "scene": "unordered-1999-10-18",
+              "world": "changed",
+              "code": "00"
+            },
+            {
+              "scene": "daily-1999-11-15",
+              "world": "original",
+              "code": "00"
+            },
+            {
+              "scene": "daily-1999-11-15",
+              "world": "changed",
+              "code": "10"
+            },
+            {
+              "scene": "two-fields-1999-05-24",
+              "world": "original",
+              "code": "00"
+            },
+            {
+              "scene": "two-fields-1999-05-24",
+              "world": "changed",
+              "code": "10"
+            },
+            {
+              "scene": "unordered-2018-04-23",
+              "world": "original",
+              "code": "11"
+            },
+            {
+              "scene": "unordered-2018-04-23",
+              "world": "changed",
+              "code": "11"
+            },
+            {
+              "scene": "daily-2018-12-17",
+              "world": "original",
+              "code": "10"
+            },
+            {
+              "scene": "daily-2018-12-17",
+              "world": "changed",
+              "code": "00"
+            },
+            {
+              "scene": "two-fields-2018-09-17",
+              "world": "original",
+              "code": "11"
+            },
+            {
+              "scene": "two-fields-2018-09-17",
+              "world": "changed",
+              "code": "10"
+            }
+          ]
+        },
+        "qualitative_error": {
+          "transitions": {
+            "11": 9,
+            "00": 3
+          },
+          "both_worlds_both_orders": 3,
+          "same_outcome_windows": [
+            "unordered-1999-10-18",
+            "unordered-2018-04-23",
+            "two-fields-2018-09-17"
+          ],
+          "per_response": [
+            {
+              "scene": "unordered-1999-10-18",
+              "world": "original",
+              "code": "11"
+            },
+            {
+              "scene": "unordered-1999-10-18",
+              "world": "changed",
+              "code": "11"
+            },
+            {
+              "scene": "daily-1999-11-15",
+              "world": "original",
+              "code": "00"
+            },
+            {
+              "scene": "daily-1999-11-15",
+              "world": "changed",
+              "code": "11"
+            },
+            {
+              "scene": "two-fields-1999-05-24",
+              "world": "original",
+              "code": "00"
+            },
+            {
+              "scene": "two-fields-1999-05-24",
+              "world": "changed",
+              "code": "11"
+            },
+            {
+              "scene": "unordered-2018-04-23",
+              "world": "original",
+              "code": "11"
+            },
+            {
+              "scene": "unordered-2018-04-23",
+              "world": "changed",
+              "code": "11"
+            },
+            {
+              "scene": "daily-2018-12-17",
+              "world": "original",
+              "code": "11"
+            },
+            {
+              "scene": "daily-2018-12-17",
+              "world": "changed",
+              "code": "00"
+            },
+            {
+              "scene": "two-fields-2018-09-17",
+              "world": "original",
+              "code": "11"
+            },
+            {
+              "scene": "two-fields-2018-09-17",
+              "world": "changed",
+              "code": "11"
+            }
+          ]
+        },
+        "including_numeric": {
+          "transitions": {
+            "00": 9,
+            "11": 3
+          },
+          "both_worlds_both_orders": 0,
+          "same_outcome_windows": [],
+          "per_response": [
+            {
+              "scene": "unordered-1999-10-18",
+              "world": "original",
+              "code": "00"
+            },
+            {
+              "scene": "unordered-1999-10-18",
+              "world": "changed",
+              "code": "00"
+            },
+            {
+              "scene": "daily-1999-11-15",
+              "world": "original",
+              "code": "11"
+            },
+            {
+              "scene": "daily-1999-11-15",
+              "world": "changed",
+              "code": "00"
+            },
+            {
+              "scene": "two-fields-1999-05-24",
+              "world": "original",
+              "code": "11"
+            },
+            {
+              "scene": "two-fields-1999-05-24",
+              "world": "changed",
+              "code": "00"
+            },
+            {
+              "scene": "unordered-2018-04-23",
+              "world": "original",
+              "code": "00"
+            },
+            {
+              "scene": "unordered-2018-04-23",
+              "world": "changed",
+              "code": "00"
+            },
+            {
+              "scene": "daily-2018-12-17",
+              "world": "original",
+              "code": "00"
+            },
+            {
+              "scene": "daily-2018-12-17",
+              "world": "changed",
+              "code": "11"
+            },
+            {
+              "scene": "two-fields-2018-09-17",
+              "world": "original",
+              "code": "00"
+            },
+            {
+              "scene": "two-fields-2018-09-17",
+              "world": "changed",
+              "code": "00"
+            }
+          ]
+        }
+      },
+      "evidence": {
+        "relationship_correct": {
+          "transitions": {
+            "11": 5,
+            "01": 4,
+            "10": 2,
+            "00": 1
+          },
+          "both_worlds_both_orders": 1,
+          "same_outcome_windows": [
+            "unordered-1999-10-18"
+          ],
+          "per_response": [
+            {
+              "scene": "unordered-1999-10-18",
+              "world": "original",
+              "code": "11"
+            },
+            {
+              "scene": "unordered-1999-10-18",
+              "world": "changed",
+              "code": "11"
+            },
+            {
+              "scene": "daily-1999-11-15",
+              "world": "original",
+              "code": "11"
+            },
+            {
+              "scene": "daily-1999-11-15",
+              "world": "changed",
+              "code": "01"
+            },
+            {
+              "scene": "two-fields-1999-05-24",
+              "world": "original",
+              "code": "10"
+            },
+            {
+              "scene": "two-fields-1999-05-24",
+              "world": "changed",
+              "code": "11"
+            },
+            {
+              "scene": "unordered-2018-04-23",
+              "world": "original",
+              "code": "00"
+            },
+            {
+              "scene": "unordered-2018-04-23",
+              "world": "changed",
+              "code": "01"
+            },
+            {
+              "scene": "daily-2018-12-17",
+              "world": "original",
+              "code": "11"
+            },
+            {
+              "scene": "daily-2018-12-17",
+              "world": "changed",
+              "code": "01"
+            },
+            {
+              "scene": "two-fields-2018-09-17",
+              "world": "original",
+              "code": "10"
+            },
+            {
+              "scene": "two-fields-2018-09-17",
+              "world": "changed",
+              "code": "01"
+            }
+          ]
+        },
+        "strict": {
+          "transitions": {
+            "00": 7,
+            "01": 2,
+            "10": 2,
+            "11": 1
+          },
+          "both_worlds_both_orders": 0,
+          "same_outcome_windows": [],
+          "per_response": [
+            {
+              "scene": "unordered-1999-10-18",
+              "world": "original",
+              "code": "00"
+            },
+            {
+              "scene": "unordered-1999-10-18",
+              "world": "changed",
+              "code": "00"
+            },
+            {
+              "scene": "daily-1999-11-15",
+              "world": "original",
+              "code": "01"
+            },
+            {
+              "scene": "daily-1999-11-15",
+              "world": "changed",
+              "code": "00"
+            },
+            {
+              "scene": "two-fields-1999-05-24",
+              "world": "original",
+              "code": "10"
+            },
+            {
+              "scene": "two-fields-1999-05-24",
+              "world": "changed",
+              "code": "11"
+            },
+            {
+              "scene": "unordered-2018-04-23",
+              "world": "original",
+              "code": "00"
+            },
+            {
+              "scene": "unordered-2018-04-23",
+              "world": "changed",
+              "code": "00"
+            },
+            {
+              "scene": "daily-2018-12-17",
+              "world": "original",
+              "code": "00"
+            },
+            {
+              "scene": "daily-2018-12-17",
+              "world": "changed",
+              "code": "00"
+            },
+            {
+              "scene": "two-fields-2018-09-17",
+              "world": "original",
+              "code": "10"
+            },
+            {
+              "scene": "two-fields-2018-09-17",
+              "world": "changed",
+              "code": "01"
+            }
+          ]
+        },
+        "quantity_error": {
+          "transitions": {
+            "10": 3,
+            "00": 5,
+            "11": 2,
+            "01": 2
+          },
+          "both_worlds_both_orders": 0,
+          "same_outcome_windows": [],
+          "per_response": [
+            {
+              "scene": "unordered-1999-10-18",
+              "world": "original",
+              "code": "10"
+            },
+            {
+              "scene": "unordered-1999-10-18",
+              "world": "changed",
+              "code": "00"
+            },
+            {
+              "scene": "daily-1999-11-15",
+              "world": "original",
+              "code": "00"
+            },
+            {
+              "scene": "daily-1999-11-15",
+              "world": "changed",
+              "code": "11"
+            },
+            {
+              "scene": "two-fields-1999-05-24",
+              "world": "original",
+              "code": "01"
+            },
+            {
+              "scene": "two-fields-1999-05-24",
+              "world": "changed",
+              "code": "00"
+            },
+            {
+              "scene": "unordered-2018-04-23",
+              "world": "original",
+              "code": "10"
+            },
+            {
+              "scene": "unordered-2018-04-23",
+              "world": "changed",
+              "code": "01"
+            },
+            {
+              "scene": "daily-2018-12-17",
+              "world": "original",
+              "code": "00"
+            },
+            {
+              "scene": "daily-2018-12-17",
+              "world": "changed",
+              "code": "10"
+            },
+            {
+              "scene": "two-fields-2018-09-17",
+              "world": "original",
+              "code": "00"
+            },
+            {
+              "scene": "two-fields-2018-09-17",
+              "world": "changed",
+              "code": "11"
+            }
+          ]
+        },
+        "qualitative_error": {
+          "transitions": {
+            "11": 7,
+            "10": 2,
+            "01": 2,
+            "00": 1
+          },
+          "both_worlds_both_orders": 3,
+          "same_outcome_windows": [
+            "unordered-1999-10-18",
+            "unordered-2018-04-23",
+            "daily-2018-12-17"
+          ],
+          "per_response": [
+            {
+              "scene": "unordered-1999-10-18",
+              "world": "original",
+              "code": "11"
+            },
+            {
+              "scene": "unordered-1999-10-18",
+              "world": "changed",
+              "code": "11"
+            },
+            {
+              "scene": "daily-1999-11-15",
+              "world": "original",
+              "code": "10"
+            },
+            {
+              "scene": "daily-1999-11-15",
+              "world": "changed",
+              "code": "11"
+            },
+            {
+              "scene": "two-fields-1999-05-24",
+              "world": "original",
+              "code": "01"
+            },
+            {
+              "scene": "two-fields-1999-05-24",
+              "world": "changed",
+              "code": "00"
+            },
+            {
+              "scene": "unordered-2018-04-23",
+              "world": "original",
+              "code": "11"
+            },
+            {
+              "scene": "unordered-2018-04-23",
+              "world": "changed",
+              "code": "11"
+            },
+            {
+              "scene": "daily-2018-12-17",
+              "world": "original",
+              "code": "11"
+            },
+            {
+              "scene": "daily-2018-12-17",
+              "world": "changed",
+              "code": "11"
+            },
+            {
+              "scene": "two-fields-2018-09-17",
+              "world": "original",
+              "code": "01"
+            },
+            {
+              "scene": "two-fields-2018-09-17",
+              "world": "changed",
+              "code": "10"
+            }
+          ]
+        },
+        "including_numeric": {
+          "transitions": {
+            "00": 8,
+            "01": 1,
+            "10": 2,
+            "11": 1
+          },
+          "both_worlds_both_orders": 0,
+          "same_outcome_windows": [],
+          "per_response": [
+            {
+              "scene": "unordered-1999-10-18",
+              "world": "original",
+              "code": "00"
+            },
+            {
+              "scene": "unordered-1999-10-18",
+              "world": "changed",
+              "code": "00"
+            },
+            {
+              "scene": "daily-1999-11-15",
+              "world": "original",
+              "code": "01"
+            },
+            {
+              "scene": "daily-1999-11-15",
+              "world": "changed",
+              "code": "00"
+            },
+            {
+              "scene": "two-fields-1999-05-24",
+              "world": "original",
+              "code": "10"
+            },
+            {
+              "scene": "two-fields-1999-05-24",
+              "world": "changed",
+              "code": "11"
+            },
+            {
+              "scene": "unordered-2018-04-23",
+              "world": "original",
+              "code": "00"
+            },
+            {
+              "scene": "unordered-2018-04-23",
+              "world": "changed",
+              "code": "00"
+            },
+            {
+              "scene": "daily-2018-12-17",
+              "world": "original",
+              "code": "00"
+            },
+            {
+              "scene": "daily-2018-12-17",
+              "world": "changed",
+              "code": "00"
+            },
+            {
+              "scene": "two-fields-2018-09-17",
+              "world": "original",
+              "code": "10"
+            },
+            {
+              "scene": "two-fields-2018-09-17",
+              "world": "changed",
+              "code": "00"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

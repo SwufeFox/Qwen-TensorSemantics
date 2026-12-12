@@ -1,0 +1,17 @@
+{
+  "registered_utc": "2026-12-12T07:13:15.633400+00:00",
+  "motivation": "Full caption probabilities can prefer their own source overwhelmingly at the written digits even when the model chooses the wrong relation in free generation. At which point does factual evidence change word choice? Reuse all existing contexts and native token logits. This is an exploratory reanalysis of seen contrasts, not a held-out validation or a new generation score.",
+  "material": [
+    "ee522cfce4b5302f11ae3d125434383bfccff94dd2b2e86e1d0c7c266da1ec2b",
+    "a792497016366ca7e1f55350eebc552cbbd81e6bf6ff0bc83ce0d128d05e51a5",
+    "5caa14934331e5dcd5e36b1702645b748e8a0d20e0c3f6e6ec723cce462173fd"
+  ],
+  "related": [
+    "https://arxiv.org/abs/2305.14739",
+    "https://arxiv.org/abs/2311.16922",
+    "https://arxiv.org/abs/2607.25196",
+    "https://arxiv.org/abs/2611.30460"
+  ],
+  "metric": "First native token where the two sequences diverge, all 14 sentences pairs. Compute log odds true vs false for exactly those two continuations after the shared prefix per world, with no softmax renormalization needed. Include words, labels and punctuation. This is a conditional diagnostic of one step, not winning over the entire vocabulary, not always the semantic verb, and not a completion. Report both worlds correct, first-token interaction, plus the strongest absolute disagreement along the common prefix as a numerical stability check. Report all trained weights but only use the exact matched unadapted mask with its own parent for contrast.",
+  "intervention": "Single fixed context-aware correction factor of one. For each unchanged prefix and candidate pair use 2*full log odds minus masked log odds, neither candidate filtered; any normalizer cancels at the shared prefix only. Same number, unit, axes and fixed digit format in the visible vs hidden control. Count helpful and harmful flips, ties, report each individual case. As a directional perturbation control, compare to all 256 sign reversals of the same correction at the 8-window level, keeping paired worlds together. Effects from this analysis do not authorize a claim about long-form generation. No conditioning on observed success or individual words."
+}

@@ -1,0 +1,763 @@
+{
+  "provenance": "These are held-out probes and adaptive followups, not one test split. Each sampled economic window is one unit. No score or prefix was used as a deployment threshold. Model-assisted assessment is imperfect and primary and alternative adjudications remain reported.",
+  "source_sha256": "39b412a5ff04700afc1a6c3ff7f6bd34b458f714bf65fe286a98df347bbdfbd1",
+  "checkpoint_index": {
+    "fit/matched": {
+      "path": "records/qwen-evidence/perception-decoder-746/gpu/fit/matched/language.pt",
+      "input": "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "last_step": 88,
+      "language": "a9ed50c50a0747070015d559236a7e737e2d6ac37cc9c42d2154e4a02104f84b",
+      "peak_gib": 30.445100784301758,
+      "parameters": 1277952,
+      "seconds": 73.00382920699667,
+      "objective": "equal-view caption CE including EOS"
+    },
+    "fit/decorrelated": {
+      "path": "records/qwen-evidence/perception-decoder-746/gpu/fit/decorrelated/language.pt",
+      "input": "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "last_step": 88,
+      "language": "da2243ffc9123d49e95258fcd64b40ad5ddabbab584efbd3329378f5e13a25b0",
+      "peak_gib": 30.45005226135254,
+      "parameters": 1277952,
+      "seconds": 71.29673477601682,
+      "objective": "equal-view caption CE including EOS"
+    },
+    "preference/preference": {
+      "path": "records/qwen-evidence/perception-decoder-746/gpu/preference/preference/language.pt",
+      "input": "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "last_step": 88,
+      "language": "f84482a07c242fd3b70a499e81e2f29ef806a567af3c5736dcbe1dc7d0527e16",
+      "peak_gib": 70.74053573608398,
+      "parameters": 1277952,
+      "seconds": 168.59147840699916,
+      "objective": "reference-relative assignment preference with per-caption drift penalty"
+    },
+    "preference/balanced": {
+      "path": "records/qwen-evidence/perception-decoder-746/gpu/preference/balanced/language.pt",
+      "input": "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "last_step": 88,
+      "language": "873f42b9c0625d47acb9876278b3413dd5935d3d50d6b71e6859632f99d3833e",
+      "peak_gib": 70.74053573608398,
+      "parameters": 1277952,
+      "seconds": 168.65686076299608,
+      "objective": "reference-relative assignment preference with per-caption drift penalty"
+    },
+    "scope/evidence": {
+      "path": "records/qwen-evidence/perception-decoder-746/gpu/scope/evidence/language.pt",
+      "input": "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "last_step": 88,
+      "language": "5167af75d622b5fd0aaedefdefe69a31604c3efe824ff293dc60333599609bb7",
+      "peak_gib": 30.475794315338135,
+      "parameters": 1277952,
+      "seconds": 71.31965497699639,
+      "objective": "equal-view caption CE including EOS"
+    },
+    "scope/relation": {
+      "path": "records/qwen-evidence/perception-decoder-746/gpu/scope/relation/language.pt",
+      "input": "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "last_step": 88,
+      "language": "049cc8f2a45ca47535ca3952097c6aa1a97d8769e53339643dd3a2e2bb44d0da",
+      "peak_gib": 30.475794315338135,
+      "parameters": 1277952,
+      "seconds": 71.52377299600448,
+      "objective": "equal-view caption CE including EOS"
+    },
+    "scope/balanced": {
+      "path": "records/qwen-evidence/perception-decoder-746/gpu/scope/balanced/language.pt",
+      "input": "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "last_step": 88,
+      "language": "18acadf4611b42ab5ab8348d004c21cba490e9af85b856ae9a9d5294c86ac7dd",
+      "peak_gib": 30.475794315338135,
+      "parameters": 1277952,
+      "seconds": 71.73859021700264,
+      "objective": "equal-view caption CE including EOS"
+    }
+  },
+  "original_arm_summaries": {
+    "transfer": {
+      "file": "records/qwen-evidence/perception-decoder-746/transfer/outcomes.json",
+      "metrics": {
+        "text": {
+          "primary": {
+            "answers": 16,
+            "relationship_correct": 15,
+            "paired_relationship": 7,
+            "strict": 5,
+            "quantity_error": 2,
+            "qualitative_error": 11,
+            "completed": 16,
+            "complete_clean_both": 1,
+            "clean_including_quantity": 5
+          },
+          "replicate": {
+            "answers": 16,
+            "relationship_correct": 13,
+            "paired_relationship": 5,
+            "strict": 5,
+            "quantity_error": 2,
+            "qualitative_error": 11,
+            "completed": 16,
+            "complete_clean_both": 1,
+            "clean_including_quantity": 5
+          },
+          "single_table_check": {
+            "passes_facts": 1,
+            "false_direction_or_scope": 12,
+            "false_quote": 3,
+            "unsupported_inference": 10,
+            "supported_relation": 16,
+            "strict": 5,
+            "supplemental_joint": 1,
+            "n": 16,
+            "windows": 8,
+            "both_supplemental": 0,
+            "unverified_despite_strict": 4
+          }
+        },
+        "place": {
+          "primary": {
+            "answers": 16,
+            "relationship_correct": 14,
+            "paired_relationship": 6,
+            "strict": 7,
+            "quantity_error": 3,
+            "qualitative_error": 9,
+            "completed": 16,
+            "complete_clean_both": 2,
+            "clean_including_quantity": 7
+          },
+          "replicate": {
+            "answers": 16,
+            "relationship_correct": 12,
+            "paired_relationship": 4,
+            "strict": 6,
+            "quantity_error": 4,
+            "qualitative_error": 10,
+            "completed": 16,
+            "complete_clean_both": 1,
+            "clean_including_quantity": 6
+          },
+          "single_table_check": {
+            "passes_facts": 0,
+            "false_direction_or_scope": 12,
+            "false_quote": 4,
+            "unsupported_inference": 10,
+            "supported_relation": 16,
+            "strict": 7,
+            "supplemental_joint": 0,
+            "n": 16,
+            "windows": 8,
+            "both_supplemental": 0,
+            "unverified_despite_strict": 7
+          }
+        },
+        "place_blank": {
+          "primary": {
+            "answers": 16,
+            "relationship_correct": 2,
+            "paired_relationship": 0,
+            "strict": 0,
+            "quantity_error": 14,
+            "qualitative_error": 16,
+            "completed": 16,
+            "complete_clean_both": 0,
+            "clean_including_quantity": 0
+          },
+          "replicate": {
+            "answers": 16,
+            "relationship_correct": 1,
+            "paired_relationship": 0,
+            "strict": 0,
+            "quantity_error": 14,
+            "qualitative_error": 16,
+            "completed": 16,
+            "complete_clean_both": 0,
+            "clean_including_quantity": 0
+          },
+          "single_table_check": {
+            "passes_facts": 0,
+            "false_direction_or_scope": 16,
+            "false_quote": 14,
+            "unsupported_inference": 7,
+            "supported_relation": 13,
+            "strict": 0,
+            "supplemental_joint": 0,
+            "n": 16,
+            "windows": 8,
+            "both_supplemental": 0,
+            "unverified_despite_strict": 0
+          }
+        },
+        "matched": {
+          "primary": {
+            "answers": 16,
+            "relationship_correct": 12,
+            "paired_relationship": 5,
+            "strict": 2,
+            "quantity_error": 6,
+            "qualitative_error": 14,
+            "completed": 16,
+            "complete_clean_both": 0,
+            "clean_including_quantity": 2
+          },
+          "replicate": {
+            "answers": 16,
+            "relationship_correct": 10,
+            "paired_relationship": 4,
+            "strict": 2,
+            "quantity_error": 5,
+            "qualitative_error": 14,
+            "completed": 16,
+            "complete_clean_both": 0,
+            "clean_including_quantity": 2
+          },
+          "single_table_check": {
+            "passes_facts": 2,
+            "false_direction_or_scope": 14,
+            "false_quote": 7,
+            "unsupported_inference": 7,
+            "supported_relation": 16,
+            "strict": 2,
+            "supplemental_joint": 2,
+            "n": 16,
+            "windows": 8,
+            "both_supplemental": 0,
+            "unverified_despite_strict": 0
+          }
+        },
+        "decorrelated": {
+          "primary": {
+            "answers": 16,
+            "relationship_correct": 11,
+            "paired_relationship": 3,
+            "strict": 1,
+            "quantity_error": 8,
+            "qualitative_error": 15,
+            "completed": 16,
+            "complete_clean_both": 0,
+            "clean_including_quantity": 1
+          },
+          "replicate": {
+            "answers": 16,
+            "relationship_correct": 10,
+            "paired_relationship": 3,
+            "strict": 1,
+            "quantity_error": 8,
+            "qualitative_error": 15,
+            "completed": 16,
+            "complete_clean_both": 0,
+            "clean_including_quantity": 1
+          },
+          "single_table_check": {
+            "passes_facts": 1,
+            "false_direction_or_scope": 15,
+            "false_quote": 9,
+            "unsupported_inference": 6,
+            "supported_relation": 14,
+            "strict": 1,
+            "supplemental_joint": 1,
+            "n": 16,
+            "windows": 8,
+            "both_supplemental": 0,
+            "unverified_despite_strict": 0
+          }
+        },
+        "masked_matched": {
+          "primary": {
+            "answers": 16,
+            "relationship_correct": 2,
+            "paired_relationship": 0,
+            "strict": 0,
+            "quantity_error": 14,
+            "qualitative_error": 16,
+            "completed": 16,
+            "complete_clean_both": 0,
+            "clean_including_quantity": 0
+          },
+          "replicate": {
+            "answers": 16,
+            "relationship_correct": 2,
+            "paired_relationship": 0,
+            "strict": 0,
+            "quantity_error": 14,
+            "qualitative_error": 16,
+            "completed": 16,
+            "complete_clean_both": 0,
+            "clean_including_quantity": 0
+          },
+          "single_table_check": {
+            "passes_facts": 0,
+            "false_direction_or_scope": 16,
+            "false_quote": 16,
+            "unsupported_inference": 6,
+            "supported_relation": 6,
+            "strict": 0,
+            "supplemental_joint": 0,
+            "n": 16,
+            "windows": 8,
+            "both_supplemental": 0,
+            "unverified_despite_strict": 0
+          }
+        }
+      }
+    },
+    "fresh": {
+      "file": "records/qwen-evidence/perception-decoder-746/fresh/outcomes.json",
+      "metrics": {
+        "text": {
+          "primary": {
+            "answers": 16,
+            "relationship_correct": 13,
+            "paired_relationship": 5,
+            "strict": 4,
+            "quantity_error": 4,
+            "qualitative_error": 12,
+            "completed": 16,
+            "complete_clean_both": 1,
+            "clean_including_quantity": 4
+          },
+          "replicate": {
+            "answers": 16,
+            "relationship_correct": 13,
+            "paired_relationship": 5,
+            "strict": 4,
+            "quantity_error": 4,
+            "qualitative_error": 12,
+            "completed": 16,
+            "complete_clean_both": 1,
+            "clean_including_quantity": 4
+          },
+          "single_table_check": {
+            "passes_facts": 3,
+            "false_direction_or_scope": 11,
+            "false_quote": 4,
+            "unsupported_inference": 8,
+            "supported_relation": 16,
+            "strict": 4,
+            "supplemental_joint": 3,
+            "n": 16,
+            "windows": 8,
+            "both_supplemental": 0,
+            "unverified_despite_strict": 1
+          }
+        },
+        "place": {
+          "primary": {
+            "answers": 16,
+            "relationship_correct": 14,
+            "paired_relationship": 6,
+            "strict": 3,
+            "quantity_error": 4,
+            "qualitative_error": 12,
+            "completed": 16,
+            "complete_clean_both": 1,
+            "clean_including_quantity": 3
+          },
+          "replicate": {
+            "answers": 16,
+            "relationship_correct": 14,
+            "paired_relationship": 6,
+            "strict": 3,
+            "quantity_error": 4,
+            "qualitative_error": 12,
+            "completed": 16,
+            "complete_clean_both": 1,
+            "clean_including_quantity": 3
+          },
+          "single_table_check": {
+            "passes_facts": 2,
+            "false_direction_or_scope": 12,
+            "false_quote": 4,
+            "unsupported_inference": 8,
+            "supported_relation": 16,
+            "strict": 3,
+            "supplemental_joint": 2,
+            "n": 16,
+            "windows": 8,
+            "both_supplemental": 1,
+            "unverified_despite_strict": 1
+          }
+        },
+        "matched": {
+          "primary": {
+            "answers": 16,
+            "relationship_correct": 12,
+            "paired_relationship": 5,
+            "strict": 3,
+            "quantity_error": 7,
+            "qualitative_error": 13,
+            "completed": 16,
+            "complete_clean_both": 0,
+            "clean_including_quantity": 2
+          },
+          "replicate": {
+            "answers": 16,
+            "relationship_correct": 10,
+            "paired_relationship": 4,
+            "strict": 3,
+            "quantity_error": 7,
+            "qualitative_error": 13,
+            "completed": 16,
+            "complete_clean_both": 0,
+            "clean_including_quantity": 2
+          },
+          "single_table_check": {
+            "passes_facts": 2,
+            "false_direction_or_scope": 13,
+            "false_quote": 8,
+            "unsupported_inference": 7,
+            "supported_relation": 15,
+            "strict": 3,
+            "supplemental_joint": 2,
+            "n": 16,
+            "windows": 8,
+            "both_supplemental": 0,
+            "unverified_despite_strict": 1
+          }
+        },
+        "preference": {
+          "primary": {
+            "answers": 16,
+            "relationship_correct": 11,
+            "paired_relationship": 5,
+            "strict": 3,
+            "quantity_error": 9,
+            "qualitative_error": 12,
+            "completed": 16,
+            "complete_clean_both": 1,
+            "clean_including_quantity": 2
+          },
+          "replicate": {
+            "answers": 16,
+            "relationship_correct": 11,
+            "paired_relationship": 5,
+            "strict": 3,
+            "quantity_error": 9,
+            "qualitative_error": 12,
+            "completed": 16,
+            "complete_clean_both": 1,
+            "clean_including_quantity": 2
+          },
+          "single_table_check": {
+            "passes_facts": 2,
+            "false_direction_or_scope": 12,
+            "false_quote": 8,
+            "unsupported_inference": 9,
+            "supported_relation": 16,
+            "strict": 3,
+            "supplemental_joint": 1,
+            "n": 16,
+            "windows": 8,
+            "both_supplemental": 0,
+            "unverified_despite_strict": 2
+          }
+        },
+        "balanced": {
+          "primary": {
+            "answers": 16,
+            "relationship_correct": 13,
+            "paired_relationship": 5,
+            "strict": 2,
+            "quantity_error": 4,
+            "qualitative_error": 11,
+            "completed": 16,
+            "complete_clean_both": 1,
+            "clean_including_quantity": 2
+          },
+          "replicate": {
+            "answers": 16,
+            "relationship_correct": 13,
+            "paired_relationship": 5,
+            "strict": 2,
+            "quantity_error": 4,
+            "qualitative_error": 11,
+            "completed": 16,
+            "complete_clean_both": 1,
+            "clean_including_quantity": 2
+          },
+          "single_table_check": {
+            "passes_facts": 2,
+            "false_direction_or_scope": 12,
+            "false_quote": 5,
+            "unsupported_inference": 8,
+            "supported_relation": 16,
+            "strict": 2,
+            "supplemental_joint": 2,
+            "n": 16,
+            "windows": 8,
+            "both_supplemental": 1,
+            "unverified_despite_strict": 0
+          }
+        },
+        "masked_preference": {
+          "primary": {
+            "answers": 16,
+            "relationship_correct": 2,
+            "paired_relationship": 0,
+            "strict": 1,
+            "quantity_error": 16,
+            "qualitative_error": 13,
+            "completed": 16,
+            "complete_clean_both": 0,
+            "clean_including_quantity": 0
+          },
+          "replicate": {
+            "answers": 16,
+            "relationship_correct": 2,
+            "paired_relationship": 0,
+            "strict": 1,
+            "quantity_error": 16,
+            "qualitative_error": 13,
+            "completed": 16,
+            "complete_clean_both": 0,
+            "clean_including_quantity": 0
+          },
+          "single_table_check": {
+            "passes_facts": 0,
+            "false_direction_or_scope": 13,
+            "false_quote": 14,
+            "unsupported_inference": 16,
+            "supported_relation": 7,
+            "strict": 1,
+            "supplemental_joint": 0,
+            "n": 16,
+            "windows": 8,
+            "both_supplemental": 0,
+            "unverified_despite_strict": 1
+          }
+        }
+      }
+    },
+    "ordering": {
+      "file": "records/qwen-evidence/perception-decoder-746/ordering/outcomes.json",
+      "metrics": {
+        "observations-place": {
+          "primary": {
+            "answers": 16,
+            "relationship_correct": 13,
+            "paired_relationship": 5,
+            "strict": 5,
+            "quantity_error": 4,
+            "qualitative_error": 8,
+            "completed": 16,
+            "complete_clean_both": 0,
+            "clean_including_quantity": 5
+          },
+          "replicate": {
+            "answers": 16,
+            "relationship_correct": 10,
+            "paired_relationship": 3,
+            "strict": 6,
+            "quantity_error": 4,
+            "qualitative_error": 7,
+            "completed": 16,
+            "complete_clean_both": 1,
+            "clean_including_quantity": 6
+          },
+          "single_table_check": {
+            "passes_facts": 4,
+            "false_direction_or_scope": 7,
+            "false_quote": 4,
+            "unsupported_inference": 10,
+            "supported_relation": 15,
+            "strict": 5,
+            "supplemental_joint": 3,
+            "n": 16,
+            "windows": 8,
+            "both_supplemental": 0,
+            "unverified_despite_strict": 2
+          }
+        },
+        "observations-text": {
+          "primary": {
+            "answers": 16,
+            "relationship_correct": 13,
+            "paired_relationship": 6,
+            "strict": 7,
+            "quantity_error": 2,
+            "qualitative_error": 6,
+            "completed": 16,
+            "complete_clean_both": 1,
+            "clean_including_quantity": 7
+          },
+          "replicate": {
+            "answers": 16,
+            "relationship_correct": 11,
+            "paired_relationship": 5,
+            "strict": 6,
+            "quantity_error": 3,
+            "qualitative_error": 6,
+            "completed": 16,
+            "complete_clean_both": 2,
+            "clean_including_quantity": 6
+          },
+          "single_table_check": {
+            "passes_facts": 4,
+            "false_direction_or_scope": 6,
+            "false_quote": 2,
+            "unsupported_inference": 12,
+            "supported_relation": 16,
+            "strict": 7,
+            "supplemental_joint": 1,
+            "n": 16,
+            "windows": 8,
+            "both_supplemental": 0,
+            "unverified_despite_strict": 6
+          }
+        },
+        "observations-place_blank": {
+          "primary": {
+            "answers": 16,
+            "relationship_correct": 0,
+            "paired_relationship": 0,
+            "strict": 0,
+            "quantity_error": 16,
+            "qualitative_error": 14,
+            "completed": 16,
+            "complete_clean_both": 0,
+            "clean_including_quantity": 0
+          },
+          "replicate": {
+            "answers": 16,
+            "relationship_correct": 0,
+            "paired_relationship": 0,
+            "strict": 0,
+            "quantity_error": 16,
+            "qualitative_error": 16,
+            "completed": 16,
+            "complete_clean_both": 0,
+            "clean_including_quantity": 0
+          },
+          "single_table_check": {
+            "passes_facts": 0,
+            "false_direction_or_scope": 12,
+            "false_quote": 16,
+            "unsupported_inference": 11,
+            "supported_relation": 11,
+            "strict": 0,
+            "supplemental_joint": 0,
+            "n": 16,
+            "windows": 8,
+            "both_supplemental": 0,
+            "unverified_despite_strict": 0
+          }
+        },
+        "claim-place": {
+          "primary": {
+            "answers": 16,
+            "relationship_correct": 8,
+            "paired_relationship": 2,
+            "strict": 0,
+            "quantity_error": 6,
+            "qualitative_error": 16,
+            "completed": 15,
+            "complete_clean_both": 0,
+            "clean_including_quantity": 0
+          },
+          "replicate": {
+            "answers": 16,
+            "relationship_correct": 8,
+            "paired_relationship": 3,
+            "strict": 0,
+            "quantity_error": 6,
+            "qualitative_error": 16,
+            "completed": 15,
+            "complete_clean_both": 0,
+            "clean_including_quantity": 0
+          },
+          "single_table_check": {
+            "passes_facts": 0,
+            "false_direction_or_scope": 13,
+            "false_quote": 6,
+            "unsupported_inference": 8,
+            "supported_relation": 15,
+            "strict": 0,
+            "supplemental_joint": 0,
+            "n": 16,
+            "windows": 8,
+            "both_supplemental": 0,
+            "unverified_despite_strict": 0
+          }
+        },
+        "claim-text": {
+          "primary": {
+            "answers": 16,
+            "relationship_correct": 6,
+            "paired_relationship": 2,
+            "strict": 0,
+            "quantity_error": 6,
+            "qualitative_error": 15,
+            "completed": 16,
+            "complete_clean_both": 0,
+            "clean_including_quantity": 0
+          },
+          "replicate": {
+            "answers": 16,
+            "relationship_correct": 7,
+            "paired_relationship": 3,
+            "strict": 0,
+            "quantity_error": 6,
+            "qualitative_error": 14,
+            "completed": 16,
+            "complete_clean_both": 0,
+            "clean_including_quantity": 0
+          },
+          "single_table_check": {
+            "passes_facts": 0,
+            "false_direction_or_scope": 14,
+            "false_quote": 6,
+            "unsupported_inference": 6,
+            "supported_relation": 15,
+            "strict": 0,
+            "supplemental_joint": 0,
+            "n": 16,
+            "windows": 8,
+            "both_supplemental": 0,
+            "unverified_despite_strict": 0
+          }
+        },
+        "claim-place_blank": {
+          "primary": {
+            "answers": 16,
+            "relationship_correct": 2,
+            "paired_relationship": 0,
+            "strict": 0,
+            "quantity_error": 16,
+            "qualitative_error": 16,
+            "completed": 8,
+            "complete_clean_both": 0,
+            "clean_including_quantity": 0
+          },
+          "replicate": {
+            "answers": 16,
+            "relationship_correct": 2,
+            "paired_relationship": 0,
+            "strict": 0,
+            "quantity_error": 16,
+            "qualitative_error": 16,
+            "completed": 8,
+            "complete_clean_both": 0,
+            "clean_including_quantity": 0
+          },
+          "single_table_check": {
+            "passes_facts": 0,
+            "false_direction_or_scope": 16,
+            "false_quote": 16,
+            "unsupported_inference": 6,
+            "supported_relation": 8,
+            "strict": 0,
+            "supplemental_joint": 0,
+            "n": 16,
+            "windows": 8,
+            "both_supplemental": 0,
+            "unverified_despite_strict": 0
+          }
+        }
+      }
+    }
+  },
+  "author_free_transfer": "records/qwen-evidence/perception-decoder-746/nocitations/agreement.json",
+  "first_different": "records/qwen-evidence/perception-decoder-746/nocitations/first-divergence/summary.json",
+  "training_data": "records/qwen-evidence/perception-decoder-746/fit/pairs.jsonl",
+  "joint_issues": "records/qwen-evidence/perception-decoder-746/entailment/results.json"
+}

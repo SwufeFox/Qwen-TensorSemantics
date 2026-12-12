@@ -1,0 +1,29 @@
+{
+  "registered_utc": "2026-12-12T00:50:21.050661+00:00",
+  "purpose": "Identify digit-specific effects after removing every input difference from the mean-digit mask, and test whether compact embeddings preserve that signal without a task head.",
+  "cohorts": {
+    "confirmation": [
+      "daily-2026-03-05",
+      "unordered-2026-01-05",
+      "two-fields-2026-06-01",
+      "treasury-2016-05-23"
+    ],
+    "previously_used": [
+      "daily-2026-04-16",
+      "unordered-2026-05-11",
+      "two-fields-2026-02-26",
+      "treasury-2016-02-08"
+    ]
+  },
+  "source_files": {
+    "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/independent-confirmation/open/test.objects.jsonl": "caf0f00785e087840671a3c1579d17320b7700961f73607d4e49ec44e2ac5d95",
+    "records/qwen-evidence/perception-744/object-alignment/native-thinking/panel/test.objects.jsonl": "fa76c8fe088a346f9b7658c7e50c41dc01166390261e49f1c36a0655c0e9ee7a"
+  },
+  "reason": "All four pre-registered pairs have distinct masked input sequences, leaving sign and spelling cues. Keep the original schedule unchanged. This supplementary evaluation uses no model-generated answer to create examples. Report cohorts separately.",
+  "transformation": "Take the original object and permute whole scalar cells or entire unordered bags within the same field and the same displayed sign, exponent punctuation, width, decimal, zero/visibility and multiplicity pattern. Sort bag members only for matching and presentation. Each shape class has a deterministic pseudorandom cyclic derangement seeded by its physical source and field name, without conditioning on any answer. No added observations, clipping or task labels.",
+  "validation": "Assert the full numerical views differ, the full masks are bit-identical in a native symbolic basis and in the actual GPU model. Preserve every visible value with exact multiplicity, all fields, labels and units.",
+  "test": "Independent model authors write two different pairs of high-level, open relational descriptions per physical source without numbers or quoted values. Each statement must hold in only one object. Use a separate blinded verifier with both full objects and every claim before scoring. Retain all failed verifications. Contrast same-meaning captions linked both ways, separately from generation and in their own denominator.",
+  "arms": "Exact text, fixed original-unit learned digits, their literal shape control, compact raw trained, historical scalar-only encoder, and the last two matched and balanced compact continuations. Frozen 9B language weights. Same score protocol for every arm. No test-trained parameters.",
+  "primary": "Score all verified pairs by whether BOTH input views prefer their own statement. Also report sign of interaction, ties, by-window scores and mean input positions. The unconditional preference of one sentence on both views does not count. Separately report test-set history and cluster dependency within each physical source.",
+  "resource_bound": "Single pass of existing serial teacher-forced scoring after the registered generation. No Qwen-generated explanations or optimizing on the resulting choices."
+}

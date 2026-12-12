@@ -1,0 +1,37 @@
+{
+  "first_observation": {
+    "observed_utc": "2026-12-12T00:46:13.421322+00:00",
+    "usage": [
+      "Current balance: 937.02 compute units",
+      "Usage rate: 0.00/hr",
+      "Active assignments: 0"
+    ],
+    "balance_cu": 937.02,
+    "none_active": true,
+    "named_session": "tensor-confirm-745",
+    "listed_hardware": null
+  },
+  "requested_shapes": [
+    "standard",
+    "high-memory"
+  ],
+  "results": [
+    "Service Unavailable",
+    "Service Unavailable"
+  ],
+  "server_reconciliation": {
+    "observed_utc": "2026-12-12T00:47:44.672958+00:00",
+    "usage": [
+      "Current balance: 937.02 compute units",
+      "Usage rate: 0.00/hr",
+      "Active assignments: 0"
+    ],
+    "balance_cu": 937.02,
+    "none_active": true,
+    "named_session": "tensor-confirm-745",
+    "listed_hardware": null
+  },
+  "controller_before_sha256": "43bcc343e03397ab4d9a2c345aad4acb0b0451d25c5f1ca32496ede58b44d5c5",
+  "controller_after_sha256": "85ff41e38317a7ecbcd477bce17b37124bef647aa8ffbbd050597dd20682ee1f",
+  "change": "Handle temporary capacity failures only after server-side assignment reconciliation. The input archive and scoring criteria are unchanged."
+}

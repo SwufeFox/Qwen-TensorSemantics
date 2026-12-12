@@ -7,7 +7,9 @@ from types import SimpleNamespace
 import pytest
 import torch
 
-from scripts.qwen_perception_brief_fit import _source_contrast, _training_views, caption_loss, load_pairs, main, pair_schedule
+from scripts.qwen_perception_brief_fit import (
+    _first_difference, _source_contrast, _source_preference, _training_views, caption_loss, load_pairs, main, pair_schedule,
+)
 
 
 def test_caption_control_has_equal_conditional_exposure_for_each_input():
@@ -78,6 +80,15 @@ def test_two_caption_mode_still_trains_both_worlds_per_update(tmp_path):
         assert [descriptions['A', target] for _, target in views] == expected
 
 
+@pytest.mark.parametrize('prompt', [' ', {'original': 'true', 'changed': 'false'}])
+def test_shared_training_prompt_cannot_be_empty_or_reveal_world_by_construction(tmp_path, prompt):
+    objects = write_rows(tmp_path / 'objects', [dict(id='A', original={}, changed={}, prompt=prompt)])
+    targets = write_rows(tmp_path / 'targets', [dict(id='A', world='original', caption='true'),
+                                                dict(id='A', world='changed', caption='false')])
+    with pytest.raises(ValueError, match='shared'):
+        load_pairs(objects, targets)
+
+
 @pytest.mark.parametrize('polarity', [-1, 1])
 def test_contrast_zero_margin_gradient(polarity):
     cells = torch.full((4,), 2., requires_grad=True)
@@ -112,6 +123,26 @@ def test_within_object_contrast_penalizes_one_incorrect_caption_preference(polar
     assert abs(cells.grad[3]) < 0.00001
 
 
+def test_reference_preference_ignores_existing_bias_and_penalizes_shared_drift():
+    reference = torch.tensor([2., 8., 5., 1.])
+    gain, rank, anchor = _source_preference(reference, reference, 1, .1)
+    assert gain == 0 and anchor == 0 and rank.item() == pytest.approx(.1 * math.log(2))
+    shift = torch.tensor([1., -2., 1., -2.])
+    gain2, rank2, anchor2 = _source_preference(reference + shift, reference, 1, .1)
+    assert gain2 == 0 and rank2 == rank and anchor2 == pytest.approx(12.5)
+
+
+@pytest.mark.parametrize('polarity', [-1, 1])
+def test_preference_trains_both_source_directions_without_rewarding_shared_style(polarity):
+    reference = torch.tensor([.25, 1., 1., .5])
+    current = reference.clone().requires_grad_(True)
+    _, rank, penalty = _source_preference(current, reference, polarity, .1)
+    (rank + penalty).backward()
+    torch.testing.assert_close(current.grad, polarity * torch.tensor([.25, -.25, -.25, .25]))
+    gain, improved, drift = _source_preference(current.detach() - current.grad, reference, polarity, .1)
+    assert gain * polarity > 0 and improved < rank and drift == 0
+
+
 def test_decorrelated_polarities_balance_within_each_two_epoch_cycle():
     schedule = list(pair_schedule(7, 4, 83, 'decorrelated'))
     for cycle in (0, 1):
@@ -127,6 +158,33 @@ def test_source_contrast_and_published_cli_are_incompatible(monkeypatch, capsys)
         main()
     assert error.value.code == 2
     assert 'not allowed with argument --published-captions' in capsys.readouterr().err
+
+
+@pytest.mark.parametrize('left,right,common', [([4, 7], [3, 7], 0), ([4, 3, 4], [4, 3, 7], 2),
+                                               ([4, 3], [4, 3, 7], 2), ([4, 3, 7], [4, 3], 2)])
+def test_only_the_first_different_token_or_stop_is_scored(left, right, common):
+    from transformers import LlamaConfig, LlamaForCausalLM
+
+    with torch.random.fork_rng(devices=[]):
+        torch.manual_seed(754)
+        lm = LlamaForCausalLM(LlamaConfig(vocab_size=16, hidden_size=8, intermediate_size=16, num_hidden_layers=1,
+                                         num_attention_heads=1, num_key_value_heads=1)).eval()
+    tokenizer = SimpleNamespace(eos_token_id=2)
+    position = _first_difference(left, right)
+    assert position == common
+    with torch.no_grad():
+        prefix = lm.get_input_embeddings()(torch.tensor([11, 12]))
+        context = torch.tensor([[11, 12, 5, *left[:common]]])
+        native = lm(input_ids=context, use_cache=False).logits[0, -1].log_softmax(-1)
+        for ids in (left, right):
+            loss, count = caption_loss(lm, tokenizer, prefix, [5], ids, position=position)
+            assert count == 1
+            torch.testing.assert_close(loss, -native[(ids + [2])[common]])
+
+
+def test_identical_tokenizations_have_no_discriminating_supervision():
+    with pytest.raises(ValueError, match='identical'):
+        _first_difference([1, 2], [1, 2])
 
 
 def test_caption_gradient_reaches_the_numeric_prefix_through_a_frozen_decoder():

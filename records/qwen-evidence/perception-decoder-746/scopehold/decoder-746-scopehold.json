@@ -1,0 +1,502 @@
+[
+  {
+    "name": "decoder-746-scopehold-open-text",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/scopehold/open",
+      "--split",
+      "test",
+      "--arm",
+      "text",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "160",
+      "--out",
+      "output/decoder-746/scopehold/open/text"
+    ],
+    "requires": [
+      "output/decoder-746/scopehold/open/text/summary.json",
+      "output/decoder-746/scopehold/open/text/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-scopehold-open-place",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/scopehold/open",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "160",
+      "--out",
+      "output/decoder-746/scopehold/open/place"
+    ],
+    "requires": [
+      "output/decoder-746/scopehold/open/place/summary.json",
+      "output/decoder-746/scopehold/open/place/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-scopehold-open-evidence",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/scopehold/open",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "160",
+      "--language",
+      "output/decoder-746/scope/evidence/language.pt",
+      "--out",
+      "output/decoder-746/scopehold/open/evidence"
+    ],
+    "requires": [
+      "output/decoder-746/scopehold/open/evidence/summary.json",
+      "output/decoder-746/scopehold/open/evidence/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-scopehold-open-relation",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/scopehold/open",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "160",
+      "--language",
+      "output/decoder-746/scope/relation/language.pt",
+      "--out",
+      "output/decoder-746/scopehold/open/relation"
+    ],
+    "requires": [
+      "output/decoder-746/scopehold/open/relation/summary.json",
+      "output/decoder-746/scopehold/open/relation/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-scopehold-open-balanced",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/scopehold/open",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "160",
+      "--language",
+      "output/decoder-746/scope/balanced/language.pt",
+      "--out",
+      "output/decoder-746/scopehold/open/balanced"
+    ],
+    "requires": [
+      "output/decoder-746/scopehold/open/balanced/summary.json",
+      "output/decoder-746/scopehold/open/balanced/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-scopehold-open-masked_evidence",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/scopehold/open",
+      "--split",
+      "test",
+      "--arm",
+      "place_blank",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "160",
+      "--language",
+      "output/decoder-746/scope/evidence/language.pt",
+      "--out",
+      "output/decoder-746/scopehold/open/masked_evidence"
+    ],
+    "requires": [
+      "output/decoder-746/scopehold/open/masked_evidence/summary.json",
+      "output/decoder-746/scopehold/open/masked_evidence/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-scopehold-reindexed-place",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/scopehold/reindexed",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "160",
+      "--out",
+      "output/decoder-746/scopehold/reindexed/place"
+    ],
+    "requires": [
+      "output/decoder-746/scopehold/reindexed/place/summary.json",
+      "output/decoder-746/scopehold/reindexed/place/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-scopehold-reindexed-evidence",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/scopehold/reindexed",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "160",
+      "--language",
+      "output/decoder-746/scope/evidence/language.pt",
+      "--out",
+      "output/decoder-746/scopehold/reindexed/evidence"
+    ],
+    "requires": [
+      "output/decoder-746/scopehold/reindexed/evidence/summary.json",
+      "output/decoder-746/scopehold/reindexed/evidence/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-scopehold-chinese-text",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/scopehold/chinese",
+      "--split",
+      "test",
+      "--arm",
+      "text",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "160",
+      "--out",
+      "output/decoder-746/scopehold/chinese/text"
+    ],
+    "requires": [
+      "output/decoder-746/scopehold/chinese/text/summary.json",
+      "output/decoder-746/scopehold/chinese/text/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-scopehold-chinese-place",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/scopehold/chinese",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "160",
+      "--out",
+      "output/decoder-746/scopehold/chinese/place"
+    ],
+    "requires": [
+      "output/decoder-746/scopehold/chinese/place/summary.json",
+      "output/decoder-746/scopehold/chinese/place/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-scopehold-chinese-evidence",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/scopehold/chinese",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "160",
+      "--language",
+      "output/decoder-746/scope/evidence/language.pt",
+      "--out",
+      "output/decoder-746/scopehold/chinese/evidence"
+    ],
+    "requires": [
+      "output/decoder-746/scopehold/chinese/evidence/summary.json",
+      "output/decoder-746/scopehold/chinese/evidence/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-scopehold-chinese-relation",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/scopehold/chinese",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "160",
+      "--language",
+      "output/decoder-746/scope/relation/language.pt",
+      "--out",
+      "output/decoder-746/scopehold/chinese/relation"
+    ],
+    "requires": [
+      "output/decoder-746/scopehold/chinese/relation/summary.json",
+      "output/decoder-746/scopehold/chinese/relation/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-scopehold-chinese-balanced",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/scopehold/chinese",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "160",
+      "--language",
+      "output/decoder-746/scope/balanced/language.pt",
+      "--out",
+      "output/decoder-746/scopehold/chinese/balanced"
+    ],
+    "requires": [
+      "output/decoder-746/scopehold/chinese/balanced/summary.json",
+      "output/decoder-746/scopehold/chinese/balanced/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-scopehold-chinese-masked_evidence",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/scopehold/chinese",
+      "--split",
+      "test",
+      "--arm",
+      "place_blank",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "160",
+      "--language",
+      "output/decoder-746/scope/evidence/language.pt",
+      "--out",
+      "output/decoder-746/scopehold/chinese/masked_evidence"
+    ],
+    "requires": [
+      "output/decoder-746/scopehold/chinese/masked_evidence/summary.json",
+      "output/decoder-746/scopehold/chinese/masked_evidence/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-scopehold-expression-evidence",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/transfer/expression",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "4",
+      "--language",
+      "output/decoder-746/scope/evidence/language.pt",
+      "--out",
+      "output/decoder-746/scopehold/expression/evidence"
+    ],
+    "requires": [
+      "output/decoder-746/scopehold/expression/evidence/summary.json",
+      "output/decoder-746/scopehold/expression/evidence/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-scopehold-expression-relation",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/transfer/expression",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "4",
+      "--language",
+      "output/decoder-746/scope/relation/language.pt",
+      "--out",
+      "output/decoder-746/scopehold/expression/relation"
+    ],
+    "requires": [
+      "output/decoder-746/scopehold/expression/relation/summary.json",
+      "output/decoder-746/scopehold/expression/relation/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-scopehold-expression-balanced",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/transfer/expression",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "4",
+      "--language",
+      "output/decoder-746/scope/balanced/language.pt",
+      "--out",
+      "output/decoder-746/scopehold/expression/balanced"
+    ],
+    "requires": [
+      "output/decoder-746/scopehold/expression/balanced/summary.json",
+      "output/decoder-746/scopehold/expression/balanced/predictions.jsonl"
+    ],
+    "telemetry": true
+  }
+]

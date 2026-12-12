@@ -1,0 +1,166 @@
+[
+  {
+    "name": "fixed-open-745-raw_text-thinking",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-confirm-745/fixed-open/native",
+      "--split",
+      "test",
+      "--arm",
+      "text",
+      "--open-thinking",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "4096",
+      "--batch-objects",
+      "--batch-size",
+      "2",
+      "--out",
+      "output/fixed-open-745/raw_text/thinking"
+    ],
+    "requires": [
+      "output/fixed-open-745/raw_text/thinking/summary.json",
+      "output/fixed-open-745/raw_text/thinking/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "fixed-open-745-raw_text-final",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_thinking_finish",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-confirm-745/fixed-open/native",
+      "--first",
+      "output/fixed-open-745/raw_text/thinking",
+      "--final-tokens",
+      "384",
+      "--out",
+      "output/fixed-open-745/raw_text/final"
+    ],
+    "requires": [
+      "output/fixed-open-745/raw_text/final/summary.json",
+      "output/fixed-open-745/raw_text/final/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "fixed-open-745-learned_raw-thinking",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-confirm-745/fixed-open/native",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--open-thinking",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "4096",
+      "--batch-objects",
+      "--batch-size",
+      "2",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--out",
+      "output/fixed-open-745/learned_raw/thinking"
+    ],
+    "requires": [
+      "output/fixed-open-745/learned_raw/thinking/summary.json",
+      "output/fixed-open-745/learned_raw/thinking/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "fixed-open-745-learned_raw-final",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_thinking_finish",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-confirm-745/fixed-open/native",
+      "--first",
+      "output/fixed-open-745/learned_raw/thinking",
+      "--final-tokens",
+      "384",
+      "--numeric",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--out",
+      "output/fixed-open-745/learned_raw/final"
+    ],
+    "requires": [
+      "output/fixed-open-745/learned_raw/final/summary.json",
+      "output/fixed-open-745/learned_raw/final/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "fixed-open-745-raw_trained-thinking",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-confirm-745/fixed-open/compact",
+      "--split",
+      "test",
+      "--arm",
+      "soft",
+      "--open-thinking",
+      "--answer-style",
+      "evidence",
+      "--open-tokens",
+      "4096",
+      "--batch-objects",
+      "--batch-size",
+      "2",
+      "--adapter",
+      "records/qwen-evidence/perception-744/gpu/fit/adapter.pt",
+      "--out",
+      "output/fixed-open-745/raw_trained/thinking"
+    ],
+    "requires": [
+      "output/fixed-open-745/raw_trained/thinking/summary.json",
+      "output/fixed-open-745/raw_trained/thinking/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "fixed-open-745-raw_trained-final",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_thinking_finish",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-confirm-745/fixed-open/compact",
+      "--first",
+      "output/fixed-open-745/raw_trained/thinking",
+      "--final-tokens",
+      "384",
+      "--numeric",
+      "records/qwen-evidence/perception-744/gpu/fit/adapter.pt",
+      "--out",
+      "output/fixed-open-745/raw_trained/final"
+    ],
+    "requires": [
+      "output/fixed-open-745/raw_trained/final/summary.json",
+      "output/fixed-open-745/raw_trained/final/predictions.jsonl"
+    ],
+    "telemetry": true
+  }
+]

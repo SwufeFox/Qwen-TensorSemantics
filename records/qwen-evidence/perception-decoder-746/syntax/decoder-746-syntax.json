@@ -1,0 +1,201 @@
+[
+  {
+    "name": "decoder-746-syntax-text",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/syntax/inputs",
+      "--split",
+      "test",
+      "--arm",
+      "text",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--open-tokens",
+      "160",
+      "--batch-size",
+      "1",
+      "--out",
+      "output/decoder-746/syntax/generation/text"
+    ],
+    "requires": [
+      "output/decoder-746/syntax/generation/text/summary.json",
+      "output/decoder-746/syntax/generation/text/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-syntax-place",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/syntax/inputs",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--open-tokens",
+      "160",
+      "--batch-size",
+      "1",
+      "--out",
+      "output/decoder-746/syntax/generation/place"
+    ],
+    "requires": [
+      "output/decoder-746/syntax/generation/place/summary.json",
+      "output/decoder-746/syntax/generation/place/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-syntax-masked",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/syntax/inputs",
+      "--split",
+      "test",
+      "--arm",
+      "place_blank",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--open-tokens",
+      "160",
+      "--batch-size",
+      "1",
+      "--out",
+      "output/decoder-746/syntax/generation/masked"
+    ],
+    "requires": [
+      "output/decoder-746/syntax/generation/masked/summary.json",
+      "output/decoder-746/syntax/generation/masked/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-syntax-logic-746",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/syntax/inputs",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--open-tokens",
+      "160",
+      "--batch-size",
+      "1",
+      "--language",
+      "output/decoder-746/logical/logic-746/language.pt",
+      "--out",
+      "output/decoder-746/syntax/generation/logic-746"
+    ],
+    "requires": [
+      "output/decoder-746/syntax/generation/logic-746/summary.json",
+      "output/decoder-746/syntax/generation/logic-746/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-syntax-logic-747",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/syntax/inputs",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--open-tokens",
+      "160",
+      "--batch-size",
+      "1",
+      "--language",
+      "output/decoder-746/logical/logic-747/language.pt",
+      "--out",
+      "output/decoder-746/syntax/generation/logic-747"
+    ],
+    "requires": [
+      "output/decoder-746/syntax/generation/logic-747/summary.json",
+      "output/decoder-746/syntax/generation/logic-747/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-syntax-logic-748",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/syntax/inputs",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--open-tokens",
+      "160",
+      "--batch-size",
+      "1",
+      "--language",
+      "output/decoder-746/logical/logic-748/language.pt",
+      "--out",
+      "output/decoder-746/syntax/generation/logic-748"
+    ],
+    "requires": [
+      "output/decoder-746/syntax/generation/logic-748/summary.json",
+      "output/decoder-746/syntax/generation/logic-748/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-syntax-association",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_recognition",
+      "run",
+      "--base9",
+      "base",
+      "--objects",
+      "records/qwen-evidence/perception-decoder-746/syntax/inputs/test.objects.jsonl",
+      "--sentences",
+      "records/qwen-evidence/perception-decoder-746/syntax/sentences.jsonl",
+      "--arms",
+      "records/qwen-evidence/perception-decoder-746/syntax/conditions.json",
+      "--sentence-batch",
+      "1",
+      "--out",
+      "output/decoder-746/syntax/recognition"
+    ],
+    "requires": [
+      "output/decoder-746/syntax/recognition/summary.json",
+      "output/decoder-746/syntax/recognition/likelihoods.jsonl"
+    ],
+    "telemetry": true
+  }
+]

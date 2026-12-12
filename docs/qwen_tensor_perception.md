@@ -2,6 +2,177 @@
 
 同一份完整对象可以用来提问、自由描述和连续追问。模型看到日期、列名、字段定义、单位、观测值和缺失位置。问题出现在对象之后，编码器接收的输入与所问问题无关。矩阵保留时间与行业两个轴。每周行业收益样本保留当周的全部成员和重复值，组内顺序没有时间含义。空集合、含一个缺失成员的集合和含一个观测零的集合有不同表示。原项目带 `mask` 和 `lengths` 的多字段金融输入可直接用于对话。[实验方案](../records/qwen-evidence/perception-744/protocol.json) · [对象渲染](../scripts/qwen_perception_interface.py) · [对话入口](../scripts/qwen_perception_chat.py)
 
+## 关系说明能否随张量改变
+
+746 轮让同一份数值输入先于问题进入 Qwen3.5-9B。按行业或期限组织整行，双字段的列标签为日期与字段名的组合。无序收益保留每周的全部成员。对照在字段内交换同符号、同数字格式的格子，无序集合整格交换。两份输入的轴、定义、缺失位置、数字格式和各字段的原值集合一致。遮住数位后，两侧嵌入逐位置相同。原单位数位与原值文本等长，首两批自由说明的平均完整输入分别为 1,561 和 1,542.75 个位置。[可逆排布](../scripts/qwen_perception_series.py) · [训练和首批保真](../records/qwen-evidence/perception-decoder-746/fidelity.json) · [后两批逐表保真](../records/qwen-evidence/perception-decoder-746/holdout-integrity.json)
+
+训练集有 36 对 2002–2013 年的完整金融张量和 8 对带缺失或空集合的其他测量。每次只改第 24 个解码块的 1,277,952 个 LoRA 参数。各组 88 步，取末步。正确配对组在两个训练轮次中都使用本表的说明。均衡对照让每份表分别见一次自己的说明和一次配对表的说明。评测按年份留出，每批八个窗口覆盖日收益、周内无序收益、双字段与国债。国债没有进入这批语言训练。不同实验用过相同年份，基座预训练重叠未知。[来源与训练方案](../records/qwen-evidence/perception-decoder-746/fit/protocol.json) · [说明和逐步记录](../records/qwen-evidence/perception-decoder-746/fit) · [模型索引](../records/qwen-evidence/perception-decoder-746/decoder-comparison.json)
+
+### 会引用数字和能解释数据的差距
+
+Qwen 每次只看一份完整张量，自选一条关系向同事说明，最多两句话、160 个生成词元。匿名评阅看到两份候选张量和一段原答。主评合格要求自然结束、凭真实关系认回来源且全段无定性错误。引错数字另计。补充核验只给另一名评阅者真实来源，逐项检查全部断言，包括原表无法证明的归因。表中最后一列要求同时满足主评和补充核验。评阅均由模型辅助完成。补充规则源于检查旧回答时发现的遗漏，保留了原始评分。
+
+| 年份与输入 | 主评与复评合格 / 16 | 主评两边都合格 / 8 | 主评引数错误 / 16 | 同时通过单表核验 / 16 |
+| --- | ---: | ---: | ---: | ---: |
+| 1997、2020 原值文本 | 5 / 5 | 1 | 2 | 1 |
+| 原单位数位 | 7 / 6 | 2 | 3 | 0 |
+| 数位与整段说明正确配对 | 2 / 2 | 0 | 6 | 2 |
+| 整段说明均衡对照 | 1 / 1 | 0 | 8 | 1 |
+| 1998、2019 原值文本 | 4 / 4 | 1 | 4 | 3 |
+| 原单位数位 | 3 / 3 | 1 | 4 | 2 |
+| 数位与整段说明正确配对 | 3 / 3 | 0 | 7 | 2 |
+| 只优化来源偏好 | 3 / 3 | 1 | 9 | 1 |
+| 来源偏好均衡对照 | 2 / 2 | 1 | 4 | 2 |
+| 来源偏好模型遮数位 | 1 / 1 | 0 | 16 | 0 |
+
+首批数位模型主评合格的七段都含有单表核验认为无法从数据推出的解释，例如从行业组合的周内下跌推断该行业遭遇了特定事件。第二批能同时通过主评两侧的模型都在同一周成功。2019 年 10 月 25 日纺织业的 8.07 个百分点移到了 21 日的零售业，来源偏好模型正确改变了指认。它也把 1998 年 3 月的五天、每日两种加权误读成了十天。第二批六个行业窗口同步重排行标签和数值，数位父模型和偏好模型各只有一个窗口在两种排布、两份数值下都通过主评。[首批原答与双评](../records/qwen-evidence/perception-decoder-746/transfer) · [第二批原答与双评](../records/qwen-evidence/perception-decoder-746/fresh) · [原值复算](../records/qwen-evidence/perception-decoder-746/fresh/examples-recomputed.json) · [重排行核对](../records/qwen-evidence/perception-decoder-746/fresh/reindexed/paired.json) · [单表核验](../records/qwen-evidence/perception-decoder-746/entailment)
+
+整段交叉熵训练使训练说明在两表上的平均对数概率提高了约 0.473 nats/token，真表相对错表的优势只增加约 0.00006。另一组以冻结父模型为参照，专门优化两表与两段说明的配对分差，并约束共用的语言偏移。在父模型对首批张量实际写出的 16 段回答上，来源分差增加 0.1664，其中 0.1580 来自小数数位。与生成时相同的表上，这些数位对总分的贡献反而下降 0.0045，错表上下降 0.1626。即使说明里有错误也会出现这种效应。另用 745 轮的 14 对无数字定性描述复验，父模型与偏好模型的分差变化方向均为 11/14 正确，两边都首选真句均为 0/14。[逐词对数概率](../records/qwen-evidence/perception-decoder-746/lexical) · [相对偏好目标](../records/qwen-evidence/perception-decoder-746/preference/protocol.json) · [可加分解](../records/qwen-evidence/perception-decoder-746/fresh/probability-decomposition.json) · [无引数对照](../records/qwen-evidence/perception-decoder-746/nocitations/agreement.json)
+
+### 先列证据能帮助什么
+
+首批八个窗口另做 16 组表达式比较，每组都在原表和改数表上提问。直接判断时，文本、数位、遮数位和两种整段训练共五组都把 32 道题全部答成了 `true`。要求先引用原始观测，再写运算结果与判断，整段正确配对组和均衡对照都答对 25/32，两组均有 23 次引用正确，其中 13 次又算错了。只对模型自己引用的数字做离线精算，两组都能给出 28 个正确方向。这是对误差来源的诊断，模型没有调用执行器。[原题和精确真值](../records/qwen-evidence/perception-decoder-746/transfer/expression/oracle.json) · [逐题错误](../records/qwen-evidence/perception-decoder-746/evidence/by-example.jsonl) · [精算对照](../records/qwen-evidence/perception-decoder-746/evidence/arithmetic-control.json)
+
+整段正确配对组有 14 段自由回答出现定性错误，其中 13 段的首句已被判错。保持同一批张量，单独比较要求先讲依据和先说结论。数位模型主评合格数分别为 5/16 和 0/16，原值文本分别为 7/16 和 0/16。要求先举证时，数位组只有一段真的先列数再作判断，涉及整体排序或全局判断的段数从八段减为两段。措辞还改变了模型选择解释的范围，不能把差异都归给输出顺序。[首句与完整回答](../records/qwen-evidence/perception-decoder-746/transfer/first-sentence/transitions.json) · [顺序对照](../records/qwen-evidence/perception-decoder-746/ordering/paired-differences.json) · [实际作答顺序](../records/qwen-evidence/perception-decoder-746/ordering/order-audit.json)
+
+### 相同内容调换顺序、语言和字段
+
+重新标注原有 44 对训练输入。每对说明提及相同列和行，定性判断随观测改变。把证据句和判断句交换顺序，两组均对全部词元训练。两轮分别监督 15,238 和 15,230 个词元，差异来自句首分词。第三组采用证据在前的写法，均衡分配说明。训练前逐项核对 244 个引数，另一轮匿名审阅核对每个判断的适用范围和归属。[训练目标与核对](../records/qwen-evidence/perception-decoder-746/scope) · [逐步核验](../records/qwen-evidence/perception-decoder-746/scope/fit-audit.json)
+
+使用 1999 年和 2018 年的八个窗口，不再要求特定作答顺序。选取这批窗口时，哈希函数沿用了 `treasury` 作为所有类别的前缀。实际入选日期已在模型作答前固定，保留全部结果。独立按原始日历复算了实际抽样规则。[抽样偏差](../records/qwen-evidence/perception-decoder-746/scopehold/sampling-note.json) · [英文主复评](../records/qwen-evidence/perception-decoder-746/scopehold/open/outcomes.json) · [中文主复评](../records/qwen-evidence/perception-decoder-746/scopehold/chinese/outcomes.json) · [中文评阅中断记录](../records/qwen-evidence/perception-decoder-746/scopehold/chinese/reviews/split-recovery.json)
+
+| 输入与监督方式 | 英文主动先举证 / 16 | 英文主评合格 / 16 | 中文主评合格 / 16 | 英文与中文各自再通过单表核验 / 16 |
+| --- | ---: | ---: | ---: | ---: |
+| 原值文本 | 0 | 6 | 3 | 2、3 |
+| 原单位数位 | 0 | 5 | 4 | 2、4 |
+| 证据句在前 | 8 | 3 | 3 | 0、3 |
+| 判断句在前 | 7 | 2 | 5 | 1、4 |
+| 证据在前，均衡分配 | 7 | 3 | 3 | 1、3 |
+| 证据在前，推理时遮数位 | 2 | 0 | 0 | 0、0 |
+
+三份语言权重对原来 64 道表达式选择题的回答逐题等同于数位父模型，均正确 37 道。行业标签与行同步重排后，证据句在前的模型没有保住原先主评合格的三段。中文回答有一次认对了当天收益最高的两个行业及精确读数，也有一次把 20 年期高于 1 年期说成倒挂。这两个期限当周每天相差正的 0.85–0.91 个百分点。[表达式逐题差异](../records/qwen-evidence/perception-decoder-746/scopehold/expression-agreement.json) · [重排](../records/qwen-evidence/perception-decoder-746/scopehold/reindexed/paired.json) · [中文原答及计算](../records/qwen-evidence/perception-decoder-746/scopehold/chinese/quantities.json)
+
+另取此前用过的 2025 年四个双字段窗口，只问两种加权方法有什么关系。模型自选内容，四次分别看到原表、仅交换数值、仅交换加权定义、两者同时交换。最后一种与原表的经济含义相同。匿名评阅时统一转换为带加权方法名称的完整表，避免只凭字段代码辨认。数位父模型有 13/16 段能靠两种加权方法的关系认回来源，全部遮值为 0/16。把范围错误和无依据的因果断言也算进去，六组没有一组能让同一窗口的四次回答全部合格。[4,800 个坐标与交换方向](../records/qwen-evidence/perception-decoder-746/fieldmeaning) · [双评和四种输入的得分](../records/qwen-evidence/perception-decoder-746/fieldmeaning/quartets.json)
+
+### 第一个分歧词能否带动自由解释
+
+只对 44 对说明中首次不同的词元做原生全词表交叉熵训练，之前的说明片段两边完全相同。88 步共监督 176 个词元。首次差异可能出现在关系词、行业名或词的一部分。相同训练材料上，模型对两侧都首选正确分歧词的计数从 8/44 变为 12/44，均衡对照为 10/44。换用未训练的 14 对无数字陈述，两个新模型均为 0/14。新表自由回答的主评合格数分别为 3/16 和 5/16。重新混入的 32 段旧答中有两段的主评合格标记发生变化，模型辅助评阅也有不确定性。[训练目标](../records/qwen-evidence/perception-decoder-746/fork) · [迁移与复评](../records/qwen-evidence/perception-decoder-746/forkhold)
+
+借鉴 [CAD](https://arxiv.org/abs/2305.14739) 和 [VCD](https://arxiv.org/abs/2311.16922)，在解码时将完整输入的词表分数再加一次完整与遮数位之间的分差。同时比较[扰动方向对照](https://arxiv.org/abs/2607.25196)和[直接检查候选纠错](https://arxiv.org/abs/2611.30460)。对无数字陈述的 28 次首个分歧词比较，纠正 5 次，改错 1 次。自由生成时保留全词表，同时输入可见和遮数两个版本，共处理 49,368 个提示位置。原分数、加入分差和将分差按固定词表置换三组的主评合格数依次为 5、6、5 段，各 16 段。再经单表核验后依次为 2、0、2 段。随机置换保持给定前文下的扰动范数和分布，不能保证最优词附近的扰动相同。合批原分数与先前单条生成仅有 4/16 段逐词一致，因此比较使用相同批处理路径。[分歧词逐项记录](../records/qwen-evidence/perception-decoder-746/nocitations/first-divergence) · [实际解码与核验](../records/qwen-evidence/perception-decoder-746/contrast) · [实现](../scripts/qwen_perception_contrast.py)
+
+## 从已验证的命题迁移到自由说明
+
+研究问题是，同一批张量和真实关系，先教模型生成能执行的逻辑式，能否比先用自然语言讲出这些关系更有助于解释新数据。主要对照是两种等义监督，另比较只做末段微调、保持原语言权重、精确文本和遮数位。参考 [PLOG 原论文第 4–6 节](https://aclanthology.org/2022.emnlp-main.373.pdf)与[训练入口](https://github.com/microsoft/PLOG/blob/main/train_logicnlg.py)。论文为缩短输入保留相关列或指定格子，并可预先写出排名和汇总值。这里不给这些提示，运算仅用于离线造样和验算。[方法差异](literature.md#从完整张量生成有依据的解释) · [事前方案](../records/qwen-evidence/perception-decoder-746/logical/protocol.json)
+
+先从 36 个训练窗口采样最大值、最小值、中位数和极差四类反向比较。每个比较在原表成立，换值后不成立，交换两端才重新为真。多字段保留字段名，无序集合的所有观测都参与运算，缺失不当作零。逐条从转置前数据再用有理数计算，核对两种目标、两份数据共 1,152 次。两种格式各 288 条命题，均为 144 次更新。逻辑式监督 6,420 个词元，等义文本监督 5,276 个。包含完整输入后，两种写法总前向位置数相差约 0.21%。[训练样本](../records/qwen-evidence/perception-decoder-746/logical) · [独立复算](../records/qwen-evidence/perception-decoder-746/logical/independent-execution.jsonl)
+
+每个种子内共用初始 LoRA、更新步数、学习率、输入和提示顺序。中间训练后保留语言权重，重建 AdamW；第二阶段均用 44 对说明训练 88 步，监督 15,238 个词元。对每份导出逐张量计算摘要，与下一阶段实际初值比较，六组全部相符。直接微调的 746 种子复用此前完全相同的训练，747 和 748 两个种子独立运行。保留每个种子的末步。[中间训练与直接微调](../records/qwen-evidence/perception-decoder-746/logical/fit-audit.json) · [继承权重与微调](../records/qwen-evidence/perception-decoder-746/logicfine/fit-audit.json)
+
+中间检查点也接收了同一条要求写给同事的自然语言提示，没有明确要求输出程序。三种子合计 48 段形式化组回答中，有 34 段的操作数结构错误，10 段的根节点结构错误，一段不符合 JSON 语法。三段能执行，两段为假，一段在换值前后都为真。等义文本组的 48 段均未严格复现合成句式。语法失败只说明没有按该语法输出，不能据此判定自然语言解释的真值。[原答及执行记录](../records/qwen-evidence/perception-decoder-746/logiccheck/execution.jsonl) · [语法错误分析](../records/qwen-evidence/perception-decoder-746/logiccheck/failed-forms.json)
+
+### 训练后能否解释新表
+
+1996 年和 2017 年的八个窗口包含日收益、周内无序收益、双字段和国债。每次输入一张表，请模型自选一条值得向同事说明的关系并给出依据。两次匿名评阅各自判断来源和错误，另一次只给实际来源核对整段。主结果要求自然结束、凭关系认回来源，并且没有方向、范围、数值或无依据推断错误。训练组的 48 段是三个种子对同样 16 份输入的回答。所有截断均计入分母。[事前评分规则](../records/qwen-evidence/perception-decoder-746/logicalhold/protocol.json) · [来源与保真](../records/qwen-evidence/perception-decoder-746/logicalhold/input-audit.json) · [192 段原答](../records/qwen-evidence/perception-decoder-746/logicalhold/delivered.jsonl)
+
+| 输入或训练路线 | 凭关系认回 | 严格通过，主评 | 严格通过，复评 | 同一窗口两边都通过，主评 |
+| --- | ---: | ---: | ---: | ---: |
+| 原值文本 | 14/16 | 1/16 | 1/16 | 0/8 |
+| 冻结语言的原数位 | 15/16 | 1/16 | 1/16 | 0/8 |
+| 遮掉数位 | 2/16 | 0/16 | 0/16 | 0/8 |
+| 先学逻辑式 | 28/48 | 3/48 | 4/48 | 0/24 |
+| 先学等义文本 | 30/48 | 3/48 | 2/48 | 0/24 |
+| 直接微调 | 27/48 | 3/48 | 3/48 | 0/24 |
+
+逻辑式相对等义文本新增三次成功，也丢失三次。先在每个窗口内合并两个版本和三个种子，再按八个窗口重采样，差为 0 个百分点，描述性 95% 区间为 −14.6 至 +16.7 个百分点。相对直接微调的区间为 −8.3 至 +10.4 个百分点。样本不足以断言方法等效。两次评阅的来源选择或弃答有 187/192 一致，复评中一项结构自相矛盾的判断独立重评，保留[原票](../records/qwen-evidence/perception-decoder-746/logicalhold/reviews/replicate-8-inconsistent.json)和[替换票](../records/qwen-evidence/perception-decoder-746/logicalhold/reviews/replicate-8-adjudicated.json)。两轮共用单表审核。[配对结果](../records/qwen-evidence/perception-decoder-746/logicalhold/effects.json) · [独立复算](../records/qwen-evidence/perception-decoder-746/logicalhold/second-calculation.json) · [评分程序](../scripts/qwen_perception_logic_score.py)
+
+逻辑式组三次通过都在同一张改数表。Oil 当天以 2.11 个百分点居首，次日变为 −1.11。该组在对应原表上却都把 Hshld 的 0.98 写成 1.98。去掉单独的引数错误标记，保留关系、范围、定性、依据与结束要求，三组通过数仍各为三段。多个错误可以共存。冻结数位组有 13/16 段同时含有成立的关系和错误的方向或范围，精确文本也有 12/16。[例子复算](../records/qwen-evidence/perception-decoder-746/logicalhold/shared-example.json) · [错误分类](../records/qwen-evidence/perception-decoder-746/logicalhold/errors.json) · [事后评分敏感性](../records/qwen-evidence/perception-decoder-746/logicalhold/quote-sensitivity.json)
+
+复用未训练的 16 组表达式比较，每组改数并调换选项顺序。按种子 746、747、748，逻辑式组分别通过 0、2、2 组全部四题，等义文本组为 2、2、2，直接微调为 1、1、1。单题分别答对 35、40、37 道，39、39、39 道，以及 37、37、36 道，分母都是 64。两条带括号的输出仍按原规则判格式失败。另 14 对不引用数字的关系句，三个种子的逻辑式组都只有 1 对在两份表上首选各自真句。这两项是旧题迁移诊断。[各组计数](../records/qwen-evidence/perception-decoder-746/logictransfer/results.json) · [576 次选择与 504 次条件概率复算](../records/qwen-evidence/perception-decoder-746/logictransfer/independent.json)
+
+### 能写出命题和能辨别命题
+
+事后另给明确语法，保持全表，仍由模型自选要比较的两组观测。三个中间逻辑式模型的 48 段全都在外层写了 `maximum`，协议要求 `greater`。其中 39 段的两个操作数结构和对象有效。没有替换运算符，也没有去掉代码围栏。原值文本与冻结数位模型各有 1/16 段可以直接执行且只在所见张量成立，遮数为 0/16。自然语言要求下的原结果单列在上文。[新提示和规则](../records/qwen-evidence/perception-decoder-746/syntax/protocol.json) · [全部原答](../records/qwen-evidence/perception-decoder-746/syntax/generated.jsonl) · [具体错误](../records/qwen-evidence/perception-decoder-746/syntax/errors.json)
+
+在同一批表上另造 32 对合法命题，每对有逻辑式和等义英文两种写法。对每份表逐句算条件对数概率，候选不出现在问题里。冻结数位模型对逻辑式有 22/32 对向正确方向移动，但只有 6/32 对在两份表上都首选真命题，等义英文分别是 21/32 和 3/32。两种写法均成功的只有 1/32。精确文本也只有 1/32，三个逻辑式中间模型为 1、0、1 对。遮掉数位后，全部 64 对的分差变化精确为零。语法和判断都有困难。本轮没有证据说明这种规模的中间训练能改善开放解释，也不能用未学稳的中间任务否定大规模预训练方法。[2,304 次评分复算](../records/qwen-evidence/perception-decoder-746/syntax/independent.json) · [换选与反向选择](../records/qwen-evidence/perception-decoder-746/syntax/switches.json)
+
+## 一个数位能否改变整段解释
+
+沿用原有 576 份训练对象，固定十个数位中心等间距，重新拟合共享尺度，按原单位显示小数。没有用金融问答或测试样本训练。新权重与先前共享指数版本的数位映射逐位一致。只改变了相对于该版本的数值写法。对上述八个窗口的 3,200 个观测，旧接口的 22 个最高权重错误全部来自绝对值 0.98 或 0.99，新接口为零。两种接口实际送入模型的都是十个数字嵌入的带权混合。[训练方案](../records/qwen-evidence/perception-decoder-746/symmetry/protocol.json) · [权重](../records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt) · [逐位核对](../records/qwen-evidence/perception-decoder-746/symmetry/fidelity.json)
+
+2017 年 3 月 10 日，原表 Hshld 的 0.98 在改数表移到了 Games。冻结数位模型两次都说成 1.98。两份表各只有一个位置在新旧映射下的最高权重数位不同。固定旧回答到写出这个数之前的全部词元，仅将该位置换成新向量，原表下一词为 `0` 的概率从 0.0024% 变成 99.89%，改数表从 0.0028% 变成 99.98%。在新表示中仅恢复这一处旧向量，两次又都首选 `1`。四次未干预的生成都逐词重现。这是对同一周的事后定位。[干预方案](../records/qwen-evidence/perception-decoder-746/digitpatch/protocol.json) · [双向替换实现](../scripts/qwen_perception_digit_patch.py) · [逐词与原答](../records/qwen-evidence/perception-decoder-746/digitpatch/audit.json)
+
+放开前文后，只换这一位，两张表的回答都从第三个词元起改变，选取的行业也变了。改数表回答转而称 Books 波动最大，实际 Chems 的极差和标准差都更大。两段都没再引用 0.98，不能算作读回正确。对全部八个窗口，把旧回答混入新回答重新匿名核验，单表审核认定引数错误的从 7/16 降到 2/16，方向或范围错误的从 13/16 降到 12/16。严格合格从 1/16 变成 2/16，新增两段，丢失一段，两边都通过仍为 0/8。三个冻结语言条件的平均输入均为 1,523.375 个位置，整批生成各耗时约 86 秒。[两张表逐行复算](../records/qwen-evidence/perception-decoder-746/digitpatch/direct-values.json) · [同轮主复评](../records/qwen-evidence/perception-decoder-746/symmetry/joint.json) · [通过状态变化的三张表](../records/qwen-evidence/perception-decoder-746/symmetry/independent.json) · [推理开销](../records/qwen-evidence/perception-decoder-746/symmetry/inference.json)
+
+### 改数后模型会不会换选
+
+在此前 14 对定性陈述上，新数位表示的偏好移动方向为 14/14 正确，却在每对输入上都偏好同一句。尝试从每句的平均逐词对数概率中减去同一张量遮数位时该句的分数，得到 2/14 对双侧正确。保留符号、缺失、标签和小数位数，不用另一张表或正确答案计算这个差。它只改变候选排序的参照点，不能改变两张表之间偏好移动的方向。[初步现象](../records/qwen-evidence/perception-decoder-746/symmetry/qualitative.json) · [事后探索](../records/qwen-evidence/perception-decoder-746/symmetry/calibration/results.json) · [文献与适用范围](literature.md#区分输入误差格式错误和语言偏好)
+
+再固定 1997–1999、2018–2020 年的另外 24 个旧窗口，使用互不共享对话的模型调用撰写并核验不引用数值的关系句。每个窗口两对，作者与两轮核验都没有看到 Qwen 输出。四对国债陈述没有通过全部核对，保留剔除理由，不补题，24 个窗口均有合格陈述。下表每行 44 对，单表正确率分母是 88。新题复用了以前推理过的张量，布局也与最初的 14 对不同。[事前方案](../records/qwen-evidence/perception-decoder-746/qualitative/protocol.json) · [逐句依据和排除项](../records/qwen-evidence/perception-decoder-746/qualitative/eligibility.jsonl) · [新题原始逐词分数](../records/qwen-evidence/perception-decoder-746/gpu/qualitative/likelihoods.jsonl)
+
+| 表示与评分 | 偏好向正确方向变动 | 两边都对 | 两边都错 | 两边选同一句 | 单张表选择正确 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 精确文本 | 29 | 8 | 1 | 35 | 51 |
+| 原数位 | 32 | 9 | 0 | 35 | 53 |
+| 对称数位 | 30 | 9 | 0 | 35 | 53 |
+| 遮数位 | 0 | 0 | 0 | 44 | 44 |
+| 精确文本减遮数分 | 29 | 14 | 8 | 22 | 50 |
+| 原数位减遮数分 | 32 | 19 | 6 | 19 | 57 |
+| 对称数位减遮数分 | 30 | 18 | 7 | 19 | 55 |
+
+对称数位的 14/14 没有复现。新题里的 9,600 个观测，最高权重数位有误的从 78 个降到零，原生双侧正确数没有增加。减去遮数分后，双侧正确按窗口等权从 18.75% 升到 39.58%。六个年份均增加，整体翻转各年的配对差，双侧尾部比例为 2/64。这个检验只针对双侧正确，而且只有六年。两边都选反的同时增加了七对，所以单表仅净增两次。整句求和替代逐词平均时，对称数位双侧正确从 8 变为 17 对。这些都是给定候选的概率比较，需要额外的遮数前向，无法直接推断自由生成得到了改进。[输入保真](../records/qwen-evidence/perception-decoder-746/qualitative/fidelity.json) · [按年份与类别汇总](../records/qwen-evidence/perception-decoder-746/qualitative/summary.json) · [逐对变化](../records/qwen-evidence/perception-decoder-746/qualitative/paired.jsonl) · [独立复算](../records/qwen-evidence/perception-decoder-746/qualitative/independent.json)
+
+### 746 轮复核与用量
+
+复用 A100 80 GB。27 个远程阶段共计 13,341 秒，含加载、训练与推理。23 份独立语言适配器共 2,360 次优化，逐步训练时间合计 2,154 秒。先前已训练的直接微调组只计一次。按最后一个阶段完成后的账户读数，余额由 899.15 降至 824.91 CU，差额包括阶段间持有时间。各阶段对应的代码摘要和命令分别记录，早期训练脚本有多个版本。核对 348 份回传文件、全部语言权重和六份继承关系，默认模型保持不变。[用量和运行回执](../records/qwen-evidence/perception-decoder-746/resources.json) · [权重核验](../records/qwen-evidence/perception-decoder-746/weight-audit.json) · [加载索引](../records/qwen-evidence/perception-decoder-746/models.json)
+
+### 事实核验训练的停机记录
+
+随后用同一句陈述配对原表和改数表，准备比较真实标签与均衡错配。36 个训练窗口各取四条陈述，288 次真值复算通过。最后一份远端状态显示真实标签组已完成，均衡错配组仍在运行。释放前两组权重均未回收到本地，未运行迁移评估，不计入上述 23 份语言权重或任何成绩。复跑时需从已保存的对称数位权重和固定种子重新训练两组。[训练清单与真值](../records/qwen-evidence/perception-decoder-746/verdictfit/training-audit.json) · [评估方案](../records/qwen-evidence/perception-decoder-746/verdicthold/protocol.json) · [最后一份远端记录](../records/qwen-evidence/perception-decoder-746/verdictfit/shutdown/last-remote-state.json)
+
+A100 已释放。服务端显示无活动分配，费率 0 CU/小时，余额 810.72 CU。从本轮首次读数到释放共减少 88.43 CU，含持有和网络中断时间。[释放回执](../records/qwen-evidence/perception-decoder-746/verdictfit/shutdown/server-confirmation.json)
+
+## 只改变数字时模型能否跟着解释
+
+745 轮沿用冻结的 Qwen3.5-9B、数值权重和上一轮因余额耗尽中断的四个窗口。每个窗口有原表和同字段内重排观测后的表。只给模型一份完整对象，请它自行选择值得解释的现象。两轮独立的模型辅助盲评只看最终回答和随机排列的两份候选表。单段合格要求有可区分来源的真实关系、回答以 EOS 结束、全段无定性错误。引用数值有误单独记录。配对合格要求同一窗口的两个回答都合格。四个窗口各代表日收益、周内无序集合、等权与市值加权双字段、国债期限曲线。行业窗口的 20 个交易日在另一项仅推理的表达式实验出现过，未用于本轮训练。基座预训练重叠未知。[原定方案](../records/qwen-evidence/perception-confirm-745/protocol.json) · [来源与输入核验](../records/qwen-evidence/perception-confirm-745/input-audit.json)
+
+原方案中遮去数字仍能靠正负号、精度和标点区分两张表。补充对照在相同字段、相同符号与数字格式内轮换整格，集合整袋交换，保留零、重复成员、缺失和所有轴标签。四个窗口分别改变 148/150、46/60、299/300 和 55/55 格。补充对照复用这四个窗口，不能当作另一批样本。表中“认回”只要求说出的关系足以区分两份来源。[生成方法](../scripts/qwen_perception_digit_control.py) · [逐格交换与遮蔽核验](../records/qwen-evidence/perception-confirm-745/fixed-layout/audit.json)
+
+| 改数方法与输入 | 凭关系认回 / 8 | 单段合格，主评与复评各 8 段 | 引用数值有误 / 8 | 配对合格 / 4 | 平均首轮位置 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 原方案，精确文本 | 8 | 8 / 8 | 2 | 4 | 1,522.25 |
+| 原方案，学习数位 | 7 | 6 / 5 | 2 | 2 | 1,522.25 |
+| 原方案，等长遮数位 | 5 | 1 / 1 | 7 | 0 | 1,522.25 |
+| 固定布局，精确文本 | 8 | 4 / 4 | 4 | 0 | 1,522.25 |
+| 固定布局，学习数位 | 7 | 5 / 5 | 2 | 1 | 1,522.25 |
+| 固定布局，原连续双槽 | 5 | 3 / 4 | 7 | 0 | 1,055 |
+
+两轮盲评对各组的配对合格数一致。固定布局时，学习数位在国债原表上指出期限曲线持续向上，30 年和 1 个月的利差每天都超过 2.3 个百分点。改数后它指出首日 10 年收益率 1.39% 低于 1 年的 2.65%。连续双槽也指出期限关系被打乱，却把该日 3 年和 1 年的数值写成 0.28% 和 2.77%，实际为 0.26% 和 2.65%。精确文本给出的 10 年收益率区间漏掉自己下一句引用的低点，盲评将此记入定性错误。具体错误类型存在判断空间。一个窗口的优势不足以给模型排序。[原方案逐答](../records/qwen-evidence/perception-confirm-745/delivered.jsonl) · [主复评](../records/qwen-evidence/perception-confirm-745/outcomes.json) · [固定布局逐答](../records/qwen-evidence/perception-confirm-745/fixed-open/delivered.jsonl) · [固定布局双评](../records/qwen-evidence/perception-confirm-745/fixed-open/outcomes.json) · [国债复算](../records/qwen-evidence/perception-confirm-745/fixed-open/treasury-check.json)
+
+原方案 24 份输入只有 1 份在 4,096 个生成词元内自然结束，1 份接着写已开始的回答，22 份插入原生思考结束符再给最多 384 个词元。原值文本、学习数位、遮数位两阶段推理各耗时约 1,565、1,504、1,402 秒，峰值约 17.79 GiB。固定布局复用 4 份原先独立解码的长表原答，新生成 20 份。短表保持原批次大小，国债原表两种表示均逐词重现，日收益原表的文本和学习数位分别在第 308 和 735 个生成词元处分叉。改变措辞不能单独证明模型使用了证据。连续双槽节省 30.7% 首轮位置，各组复用量及批处理不同，耗时不宜直接比较。[原方案成本](../records/qwen-evidence/perception-confirm-745/inference.json) · [固定布局预算与复现差异](../records/qwen-evidence/perception-confirm-745/fixed-open/inference.json)
+
+### 数值影响偏好有多大
+
+在上述四个窗口与此前用过的另四个窗口上，各请独立模型写两对不引用数字的关系描述，再打乱来源与句序交给另一模型核验。16 对中两对有反例，保留排除记录，未补题。每份张量单独呈现，计算同一个中性请求后每句的平均逐词条件对数概率。若正确陈述相对另一句的优势随改数向正确方向移动，就有正向变化。两边都首选各自真句是更强的条件。[核验与反例](../records/qwen-evidence/perception-confirm-745/fixed-layout/exclusions.json) · [逐句评分](../records/qwen-evidence/perception-confirm-745/serial/scores.json)
+
+精确文本、学习数位、原连续双槽、单值编码的正向变化分别为 13、11、10、5 对，四组两边都选对的均为 0/14。学习数位在复验窗口为 6/6，旧窗口为 5/8。它对两句的平均分差绝对值中位数为 0.225 nats/token，改数引起的半幅变化绝对值中位数为 0.016。输入布局、共有事实和语言偏好都能影响分差。遮掉数字后，八个窗口的 GPU 输入逐位置相同，14 对干预全部精确打平。固定布局的 3,220 个输入值里，44 个数的最大权重数位有误，均为绝对值 0.98 或 0.99 的整数位。实际输入保留十个数字嵌入的混合。[分批结果](../records/qwen-evidence/perception-confirm-745/serial/by-cohort.json) · [分差分解](../records/qwen-evidence/perception-confirm-745/serial/sentence-preference.json) · [数值保真](../records/qwen-evidence/perception-confirm-745/fixed-layout/numeric-fidelity.json)
+
+首次执行漏传 `--sentence-batch 1`，同时评分的学习数位得到 14/14 正向变化。单句与合批的平均对数概率差最高达 0.013。上文统一使用按原方案逐句重算的九组结果，合批结果保留。每个窗口只有一次数值干预，同一来源的多句不能当成独立重复。[执行偏差及修订](../records/qwen-evidence/perception-confirm-745/serial/correction.json) · [逐窗口汇总](../records/qwen-evidence/perception-confirm-745/serial/by-window.json)
+
+### 用改数前后的隐状态变化训练连续双槽
+
+两组从同一原单位双槽开始，各更新 1,339,456 个数值参数 128 步，冻结 9B。训练只用 64 份矩阵、64 份无序集合及各自的固定布局改数表。两组都对齐每个单元格结束处第 8 和第 24 块状态，以及通用提示末位的最终状态。差分组额外对齐同一张量改数前后状态的变化方向和幅度。没有用问答、描述、金融规则或任务分类头。22 对开发输入的末位变化误差从父模型的 0.981 降到普通对齐的 0.938、差分对齐的 0.904。第 24 块则是普通对齐的误差更低。两组从相同初值出发，均保留最后一步。[方案与数据](../records/qwen-evidence/perception-confirm-745/state-transfer/protocol.json) · [训练入口](../scripts/qwen_perception_state_fit.py) · [逐步审计](../records/qwen-evidence/perception-confirm-745/state-transfer/training-audit.json)
+
+| 表示 | 固定布局两边首选正确 / 14 | 旧金融两边首选正确 / 24 | 论文原文更偏好真表 / 16 | 其中原文足以区分的论文 / 9 | 固定布局直接短答合格 / 8 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 精确文本 | 0 | 10 | 10 | 8 | 1 |
+| 连续父模型 | 0 | 7 | 11 | 6 | 1 |
+| 普通对齐 | 0 | 4 | 11 | 7 | 1 |
+| 加入差分 | 1 | 7 | 12 | 8 | 1 |
+
+差分组在旧金融面板相对父模型新增两对、丢失两对。九篇可区分论文多认回两篇，但全体论文的平均真表优势从 0.0097 降到 0.0067 nats/token。短答改为不用思考、最多 192 个词元的一句话，差分组因合批与独立首词不一致而自动改用独立生成，有四份用尽长度。不能单独归因于训练。四组都没有一个窗口双侧短答合格。现有证据支持模型能利用部分数值关系，未显示差分训练带来稳定的整表解释收益。默认权重不变。两份新权重可直接交给 `qwen_perception_chat --adapter`。[迁移与推理方式](../records/qwen-evidence/perception-confirm-745/state-transfer/transfer.json) · [普通对齐权重](../records/qwen-evidence/perception-confirm-745/state-transfer/gpu/fit/absolute.pt) · [差分权重](../records/qwen-evidence/perception-confirm-745/state-transfer/gpu/fit/difference.pt)
+
+两台 Colab A100 80 GB 先后运行，首台中断后按校验值恢复已完成的八个阶段。两组训练共同耗时 273.7 秒，峰值已分配显存 22.05 GiB。用量快照包含初始化、中断、推理和训练，不能把账户差额全算作训练成本。[算力账本与观测时点](../records/qwen-evidence/perception-confirm-745/resources.json) · [中断记录](../records/qwen-evidence/perception-confirm-745/attempt-1/interruption.json) · [恢复清单](../records/qwen-evidence/perception-confirm-745/attempt-2/recovery.json)
+
 ## 本轮结论与停机记录
 
 同一个冻结 9B 能利用完整数值张量改变对关系的判断。把已学到的数位放回原单位小数，八份金融输入中有五份得到能认回来源、全段定性无误且自然结束的说明，原值文本为六份。较紧凑的多变量续训在另一组新日期上仍是 0/8。现有证据支持局部关系感知和部分跨来源迁移，通用、可靠的张量理解仍待验证。开放解释采用模型辅助的独立盲评，分母与原始回答一并保存。[原单位输入对照](../records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/outcomes.json) · [新日期盲评](../records/qwen-evidence/perception-744/compact-published/financial-continuation/open-outcomes.json)

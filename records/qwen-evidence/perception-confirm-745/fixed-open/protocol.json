@@ -1,0 +1,22 @@
+{
+  "utc": "2026-12-12T03:46:43.129259+00:00",
+  "question": "Can a self-selected free explanation discriminate paired tensors when only the numerical digits differ, retaining native reasoning? This follow-up was designed after the earlier 745 results. It is not a new source cohort.",
+  "reason": "The exact text control also failed all paired direct fixed-layout descriptions and all 14 strict per-sentence choices, while the same model completed all four standard native reasoning pairs. Separate digit use under the stronger protocol from exposed sign and length cues.",
+  "design": "Original 745 open prompt, same 4 confirmation windows and fixed-layout numerical interventions, same native 4096 + 384 greedy procedure as earlier 745. Exact text, learned original-unit digits, and the selected continuous parent before additional training. No question-dependent selection. Each generation has access to one full object. No use of candidate sentences or test answers.",
+  "source_reuse": "Both longer exact and learned prefixes had independent decoding. Reuse their unchanged original response verbatim. Re-execute both batched shorter pairs to keep the same batch shape, record exact replay differences. Compact input has no matching archive so both sides run for all four pairs. Mean digit mask inputs already proven identical on CUDA by the serial evaluation, so there is no source signal for a deterministic mask. No mask answer is counted as an observed generation in this panel.",
+  "anchors_reused": [
+    "unordered-2026-01-05",
+    "two-fields-2026-06-01"
+  ],
+  "earlier_sha256": "ed634b2e94aa1e26bb04a094b65b14de3ce10063a98e4dc6096830b5ac40efa7",
+  "base_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "inputs": {
+    "records/qwen-evidence/perception-confirm-745/fixed-open/native/test.objects.jsonl": "c2657ee8dbedc932680290d96abcdb897f0e5e6d16e4ec02864b53bbf5c0d195",
+    "records/qwen-evidence/perception-confirm-745/fixed-open/native/test.cases.jsonl": "51053573439a3760c9d84e9e22d0c4c61233eeda8b4b23530999cd3472db0861",
+    "records/qwen-evidence/perception-confirm-745/fixed-open/compact/test.objects.jsonl": "3758c1bd772cf340b425f0fc7d8650bd51796ca09f9f7fc0b3e1410a2bd350bd",
+    "records/qwen-evidence/perception-confirm-745/fixed-open/compact/test.cases.jsonl": "26ee101faea70d84cf8553d15596012a18cf9aaf0d5c61c785651464fcf1d405",
+    "records/qwen-evidence/perception-confirm-745/fixed-open/fixed-open-745-plan.json": "398c3a289b6578c8151ea4342c2c70fd627185fd1c11ccd691fff749a29c0412"
+  },
+  "outcome": "Same independent anonymous double review on final text alone. Require both inputs to complete, be attributable by a relationship, and have no qualitative mistakes. Also report factual quantity mistakes separately. All failures count. Do not combine with prior windows as independent evidence.",
+  "stop": "One comparison, no further training or outcome-dependent reruns."
+}

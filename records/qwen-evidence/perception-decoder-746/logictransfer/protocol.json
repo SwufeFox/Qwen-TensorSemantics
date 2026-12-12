@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-12T08:20:32.177282+00:00",
+  "linked": "59fb49b398c12abb11b246780350218a0ba76a20715539ef0d81ad1f85ec8f4f",
+  "inputs": {
+    "records/qwen-evidence/perception-confirm-745/fixed-layout/key.jsonl": "5caa14934331e5dcd5e36b1702645b748e8a0d20e0c3f6e6ec723cce462173fd",
+    "records/qwen-evidence/perception-confirm-745/fixed-layout/objects.jsonl": "1448020af1f582b4f66aa7d4ad1b39728969be668251ffb3fe7a6efef8be1024",
+    "records/qwen-evidence/perception-confirm-745/fixed-layout/sentences.jsonl": "137a01616e1efedb4abc5780fd2637c67bcc9159ffefe15cb5de796be7ec8ee2",
+    "records/qwen-evidence/perception-decoder-746/transfer/expression/oracle.json": "c5cd92b34bf7dddbb480f71742adbb9e5afb8fdc7925856ce89969bd567e0da3",
+    "records/qwen-evidence/perception-decoder-746/logictransfer/arms.json": "8aca1cee077f715001accd326509044810a16322693fbea224db6ad0289d97c9"
+  },
+  "design": "Evaluate all 3 by 3 final models on the existing independent statements lacking any digits and the existing held expression comparisons. Reuse exact seed-746 direct outputs named scope_evidence from nocitations, and scopehold/expression/evidence. Never report these reused earlier questions as an independent confirmation of the primary outcome. No answer tables, choices, numerical features or computation supplied during training."
+}

@@ -1,0 +1,356 @@
+[
+  {
+    "name": "decoder-746-logicalhold-text",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/logicalhold/open",
+      "--split",
+      "test",
+      "--arm",
+      "text",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--open-tokens",
+      "160",
+      "--batch-size",
+      "1",
+      "--out",
+      "output/decoder-746/logicalhold/text"
+    ],
+    "requires": [
+      "output/decoder-746/logicalhold/text/summary.json",
+      "output/decoder-746/logicalhold/text/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-logicalhold-place",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/logicalhold/open",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--open-tokens",
+      "160",
+      "--batch-size",
+      "1",
+      "--out",
+      "output/decoder-746/logicalhold/place"
+    ],
+    "requires": [
+      "output/decoder-746/logicalhold/place/summary.json",
+      "output/decoder-746/logicalhold/place/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-logicalhold-blank",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/logicalhold/open",
+      "--split",
+      "test",
+      "--arm",
+      "place_blank",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--open-tokens",
+      "160",
+      "--batch-size",
+      "1",
+      "--out",
+      "output/decoder-746/logicalhold/blank"
+    ],
+    "requires": [
+      "output/decoder-746/logicalhold/blank/summary.json",
+      "output/decoder-746/logicalhold/blank/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-logicalhold-structured-746",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/logicalhold/open",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--open-tokens",
+      "160",
+      "--batch-size",
+      "1",
+      "--language",
+      "output/decoder-746/logicfine/structured-746/language.pt",
+      "--out",
+      "output/decoder-746/logicalhold/structured-746"
+    ],
+    "requires": [
+      "output/decoder-746/logicalhold/structured-746/summary.json",
+      "output/decoder-746/logicalhold/structured-746/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-logicalhold-sentences-746",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/logicalhold/open",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--open-tokens",
+      "160",
+      "--batch-size",
+      "1",
+      "--language",
+      "output/decoder-746/logicfine/sentences-746/language.pt",
+      "--out",
+      "output/decoder-746/logicalhold/sentences-746"
+    ],
+    "requires": [
+      "output/decoder-746/logicalhold/sentences-746/summary.json",
+      "output/decoder-746/logicalhold/sentences-746/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-logicalhold-direct-746",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/logicalhold/open",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--open-tokens",
+      "160",
+      "--batch-size",
+      "1",
+      "--language",
+      "output/decoder-746/scope/evidence/language.pt",
+      "--out",
+      "output/decoder-746/logicalhold/direct-746"
+    ],
+    "requires": [
+      "output/decoder-746/logicalhold/direct-746/summary.json",
+      "output/decoder-746/logicalhold/direct-746/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-logicalhold-structured-747",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/logicalhold/open",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--open-tokens",
+      "160",
+      "--batch-size",
+      "1",
+      "--language",
+      "output/decoder-746/logicfine/structured-747/language.pt",
+      "--out",
+      "output/decoder-746/logicalhold/structured-747"
+    ],
+    "requires": [
+      "output/decoder-746/logicalhold/structured-747/summary.json",
+      "output/decoder-746/logicalhold/structured-747/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-logicalhold-sentences-747",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/logicalhold/open",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--open-tokens",
+      "160",
+      "--batch-size",
+      "1",
+      "--language",
+      "output/decoder-746/logicfine/sentences-747/language.pt",
+      "--out",
+      "output/decoder-746/logicalhold/sentences-747"
+    ],
+    "requires": [
+      "output/decoder-746/logicalhold/sentences-747/summary.json",
+      "output/decoder-746/logicalhold/sentences-747/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-logicalhold-direct-747",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/logicalhold/open",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--open-tokens",
+      "160",
+      "--batch-size",
+      "1",
+      "--language",
+      "output/decoder-746/logical/direct-747/language.pt",
+      "--out",
+      "output/decoder-746/logicalhold/direct-747"
+    ],
+    "requires": [
+      "output/decoder-746/logicalhold/direct-747/summary.json",
+      "output/decoder-746/logicalhold/direct-747/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-logicalhold-structured-748",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/logicalhold/open",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--open-tokens",
+      "160",
+      "--batch-size",
+      "1",
+      "--language",
+      "output/decoder-746/logicfine/structured-748/language.pt",
+      "--out",
+      "output/decoder-746/logicalhold/structured-748"
+    ],
+    "requires": [
+      "output/decoder-746/logicalhold/structured-748/summary.json",
+      "output/decoder-746/logicalhold/structured-748/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-logicalhold-sentences-748",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/logicalhold/open",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--open-tokens",
+      "160",
+      "--batch-size",
+      "1",
+      "--language",
+      "output/decoder-746/logicfine/sentences-748/language.pt",
+      "--out",
+      "output/decoder-746/logicalhold/sentences-748"
+    ],
+    "requires": [
+      "output/decoder-746/logicalhold/sentences-748/summary.json",
+      "output/decoder-746/logicalhold/sentences-748/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-logicalhold-direct-748",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/logicalhold/open",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--open-tokens",
+      "160",
+      "--batch-size",
+      "1",
+      "--language",
+      "output/decoder-746/logical/direct-748/language.pt",
+      "--out",
+      "output/decoder-746/logicalhold/direct-748"
+    ],
+    "requires": [
+      "output/decoder-746/logicalhold/direct-748/summary.json",
+      "output/decoder-746/logicalhold/direct-748/predictions.jsonl"
+    ],
+    "telemetry": true
+  }
+]

@@ -1,0 +1,238 @@
+{
+  "objects": {
+    "table 1": {
+      "kind": "matrix",
+      "dates": [
+        "2016-05-23",
+        "2016-05-24",
+        "2016-05-25",
+        "2016-05-26",
+        "2016-05-27"
+      ],
+      "assets": [
+        "1-month",
+        "3-month",
+        "6-month",
+        "1-year",
+        "2-year",
+        "3-year",
+        "5-year",
+        "7-year",
+        "10-year",
+        "20-year",
+        "30-year"
+      ],
+      "values": [
+        [
+          0.26,
+          0.35,
+          0.48,
+          0.69,
+          0.91,
+          1.05,
+          1.38,
+          1.65,
+          1.84,
+          2.23,
+          2.63
+        ],
+        [
+          0.28,
+          0.35,
+          0.48,
+          0.69,
+          0.92,
+          1.08,
+          1.41,
+          1.68,
+          1.86,
+          2.25,
+          2.65
+        ],
+        [
+          0.24,
+          0.33,
+          0.47,
+          0.67,
+          0.92,
+          1.08,
+          1.4,
+          1.69,
+          1.87,
+          2.27,
+          2.67
+        ],
+        [
+          0.17,
+          0.31,
+          0.46,
+          0.65,
+          0.87,
+          1.03,
+          1.35,
+          1.65,
+          1.83,
+          2.24,
+          2.64
+        ],
+        [
+          0.23,
+          0.32,
+          0.47,
+          0.68,
+          0.9,
+          1.06,
+          1.39,
+          1.67,
+          1.85,
+          2.25,
+          2.65
+        ]
+      ],
+      "unit": "percent per year",
+      "field": "US Treasury constant-maturity annualized yield, quoted on an investment basis"
+    },
+    "table 2": {
+      "kind": "matrix",
+      "dates": [
+        "2016-05-23",
+        "2016-05-24",
+        "2016-05-25",
+        "2016-05-26",
+        "2016-05-27"
+      ],
+      "assets": [
+        "1-month",
+        "3-month",
+        "6-month",
+        "1-year",
+        "2-year",
+        "3-year",
+        "5-year",
+        "7-year",
+        "10-year",
+        "20-year",
+        "30-year"
+      ],
+      "values": [
+        [
+          0.26,
+          1.38,
+          0.32,
+          2.25,
+          0.23,
+          0.33,
+          1.08,
+          0.24,
+          0.28,
+          1.84,
+          0.9
+        ],
+        [
+          0.17,
+          0.35,
+          1.65,
+          2.65,
+          0.91,
+          2.63,
+          2.65,
+          0.68,
+          0.35,
+          0.31,
+          1.86
+        ],
+        [
+          0.46,
+          1.68,
+          0.67,
+          1.67,
+          1.87,
+          0.48,
+          1.65,
+          0.47,
+          0.65,
+          1.08,
+          2.67
+        ],
+        [
+          2.64,
+          0.47,
+          0.48,
+          1.03,
+          1.39,
+          2.24,
+          1.41,
+          0.69,
+          1.83,
+          1.4,
+          1.05
+        ],
+        [
+          1.69,
+          2.23,
+          0.92,
+          0.87,
+          1.85,
+          1.35,
+          0.69,
+          1.06,
+          2.25,
+          2.27,
+          0.92
+        ]
+      ],
+      "unit": "percent per year",
+      "field": "US Treasury constant-maturity annualized yield, quoted on an investment basis"
+    }
+  },
+  "answers": [
+    {
+      "id": "v401",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "\n\nThese measurements depict a standard upward-sloping yield curve where long-term rates significantly exceed short-term rates, evidenced by the 30-year yield at 2.65% compared to the 1-month yield of 0.23% on May 27th. While most maturities remained relatively stable over the five-day period, the 1-month rate showed a notable exception by dipping to 0.17% on May 26th before recovering to 0.23%. Overall, the data reflects a stable market environment with long-term yields ranging from 1.8% to 2.7% while short-term rates stayed below 0.5%.",
+      "stop": "eos"
+    },
+    {
+      "id": "v402",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "The provided data shows a flat yield curve across all maturities from 1-month to 30-year on May 23, 2016, with every rate listed as 4.48 percent. Over the subsequent five days, the yields remain constant at 4.48 percent for every maturity, indicating no change in the market's pricing of risk or interest rates during this period. This lack of variation suggests a static market environment where the term structure of interest rates did not shift between May 23 and May 27, 2016.",
+      "stop": "eos"
+    },
+    {
+      "id": "v403",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "\n\nThese measurements depict a standard upward-sloping yield curve for US Treasuries from May 23 to May 27, 2016, where the 30-year yield consistently remained more than 2.3 percentage points higher than the 1-month yield. Short-term rates showed more volatility than long-term rates, with the 1-month yield dipping to a low of 0.17% on May 26 before recovering, while the 10-year yield hovered around 1.85% and the 30-year yield around 2.65%. Despite the short-term fluctuation, the steep spread between short and long maturities persisted throughout the week, maintaining a consistent curve structure.",
+      "stop": "eos"
+    },
+    {
+      "id": "v404",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "The provided data shows a perfectly linear yield curve where longer-term maturities consistently trade at higher rates than shorter-term ones, with the 30-year yield exactly 0.17 percentage points higher than the 1-month yield on the first day. Over the five-day period, yields increased uniformly across all maturities, indicating a parallel shift upward in the curve, as seen by the 1-month rate rising from 4.53% to 4.57% and the 10-year rate climbing from 4.69% to 4.73%. This uniform increase suggests a broad market expectation of higher interest rates or inflation without any significant change in the term premium structure.",
+      "stop": "eos"
+    },
+    {
+      "id": "v405",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "These Treasury yields display erratic behavior over the five-day period from May 23 to May 27, 2016, lacking a standard upward slope across maturities. Specifically, on May 26, the 1-month yield surged to 2.64%, significantly higher than the 3-month yield of 0.47% on the same day. Long-term yields also showed significant instability, with the 30-year rate fluctuating between 0.9% and 2.67% during the week.",
+      "stop": "eos"
+    },
+    {
+      "id": "v406",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+      "response": "    From May 23 to May 27, 2016, Treasury yields exhibited extreme volatility, with values fluctuating between 0.17% and 2.67% across the maturity spectrum. The yield curve showed no consistent shape, as the 10-year yield remained low at 0.35% on May 24 before surging to 2.25% on May 27, while the 1-month rate spiked to 2.64% on May 26. Consequently, the data indicates a highly unstable market environment where short-term and long-term rates moved independently without a clear directional trend.",
+      "stop": "eos"
+    }
+  ]
+}

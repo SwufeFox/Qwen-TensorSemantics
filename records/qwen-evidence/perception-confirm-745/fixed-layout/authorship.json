@@ -1,0 +1,152 @@
+{
+  "instructions": "Write two DIFFERENT contrasting pairs of natural, high-level English relationship descriptions. Each pair has one sentence true only of A and one true only of B, short, matched for wording, comparable scope and length. The two FULL tables represent distinct inputs, with all units and row/column order given. No digit, number word, dates, quoted values or arithmetic in either sentence. Use exact column/industry labels as written if needed, refer to dates by relative position. For Treasury use verbal maturity groups without digits. No mention of A/B, modification, data generation, sorting, or the existence of alternatives. Ground a nontrivial qualitative relationship (co-movement, concentrations, opposing profiles, exception to a broader pattern, different regions of the curve etc.) in MULTIPLE observations and locations. Avoid a single-cell comparison or just naming an extreme. Both worlds have exactly matched sign and digit shapes at every coordinate. A bag in a set is UNORDERED, no temporal order inside it. In multifield inputs consider how the fields relate to one another. An analyst with only one table should be able to tell that its own caption is definitely true and the opposite one definitely false. Use two genuinely distinct relationships for the two pairs. In proof_A, proof_B (separate from sentences) show actual values and coordinates supporting each and demonstrate exclusivity. No extra commentary.",
+  "source_orders": {
+    "daily-2026-03-05": [
+      "changed",
+      "original"
+    ],
+    "unordered-2026-01-05": [
+      "changed",
+      "original"
+    ],
+    "two-fields-2026-06-01": [
+      "changed",
+      "original"
+    ],
+    "treasury-2016-05-23": [
+      "changed",
+      "original"
+    ],
+    "daily-2026-04-16": [
+      "original",
+      "changed"
+    ],
+    "unordered-2026-05-11": [
+      "changed",
+      "original"
+    ],
+    "two-fields-2026-02-26": [
+      "original",
+      "changed"
+    ],
+    "treasury-2016-02-08": [
+      "changed",
+      "original"
+    ]
+  },
+  "outputs": {
+    "daily-2026-03-05": {
+      "first": {
+        "A": "On the opening day, losses in Hlth and Whlsl were much deeper than those in Mines and Coal.",
+        "B": "On the opening day, losses in Mines and Coal were much deeper than those in Hlth and Whlsl.",
+        "proof_A": "On 2026-03-05, Hlth returned −4.08 and Whlsl −4.97 percentage points. Mines returned −0.05 and Coal −0.02. Even the milder loss in Hlth was much deeper than either loss in Mines or Coal.",
+        "proof_B": "On 2026-03-05, Mines returned −4.97 and Coal −6.06 percentage points. Hlth returned −2.11 and Whlsl −1.92. Even the milder loss in Mines was much deeper than either loss in Hlth or Whlsl."
+      },
+      "second": {
+        "A": "Gains in FabPr and ElcEq narrowed together after the midpoint, then widened together on the final day.",
+        "B": "Gains in FabPr and ElcEq narrowed together after the midpoint and kept narrowing on the final day.",
+        "proof_A": "On 2026-03-09, 2026-03-10 and 2026-03-11, respectively, FabPr returned 4.99, 0.67 and 0.99 percentage points, while ElcEq returned 0.35, 0.20 and 0.83. Both gains shrank and then rose, ruling out continued narrowing.",
+        "proof_B": "On 2026-03-09, 2026-03-10 and 2026-03-11, respectively, FabPr returned 2.76, 0.74 and 0.17 percentage points, while ElcEq returned 4.14, 1.20 and 0.95. Both gains shrank at each step, ruling out a final-day rebound."
+      }
+    },
+    "unordered-2026-01-05": {
+      "first": {
+        "A": "In the earlier week, the strongest gains in Steel consistently exceeded those in FabPr, while those in Mines fell short.",
+        "B": "In the earlier week, the strongest gains in Mines consistently exceeded those in FabPr, while those in Steel fell short.",
+        "proof_A": "For the week ending 2026-01-09, the three largest daily gains in percentage points were Steel (4.13, 3.81, 3.31), FabPr (3.00, 2.93, 2.89) and Mines (1.85, 1.27, 1.21). Even the smallest listed Steel gain exceeded the largest FabPr gain, and the largest Mines gain fell below the smallest listed FabPr gain. This rules out the reverse ordering.",
+        "proof_B": "For the week ending 2026-01-09, the three largest daily gains in percentage points were Mines (4.13, 3.81, 3.31), FabPr (3.00, 2.93, 2.89) and Steel (0.83, 0.79, 0.76). Even the smallest listed Mines gain exceeded the largest FabPr gain, and the largest Steel gain fell below the smallest listed FabPr gain. This rules out the reverse ordering."
+      },
+      "second": {
+        "A": "Daily returns in Books, Games and Food all spanned a wider range in the later week.",
+        "B": "Daily returns in Books, Games and Food all spanned a narrower range in the later week.",
+        "proof_A": "From 2026-01-09 to 2026-01-16, the weekly [minimum, maximum] in percentage points changed for Books from [-0.32, 0.43] to [-3.89, 5.64], Games from [-0.61, 1.04] to [-2.65, 3.27], and Food from [-1.63, 1.01] to [-1.21, 2.58]. The respective ranges rose from 0.75 to 9.53, 1.65 to 5.92, and 2.64 to 3.79. None narrowed.",
+        "proof_B": "From 2026-01-09 to 2026-01-16, the weekly [minimum, maximum] in percentage points changed for Books from [-0.24, 0.92] to [-0.93, 0.45], Games from [-1.31, 0.53] to [-1.16, 0.58], and Food from [-1.21, 2.58] to [-0.61, 1.04]. Books widened from 1.16 to 1.38, while Games narrowed from 1.84 to 1.74 and Food from 3.79 to 1.65."
+      }
+    },
+    "two-fields-2026-06-01": {
+      "first": {
+        "A": "Coal trailed Oil under both weighting methods on the opening day and the following day.",
+        "B": "Coal outperformed Oil under both weighting methods on the opening day and the following day.",
+        "proof_A": "Returns are in percentage points, with Coal listed before Oil. On 2026-06-01, F was 1.01 vs 1.93 and G was 0.52 vs 0.48. On 2026-06-02, F was 0.49 vs 2.68 and G was 0.20 vs 0.98. Coal trailed in three comparisons but led in opening-day G, so the stated caption is too broad.",
+        "proof_B": "Returns are in percentage points, with Coal listed before Oil. On 2026-06-01, F was 7.36 vs 3.26 and G was 8.31 vs 2.36. On 2026-06-02, F was 3.54 vs 0.99 and G was 2.50 vs 0.88. Coal led in every comparison, ruling out a consistent lag."
+      },
+      "second": {
+        "A": "Under both weighting methods, Chems, BusEq and Rtail each suffered deeper losses at midweek than on the final day.",
+        "B": "Under both weighting methods, Chems, BusEq and Rtail each suffered deeper losses on the final day than at midweek.",
+        "proof_A": "Each pair gives (F, G) in percentage points on 2026-06-03 followed by 2026-06-05. Chems went from (−4.29, −1.96) to (−1.25, −0.30), BusEq from (−6.59, −0.80) to (−1.08, −0.16), and Rtail from (−2.19, −1.31) to (−0.67, −0.16). All six returns were more negative at midweek, ruling out deeper final-day losses.",
+        "proof_B": "Each pair gives (F, G) in percentage points on 2026-06-03 followed by 2026-06-05. Chems went from (−2.08, −0.19) to (−2.99, −1.10), BusEq from (−1.62, −0.90) to (−7.15, −6.24), and Rtail from (−1.04, −0.46) to (−2.14, −1.28). All six returns were more negative on the final day, ruling out deeper midweek losses."
+      }
+    },
+    "treasury-2016-05-23": {
+      "first": {
+        "A": "On every date, the yield curve changes direction as maturity increases.",
+        "B": "On every date, the yield curve rises steadily as maturity increases.",
+        "proof_A": "In date order from May 23 through May 27, the following adjacent maturities form a trough or peak each day. May 23, 1-month to 3-month to 6-month, 0.35 > 0.17 < 2.23. May 24, the same maturities, 0.92 > 0.24 < 0.91. May 25, 3-month to 6-month to 1-year, 1.05 < 1.86 > 1.69. May 26, 6-month to 1-year to 2-year, 1.65 < 2.64 > 1.35. May 27, 1-month to 3-month to 6-month, 0.47 < 0.48 > 0.35. Each reversal rules out a steadily rising curve. All yields are in percent per year.",
+        "proof_B": "Reading across all maturities in the supplied order, the yields in percent per year are strictly increasing on every date.\nMay 23: 0.26 < 0.35 < 0.48 < 0.69 < 0.91 < 1.05 < 1.38 < 1.65 < 1.84 < 2.23 < 2.63\nMay 24: 0.28 < 0.35 < 0.48 < 0.69 < 0.92 < 1.08 < 1.41 < 1.68 < 1.86 < 2.25 < 2.65\nMay 25: 0.24 < 0.33 < 0.47 < 0.67 < 0.92 < 1.08 < 1.40 < 1.69 < 1.87 < 2.27 < 2.67\nMay 26: 0.17 < 0.31 < 0.46 < 0.65 < 0.87 < 1.03 < 1.35 < 1.65 < 1.83 < 2.24 < 2.64\nMay 27: 0.23 < 0.32 < 0.47 < 0.68 < 0.90 < 1.06 < 1.39 < 1.67 < 1.85 < 2.25 < 2.65\nNo date has a reversal."
+      },
+      "second": {
+        "A": "Across most maturities, yields rose into the penultimate date and fell on the final date.",
+        "B": "Across most maturities, yields fell into the penultimate date and rose on the final date.",
+        "proof_A": "From May 25 through May 26 to May 27, 6 of 11 maturities rose and then fell. The yields in percent per year were 3-month 1.05 → 1.06 → 0.48, 1-year 1.69 → 2.64 → 0.65, 3-year 1.38 → 2.27 → 0.32, 5-year 0.90 → 1.83 → 1.08, 10-year 1.65 → 2.65 → 0.28, and 30-year 0.47 → 0.67 → 0.48. Only the 20-year fell and then rose, at 1.85 → 0.68 → 2.24, ruling out a majority with that pattern.",
+        "proof_B": "From May 25 through May 26 to May 27, all 11 maturities fell and then rose. The yields in percent per year were 1-month 0.24 → 0.17 → 0.23, 3-month 0.33 → 0.31 → 0.32, 6-month 0.47 → 0.46 → 0.47, 1-year 0.67 → 0.65 → 0.68, 2-year 0.92 → 0.87 → 0.90, 3-year 1.08 → 1.03 → 1.06, 5-year 1.40 → 1.35 → 1.39, 7-year 1.69 → 1.65 → 1.67, 10-year 1.87 → 1.83 → 1.85, 20-year 2.27 → 2.24 → 2.25, and 30-year 2.67 → 2.64 → 2.65. No maturity rose and then fell."
+      }
+    },
+    "daily-2026-04-16": {
+      "first": {
+        "A": "From the middle date onward, Coal and Oil rose together and then fell together.",
+        "B": "From the middle date onward, Coal fell steadily while Oil rose steadily.",
+        "proof_A": "On 2026-04-20, 2026-04-21 and 2026-04-22, Coal returned 0.76, 4.16 and 0.39 percentage points, while Oil returned 0.41, 1.71 and 1.17. Coal rose into the penultimate date and Oil fell afterward, ruling out sustained movement in opposite directions.",
+        "proof_B": "On 2026-04-20, 2026-04-21 and 2026-04-22, Coal returned 3.74, 1.17 and 0.15 percentage points, while Oil returned 0.57, 1.43 and 2.54. Coal fell at every step and Oil rose at every step, ruling out a shared rise and fall."
+      },
+      "second": {
+        "A": "During the broad selloff on the penultimate date, Carry and Mines each suffered heavier losses than either Autos or Clths.",
+        "B": "During the broad selloff on the penultimate date, Autos and Clths each suffered heavier losses than either Carry or Mines.",
+        "proof_A": "On 2026-04-21, 24 of 30 industries declined. Carry returned −3.91 and Mines −3.83 percentage points, against −1.46 for Autos and −0.62 for Clths. Even the smaller loss in the Carry and Mines pair exceeded the larger loss in the Autos and Clths pair.",
+        "proof_B": "On 2026-04-21, 24 of 30 industries declined. Autos returned −6.03 and Clths −3.83 percentage points, against −0.66 for Carry and −0.33 for Mines. Even the smaller loss in the Autos and Clths pair exceeded the larger loss in the Carry and Mines pair."
+      }
+    },
+    "unordered-2026-05-11": {
+      "first": {
+        "A": "In the earlier week, Util and Other each had a higher median daily return than either Smoke or ElcEq.",
+        "B": "In the earlier week, Smoke and ElcEq each had a higher median daily return than either Util or Other.",
+        "proof_A": "For the week ending 2026-05-15, median daily returns in percentage points were Util 2.04, Other 1.26, Smoke 0.78 and ElcEq 0.54. Even the lower median in the Util and Other group exceeded the higher median in the Smoke and ElcEq group (1.26 > 0.78), ruling out the reverse relationship.",
+        "proof_B": "For the week ending 2026-05-15, median daily returns in percentage points were Smoke 1.84, ElcEq 1.45, Util 0.24 and Other 0.29. Even the lower median in the Smoke and ElcEq group exceeded the higher median in the Util and Other group (1.45 > 0.29), ruling out the reverse relationship."
+      },
+      "second": {
+        "A": "From the earlier week to the later week, the range of daily returns widened for Steel and narrowed for FabPr.",
+        "B": "From the earlier week to the later week, the range of daily returns narrowed for Steel and widened for FabPr.",
+        "proof_A": "Steel spanned −0.87 to 1.91 on 2026-05-15 and −2.85 to 1.37 on 2026-05-22, so its weekly range grew from 2.78 to 4.22 percentage points. FabPr spanned −2.58 to 3.22 and then −0.76 to 1.04, so its range fell from 5.80 to 1.80. Both changes contradict the reverse pattern.",
+        "proof_B": "Steel spanned −3.55 to 1.57 on 2026-05-15 and −1.18 to 2.55 on 2026-05-22, so its weekly range fell from 5.12 to 3.73 percentage points. FabPr spanned −2.85 to 1.37 and then −2.18 to 3.21, so its range grew from 4.22 to 5.39. Both changes contradict the reverse pattern."
+      }
+    },
+    "two-fields-2026-02-26": {
+      "first": {
+        "A": "On the final day, capital-weighted losses narrowed for Food, Hshld and Clths as their equal-weighted returns turned positive.",
+        "B": "On the final day, capital-weighted losses deepened for Food, Hshld and Clths as their equal-weighted returns turned positive.",
+        "proof_A": "From 2026-03-03 to 2026-03-04, Food moved from −1.56 to −1.05 in F and −1.64 to 0.25 in G. Hshld moved from −2.19 to −0.59 in F and −1.95 to 2.24 in G. Clths moved from −1.25 to −0.51 in F and −0.16 to 0.26 in G. Every F loss narrowed and none deepened as G crossed into gains.",
+        "proof_B": "From 2026-03-03 to 2026-03-04, Food moved from −0.45 to −2.81 in F and −0.97 to 0.26 in G. Hshld moved from −0.52 to −3.99 in F and −1.64 to 0.64 in G. Clths moved from −2.19 to −3.68 in F and −2.69 to 0.99 in G. Every F loss deepened and none narrowed as G crossed into gains."
+      },
+      "second": {
+        "A": "On the penultimate day, losses were steeper under capital weighting than under equal weighting across Txtls, FabPr, ElcEq and Autos.",
+        "B": "On the penultimate day, losses were steeper under equal weighting than under capital weighting across Txtls, FabPr, ElcEq and Autos.",
+        "proof_A": "On 2026-03-03, the (F, G) returns in percentage points were Txtls (−3.74, −1.02), FabPr (−3.99, −3.27), ElcEq (−4.50, −3.62) and Autos (−2.62, −2.13). F was more negative than G in every industry listed, ruling out steeper equal-weighted losses.",
+        "proof_B": "On 2026-03-03, the (F, G) returns in percentage points were Txtls (−0.57, −3.62), FabPr (−2.22, −3.37), ElcEq (−0.20, −4.83) and Autos (−0.86, −3.27). G was more negative than F in every industry listed, ruling out steeper capital-weighted losses."
+      }
+    },
+    "treasury-2016-02-08": {
+      "first": {
+        "A": "On every date, the yield curve dips somewhere between the shortest and longest maturities.",
+        "B": "On every date, the yield curve rises steadily from the shortest to the longest maturity.",
+        "proof_A": "In chronological order, adjacent maturities show these declines in annual yield (%) on each date. Feb 8, 3-month to 6-month, 0.89 → 0.21. Feb 9, 1-month to 3-month, 1.47 → 0.30. Feb 10, 3-month to 6-month, 0.81 → 0.31. Feb 11, 1-year to 2-year, 2.15 → 0.51. Feb 12, 3-month to 6-month, 1.20 → 0.26. Each decline rules out a steadily rising curve.",
+        "proof_B": "Annual yields (%) in the supplied maturity order from 1-month through 30-year are strictly increasing on every date. Feb 8 [0.21, 0.32, 0.42, 0.51, 0.66, 0.83, 1.16, 1.48, 1.75, 2.17, 2.56]. Feb 9 [0.27, 0.30, 0.43, 0.52, 0.69, 0.85, 1.15, 1.47, 1.74, 2.16, 2.55]. Feb 10 [0.27, 0.31, 0.42, 0.52, 0.71, 0.85, 1.15, 1.46, 1.71, 2.13, 2.53]. Feb 11 [0.27, 0.28, 0.39, 0.47, 0.64, 0.81, 1.11, 1.39, 1.63, 2.06, 2.50]. Feb 12 [0.26, 0.30, 0.39, 0.51, 0.71, 0.89, 1.20, 1.50, 1.74, 2.15, 2.60]. No adjacent maturities show a dip."
+      },
+      "second": {
+        "A": "From the opening date through the penultimate date, yields at the long end fell together, rebounded unevenly, then fell together again.",
+        "B": "From the opening date through the penultimate date, yields at the long end fell together at every step.",
+        "proof_A": "Across Feb 8, 9, 10 and 11, annual yields (%) were 10-year [0.85, 0.43, 2.56, 0.85], 20-year [1.75, 1.71, 1.74, 0.27] and 30-year [2.13, 0.51, 0.42, 0.30]. All fell on Feb 9 and Feb 11. On Feb 10 the 10-year and 20-year rose while the 30-year fell, ruling out uninterrupted joint declines.",
+        "proof_B": "Across Feb 8, 9, 10 and 11, annual yields (%) were 10-year [1.75, 1.74, 1.71, 1.63], 20-year [2.17, 2.16, 2.13, 2.06] and 30-year [2.56, 2.55, 2.53, 2.50]. Every series fell at every step, ruling out even a partial rebound on Feb 10."
+      }
+    }
+  },
+  "failures": {}
+}

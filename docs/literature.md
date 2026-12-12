@@ -1,6 +1,30 @@
 # 原始研究核对
 
-七个链接均获得全文。综述与证据审计使用链接所指的 arXiv 预印本版本。
+## 从完整张量生成有依据的解释
+
+| 研究与核对位置 | 作者如何处理这个问题 | 与本项目的关系和限制 |
+| --- | --- | --- |
+| [PLOG，EMNLP 2022，第 4–6 节](https://aclanthology.org/2022.emnlp-main.373.pdf) · [训练入口](https://github.com/microsoft/PLOG/blob/main/train_logicnlg.py) · [预处理](https://github.com/microsoft/PLOG/blob/main/Datasets.py) | 从训练表采样并执行逻辑式。先训练从表生成真命题，再从该模型出发做自然语言生成。作者区分错误、部分正确和完整正确，也区分程序解析失败和执行为假。 | 746 轮沿用两阶段思路。为了检验形式化监督本身的效果，对照组先学相同命题的自然语言表述。原实现允许相关列、指定单元格和预计算排名、和、均值，本项目保留全表，运算只用于离线生成和评分。原文 LOGICNLG 预训练集有 42.66 万条，本实验是小规模迁移检验。 |
+| [Eisenschlos 等，Findings of EMNLP 2020，第 3–4 节](https://aclanthology.org/2020.findings-emnlp.27.pdf) | TAPAS 在中间阶段用同类型实体替换和可执行的合成语句训练蕴涵，再测试另一种问答。作者抽查发现，替换实体并不保证新陈述为假。 | 对本表和改数表分别执行每条目标，要求两侧真值相反。保留全部列。三个随机种子共享同一批评测对象，推断时按来源窗口分组。 |
+| [ReasTAP，EMNLP 2022，第 2 节](https://aclanthology.org/2022.emnlp-main.615.pdf) | 使用有类型约束的模板生成七类推理样本，程序计算答案，并控制各类分布。 | 训练语料按关系类型均衡，避免某一类标签数量主导。保留未直接训练的表达式和国债期限曲线供迁移检验。合成语法的执行成绩只能说明相应能力。 |
+| [TableFormer，ACL 2022](https://aclanthology.org/2022.acl-long.40.pdf) · [TableLoRA，ACL 2025，第 3 节](https://arxiv.org/html/2503.04396v2) · [代码](https://github.com/microsoft/TableLoRA) | 前者用结构注意力偏置处理保持真值的行列重排。后者把行、列位置编码为低秩向量，加到语言层的投影中。 | 先用标签随数据同步移动的干预检查顺序敏感性。行业位置可以重排，时间和期限有序，周内集合不能臆造顺序。结构编码的收益需要另做匹配参数预算的对照。 |
+| [TableGPT2，第 2、4 节](https://arxiv.org/html/2411.02059) · [TaMo，第 2 节](https://arxiv.org/html/2512.00947v2) | TableGPT2 让同表不同采样视图中的同一列构成正对，用行列注意力与查询适配器形成列表示。TaMo 将结构编码和序列化原表同时交给语言模型。 | 前者的列语义可能在换数后保持，但本项目要检验模型对变化本身的感知。后者保留了文本路径，必须分别核对两路贡献。两篇论文都不能直接证明单独的数值通道足够。 |
+
+[事先固定的实验设计](../records/qwen-evidence/perception-decoder-746/logical/protocol.json) · [命题生成和执行](../scripts/qwen_perception_logic.py) · [对照与早期结果](qwen_tensor_perception.md#关系说明能否随张量改变)
+
+## 区分输入误差、格式错误和语言偏好
+
+| 原始研究 | 本项目采用的方法与边界 |
+| --- | --- |
+| [PICARD，EMNLP 2021](https://aclanthology.org/2021.emnlp-main.779.pdf) · [Logic-Level Evaluation，CoNLL 2026](https://aclanthology.org/2026.conll-main.41.pdf) | PICARD 用增量解析拒绝不合法的生成。后者分开检查执行、给定逻辑式生成和无逻辑式生成。本次保留 Qwen 全词表自由输出，另给明确语法，再单独比较合法命题的条件概率。不把语法合规计作事实正确。 |
+| [Zhang 与 Nanda，ICLR 2024](https://arxiv.org/html/2309.16042) · [Heimersheim 与 Nanda，2024](https://arxiv.org/html/2404.15255) | 干预方式和衡量方法会影响归因。用同一份数值的两种实际嵌入做双向替换。在完全相同的回答前文后比较下一词的对数概率差，另看自由生成。这个实验只定位输入向量的影响，没有识别语言模型内部的计算过程。 |
+| [Holtzman 等，EMNLP 2021，第 3 节](https://aclanthology.org/2021.emnlp-main.564.pdf) · [Zhao 等，ICML 2021](https://proceedings.mlr.press/v139/zhao21c.html) | 前者用领域条件概率校正答案措辞偏好，后者用缺少内容的输入估计标签偏差。本项目用同一张量遮掉数位后的句子概率作参照，保留轴、符号和缺失位置。主分析逐词平均，另列整句对数概率之差。该方法需要候选句和额外前向计算。 |
+
+[自由生成与候选辨认](qwen_tensor_perception.md#能写出命题和能辨别命题) · [定性关系复验](qwen_tensor_perception.md#改数后模型会不会换选)
+
+## 早期数值与时序研究
+
+下表七项研究均已核对全文。
 
 | 原始研究 | 作者直接报告的结论或方法 | 本项目的设计推论 |
 | --- | --- | --- |

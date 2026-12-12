@@ -1,0 +1,56 @@
+{
+  "registered_utc": "2026-12-12T00:59:19.402725+00:00",
+  "question": "Can compressed continuous embeddings transmit the effect of a numerical change across frozen Qwen before any answer or caption? Does that transfer to open description and recognition?",
+  "rationale": "The previous signed alignment matched probabilities on 48 self-generated tokens, after conditioning on one caption. The new supervision includes no caption tokens. Absolute states may largely encode constant headers and punctuation. Isolate the response to moving values while the complete non-digit layout is identical.",
+  "base": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "initial_numeric": "records/qwen-evidence/perception-744/gpu/fit/adapter.pt",
+  "initial_sha256": "24cbb209b25de5d8a5248d7c714d340e8262c9a8201a8b1c38def6f6f1bf24e8",
+  "train": {
+    "source": "records/qwen-evidence/perception-744/data/train.jsonl",
+    "sha256": "122c6c297e66f63361cfe089145a5505dd0393e684f49f6578c4cadc87865d38",
+    "pairs_sha256": "9153b304b10ef852b132bebd328b6aa01a79ce822e7410f834722920f401ac74",
+    "rule": "One-based row from 744 train. Apply digit_control with scene train-{row}. Exclude only no-change pairs. Select 64 of each type by ascending SHA256 of 745|train|{row}, interleave starting with matrix. No captions or question labels.",
+    "eligible": {
+      "matrix": 288,
+      "set": 171
+    },
+    "excluded": {
+      "set": 117
+    },
+    "newest_date": "2014-11-28",
+    "steps": 128,
+    "seed": 745,
+    "learning_rate": 0.0003,
+    "warmup": 8,
+    "gradient_clip": 1,
+    "optimizer": "AdamW, no weight decay, inherited cosine schedule. All 9B language weights frozen. Same initial compact adapter, final step only."
+  },
+  "objectives": {
+    "common": "On the identical pair, match unit-normalized native text states per view at all cell boundaries after blocks 8 and 24 and after the final prompt at the output of the model. Average the three mean cosine distances. Only a short, generic request follows each object.",
+    "difference": "Add the equal-weight mean of the three squared distances between the two view differences divided by the sum of their squared norms for each tap. A zero response compared with a nonzero response has cost one. Reversing the sign with equal magnitude costs two.",
+    "absolute": "Common objective only, same expensive forwards for both views, same optimizer, schedule, parent. No supervision from underlying question answers or generated text."
+  },
+  "diagnosis": {
+    "dev_sha256": "977971572c83f6966abf87a9d918a417f8e4079d0d4b5046814cba9ba552b3e8",
+    "source_sha256": "e01c92bfdf1b87da4dee06514c378ea2aa6465b5d5ee87e8b3ed206b5cf3e8aa",
+    "rule": "Original rows of the development split transformed with dev-{one-based row}. Retain every pair that can change. Score the untouched parent and both final adapters on identical fixed views. Report each layer and the final prompt separately.",
+    "pairs": 22
+  },
+  "evaluation": {
+    "files": {
+      "records/qwen-evidence/perception-confirm-745/fixed-layout/sentences.jsonl": "137a01616e1efedb4abc5780fd2637c67bcc9159ffefe15cb5de796be7ec8ee2",
+      "records/qwen-evidence/perception-confirm-745/fixed-layout/objects.jsonl": "1448020af1f582b4f66aa7d4ad1b39728969be668251ffb3fe7a6efef8be1024",
+      "records/qwen-evidence/perception-744/grounded-captions/qualitative-recognition/statements.jsonl": "aba38ae998c543074811fb03286d46fbd77caf51db82ae42da762f87318a3bcd",
+      "records/qwen-evidence/perception-744/grounded-captions/open/test.objects.jsonl": "bb1570800643e201fc50829d88e8214cfc4688d3bec0f1a1972dc71b8a6c9c15",
+      "records/qwen-evidence/perception-744/compact-published/scientific/panel/test.objects.jsonl": "45c9c93a08f08e005518b1b174e7a1cf401872e11cbe30965c4a245647ed2972",
+      "records/qwen-evidence/perception-744/compact-published/scientific/sentences.jsonl": "5c54d62d09158254037e5d082a88699c28ad94cb24955e5de81e151f296bb286",
+      "records/qwen-evidence/perception-confirm-745/state-transfer/open/test.objects.jsonl": "3758c1bd772cf340b425f0fc7d8650bd51796ca09f9f7fc0b3e1410a2bd350bd",
+      "records/qwen-evidence/perception-confirm-745/state-transfer/open/test.cases.jsonl": "bb708e6c59060bf4d35da762c7044467fe96489031ffc3b614dd9c486f170d1d"
+    },
+    "primary": "Correct sentence preferred on BOTH inputs of the 14 verified fixed-layout contrasts, report the two cohorts separately and paired movements vs absolute and parent. Exact text and original seven arms use the frozen 745 one-pass run. Report positive interactions separately.",
+    "transfer": "Repeat on the 24 older contrasts using the unmodified archived serial protocol. Score the previously audited second SciGen panel against the original human text for all 16 and the pre-existing relational subset. No new task losses.",
+    "open": "One freely chosen observation from each of eight fixed-layout financial inputs in the confirmation cohort. Frozen exact text, compact parent, absolute, difference. Greedy up to 192 tokens without extra reasoning. Independent blind primary and replicate attribution by a distinctive relationship, EOS and absence of qualitative errors. Report failures and quantity errors. No sentence candidates shown to the decoder during generation.",
+    "limitations": "Financial inputs and independent text references here are diagnostic, reused or purpose-created. Do not select a checkpoint by evaluation result or count multiple captions from one physical source as independent."
+  },
+  "stop": "One fixed comparison. No reruns for quality. No editing 744 checkpoints or unsealing unrelated datasets."
+}

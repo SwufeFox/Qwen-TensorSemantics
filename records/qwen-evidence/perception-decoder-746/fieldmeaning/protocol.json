@@ -1,0 +1,23 @@
+{
+  "utc": "2026-12-12T07:11:15.402746+00:00",
+  "question": "What would you tell a colleague about the two portfolio weighting methods in these data? Choose one informative relationship and support it with observations. Refer to the methods by meaning, without the field codes. Limit your answer to two sentences and to what the data show.",
+  "source": "records/qwen-evidence/perception-744/field-order/adjacent",
+  "source_digest": "bd710883d6b5d672bd1738a2e881293d5643513efe6211f8efcc3d503109cbe9",
+  "prior_use": "All four 2025 windows formerly used for targeted judgments in 744. No training on these data here. This diagnostic changes the use to volunteered, evidence-backed open statements distinguishing the meanings of two fields across the whole table. No supervised preference for any dates, portfolio or feature. Same input formatting as the earlier adjacent panel.",
+  "controls": "Fixed anonymous labels and coordinates. A 2x2 crossing within each full 5 by 30 by 2 table. Original raw assignments, values swapped within each asset and date, definitions alone swapped, then values and definitions both swapped. The last is economically identical to original. This equality and the other diagonal equality were checked at all 4800 coordinates. Methods originally alternate between F and G each quarter. Do not assume that the first field is always the same method. One question after the complete object. Greedy at 160 tokens, natural stop required. Blank suppresses the entire scalar including signs; fixed points across value swaps. The instructive comparisons are original vs definition-only and values-only at each mapping and all four together. Free responses may choose different topics.",
+  "review": "Blinded semantic checks use complete canonically labeled measurement arrays, so neither the raw codes nor their assignments reveal the input. Two independent randomized presentations with current open protocol. Base branch pairs original vs value swap. Reversed branch pairs both-swapped vs definition-only. Report correct source by a cross-method relationship, qualitative and quantity errors and strict counts. Rejoin original IDs and report all four replies clean at the quarter level and separate definition and value edges. Require evidence for claims about investment methods, no external information. Also verify actual code assignments if an answer names a short code. Do not change any response or skip output failures.",
+  "arms": [
+    "text",
+    "place",
+    "evidence",
+    "relation",
+    "balanced",
+    "blank"
+  ],
+  "inputs": {
+    "records/qwen-evidence/perception-decoder-746/fieldmeaning/test.cases.jsonl": "527bb9aa237154043bf331e87c818ebef1cfd66f4c4553a7a63bef25570bab36",
+    "records/qwen-evidence/perception-decoder-746/fieldmeaning/test.objects.jsonl": "286022c1796df18c9fa3f50a1d9eb1b72ca44861ce807b106d0665ec43f008d8"
+  },
+  "review_ledger_sha256": "c37dee142d3fb1e62277d6138ec11e353a73cbd94adca36e5e897b3ae60ffe87",
+  "review_tables_sha256": "9ed18223748dad28d76525effe7416649cf2b92c933388e264c38f8b327b1edb"
+}

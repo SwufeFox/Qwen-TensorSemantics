@@ -1,0 +1,63 @@
+{
+  "base": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "objects_sha256": "1448020af1f582b4f66aa7d4ad1b39728969be668251ffb3fe7a6efef8be1024",
+  "sentences_sha256": "137a01616e1efedb4abc5780fd2637c67bcc9159ffefe15cb5de796be7ec8ee2",
+  "configuration_sha256": "46c273a854f2ca0801bc4f7f5b919c79be5ba087fc197f5433e43decd6b842fa",
+  "neutral_prompt": "State an observation that is supported by this object.",
+  "scoring": "Mean native conditional log probability including every sentence token and excluding EOS.",
+  "base_config_digests": {
+    "config.json": "d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05",
+    "model.safetensors.index.json": "26d3539b516be613f39563617cb9d33b3f83d401298125be392c80cefb8f7fe5",
+    "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+    "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8"
+  },
+  "sentence_batch": 1,
+  "arms": {
+    "symmetric": {
+      "rows": 56,
+      "numeric_sha256": "efea32248bbe1077fa71377874722e74253839a184bd0e298850a308aa71b12d",
+      "language_sha256": null,
+      "seconds": 10.02300873099739,
+      "peak_cuda_allocated_bytes": 20775064576,
+      "equal_embedded_pairs": 0,
+      "batched_single_check": {
+        "scene": "daily-2026-03-05",
+        "world": "original",
+        "contrast": "caption-01-1",
+        "option": 0,
+        "independent_single_logps": [
+          -0.7426466345787048,
+          -4.280087947845459,
+          -8.881498336791992,
+          -1.1687840223312378,
+          -4.516369342803955,
+          -11.544267654418945,
+          -1.9004822969436646,
+          -10.990342140197754,
+          -1.0200812816619873,
+          -0.0026780238840729,
+          -2.0157899856567383,
+          -4.419321060180664,
+          -0.07416469603776932,
+          -0.005835875868797302,
+          -0.5730341672897339,
+          -4.0785651206970215,
+          -3.2072935104370117,
+          -0.1337609887123108,
+          -2.027838945388794,
+          -0.12002388387918472,
+          -5.685148239135742,
+          -0.5398036241531372,
+          -1.2178162336349487,
+          -0.28142276406288147
+        ],
+        "max_token_difference": 0.0,
+        "mean_logp_difference": 0.0,
+        "native_masked_lm_loss": 2.892793893814087,
+        "single_vs_native_ce": 1.385439341028416e-07
+      }
+    }
+  },
+  "likelihoods_sha256": "aba48dccbd124545fd406f4be28a855f470a092a5ee8f2d9ed2e2e062ee303df"
+}

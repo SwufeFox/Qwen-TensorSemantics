@@ -1,0 +1,172 @@
+[
+  {
+    "name": "decoder-746-fieldmeaning-text",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--arm",
+      "text",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/fieldmeaning",
+      "--split",
+      "test",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "160",
+      "--out",
+      "output/decoder-746/fieldmeaning/text"
+    ],
+    "requires": [
+      "output/decoder-746/fieldmeaning/text/summary.json",
+      "output/decoder-746/fieldmeaning/text/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-fieldmeaning-place",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--arm",
+      "place",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/fieldmeaning",
+      "--split",
+      "test",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "160",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--out",
+      "output/decoder-746/fieldmeaning/place"
+    ],
+    "requires": [
+      "output/decoder-746/fieldmeaning/place/summary.json",
+      "output/decoder-746/fieldmeaning/place/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-fieldmeaning-evidence",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--arm",
+      "place",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/fieldmeaning",
+      "--split",
+      "test",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "160",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--language",
+      "output/decoder-746/scope/evidence/language.pt",
+      "--out",
+      "output/decoder-746/fieldmeaning/evidence"
+    ],
+    "requires": [
+      "output/decoder-746/fieldmeaning/evidence/summary.json",
+      "output/decoder-746/fieldmeaning/evidence/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-fieldmeaning-relation",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--arm",
+      "place",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/fieldmeaning",
+      "--split",
+      "test",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "160",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--language",
+      "output/decoder-746/scope/relation/language.pt",
+      "--out",
+      "output/decoder-746/fieldmeaning/relation"
+    ],
+    "requires": [
+      "output/decoder-746/fieldmeaning/relation/summary.json",
+      "output/decoder-746/fieldmeaning/relation/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-fieldmeaning-balanced",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--arm",
+      "place",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/fieldmeaning",
+      "--split",
+      "test",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "160",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--language",
+      "output/decoder-746/scope/balanced/language.pt",
+      "--out",
+      "output/decoder-746/fieldmeaning/balanced"
+    ],
+    "requires": [
+      "output/decoder-746/fieldmeaning/balanced/summary.json",
+      "output/decoder-746/fieldmeaning/balanced/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-fieldmeaning-blank",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--arm",
+      "blank",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/fieldmeaning",
+      "--split",
+      "test",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "160",
+      "--out",
+      "output/decoder-746/fieldmeaning/blank"
+    ],
+    "requires": [
+      "output/decoder-746/fieldmeaning/blank/summary.json",
+      "output/decoder-746/fieldmeaning/blank/predictions.jsonl"
+    ],
+    "telemetry": true
+  }
+]

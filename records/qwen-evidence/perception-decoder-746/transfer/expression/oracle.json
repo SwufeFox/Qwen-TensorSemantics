@@ -1,0 +1,861 @@
+{
+  "method": "Direct Fraction(Decimal(str(raw))) values in percentage points or percent per year, independent arithmetic vs the protocol AST. Unit 1 for homogeneous differences in common quoted units. No result passed to Qwen. Compare paired world flips. By construction each family has one window where changing measure or week also reverses sign and one where it does not. Neither frequency nor absolute task difficulty is population-representative.",
+  "windows": {
+    "unordered-1997-03-10": {
+      "both_ops_flip_under_data": 18,
+      "planned_op_switch": false,
+      "eligible_after_conditioning": 5,
+      "selection": "lowest SHA256 746|expression|scene|Python tuple (asset_a, asset_b, field_a, field_b)",
+      "signature": [
+        "Trans",
+        "Rtail",
+        "value",
+        "value"
+      ],
+      "by_question": [
+        {
+          "id": "unordered-1997-03-10-expression-0",
+          "scene": "unordered-1997-03-10",
+          "category": "unordered",
+          "alternatives": [
+            "For the week ending 1997-03-14, the mean of the observed daily returns for Trans is higher than the mean for Rtail.",
+            "For the week ending 1997-03-14, the mean of the observed daily returns for Trans is lower than the mean for Rtail."
+          ],
+          "original_option": 1,
+          "ast": {
+            "op": "sub",
+            "args": [
+              {
+                "op": "vec_mean",
+                "field": "value",
+                "asset": "Trans",
+                "time": 0
+              },
+              {
+                "op": "vec_mean",
+                "field": "value",
+                "asset": "Rtail",
+                "time": 0
+              }
+            ]
+          },
+          "results": {
+            "original": {
+              "sign": false,
+              "operands": [
+                "-49/500",
+                "39/125"
+              ],
+              "value": "-41/100"
+            },
+            "changed": {
+              "sign": true,
+              "operands": [
+                "-49/500",
+                "-19/125"
+              ],
+              "value": "27/500"
+            }
+          }
+        },
+        {
+          "id": "unordered-1997-03-10-expression-1",
+          "scene": "unordered-1997-03-10",
+          "category": "unordered",
+          "alternatives": [
+            "For the week ending 1997-03-21, the mean of the observed daily returns for Trans is higher than the mean for Rtail.",
+            "For the week ending 1997-03-21, the mean of the observed daily returns for Trans is lower than the mean for Rtail."
+          ],
+          "original_option": 1,
+          "ast": {
+            "op": "sub",
+            "args": [
+              {
+                "op": "vec_mean",
+                "field": "value",
+                "asset": "Trans",
+                "time": 1
+              },
+              {
+                "op": "vec_mean",
+                "field": "value",
+                "asset": "Rtail",
+                "time": 1
+              }
+            ]
+          },
+          "results": {
+            "original": {
+              "sign": false,
+              "operands": [
+                "-83/500",
+                "-43/500"
+              ],
+              "value": "-2/25"
+            },
+            "changed": {
+              "sign": true,
+              "operands": [
+                "39/125",
+                "6/125"
+              ],
+              "value": "33/125"
+            }
+          }
+        }
+      ]
+    },
+    "daily-1997-03-31": {
+      "both_ops_flip_under_data": 75,
+      "planned_op_switch": true,
+      "eligible_after_conditioning": 30,
+      "selection": "lowest SHA256 746|expression|scene|Python tuple (asset_a, asset_b, field_a, field_b)",
+      "signature": [
+        "Food",
+        "Autos",
+        "value",
+        "value"
+      ],
+      "by_question": [
+        {
+          "id": "daily-1997-03-31-expression-0",
+          "scene": "daily-1997-03-31",
+          "category": "daily",
+          "alternatives": [
+            "The arithmetic mean over the five dates for Food is higher than that for Autos.",
+            "The arithmetic mean over the five dates for Food is lower than that for Autos."
+          ],
+          "original_option": 1,
+          "ast": {
+            "op": "sub",
+            "args": [
+              {
+                "op": "ts_mean",
+                "field": "value",
+                "asset": "Food",
+                "start": 0,
+                "stop": 5
+              },
+              {
+                "op": "ts_mean",
+                "field": "value",
+                "asset": "Autos",
+                "start": 0,
+                "stop": 5
+              }
+            ]
+          },
+          "results": {
+            "original": {
+              "sign": false,
+              "operands": [
+                "-317/500",
+                "-99/250"
+              ],
+              "value": "-119/500"
+            },
+            "changed": {
+              "sign": true,
+              "operands": [
+                "-401/500",
+                "-108/125"
+              ],
+              "value": "31/500"
+            }
+          }
+        },
+        {
+          "id": "daily-1997-03-31-expression-1",
+          "scene": "daily-1997-03-31",
+          "category": "daily",
+          "alternatives": [
+            "The change from the first date to the last (last minus first) for Food is higher than that for Autos.",
+            "The change from the first date to the last (last minus first) for Food is lower than that for Autos."
+          ],
+          "original_option": 0,
+          "ast": {
+            "op": "sub",
+            "args": [
+              {
+                "op": "ts_delta",
+                "field": "value",
+                "asset": "Food",
+                "start": 0,
+                "stop": 5
+              },
+              {
+                "op": "ts_delta",
+                "field": "value",
+                "asset": "Autos",
+                "start": 0,
+                "stop": 5
+              }
+            ]
+          },
+          "results": {
+            "original": {
+              "sign": true,
+              "operands": [
+                "143/50",
+                "93/100"
+              ],
+              "value": "193/100"
+            },
+            "changed": {
+              "sign": false,
+              "operands": [
+                "163/50",
+                "101/25"
+              ],
+              "value": "-39/50"
+            }
+          }
+        }
+      ]
+    },
+    "two-fields-1997-08-11": {
+      "both_ops_flip_under_data": 1,
+      "planned_op_switch": false,
+      "eligible_after_conditioning": 1,
+      "selection": "lowest SHA256 746|expression|scene|Python tuple (asset_a, asset_b, field_a, field_b)",
+      "signature": [
+        "Fin",
+        "Fin",
+        "G",
+        "F"
+      ],
+      "by_question": [
+        {
+          "id": "two-fields-1997-08-11-expression-0",
+          "scene": "two-fields-1997-08-11",
+          "category": "two-fields",
+          "alternatives": [
+            "For Fin, the arithmetic mean over the five dates in the equal-weighted returns is higher than the same measure in the capitalization-weighted returns.",
+            "For Fin, the arithmetic mean over the five dates in the equal-weighted returns is lower than the same measure in the capitalization-weighted returns."
+          ],
+          "original_option": 0,
+          "ast": {
+            "op": "sub",
+            "args": [
+              {
+                "op": "ts_mean",
+                "field": "G",
+                "asset": "Fin",
+                "start": 0,
+                "stop": 5
+              },
+              {
+                "op": "ts_mean",
+                "field": "F",
+                "asset": "Fin",
+                "start": 0,
+                "stop": 5
+              }
+            ]
+          },
+          "results": {
+            "original": {
+              "sign": true,
+              "operands": [
+                "-1/500",
+                "-3/10"
+              ],
+              "value": "149/500"
+            },
+            "changed": {
+              "sign": false,
+              "operands": [
+                "-29/250",
+                "-47/500"
+              ],
+              "value": "-11/500"
+            }
+          }
+        },
+        {
+          "id": "two-fields-1997-08-11-expression-1",
+          "scene": "two-fields-1997-08-11",
+          "category": "two-fields",
+          "alternatives": [
+            "For Fin, the change from the first date to the last (last minus first) in the equal-weighted returns is higher than the same measure in the capitalization-weighted returns.",
+            "For Fin, the change from the first date to the last (last minus first) in the equal-weighted returns is lower than the same measure in the capitalization-weighted returns."
+          ],
+          "original_option": 0,
+          "ast": {
+            "op": "sub",
+            "args": [
+              {
+                "op": "ts_delta",
+                "field": "G",
+                "asset": "Fin",
+                "start": 0,
+                "stop": 5
+              },
+              {
+                "op": "ts_delta",
+                "field": "F",
+                "asset": "Fin",
+                "start": 0,
+                "stop": 5
+              }
+            ]
+          },
+          "results": {
+            "original": {
+              "sign": true,
+              "operands": [
+                "-29/50",
+                "-51/20"
+              ],
+              "value": "197/100"
+            },
+            "changed": {
+              "sign": false,
+              "operands": [
+                "-169/100",
+                "-17/20"
+              ],
+              "value": "-21/25"
+            }
+          }
+        }
+      ]
+    },
+    "treasury-1997-05-12": {
+      "both_ops_flip_under_data": 19,
+      "planned_op_switch": true,
+      "eligible_after_conditioning": 5,
+      "selection": "lowest SHA256 746|expression|scene|Python tuple (asset_a, asset_b, field_a, field_b)",
+      "signature": [
+        "3-year",
+        "30-year",
+        "value",
+        "value"
+      ],
+      "by_question": [
+        {
+          "id": "treasury-1997-05-12-expression-0",
+          "scene": "treasury-1997-05-12",
+          "category": "treasury",
+          "alternatives": [
+            "The arithmetic mean over the five dates for 3-year is higher than that for 30-year.",
+            "The arithmetic mean over the five dates for 3-year is lower than that for 30-year."
+          ],
+          "original_option": 1,
+          "ast": {
+            "op": "sub",
+            "args": [
+              {
+                "op": "ts_mean",
+                "field": "value",
+                "asset": "3-year",
+                "start": 0,
+                "stop": 5
+              },
+              {
+                "op": "ts_mean",
+                "field": "value",
+                "asset": "30-year",
+                "start": 0,
+                "stop": 5
+              }
+            ]
+          },
+          "results": {
+            "original": {
+              "sign": false,
+              "operands": [
+                "1601/250",
+                "3449/500"
+              ],
+              "value": "-247/500"
+            },
+            "changed": {
+              "sign": true,
+              "operands": [
+                "3191/500",
+                "782/125"
+              ],
+              "value": "63/500"
+            }
+          }
+        },
+        {
+          "id": "treasury-1997-05-12-expression-1",
+          "scene": "treasury-1997-05-12",
+          "category": "treasury",
+          "alternatives": [
+            "The change from the first date to the last (last minus first) for 3-year is higher than that for 30-year.",
+            "The change from the first date to the last (last minus first) for 3-year is lower than that for 30-year."
+          ],
+          "original_option": 0,
+          "ast": {
+            "op": "sub",
+            "args": [
+              {
+                "op": "ts_delta",
+                "field": "value",
+                "asset": "3-year",
+                "start": 0,
+                "stop": 5
+              },
+              {
+                "op": "ts_delta",
+                "field": "value",
+                "asset": "30-year",
+                "start": 0,
+                "stop": 5
+              }
+            ]
+          },
+          "results": {
+            "original": {
+              "sign": true,
+              "operands": [
+                "1/25",
+                "3/100"
+              ],
+              "value": "1/100"
+            },
+            "changed": {
+              "sign": false,
+              "operands": [
+                "13/100",
+                "71/100"
+              ],
+              "value": "-29/50"
+            }
+          }
+        }
+      ]
+    },
+    "unordered-2020-11-09": {
+      "both_ops_flip_under_data": 31,
+      "planned_op_switch": true,
+      "eligible_after_conditioning": 11,
+      "selection": "lowest SHA256 746|expression|scene|Python tuple (asset_a, asset_b, field_a, field_b)",
+      "signature": [
+        "Food",
+        "Paper",
+        "value",
+        "value"
+      ],
+      "by_question": [
+        {
+          "id": "unordered-2020-11-09-expression-0",
+          "scene": "unordered-2020-11-09",
+          "category": "unordered",
+          "alternatives": [
+            "For the week ending 2020-11-13, the mean of the observed daily returns for Food is higher than the mean for Paper.",
+            "For the week ending 2020-11-13, the mean of the observed daily returns for Food is lower than the mean for Paper."
+          ],
+          "original_option": 0,
+          "ast": {
+            "op": "sub",
+            "args": [
+              {
+                "op": "vec_mean",
+                "field": "value",
+                "asset": "Food",
+                "time": 0
+              },
+              {
+                "op": "vec_mean",
+                "field": "value",
+                "asset": "Paper",
+                "time": 0
+              }
+            ]
+          },
+          "results": {
+            "original": {
+              "sign": true,
+              "operands": [
+                "83/100",
+                "151/250"
+              ],
+              "value": "113/500"
+            },
+            "changed": {
+              "sign": false,
+              "operands": [
+                "12/25",
+                "397/500"
+              ],
+              "value": "-157/500"
+            }
+          }
+        },
+        {
+          "id": "unordered-2020-11-09-expression-1",
+          "scene": "unordered-2020-11-09",
+          "category": "unordered",
+          "alternatives": [
+            "For the week ending 2020-11-20, the mean of the observed daily returns for Food is higher than the mean for Paper.",
+            "For the week ending 2020-11-20, the mean of the observed daily returns for Food is lower than the mean for Paper."
+          ],
+          "original_option": 1,
+          "ast": {
+            "op": "sub",
+            "args": [
+              {
+                "op": "vec_mean",
+                "field": "value",
+                "asset": "Food",
+                "time": 1
+              },
+              {
+                "op": "vec_mean",
+                "field": "value",
+                "asset": "Paper",
+                "time": 1
+              }
+            ]
+          },
+          "results": {
+            "original": {
+              "sign": false,
+              "operands": [
+                "-7/50",
+                "197/500"
+              ],
+              "value": "-267/500"
+            },
+            "changed": {
+              "sign": true,
+              "operands": [
+                "323/500",
+                "107/250"
+              ],
+              "value": "109/500"
+            }
+          }
+        }
+      ]
+    },
+    "daily-2020-12-14": {
+      "both_ops_flip_under_data": 57,
+      "planned_op_switch": false,
+      "eligible_after_conditioning": 30,
+      "selection": "lowest SHA256 746|expression|scene|Python tuple (asset_a, asset_b, field_a, field_b)",
+      "signature": [
+        "Books",
+        "Paper",
+        "value",
+        "value"
+      ],
+      "by_question": [
+        {
+          "id": "daily-2020-12-14-expression-0",
+          "scene": "daily-2020-12-14",
+          "category": "daily",
+          "alternatives": [
+            "The arithmetic mean over the five dates for Books is higher than that for Paper.",
+            "The arithmetic mean over the five dates for Books is lower than that for Paper."
+          ],
+          "original_option": 1,
+          "ast": {
+            "op": "sub",
+            "args": [
+              {
+                "op": "ts_mean",
+                "field": "value",
+                "asset": "Books",
+                "start": 0,
+                "stop": 5
+              },
+              {
+                "op": "ts_mean",
+                "field": "value",
+                "asset": "Paper",
+                "start": 0,
+                "stop": 5
+              }
+            ]
+          },
+          "results": {
+            "original": {
+              "sign": false,
+              "operands": [
+                "-103/250",
+                "22/125"
+              ],
+              "value": "-147/250"
+            },
+            "changed": {
+              "sign": true,
+              "operands": [
+                "-9/250",
+                "-153/250"
+              ],
+              "value": "72/125"
+            }
+          }
+        },
+        {
+          "id": "daily-2020-12-14-expression-1",
+          "scene": "daily-2020-12-14",
+          "category": "daily",
+          "alternatives": [
+            "The change from the first date to the last (last minus first) for Books is higher than that for Paper.",
+            "The change from the first date to the last (last minus first) for Books is lower than that for Paper."
+          ],
+          "original_option": 1,
+          "ast": {
+            "op": "sub",
+            "args": [
+              {
+                "op": "ts_delta",
+                "field": "value",
+                "asset": "Books",
+                "start": 0,
+                "stop": 5
+              },
+              {
+                "op": "ts_delta",
+                "field": "value",
+                "asset": "Paper",
+                "start": 0,
+                "stop": 5
+              }
+            ]
+          },
+          "results": {
+            "original": {
+              "sign": false,
+              "operands": [
+                "-1",
+                "29/50"
+              ],
+              "value": "-79/50"
+            },
+            "changed": {
+              "sign": true,
+              "operands": [
+                "19/25",
+                "2/25"
+              ],
+              "value": "17/25"
+            }
+          }
+        }
+      ]
+    },
+    "two-fields-2020-08-31": {
+      "both_ops_flip_under_data": 7,
+      "planned_op_switch": true,
+      "eligible_after_conditioning": 4,
+      "selection": "lowest SHA256 746|expression|scene|Python tuple (asset_a, asset_b, field_a, field_b)",
+      "signature": [
+        "Other",
+        "Other",
+        "F",
+        "G"
+      ],
+      "by_question": [
+        {
+          "id": "two-fields-2020-08-31-expression-0",
+          "scene": "two-fields-2020-08-31",
+          "category": "two-fields",
+          "alternatives": [
+            "For Other, the arithmetic mean over the five dates in the equal-weighted returns is higher than the same measure in the capitalization-weighted returns.",
+            "For Other, the arithmetic mean over the five dates in the equal-weighted returns is lower than the same measure in the capitalization-weighted returns."
+          ],
+          "original_option": 1,
+          "ast": {
+            "op": "sub",
+            "args": [
+              {
+                "op": "ts_mean",
+                "field": "F",
+                "asset": "Other",
+                "start": 0,
+                "stop": 5
+              },
+              {
+                "op": "ts_mean",
+                "field": "G",
+                "asset": "Other",
+                "start": 0,
+                "stop": 5
+              }
+            ]
+          },
+          "results": {
+            "original": {
+              "sign": false,
+              "operands": [
+                "-41/100",
+                "-37/250"
+              ],
+              "value": "-131/500"
+            },
+            "changed": {
+              "sign": true,
+              "operands": [
+                "31/125",
+                "4/125"
+              ],
+              "value": "27/125"
+            }
+          }
+        },
+        {
+          "id": "two-fields-2020-08-31-expression-1",
+          "scene": "two-fields-2020-08-31",
+          "category": "two-fields",
+          "alternatives": [
+            "For Other, the change from the first date to the last (last minus first) in the equal-weighted returns is higher than the same measure in the capitalization-weighted returns.",
+            "For Other, the change from the first date to the last (last minus first) in the equal-weighted returns is lower than the same measure in the capitalization-weighted returns."
+          ],
+          "original_option": 0,
+          "ast": {
+            "op": "sub",
+            "args": [
+              {
+                "op": "ts_delta",
+                "field": "F",
+                "asset": "Other",
+                "start": 0,
+                "stop": 5
+              },
+              {
+                "op": "ts_delta",
+                "field": "G",
+                "asset": "Other",
+                "start": 0,
+                "stop": 5
+              }
+            ]
+          },
+          "results": {
+            "original": {
+              "sign": true,
+              "operands": [
+                "79/100",
+                "69/100"
+              ],
+              "value": "1/10"
+            },
+            "changed": {
+              "sign": false,
+              "operands": [
+                "-11/50",
+                "403/100"
+              ],
+              "value": "-17/4"
+            }
+          }
+        }
+      ]
+    },
+    "treasury-2020-05-04": {
+      "both_ops_flip_under_data": 15,
+      "planned_op_switch": false,
+      "eligible_after_conditioning": 12,
+      "selection": "lowest SHA256 746|expression|scene|Python tuple (asset_a, asset_b, field_a, field_b)",
+      "signature": [
+        "7-year",
+        "10-year",
+        "value",
+        "value"
+      ],
+      "by_question": [
+        {
+          "id": "treasury-2020-05-04-expression-0",
+          "scene": "treasury-2020-05-04",
+          "category": "treasury",
+          "alternatives": [
+            "The arithmetic mean over the five dates for 7-year is higher than that for 10-year.",
+            "The arithmetic mean over the five dates for 7-year is lower than that for 10-year."
+          ],
+          "original_option": 1,
+          "ast": {
+            "op": "sub",
+            "args": [
+              {
+                "op": "ts_mean",
+                "field": "value",
+                "asset": "7-year",
+                "start": 0,
+                "stop": 5
+              },
+              {
+                "op": "ts_mean",
+                "field": "value",
+                "asset": "10-year",
+                "start": 0,
+                "stop": 5
+              }
+            ]
+          },
+          "results": {
+            "original": {
+              "sign": false,
+              "operands": [
+                "66/125",
+                "167/250"
+              ],
+              "value": "-7/50"
+            },
+            "changed": {
+              "sign": true,
+              "operands": [
+                "439/500",
+                "217/500"
+              ],
+              "value": "111/250"
+            }
+          }
+        },
+        {
+          "id": "treasury-2020-05-04-expression-1",
+          "scene": "treasury-2020-05-04",
+          "category": "treasury",
+          "alternatives": [
+            "The change from the first date to the last (last minus first) for 7-year is higher than that for 10-year.",
+            "The change from the first date to the last (last minus first) for 7-year is lower than that for 10-year."
+          ],
+          "original_option": 1,
+          "ast": {
+            "op": "sub",
+            "args": [
+              {
+                "op": "ts_delta",
+                "field": "value",
+                "asset": "7-year",
+                "start": 0,
+                "stop": 5
+              },
+              {
+                "op": "ts_delta",
+                "field": "value",
+                "asset": "10-year",
+                "start": 0,
+                "stop": 5
+              }
+            ]
+          },
+          "results": {
+            "original": {
+              "sign": false,
+              "operands": [
+                "1/100",
+                "1/20"
+              ],
+              "value": "-1/25"
+            },
+            "changed": {
+              "sign": true,
+              "operands": [
+                "21/100",
+                "19/100"
+              ],
+              "value": "1/50"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

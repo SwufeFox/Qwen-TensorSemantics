@@ -1,0 +1,9 @@
+{
+  "utc": "2026-12-12T03:29:53.229188+00:00",
+  "issue": "The fixed protocol specified serial likelihoods. The first archived fixed-layout plan omitted --sentence-batch 1, so the scorer processed the 2 or 4 alternatives jointly. The built-in native forward check found batch-vs-single mean logp differences up to 0.012993 nats/token. Absolute interactions in the paired comparison can be smaller.",
+  "correction": "Use exactly the same inputs, full strings, weights, prompt, prior frozen decisions, and score rule for every condition. Set --sentence-batch 1, archive the initial batched run and all differences. The serial pass is the protocol result independent of score, including any degraded outcomes. No training or checkpoint selection. Carry both paired training arms through the same correction.",
+  "original_plan_sha256": "a371c015dad92d24268f23292b15e03a66b3c99971e58c03bbaf22f05ad42a26",
+  "state_plan_sha256": "01c47339a0296954934c7d0d4aff90f61208cd2134725ffc47e33a6e9c8aa854",
+  "primary_source": "51ea5f43f672f2970ec30611eecc831662981961f6df8770db20b05e6ee0dae4",
+  "secondary": "Separately show how much the learned digit result differs from its own language preference at zero digit information. For an input subtract the two mean-digit-mask sentence log probabilities from the respective visible sentence log probabilities, then compare adjusted scores. The reference receives only that input with digits masked, not the other table. Exploratory diagnosis only; no claim of improved native answers or of compression. No adjusted scores for compact inputs that use a different layout."
+}

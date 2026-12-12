@@ -1,0 +1,1319 @@
+{
+  "training_sources": 36,
+  "facts": 144,
+  "raw_truth_recomputations": 288,
+  "same_claim_on_both": true,
+  "balances": {
+    "maximum/original": 18,
+    "minimum/changed": 18,
+    "median/original": 18,
+    "range/changed": 18,
+    "maximum/changed": 18,
+    "minimum/original": 18,
+    "median/changed": 18,
+    "range/original": 18
+  },
+  "inputs": {
+    "records/qwen-evidence/perception-decoder-746/verdictfit/train-pairs.jsonl": "ead9f11c5a431a8385f8aff834a510e7e6bb18daed6c3a54e96e9c66327e5303",
+    "records/qwen-evidence/perception-decoder-746/verdictfit/targets.jsonl": "fda4ca6e3a105cba1b38a5124654a53613b3137bc87d4e6011ed3f60b84e3127",
+    "records/qwen-evidence/perception-decoder-746/verdictfit/truth.jsonl": "3a842ea368320fdb557febb55c113cd17055a9ccd756dcf73e584f5a1ba3a003"
+  },
+  "declaration": [
+    {
+      "scene": "unordered-2002-08-05",
+      "source": "unordered-2002-08-05/maximum",
+      "id": "pa8303115c7d2c936",
+      "op": "maximum",
+      "origin": "original",
+      "original": "The maximum of the observed values for Coal exceeded the maximum for Hlth.",
+      "changed": "The maximum of the observed values for Hlth exceeded the maximum for Coal."
+    },
+    {
+      "scene": "unordered-2002-08-05",
+      "source": "unordered-2002-08-05/minimum",
+      "id": "p6900d2975edc46d9",
+      "op": "minimum",
+      "origin": "changed",
+      "original": "The minimum of the observed values for Other exceeded the minimum for BusEq.",
+      "changed": "The minimum of the observed values for BusEq exceeded the minimum for Other."
+    },
+    {
+      "scene": "unordered-2002-08-05",
+      "source": "unordered-2002-08-05/median",
+      "id": "p9f95319246a0253e",
+      "op": "median",
+      "origin": "original",
+      "original": "The median of the observed values for Coal exceeded the median for ElcEq.",
+      "changed": "The median of the observed values for ElcEq exceeded the median for Coal."
+    },
+    {
+      "scene": "unordered-2002-08-05",
+      "source": "unordered-2002-08-05/range",
+      "id": "p964eaf094cb953e8",
+      "op": "range",
+      "origin": "changed",
+      "original": "The range of the observed values for Oil exceeded the range for Meals.",
+      "changed": "The range of the observed values for Meals exceeded the range for Oil."
+    },
+    {
+      "scene": "daily-2002-01-28",
+      "source": "daily-2002-01-28/maximum",
+      "id": "pfcd72f8a83f8e4d6",
+      "op": "maximum",
+      "origin": "changed",
+      "original": "The maximum of the observed values for Carry exceeded the maximum for Other.",
+      "changed": "The maximum of the observed values for Other exceeded the maximum for Carry."
+    },
+    {
+      "scene": "daily-2002-01-28",
+      "source": "daily-2002-01-28/minimum",
+      "id": "pd378efd850ea3755",
+      "op": "minimum",
+      "origin": "original",
+      "original": "The minimum of the observed values for Trans exceeded the minimum for ElcEq.",
+      "changed": "The minimum of the observed values for ElcEq exceeded the minimum for Trans."
+    },
+    {
+      "scene": "daily-2002-01-28",
+      "source": "daily-2002-01-28/median",
+      "id": "pe3042b62c89aca82",
+      "op": "median",
+      "origin": "changed",
+      "original": "The median of the observed values for Txtls exceeded the median for FabPr.",
+      "changed": "The median of the observed values for FabPr exceeded the median for Txtls."
+    },
+    {
+      "scene": "daily-2002-01-28",
+      "source": "daily-2002-01-28/range",
+      "id": "pf361a9dabbb8d1ab",
+      "op": "range",
+      "origin": "original",
+      "original": "The range of the observed values for Servs exceeded the range for Chems.",
+      "changed": "The range of the observed values for Chems exceeded the range for Servs."
+    },
+    {
+      "scene": "two-fields-2002-05-13",
+      "source": "two-fields-2002-05-13/maximum",
+      "id": "p24fb42c68d62b8fe",
+      "op": "maximum",
+      "origin": "changed",
+      "original": "The maximum of the observed values for Whlsl in field G exceeded the maximum for Whlsl in field F.",
+      "changed": "The maximum of the observed values for Whlsl in field F exceeded the maximum for Whlsl in field G."
+    },
+    {
+      "scene": "two-fields-2002-05-13",
+      "source": "two-fields-2002-05-13/minimum",
+      "id": "p8bb3ae01c4f01a8b",
+      "op": "minimum",
+      "origin": "original",
+      "original": "The minimum of the observed values for BusEq in field G exceeded the minimum for Coal in field G.",
+      "changed": "The minimum of the observed values for Coal in field G exceeded the minimum for BusEq in field G."
+    },
+    {
+      "scene": "two-fields-2002-05-13",
+      "source": "two-fields-2002-05-13/median",
+      "id": "pb34c87370a720718",
+      "op": "median",
+      "origin": "changed",
+      "original": "The median of the observed values for Servs in field G exceeded the median for Servs in field F.",
+      "changed": "The median of the observed values for Servs in field F exceeded the median for Servs in field G."
+    },
+    {
+      "scene": "two-fields-2002-05-13",
+      "source": "two-fields-2002-05-13/range",
+      "id": "peb3f9b9ed2df6a33",
+      "op": "range",
+      "origin": "original",
+      "original": "The range of the observed values for BusEq in field F exceeded the range for Smoke in field F.",
+      "changed": "The range of the observed values for Smoke in field F exceeded the range for BusEq in field F."
+    },
+    {
+      "scene": "unordered-2003-09-15",
+      "source": "unordered-2003-09-15/maximum",
+      "id": "p3bb9222756767496",
+      "op": "maximum",
+      "origin": "original",
+      "original": "The maximum of the observed values for Cnstr exceeded the maximum for Oil.",
+      "changed": "The maximum of the observed values for Oil exceeded the maximum for Cnstr."
+    },
+    {
+      "scene": "unordered-2003-09-15",
+      "source": "unordered-2003-09-15/minimum",
+      "id": "p23ff34db44f954a3",
+      "op": "minimum",
+      "origin": "changed",
+      "original": "The minimum of the observed values for Cnstr exceeded the minimum for Coal.",
+      "changed": "The minimum of the observed values for Coal exceeded the minimum for Cnstr."
+    },
+    {
+      "scene": "unordered-2003-09-15",
+      "source": "unordered-2003-09-15/median",
+      "id": "p863deb3f4136e60b",
+      "op": "median",
+      "origin": "changed",
+      "original": "The median of the observed values for Coal exceeded the median for Carry.",
+      "changed": "The median of the observed values for Carry exceeded the median for Coal."
+    },
+    {
+      "scene": "unordered-2003-09-15",
+      "source": "unordered-2003-09-15/range",
+      "id": "p500cb34351c2a06f",
+      "op": "range",
+      "origin": "original",
+      "original": "The range of the observed values for Meals exceeded the range for Hlth.",
+      "changed": "The range of the observed values for Hlth exceeded the range for Meals."
+    },
+    {
+      "scene": "daily-2003-10-13",
+      "source": "daily-2003-10-13/maximum",
+      "id": "p18605fe97a40574c",
+      "op": "maximum",
+      "origin": "original",
+      "original": "The maximum of the observed values for Coal exceeded the maximum for Whlsl.",
+      "changed": "The maximum of the observed values for Whlsl exceeded the maximum for Coal."
+    },
+    {
+      "scene": "daily-2003-10-13",
+      "source": "daily-2003-10-13/minimum",
+      "id": "p47005635926f9ad9",
+      "op": "minimum",
+      "origin": "changed",
+      "original": "The minimum of the observed values for Clths exceeded the minimum for Txtls.",
+      "changed": "The minimum of the observed values for Txtls exceeded the minimum for Clths."
+    },
+    {
+      "scene": "daily-2003-10-13",
+      "source": "daily-2003-10-13/median",
+      "id": "p050b806b52c1f75d",
+      "op": "median",
+      "origin": "original",
+      "original": "The median of the observed values for Hlth exceeded the median for Cnstr.",
+      "changed": "The median of the observed values for Cnstr exceeded the median for Hlth."
+    },
+    {
+      "scene": "daily-2003-10-13",
+      "source": "daily-2003-10-13/range",
+      "id": "pc40f57fa87e0863e",
+      "op": "range",
+      "origin": "changed",
+      "original": "The range of the observed values for Steel exceeded the range for Food.",
+      "changed": "The range of the observed values for Food exceeded the range for Steel."
+    },
+    {
+      "scene": "two-fields-2003-08-04",
+      "source": "two-fields-2003-08-04/maximum",
+      "id": "p8f9c1807728e186c",
+      "op": "maximum",
+      "origin": "original",
+      "original": "The maximum of the observed values for Games in field G exceeded the maximum for Games in field F.",
+      "changed": "The maximum of the observed values for Games in field F exceeded the maximum for Games in field G."
+    },
+    {
+      "scene": "two-fields-2003-08-04",
+      "source": "two-fields-2003-08-04/minimum",
+      "id": "p9b44e99681e61422",
+      "op": "minimum",
+      "origin": "changed",
+      "original": "The minimum of the observed values for Mines in field G exceeded the minimum for Util in field G.",
+      "changed": "The minimum of the observed values for Util in field G exceeded the minimum for Mines in field G."
+    },
+    {
+      "scene": "two-fields-2003-08-04",
+      "source": "two-fields-2003-08-04/median",
+      "id": "pdeb92d893bc49b01",
+      "op": "median",
+      "origin": "original",
+      "original": "The median of the observed values for Whlsl in field G exceeded the median for Whlsl in field F.",
+      "changed": "The median of the observed values for Whlsl in field F exceeded the median for Whlsl in field G."
+    },
+    {
+      "scene": "two-fields-2003-08-04",
+      "source": "two-fields-2003-08-04/range",
+      "id": "pfdb10f7ccba59f18",
+      "op": "range",
+      "origin": "changed",
+      "original": "The range of the observed values for Trans in field F exceeded the range for Cnstr in field F.",
+      "changed": "The range of the observed values for Cnstr in field F exceeded the range for Trans in field F."
+    },
+    {
+      "scene": "unordered-2004-06-21",
+      "source": "unordered-2004-06-21/maximum",
+      "id": "pab3af89a0d3f44c3",
+      "op": "maximum",
+      "origin": "changed",
+      "original": "The maximum of the observed values for Hshld exceeded the maximum for Servs.",
+      "changed": "The maximum of the observed values for Servs exceeded the maximum for Hshld."
+    },
+    {
+      "scene": "unordered-2004-06-21",
+      "source": "unordered-2004-06-21/minimum",
+      "id": "p84637cac7b99f0a0",
+      "op": "minimum",
+      "origin": "original",
+      "original": "The minimum of the observed values for Meals exceeded the minimum for Rtail.",
+      "changed": "The minimum of the observed values for Rtail exceeded the minimum for Meals."
+    },
+    {
+      "scene": "unordered-2004-06-21",
+      "source": "unordered-2004-06-21/median",
+      "id": "pba041fa3353bc4bb",
+      "op": "median",
+      "origin": "original",
+      "original": "The median of the observed values for Fin exceeded the median for Autos.",
+      "changed": "The median of the observed values for Autos exceeded the median for Fin."
+    },
+    {
+      "scene": "unordered-2004-06-21",
+      "source": "unordered-2004-06-21/range",
+      "id": "pd2c9db0f62311988",
+      "op": "range",
+      "origin": "changed",
+      "original": "The range of the observed values for Coal exceeded the range for Steel.",
+      "changed": "The range of the observed values for Steel exceeded the range for Coal."
+    },
+    {
+      "scene": "daily-2004-09-27",
+      "source": "daily-2004-09-27/maximum",
+      "id": "pd519e554af96e3ab",
+      "op": "maximum",
+      "origin": "changed",
+      "original": "The maximum of the observed values for Servs exceeded the maximum for Trans.",
+      "changed": "The maximum of the observed values for Trans exceeded the maximum for Servs."
+    },
+    {
+      "scene": "daily-2004-09-27",
+      "source": "daily-2004-09-27/minimum",
+      "id": "pd0eb61c009e70af8",
+      "op": "minimum",
+      "origin": "original",
+      "original": "The minimum of the observed values for Smoke exceeded the minimum for FabPr.",
+      "changed": "The minimum of the observed values for FabPr exceeded the minimum for Smoke."
+    },
+    {
+      "scene": "daily-2004-09-27",
+      "source": "daily-2004-09-27/median",
+      "id": "p98d2f0ec057e155e",
+      "op": "median",
+      "origin": "original",
+      "original": "The median of the observed values for Clths exceeded the median for Fin.",
+      "changed": "The median of the observed values for Fin exceeded the median for Clths."
+    },
+    {
+      "scene": "daily-2004-09-27",
+      "source": "daily-2004-09-27/range",
+      "id": "p5d3ebbbd7c45e26b",
+      "op": "range",
+      "origin": "changed",
+      "original": "The range of the observed values for Other exceeded the range for Meals.",
+      "changed": "The range of the observed values for Meals exceeded the range for Other."
+    },
+    {
+      "scene": "two-fields-2004-08-23",
+      "source": "two-fields-2004-08-23/maximum",
+      "id": "pbedbb9784ff05639",
+      "op": "maximum",
+      "origin": "changed",
+      "original": "The maximum of the observed values for Clths in field F exceeded the maximum for Clths in field G.",
+      "changed": "The maximum of the observed values for Clths in field G exceeded the maximum for Clths in field F."
+    },
+    {
+      "scene": "two-fields-2004-08-23",
+      "source": "two-fields-2004-08-23/minimum",
+      "id": "p61945c16f8ed0951",
+      "op": "minimum",
+      "origin": "original",
+      "original": "The minimum of the observed values for ElcEq in field F exceeded the minimum for Beer in field F.",
+      "changed": "The minimum of the observed values for Beer in field F exceeded the minimum for ElcEq in field F."
+    },
+    {
+      "scene": "two-fields-2004-08-23",
+      "source": "two-fields-2004-08-23/median",
+      "id": "p3922f946dff39d77",
+      "op": "median",
+      "origin": "changed",
+      "original": "The median of the observed values for Steel in field F exceeded the median for Steel in field G.",
+      "changed": "The median of the observed values for Steel in field G exceeded the median for Steel in field F."
+    },
+    {
+      "scene": "two-fields-2004-08-23",
+      "source": "two-fields-2004-08-23/range",
+      "id": "pbea5fef2846a33b4",
+      "op": "range",
+      "origin": "original",
+      "original": "The range of the observed values for Clths in field F exceeded the range for Beer in field F.",
+      "changed": "The range of the observed values for Beer in field F exceeded the range for Clths in field F."
+    },
+    {
+      "scene": "unordered-2005-04-25",
+      "source": "unordered-2005-04-25/maximum",
+      "id": "p22d77d3e95242b6b",
+      "op": "maximum",
+      "origin": "original",
+      "original": "The maximum of the observed values for Chems exceeded the maximum for Hshld.",
+      "changed": "The maximum of the observed values for Hshld exceeded the maximum for Chems."
+    },
+    {
+      "scene": "unordered-2005-04-25",
+      "source": "unordered-2005-04-25/minimum",
+      "id": "pe95b912dd230b620",
+      "op": "minimum",
+      "origin": "changed",
+      "original": "The minimum of the observed values for BusEq exceeded the minimum for Rtail.",
+      "changed": "The minimum of the observed values for Rtail exceeded the minimum for BusEq."
+    },
+    {
+      "scene": "unordered-2005-04-25",
+      "source": "unordered-2005-04-25/median",
+      "id": "pb76621475732d979",
+      "op": "median",
+      "origin": "changed",
+      "original": "The median of the observed values for Telcm exceeded the median for Games.",
+      "changed": "The median of the observed values for Games exceeded the median for Telcm."
+    },
+    {
+      "scene": "unordered-2005-04-25",
+      "source": "unordered-2005-04-25/range",
+      "id": "pea39b3c6c3944e43",
+      "op": "range",
+      "origin": "original",
+      "original": "The range of the observed values for Smoke exceeded the range for Carry.",
+      "changed": "The range of the observed values for Carry exceeded the range for Smoke."
+    },
+    {
+      "scene": "daily-2005-12-05",
+      "source": "daily-2005-12-05/maximum",
+      "id": "p0e2257090d4d0325",
+      "op": "maximum",
+      "origin": "changed",
+      "original": "The maximum of the observed values for BusEq exceeded the maximum for Carry.",
+      "changed": "The maximum of the observed values for Carry exceeded the maximum for BusEq."
+    },
+    {
+      "scene": "daily-2005-12-05",
+      "source": "daily-2005-12-05/minimum",
+      "id": "pc5479fb956943481",
+      "op": "minimum",
+      "origin": "original",
+      "original": "The minimum of the observed values for Steel exceeded the minimum for FabPr.",
+      "changed": "The minimum of the observed values for FabPr exceeded the minimum for Steel."
+    },
+    {
+      "scene": "daily-2005-12-05",
+      "source": "daily-2005-12-05/median",
+      "id": "pc8cd4d1470d1007e",
+      "op": "median",
+      "origin": "original",
+      "original": "The median of the observed values for Chems exceeded the median for Steel.",
+      "changed": "The median of the observed values for Steel exceeded the median for Chems."
+    },
+    {
+      "scene": "daily-2005-12-05",
+      "source": "daily-2005-12-05/range",
+      "id": "pe2112ef68a06ce2f",
+      "op": "range",
+      "origin": "changed",
+      "original": "The range of the observed values for Other exceeded the range for Food.",
+      "changed": "The range of the observed values for Food exceeded the range for Other."
+    },
+    {
+      "scene": "two-fields-2005-01-03",
+      "source": "two-fields-2005-01-03/maximum",
+      "id": "pf6d3f901684e1af5",
+      "op": "maximum",
+      "origin": "changed",
+      "original": "The maximum of the observed values for Telcm in field F exceeded the maximum for Telcm in field G.",
+      "changed": "The maximum of the observed values for Telcm in field G exceeded the maximum for Telcm in field F."
+    },
+    {
+      "scene": "two-fields-2005-01-03",
+      "source": "two-fields-2005-01-03/minimum",
+      "id": "pb29dc4650a07acf0",
+      "op": "minimum",
+      "origin": "original",
+      "original": "The minimum of the observed values for Hlth in field G exceeded the minimum for Autos in field G.",
+      "changed": "The minimum of the observed values for Autos in field G exceeded the minimum for Hlth in field G."
+    },
+    {
+      "scene": "two-fields-2005-01-03",
+      "source": "two-fields-2005-01-03/median",
+      "id": "pd4e35efffccfb13e",
+      "op": "median",
+      "origin": "original",
+      "original": "The median of the observed values for Smoke in field F exceeded the median for Smoke in field G.",
+      "changed": "The median of the observed values for Smoke in field G exceeded the median for Smoke in field F."
+    },
+    {
+      "scene": "two-fields-2005-01-03",
+      "source": "two-fields-2005-01-03/range",
+      "id": "pb8f9aaaeca70f547",
+      "op": "range",
+      "origin": "changed",
+      "original": "The range of the observed values for FabPr in field F exceeded the range for Fin in field F.",
+      "changed": "The range of the observed values for Fin in field F exceeded the range for FabPr in field F."
+    },
+    {
+      "scene": "unordered-2006-03-13",
+      "source": "unordered-2006-03-13/maximum",
+      "id": "p6c1a804bc612b7a3",
+      "op": "maximum",
+      "origin": "changed",
+      "original": "The maximum of the observed values for Rtail exceeded the maximum for Carry.",
+      "changed": "The maximum of the observed values for Carry exceeded the maximum for Rtail."
+    },
+    {
+      "scene": "unordered-2006-03-13",
+      "source": "unordered-2006-03-13/minimum",
+      "id": "p1b0e78310840c60a",
+      "op": "minimum",
+      "origin": "original",
+      "original": "The minimum of the observed values for Steel exceeded the minimum for Mines.",
+      "changed": "The minimum of the observed values for Mines exceeded the minimum for Steel."
+    },
+    {
+      "scene": "unordered-2006-03-13",
+      "source": "unordered-2006-03-13/median",
+      "id": "pb7859be82d628275",
+      "op": "median",
+      "origin": "original",
+      "original": "The median of the observed values for Hlth exceeded the median for Telcm.",
+      "changed": "The median of the observed values for Telcm exceeded the median for Hlth."
+    },
+    {
+      "scene": "unordered-2006-03-13",
+      "source": "unordered-2006-03-13/range",
+      "id": "pdc267e6cd431a2a1",
+      "op": "range",
+      "origin": "changed",
+      "original": "The range of the observed values for Mines exceeded the range for Chems.",
+      "changed": "The range of the observed values for Chems exceeded the range for Mines."
+    },
+    {
+      "scene": "daily-2006-09-18",
+      "source": "daily-2006-09-18/maximum",
+      "id": "p939016d386cccb27",
+      "op": "maximum",
+      "origin": "original",
+      "original": "The maximum of the observed values for Fin exceeded the maximum for Util.",
+      "changed": "The maximum of the observed values for Util exceeded the maximum for Fin."
+    },
+    {
+      "scene": "daily-2006-09-18",
+      "source": "daily-2006-09-18/minimum",
+      "id": "p22003a1544032406",
+      "op": "minimum",
+      "origin": "original",
+      "original": "The minimum of the observed values for Carry exceeded the minimum for Other.",
+      "changed": "The minimum of the observed values for Other exceeded the minimum for Carry."
+    },
+    {
+      "scene": "daily-2006-09-18",
+      "source": "daily-2006-09-18/median",
+      "id": "p151502068fa765a3",
+      "op": "median",
+      "origin": "changed",
+      "original": "The median of the observed values for Servs exceeded the median for Cnstr.",
+      "changed": "The median of the observed values for Cnstr exceeded the median for Servs."
+    },
+    {
+      "scene": "daily-2006-09-18",
+      "source": "daily-2006-09-18/range",
+      "id": "p205b18a36c7651a4",
+      "op": "range",
+      "origin": "changed",
+      "original": "The range of the observed values for Oil exceeded the range for Paper.",
+      "changed": "The range of the observed values for Paper exceeded the range for Oil."
+    },
+    {
+      "scene": "two-fields-2006-05-01",
+      "source": "two-fields-2006-05-01/maximum",
+      "id": "pdc11b6aa2be0738b",
+      "op": "maximum",
+      "origin": "original",
+      "original": "The maximum of the observed values for Trans in field F exceeded the maximum for Trans in field G.",
+      "changed": "The maximum of the observed values for Trans in field G exceeded the maximum for Trans in field F."
+    },
+    {
+      "scene": "two-fields-2006-05-01",
+      "source": "two-fields-2006-05-01/minimum",
+      "id": "p7dd26c59022c591e",
+      "op": "minimum",
+      "origin": "changed",
+      "original": "The minimum of the observed values for Oil in field F exceeded the minimum for Mines in field F.",
+      "changed": "The minimum of the observed values for Mines in field F exceeded the minimum for Oil in field F."
+    },
+    {
+      "scene": "two-fields-2006-05-01",
+      "source": "two-fields-2006-05-01/median",
+      "id": "p16965339f55c25d5",
+      "op": "median",
+      "origin": "changed",
+      "original": "The median of the observed values for Coal in field F exceeded the median for Coal in field G.",
+      "changed": "The median of the observed values for Coal in field G exceeded the median for Coal in field F."
+    },
+    {
+      "scene": "two-fields-2006-05-01",
+      "source": "two-fields-2006-05-01/range",
+      "id": "p46d8cc1277c95156",
+      "op": "range",
+      "origin": "original",
+      "original": "The range of the observed values for Trans in field F exceeded the range for Whlsl in field F.",
+      "changed": "The range of the observed values for Whlsl in field F exceeded the range for Trans in field F."
+    },
+    {
+      "scene": "unordered-2007-08-06",
+      "source": "unordered-2007-08-06/maximum",
+      "id": "pa31bf9a5a7a39377",
+      "op": "maximum",
+      "origin": "changed",
+      "original": "The maximum of the observed values for Games exceeded the maximum for Chems.",
+      "changed": "The maximum of the observed values for Chems exceeded the maximum for Games."
+    },
+    {
+      "scene": "unordered-2007-08-06",
+      "source": "unordered-2007-08-06/minimum",
+      "id": "pb94649f1a3ea9f24",
+      "op": "minimum",
+      "origin": "original",
+      "original": "The minimum of the observed values for Food exceeded the minimum for Oil.",
+      "changed": "The minimum of the observed values for Oil exceeded the minimum for Food."
+    },
+    {
+      "scene": "unordered-2007-08-06",
+      "source": "unordered-2007-08-06/median",
+      "id": "pd03a2ee217e8a7be",
+      "op": "median",
+      "origin": "changed",
+      "original": "The median of the observed values for Rtail exceeded the median for Trans.",
+      "changed": "The median of the observed values for Trans exceeded the median for Rtail."
+    },
+    {
+      "scene": "unordered-2007-08-06",
+      "source": "unordered-2007-08-06/range",
+      "id": "p48355a2d0146aa17",
+      "op": "range",
+      "origin": "original",
+      "original": "The range of the observed values for Oil exceeded the range for Clths.",
+      "changed": "The range of the observed values for Clths exceeded the range for Oil."
+    },
+    {
+      "scene": "daily-2007-11-26",
+      "source": "daily-2007-11-26/maximum",
+      "id": "p1d9f8bb49b9e0bfd",
+      "op": "maximum",
+      "origin": "changed",
+      "original": "The maximum of the observed values for Rtail exceeded the maximum for Hshld.",
+      "changed": "The maximum of the observed values for Hshld exceeded the maximum for Rtail."
+    },
+    {
+      "scene": "daily-2007-11-26",
+      "source": "daily-2007-11-26/minimum",
+      "id": "pc849dee8392fdde9",
+      "op": "minimum",
+      "origin": "changed",
+      "original": "The minimum of the observed values for Servs exceeded the minimum for Oil.",
+      "changed": "The minimum of the observed values for Oil exceeded the minimum for Servs."
+    },
+    {
+      "scene": "daily-2007-11-26",
+      "source": "daily-2007-11-26/median",
+      "id": "p3e94a3ddb73c53d7",
+      "op": "median",
+      "origin": "original",
+      "original": "The median of the observed values for Autos exceeded the median for Whlsl.",
+      "changed": "The median of the observed values for Whlsl exceeded the median for Autos."
+    },
+    {
+      "scene": "daily-2007-11-26",
+      "source": "daily-2007-11-26/range",
+      "id": "pc924cd2336330d54",
+      "op": "range",
+      "origin": "original",
+      "original": "The range of the observed values for Clths exceeded the range for BusEq.",
+      "changed": "The range of the observed values for BusEq exceeded the range for Clths."
+    },
+    {
+      "scene": "two-fields-2007-12-10",
+      "source": "two-fields-2007-12-10/maximum",
+      "id": "pe0f30548d7b2989d",
+      "op": "maximum",
+      "origin": "original",
+      "original": "The maximum of the observed values for Cnstr in field F exceeded the maximum for Cnstr in field G.",
+      "changed": "The maximum of the observed values for Cnstr in field G exceeded the maximum for Cnstr in field F."
+    },
+    {
+      "scene": "two-fields-2007-12-10",
+      "source": "two-fields-2007-12-10/minimum",
+      "id": "pe5e33df17f15a195",
+      "op": "minimum",
+      "origin": "changed",
+      "original": "The minimum of the observed values for ElcEq in field F exceeded the minimum for Rtail in field F.",
+      "changed": "The minimum of the observed values for Rtail in field F exceeded the minimum for ElcEq in field F."
+    },
+    {
+      "scene": "two-fields-2007-12-10",
+      "source": "two-fields-2007-12-10/median",
+      "id": "p041960f560d6db66",
+      "op": "median",
+      "origin": "changed",
+      "original": "The median of the observed values for Meals in field G exceeded the median for Meals in field F.",
+      "changed": "The median of the observed values for Meals in field F exceeded the median for Meals in field G."
+    },
+    {
+      "scene": "two-fields-2007-12-10",
+      "source": "two-fields-2007-12-10/range",
+      "id": "pc32c3c6ee92a574e",
+      "op": "range",
+      "origin": "original",
+      "original": "The range of the observed values for Autos in field F exceeded the range for Food in field F.",
+      "changed": "The range of the observed values for Food in field F exceeded the range for Autos in field F."
+    },
+    {
+      "scene": "unordered-2008-12-08",
+      "source": "unordered-2008-12-08/maximum",
+      "id": "p12c838ed72db96eb",
+      "op": "maximum",
+      "origin": "original",
+      "original": "The maximum of the observed values for Fin exceeded the maximum for Util.",
+      "changed": "The maximum of the observed values for Util exceeded the maximum for Fin."
+    },
+    {
+      "scene": "unordered-2008-12-08",
+      "source": "unordered-2008-12-08/minimum",
+      "id": "p5e12e361924f7c21",
+      "op": "minimum",
+      "origin": "original",
+      "original": "The minimum of the observed values for Beer exceeded the minimum for Carry.",
+      "changed": "The minimum of the observed values for Carry exceeded the minimum for Beer."
+    },
+    {
+      "scene": "unordered-2008-12-08",
+      "source": "unordered-2008-12-08/median",
+      "id": "pf1de401db2f922d6",
+      "op": "median",
+      "origin": "changed",
+      "original": "The median of the observed values for Coal exceeded the median for Cnstr.",
+      "changed": "The median of the observed values for Cnstr exceeded the median for Coal."
+    },
+    {
+      "scene": "unordered-2008-12-08",
+      "source": "unordered-2008-12-08/range",
+      "id": "p610e1e7e5f050e3c",
+      "op": "range",
+      "origin": "changed",
+      "original": "The range of the observed values for Telcm exceeded the range for Smoke.",
+      "changed": "The range of the observed values for Smoke exceeded the range for Telcm."
+    },
+    {
+      "scene": "daily-2008-02-04",
+      "source": "daily-2008-02-04/maximum",
+      "id": "p234a7d545bdc9ff3",
+      "op": "maximum",
+      "origin": "original",
+      "original": "The maximum of the observed values for Smoke exceeded the maximum for Food.",
+      "changed": "The maximum of the observed values for Food exceeded the maximum for Smoke."
+    },
+    {
+      "scene": "daily-2008-02-04",
+      "source": "daily-2008-02-04/minimum",
+      "id": "p9934ee88ba616d9e",
+      "op": "minimum",
+      "origin": "changed",
+      "original": "The minimum of the observed values for Meals exceeded the minimum for FabPr.",
+      "changed": "The minimum of the observed values for FabPr exceeded the minimum for Meals."
+    },
+    {
+      "scene": "daily-2008-02-04",
+      "source": "daily-2008-02-04/median",
+      "id": "p77894a0181d6b862",
+      "op": "median",
+      "origin": "changed",
+      "original": "The median of the observed values for Servs exceeded the median for Autos.",
+      "changed": "The median of the observed values for Autos exceeded the median for Servs."
+    },
+    {
+      "scene": "daily-2008-02-04",
+      "source": "daily-2008-02-04/range",
+      "id": "p9312498b8f1ad1d7",
+      "op": "range",
+      "origin": "original",
+      "original": "The range of the observed values for ElcEq exceeded the range for Games.",
+      "changed": "The range of the observed values for Games exceeded the range for ElcEq."
+    },
+    {
+      "scene": "two-fields-2008-03-31",
+      "source": "two-fields-2008-03-31/maximum",
+      "id": "p21f75ac98bbb649d",
+      "op": "maximum",
+      "origin": "changed",
+      "original": "The maximum of the observed values for ElcEq in field F exceeded the maximum for ElcEq in field G.",
+      "changed": "The maximum of the observed values for ElcEq in field G exceeded the maximum for ElcEq in field F."
+    },
+    {
+      "scene": "two-fields-2008-03-31",
+      "source": "two-fields-2008-03-31/minimum",
+      "id": "p89e0ce27979f23f0",
+      "op": "minimum",
+      "origin": "changed",
+      "original": "The minimum of the observed values for Telcm in field F exceeded the minimum for Clths in field F.",
+      "changed": "The minimum of the observed values for Clths in field F exceeded the minimum for Telcm in field F."
+    },
+    {
+      "scene": "two-fields-2008-03-31",
+      "source": "two-fields-2008-03-31/median",
+      "id": "p50ad9f82cabe13dc",
+      "op": "median",
+      "origin": "original",
+      "original": "The median of the observed values for Clths in field F exceeded the median for Clths in field G.",
+      "changed": "The median of the observed values for Clths in field G exceeded the median for Clths in field F."
+    },
+    {
+      "scene": "two-fields-2008-03-31",
+      "source": "two-fields-2008-03-31/range",
+      "id": "pe507bce7ef44e5e3",
+      "op": "range",
+      "origin": "original",
+      "original": "The range of the observed values for Meals in field F exceeded the range for Rtail in field F.",
+      "changed": "The range of the observed values for Rtail in field F exceeded the range for Meals in field F."
+    },
+    {
+      "scene": "unordered-2009-06-15",
+      "source": "unordered-2009-06-15/maximum",
+      "id": "p99317733d96793b3",
+      "op": "maximum",
+      "origin": "changed",
+      "original": "The maximum of the observed values for Games exceeded the maximum for Fin.",
+      "changed": "The maximum of the observed values for Fin exceeded the maximum for Games."
+    },
+    {
+      "scene": "unordered-2009-06-15",
+      "source": "unordered-2009-06-15/minimum",
+      "id": "pbcdf2fc295ecdad1",
+      "op": "minimum",
+      "origin": "changed",
+      "original": "The minimum of the observed values for Food exceeded the minimum for BusEq.",
+      "changed": "The minimum of the observed values for BusEq exceeded the minimum for Food."
+    },
+    {
+      "scene": "unordered-2009-06-15",
+      "source": "unordered-2009-06-15/median",
+      "id": "pa7451e6c2165f1fc",
+      "op": "median",
+      "origin": "original",
+      "original": "The median of the observed values for Telcm exceeded the median for Books.",
+      "changed": "The median of the observed values for Books exceeded the median for Telcm."
+    },
+    {
+      "scene": "unordered-2009-06-15",
+      "source": "unordered-2009-06-15/range",
+      "id": "p0e7569f6078f8f50",
+      "op": "range",
+      "origin": "original",
+      "original": "The range of the observed values for Hshld exceeded the range for Clths.",
+      "changed": "The range of the observed values for Clths exceeded the range for Hshld."
+    },
+    {
+      "scene": "daily-2009-08-10",
+      "source": "daily-2009-08-10/maximum",
+      "id": "p9fea7dad93db7806",
+      "op": "maximum",
+      "origin": "original",
+      "original": "The maximum of the observed values for BusEq exceeded the maximum for Clths.",
+      "changed": "The maximum of the observed values for Clths exceeded the maximum for BusEq."
+    },
+    {
+      "scene": "daily-2009-08-10",
+      "source": "daily-2009-08-10/minimum",
+      "id": "p1706b981f4490e65",
+      "op": "minimum",
+      "origin": "original",
+      "original": "The minimum of the observed values for Rtail exceeded the minimum for ElcEq.",
+      "changed": "The minimum of the observed values for ElcEq exceeded the minimum for Rtail."
+    },
+    {
+      "scene": "daily-2009-08-10",
+      "source": "daily-2009-08-10/median",
+      "id": "pd60382777f3b7c3b",
+      "op": "median",
+      "origin": "changed",
+      "original": "The median of the observed values for BusEq exceeded the median for Books.",
+      "changed": "The median of the observed values for Books exceeded the median for BusEq."
+    },
+    {
+      "scene": "daily-2009-08-10",
+      "source": "daily-2009-08-10/range",
+      "id": "pac0a8b8349f4dc01",
+      "op": "range",
+      "origin": "changed",
+      "original": "The range of the observed values for Carry exceeded the range for Oil.",
+      "changed": "The range of the observed values for Oil exceeded the range for Carry."
+    },
+    {
+      "scene": "two-fields-2009-08-03",
+      "source": "two-fields-2009-08-03/maximum",
+      "id": "pe211fdd5e099bfd3",
+      "op": "maximum",
+      "origin": "changed",
+      "original": "The maximum of the observed values for ElcEq in field G exceeded the maximum for ElcEq in field F.",
+      "changed": "The maximum of the observed values for ElcEq in field F exceeded the maximum for ElcEq in field G."
+    },
+    {
+      "scene": "two-fields-2009-08-03",
+      "source": "two-fields-2009-08-03/minimum",
+      "id": "p92e7377e2f39270c",
+      "op": "minimum",
+      "origin": "changed",
+      "original": "The minimum of the observed values for Meals in field G exceeded the minimum for Steel in field G.",
+      "changed": "The minimum of the observed values for Steel in field G exceeded the minimum for Meals in field G."
+    },
+    {
+      "scene": "two-fields-2009-08-03",
+      "source": "two-fields-2009-08-03/median",
+      "id": "p8edcc8e8bdccc88b",
+      "op": "median",
+      "origin": "original",
+      "original": "The median of the observed values for Mines in field F exceeded the median for Mines in field G.",
+      "changed": "The median of the observed values for Mines in field G exceeded the median for Mines in field F."
+    },
+    {
+      "scene": "two-fields-2009-08-03",
+      "source": "two-fields-2009-08-03/range",
+      "id": "p912499d619c4b67d",
+      "op": "range",
+      "origin": "original",
+      "original": "The range of the observed values for Hlth in field F exceeded the range for Hshld in field F.",
+      "changed": "The range of the observed values for Hshld in field F exceeded the range for Hlth in field F."
+    },
+    {
+      "scene": "unordered-2010-04-19",
+      "source": "unordered-2010-04-19/maximum",
+      "id": "paaba34928348f9bb",
+      "op": "maximum",
+      "origin": "original",
+      "original": "The maximum of the observed values for Fin exceeded the maximum for Telcm.",
+      "changed": "The maximum of the observed values for Telcm exceeded the maximum for Fin."
+    },
+    {
+      "scene": "unordered-2010-04-19",
+      "source": "unordered-2010-04-19/minimum",
+      "id": "pc0292e316a722e4f",
+      "op": "minimum",
+      "origin": "changed",
+      "original": "The minimum of the observed values for BusEq exceeded the minimum for Carry.",
+      "changed": "The minimum of the observed values for Carry exceeded the minimum for BusEq."
+    },
+    {
+      "scene": "unordered-2010-04-19",
+      "source": "unordered-2010-04-19/median",
+      "id": "p3fb2812e9ed98bde",
+      "op": "median",
+      "origin": "original",
+      "original": "The median of the observed values for Autos exceeded the median for Paper.",
+      "changed": "The median of the observed values for Paper exceeded the median for Autos."
+    },
+    {
+      "scene": "unordered-2010-04-19",
+      "source": "unordered-2010-04-19/range",
+      "id": "pa8529679f8707e95",
+      "op": "range",
+      "origin": "changed",
+      "original": "The range of the observed values for Other exceeded the range for Smoke.",
+      "changed": "The range of the observed values for Smoke exceeded the range for Other."
+    },
+    {
+      "scene": "daily-2010-08-16",
+      "source": "daily-2010-08-16/maximum",
+      "id": "p5fb44e5e6fa9edbe",
+      "op": "maximum",
+      "origin": "original",
+      "original": "The maximum of the observed values for Rtail exceeded the maximum for Util.",
+      "changed": "The maximum of the observed values for Util exceeded the maximum for Rtail."
+    },
+    {
+      "scene": "daily-2010-08-16",
+      "source": "daily-2010-08-16/minimum",
+      "id": "p2b72e6deb7016639",
+      "op": "minimum",
+      "origin": "changed",
+      "original": "The minimum of the observed values for FabPr exceeded the minimum for Fin.",
+      "changed": "The minimum of the observed values for Fin exceeded the minimum for FabPr."
+    },
+    {
+      "scene": "daily-2010-08-16",
+      "source": "daily-2010-08-16/median",
+      "id": "pd6fcacac01cf67af",
+      "op": "median",
+      "origin": "changed",
+      "original": "The median of the observed values for ElcEq exceeded the median for FabPr.",
+      "changed": "The median of the observed values for FabPr exceeded the median for ElcEq."
+    },
+    {
+      "scene": "daily-2010-08-16",
+      "source": "daily-2010-08-16/range",
+      "id": "pcaa81aaee8ab5a4c",
+      "op": "range",
+      "origin": "original",
+      "original": "The range of the observed values for Steel exceeded the range for Paper.",
+      "changed": "The range of the observed values for Paper exceeded the range for Steel."
+    },
+    {
+      "scene": "two-fields-2010-04-05",
+      "source": "two-fields-2010-04-05/maximum",
+      "id": "p39f7ee6a7a6d97b0",
+      "op": "maximum",
+      "origin": "original",
+      "original": "The maximum of the observed values for Cnstr in field F exceeded the maximum for Cnstr in field G.",
+      "changed": "The maximum of the observed values for Cnstr in field G exceeded the maximum for Cnstr in field F."
+    },
+    {
+      "scene": "two-fields-2010-04-05",
+      "source": "two-fields-2010-04-05/minimum",
+      "id": "p075c0d3d3bd311e7",
+      "op": "minimum",
+      "origin": "original",
+      "original": "The minimum of the observed values for ElcEq in field F exceeded the minimum for Games in field F.",
+      "changed": "The minimum of the observed values for Games in field F exceeded the minimum for ElcEq in field F."
+    },
+    {
+      "scene": "two-fields-2010-04-05",
+      "source": "two-fields-2010-04-05/median",
+      "id": "p0e8c00cef76e2ed1",
+      "op": "median",
+      "origin": "changed",
+      "original": "The median of the observed values for Chems in field G exceeded the median for Chems in field F.",
+      "changed": "The median of the observed values for Chems in field F exceeded the median for Chems in field G."
+    },
+    {
+      "scene": "two-fields-2010-04-05",
+      "source": "two-fields-2010-04-05/range",
+      "id": "p8cd5c9eb78852a28",
+      "op": "range",
+      "origin": "changed",
+      "original": "The range of the observed values for Steel in field F exceeded the range for ElcEq in field F.",
+      "changed": "The range of the observed values for ElcEq in field F exceeded the range for Steel in field F."
+    },
+    {
+      "scene": "unordered-2011-05-02",
+      "source": "unordered-2011-05-02/maximum",
+      "id": "pfafd0effb060e8a6",
+      "op": "maximum",
+      "origin": "original",
+      "original": "The maximum of the observed values for Clths exceeded the maximum for Oil.",
+      "changed": "The maximum of the observed values for Oil exceeded the maximum for Clths."
+    },
+    {
+      "scene": "unordered-2011-05-02",
+      "source": "unordered-2011-05-02/minimum",
+      "id": "pf727d1d1233c397e",
+      "op": "minimum",
+      "origin": "original",
+      "original": "The minimum of the observed values for Telcm exceeded the minimum for Games.",
+      "changed": "The minimum of the observed values for Games exceeded the minimum for Telcm."
+    },
+    {
+      "scene": "unordered-2011-05-02",
+      "source": "unordered-2011-05-02/median",
+      "id": "pe40f9c1c65ba7f6a",
+      "op": "median",
+      "origin": "changed",
+      "original": "The median of the observed values for Telcm exceeded the median for Food.",
+      "changed": "The median of the observed values for Food exceeded the median for Telcm."
+    },
+    {
+      "scene": "unordered-2011-05-02",
+      "source": "unordered-2011-05-02/range",
+      "id": "p3985fba9b35cbb2e",
+      "op": "range",
+      "origin": "changed",
+      "original": "The range of the observed values for Cnstr exceeded the range for Util.",
+      "changed": "The range of the observed values for Util exceeded the range for Cnstr."
+    },
+    {
+      "scene": "daily-2011-03-21",
+      "source": "daily-2011-03-21/maximum",
+      "id": "p4cca0d852277a4d0",
+      "op": "maximum",
+      "origin": "changed",
+      "original": "The maximum of the observed values for Rtail exceeded the maximum for Meals.",
+      "changed": "The maximum of the observed values for Meals exceeded the maximum for Rtail."
+    },
+    {
+      "scene": "daily-2011-03-21",
+      "source": "daily-2011-03-21/minimum",
+      "id": "p8540fb37689b42d1",
+      "op": "minimum",
+      "origin": "changed",
+      "original": "The minimum of the observed values for Util exceeded the minimum for Txtls.",
+      "changed": "The minimum of the observed values for Txtls exceeded the minimum for Util."
+    },
+    {
+      "scene": "daily-2011-03-21",
+      "source": "daily-2011-03-21/median",
+      "id": "pae5d866f99d32c76",
+      "op": "median",
+      "origin": "original",
+      "original": "The median of the observed values for Paper exceeded the median for Food.",
+      "changed": "The median of the observed values for Food exceeded the median for Paper."
+    },
+    {
+      "scene": "daily-2011-03-21",
+      "source": "daily-2011-03-21/range",
+      "id": "pe761bf6ead86fe04",
+      "op": "range",
+      "origin": "original",
+      "original": "The range of the observed values for BusEq exceeded the range for Clths.",
+      "changed": "The range of the observed values for Clths exceeded the range for BusEq."
+    },
+    {
+      "scene": "two-fields-2011-04-11",
+      "source": "two-fields-2011-04-11/maximum",
+      "id": "p42a3549e01a3f3a6",
+      "op": "maximum",
+      "origin": "original",
+      "original": "The maximum of the observed values for Clths in field G exceeded the maximum for Clths in field F.",
+      "changed": "The maximum of the observed values for Clths in field F exceeded the maximum for Clths in field G."
+    },
+    {
+      "scene": "two-fields-2011-04-11",
+      "source": "two-fields-2011-04-11/minimum",
+      "id": "p114af7961575fa9a",
+      "op": "minimum",
+      "origin": "changed",
+      "original": "The minimum of the observed values for Meals in field G exceeded the minimum for Games in field G.",
+      "changed": "The minimum of the observed values for Games in field G exceeded the minimum for Meals in field G."
+    },
+    {
+      "scene": "two-fields-2011-04-11",
+      "source": "two-fields-2011-04-11/median",
+      "id": "p56df959b59bd3ac8",
+      "op": "median",
+      "origin": "original",
+      "original": "The median of the observed values for Mines in field F exceeded the median for Mines in field G.",
+      "changed": "The median of the observed values for Mines in field G exceeded the median for Mines in field F."
+    },
+    {
+      "scene": "two-fields-2011-04-11",
+      "source": "two-fields-2011-04-11/range",
+      "id": "p0ccae0311a5b4c8d",
+      "op": "range",
+      "origin": "changed",
+      "original": "The range of the observed values for BusEq in field F exceeded the range for Books in field F.",
+      "changed": "The range of the observed values for Books in field F exceeded the range for BusEq in field F."
+    },
+    {
+      "scene": "unordered-2012-04-16",
+      "source": "unordered-2012-04-16/maximum",
+      "id": "pbf07d30193ae0f13",
+      "op": "maximum",
+      "origin": "changed",
+      "original": "The maximum of the observed values for Beer exceeded the maximum for Smoke.",
+      "changed": "The maximum of the observed values for Smoke exceeded the maximum for Beer."
+    },
+    {
+      "scene": "unordered-2012-04-16",
+      "source": "unordered-2012-04-16/minimum",
+      "id": "p1d908c7c6b1b098d",
+      "op": "minimum",
+      "origin": "changed",
+      "original": "The minimum of the observed values for Books exceeded the minimum for Rtail.",
+      "changed": "The minimum of the observed values for Rtail exceeded the minimum for Books."
+    },
+    {
+      "scene": "unordered-2012-04-16",
+      "source": "unordered-2012-04-16/median",
+      "id": "pe14bae657b84a9ef",
+      "op": "median",
+      "origin": "original",
+      "original": "The median of the observed values for Smoke exceeded the median for Books.",
+      "changed": "The median of the observed values for Books exceeded the median for Smoke."
+    },
+    {
+      "scene": "unordered-2012-04-16",
+      "source": "unordered-2012-04-16/range",
+      "id": "p459b2d5399732f82",
+      "op": "range",
+      "origin": "original",
+      "original": "The range of the observed values for ElcEq exceeded the range for Books.",
+      "changed": "The range of the observed values for Books exceeded the range for ElcEq."
+    },
+    {
+      "scene": "daily-2012-11-26",
+      "source": "daily-2012-11-26/maximum",
+      "id": "p6ed10414a6229adf",
+      "op": "maximum",
+      "origin": "changed",
+      "original": "The maximum of the observed values for Cnstr exceeded the maximum for Fin.",
+      "changed": "The maximum of the observed values for Fin exceeded the maximum for Cnstr."
+    },
+    {
+      "scene": "daily-2012-11-26",
+      "source": "daily-2012-11-26/minimum",
+      "id": "pf6dabdfe3a28a491",
+      "op": "minimum",
+      "origin": "original",
+      "original": "The minimum of the observed values for Games exceeded the minimum for Meals.",
+      "changed": "The minimum of the observed values for Meals exceeded the minimum for Games."
+    },
+    {
+      "scene": "daily-2012-11-26",
+      "source": "daily-2012-11-26/median",
+      "id": "p8f34f837d1231615",
+      "op": "median",
+      "origin": "changed",
+      "original": "The median of the observed values for Chems exceeded the median for Paper.",
+      "changed": "The median of the observed values for Paper exceeded the median for Chems."
+    },
+    {
+      "scene": "daily-2012-11-26",
+      "source": "daily-2012-11-26/range",
+      "id": "pcb2f17712d0337d6",
+      "op": "range",
+      "origin": "original",
+      "original": "The range of the observed values for Meals exceeded the range for BusEq.",
+      "changed": "The range of the observed values for BusEq exceeded the range for Meals."
+    },
+    {
+      "scene": "two-fields-2012-06-25",
+      "source": "two-fields-2012-06-25/maximum",
+      "id": "p0e3ee6e0f6bcf8e2",
+      "op": "maximum",
+      "origin": "changed",
+      "original": "The maximum of the observed values for Txtls in field F exceeded the maximum for Txtls in field G.",
+      "changed": "The maximum of the observed values for Txtls in field G exceeded the maximum for Txtls in field F."
+    },
+    {
+      "scene": "two-fields-2012-06-25",
+      "source": "two-fields-2012-06-25/minimum",
+      "id": "p91f0f4b5bf1a67f1",
+      "op": "minimum",
+      "origin": "original",
+      "original": "The minimum of the observed values for Meals in field F exceeded the minimum for Txtls in field F.",
+      "changed": "The minimum of the observed values for Txtls in field F exceeded the minimum for Meals in field F."
+    },
+    {
+      "scene": "two-fields-2012-06-25",
+      "source": "two-fields-2012-06-25/median",
+      "id": "pc8580b7936f47871",
+      "op": "median",
+      "origin": "original",
+      "original": "The median of the observed values for Hlth in field G exceeded the median for Hlth in field F.",
+      "changed": "The median of the observed values for Hlth in field F exceeded the median for Hlth in field G."
+    },
+    {
+      "scene": "two-fields-2012-06-25",
+      "source": "two-fields-2012-06-25/range",
+      "id": "p91257735de9e01da",
+      "op": "range",
+      "origin": "changed",
+      "original": "The range of the observed values for Meals in field G exceeded the range for Hlth in field G.",
+      "changed": "The range of the observed values for Hlth in field G exceeded the range for Meals in field G."
+    },
+    {
+      "scene": "unordered-2013-04-15",
+      "source": "unordered-2013-04-15/maximum",
+      "id": "p173261eb3f4f9511",
+      "op": "maximum",
+      "origin": "changed",
+      "original": "The maximum of the observed values for Hshld exceeded the maximum for ElcEq.",
+      "changed": "The maximum of the observed values for ElcEq exceeded the maximum for Hshld."
+    },
+    {
+      "scene": "unordered-2013-04-15",
+      "source": "unordered-2013-04-15/minimum",
+      "id": "pef06267077dd5919",
+      "op": "minimum",
+      "origin": "original",
+      "original": "The minimum of the observed values for Chems exceeded the minimum for Cnstr.",
+      "changed": "The minimum of the observed values for Cnstr exceeded the minimum for Chems."
+    },
+    {
+      "scene": "unordered-2013-04-15",
+      "source": "unordered-2013-04-15/median",
+      "id": "pb855de821b7beba7",
+      "op": "median",
+      "origin": "changed",
+      "original": "The median of the observed values for Mines exceeded the median for Telcm.",
+      "changed": "The median of the observed values for Telcm exceeded the median for Mines."
+    },
+    {
+      "scene": "unordered-2013-04-15",
+      "source": "unordered-2013-04-15/range",
+      "id": "p60ba2f3846c13c12",
+      "op": "range",
+      "origin": "original",
+      "original": "The range of the observed values for Games exceeded the range for FabPr.",
+      "changed": "The range of the observed values for FabPr exceeded the range for Games."
+    },
+    {
+      "scene": "daily-2013-06-10",
+      "source": "daily-2013-06-10/maximum",
+      "id": "p12c5c141c3f7b1d2",
+      "op": "maximum",
+      "origin": "original",
+      "original": "The maximum of the observed values for Clths exceeded the maximum for Util.",
+      "changed": "The maximum of the observed values for Util exceeded the maximum for Clths."
+    },
+    {
+      "scene": "daily-2013-06-10",
+      "source": "daily-2013-06-10/minimum",
+      "id": "pc404ed2a215d16db",
+      "op": "minimum",
+      "origin": "changed",
+      "original": "The minimum of the observed values for Whlsl exceeded the minimum for Meals.",
+      "changed": "The minimum of the observed values for Meals exceeded the minimum for Whlsl."
+    },
+    {
+      "scene": "daily-2013-06-10",
+      "source": "daily-2013-06-10/median",
+      "id": "p6e4c4a7f28ef3dcc",
+      "op": "median",
+      "origin": "original",
+      "original": "The median of the observed values for Autos exceeded the median for Trans.",
+      "changed": "The median of the observed values for Trans exceeded the median for Autos."
+    },
+    {
+      "scene": "daily-2013-06-10",
+      "source": "daily-2013-06-10/range",
+      "id": "pd7245f6e720ccce2",
+      "op": "range",
+      "origin": "changed",
+      "original": "The range of the observed values for FabPr exceeded the range for ElcEq.",
+      "changed": "The range of the observed values for ElcEq exceeded the range for FabPr."
+    },
+    {
+      "scene": "two-fields-2013-07-22",
+      "source": "two-fields-2013-07-22/maximum",
+      "id": "pff3f0d1021a70a31",
+      "op": "maximum",
+      "origin": "original",
+      "original": "The maximum of the observed values for Meals in field G exceeded the maximum for Meals in field F.",
+      "changed": "The maximum of the observed values for Meals in field F exceeded the maximum for Meals in field G."
+    },
+    {
+      "scene": "two-fields-2013-07-22",
+      "source": "two-fields-2013-07-22/minimum",
+      "id": "pa0ba18726c395278",
+      "op": "minimum",
+      "origin": "original",
+      "original": "The minimum of the observed values for Whlsl in field F exceeded the minimum for Carry in field F.",
+      "changed": "The minimum of the observed values for Carry in field F exceeded the minimum for Whlsl in field F."
+    },
+    {
+      "scene": "two-fields-2013-07-22",
+      "source": "two-fields-2013-07-22/median",
+      "id": "pe7598ca78ddaf2d9",
+      "op": "median",
+      "origin": "changed",
+      "original": "The median of the observed values for Paper in field F exceeded the median for Paper in field G.",
+      "changed": "The median of the observed values for Paper in field G exceeded the median for Paper in field F."
+    },
+    {
+      "scene": "two-fields-2013-07-22",
+      "source": "two-fields-2013-07-22/range",
+      "id": "p9dbaf1b9d93b84d0",
+      "op": "range",
+      "origin": "changed",
+      "original": "The range of the observed values for Smoke in field F exceeded the range for Fin in field F.",
+      "changed": "The range of the observed values for Fin in field F exceeded the range for Smoke in field F."
+    }
+  ]
+}

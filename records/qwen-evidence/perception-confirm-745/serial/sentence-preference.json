@@ -1,0 +1,815 @@
+{
+  "definition": "For fixed sentence order (original minus changed sentence) let a and b denote their mean conditional log-probability gaps on the original and reassigned objects. Midpoint is (a+b)/2. Half-swing is (a-b)/2. Correct selection in both worlds requires half-swing > |midpoint|. The midpoint includes common numerical and layout evidence and language preference, not an estimate of the language prior alone.",
+  "models": {
+    "raw_text": {
+      "median_abs_midpoint": 0.2350719956850239,
+      "median_abs_half_swing": 0.02276144796295332,
+      "pairs": [
+        {
+          "id": "caption-01-1",
+          "window": "daily-2026-03-05",
+          "midpoint": -0.07482648247726797,
+          "half_swing": 0.024690043266067052
+        },
+        {
+          "id": "caption-01-2",
+          "window": "daily-2026-03-05",
+          "midpoint": -0.3111572488853682,
+          "half_swing": 0.005739262355505259
+        },
+        {
+          "id": "caption-02-1",
+          "window": "unordered-2026-01-05",
+          "midpoint": -0.15866143291350454,
+          "half_swing": 0.04076958940519626
+        },
+        {
+          "id": "caption-03-2",
+          "window": "two-fields-2026-06-01",
+          "midpoint": -0.11130191500370312,
+          "half_swing": 0.007554244536620125
+        },
+        {
+          "id": "caption-04-1",
+          "window": "treasury-2016-05-23",
+          "midpoint": 0.2809459670231891,
+          "half_swing": 0.1267003818200183
+        },
+        {
+          "id": "caption-04-2",
+          "window": "treasury-2016-05-23",
+          "midpoint": -0.2192455972789935,
+          "half_swing": 0.06630695157831412
+        },
+        {
+          "id": "caption-05-1",
+          "window": "daily-2026-04-16",
+          "midpoint": 0.635552192106843,
+          "half_swing": 0.004992326987641071
+        },
+        {
+          "id": "caption-05-2",
+          "window": "daily-2026-04-16",
+          "midpoint": 0.2508983940910543,
+          "half_swing": 0.03239084656350322
+        },
+        {
+          "id": "caption-06-1",
+          "window": "unordered-2026-05-11",
+          "midpoint": 0.40440347872714955,
+          "half_swing": 0.0008838782998046302
+        },
+        {
+          "id": "caption-06-2",
+          "window": "unordered-2026-05-11",
+          "midpoint": -0.015557062305995961,
+          "half_swing": -0.00800761537950323
+        },
+        {
+          "id": "caption-07-1",
+          "window": "two-fields-2026-02-26",
+          "midpoint": 0.1045168354629924,
+          "half_swing": 0.004174229457025724
+        },
+        {
+          "id": "caption-07-2",
+          "window": "two-fields-2026-02-26",
+          "midpoint": -0.08878413463632251,
+          "half_swing": 0.02665379078631913
+        },
+        {
+          "id": "caption-08-1",
+          "window": "treasury-2016-02-08",
+          "midpoint": 0.6238266155269228,
+          "half_swing": 0.20059355399537115
+        },
+        {
+          "id": "caption-08-2",
+          "window": "treasury-2016-02-08",
+          "midpoint": -0.45209442352695195,
+          "half_swing": 0.020832852659839585
+        }
+      ]
+    },
+    "learned_raw": {
+      "median_abs_midpoint": 0.22513075358871537,
+      "median_abs_half_swing": 0.01575955221718084,
+      "pairs": [
+        {
+          "id": "caption-01-1",
+          "window": "daily-2026-03-05",
+          "midpoint": -0.08586907456629,
+          "half_swing": 0.010494157604019394
+        },
+        {
+          "id": "caption-01-2",
+          "window": "daily-2026-03-05",
+          "midpoint": -0.32402657883944874,
+          "half_swing": 0.008022594347544931
+        },
+        {
+          "id": "caption-02-1",
+          "window": "unordered-2026-01-05",
+          "midpoint": -0.15845600589333708,
+          "half_swing": 0.03238101571332663
+        },
+        {
+          "id": "caption-03-2",
+          "window": "two-fields-2026-06-01",
+          "midpoint": -0.11515802230972527,
+          "half_swing": 0.004584359148374073
+        },
+        {
+          "id": "caption-04-1",
+          "window": "treasury-2016-05-23",
+          "midpoint": 0.27853559645322656,
+          "half_swing": 0.10838054349789239
+        },
+        {
+          "id": "caption-04-2",
+          "window": "treasury-2016-05-23",
+          "midpoint": -0.22321401440881572,
+          "half_swing": 0.06861134358730747
+        },
+        {
+          "id": "caption-05-1",
+          "window": "daily-2026-04-16",
+          "midpoint": 0.6422789710174714,
+          "half_swing": -0.011789483284311952
+        },
+        {
+          "id": "caption-05-2",
+          "window": "daily-2026-04-16",
+          "midpoint": 0.22704749276861502,
+          "half_swing": 0.02706938594579711
+        },
+        {
+          "id": "caption-06-1",
+          "window": "unordered-2026-05-11",
+          "midpoint": 0.39326500160234934,
+          "half_swing": 0.0031491151211135993
+        },
+        {
+          "id": "caption-06-2",
+          "window": "unordered-2026-05-11",
+          "midpoint": -0.011861721195442598,
+          "half_swing": -0.0027993914023363153
+        },
+        {
+          "id": "caption-07-1",
+          "window": "two-fields-2026-02-26",
+          "midpoint": 0.10585933378483259,
+          "half_swing": -0.00377372186544922
+        },
+        {
+          "id": "caption-07-2",
+          "window": "two-fields-2026-02-26",
+          "midpoint": -0.0728034537916149,
+          "half_swing": 0.025199019269591005
+        },
+        {
+          "id": "caption-08-1",
+          "window": "treasury-2016-02-08",
+          "midpoint": 0.6267733835330171,
+          "half_swing": 0.2037632259773947
+        },
+        {
+          "id": "caption-08-2",
+          "window": "treasury-2016-02-08",
+          "midpoint": -0.44658689284326436,
+          "half_swing": 0.019729621150049725
+        }
+      ]
+    },
+    "raw_mask": {
+      "median_abs_midpoint": 0.265216047792485,
+      "median_abs_half_swing": 0.0,
+      "pairs": [
+        {
+          "id": "caption-01-1",
+          "window": "daily-2026-03-05",
+          "midpoint": -0.1962767058818522,
+          "half_swing": 0.0
+        },
+        {
+          "id": "caption-01-2",
+          "window": "daily-2026-03-05",
+          "midpoint": -0.39416546029443156,
+          "half_swing": 0.0
+        },
+        {
+          "id": "caption-02-1",
+          "window": "unordered-2026-01-05",
+          "midpoint": -0.2911427353974432,
+          "half_swing": 0.0
+        },
+        {
+          "id": "caption-03-2",
+          "window": "two-fields-2026-06-01",
+          "midpoint": -0.15949960969961552,
+          "half_swing": 0.0
+        },
+        {
+          "id": "caption-04-1",
+          "window": "treasury-2016-05-23",
+          "midpoint": 0.6546658919407768,
+          "half_swing": 0.0
+        },
+        {
+          "id": "caption-04-2",
+          "window": "treasury-2016-05-23",
+          "midpoint": -0.10219094387598737,
+          "half_swing": 0.0
+        },
+        {
+          "id": "caption-05-1",
+          "window": "daily-2026-04-16",
+          "midpoint": 0.6525415418935676,
+          "half_swing": 0.0
+        },
+        {
+          "id": "caption-05-2",
+          "window": "daily-2026-04-16",
+          "midpoint": 0.26166770666837724,
+          "half_swing": 0.0
+        },
+        {
+          "id": "caption-06-1",
+          "window": "unordered-2026-05-11",
+          "midpoint": 0.39684485704840533,
+          "half_swing": 0.0
+        },
+        {
+          "id": "caption-06-2",
+          "window": "unordered-2026-05-11",
+          "midpoint": -0.011338808168859682,
+          "half_swing": 0.0
+        },
+        {
+          "id": "caption-07-1",
+          "window": "two-fields-2026-02-26",
+          "midpoint": 0.13215711151635068,
+          "half_swing": 0.0
+        },
+        {
+          "id": "caption-07-2",
+          "window": "two-fields-2026-02-26",
+          "midpoint": -0.05657038226393851,
+          "half_swing": 0.0
+        },
+        {
+          "id": "caption-08-1",
+          "window": "treasury-2016-02-08",
+          "midpoint": 0.9673341735940673,
+          "half_swing": 0.0
+        },
+        {
+          "id": "caption-08-2",
+          "window": "treasury-2016-02-08",
+          "midpoint": -0.2687643889165927,
+          "half_swing": 0.0
+        }
+      ]
+    },
+    "raw_trained": {
+      "median_abs_midpoint": 0.19755277192608134,
+      "median_abs_half_swing": 0.021022399147672233,
+      "pairs": [
+        {
+          "id": "caption-01-1",
+          "window": "daily-2026-03-05",
+          "midpoint": -0.14483298794705957,
+          "half_swing": 0.04076538744508684
+        },
+        {
+          "id": "caption-01-2",
+          "window": "daily-2026-03-05",
+          "midpoint": -0.30593285290466854,
+          "half_swing": 0.019594736159489035
+        },
+        {
+          "id": "caption-02-1",
+          "window": "unordered-2026-01-05",
+          "midpoint": -0.212826960797732,
+          "half_swing": 0.02245006213585543
+        },
+        {
+          "id": "caption-03-2",
+          "window": "two-fields-2026-06-01",
+          "midpoint": -0.1761290706121006,
+          "half_swing": -0.002698978552451159
+        },
+        {
+          "id": "caption-04-1",
+          "window": "treasury-2016-05-23",
+          "midpoint": 0.3613670995602243,
+          "half_swing": 0.09371966811326815
+        },
+        {
+          "id": "caption-04-2",
+          "window": "treasury-2016-05-23",
+          "midpoint": -0.17228125309032438,
+          "half_swing": -0.0058368539413142795
+        },
+        {
+          "id": "caption-05-1",
+          "window": "daily-2026-04-16",
+          "midpoint": 0.6899847578523413,
+          "half_swing": 0.016509346796997892
+        },
+        {
+          "id": "caption-05-2",
+          "window": "daily-2026-04-16",
+          "midpoint": 0.18227858305443068,
+          "half_swing": 0.011290428615175152
+        },
+        {
+          "id": "caption-06-1",
+          "window": "unordered-2026-05-11",
+          "midpoint": 0.2660629745299481,
+          "half_swing": -0.050024795229546726
+        },
+        {
+          "id": "caption-06-2",
+          "window": "unordered-2026-05-11",
+          "midpoint": 0.05744447872933511,
+          "half_swing": 0.04617829801028828
+        },
+        {
+          "id": "caption-07-1",
+          "window": "two-fields-2026-02-26",
+          "midpoint": 0.10198488009430062,
+          "half_swing": 0.0012760068404056302
+        },
+        {
+          "id": "caption-07-2",
+          "window": "two-fields-2026-02-26",
+          "midpoint": -0.09061452006474924,
+          "half_swing": 0.031002205646170067
+        },
+        {
+          "id": "caption-08-1",
+          "window": "treasury-2016-02-08",
+          "midpoint": 0.6770989276468324,
+          "half_swing": 0.07693630394800599
+        },
+        {
+          "id": "caption-08-2",
+          "window": "treasury-2016-02-08",
+          "midpoint": -0.3824705211529711,
+          "half_swing": -0.002019300996142448
+        }
+      ]
+    },
+    "scalar_only": {
+      "median_abs_midpoint": 0.13881531258870183,
+      "median_abs_half_swing": 0.02935901503308047,
+      "pairs": [
+        {
+          "id": "caption-01-1",
+          "window": "daily-2026-03-05",
+          "midpoint": -0.13662858741251216,
+          "half_swing": -0.0036761220568830577
+        },
+        {
+          "id": "caption-01-2",
+          "window": "daily-2026-03-05",
+          "midpoint": -0.506364045015296,
+          "half_swing": 0.04851238743603137
+        },
+        {
+          "id": "caption-02-1",
+          "window": "unordered-2026-01-05",
+          "midpoint": -0.03457039563606212,
+          "half_swing": -0.05981848606218865
+        },
+        {
+          "id": "caption-03-2",
+          "window": "two-fields-2026-06-01",
+          "midpoint": -0.10893474691189287,
+          "half_swing": 0.07454924228099724
+        },
+        {
+          "id": "caption-04-1",
+          "window": "treasury-2016-05-23",
+          "midpoint": 0.46890909855182383,
+          "half_swing": -0.04813999166855454
+        },
+        {
+          "id": "caption-04-2",
+          "window": "treasury-2016-05-23",
+          "midpoint": -0.15295242747953663,
+          "half_swing": 0.029568749191974497
+        },
+        {
+          "id": "caption-05-1",
+          "window": "daily-2026-04-16",
+          "midpoint": 0.5813652454609319,
+          "half_swing": -0.02679949060880693
+        },
+        {
+          "id": "caption-05-2",
+          "window": "daily-2026-04-16",
+          "midpoint": 0.13393922125920632,
+          "half_swing": 0.0394821679778401
+        },
+        {
+          "id": "caption-06-1",
+          "window": "unordered-2026-05-11",
+          "midpoint": -0.1410020377648915,
+          "half_swing": -0.009946789916443155
+        },
+        {
+          "id": "caption-06-2",
+          "window": "unordered-2026-05-11",
+          "midpoint": -0.0253878148353619,
+          "half_swing": -0.01126471129448503
+        },
+        {
+          "id": "caption-07-1",
+          "window": "two-fields-2026-02-26",
+          "midpoint": -0.11523924187758228,
+          "half_swing": -0.03593912642630359
+        },
+        {
+          "id": "caption-07-2",
+          "window": "two-fields-2026-02-26",
+          "midpoint": -0.10487017375320029,
+          "half_swing": -0.012060041317211834
+        },
+        {
+          "id": "caption-08-1",
+          "window": "treasury-2016-02-08",
+          "midpoint": 0.7584618404011161,
+          "half_swing": 0.015955021408016856
+        },
+        {
+          "id": "caption-08-2",
+          "window": "treasury-2016-02-08",
+          "midpoint": -0.5635163685025568,
+          "half_swing": -0.029149280874186445
+        }
+      ]
+    },
+    "matched": {
+      "median_abs_midpoint": 0.11604955661471428,
+      "median_abs_half_swing": 0.021094984702692887,
+      "pairs": [
+        {
+          "id": "caption-01-1",
+          "window": "daily-2026-03-05",
+          "midpoint": -0.09531869253987679,
+          "half_swing": 0.02478098414091301
+        },
+        {
+          "id": "caption-01-2",
+          "window": "daily-2026-03-05",
+          "midpoint": -0.3877341357840749,
+          "half_swing": 0.0032090797635342394
+        },
+        {
+          "id": "caption-02-1",
+          "window": "unordered-2026-01-05",
+          "midpoint": -0.170936984514507,
+          "half_swing": 0.032399377203546464
+        },
+        {
+          "id": "caption-03-2",
+          "window": "two-fields-2026-06-01",
+          "midpoint": -0.0418985136426413,
+          "half_swing": 0.009384797742733708
+        },
+        {
+          "id": "caption-04-1",
+          "window": "treasury-2016-05-23",
+          "midpoint": 0.480893231355227,
+          "half_swing": 0.05859396549371576
+        },
+        {
+          "id": "caption-04-2",
+          "window": "treasury-2016-05-23",
+          "midpoint": -0.12327051471526684,
+          "half_swing": 0.0020664471544715735
+        },
+        {
+          "id": "caption-05-1",
+          "window": "daily-2026-04-16",
+          "midpoint": 0.4144810967679533,
+          "half_swing": 0.013667663958455867
+        },
+        {
+          "id": "caption-05-2",
+          "window": "daily-2026-04-16",
+          "midpoint": 0.04413597960956417,
+          "half_swing": 0.02849398938473313
+        },
+        {
+          "id": "caption-06-1",
+          "window": "unordered-2026-05-11",
+          "midpoint": 0.10578209187572263,
+          "half_swing": -0.009280566849907856
+        },
+        {
+          "id": "caption-06-2",
+          "window": "unordered-2026-05-11",
+          "midpoint": 0.06499997543110303,
+          "half_swing": -0.0022139180826183935
+        },
+        {
+          "id": "caption-07-1",
+          "window": "two-fields-2026-02-26",
+          "midpoint": 0.10882859851416171,
+          "half_swing": 0.017408985264472765
+        },
+        {
+          "id": "caption-07-2",
+          "window": "two-fields-2026-02-26",
+          "midpoint": -0.014928246106622689,
+          "half_swing": 0.025113504418307953
+        },
+        {
+          "id": "caption-08-1",
+          "window": "treasury-2016-02-08",
+          "midpoint": 0.6651468290810421,
+          "half_swing": 0.03684217025361525
+        },
+        {
+          "id": "caption-08-2",
+          "window": "treasury-2016-02-08",
+          "midpoint": -0.4631289267743428,
+          "half_swing": -0.026951453250755097
+        }
+      ]
+    },
+    "balanced": {
+      "median_abs_midpoint": 0.13269289827188946,
+      "median_abs_half_swing": 0.014969737255634163,
+      "pairs": [
+        {
+          "id": "caption-01-1",
+          "window": "daily-2026-03-05",
+          "midpoint": -0.1489516618372968,
+          "half_swing": 0.01212639543397609
+        },
+        {
+          "id": "caption-01-2",
+          "window": "daily-2026-03-05",
+          "midpoint": -0.3844228296828207,
+          "half_swing": 0.014355090429486017
+        },
+        {
+          "id": "caption-02-1",
+          "window": "unordered-2026-01-05",
+          "midpoint": -0.13065401080530137,
+          "half_swing": 0.03073048285053437
+        },
+        {
+          "id": "caption-03-2",
+          "window": "two-fields-2026-06-01",
+          "midpoint": 0.008036710035342232,
+          "half_swing": -0.02148783636780882
+        },
+        {
+          "id": "caption-04-1",
+          "window": "treasury-2016-05-23",
+          "midpoint": 0.4678433124835675,
+          "half_swing": 0.12666647709332968
+        },
+        {
+          "id": "caption-04-2",
+          "window": "treasury-2016-05-23",
+          "midpoint": -0.13091723307182912,
+          "half_swing": -0.01833251618633147
+        },
+        {
+          "id": "caption-05-1",
+          "window": "daily-2026-04-16",
+          "midpoint": 0.47947312179686774,
+          "half_swing": -0.003290894241737341
+        },
+        {
+          "id": "caption-05-2",
+          "window": "daily-2026-04-16",
+          "midpoint": 0.04449959880323151,
+          "half_swing": 0.010615303198573844
+        },
+        {
+          "id": "caption-06-1",
+          "window": "unordered-2026-05-11",
+          "midpoint": 0.10257049582635402,
+          "half_swing": -0.01262308819644642
+        },
+        {
+          "id": "caption-06-2",
+          "window": "unordered-2026-05-11",
+          "midpoint": 0.08741129840643169,
+          "half_swing": -0.010005845151760395
+        },
+        {
+          "id": "caption-07-1",
+          "window": "two-fields-2026-02-26",
+          "midpoint": 0.1344685634719498,
+          "half_swing": 0.027963985700274696
+        },
+        {
+          "id": "caption-07-2",
+          "window": "two-fields-2026-02-26",
+          "midpoint": -0.03195962693086285,
+          "half_swing": 0.03356877987049911
+        },
+        {
+          "id": "caption-08-1",
+          "window": "treasury-2016-02-08",
+          "midpoint": 0.6201589660700205,
+          "half_swing": 0.01558438408178231
+        },
+        {
+          "id": "caption-08-2",
+          "window": "treasury-2016-02-08",
+          "midpoint": -0.4022129575522351,
+          "half_swing": -0.010765882680147998
+        }
+      ]
+    },
+    "absolute": {
+      "median_abs_midpoint": 0.2387642985283348,
+      "median_abs_half_swing": 0.017878144597315737,
+      "pairs": [
+        {
+          "id": "caption-01-1",
+          "window": "daily-2026-03-05",
+          "midpoint": -0.16261163268063683,
+          "half_swing": -0.013244656879881411
+        },
+        {
+          "id": "caption-01-2",
+          "window": "daily-2026-03-05",
+          "midpoint": -0.34925693080377695,
+          "half_swing": 0.009528870647865118
+        },
+        {
+          "id": "caption-02-1",
+          "window": "unordered-2026-01-05",
+          "midpoint": -0.21643194137141109,
+          "half_swing": 0.0007722690934315324
+        },
+        {
+          "id": "caption-03-2",
+          "window": "two-fields-2026-06-01",
+          "midpoint": -0.13465680869726038,
+          "half_swing": 0.0035214859705710033
+        },
+        {
+          "id": "caption-04-1",
+          "window": "treasury-2016-05-23",
+          "midpoint": 0.27318653063132214,
+          "half_swing": 0.051823540948904734
+        },
+        {
+          "id": "caption-04-2",
+          "window": "treasury-2016-05-23",
+          "midpoint": -0.2610966556852585,
+          "half_swing": 0.027662058017756008
+        },
+        {
+          "id": "caption-05-1",
+          "window": "daily-2026-04-16",
+          "midpoint": 0.6599202321044033,
+          "half_swing": -0.022511632314750063
+        },
+        {
+          "id": "caption-05-2",
+          "window": "daily-2026-04-16",
+          "midpoint": 0.16103393460623971,
+          "half_swing": -0.0004716734495011643
+        },
+        {
+          "id": "caption-06-1",
+          "window": "unordered-2026-05-11",
+          "midpoint": 0.2973686787401042,
+          "half_swing": 0.02871033458201122
+        },
+        {
+          "id": "caption-06-2",
+          "window": "unordered-2026-05-11",
+          "midpoint": -0.01922323238914414,
+          "half_swing": -0.0251700421795249
+        },
+        {
+          "id": "caption-07-1",
+          "window": "two-fields-2026-02-26",
+          "midpoint": 0.17367281911643007,
+          "half_swing": 0.048447799207647524
+        },
+        {
+          "id": "caption-07-2",
+          "window": "two-fields-2026-02-26",
+          "midpoint": -0.08267218411007571,
+          "half_swing": -0.0043899342699051935
+        },
+        {
+          "id": "caption-08-1",
+          "window": "treasury-2016-02-08",
+          "midpoint": 0.6588246836883414,
+          "half_swing": 0.13803816915092537
+        },
+        {
+          "id": "caption-08-2",
+          "window": "treasury-2016-02-08",
+          "midpoint": -0.3757629298965015,
+          "half_swing": 0.010393620430390715
+        }
+      ]
+    },
+    "difference": {
+      "median_abs_midpoint": 0.22984059413347668,
+      "median_abs_half_swing": 0.02240104845574631,
+      "pairs": [
+        {
+          "id": "caption-01-1",
+          "window": "daily-2026-03-05",
+          "midpoint": -0.19537925702995085,
+          "half_swing": -0.10894248773062531
+        },
+        {
+          "id": "caption-01-2",
+          "window": "daily-2026-03-05",
+          "midpoint": -0.33924565864706224,
+          "half_swing": 0.012278891533540559
+        },
+        {
+          "id": "caption-02-1",
+          "window": "unordered-2026-01-05",
+          "midpoint": -0.2332054485256474,
+          "half_swing": -0.018566674630468016
+        },
+        {
+          "id": "caption-03-2",
+          "window": "two-fields-2026-06-01",
+          "midpoint": -0.14612939982460071,
+          "half_swing": 0.010133487387345763
+        },
+        {
+          "id": "caption-04-1",
+          "window": "treasury-2016-05-23",
+          "midpoint": 0.372015627530905,
+          "half_swing": 0.1506153001235082
+        },
+        {
+          "id": "caption-04-2",
+          "window": "treasury-2016-05-23",
+          "midpoint": -0.22647573974130597,
+          "half_swing": 0.04115212513869149
+        },
+        {
+          "id": "caption-05-1",
+          "window": "daily-2026-04-16",
+          "midpoint": 0.570858833912228,
+          "half_swing": 0.0007647205410257207
+        },
+        {
+          "id": "caption-05-2",
+          "window": "daily-2026-04-16",
+          "midpoint": 0.1360666300030422,
+          "half_swing": 0.03421898977365334
+        },
+        {
+          "id": "caption-06-1",
+          "window": "unordered-2026-05-11",
+          "midpoint": 0.2664297134514251,
+          "half_swing": -0.017761231572164693
+        },
+        {
+          "id": "caption-06-2",
+          "window": "unordered-2026-05-11",
+          "midpoint": 0.0055868726365431165,
+          "half_swing": -0.0005293520795102147
+        },
+        {
+          "id": "caption-07-1",
+          "window": "two-fields-2026-02-26",
+          "midpoint": 0.0845069577913693,
+          "half_swing": 0.05330748202598845
+        },
+        {
+          "id": "caption-07-2",
+          "window": "two-fields-2026-02-26",
+          "midpoint": -0.0211295907827056,
+          "half_swing": 0.0262354222810246
+        },
+        {
+          "id": "caption-08-1",
+          "window": "treasury-2016-02-08",
+          "midpoint": 0.7334735869406039,
+          "half_swing": 0.15461177885470767
+        },
+        {
+          "id": "caption-08-2",
+          "window": "treasury-2016-02-08",
+          "midpoint": -0.38217475819449964,
+          "half_swing": 0.00487742412362735
+        }
+      ]
+    }
+  }
+}

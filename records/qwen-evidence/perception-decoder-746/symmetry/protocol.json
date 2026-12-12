@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-12T09:46:49.118927+00:00",
+  "rationale": "Post hoc error investigation. In the latest 8-window open panel the frozen numeric parent and all three direct and structured endpoints attributed +1.98 to Hshld on March 10 instead of +0.98. The parent mixture favors digit one with probability 0.644. The earlier SciGen work applied decimal symmetry to a shared exponent; now test this inductive bias with native decimal punctuation and leading zeros.",
+  "prior_source": "f58b2a5c077b7bae9b920414b8f6ee3bafcfd4ce16f4ec6a991384e996357028",
+  "original": "39b412a5ff04700afc1a6c3ff7f6bd34b458f714bf65fe286a98df347bbdfbd1",
+  "prior_symmetric": "65f565dbcaf8b73d5e61dcad127bc552907bae27f50f16198f03fc0fa64c3d58",
+  "training": "122c6c297e66f63361cfe089145a5505dd0393e684f49f6578c4cadc87865d38",
+  "intervention": "Keep the Fourier phase, frozen Qwen and full original notation. Fit one shared scale with centers at (d+0.5)/10 on exactly the same training corpus with the same optimizer, budget and seed. No financial feature, target, field selection, holdout-derived sample or training label. No language adapter from another parent. Preserve all original results. No default switch.",
+  "diagnostics": [
+    "Audit top-weight digit spelling and true digit mass over complete input groups including all 3200 observations in the latest eight windows. Look at both gains and regressions. This alone cannot prove decoder fidelity.",
+    "For the same exact 16 open inputs and prompts use the new embedding. Reuse the exact original 16+16 responses from the two frozen baselines. Anonymous two-source attribution plus independent full-table checking on the complete outputs, including truncations. Report principal and repeat grades, abstentions and outcome changes by window. Inspect the motivating sample separately. This is a repeated panel, not a new confirmatory test.",
+    "Score all 14 pre-existing numeral-free pairs with the same serial native likelihood as previously reported. State source and model arm. No tuning or choice of seeds after inspection."
+  ],
+  "limitations": "Changes to all digit mixtures can change unrelated text even if no top digit changes. Inspect the local digit error separately from true semantic improvement; do not attribute broad changes to a particular cell.",
+  "argv": [
+    "scripts.qwen_perception_places",
+    "--train",
+    "records/qwen-evidence/perception-744/data/train.jsonl",
+    "--out",
+    "records/qwen-evidence/perception-decoder-746/symmetry/fit",
+    "--seed",
+    "744",
+    "--native-notation",
+    "--symmetric-digits"
+  ]
+}

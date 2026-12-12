@@ -1,0 +1,90 @@
+{
+  "verification": {
+    "fields-place.jsonl": {
+      "sha256": "3844100c463b1a1e4c908500139e1fd647763436b8badb11edc9539588470625",
+      "turns": 2,
+      "eos": [
+        true,
+        true
+      ],
+      "history_verified": true
+    },
+    "fields-matched.jsonl": {
+      "sha256": "78a159671016ce98c8d7c98dfd5b47c3c12ec12b1a45146afec93ef293940336",
+      "turns": 2,
+      "eos": [
+        true,
+        true
+      ],
+      "history_verified": true
+    },
+    "unordered-place.jsonl": {
+      "sha256": "1b5c4bec90dde84630e8a816fba1d32fefbc5df80d9e1425edee3a022ed5cfad",
+      "turns": 2,
+      "eos": [
+        false,
+        false
+      ],
+      "history_verified": true
+    },
+    "unordered-matched.jsonl": {
+      "sha256": "d007203bf86e89b3cce893bb3d814148b829d7b3b92946befafd5e29086bb122",
+      "turns": 2,
+      "eos": [
+        false,
+        false
+      ],
+      "history_verified": true
+    }
+  },
+  "comparisons": [
+    {
+      "asset": "a",
+      "date": "2005-08-10",
+      "f": 4,
+      "g": 5,
+      "g_gt_f": true
+    },
+    {
+      "asset": "a",
+      "date": "2005-08-11",
+      "f": 10,
+      "g": 11,
+      "g_gt_f": true
+    },
+    {
+      "asset": "a",
+      "date": "2005-08-12",
+      "f": 7,
+      "g": 8,
+      "g_gt_f": true
+    },
+    {
+      "asset": "b",
+      "date": "2005-08-10",
+      "f": 2,
+      "g": 2,
+      "g_gt_f": false
+    },
+    {
+      "asset": "b",
+      "date": "2005-08-11",
+      "f": 3,
+      "g": 8,
+      "g_gt_f": true
+    },
+    {
+      "asset": "b",
+      "date": "2005-08-12",
+      "f": 2,
+      "g": 6,
+      "g_gt_f": true
+    }
+  ],
+  "observed_member_means": [
+    2,
+    null,
+    143
+  ],
+  "observation": "Both second replies to the scalar panel correctly deny the universal statement but cite a false exception (8 below 7). The actual exception is equality on b on the first date. Both unordered conversations hit the token cap in both turns; neither supplies complete means. Keep all original transcripts."
+}

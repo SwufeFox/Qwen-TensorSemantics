@@ -1,0 +1,254 @@
+{
+  "objects": {
+    "table 1": {
+      "kind": "matrix",
+      "dates": [
+        "2016-05-23",
+        "2016-05-24",
+        "2016-05-25",
+        "2016-05-26",
+        "2016-05-27"
+      ],
+      "assets": [
+        "1-month",
+        "3-month",
+        "6-month",
+        "1-year",
+        "2-year",
+        "3-year",
+        "5-year",
+        "7-year",
+        "10-year",
+        "20-year",
+        "30-year"
+      ],
+      "values": [
+        [
+          0.35,
+          0.17,
+          2.23,
+          2.65,
+          2.25,
+          0.26,
+          0.33,
+          1.84,
+          1.39,
+          0.92,
+          2.67
+        ],
+        [
+          0.92,
+          0.24,
+          0.91,
+          1.41,
+          2.63,
+          2.25,
+          0.69,
+          0.87,
+          1.67,
+          1.08,
+          1.68
+        ],
+        [
+          0.23,
+          1.05,
+          1.86,
+          1.69,
+          0.69,
+          1.38,
+          0.9,
+          0.31,
+          1.65,
+          1.85,
+          0.47
+        ],
+        [
+          0.46,
+          1.06,
+          1.65,
+          2.64,
+          1.35,
+          2.27,
+          1.83,
+          1.03,
+          2.65,
+          0.68,
+          0.67
+        ],
+        [
+          0.47,
+          0.48,
+          0.35,
+          0.65,
+          1.4,
+          0.32,
+          1.08,
+          1.87,
+          0.28,
+          2.24,
+          0.48
+        ]
+      ],
+      "unit": "percent per year",
+      "field": "US Treasury constant-maturity annualized yield, quoted on an investment basis"
+    },
+    "table 2": {
+      "kind": "matrix",
+      "dates": [
+        "2016-05-23",
+        "2016-05-24",
+        "2016-05-25",
+        "2016-05-26",
+        "2016-05-27"
+      ],
+      "assets": [
+        "1-month",
+        "3-month",
+        "6-month",
+        "1-year",
+        "2-year",
+        "3-year",
+        "5-year",
+        "7-year",
+        "10-year",
+        "20-year",
+        "30-year"
+      ],
+      "values": [
+        [
+          0.26,
+          0.35,
+          0.48,
+          0.69,
+          0.91,
+          1.05,
+          1.38,
+          1.65,
+          1.84,
+          2.23,
+          2.63
+        ],
+        [
+          0.28,
+          0.35,
+          0.48,
+          0.69,
+          0.92,
+          1.08,
+          1.41,
+          1.68,
+          1.86,
+          2.25,
+          2.65
+        ],
+        [
+          0.24,
+          0.33,
+          0.47,
+          0.67,
+          0.92,
+          1.08,
+          1.4,
+          1.69,
+          1.87,
+          2.27,
+          2.67
+        ],
+        [
+          0.17,
+          0.31,
+          0.46,
+          0.65,
+          0.87,
+          1.03,
+          1.35,
+          1.65,
+          1.83,
+          2.24,
+          2.64
+        ],
+        [
+          0.23,
+          0.32,
+          0.47,
+          0.68,
+          0.9,
+          1.06,
+          1.39,
+          1.67,
+          1.85,
+          2.25,
+          2.65
+        ]
+      ],
+      "unit": "percent per year",
+      "field": "US Treasury constant-maturity annualized yield, quoted on an investment basis"
+    }
+  },
+  "answers": [
+    {
+      "id": "v401",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "In one sentence, describe a pattern you consider important in these measurements to a colleague who cannot see the object.",
+      "response": "The data reveals a highly volatile and non-monotonic yield curve across the ten-day period, characterized by erratic daily fluctuations where short-term rates frequently exceed long-term rates, indicating a distinct inversion or lack of a stable term premium structure.",
+      "stop": "eos"
+    },
+    {
+      "id": "v402",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "In one sentence, describe a pattern you consider important in these measurements to a colleague who cannot see the object.",
+      "response": "Across this five-day period in May 2016, the Treasury yield curve maintained a distinct upward slope where longer-term maturities consistently commanded higher yields than shorter-term ones, with the 30-year rate remaining more than double the 1-month rate throughout.",
+      "stop": "eos"
+    },
+    {
+      "id": "v403",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "In one sentence, describe a pattern you consider important in these measurements to a colleague who cannot see the object.",
+      "response": "Over the five-day period from May 23 to May 27, 2016, the yield curve exhibited a distinct inversion where short-term rates (1-month and 3-month) were significantly lower than long-term rates, with the 10-year yield remaining relatively stable around 1.4–1.5% while the 1-month rate fluctuated near zero.",
+      "stop": "eos"
+    },
+    {
+      "id": "v404",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "In one sentence, describe a pattern you consider important in these measurements to a colleague who cannot see the object.",
+      "response": "Between May 23 and May 27, 2016, the 1-month Treasury yield exhibits extreme volatility with values swinging from 0.23% to 0.92%, while the 10-year yield remains relatively stable around 1.65%–1.67%, highlighting a significant divergence between short-term rate fluctuations and longer-term stability during this period.",
+      "stop": "eos"
+    },
+    {
+      "id": "v405",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "In one sentence, describe a pattern you consider important in these measurements to a colleague who cannot see the object.",
+      "response": "From May 23 to May 27, 2016, the US Treasury yield curve exhibited a stable upward slope where longer-term maturities consistently commanded higher annualized yields than shorter-term ones, with the 30-year rate hovering around 2.7% while the 1-month rate remained near 0.3%.",
+      "stop": "eos"
+    },
+    {
+      "id": "v406",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "In one sentence, describe a pattern you consider important in these measurements to a colleague who cannot see the object.",
+      "response": "Across the five-day period from May 23 to May 27, 2016, the US Treasury yield curve exhibits a consistent upward slope where longer-term maturities command higher yields than shorter-term ones, with the spread between the 30-year and 1-month rates remaining relatively stable around 2.1 to 2.2 percentage points despite minor daily fluctuations.",
+      "stop": "eos"
+    },
+    {
+      "id": "v407",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "In one sentence, describe a pattern you consider important in these measurements to a colleague who cannot see the object.",
+      "response": "Across the five-day period from May 23 to May 27, 2016, the US Treasury yield curve maintained a consistent upward slope where longer-term maturities commanded higher yields than shorter-term ones, with the spread between the 1-month and 30-year rates remaining relatively stable around 2.5 percentage points despite minor daily fluctuations.",
+      "stop": "eos"
+    },
+    {
+      "id": "v408",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "In one sentence, describe a pattern you consider important in these measurements to a colleague who cannot see the object.",
+      "response": "Between May 23 and May 27, 2016, the Treasury yield curve exhibited extreme volatility and inversion, with short-term rates like the 1-month and 3-month yields spiking sharply while long-term rates such as the 10-year and 30-year fell, creating a steeply inverted shape that signals market expectations of future economic slowdown or policy shifts.",
+      "stop": "eos"
+    }
+  ]
+}

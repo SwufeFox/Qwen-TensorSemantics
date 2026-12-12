@@ -1,0 +1,38 @@
+[
+  {
+    "name": "decoder-746-context-vote",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/context",
+      "--split",
+      "test",
+      "--arms",
+      "text,place,place_blank,soft",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--adapter",
+      "records/qwen-evidence/perception-744/gpu/fit/adapter.pt",
+      "--open-tokens",
+      "4",
+      "--batch-size",
+      "1",
+      "--out",
+      "output/decoder-746/context"
+    ],
+    "requires": [
+      "output/decoder-746/context/text/summary.json",
+      "output/decoder-746/context/text/predictions.jsonl",
+      "output/decoder-746/context/place/summary.json",
+      "output/decoder-746/context/place/predictions.jsonl",
+      "output/decoder-746/context/place_blank/summary.json",
+      "output/decoder-746/context/place_blank/predictions.jsonl",
+      "output/decoder-746/context/soft/summary.json",
+      "output/decoder-746/context/soft/predictions.jsonl"
+    ],
+    "telemetry": true
+  }
+]

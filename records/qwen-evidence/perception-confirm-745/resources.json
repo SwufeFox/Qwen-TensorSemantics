@@ -1,0 +1,175 @@
+{
+  "account_observations": [
+    {
+      "observed_utc": "2026-12-12T00:46:13.421322+00:00",
+      "usage": [
+        "Current balance: 937.02 compute units",
+        "Usage rate: 0.00/hr",
+        "Active assignments: 0"
+      ],
+      "balance_cu": 937.02,
+      "none_active": true,
+      "named_session": "tensor-confirm-745",
+      "listed_hardware": null
+    },
+    {
+      "observed_utc": "2026-12-12T00:56:00.232119+00:00",
+      "usage": [
+        "Current balance: 936.83 compute units",
+        "Usage rate: 13.10/hr",
+        "Active assignments: 1"
+      ],
+      "balance_cu": 936.83,
+      "none_active": false,
+      "named_session": "tensor-confirm-745",
+      "listed_hardware": "A100"
+    },
+    {
+      "observed_utc": "2026-12-12T01:25:16.807226+00:00",
+      "usage": [
+        "Current balance: 931.37 compute units",
+        "Usage rate: 0.00/hr",
+        "Active assignments: 0"
+      ],
+      "balance_cu": 931.37,
+      "none_active": true,
+      "named_session": "tensor-confirm-745",
+      "listed_hardware": null
+    },
+    {
+      "observed_utc": "2026-12-12T01:25:44.896208+00:00",
+      "usage": [
+        "Current balance: 931.37 compute units",
+        "Usage rate: 0.00/hr",
+        "Active assignments: 0"
+      ],
+      "balance_cu": 931.37,
+      "none_active": true,
+      "named_session": "tensor-confirm-745b",
+      "listed_hardware": null
+    },
+    {
+      "observed_utc": "2026-12-12T02:23:49.100537+00:00",
+      "usage": [
+        "Current balance: 931.37 compute units",
+        "Usage rate: 13.10/hr",
+        "Active assignments: 1"
+      ],
+      "balance_cu": 931.37,
+      "none_active": false,
+      "named_session": "tensor-confirm-745b",
+      "listed_hardware": "A100"
+    },
+    {
+      "observed_utc": "2026-12-12T03:25:16.302089+00:00",
+      "usage": [
+        "Current balance: 918.82 compute units",
+        "Usage rate: 13.10/hr",
+        "Active assignments: 1"
+      ],
+      "balance_cu": 918.82,
+      "none_active": false,
+      "named_session": "tensor-confirm-745b",
+      "listed_hardware": "A100"
+    },
+    {
+      "observed_utc": "2026-12-12T03:28:36.713134+00:00",
+      "usage": [
+        "Current balance: 917.72 compute units",
+        "Usage rate: 13.10/hr",
+        "Active assignments: 1"
+      ],
+      "balance_cu": 917.72,
+      "none_active": false,
+      "named_session": "tensor-confirm-745b",
+      "listed_hardware": "A100"
+    },
+    {
+      "observed_utc": "2026-12-12T03:41:43.359999+00:00",
+      "usage": [
+        "Current balance: 914.45 compute units",
+        "Usage rate: 13.10/hr",
+        "Active assignments: 1"
+      ],
+      "balance_cu": 914.45,
+      "none_active": false,
+      "named_session": "tensor-confirm-745b",
+      "listed_hardware": "A100"
+    },
+    {
+      "observed_utc": "2026-12-12T03:42:49.650124+00:00",
+      "usage": [
+        "Current balance: 914.45 compute units",
+        "Usage rate: 13.10/hr",
+        "Active assignments: 1"
+      ],
+      "balance_cu": 914.45,
+      "none_active": false,
+      "named_session": "tensor-confirm-745b",
+      "listed_hardware": "A100"
+    },
+    {
+      "observed_utc": "2026-12-12T04:45:40.950895+00:00",
+      "usage": [
+        "Current balance: 901.31 compute units",
+        "Usage rate: 13.10/hr",
+        "Active assignments: 1"
+      ],
+      "balance_cu": 901.31,
+      "none_active": false,
+      "named_session": "tensor-confirm-745b",
+      "listed_hardware": "A100"
+    },
+    {
+      "observed_utc": "2026-12-12T04:49:56.091017+00:00",
+      "usage": [
+        "Current balance: 900.23 compute units",
+        "Usage rate: 13.10/hr",
+        "Active assignments: 1"
+      ],
+      "balance_cu": 900.23,
+      "none_active": false,
+      "named_session": "tensor-confirm-745b",
+      "listed_hardware": "A100"
+    }
+  ],
+  "balance_before": 937.02,
+  "balance_latest": 900.23,
+  "first_usage": 5.65,
+  "second_usage_to_observation": 31.14,
+  "total_observed_change": 36.79,
+  "through_utc": "2026-12-12T04:49:56.091017+00:00",
+  "billing_note": "Account deltas through the stated observation, including server interruption and setup. Balance is sampled and billing may lag. No other active assignment in the recorded snapshots. Runtime remains allocated at this observation.",
+  "hardware": [
+    "NVIDIA A100-SXM4-80GB, 81920 MiB, 580.82.07",
+    "NVIDIA A100-SXM4-80GB, 81920 MiB, 580.82.07"
+  ],
+  "bootstrap_seconds": [
+    97.37378478050232,
+    89.91080522537231
+  ],
+  "completed_stage_seconds": {
+    "primary_earned_before_interruption": 1482.6564548015594,
+    "primary_resumed": 3493.800345182419,
+    "fixed_layout_batched": 67.20111298561096,
+    "state_transfer": 628.7251467704773,
+    "serial_scoring": 87.22610545158386,
+    "fixed_open": 2977.1150958538055
+  },
+  "total_completed_seconds": 8736.724261045456,
+  "optimization_seconds": 273.7172349350003,
+  "optimizer_updates": 256,
+  "peak_allocated_bytes": 23678347776,
+  "observation_note": "Recovered stages counted once. Primary elapsed time spans an allocation gap and is not charged as continuous runtime. Setup and the unfinished lost phase are not included in completed stage seconds. Last attached device remains manual release.",
+  "verified_endpoints": {
+    "primary_files": 48,
+    "paired_fit_and_transfer_files": 19,
+    "strict_native_files": 12,
+    "serial_rows": 504,
+    "fixed_layout_batched_rows": 504,
+    "loadable_adapters": {
+      "absolute": "70cb3ecb4abdae37cf5fd53f34db1e3002f9897b4bb49ea2b1a8ca52c79de07f",
+      "difference": "601107da473b4b0004951a37a2883bede9914b3b1e1258e1a115ba4cea10ff08"
+    }
+  }
+}

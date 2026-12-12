@@ -13,7 +13,7 @@ from torch.nn import functional as F
 from scripts.qwen_market_preflight import digest
 from scripts.qwen_market_ranker import MARKET_LAYERS
 from scripts.qwen_perception_fit import OPEN_PROMPTS
-from scripts.qwen_perception_grounded import _restore, language_parameters
+from scripts.qwen_perception_grounded import _restore, language_parameters, load_language
 from scripts.qwen_perception_interface import FORMAT, ObjectAdapter, load_adapter, render_object
 from scripts.qwen_perception_places import load_places
 from scripts.qwen_reader_attribution import without_adapters
@@ -38,6 +38,9 @@ def load_pairs(objects, captions, published_captions=False):
             descriptions[key] = row['caption']
     with objects.open(encoding='utf-8') as stream:
         pairs = [json.loads(line) for line in stream]
+    for pair in pairs:
+        if 'prompt' in pair and (not isinstance(pair['prompt'], str) or not pair['prompt'].strip()):
+            raise ValueError('expected one nonempty prompt shared by both inputs')
     if published_captions and any(p.get('id') is None or any(w not in p for w in WORLDS) for p in pairs):
         raise ValueError('each published chart needs an id and both input tables')
     caption_worlds = ('original',) if published_captions else WORLDS
@@ -73,14 +76,30 @@ def _training_views(swap, published_captions):
     return (('original', 'original'), ('changed', 'changed'))
 
 
-def caption_loss(lm, tokenizer, prefix, suffix_ids, text):
+def _first_difference(left, right):
+    for i, (a, b) in enumerate(zip(left, right)):
+        if a != b:
+            return i
+    if len(left) == len(right):
+        raise ValueError('paired captions have identical token IDs')
+    return min(len(left), len(right))  # The shorter continuation should end here.
+
+
+def caption_loss(lm, tokenizer, prefix, suffix_ids, text, *, position=None):
     device = prefix.device
     ids = tokenizer.encode(text, add_special_tokens=False) if isinstance(text, str) else text
+    if position is None:
+        labels = [*ids, tokenizer.eos_token_id]
+    else:
+        if not 0 <= position <= len(ids):
+            raise ValueError('target position falls outside the continuation')
+        labels = [ids[position] if position < len(ids) else tokenizer.eos_token_id]
+        ids = ids[:position]
     with torch.no_grad():
         suffix = torch.tensor(suffix_ids + ids, device=device, dtype=torch.long)
         suffix_embeddings = lm.get_input_embeddings()(suffix)
     inputs = torch.cat((prefix, suffix_embeddings))[None]
-    gold = torch.tensor([*ids, tokenizer.eos_token_id], device=device, dtype=torch.long)
+    gold = torch.tensor(labels, device=device, dtype=torch.long)
     hidden = lm.model(inputs_embeds=inputs, use_cache=False).last_hidden_state
     logits = lm.get_output_embeddings()(hidden[0, -gold.numel():]).float()
     return F.cross_entropy(logits, gold), gold.numel()
@@ -98,6 +117,27 @@ def _source_contrast(losses, polarity, *, within_object=False):
     return generative, margin, ranking
 
 
+def _source_preference(losses, reference, polarity, tau):
+    """Reward only a change in the assignment gap, penalizing shared caption drift."""
+    shift = (losses - reference).view(2, 2)
+    gain = (shift[0, 1] + shift[1, 0] - shift[0, 0] - shift[1, 1]) / 2
+    ranking = tau * F.softplus(-polarity * gain / tau)
+    anchor = shift.mean(dim=0).square().mean() / (2 * tau)
+    return gain, ranking, anchor
+
+
+def _start_language(lm, layer, numeric_sha, checkpoint):
+    if checkpoint is not None:
+        load_language(lm, checkpoint, expected_numeric_sha=numeric_sha)
+    params = language_parameters(lm, layer)
+    if checkpoint is None and layer != MARKET_LAYERS[-1]:
+        with torch.no_grad():
+            for name, param in params.items():
+                reference = name.replace(f'model.layers.{layer}.', f'model.layers.{MARKET_LAYERS[-1]}.', 1)
+                param.copy_(lm.get_parameter(reference))
+    return params
+
+
 def run(args):
     from transformers import AutoTokenizer
 
@@ -106,7 +146,13 @@ def run(args):
         raise ValueError('training the compact numerical adapter requires --arm soft')
     published_captions = getattr(args, 'published_captions', False)
     within_object = getattr(args, 'within_object', False)
-    source_contrast = getattr(args, 'source_contrast', False) or within_object
+    preference = getattr(args, 'source_preference', False)
+    if preference and train_numeric:
+        raise ValueError('source preference requires a fixed numerical interface')
+    source_contrast = getattr(args, 'source_contrast', False) or within_object or preference
+    first_difference = getattr(args, 'first_difference', False)
+    if first_difference and (published_captions or source_contrast):
+        raise ValueError('first-difference CE requires two caption targets and no contrastive loss')
     if source_contrast and published_captions:
         raise ValueError('contrastive training requires two captions per object pair')
     pairs, captions = load_pairs(args.objects, args.captions, published_captions)
@@ -118,18 +164,27 @@ def run(args):
                   arm=args.arm, alignment=args.alignment, objects_sha256=digest(args.objects), captions_sha256=digest(args.captions),
                   numeric_adapter_sha256=numeric_sha, peak_lr=0.0001, published_captions=published_captions,
                   objective='published caption CE including EOS' if published_captions else 'equal-view caption CE including EOS')
+    if first_difference:
+        config.update(first_difference=True, objective='full-vocabulary CE at the first different caption token')
     layer = getattr(args, 'language_layer', MARKET_LAYERS[-1])
     if train_numeric:
         config['train_numeric'] = True
         if layer != MARKET_LAYERS[-1]:
             raise ValueError('select a language layer only when optimizing the language model')
     layer_identity = {} if layer == MARKET_LAYERS[-1] else dict(language_layer=layer)
-    if layer_identity:
+    initial_language = getattr(args, 'initial_language', None)
+    if initial_language is not None:
+        if train_numeric:
+            raise ValueError('the numerical fit disables the language adapters')
+        config.update(layer_identity, initial_language_sha256=digest(initial_language))
+    elif layer_identity:
         config.update(layer_identity, initialization_copied_from_layer=MARKET_LAYERS[-1])
     if source_contrast:
         config.update(source_contrast=True, tau=0.1, objective='correct-pair caption CE including EOS plus signed source contrast')
         if within_object:
             config.update(within_object=True, objective='correct-pair caption CE including EOS plus signed within-object preference')
+        if preference:
+            config.update(source_preference=True, objective='reference-relative assignment preference with per-caption drift penalty')
     args.out.mkdir(parents=True, exist_ok=True)
     checkpoint = args.out / 'checkpoint.pt'
     if checkpoint.exists() and not args.resume:
@@ -154,14 +209,11 @@ def run(args):
         params = dict(adapter.named_parameters())
         init_key, output_name = 'initial_numeric_parameters_sha256', 'adapter'
     else:
-        params = language_parameters(lm, layer)
+        params = _start_language(lm, layer, numeric_sha, initial_language)
         init_key, output_name = 'initial_lora_sha256', 'language'
     initial = hashlib.sha256()
     for name, p in sorted(params.items()):
         reference = name.replace(f'model.layers.{layer}.', f'model.layers.{MARKET_LAYERS[-1]}.', 1)
-        if name != reference:
-            with torch.no_grad():
-                p.copy_(lm.get_parameter(reference))
         # Canonical names compare identical initial matrices placed in different blocks.
         initial.update(reference.encode())
         initial.update(p.detach().cpu().contiguous().numpy().tobytes())
@@ -193,6 +245,9 @@ def run(args):
         return dict(base=MODEL_9B, revision=revision, steps=step, numeric_adapter_sha256=numeric_sha,
                     language=weights_cpu(params), **layer_identity)
 
+    # The prompt and the two caption strings are fixed per training pair across epochs.
+    references = {row['id']: torch.tensor(row['reference_ce'], device=device)
+                  for row in trace if row.get('computed_reference')}
     decoder = without_adapters(lm) if train_numeric else nullcontext()
     with decoder, log_path.open('a', encoding='utf-8') as log:
         for step, (epoch, index, prompt, swap) in enumerate(schedule, 1):
@@ -200,14 +255,19 @@ def run(args):
                 continue
             began = perf_counter()
             pair = pairs[index]
+            prompt = pair.get('prompt', prompt)
             suffix = tokenizer.encode('\n' + prompt + after, add_special_tokens=False)
             lr = config['peak_lr'] * lr_factor(step, steps, 8)
             optimizer.param_groups[0]['lr'] = lr
             optimizer.zero_grad(set_to_none=True)
             views = []
+            position = None
+            if source_contrast or first_difference:
+                targets = {w: tokenizer.encode(captions[pair['id'], w], add_special_tokens=False) for w in WORLDS}
+            if first_difference:
+                position = _first_difference(targets['original'], targets['changed'])
             if source_contrast:
                 training_views = [(world, target) for world in WORLDS for target in WORLDS]
-                targets = {w: tokenizer.encode(captions[pair['id'], w], add_special_tokens=False) for w in WORLDS}
                 losses = []
             else:
                 training_views = _training_views(swap, published_captions)
@@ -218,26 +278,45 @@ def run(args):
                 with torch.set_grad_enabled(train_numeric):
                     prefixes[world] = render_object(pair[world], tokenizer, args.arm, adapter=adapter,
                                                     embedding=lm.get_input_embeddings(), before=before)
+            compute_reference = preference and pair['id'] not in references
+            if compute_reference:
+                with torch.no_grad(), without_adapters(lm):
+                    references[pair['id']] = torch.stack([
+                        caption_loss(lm, tokenizer, prefixes[w], suffix, targets[t])[0] for w, t in training_views
+                    ])
+                # Re-enable just the requested LoRA block after the reference forward.
+                for p in params.values():
+                    p.requires_grad_(True)
             for world, target in training_views:
                 prefix = prefixes[world]
-                caption = targets[target] if source_contrast else captions[pair['id'], target]
-                loss, tokens = caption_loss(lm, tokenizer, prefix, suffix, caption)
+                caption = targets[target] if source_contrast or first_difference else captions[pair['id'], target]
+                loss, tokens = caption_loss(lm, tokenizer, prefix, suffix, caption, position=position)
                 if source_contrast:
                     losses.append(loss)
                 else:
                     (loss / len(training_views)).backward()
                 views.append(dict(input_world=world, caption_world=target, object_positions=len(prefix),
                                   suffix_tokens=len(suffix), target_tokens=tokens, ce=loss.item()))
+                if first_difference:
+                    views[-1].update(shared_caption_tokens=position, suffix_tokens=len(suffix) + position,
+                                     target_id=caption[position] if position < len(caption) else tokenizer.eos_token_id)
                 if published_captions:
                     views[-1]['caption_id'] = pair['id']
             terms = {}
             if source_contrast:
                 polarity = -1 if swap else 1
-                generative, margin, ranking = _source_contrast(losses, polarity, within_object=within_object)
-                objective = generative + ranking
+                if preference:
+                    frozen_ce = references[pair['id']]
+                    gain, ranking, anchor = _source_preference(torch.stack(losses), frozen_ce, polarity, config['tau'])
+                    objective = ranking + anchor
+                    terms.update(gain=gain.item(), anchor_loss=anchor.item(),
+                                 reference_ce=frozen_ce.tolist(), computed_reference=compute_reference)
+                else:
+                    generative, margin, ranking = _source_contrast(losses, polarity, within_object=within_object)
+                    objective = generative + ranking
+                    terms.update(d=margin.item(), generative_ce=generative.item())
                 objective.backward()
-                terms = dict(d=margin.item(), polarity=polarity, generative_ce=generative.item(),
-                             ranking_loss=ranking.item(), loss=objective.item())
+                terms.update(polarity=polarity, ranking_loss=ranking.item(), loss=objective.item())
             norm = torch.nn.utils.clip_grad_norm_(params.values(), 1., error_if_nonfinite=True).item()
             optimizer.step()
             torch.cuda.synchronize(device)
@@ -259,6 +338,10 @@ def run(args):
                         positive_target_tokens=sum(v['target_tokens'] for r in trace for v in r['views']
                                                    if v['input_world'] == v['caption_world']),
                         training_pair_ids=len({r['id'] for r in trace}))
+    if preference:
+        exposure['reference_positions'] = sum(
+            v['object_positions'] + v['suffix_tokens'] + v['target_tokens'] - 1
+            for r in trace if r['computed_reference'] for v in r['views'])
     write_json(args.out / 'summary.json', dict(**config, **identity, **{output_name + '_sha256': digest(output)},
                trainable_parameters=sum(p.numel() for p in params.values()),
                optimizer_steps=len(trace), seconds=sum(r['seconds'] for r in trace),
@@ -283,6 +366,12 @@ def main():
                        help='fit both correct captions and rank their assignment to the two inputs')
     modes.add_argument('--within-object', action='store_true',
                        help='rank the true and counterfactual captions separately for each complete input')
+    modes.add_argument('--source-preference', action='store_true',
+                       help='learn the change in true source preference versus the frozen decoder, without caption CE')
+    modes.add_argument('--first-difference', action='store_true',
+                       help='predict only the first token that differs after the common caption prefix')
+    parser.add_argument('--initial-language', type=Path,
+                        help='start a fresh optimizer from a language export on the same numerical interface and block')
     parser.add_argument('--epochs', type=int, default=4)
     parser.add_argument('--seed', type=int, default=751)
     parser.add_argument('--resume', action='store_true')

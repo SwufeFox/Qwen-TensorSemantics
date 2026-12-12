@@ -1,0 +1,19 @@
+{
+  "utc": "2026-12-12T04:53:03.447221+00:00",
+  "intent": "Distinguish in-context use of complete raw tensors from comparing unconditional sentence preferences. A diagnostic imposed after seeing the earlier independent per-sentence results. Never train on this panel or this answer format.",
+  "prior_sha256": "5caa14934331e5dcd5e36b1702645b748e8a0d20e0c3f6e6ec723cce462173fd",
+  "panel": "14 accepted description pairs, eight windows. Each complete object rendered before the question. Both candidate orders tested with independent full-prompt greedy decoding per input. Four new tokens at most, first EOS. Require a stand-alone A or B. Invalid completions and truncations count as failures. No answer-prefix, logit filtering, retrieval or numerical computation in the prompt.",
+  "input_hashes": {
+    "test.objects.jsonl": "ba6f5bfa28440709777e5c4714078b070f33fc3952b058a3d8082fd8cb1f04d6",
+    "test.cases.jsonl": "33481eb720b38200d0c32c36f2746e162f4c19a0c95cba9716c6282790c0f361"
+  },
+  "labels_sha256": "54d6c2a43ea9d4acbcde259897a774ebbc28a7d3d538a0d14bcfe43015acbb9e",
+  "primary": "All four correct per comparison (two numerical worlds and both orders). Report individual accuracy, valid output, fixed-position sensitivity and window clustering. No inference of general understanding from a multiple-choice probe.",
+  "arms": [
+    "text",
+    "place",
+    "place_blank",
+    "soft"
+  ],
+  "resource": "Same A100, same pinned 9B, same weights as 745. Serial object rows."
+}

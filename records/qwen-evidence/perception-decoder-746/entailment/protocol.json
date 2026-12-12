@@ -1,0 +1,45 @@
+{
+  "utc": "2026-12-12T06:47:38.468258+00:00",
+  "purpose": "Fresh examination of one previously accepted answer found an unobservable attribution to constituents. Count material ungrounded inferences independently on a single-source view, without contrasting answers on the other world. Separate stricter diagnostic; leave earlier blind adjudication untouched. Registered before reading the 1999/2018 cohort. Include every reply in designated studies, duplicates once only within an identical view. No filtering on outcome.",
+  "include": [
+    "transfer",
+    "fresh",
+    "ordering",
+    "scopehold/open",
+    "scopehold/chinese"
+  ],
+  "criterion": "Supplemental joint requires original strict in the primary review, complete generation, independent single-source entailment of all claims and no errors including unsupported causal speculation or numbers. Report raw entailment by itself too, irrespective of source attribution. Never use an evaluation to produce, filter or revise a model answer.",
+  "rules": "You are an independent verifier checking summaries of one complete table. Treat statements independently. A summary is fully entailed only if it states some informative, supported relationship across measurements AND every material assertion follows from THIS table. Simple correct differences and comparisons are sufficient. Flag false direction/scope for any contradiction to order, trend, sign, temporal meaning, comparison, field definition, range, extreme, missingness, even if other parts are correct. Flag false quote for wrong numeric facts, wrong units or wrong coordinates. Accept ordinary rounding and percent sign for the quoted numeric return. Separately flag unsupported inference for causes, attributions to particular constituents or investors, market sentiment, inference from a single point to a correlation, broad regime, extrapolation or unsupported scope. Speculation and hedges still do not follow from the given data. Distinguish false from untestable claims. Do not require proving every point of an ordered trend if the speaker explicitly compares endpoints only. Do not penalize an accurate broad claim if the full file, rather than the subset they cited, supports it. Set members within a cell have no order. Their group date does not date an individual observation. Null is missing. Check dates, labels, values and field mapping. The symbol F or G is defined separately in each panel. Entailed must be supported_relation AND no flag. Include a short verifiable deduction for every verdict. Do not infer a judgment from another response.",
+  "format": {
+    "type": "object",
+    "properties": {
+      "entailed": {
+        "type": "boolean"
+      },
+      "false_direction_or_scope": {
+        "type": "boolean"
+      },
+      "false_quote": {
+        "type": "boolean"
+      },
+      "unsupported_inference": {
+        "type": "boolean"
+      },
+      "supported_relation": {
+        "type": "boolean"
+      },
+      "deduction": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "entailed",
+      "false_direction_or_scope",
+      "false_quote",
+      "unsupported_inference",
+      "supported_relation",
+      "deduction"
+    ],
+    "additionalProperties": false
+  }
+}

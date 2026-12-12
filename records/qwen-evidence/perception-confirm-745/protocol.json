@@ -1,0 +1,27 @@
+{
+  "registered_utc": "2026-12-12T00:44:30.946308+00:00",
+  "purpose": "Resume the stopped 744 preregistration for fresh financial descriptions on the same 9B model and published codec. No learning, sample changes or task labels. Record actual response quality conditional on presentation and evidence.",
+  "primary_source": "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/independent-confirmation/protocol.json",
+  "source_sha256": "dd7962c29b529244ec4e704de1f196c39d0f1a3a44b359762146d9e554d80fd5",
+  "registered_execution_order": "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/independent-confirmation/execution-order.json",
+  "source_plan_sha256": "0436483fcd8f0156d8937de7681ff893510d85fad7618c2e7db652a760082e38",
+  "frozen_input_audit_sha256": "ecaee583e39239de44ea6eea8944e9fff94f3dce74c12b1f2029ab3b2dd2783f",
+  "prior_status": {},
+  "physical_sources": [
+    "daily-2026-03-05",
+    "unordered-2026-01-05",
+    "two-fields-2026-06-01",
+    "treasury-2016-05-23"
+  ],
+  "question": "In three sentences, describe these measurements to a colleague who cannot see them. Choose the relationships, changes or exceptions you consider important, and support your description with evidence from the object.",
+  "treatments": {
+    "raw_text": "Exact decimal text",
+    "learned_raw": "Unchanged original-unit numerical codec",
+    "raw_mask": "Equal-length mean digit embeddings retaining signs, field names, punctuation, precision and units."
+  },
+  "primary": "All four pairs. Both worlds must end at native EOS with delivered final text, identify the correct world from a distinctive relationship, and contain no qualitative error. Report all eight individual outcomes, numerical flaws, wrong/missing source and pre-finalization completion separately.",
+  "review": "Two independently permuted and independently model-reviewed sets of anonymized finals and complete pairs of possible sources. Blind even a reader who recognizes one object by name to which treatment supplied any response. No raw reasoning in the grading inputs. Reuse 744 scoring and review rules, keep disagreements and all negative results.",
+  "caution": "The four masked original/changed pairs remain distinguishable by their signs, lengths, and punctuation. The contrast concerns added digit content. Layout-free generalization and compression must not be inferred from it.",
+  "budget": "One A100. One fixed 24-phase primary schedule, 4 physical windows x 2 worlds x 3 representations. 4096 native greedy tokens. Replay only length stops with at most 384 extra tokens and native final boundary if needed. No extensions based on score. Recover each pair. No automatic release or duplication of existing assignments.",
+  "analysis_before_retraining": "A mechanism check on input-length and sign leakage is allowed and will be reported separately. No selection by outcome on the confirmation set."
+}

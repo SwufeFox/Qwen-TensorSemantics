@@ -1,0 +1,112 @@
+[
+  {
+    "name": "decoder-746-forkhold-held",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_recognition",
+      "run",
+      "--base9",
+      "base",
+      "--objects",
+      "records/qwen-evidence/perception-confirm-745/fixed-layout/objects.jsonl",
+      "--sentences",
+      "records/qwen-evidence/perception-confirm-745/fixed-layout/sentences.jsonl",
+      "--arms",
+      "records/qwen-evidence/perception-decoder-746/forkhold/arms.json",
+      "--sentence-batch",
+      "1",
+      "--out",
+      "output/decoder-746/forkhold/held"
+    ],
+    "requires": [
+      "output/decoder-746/forkhold/held/summary.json",
+      "output/decoder-746/forkhold/held/likelihoods.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-forkhold-training",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_recognition",
+      "run",
+      "--base9",
+      "base",
+      "--objects",
+      "records/qwen-evidence/perception-decoder-746/forkhold/training.objects.jsonl",
+      "--sentences",
+      "records/qwen-evidence/perception-decoder-746/forkhold/training.sentences.jsonl",
+      "--arms",
+      "records/qwen-evidence/perception-decoder-746/forkhold/fit-readout.json",
+      "--sentence-batch",
+      "1",
+      "--out",
+      "output/decoder-746/forkhold/training"
+    ],
+    "requires": [
+      "output/decoder-746/forkhold/training/summary.json",
+      "output/decoder-746/forkhold/training/likelihoods.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-forkhold-paired",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/scopehold/open",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--language",
+      "output/decoder-746/fork/paired/language.pt",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "160",
+      "--out",
+      "output/decoder-746/forkhold/open/paired"
+    ],
+    "requires": [
+      "output/decoder-746/forkhold/open/paired/predictions.jsonl",
+      "output/decoder-746/forkhold/open/paired/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-forkhold-rotated",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/scopehold/open",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--language",
+      "output/decoder-746/fork/rotated/language.pt",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "160",
+      "--out",
+      "output/decoder-746/forkhold/open/rotated"
+    ],
+    "requires": [
+      "output/decoder-746/forkhold/open/rotated/predictions.jsonl",
+      "output/decoder-746/forkhold/open/rotated/summary.json"
+    ],
+    "telemetry": true
+  }
+]

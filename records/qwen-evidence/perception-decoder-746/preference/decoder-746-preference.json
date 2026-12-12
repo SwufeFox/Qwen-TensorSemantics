@@ -1,0 +1,72 @@
+[
+  {
+    "name": "decoder-746-pref-preference",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_brief_fit",
+      "--base9",
+      "base",
+      "--arm",
+      "place",
+      "--adapter",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--objects",
+      "records/qwen-evidence/perception-decoder-746/fit/pairs.jsonl",
+      "--captions",
+      "records/qwen-evidence/perception-decoder-746/fit/targets.jsonl",
+      "--alignment",
+      "matched",
+      "--source-preference",
+      "--language-layer",
+      "23",
+      "--epochs",
+      "2",
+      "--seed",
+      "746",
+      "--out",
+      "output/decoder-746/preference/preference"
+    ],
+    "requires": [
+      "output/decoder-746/preference/preference/config.json",
+      "output/decoder-746/preference/preference/summary.json",
+      "output/decoder-746/preference/preference/train.jsonl",
+      "output/decoder-746/preference/preference/language.pt"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-pref-balanced",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_brief_fit",
+      "--base9",
+      "base",
+      "--arm",
+      "place",
+      "--adapter",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--objects",
+      "records/qwen-evidence/perception-decoder-746/fit/pairs.jsonl",
+      "--captions",
+      "records/qwen-evidence/perception-decoder-746/fit/targets.jsonl",
+      "--alignment",
+      "decorrelated",
+      "--source-preference",
+      "--language-layer",
+      "23",
+      "--epochs",
+      "2",
+      "--seed",
+      "746",
+      "--out",
+      "output/decoder-746/preference/balanced"
+    ],
+    "requires": [
+      "output/decoder-746/preference/balanced/config.json",
+      "output/decoder-746/preference/balanced/summary.json",
+      "output/decoder-746/preference/balanced/train.jsonl",
+      "output/decoder-746/preference/balanced/language.pt"
+    ],
+    "telemetry": true
+  }
+]

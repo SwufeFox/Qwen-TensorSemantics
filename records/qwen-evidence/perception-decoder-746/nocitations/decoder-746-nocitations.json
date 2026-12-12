@@ -1,0 +1,27 @@
+[
+  {
+    "name": "decoder-746-noquotes",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_recognition",
+      "run",
+      "--base9",
+      "base",
+      "--objects",
+      "records/qwen-evidence/perception-confirm-745/fixed-layout/objects.jsonl",
+      "--sentences",
+      "records/qwen-evidence/perception-confirm-745/fixed-layout/sentences.jsonl",
+      "--arms",
+      "records/qwen-evidence/perception-decoder-746/nocitations/conditions.json",
+      "--sentence-batch",
+      "1",
+      "--out",
+      "output/decoder-746/nocitations"
+    ],
+    "requires": [
+      "output/decoder-746/nocitations/summary.json",
+      "output/decoder-746/nocitations/likelihoods.jsonl"
+    ],
+    "telemetry": true
+  }
+]

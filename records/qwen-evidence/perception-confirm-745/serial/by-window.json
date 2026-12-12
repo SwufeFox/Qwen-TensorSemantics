@@ -1,0 +1,266 @@
+{
+  "unit": "Average the one or two verified interaction margins attached to each source. Unweighted source counts. One intervention per source, no assumption that the 14 descriptions are independent experiments.",
+  "models": {
+    "raw_text": {
+      "mean_interaction_by_window": {
+        "daily-2026-03-05": 0.03042930562157231,
+        "unordered-2026-01-05": 0.08153917881039252,
+        "two-fields-2026-06-01": 0.01510848907324025,
+        "treasury-2016-05-23": 0.19300733339833243,
+        "daily-2026-04-16": 0.03738317355114429,
+        "unordered-2026-05-11": -0.0071237370796986,
+        "two-fields-2026-02-26": 0.030828020243344856,
+        "treasury-2016-02-08": 0.22142640665521074
+      },
+      "positive_window_means": 7,
+      "negative_window_means": 1,
+      "all_captions_correct_on_both_inputs": {
+        "daily-2026-03-05": false,
+        "unordered-2026-01-05": false,
+        "two-fields-2026-06-01": false,
+        "treasury-2016-05-23": false,
+        "daily-2026-04-16": false,
+        "unordered-2026-05-11": false,
+        "two-fields-2026-02-26": false,
+        "treasury-2016-02-08": false
+      },
+      "all_captions_positive": 7,
+      "per_cohort_mean": {
+        "confirmation": 0.08002107672588438,
+        "previously_used": 0.07062846584250032
+      }
+    },
+    "learned_raw": {
+      "mean_interaction_by_window": {
+        "daily-2026-03-05": 0.018516751951564325,
+        "unordered-2026-01-05": 0.06476203142665327,
+        "two-fields-2026-06-01": 0.009168718296748146,
+        "treasury-2016-05-23": 0.17699188708519986,
+        "daily-2026-04-16": 0.015279902661485156,
+        "unordered-2026-05-11": 0.0003497237187772839,
+        "two-fields-2026-02-26": 0.021425297404141785,
+        "treasury-2016-02-08": 0.22349284712744444
+      },
+      "positive_window_means": 8,
+      "negative_window_means": 0,
+      "all_captions_correct_on_both_inputs": {
+        "daily-2026-03-05": false,
+        "unordered-2026-01-05": false,
+        "two-fields-2026-06-01": false,
+        "treasury-2016-05-23": false,
+        "daily-2026-04-16": false,
+        "unordered-2026-05-11": false,
+        "two-fields-2026-02-26": false,
+        "treasury-2016-02-08": false
+      },
+      "all_captions_positive": 5,
+      "per_cohort_mean": {
+        "confirmation": 0.0673598471900414,
+        "previously_used": 0.06513694272796217
+      }
+    },
+    "raw_mask": {
+      "mean_interaction_by_window": {
+        "daily-2026-03-05": 0.0,
+        "unordered-2026-01-05": 0.0,
+        "two-fields-2026-06-01": 0.0,
+        "treasury-2016-05-23": 0.0,
+        "daily-2026-04-16": 0.0,
+        "unordered-2026-05-11": 0.0,
+        "two-fields-2026-02-26": 0.0,
+        "treasury-2016-02-08": 0.0
+      },
+      "positive_window_means": 0,
+      "negative_window_means": 0,
+      "all_captions_correct_on_both_inputs": {
+        "daily-2026-03-05": false,
+        "unordered-2026-01-05": false,
+        "two-fields-2026-06-01": false,
+        "treasury-2016-05-23": false,
+        "daily-2026-04-16": false,
+        "unordered-2026-05-11": false,
+        "two-fields-2026-02-26": false,
+        "treasury-2016-02-08": false
+      },
+      "all_captions_positive": 0,
+      "per_cohort_mean": {
+        "confirmation": 0.0,
+        "previously_used": 0.0
+      }
+    },
+    "raw_trained": {
+      "mean_interaction_by_window": {
+        "daily-2026-03-05": 0.06036012360457588,
+        "unordered-2026-01-05": 0.04490012427171086,
+        "two-fields-2026-06-01": -0.005397957104902318,
+        "treasury-2016-05-23": 0.08788281417195387,
+        "daily-2026-04-16": 0.027799775412173044,
+        "unordered-2026-05-11": -0.003846497219258449,
+        "two-fields-2026-02-26": 0.0322782124865757,
+        "treasury-2016-02-08": 0.07491700295186354
+      },
+      "positive_window_means": 6,
+      "negative_window_means": 2,
+      "all_captions_correct_on_both_inputs": {
+        "daily-2026-03-05": false,
+        "unordered-2026-01-05": false,
+        "two-fields-2026-06-01": false,
+        "treasury-2016-05-23": false,
+        "daily-2026-04-16": false,
+        "unordered-2026-05-11": false,
+        "two-fields-2026-02-26": false,
+        "treasury-2016-02-08": false
+      },
+      "all_captions_positive": 4,
+      "per_cohort_mean": {
+        "confirmation": 0.04693627623583457,
+        "previously_used": 0.03278712340783846
+      }
+    },
+    "scalar_only": {
+      "mean_interaction_by_window": {
+        "daily-2026-03-05": 0.04483626537914831,
+        "unordered-2026-01-05": -0.1196369721243773,
+        "two-fields-2026-06-01": 0.14909848456199448,
+        "treasury-2016-05-23": -0.01857124247658004,
+        "daily-2026-04-16": 0.012682677369033168,
+        "unordered-2026-05-11": -0.021211501210928185,
+        "two-fields-2026-02-26": -0.047999167743515425,
+        "treasury-2016-02-08": -0.013194259466169589
+      },
+      "positive_window_means": 3,
+      "negative_window_means": 5,
+      "all_captions_correct_on_both_inputs": {
+        "daily-2026-03-05": false,
+        "unordered-2026-01-05": false,
+        "two-fields-2026-06-01": false,
+        "treasury-2016-05-23": false,
+        "daily-2026-04-16": false,
+        "unordered-2026-05-11": false,
+        "two-fields-2026-02-26": false,
+        "treasury-2016-02-08": false
+      },
+      "all_captions_positive": 1,
+      "per_cohort_mean": {
+        "confirmation": 0.013931633835046364,
+        "previously_used": -0.017430562762895008
+      }
+    },
+    "matched": {
+      "mean_interaction_by_window": {
+        "daily-2026-03-05": 0.02799006390444725,
+        "unordered-2026-01-05": 0.06479875440709293,
+        "two-fields-2026-06-01": 0.018769595485467416,
+        "treasury-2016-05-23": 0.060660412648187334,
+        "daily-2026-04-16": 0.042161653343189,
+        "unordered-2026-05-11": -0.01149448493252625,
+        "two-fields-2026-02-26": 0.04252248968278072,
+        "treasury-2016-02-08": 0.00989071700286015
+      },
+      "positive_window_means": 7,
+      "negative_window_means": 1,
+      "all_captions_correct_on_both_inputs": {
+        "daily-2026-03-05": false,
+        "unordered-2026-01-05": false,
+        "two-fields-2026-06-01": false,
+        "treasury-2016-05-23": false,
+        "daily-2026-04-16": false,
+        "unordered-2026-05-11": false,
+        "two-fields-2026-02-26": false,
+        "treasury-2016-02-08": false
+      },
+      "all_captions_positive": 6,
+      "per_cohort_mean": {
+        "confirmation": 0.04305470661129873,
+        "previously_used": 0.020770093774075904
+      }
+    },
+    "balanced": {
+      "mean_interaction_by_window": {
+        "daily-2026-03-05": 0.026481485863462106,
+        "unordered-2026-01-05": 0.06146096570106874,
+        "two-fields-2026-06-01": -0.04297567273561764,
+        "treasury-2016-05-23": 0.1083339609069982,
+        "daily-2026-04-16": 0.007324408956836503,
+        "unordered-2026-05-11": -0.022628933348206814,
+        "two-fields-2026-02-26": 0.061532765570773806,
+        "treasury-2016-02-08": 0.004818501401634312
+      },
+      "positive_window_means": 6,
+      "negative_window_means": 2,
+      "all_captions_correct_on_both_inputs": {
+        "daily-2026-03-05": false,
+        "unordered-2026-01-05": false,
+        "two-fields-2026-06-01": false,
+        "treasury-2016-05-23": false,
+        "daily-2026-04-16": false,
+        "unordered-2026-05-11": false,
+        "two-fields-2026-02-26": false,
+        "treasury-2016-02-08": false
+      },
+      "all_captions_positive": 3,
+      "per_cohort_mean": {
+        "confirmation": 0.03832518493397785,
+        "previously_used": 0.012761685645259452
+      }
+    },
+    "absolute": {
+      "mean_interaction_by_window": {
+        "daily-2026-03-05": -0.0037157862320162938,
+        "unordered-2026-01-05": 0.0015445381868630648,
+        "two-fields-2026-06-01": 0.007042971941142007,
+        "treasury-2016-05-23": 0.07948559896666074,
+        "daily-2026-04-16": -0.022983305764251227,
+        "unordered-2026-05-11": 0.0035402924024863225,
+        "two-fields-2026-02-26": 0.04405786493774233,
+        "treasury-2016-02-08": 0.1484317895813161
+      },
+      "positive_window_means": 6,
+      "negative_window_means": 2,
+      "all_captions_correct_on_both_inputs": {
+        "daily-2026-03-05": false,
+        "unordered-2026-01-05": false,
+        "two-fields-2026-06-01": false,
+        "treasury-2016-05-23": false,
+        "daily-2026-04-16": false,
+        "unordered-2026-05-11": false,
+        "two-fields-2026-02-26": false,
+        "treasury-2016-02-08": false
+      },
+      "all_captions_positive": 4,
+      "per_cohort_mean": {
+        "confirmation": 0.02108933071566238,
+        "previously_used": 0.04326166028932338
+      }
+    },
+    "difference": {
+      "mean_interaction_by_window": {
+        "daily-2026-03-05": -0.09666359619708476,
+        "unordered-2026-01-05": -0.03713334926093603,
+        "two-fields-2026-06-01": 0.020266974774691526,
+        "treasury-2016-05-23": 0.1917674252621997,
+        "daily-2026-04-16": 0.03498371031467906,
+        "unordered-2026-05-11": -0.018290583651674908,
+        "two-fields-2026-02-26": 0.07954290430701305,
+        "treasury-2016-02-08": 0.15948920297833502
+      },
+      "positive_window_means": 5,
+      "negative_window_means": 3,
+      "all_captions_correct_on_both_inputs": {
+        "daily-2026-03-05": false,
+        "unordered-2026-01-05": false,
+        "two-fields-2026-06-01": false,
+        "treasury-2016-05-23": false,
+        "daily-2026-04-16": false,
+        "unordered-2026-05-11": false,
+        "two-fields-2026-02-26": false,
+        "treasury-2016-02-08": false
+      },
+      "all_captions_positive": 5,
+      "per_cohort_mean": {
+        "confirmation": 0.01955936364471761,
+        "previously_used": 0.06393130848708806
+      }
+    }
+  }
+}

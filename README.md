@@ -4,6 +4,14 @@
 
 ## 当前实验
 
+本轮把数值输入、关系判断和自由解释分开检验。固定 Qwen3.5-9B，只替换一个数位的嵌入，模型在相同前文下把首选整数位从错误的 `1` 改回 `0`，反向替换又恢复为 `1`。修正数位边界后，模型在 24 个窗口的 44 对不引用数字的陈述中，有 30 对的偏好随数字向正确方向移动，只有 9 对在原表和改数表上都首选真句。它能利用数值证据，但还不能可靠解释整表。[双向替换与独立复验](docs/qwen_tensor_perception.md#一个数位能否改变整段解释) · [校准后的数位权重](records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt)
+
+用三个随机种子比较了先学逻辑式、先学相同事实的自然语言写法和直接微调。三组自由解释均通过 3/48 段，在同一窗口的两份数据上都通过的均为零。默认检查点不变。要试用校准后的数位权重，在下方的对话命令中加上 `--arm place --codec records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt`，省略 `--language`。本轮语言适配器对应原数位权重。[训练与原答](docs/qwen_tensor_perception.md#从已验证的命题迁移到自由说明) · [模型与加载方式](records/qwen-evidence/perception-decoder-746/models.json) · [用量](records/qwen-evidence/perception-decoder-746/resources.json)
+
+## 此前的对照
+
+冻结 Qwen3.5-9B 后，即使把正负号、小数点、位数和缺失位置全部固定，数值变化仍会改变模型主动讲出的关系。四个金融窗口各有原表和改数表，学习数位输入的八段说明中有七段能凭关系认回来源，五段还满足完整结束且全段定性无误。两边同时满足的只有国债窗口。连续双槽把平均首轮输入从 1,522 个位置降到 1,055 个，两边同时满足的为零。新增的两份训练权重保留为实验对照，默认检查点未变。[固定布局、原答与训练对照](docs/qwen_tensor_perception.md#只改变数字时模型能否跟着解释) · [逐样本记录](records/qwen-evidence/perception-confirm-745)
+
 Qwen3.5-9B 可以在看到问题前读入整份金融张量，保留数值、坐标、缺失位置和字段定义。两批互不重叠的 16 个窗口都做了同题改数。盲评者凭冻结语言权重、使用数位嵌入的模型主动描述的关系，能认回 13/16 对来源。完整文本通过 16/16，遮值通过 0/16。逐段核对时，数位模型的 32 段说明全部含定性错误，完整文本也有 29 段含错。换列并同步换列名的独立检查中，连续接口的 Qwen 隐状态认回 6/8 个对象，编码器在进入 Qwen 前通过 8/8。[两批逐类结果](records/qwen-evidence/perception-744/object-alignment/disjoint-financial-open.json) · [整张量表示、自由说明与训练对照](docs/qwen_tensor_perception.md#跨重排认回整份张量)
 
 行业与无序集合留出的 144 道判断中，默认检查点和完整原值文本各答对 122 道，独立种子复训答对 97 道。保持文字、遮罩和槽位不变的 40 对数值干预中，三者两侧都对的分别为 26、28、12 对。主权重在留出前选定，开放描述续训权重可通过 `--adapter` 单独加载。[默认权重](records/qwen-evidence/perception-744/gpu/fit/adapter.pt) · [开放描述续训权重](records/qwen-evidence/perception-744/gpu/open-alignment/absolute/fit/adapter.pt) · [训练与逐样本记录](records/qwen-evidence/perception-744)
@@ -14,7 +22,7 @@ Qwen3.5-9B 可以在看到问题前读入整份金融张量，保留数值、坐
 
 在四个金融窗口的八份输入上，给冻结 9B 同样的原生思考和最终回答预算。按完整结束、凭关系认出来源且全段无定性错误计，原单位精确文本通过 6/8，同样写法的学习数位通过 5/8。把整表换成共享尺度的整数系数后，精确词元通过 5/8，学习数位通过 2/8。两个学习条件的数值权重逐位相同。原单位学习输入与文本等长，较紧凑的共享尺度平均少用 259 个首轮位置。[数值写法与嵌入的同题对照](docs/qwen_tensor_perception.md#数值表示与书写方式分别贡献多少) · [原单位数位权重](records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt)
 
-本轮已在 Colab 余额降至 0.00 CU 时封存。最后启动的独立复验在首个条件中停止，未产出可评分回答。完整报告列出已验证的模型能力、算力消耗、逐样本结果及可加载权重。[封存记录](docs/qwen_tensor_perception.md#本轮结论与停机记录)
+此前 744 轮余额归零时停止的复验已在 745 轮按原方案补完。两轮的训练、运行和计费分开记录。[744 封存记录](docs/qwen_tensor_perception.md#本轮结论与停机记录) · [745 用量快照](records/qwen-evidence/perception-confirm-745/resources.json)
 
 在支持原生 BF16 的 CUDA 环境中，`QWEN9` 指向固定版本 `c202236235762e1c871ad0ccb60c8ee5ba337b9a` 的 `Qwen/Qwen3.5-9B` 快照。对话程序默认加载上面的数值检查点，`--adapter` 可指定其他已训练权重。以下命令读取原有的多字段金融输入，第二个问题会带上第一轮回答。[快照清单](records/qwen-evidence/full-matrix-qa/9b-a100-seed741/download.json) · [输入示例](records/qwen-evidence/perception-744/serving/fields.json)
 

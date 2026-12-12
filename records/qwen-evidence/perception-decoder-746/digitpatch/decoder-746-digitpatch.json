@@ -1,0 +1,28 @@
+[
+  {
+    "name": "decoder-746-digitpatch",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_digit_patch",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/digitpatch/inputs",
+      "--histories",
+      "records/qwen-evidence/perception-decoder-746/digitpatch/histories.jsonl",
+      "--parent",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--calibrated",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--open-tokens",
+      "160",
+      "--out",
+      "output/decoder-746/digitpatch"
+    ],
+    "requires": [
+      "output/decoder-746/digitpatch/summary.json",
+      "output/decoder-746/digitpatch/predictions.jsonl"
+    ],
+    "telemetry": true
+  }
+]

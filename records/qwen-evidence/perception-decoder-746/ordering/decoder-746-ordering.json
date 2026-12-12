@@ -1,0 +1,66 @@
+[
+  {
+    "name": "decoder-746-ordering-observations",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/ordering/observations",
+      "--split",
+      "test",
+      "--arms",
+      "place,text,place_blank",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "160",
+      "--out",
+      "output/decoder-746/ordering/observations"
+    ],
+    "requires": [
+      "output/decoder-746/ordering/observations/place/summary.json",
+      "output/decoder-746/ordering/observations/place/predictions.jsonl",
+      "output/decoder-746/ordering/observations/text/summary.json",
+      "output/decoder-746/ordering/observations/text/predictions.jsonl",
+      "output/decoder-746/ordering/observations/place_blank/summary.json",
+      "output/decoder-746/ordering/observations/place_blank/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-ordering-claim",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/ordering/claim",
+      "--split",
+      "test",
+      "--arms",
+      "place,text,place_blank",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "160",
+      "--out",
+      "output/decoder-746/ordering/claim"
+    ],
+    "requires": [
+      "output/decoder-746/ordering/claim/place/summary.json",
+      "output/decoder-746/ordering/claim/place/predictions.jsonl",
+      "output/decoder-746/ordering/claim/text/summary.json",
+      "output/decoder-746/ordering/claim/text/predictions.jsonl",
+      "output/decoder-746/ordering/claim/place_blank/summary.json",
+      "output/decoder-746/ordering/claim/place_blank/predictions.jsonl"
+    ],
+    "telemetry": true
+  }
+]

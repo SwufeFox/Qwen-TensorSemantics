@@ -1,0 +1,687 @@
+{
+  "instructions": "Independently fact-check each statement against BOTH complete financial tables A and B. Their order is random. The statements are in random order and may all be false. Do not assume balance or infer an answer from other statements. Read columns by their exact asset label and index; dates increase down rows. Each cell of kind set is an unordered bag; the entries have no aligned dates within a bag. Verify every part including exceptions or a claimed scope. Report A or B only if the entire relationship is unambiguously supported in that table and materially contradicted in the other, otherwise both, neither, or unclear. Set relational true for a genuine comparison or pattern across observations, not a quoted point. Cite the concrete coordinates and values for both tables that decide each judgment.",
+  "source_orders": {
+    "daily-2026-03-05": [
+      "original",
+      "changed"
+    ],
+    "unordered-2026-01-05": [
+      "original",
+      "changed"
+    ],
+    "two-fields-2026-06-01": [
+      "changed",
+      "original"
+    ],
+    "treasury-2016-05-23": [
+      "changed",
+      "original"
+    ],
+    "daily-2026-04-16": [
+      "original",
+      "changed"
+    ],
+    "unordered-2026-05-11": [
+      "changed",
+      "original"
+    ],
+    "two-fields-2026-02-26": [
+      "changed",
+      "original"
+    ],
+    "treasury-2016-02-08": [
+      "original",
+      "changed"
+    ]
+  },
+  "captions": {
+    "daily-2026-03-05": {
+      "red": "On the opening day, losses in Hlth and Whlsl were much deeper than those in Mines and Coal.",
+      "blue": "Gains in FabPr and ElcEq narrowed together after the midpoint and kept narrowing on the final day.",
+      "gray": "On the opening day, losses in Mines and Coal were much deeper than those in Hlth and Whlsl.",
+      "green": "Gains in FabPr and ElcEq narrowed together after the midpoint, then widened together on the final day."
+    },
+    "unordered-2026-01-05": {
+      "red": "Daily returns in Books, Games and Food all spanned a narrower range in the later week.",
+      "blue": "In the earlier week, the strongest gains in Mines consistently exceeded those in FabPr, while those in Steel fell short.",
+      "gray": "In the earlier week, the strongest gains in Steel consistently exceeded those in FabPr, while those in Mines fell short.",
+      "green": "Daily returns in Books, Games and Food all spanned a wider range in the later week."
+    },
+    "two-fields-2026-06-01": {
+      "red": "Under both weighting methods, Chems, BusEq and Rtail each suffered deeper losses on the final day than at midweek.",
+      "blue": "Coal outperformed Oil under both weighting methods on the opening day and the following day.",
+      "gray": "Under both weighting methods, Chems, BusEq and Rtail each suffered deeper losses at midweek than on the final day.",
+      "green": "Coal trailed Oil under both weighting methods on the opening day and the following day."
+    },
+    "treasury-2016-05-23": {
+      "red": "On every date, the yield curve changes direction as maturity increases.",
+      "blue": "Across most maturities, yields fell into the penultimate date and rose on the final date.",
+      "gray": "On every date, the yield curve rises steadily as maturity increases.",
+      "green": "Across most maturities, yields rose into the penultimate date and fell on the final date."
+    },
+    "daily-2026-04-16": {
+      "red": "From the middle date onward, Coal fell steadily while Oil rose steadily.",
+      "blue": "During the broad selloff on the penultimate date, Carry and Mines each suffered heavier losses than either Autos or Clths.",
+      "gray": "From the middle date onward, Coal and Oil rose together and then fell together.",
+      "green": "During the broad selloff on the penultimate date, Autos and Clths each suffered heavier losses than either Carry or Mines."
+    },
+    "unordered-2026-05-11": {
+      "red": "In the earlier week, Smoke and ElcEq each had a higher median daily return than either Util or Other.",
+      "blue": "From the earlier week to the later week, the range of daily returns narrowed for Steel and widened for FabPr.",
+      "gray": "From the earlier week to the later week, the range of daily returns widened for Steel and narrowed for FabPr.",
+      "green": "In the earlier week, Util and Other each had a higher median daily return than either Smoke or ElcEq."
+    },
+    "two-fields-2026-02-26": {
+      "red": "On the penultimate day, losses were steeper under equal weighting than under capital weighting across Txtls, FabPr, ElcEq and Autos.",
+      "blue": "On the final day, capital-weighted losses narrowed for Food, Hshld and Clths as their equal-weighted returns turned positive.",
+      "gray": "On the final day, capital-weighted losses deepened for Food, Hshld and Clths as their equal-weighted returns turned positive.",
+      "green": "On the penultimate day, losses were steeper under capital weighting than under equal weighting across Txtls, FabPr, ElcEq and Autos."
+    },
+    "treasury-2016-02-08": {
+      "red": "On every date, the yield curve rises steadily from the shortest to the longest maturity.",
+      "blue": "On every date, the yield curve dips somewhere between the shortest and longest maturities.",
+      "gray": "From the opening date through the penultimate date, yields at the long end fell together at every step.",
+      "green": "From the opening date through the penultimate date, yields at the long end fell together, rebounded unevenly, then fell together again."
+    }
+  },
+  "caption_assignment": {
+    "daily-2026-03-05": {
+      "red": [
+        "first",
+        "A"
+      ],
+      "blue": [
+        "second",
+        "B"
+      ],
+      "gray": [
+        "first",
+        "B"
+      ],
+      "green": [
+        "second",
+        "A"
+      ]
+    },
+    "unordered-2026-01-05": {
+      "red": [
+        "second",
+        "B"
+      ],
+      "blue": [
+        "first",
+        "B"
+      ],
+      "gray": [
+        "first",
+        "A"
+      ],
+      "green": [
+        "second",
+        "A"
+      ]
+    },
+    "two-fields-2026-06-01": {
+      "red": [
+        "second",
+        "B"
+      ],
+      "blue": [
+        "first",
+        "B"
+      ],
+      "gray": [
+        "second",
+        "A"
+      ],
+      "green": [
+        "first",
+        "A"
+      ]
+    },
+    "treasury-2016-05-23": {
+      "red": [
+        "first",
+        "A"
+      ],
+      "blue": [
+        "second",
+        "B"
+      ],
+      "gray": [
+        "first",
+        "B"
+      ],
+      "green": [
+        "second",
+        "A"
+      ]
+    },
+    "daily-2026-04-16": {
+      "red": [
+        "first",
+        "B"
+      ],
+      "blue": [
+        "second",
+        "A"
+      ],
+      "gray": [
+        "first",
+        "A"
+      ],
+      "green": [
+        "second",
+        "B"
+      ]
+    },
+    "unordered-2026-05-11": {
+      "red": [
+        "first",
+        "B"
+      ],
+      "blue": [
+        "second",
+        "B"
+      ],
+      "gray": [
+        "second",
+        "A"
+      ],
+      "green": [
+        "first",
+        "A"
+      ]
+    },
+    "two-fields-2026-02-26": {
+      "red": [
+        "second",
+        "B"
+      ],
+      "blue": [
+        "first",
+        "A"
+      ],
+      "gray": [
+        "first",
+        "B"
+      ],
+      "green": [
+        "second",
+        "A"
+      ]
+    },
+    "treasury-2016-02-08": {
+      "red": [
+        "first",
+        "B"
+      ],
+      "blue": [
+        "first",
+        "A"
+      ],
+      "gray": [
+        "second",
+        "B"
+      ],
+      "green": [
+        "second",
+        "A"
+      ]
+    }
+  },
+  "verdicts": {
+    "daily-2026-03-05": {
+      "red": {
+        "side": "B",
+        "relational": true,
+        "evidence": "On 2026-03-05 in B, Hlth (column 8) was −4.08 and Whlsl (26) was −4.97, both much deeper losses than Mines (17) at −0.05 and Coal (18) at −0.02. In A that day, Hlth was −2.11 and Whlsl −1.92, both smaller losses than Mines at −4.97 and Coal at −6.06."
+      },
+      "blue": {
+        "side": "A",
+        "relational": true,
+        "evidence": "On 2026-03-09, 03-10 and 03-11, A’s FabPr (column 13) fell from 2.76 to 0.74 to 0.17 and ElcEq (14) fell from 4.14 to 1.20 to 0.95. In B, FabPr went from 4.99 to 0.67 to 0.99 and ElcEq from 0.35 to 0.20 to 0.83. Both gains rose on the final day in B."
+      },
+      "gray": {
+        "side": "A",
+        "relational": true,
+        "evidence": "On 2026-03-05 in A, Mines (column 17) was −4.97 and Coal (18) was −6.06, both much deeper losses than Hlth (8) at −2.11 and Whlsl (26) at −1.92. In B that day, Mines was −0.05 and Coal −0.02, both much smaller losses than Hlth at −4.08 and Whlsl at −4.97."
+      },
+      "green": {
+        "side": "B",
+        "relational": true,
+        "evidence": "On 2026-03-09, 03-10 and 03-11, B’s FabPr (column 13) went from 4.99 to 0.67 to 0.99 and ElcEq (14) from 0.35 to 0.20 to 0.83. Both gains narrowed and then widened. In A, FabPr fell from 2.76 to 0.74 to 0.17 and ElcEq from 4.14 to 1.20 to 0.95, so both kept narrowing on the final day."
+      }
+    },
+    "unordered-2026-01-05": {
+      "red": {
+        "side": "neither",
+        "relational": true,
+        "evidence": "Ranges in percentage points (maximum minus minimum), from 2026-01-09 to 2026-01-16, using zero-based columns. In A, Books [4] widened from 1.16 to 1.38, while Games [3] narrowed from 1.84 to 1.74 and Food [0] from 3.79 to 1.65. In B, all three widened, with Books [4] going from 0.75 to 9.53, Games [3] from 1.65 to 5.92, and Food [0] from 2.64 to 3.79."
+      },
+      "blue": {
+        "side": "A",
+        "relational": true,
+        "evidence": "On 2026-01-09, the three largest gains in descending order in A were Mines [16] (4.13, 3.81, 3.31), FabPr [12] (3.00, 2.93, 2.89), and Steel [11] (0.83, 0.79, 0.76). Mines exceeded FabPr and Steel fell short at every one of these ranks. In B, Mines [16] (1.85, 1.27, 1.21) fell below FabPr [12] (3.00, 2.93, 2.89), while Steel [11] (4.13, 3.81, 3.31) exceeded it at all three ranks. Indices are zero-based and ranks do not imply matched days."
+      },
+      "gray": {
+        "side": "B",
+        "relational": true,
+        "evidence": "For 2026-01-09, B’s three largest Steel [11] gains (4.13, 3.81, 3.31) all exceeded even the largest FabPr [12] gain (3.00). Mines [16] peaked at 1.85, below all three leading FabPr gains (3.00, 2.93, 2.89). In A, Steel [11] peaked at 0.83, below those same three FabPr [12] gains, while Mines [16] (4.13, 3.81, 3.31) exceeded them. Indices are zero-based and the comparison uses ranks within each bag."
+      },
+      "green": {
+        "side": "B",
+        "relational": true,
+        "evidence": "From 2026-01-09 to 2026-01-16, B’s minimum and maximum for Books [4] changed from (−0.32, 0.43) to (−3.89, 5.64), for Games [3] from (−0.61, 1.04) to (−2.65, 3.27), and for Food [0] from (−1.63, 1.01) to (−1.21, 2.58). The respective ranges widened from 0.75 to 9.53, 1.65 to 5.92, and 2.64 to 3.79 percentage points. In A, only Books [4] widened (1.16 to 1.38). Games [3] narrowed from 1.84 to 1.74 and Food [0] from 3.79 to 1.65. Indices are zero-based."
+      }
+    },
+    "two-fields-2026-06-01": {
+      "red": {
+        "side": "B",
+        "relational": true,
+        "evidence": "From 2026-06-03 to 2026-06-05, each pair shows midweek → final in percentage points. B has deeper final losses in all six comparisons. Chems [8] F −2.08 → −2.99, G −0.19 → −1.10. BusEq [22] F −1.62 → −7.15, G −0.90 → −6.24. Rtail [26] F −1.04 → −2.14, G −0.46 → −1.28. A has shallower final losses throughout. Chems [8] F −4.29 → −1.25, G −1.96 → −0.30. BusEq [22] F −6.59 → −1.08, G −0.80 → −0.16. Rtail [26] F −2.19 → −0.67, G −1.31 → −0.16. Indices are zero-based."
+      },
+      "blue": {
+        "side": "B",
+        "relational": true,
+        "evidence": "Comparing Coal [17] with Oil [18] in percentage points, using zero-based indices, B shows Coal ahead throughout. On 2026-06-01 F 7.36 > 3.26 and G 8.31 > 2.36. On 2026-06-02 F 3.54 > 0.99 and G 2.50 > 0.88. A shows Coal behind throughout. On 2026-06-01 F 1.01 < 1.93 and G 0.52 < 0.48 is false because 0.52 > 0.48. On 2026-06-02 F 0.49 < 2.68 and G 0.20 < 0.98."
+      },
+      "gray": {
+        "side": "A",
+        "relational": true,
+        "evidence": "From 2026-06-03 to 2026-06-05, each pair shows midweek → final in percentage points. A has deeper midweek losses in all six comparisons. Chems [8] F −4.29 → −1.25, G −1.96 → −0.30. BusEq [22] F −6.59 → −1.08, G −0.80 → −0.16. Rtail [26] F −2.19 → −0.67, G −1.31 → −0.16. B has shallower midweek losses throughout. Chems [8] F −2.08 → −2.99, G −0.19 → −1.10. BusEq [22] F −1.62 → −7.15, G −0.90 → −6.24. Rtail [26] F −1.04 → −2.14, G −0.46 → −1.28. Indices are zero-based."
+      },
+      "green": {
+        "side": "neither",
+        "relational": true,
+        "evidence": "Comparing Coal [17] with Oil [18] in percentage points, using zero-based indices, A has an exception on 2026-06-01. F 1.01 < 1.93, but G 0.52 > 0.48. On 2026-06-02 F 0.49 < 2.68 and G 0.20 < 0.98. In B, Coal led in all four comparisons. On 2026-06-01 F 7.36 > 3.26 and G 8.31 > 2.36. On 2026-06-02 F 3.54 > 0.99 and G 2.50 > 0.88."
+      }
+    },
+    "treasury-2016-05-23": {
+      "red": {
+        "side": "A",
+        "relational": true,
+        "evidence": "A has a reversal on each date in May 2016. In increasing maturity order, May 23–24 each have a trough at 3-month (1-month, 3-month, 6-month yields of 0.35, 0.17, 2.23 and 0.92, 0.24, 0.91%). May 25 peaks locally at 6-month (3-month, 6-month, 1-year yields of 1.05, 1.86, 1.69%). May 26 peaks locally at 1-year (6-month, 1-year, 2-year yields of 1.65, 2.64, 1.35%). May 27 peaks locally at 3-month (1-month, 3-month, 6-month yields of 0.47, 0.48, 0.35%). In B, all 10 adjacent maturity steps rise on each date. The smallest rises, all from 1-month to 3-month, are 0.09, 0.07, 0.09, 0.14 and 0.09 percentage points on May 23–27 respectively."
+      },
+      "blue": {
+        "side": "B",
+        "relational": true,
+        "evidence": "B falls then rises at all 11 maturities. In column order from 1-month through 30-year, the May 25→26 changes in basis points are −7, −2, −1, −2, −5, −5, −5, −4, −4, −3, −3 and the May 26→27 changes are +6, +1, +1, +3, +3, +3, +4, +2, +2, +1, +1. In A, only 20-year falls then rises (1.85→0.68→2.24% on May 25→26→27). The other 10 maturities all rose on May 26."
+      },
+      "gray": {
+        "side": "B",
+        "relational": true,
+        "evidence": "B rises at all 10 adjacent maturity steps on each of May 23–27, 2016. The smallest step each day is from 1-month to 3-month, respectively 0.26→0.35%, 0.28→0.35%, 0.24→0.33%, 0.17→0.31% and 0.23→0.32%. A has declines on every date. On May 23 and 24, 1-month→3-month falls from 0.35→0.17% and 0.92→0.24%. On May 25, 6-month→1-year falls 1.86→1.69%. On May 26, 1-year→2-year falls 2.64→1.35%. On May 27, 3-month→6-month falls 0.48→0.35%."
+      },
+      "green": {
+        "side": "A",
+        "relational": true,
+        "evidence": "A has a majority of 6 of 11 maturities rising then falling on May 25→26→27, 2016. The yields in percent are 3-month 1.05→1.06→0.48, 1-year 1.69→2.64→0.65, 3-year 1.38→2.27→0.32, 5-year 0.90→1.83→1.08, 10-year 1.65→2.65→0.28 and 30-year 0.47→0.67→0.48. In B, 0 of 11 qualify. All fell by 1–7 basis points on May 26 and rose by 1–6 on May 27, including 1-month 0.24→0.17→0.23% and 30-year 2.67→2.64→2.65%."
+      }
+    },
+    "daily-2026-04-16": {
+      "red": {
+        "side": "B",
+        "relational": true,
+        "evidence": "On 2026-04-20, 04-21 and 04-22, B’s Coal (zero-based index 17) fell 3.74 → 1.17 → 0.15 while Oil (18) rose 0.57 → 1.43 → 2.54. In A, Coal went 0.76 → 4.16 → 0.39 and Oil went 0.41 → 1.71 → 1.17. Both reversed direction."
+      },
+      "blue": {
+        "side": "A",
+        "relational": true,
+        "evidence": "On 2026-04-21, 24 of 30 industries declined in each table. In A, Carry (zero-based index 15) −3.91 and Mines (16) −3.83 each lost more than both Autos (14) −1.46 and Clths (6) −0.62. In B, Carry −0.66 and Mines −0.33 each lost less than both Autos −6.03 and Clths −3.83."
+      },
+      "gray": {
+        "side": "A",
+        "relational": true,
+        "evidence": "On 2026-04-20, 04-21 and 04-22, A’s Coal (zero-based index 17) went 0.76 → 4.16 → 0.39 and Oil (18) went 0.41 → 1.71 → 1.17. Both rose and then fell. In B, Coal fell twice, 3.74 → 1.17 → 0.15, while Oil rose twice, 0.57 → 1.43 → 2.54."
+      },
+      "green": {
+        "side": "B",
+        "relational": true,
+        "evidence": "On 2026-04-21, 24 of 30 industries declined in each table. In B, Autos (zero-based index 14) −6.03 and Clths (6) −3.83 each lost more than both Carry (15) −0.66 and Mines (16) −0.33. In A, Autos −1.46 and Clths −0.62 each lost less than both Carry −3.91 and Mines −3.83."
+      }
+    },
+    "unordered-2026-05-11": {
+      "red": {
+        "side": "B",
+        "relational": true,
+        "evidence": "On 2026-05-15 in B, the medians for Smoke[2] 1.84 and ElcEq[13] 1.45 both exceeded Util[19] 0.24 and Other[29] 0.29. In A, Smoke[2] 0.78 and ElcEq[13] 0.54 were both below Util[19] 2.04 and Other[29] 1.26. Indices are zero-based."
+      },
+      "blue": {
+        "side": "B",
+        "relational": true,
+        "evidence": "From 2026-05-15 to 2026-05-22 in B, Steel[11] narrowed from 1.57 − (−3.55) = 5.12 to 2.55 − (−1.18) = 3.73, and FabPr[12] widened from 1.37 − (−2.85) = 4.22 to 3.21 − (−2.18) = 5.39. In A, Steel[11] widened from 1.91 − (−0.87) = 2.78 to 1.37 − (−2.85) = 4.22, and FabPr[12] narrowed from 3.22 − (−2.58) = 5.80 to 1.04 − (−0.76) = 1.80. Indices are zero-based."
+      },
+      "gray": {
+        "side": "A",
+        "relational": true,
+        "evidence": "From 2026-05-15 to 2026-05-22 in A, Steel[11] widened from 2.78 (−0.87 to 1.91) to 4.22 (−2.85 to 1.37), and FabPr[12] narrowed from 5.80 (−2.58 to 3.22) to 1.80 (−0.76 to 1.04). In B, Steel[11] narrowed from 5.12 (−3.55 to 1.57) to 3.73 (−1.18 to 2.55), and FabPr[12] widened from 4.22 (−2.85 to 1.37) to 5.39 (−2.18 to 3.21). Indices are zero-based."
+      },
+      "green": {
+        "side": "A",
+        "relational": true,
+        "evidence": "On 2026-05-15 in A, the medians for Util[19] 2.04 and Other[29] 1.26 both exceeded Smoke[2] 0.78 and ElcEq[13] 0.54. In B, Util[19] 0.24 and Other[29] 0.29 were both below Smoke[2] 1.84 and ElcEq[13] 1.45. Indices are zero-based."
+      }
+    },
+    "two-fields-2026-02-26": {
+      "red": {
+        "side": "A",
+        "relational": true,
+        "evidence": "On 2026-03-03, each pair gives (G equal, F capital) in percentage points. In A, Txtls (−3.62, −0.57), FabPr (−3.37, −2.22), ElcEq (−4.83, −0.20) and Autos (−3.27, −0.86) all had steeper equal-weighted losses. In B, Txtls (−1.02, −3.74), FabPr (−3.27, −3.99), ElcEq (−3.62, −4.50) and Autos (−2.13, −2.62) all had steeper capital-weighted losses."
+      },
+      "blue": {
+        "side": "B",
+        "relational": true,
+        "evidence": "From 2026-03-03 to 2026-03-04, B’s capital-weighted losses narrowed and G turned positive for all three. Food F −1.56 → −1.05, G −1.64 → 0.25. Hshld F −2.19 → −0.59, G −1.95 → 2.24. Clths F −1.25 → −0.51, G −0.16 → 0.26. In A, G also turned positive, but all three F losses deepened. Food F −0.45 → −2.81, G −0.97 → 0.26. Hshld F −0.52 → −3.99, G −1.64 → 0.64. Clths F −2.19 → −3.68, G −2.69 → 0.99. Values are percentage points."
+      },
+      "gray": {
+        "side": "A",
+        "relational": true,
+        "evidence": "From 2026-03-03 to 2026-03-04, A’s capital-weighted losses deepened and G turned positive for all three. Food F −0.45 → −2.81, G −0.97 → 0.26. Hshld F −0.52 → −3.99, G −1.64 → 0.64. Clths F −2.19 → −3.68, G −2.69 → 0.99. In B, G also turned positive, but all three F losses narrowed. Food F −1.56 → −1.05, G −1.64 → 0.25. Hshld F −2.19 → −0.59, G −1.95 → 2.24. Clths F −1.25 → −0.51, G −0.16 → 0.26. Values are percentage points."
+      },
+      "green": {
+        "side": "B",
+        "relational": true,
+        "evidence": "On 2026-03-03, each pair gives (F capital, G equal) in percentage points. In B, Txtls (−3.74, −1.02), FabPr (−3.99, −3.27), ElcEq (−4.50, −3.62) and Autos (−2.62, −2.13) all had steeper capital-weighted losses. In A, Txtls (−0.57, −3.62), FabPr (−2.22, −3.37), ElcEq (−0.20, −4.83) and Autos (−0.86, −3.27) all had steeper equal-weighted losses."
+      }
+    },
+    "treasury-2016-02-08": {
+      "red": {
+        "side": "A",
+        "relational": true,
+        "evidence": "For 2016-02-08 through 2016-02-12 in order, A's smallest adjacent increase across all 10 maturity pairs was +0.09, +0.03, +0.04, +0.01 and +0.04 percentage points, respectively. Each occurred from 1-month to 3-month (zero-based columns 0→1). B had a decline each day, respectively at 3-month→6-month (0.89→0.21), 1-month→3-month (1.47→0.30), 3-month→6-month (0.81→0.31), 1-year→2-year (2.15→0.51) and 3-month→6-month (1.20→0.26)."
+      },
+      "blue": {
+        "side": "B",
+        "relational": true,
+        "evidence": "B has an interior dip on each date in 2016-02-08 to 2016-02-12 order. The 3-month→6-month→1-year yields were 0.89→0.21→0.39 on Feb 8, 0.81→0.31→1.48 on Feb 10 and 1.20→0.26→0.27 on Feb 12. On Feb 9, 1-month→3-month→6-month was 1.47→0.30→1.63. On Feb 11, 1-year→2-year→3-year was 2.15→0.51→0.66. In A all 10 adjacent changes were positive each day. The daily minima, all at 1-month→3-month, were +0.09, +0.03, +0.04, +0.01 and +0.04 percentage points in date order."
+      },
+      "gray": {
+        "side": "A",
+        "relational": true,
+        "evidence": "Taking the long end as 10-, 20- and 30-year yields (zero-based columns 8–10), A's sequences for 2016-02-08 through 2016-02-11 were 10-year 1.75→1.74→1.71→1.63, 20-year 2.17→2.16→2.13→2.06 and 30-year 2.56→2.55→2.53→2.50. All fell at every step. In B on Feb 9→10, the 10-year rose 0.43→2.56 and the 20-year rose 1.71→1.74 while the 30-year fell 0.51→0.42."
+      },
+      "green": {
+        "side": "B",
+        "relational": true,
+        "evidence": "For 2016-02-08 through 2016-02-11, B's long-end yields (zero-based columns 8–10) were 10-year 0.85→0.43→2.56→0.85, 20-year 1.75→1.71→1.74→0.27 and 30-year 2.13→0.51→0.42→0.30. All fell on the first and last steps. The middle rebound was partial and uneven, with the 10-year up 2.13 percentage points, the 20-year up 0.03 and the 30-year down 0.09. A had no rebound on Feb 9→10. The same yields fell 1.74→1.71, 2.16→2.13 and 2.55→2.53."
+      }
+    }
+  },
+  "failures": {},
+  "accepted": {
+    "caption-01-1": {
+      "scene": "daily-2026-03-05",
+      "tag": "first",
+      "checks": {
+        "red": {
+          "relational": true,
+          "matched": true,
+          "no_digits": true
+        },
+        "gray": {
+          "relational": true,
+          "matched": true,
+          "no_digits": true
+        }
+      },
+      "accepted": true
+    },
+    "caption-01-2": {
+      "scene": "daily-2026-03-05",
+      "tag": "second",
+      "checks": {
+        "blue": {
+          "relational": true,
+          "matched": true,
+          "no_digits": true
+        },
+        "green": {
+          "relational": true,
+          "matched": true,
+          "no_digits": true
+        }
+      },
+      "accepted": true
+    },
+    "caption-02-1": {
+      "scene": "unordered-2026-01-05",
+      "tag": "first",
+      "checks": {
+        "blue": {
+          "relational": true,
+          "matched": true,
+          "no_digits": true
+        },
+        "gray": {
+          "relational": true,
+          "matched": true,
+          "no_digits": true
+        }
+      },
+      "accepted": true
+    },
+    "caption-02-2": {
+      "scene": "unordered-2026-01-05",
+      "tag": "second",
+      "checks": {
+        "red": {
+          "relational": true,
+          "matched": false,
+          "no_digits": true
+        },
+        "green": {
+          "relational": true,
+          "matched": true,
+          "no_digits": true
+        }
+      },
+      "accepted": false
+    },
+    "caption-03-1": {
+      "scene": "two-fields-2026-06-01",
+      "tag": "first",
+      "checks": {
+        "blue": {
+          "relational": true,
+          "matched": true,
+          "no_digits": true
+        },
+        "green": {
+          "relational": true,
+          "matched": false,
+          "no_digits": true
+        }
+      },
+      "accepted": false
+    },
+    "caption-03-2": {
+      "scene": "two-fields-2026-06-01",
+      "tag": "second",
+      "checks": {
+        "red": {
+          "relational": true,
+          "matched": true,
+          "no_digits": true
+        },
+        "gray": {
+          "relational": true,
+          "matched": true,
+          "no_digits": true
+        }
+      },
+      "accepted": true
+    },
+    "caption-04-1": {
+      "scene": "treasury-2016-05-23",
+      "tag": "first",
+      "checks": {
+        "red": {
+          "relational": true,
+          "matched": true,
+          "no_digits": true
+        },
+        "gray": {
+          "relational": true,
+          "matched": true,
+          "no_digits": true
+        }
+      },
+      "accepted": true
+    },
+    "caption-04-2": {
+      "scene": "treasury-2016-05-23",
+      "tag": "second",
+      "checks": {
+        "blue": {
+          "relational": true,
+          "matched": true,
+          "no_digits": true
+        },
+        "green": {
+          "relational": true,
+          "matched": true,
+          "no_digits": true
+        }
+      },
+      "accepted": true
+    },
+    "caption-05-1": {
+      "scene": "daily-2026-04-16",
+      "tag": "first",
+      "checks": {
+        "red": {
+          "relational": true,
+          "matched": true,
+          "no_digits": true
+        },
+        "gray": {
+          "relational": true,
+          "matched": true,
+          "no_digits": true
+        }
+      },
+      "accepted": true
+    },
+    "caption-05-2": {
+      "scene": "daily-2026-04-16",
+      "tag": "second",
+      "checks": {
+        "blue": {
+          "relational": true,
+          "matched": true,
+          "no_digits": true
+        },
+        "green": {
+          "relational": true,
+          "matched": true,
+          "no_digits": true
+        }
+      },
+      "accepted": true
+    },
+    "caption-06-1": {
+      "scene": "unordered-2026-05-11",
+      "tag": "first",
+      "checks": {
+        "red": {
+          "relational": true,
+          "matched": true,
+          "no_digits": true
+        },
+        "green": {
+          "relational": true,
+          "matched": true,
+          "no_digits": true
+        }
+      },
+      "accepted": true
+    },
+    "caption-06-2": {
+      "scene": "unordered-2026-05-11",
+      "tag": "second",
+      "checks": {
+        "blue": {
+          "relational": true,
+          "matched": true,
+          "no_digits": true
+        },
+        "gray": {
+          "relational": true,
+          "matched": true,
+          "no_digits": true
+        }
+      },
+      "accepted": true
+    },
+    "caption-07-1": {
+      "scene": "two-fields-2026-02-26",
+      "tag": "first",
+      "checks": {
+        "blue": {
+          "relational": true,
+          "matched": true,
+          "no_digits": true
+        },
+        "gray": {
+          "relational": true,
+          "matched": true,
+          "no_digits": true
+        }
+      },
+      "accepted": true
+    },
+    "caption-07-2": {
+      "scene": "two-fields-2026-02-26",
+      "tag": "second",
+      "checks": {
+        "red": {
+          "relational": true,
+          "matched": true,
+          "no_digits": true
+        },
+        "green": {
+          "relational": true,
+          "matched": true,
+          "no_digits": true
+        }
+      },
+      "accepted": true
+    },
+    "caption-08-1": {
+      "scene": "treasury-2016-02-08",
+      "tag": "first",
+      "checks": {
+        "red": {
+          "relational": true,
+          "matched": true,
+          "no_digits": true
+        },
+        "blue": {
+          "relational": true,
+          "matched": true,
+          "no_digits": true
+        }
+      },
+      "accepted": true
+    },
+    "caption-08-2": {
+      "scene": "treasury-2016-02-08",
+      "tag": "second",
+      "checks": {
+        "gray": {
+          "relational": true,
+          "matched": true,
+          "no_digits": true
+        },
+        "green": {
+          "relational": true,
+          "matched": true,
+          "no_digits": true
+        }
+      },
+      "accepted": true
+    }
+  },
+  "verified_utc": "2026-12-12T00:54:39.060250+00:00"
+}

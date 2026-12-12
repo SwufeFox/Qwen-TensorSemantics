@@ -1,0 +1,468 @@
+{
+  "utc": "2026-12-12T06:18:12.718933+00:00",
+  "purpose": "Identify whether overclaiming in later sentences can explain poor final quality. No new inference or claimed model score. Preserve original responses. This exploratory analysis is not a new test cohort.",
+  "procedure": "First complete segment at whitespace after .!? followed by uppercase, digit, quotation mark or asterisk. Keep the entire response if there is no boundary. Do not select a correct span or alter a word. Independently grade this single segment against both full objects on every previously judged arm below, with disclosed distinction between diagnostic fragments and full responses. Compare to full-length ratings and also report cases where the same text gets a different verdict.",
+  "source": "72199dfa1206e3dcab16b128ba5fba983f5f834aebc110c7e674cfe2f24407f4",
+  "arms": [
+    "text",
+    "place",
+    "matched",
+    "decorrelated"
+  ],
+  "unchanged": {
+    "text": 0,
+    "place": 0,
+    "matched": 1,
+    "decorrelated": 1
+  },
+  "segments": [
+    {
+      "arm": "text",
+      "id": "unordered-1997-03-10/original/open",
+      "chars_all": 416,
+      "chars_first": 228,
+      "same": false
+    },
+    {
+      "arm": "text",
+      "id": "unordered-1997-03-10/changed/open",
+      "chars_all": 488,
+      "chars_first": 265,
+      "same": false
+    },
+    {
+      "arm": "text",
+      "id": "daily-1997-03-31/original/open",
+      "chars_all": 317,
+      "chars_first": 176,
+      "same": false
+    },
+    {
+      "arm": "text",
+      "id": "daily-1997-03-31/changed/open",
+      "chars_all": 354,
+      "chars_first": 151,
+      "same": false
+    },
+    {
+      "arm": "text",
+      "id": "two-fields-1997-08-11/original/open",
+      "chars_all": 465,
+      "chars_first": 232,
+      "same": false
+    },
+    {
+      "arm": "text",
+      "id": "two-fields-1997-08-11/changed/open",
+      "chars_all": 411,
+      "chars_first": 181,
+      "same": false
+    },
+    {
+      "arm": "text",
+      "id": "treasury-1997-05-12/original/open",
+      "chars_all": 398,
+      "chars_first": 248,
+      "same": false
+    },
+    {
+      "arm": "text",
+      "id": "treasury-1997-05-12/changed/open",
+      "chars_all": 484,
+      "chars_first": 251,
+      "same": false
+    },
+    {
+      "arm": "text",
+      "id": "unordered-2020-11-09/original/open",
+      "chars_all": 457,
+      "chars_first": 218,
+      "same": false
+    },
+    {
+      "arm": "text",
+      "id": "unordered-2020-11-09/changed/open",
+      "chars_all": 406,
+      "chars_first": 192,
+      "same": false
+    },
+    {
+      "arm": "text",
+      "id": "daily-2020-12-14/original/open",
+      "chars_all": 464,
+      "chars_first": 251,
+      "same": false
+    },
+    {
+      "arm": "text",
+      "id": "daily-2020-12-14/changed/open",
+      "chars_all": 360,
+      "chars_first": 209,
+      "same": false
+    },
+    {
+      "arm": "text",
+      "id": "two-fields-2020-08-31/original/open",
+      "chars_all": 484,
+      "chars_first": 250,
+      "same": false
+    },
+    {
+      "arm": "text",
+      "id": "two-fields-2020-08-31/changed/open",
+      "chars_all": 416,
+      "chars_first": 236,
+      "same": false
+    },
+    {
+      "arm": "text",
+      "id": "treasury-2020-05-04/original/open",
+      "chars_all": 413,
+      "chars_first": 231,
+      "same": false
+    },
+    {
+      "arm": "text",
+      "id": "treasury-2020-05-04/changed/open",
+      "chars_all": 329,
+      "chars_first": 177,
+      "same": false
+    },
+    {
+      "arm": "place",
+      "id": "unordered-1997-03-10/original/open",
+      "chars_all": 433,
+      "chars_first": 237,
+      "same": false
+    },
+    {
+      "arm": "place",
+      "id": "unordered-1997-03-10/changed/open",
+      "chars_all": 491,
+      "chars_first": 265,
+      "same": false
+    },
+    {
+      "arm": "place",
+      "id": "daily-1997-03-31/original/open",
+      "chars_all": 317,
+      "chars_first": 176,
+      "same": false
+    },
+    {
+      "arm": "place",
+      "id": "daily-1997-03-31/changed/open",
+      "chars_all": 335,
+      "chars_first": 151,
+      "same": false
+    },
+    {
+      "arm": "place",
+      "id": "two-fields-1997-08-11/original/open",
+      "chars_all": 435,
+      "chars_first": 234,
+      "same": false
+    },
+    {
+      "arm": "place",
+      "id": "two-fields-1997-08-11/changed/open",
+      "chars_all": 346,
+      "chars_first": 194,
+      "same": false
+    },
+    {
+      "arm": "place",
+      "id": "treasury-1997-05-12/original/open",
+      "chars_all": 490,
+      "chars_first": 256,
+      "same": false
+    },
+    {
+      "arm": "place",
+      "id": "treasury-1997-05-12/changed/open",
+      "chars_all": 482,
+      "chars_first": 251,
+      "same": false
+    },
+    {
+      "arm": "place",
+      "id": "unordered-2020-11-09/original/open",
+      "chars_all": 464,
+      "chars_first": 251,
+      "same": false
+    },
+    {
+      "arm": "place",
+      "id": "unordered-2020-11-09/changed/open",
+      "chars_all": 406,
+      "chars_first": 192,
+      "same": false
+    },
+    {
+      "arm": "place",
+      "id": "daily-2020-12-14/original/open",
+      "chars_all": 443,
+      "chars_first": 250,
+      "same": false
+    },
+    {
+      "arm": "place",
+      "id": "daily-2020-12-14/changed/open",
+      "chars_all": 360,
+      "chars_first": 209,
+      "same": false
+    },
+    {
+      "arm": "place",
+      "id": "two-fields-2020-08-31/original/open",
+      "chars_all": 394,
+      "chars_first": 203,
+      "same": false
+    },
+    {
+      "arm": "place",
+      "id": "two-fields-2020-08-31/changed/open",
+      "chars_all": 416,
+      "chars_first": 236,
+      "same": false
+    },
+    {
+      "arm": "place",
+      "id": "treasury-2020-05-04/original/open",
+      "chars_all": 413,
+      "chars_first": 231,
+      "same": false
+    },
+    {
+      "arm": "place",
+      "id": "treasury-2020-05-04/changed/open",
+      "chars_all": 329,
+      "chars_first": 177,
+      "same": false
+    },
+    {
+      "arm": "matched",
+      "id": "unordered-1997-03-10/original/open",
+      "chars_all": 516,
+      "chars_first": 275,
+      "same": false
+    },
+    {
+      "arm": "matched",
+      "id": "unordered-1997-03-10/changed/open",
+      "chars_all": 395,
+      "chars_first": 219,
+      "same": false
+    },
+    {
+      "arm": "matched",
+      "id": "daily-1997-03-31/original/open",
+      "chars_all": 214,
+      "chars_first": 214,
+      "same": true
+    },
+    {
+      "arm": "matched",
+      "id": "daily-1997-03-31/changed/open",
+      "chars_all": 297,
+      "chars_first": 141,
+      "same": false
+    },
+    {
+      "arm": "matched",
+      "id": "two-fields-1997-08-11/original/open",
+      "chars_all": 457,
+      "chars_first": 278,
+      "same": false
+    },
+    {
+      "arm": "matched",
+      "id": "two-fields-1997-08-11/changed/open",
+      "chars_all": 423,
+      "chars_first": 200,
+      "same": false
+    },
+    {
+      "arm": "matched",
+      "id": "treasury-1997-05-12/original/open",
+      "chars_all": 346,
+      "chars_first": 189,
+      "same": false
+    },
+    {
+      "arm": "matched",
+      "id": "treasury-1997-05-12/changed/open",
+      "chars_all": 440,
+      "chars_first": 250,
+      "same": false
+    },
+    {
+      "arm": "matched",
+      "id": "unordered-2020-11-09/original/open",
+      "chars_all": 429,
+      "chars_first": 246,
+      "same": false
+    },
+    {
+      "arm": "matched",
+      "id": "unordered-2020-11-09/changed/open",
+      "chars_all": 375,
+      "chars_first": 195,
+      "same": false
+    },
+    {
+      "arm": "matched",
+      "id": "daily-2020-12-14/original/open",
+      "chars_all": 364,
+      "chars_first": 223,
+      "same": false
+    },
+    {
+      "arm": "matched",
+      "id": "daily-2020-12-14/changed/open",
+      "chars_all": 385,
+      "chars_first": 201,
+      "same": false
+    },
+    {
+      "arm": "matched",
+      "id": "two-fields-2020-08-31/original/open",
+      "chars_all": 329,
+      "chars_first": 155,
+      "same": false
+    },
+    {
+      "arm": "matched",
+      "id": "two-fields-2020-08-31/changed/open",
+      "chars_all": 394,
+      "chars_first": 183,
+      "same": false
+    },
+    {
+      "arm": "matched",
+      "id": "treasury-2020-05-04/original/open",
+      "chars_all": 372,
+      "chars_first": 229,
+      "same": false
+    },
+    {
+      "arm": "matched",
+      "id": "treasury-2020-05-04/changed/open",
+      "chars_all": 343,
+      "chars_first": 171,
+      "same": false
+    },
+    {
+      "arm": "decorrelated",
+      "id": "unordered-1997-03-10/original/open",
+      "chars_all": 217,
+      "chars_first": 217,
+      "same": true
+    },
+    {
+      "arm": "decorrelated",
+      "id": "unordered-1997-03-10/changed/open",
+      "chars_all": 440,
+      "chars_first": 238,
+      "same": false
+    },
+    {
+      "arm": "decorrelated",
+      "id": "daily-1997-03-31/original/open",
+      "chars_all": 334,
+      "chars_first": 140,
+      "same": false
+    },
+    {
+      "arm": "decorrelated",
+      "id": "daily-1997-03-31/changed/open",
+      "chars_all": 271,
+      "chars_first": 141,
+      "same": false
+    },
+    {
+      "arm": "decorrelated",
+      "id": "two-fields-1997-08-11/original/open",
+      "chars_all": 407,
+      "chars_first": 275,
+      "same": false
+    },
+    {
+      "arm": "decorrelated",
+      "id": "two-fields-1997-08-11/changed/open",
+      "chars_all": 514,
+      "chars_first": 256,
+      "same": false
+    },
+    {
+      "arm": "decorrelated",
+      "id": "treasury-1997-05-12/original/open",
+      "chars_all": 357,
+      "chars_first": 189,
+      "same": false
+    },
+    {
+      "arm": "decorrelated",
+      "id": "treasury-1997-05-12/changed/open",
+      "chars_all": 457,
+      "chars_first": 250,
+      "same": false
+    },
+    {
+      "arm": "decorrelated",
+      "id": "unordered-2020-11-09/original/open",
+      "chars_all": 429,
+      "chars_first": 246,
+      "same": false
+    },
+    {
+      "arm": "decorrelated",
+      "id": "unordered-2020-11-09/changed/open",
+      "chars_all": 412,
+      "chars_first": 236,
+      "same": false
+    },
+    {
+      "arm": "decorrelated",
+      "id": "daily-2020-12-14/original/open",
+      "chars_all": 465,
+      "chars_first": 221,
+      "same": false
+    },
+    {
+      "arm": "decorrelated",
+      "id": "daily-2020-12-14/changed/open",
+      "chars_all": 346,
+      "chars_first": 203,
+      "same": false
+    },
+    {
+      "arm": "decorrelated",
+      "id": "two-fields-2020-08-31/original/open",
+      "chars_all": 318,
+      "chars_first": 155,
+      "same": false
+    },
+    {
+      "arm": "decorrelated",
+      "id": "two-fields-2020-08-31/changed/open",
+      "chars_all": 419,
+      "chars_first": 237,
+      "same": false
+    },
+    {
+      "arm": "decorrelated",
+      "id": "treasury-2020-05-04/original/open",
+      "chars_all": 372,
+      "chars_first": 229,
+      "same": false
+    },
+    {
+      "arm": "decorrelated",
+      "id": "treasury-2020-05-04/changed/open",
+      "chars_all": 417,
+      "chars_first": 245,
+      "same": false
+    }
+  ]
+}

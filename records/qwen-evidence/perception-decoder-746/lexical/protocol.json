@@ -1,0 +1,14 @@
+{
+  "utc": "2026-12-12T05:43:37.259066+00:00",
+  "purpose": "After observing a regression on open descriptions, identify whether learning mostly changes industry-code and word priors or increases source-dependent numerical probability. Explanatory only, no new parameter changes. The neutral recognition request is shared across all checkpoints; no candidate answers appear in it.",
+  "scope": "Every training target on both its own and alternate tensor. On the 8 held sources, evaluate every statement actually produced by the parent and matched model on both input worlds. These are model outputs, not truths. Report all, by author, and tag quality using existing frozen blind assessments. The transfer subset is exploratory, no new independent sources.",
+  "roles": "Separate tokens which overlap an exact industry label or synthetic station name, decimal digit tokens (including dates) and remaining prose. Also separate digits matching quoted financial returns at signed decimal lexemes from integer dates. Compute change of own vs other tensor log-prob and shared midpoint change, averaging within each caption then source instead of weighting long answers.",
+  "source_order": "Training options are original, changed. Held options are original parent, original matched, changed parent, changed matched.",
+  "inputs": {
+    "records/qwen-evidence/perception-decoder-746/lexical/conditions.json": "d0e3886ac29867f6e87300e3035203dca6f56530b9a68549d4c0036dd2f63763",
+    "records/qwen-evidence/perception-decoder-746/lexical/training/objects.jsonl": "832f8c86b74e183c2c622b820fb1238612fac03fcf882bfa3266e87564d7950c",
+    "records/qwen-evidence/perception-decoder-746/lexical/training/sentences.jsonl": "226b26338996ba291a4355fd24cfcf72c3dd580d76c524d98201bb96da1c4d22",
+    "records/qwen-evidence/perception-decoder-746/lexical/prior/objects.jsonl": "f3fea779a30b4aa6984dc61e50c93a1d6bac3e910f939eb134329b6eb7b343a7",
+    "records/qwen-evidence/perception-decoder-746/lexical/prior/sentences.jsonl": "339529ad65aaa03c7b006c640c221445769927487e808822cb6dcfba766e180d"
+  }
+}

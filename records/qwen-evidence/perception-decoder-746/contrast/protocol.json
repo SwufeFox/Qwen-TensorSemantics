@@ -1,0 +1,19 @@
+{
+  "registered_utc": "2026-12-12T07:16:29.955844+00:00",
+  "motivation": "First differing native token for the 14 prior matched claims improved over the matched control when increasing the visible-versus-masked score gap. Does the model freely generate more faithful responses from the start? Keep the frozen numeric interface and Qwen weights. Do not adapt any part of the model to these claims.",
+  "prior": "2e2c9c24f71f76397c983293928474b945463b722eb4bd485732abcd536c5060",
+  "references": [
+    "https://arxiv.org/abs/2305.14739",
+    "https://arxiv.org/abs/2311.16922",
+    "https://arxiv.org/abs/2607.25196",
+    "https://arxiv.org/abs/2611.30460"
+  ],
+  "inputs": {
+    "records/qwen-evidence/perception-decoder-746/fresh/open/test.cases.jsonl": "7375ce2def4aa7b3aaf73b4cbb520f745bbd026ab5dc87afc549f3edde4cb172",
+    "records/qwen-evidence/perception-decoder-746/fresh/open/test.objects.jsonl": "131f14d58471adbf66eb9fd5ee0f758c1c74cf0c0f9383abb973bd8bee1a0f32"
+  },
+  "weights": "39b412a5ff04700afc1a6c3ff7f6bd34b458f714bf65fe286a98df347bbdfbd1",
+  "cohort": "Every source in the 1998, 2019 panel. These replies have already been seen for other methods. No training, postfiltering, hard-coded task or field choice. Exploratory only. No decoder change recommended until replicated under a real alternative request.",
+  "intervention": "Same alignment positions, question, chatting template, two-row prefill, unfiltered vocabulary and first EOS or 160-token limit throughout. Both streams always condition on the single answer emitted so far. Native uses the visible scores. Contrast uses visible plus visible minus masked. Permuted shuffles this exact correction over the output vocabulary using a single CPU torch permutation, preserving its full L2 norm and histogram at that prefix. Magnitude on the few leading words need not match; report realized override counts. Full paired inference has twice the prompt positions costed. Greedy with one row from the previous run calibrates batch drift.",
+  "criteria": "Use initial anonymized two passes and strict source success with numeric errors separate, plus the additional single-table entailment check in entailment/protocol.json. Include all arms and errors. Count improvements and deteriorations at corresponding physical sources relative to matched native decoding and relative to the arbitrary perturbation. Do not infer a general modality from token or likelihood shifts."
+}

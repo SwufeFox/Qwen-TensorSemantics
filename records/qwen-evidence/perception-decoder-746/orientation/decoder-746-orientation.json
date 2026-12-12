@@ -1,0 +1,74 @@
+[
+  {
+    "name": "decoder-746-orientation-series",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/orientation/series",
+      "--split",
+      "test",
+      "--arms",
+      "text,place,place_blank,soft",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--adapter",
+      "records/qwen-evidence/perception-744/gpu/fit/adapter.pt",
+      "--open-tokens",
+      "4",
+      "--batch-size",
+      "1",
+      "--out",
+      "output/decoder-746/orientation/series"
+    ],
+    "requires": [
+      "output/decoder-746/orientation/series/text/summary.json",
+      "output/decoder-746/orientation/series/text/predictions.jsonl",
+      "output/decoder-746/orientation/series/place/summary.json",
+      "output/decoder-746/orientation/series/place/predictions.jsonl",
+      "output/decoder-746/orientation/series/place_blank/summary.json",
+      "output/decoder-746/orientation/series/place_blank/predictions.jsonl",
+      "output/decoder-746/orientation/series/soft/summary.json",
+      "output/decoder-746/orientation/series/soft/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-orientation-calendar",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/orientation/calendar",
+      "--split",
+      "test",
+      "--arms",
+      "text,place,place_blank,soft",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--adapter",
+      "records/qwen-evidence/perception-744/gpu/fit/adapter.pt",
+      "--open-tokens",
+      "4",
+      "--batch-size",
+      "1",
+      "--out",
+      "output/decoder-746/orientation/calendar"
+    ],
+    "requires": [
+      "output/decoder-746/orientation/calendar/text/summary.json",
+      "output/decoder-746/orientation/calendar/text/predictions.jsonl",
+      "output/decoder-746/orientation/calendar/place/summary.json",
+      "output/decoder-746/orientation/calendar/place/predictions.jsonl",
+      "output/decoder-746/orientation/calendar/place_blank/summary.json",
+      "output/decoder-746/orientation/calendar/place_blank/predictions.jsonl",
+      "output/decoder-746/orientation/calendar/soft/summary.json",
+      "output/decoder-746/orientation/calendar/soft/predictions.jsonl"
+    ],
+    "telemetry": true
+  }
+]

@@ -1,0 +1,330 @@
+{
+  "objects": {
+    "table 1": {
+      "kind": "matrix",
+      "unit": "percent per year",
+      "field": "US Treasury constant-maturity annualized yield, quoted on an investment basis",
+      "axes": [
+        {
+          "name": "maturity",
+          "type": "ordinal",
+          "labels": [
+            "1-month",
+            "3-month",
+            "6-month",
+            "1-year",
+            "2-year",
+            "3-year",
+            "5-year",
+            "7-year",
+            "10-year",
+            "20-year",
+            "30-year"
+          ]
+        },
+        {
+          "name": "date",
+          "type": "temporal",
+          "labels": [
+            "2019-06-17",
+            "2019-06-18",
+            "2019-06-19",
+            "2019-06-20",
+            "2019-06-21"
+          ]
+        }
+      ],
+      "values": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          2.58,
+          1.96,
+          2.03,
+          1.74,
+          1.74
+        ],
+        [
+          1.8,
+          1.7,
+          1.69,
+          2.22,
+          1.77
+        ],
+        [
+          1.96,
+          2.53,
+          2.54,
+          2.34,
+          1.77
+        ],
+        [
+          2.11,
+          2.04,
+          2.32,
+          2.07,
+          1.93
+        ],
+        [
+          1.8,
+          1.8,
+          2.2,
+          2.06,
+          2.01
+        ],
+        [
+          1.91,
+          2.55,
+          2.59,
+          2.04,
+          2.2
+        ],
+        [
+          1.72,
+          2.03,
+          1.85,
+          2.18,
+          2.23
+        ],
+        [
+          2.37,
+          1.83,
+          1.86,
+          2.11,
+          1.93
+        ],
+        [
+          2.09,
+          1.95,
+          2.37,
+          1.86,
+          2.05
+        ],
+        [
+          1.89,
+          1.74,
+          2.14,
+          1.87,
+          2.31
+        ]
+      ]
+    },
+    "table 2": {
+      "kind": "matrix",
+      "unit": "percent per year",
+      "field": "US Treasury constant-maturity annualized yield, quoted on an investment basis",
+      "axes": [
+        {
+          "name": "maturity",
+          "type": "ordinal",
+          "labels": [
+            "1-month",
+            "3-month",
+            "6-month",
+            "1-year",
+            "2-year",
+            "3-year",
+            "5-year",
+            "7-year",
+            "10-year",
+            "20-year",
+            "30-year"
+          ]
+        },
+        {
+          "name": "date",
+          "type": "temporal",
+          "labels": [
+            "2019-06-17",
+            "2019-06-18",
+            "2019-06-19",
+            "2019-06-20",
+            "2019-06-21"
+          ]
+        }
+      ],
+      "values": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          2.23,
+          2.22,
+          2.18,
+          2.14,
+          2.11
+        ],
+        [
+          2.2,
+          2.2,
+          2.11,
+          2.04,
+          2.05
+        ],
+        [
+          2.03,
+          2.04,
+          1.96,
+          1.91,
+          1.95
+        ],
+        [
+          1.86,
+          1.86,
+          1.74,
+          1.72,
+          1.77
+        ],
+        [
+          1.8,
+          1.8,
+          1.7,
+          1.69,
+          1.74
+        ],
+        [
+          1.85,
+          1.83,
+          1.77,
+          1.74,
+          1.8
+        ],
+        [
+          1.96,
+          1.93,
+          1.89,
+          1.87,
+          1.93
+        ],
+        [
+          2.09,
+          2.06,
+          2.03,
+          2.01,
+          2.07
+        ],
+        [
+          2.37,
+          2.34,
+          2.32,
+          2.31,
+          2.37
+        ],
+        [
+          2.58,
+          2.55,
+          2.54,
+          2.53,
+          2.59
+        ]
+      ]
+    }
+  },
+  "answers": [
+    {
+      "id": "v801",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "The data reveals a consistent positive correlation between bond maturity and yield across all observed dates, where longer-term maturities command higher annualized yields than shorter-term ones. For instance, on 2019-06-17, the 30-year yield was 8.62% while the 1-month yield was missing but the 3-month yield was only 6.46%, demonstrating the upward-sloping yield curve typical of that period.",
+      "stop": "eos"
+    },
+    {
+      "id": "v802",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "Between June 17 and June 20, 2019, short-term yields generally declined while long-term yields remained relatively stable, causing the yield curve to flatten as the 1-month rate dropped from missing data to 2.11% while the 30-year rate only decreased slightly from 2.58% to 2.53%. This pattern suggests a temporary easing of market expectations for near-term growth or inflation without a corresponding shift in long-term economic outlook during that specific window.",
+      "stop": "eos"
+    },
+    {
+      "id": "v803",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "Between June 17 and June 20, 2019, short-term yields generally declined while long-term yields remained relatively stable, causing the yield curve to flatten as the 1-month rate dropped from missing data to 2.11% while the 30-year rate only decreased slightly from 2.58% to 2.53%. This pattern suggests a temporary easing of market expectations for near-term growth or inflation without a corresponding shift in long-term economic outlook during that specific window.",
+      "stop": "eos"
+    },
+    {
+      "id": "v804",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "Between June 17 and June 18, 2019, the 10-year Treasury yield experienced a sharp decline from 1.83% to 1.86% while the 3-month yield dropped significantly from 2.58% to 1.96%, indicating a period of broad market easing across both short-term and long-term maturities. This inverse relationship is further highlighted by the 30-year yield falling from 1.74% to 2.14% over the same interval, suggesting a synchronized downward pressure on yields across the entire yield curve during this specific timeframe.",
+      "stop": "eos"
+    },
+    {
+      "id": "v805",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "Between June 17 and June 20, 2019, short-term yields fell more sharply than long-term yields, as the 3-month rate dropped 0.11 percentage points while the 30-year rate only declined 0.05 percentage points. This divergence suggests a temporary flight to safety or reduced near-term inflation expectations that did not fully transmit to the long end of the curve during this period.",
+      "stop": "eos"
+    },
+    {
+      "id": "v806",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "Between June 19 and June 20, 2019, the 10-year Treasury yield declined from 2.03 to 2.01 percent per year, while the 30-year yield fell from 2.54 to 2.53 percent per year, indicating a synchronized drop in long-term rates during that period.",
+      "stop": "eos"
+    },
+    {
+      "id": "v807",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "Between June 17 and June 20, 2019, short-term yields generally declined while long-term yields remained relatively stable, causing the yield curve to flatten as the 1-month rate dropped from missing data to 2.11% while the 30-year rate only decreased slightly from 2.58% to 2.53%. This pattern suggests a temporary easing of market expectations for near-term growth or inflation without a corresponding shift in long-term economic outlook during that specific window.",
+      "stop": "eos"
+    },
+    {
+      "id": "v808",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "Between June 17 and June 18, 2019, the 10-year Treasury yield experienced a sharp decline from 2.37% to 1.83%, while the 1-month yield remained missing and the 3-month yield dropped significantly from 2.58% to 1.96%. This suggests a broad market sell-off in short-to-medium term bonds during that specific day, as yields across multiple maturities fell simultaneously.",
+      "stop": "eos"
+    },
+    {
+      "id": "v809",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "The data reveals a consistent positive correlation between bond maturity and yield across all observed dates, where longer-term maturities command higher annualized yields than shorter-term ones. For instance, on 2019-06-17, the 30-year yield was 8.62% while the 1-month yield was missing but the 3-month yield was only 6.46%, demonstrating the upward-sloping yield curve typical of that period.",
+      "stop": "eos"
+    },
+    {
+      "id": "v810",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "Between June 17 and June 18, 2019, the 10-year Treasury yield experienced a sharp decline from 1.83% to 1.86% while the 3-month yield dropped significantly from 2.58% to 1.96%, indicating a period of broad market easing across both short-term and long-term maturities. This inverse relationship is further highlighted by the 30-year yield falling from 1.74% to 2.14% over the same interval, suggesting a synchronized downward pressure on yields across the entire yield curve during this specific timeframe.",
+      "stop": "eos"
+    },
+    {
+      "id": "v811",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "Between June 17 and June 18, 2019, the 10-year Treasury yield experienced a sharp decline from 1.83% to 1.86% while the 3-month yield dropped significantly from 2.58% to 1.96%, indicating a period of broad market easing across both short-term and long-term maturities. This inverse relationship is further highlighted by the 30-year yield falling from 1.74% to 2.14% over the same interval, suggesting a synchronized downward pressure on yields across the entire yield curve during this specific timeframe.",
+      "stop": "eos"
+    },
+    {
+      "id": "v812",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "Between June 17 and June 20, 2019, the 10-year Treasury yield rose from 1.83 to 2.11 percent per year, while the 30-year yield fell from 1.74 to 1.87 percent per year, indicating a temporary inversion where long-term yields did not uniformly rise with shorter maturities. This divergence suggests that market expectations for future interest rates or inflation varied significantly across different time horizons during that specific four-day window.",
+      "stop": "eos"
+    }
+  ]
+}

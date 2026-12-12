@@ -1,0 +1,55 @@
+[
+  {
+    "name": "decoder-746-symmetry-open",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/logicalhold/open",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--open-tokens",
+      "160",
+      "--batch-size",
+      "1",
+      "--out",
+      "output/decoder-746/symmetry/open"
+    ],
+    "requires": [
+      "output/decoder-746/symmetry/open/summary.json",
+      "output/decoder-746/symmetry/open/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-symmetry-qualitative",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_recognition",
+      "run",
+      "--base9",
+      "base",
+      "--objects",
+      "records/qwen-evidence/perception-confirm-745/fixed-layout/objects.jsonl",
+      "--sentences",
+      "records/qwen-evidence/perception-confirm-745/fixed-layout/sentences.jsonl",
+      "--arms",
+      "records/qwen-evidence/perception-decoder-746/symmetry/conditions.json",
+      "--sentence-batch",
+      "1",
+      "--out",
+      "output/decoder-746/symmetry/qualitative"
+    ],
+    "requires": [
+      "output/decoder-746/symmetry/qualitative/summary.json",
+      "output/decoder-746/symmetry/qualitative/likelihoods.jsonl"
+    ],
+    "telemetry": true
+  }
+]

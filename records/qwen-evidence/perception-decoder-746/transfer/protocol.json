@@ -1,0 +1,21 @@
+{
+  "frozen_plan_sha256": "edcf691b8aee298b480208ef12824425a8dd8c1a5f0cb4d4f7b67245c549aeb1",
+  "registered_utc": "2026-12-12T05:00:35.308784+00:00",
+  "selection": "Use lexicographically least SHA256 of 746|group|yyyy-mm-dd (starting date), within year among eligible full Mon-Fri weeks for daily, fields, Treasury and two consecutive full weeks for unordered returns. Reserve unordered first, then daily, then two-fields. Require disjoint dates within source. Both labels and values move together if axis order changes. Preserve missing quotes. Use order in the original archive within each window, independent of outcomes.",
+  "evaluation": "New windows from 1997 and 2020, same physical rules. Four per year, digital layouts matched. Never include Treasury in training. Columns typed ordinal for Treasury, nominal for industries. Also use all 14 already observed fixed-layout contrasts with mirrored options to measure recognition. Diagnostic only. Report truncations, format failures and retrieval errors. Never count a prompt length or isolated readback as understanding.",
+  "open": {
+    "request": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+    "arms": [
+      "text",
+      "place",
+      "place_blank",
+      "matched",
+      "decorrelated"
+    ],
+    "generations": 80,
+    "per_answer_budget": 160,
+    "mode": "Unconstrained direct greedy vocabulary, no candidate answer or suggested relationship. No extended reasoning on this short panel. Independently swapped source attribution and quality flags in two anonymous passes. Strict pair = both finals end with EOS, identify source from a true distinguishing relationship, and have no qualitative error. Also report unsupported numbers separately and a stricter fully clean count. Grade every answer, including truncated ones. State counts by source and year."
+  },
+  "expression": "Build paired application statements for each of the eight independent windows. Use the complete displayed object. Vary the interpretation of a generic vector or time-series or cross-field expression and its comparison. Both worlds and both answer orders, balanced, all arms. Expression values and gold are local-only from exact Python Fractions and the whitelisted AST. No direct supervision or evaluator tool shown to Qwen.",
+  "interpretation": "These are unseen dates for the present adapter training, unrelated earlier finance work and base pretraining may contain these years. The prior 745 contexts are not fresh evidence. Do not pool prompts as independent windows. No early selection or same-test retry for quality. Report possible learning from output style and prior temporal biases separately."
+}

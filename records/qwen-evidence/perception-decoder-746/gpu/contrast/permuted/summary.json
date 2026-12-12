@@ -1,0 +1,47 @@
+{
+  "arm": "place",
+  "split": "test",
+  "data_sha256": {
+    "test.cases.jsonl": "7375ce2def4aa7b3aaf73b4cbb520f745bbd026ab5dc87afc549f3edde4cb172",
+    "test.objects.jsonl": "131f14d58471adbf66eb9fd5ee0f758c1c74cf0c0f9383abb973bd8bee1a0f32"
+  },
+  "pretrained": {
+    "model": "Qwen/Qwen3.5-9B",
+    "requested_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "config_digests": {
+      "config.json": "d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05",
+      "model.safetensors.index.json": "26d3539b516be613f39563617cb9d33b3f83d401298125be392c80cefb8f7fe5",
+      "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8"
+    }
+  },
+  "adapter_sha256": "39b412a5ff04700afc1a6c3ff7f6bd34b458f714bf65fe286a98df347bbdfbd1",
+  "language_sha256": null,
+  "eos_token_ids": [
+    248044,
+    248046
+  ],
+  "max_new_tokens": {
+    "open": 160
+  },
+  "prompt_views": [
+    "place",
+    "place_blank"
+  ],
+  "batch_size": 2,
+  "decoding": "permuted",
+  "predictions_sha256": "8ba494215c97d561e4ff1fd4784006aa651bacb3b51c53325cce23051744eb70",
+  "arm_seconds": 85.04085339900121,
+  "runtime": {
+    "base": "Qwen/Qwen3.5-9B",
+    "hidden_size": 4096,
+    "peak_cuda_allocated_bytes": 18892967424,
+    "peak_cuda_reserved_bytes": 18939379712
+  },
+  "total_prompt_tokens": 24684,
+  "processed_prompt_positions": 49368,
+  "total_generated_tokens": 1513,
+  "overrides": 160,
+  "seed": 746,
+  "permutation_sha256": "01128b876f3881fd8ba8b70287680c43099e1e856b32e48c737c0b9a49596391"
+}

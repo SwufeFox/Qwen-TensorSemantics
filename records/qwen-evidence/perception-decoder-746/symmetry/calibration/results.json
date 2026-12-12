@@ -1,0 +1,215 @@
+{
+  "methods": {
+    "learned_raw/qualitative/mean": {
+      "pairs": 14,
+      "windows": 8,
+      "gain": 1,
+      "loss": 0,
+      "native": {
+        "same": 14
+      },
+      "minus_mask": {
+        "same": 11,
+        "reverse": 2,
+        "both": 1
+      }
+    },
+    "learned_raw/qualitative/sum": {
+      "pairs": 14,
+      "windows": 8,
+      "gain": 1,
+      "loss": 0,
+      "native": {
+        "same": 14
+      },
+      "minus_mask": {
+        "same": 11,
+        "reverse": 2,
+        "both": 1
+      }
+    },
+    "place/logic/mean": {
+      "pairs": 32,
+      "windows": 8,
+      "gain": 8,
+      "loss": 1,
+      "native": {
+        "same": 25,
+        "both": 6,
+        "reverse": 1
+      },
+      "minus_mask": {
+        "both": 13,
+        "same": 17,
+        "reverse": 2
+      }
+    },
+    "place/logic/sum": {
+      "pairs": 32,
+      "windows": 8,
+      "gain": 8,
+      "loss": 1,
+      "native": {
+        "same": 25,
+        "both": 6,
+        "reverse": 1
+      },
+      "minus_mask": {
+        "both": 13,
+        "same": 17,
+        "reverse": 2
+      }
+    },
+    "place/verbal/mean": {
+      "pairs": 32,
+      "windows": 8,
+      "gain": 6,
+      "loss": 1,
+      "native": {
+        "same": 28,
+        "both": 3,
+        "reverse": 1
+      },
+      "minus_mask": {
+        "both": 8,
+        "same": 21,
+        "reverse": 3
+      }
+    },
+    "place/verbal/sum": {
+      "pairs": 32,
+      "windows": 8,
+      "gain": 6,
+      "loss": 1,
+      "native": {
+        "same": 28,
+        "both": 3,
+        "reverse": 1
+      },
+      "minus_mask": {
+        "both": 8,
+        "same": 21,
+        "reverse": 3
+      }
+    },
+    "raw_text/qualitative/mean": {
+      "pairs": 14,
+      "windows": 8,
+      "gain": 1,
+      "loss": 0,
+      "native": {
+        "same": 14
+      },
+      "minus_mask": {
+        "same": 12,
+        "both": 1,
+        "reverse": 1
+      }
+    },
+    "raw_text/qualitative/sum": {
+      "pairs": 14,
+      "windows": 8,
+      "gain": 1,
+      "loss": 0,
+      "native": {
+        "same": 14
+      },
+      "minus_mask": {
+        "same": 12,
+        "both": 1,
+        "reverse": 1
+      }
+    },
+    "symmetric/qualitative/mean": {
+      "pairs": 14,
+      "windows": 8,
+      "gain": 2,
+      "loss": 0,
+      "native": {
+        "same": 14
+      },
+      "minus_mask": {
+        "same": 12,
+        "both": 2
+      }
+    },
+    "symmetric/qualitative/sum": {
+      "pairs": 14,
+      "windows": 8,
+      "gain": 2,
+      "loss": 0,
+      "native": {
+        "same": 14
+      },
+      "minus_mask": {
+        "same": 12,
+        "both": 2
+      }
+    },
+    "text/logic/mean": {
+      "pairs": 32,
+      "windows": 8,
+      "gain": 7,
+      "loss": 2,
+      "native": {
+        "same": 26,
+        "both": 5,
+        "reverse": 1
+      },
+      "minus_mask": {
+        "both": 10,
+        "same": 20,
+        "reverse": 2
+      }
+    },
+    "text/logic/sum": {
+      "pairs": 32,
+      "windows": 8,
+      "gain": 7,
+      "loss": 2,
+      "native": {
+        "same": 26,
+        "both": 5,
+        "reverse": 1
+      },
+      "minus_mask": {
+        "both": 10,
+        "same": 20,
+        "reverse": 2
+      }
+    },
+    "text/verbal/mean": {
+      "pairs": 32,
+      "windows": 8,
+      "gain": 5,
+      "loss": 1,
+      "native": {
+        "same": 28,
+        "both": 2,
+        "reverse": 2
+      },
+      "minus_mask": {
+        "same": 23,
+        "both": 6,
+        "reverse": 3
+      }
+    },
+    "text/verbal/sum": {
+      "pairs": 32,
+      "windows": 8,
+      "gain": 5,
+      "loss": 1,
+      "native": {
+        "same": 28,
+        "both": 2,
+        "reverse": 2
+      },
+      "minus_mask": {
+        "same": 23,
+        "both": 6,
+        "reverse": 3
+      }
+    }
+  },
+  "method": "For each candidate use its log likelihood given all values minus that same candidate log likelihood with the digits masked. No other object and no key enter candidate scoring. The key is used only to assess both choices. An unchanged statement on both inputs is same, the opposite assignment is reverse. All zeros count as ties. Existing sentence pairs only."
+}

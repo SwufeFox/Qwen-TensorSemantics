@@ -1,0 +1,320 @@
+[
+  {
+    "name": "decoder-746-fresh-open",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/fresh/open",
+      "--split",
+      "test",
+      "--arms",
+      "text,place",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "160",
+      "--out",
+      "output/decoder-746/fresh/open"
+    ],
+    "requires": [
+      "output/decoder-746/fresh/open/text/summary.json",
+      "output/decoder-746/fresh/open/text/predictions.jsonl",
+      "output/decoder-746/fresh/open/place/summary.json",
+      "output/decoder-746/fresh/open/place/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-fresh-open-matched",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/fresh/open",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--language",
+      "output/decoder-746/fit/matched/language.pt",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "160",
+      "--out",
+      "output/decoder-746/fresh/open/matched"
+    ],
+    "requires": [
+      "output/decoder-746/fresh/open/matched/summary.json",
+      "output/decoder-746/fresh/open/matched/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-fresh-open-preference",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/fresh/open",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--language",
+      "output/decoder-746/preference/preference/language.pt",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "160",
+      "--out",
+      "output/decoder-746/fresh/open/preference"
+    ],
+    "requires": [
+      "output/decoder-746/fresh/open/preference/summary.json",
+      "output/decoder-746/fresh/open/preference/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-fresh-open-balanced",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/fresh/open",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--language",
+      "output/decoder-746/preference/balanced/language.pt",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "160",
+      "--out",
+      "output/decoder-746/fresh/open/balanced"
+    ],
+    "requires": [
+      "output/decoder-746/fresh/open/balanced/summary.json",
+      "output/decoder-746/fresh/open/balanced/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-fresh-open-masked_preference",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/fresh/open",
+      "--split",
+      "test",
+      "--arm",
+      "place_blank",
+      "--language",
+      "output/decoder-746/preference/preference/language.pt",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "160",
+      "--out",
+      "output/decoder-746/fresh/open/masked_preference"
+    ],
+    "requires": [
+      "output/decoder-746/fresh/open/masked_preference/summary.json",
+      "output/decoder-746/fresh/open/masked_preference/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-fresh-reindexed",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/fresh/reindexed",
+      "--split",
+      "test",
+      "--arms",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "160",
+      "--out",
+      "output/decoder-746/fresh/reindexed"
+    ],
+    "requires": [
+      "output/decoder-746/fresh/reindexed/place/summary.json",
+      "output/decoder-746/fresh/reindexed/place/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-fresh-reindexed-preference",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/fresh/reindexed",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--language",
+      "output/decoder-746/preference/preference/language.pt",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "160",
+      "--out",
+      "output/decoder-746/fresh/reindexed/preference"
+    ],
+    "requires": [
+      "output/decoder-746/fresh/reindexed/preference/summary.json",
+      "output/decoder-746/fresh/reindexed/preference/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-fresh-expression-preference",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/transfer/expression",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--language",
+      "output/decoder-746/preference/preference/language.pt",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "4",
+      "--out",
+      "output/decoder-746/fresh/expression/preference"
+    ],
+    "requires": [
+      "output/decoder-746/fresh/expression/preference/summary.json",
+      "output/decoder-746/fresh/expression/preference/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-fresh-expression-balanced",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/transfer/expression",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--language",
+      "output/decoder-746/preference/balanced/language.pt",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "4",
+      "--out",
+      "output/decoder-746/fresh/expression/balanced"
+    ],
+    "requires": [
+      "output/decoder-746/fresh/expression/balanced/summary.json",
+      "output/decoder-746/fresh/expression/balanced/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-fresh-sensitivity-training",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_recognition",
+      "run",
+      "--base9",
+      "base",
+      "--objects",
+      "records/qwen-evidence/perception-decoder-746/lexical/training/objects.jsonl",
+      "--sentences",
+      "records/qwen-evidence/perception-decoder-746/lexical/training/sentences.jsonl",
+      "--arms",
+      "records/qwen-evidence/perception-decoder-746/fresh/lexical.json",
+      "--sentence-batch",
+      "1",
+      "--out",
+      "output/decoder-746/fresh/lexical/training"
+    ],
+    "requires": [
+      "output/decoder-746/fresh/lexical/training/summary.json",
+      "output/decoder-746/fresh/lexical/training/likelihoods.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-fresh-sensitivity-prior",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_recognition",
+      "run",
+      "--base9",
+      "base",
+      "--objects",
+      "records/qwen-evidence/perception-decoder-746/lexical/prior/objects.jsonl",
+      "--sentences",
+      "records/qwen-evidence/perception-decoder-746/lexical/prior/sentences.jsonl",
+      "--arms",
+      "records/qwen-evidence/perception-decoder-746/fresh/lexical.json",
+      "--sentence-batch",
+      "1",
+      "--out",
+      "output/decoder-746/fresh/lexical/prior"
+    ],
+    "requires": [
+      "output/decoder-746/fresh/lexical/prior/summary.json",
+      "output/decoder-746/fresh/lexical/prior/likelihoods.jsonl"
+    ],
+    "telemetry": true
+  }
+]

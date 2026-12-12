@@ -1,0 +1,52 @@
+{
+  "scene": "treasury-2016-05-23",
+  "source_hash": "c2657ee8dbedc932680290d96abcdb897f0e5e6d16e4ec02864b53bbf5c0d195",
+  "response_hash": "8a9cb16d89ea0c20a3c96b39fa8a90d4d98e6160cdb2dbbdcb64a3db376e33c0",
+  "original_30_year_minus_1_month_pp": [
+    2.37,
+    2.37,
+    2.43,
+    2.47,
+    2.42
+  ],
+  "changed_yield_percent": {
+    "1-year": [
+      2.65,
+      1.41,
+      1.69,
+      2.64,
+      0.65
+    ],
+    "3-year": [
+      0.26,
+      2.25,
+      1.38,
+      2.27,
+      0.32
+    ],
+    "10-year": [
+      1.39,
+      1.67,
+      1.65,
+      2.65,
+      0.28
+    ]
+  },
+  "learned_observation": "Correct positive long-short spread for the original week. The changed May 23 10-year yield falls below the 1-year yield, exactly as the learned-digit response states.",
+  "compact_error": "Correctly describes disrupted maturity ordering but quotes May 23 3-year and 1-year yields of 0.28 and 2.77 instead of 0.26 and 2.65.",
+  "text_error": "The claimed May 23–27 10-year range starts at 1.39 but the minimum was 0.28, even quoted in the following sentence. This is a numeric inconsistency whether it was categorized as a scope error or a number error. Published blind flags retained.",
+  "response_ids": {
+    "raw_text": [
+      "treasury-2016-05-23/original/open",
+      "treasury-2016-05-23/changed/open"
+    ],
+    "learned_raw": [
+      "treasury-2016-05-23/original/open",
+      "treasury-2016-05-23/changed/open"
+    ],
+    "raw_trained": [
+      "treasury-2016-05-23/original/open",
+      "treasury-2016-05-23/changed/open"
+    ]
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "arms": {
+    "raw_text": {
+      "n": 8,
+      "mean_input": 1522.25,
+      "total_extra_input": 44960,
+      "generated_tokens": 33802,
+      "first_phase_nat_eos": 0,
+      "modes": {
+        "insert_native_boundary": 7,
+        "continue_existing_final": 1
+      },
+      "peak_GiB": 17.792312622070312,
+      "total_inference_seconds": 1565.4367198049997,
+      "elapsed_phase_seconds_including_setup": 1733.8341889381409
+    },
+    "learned_raw": {
+      "n": 8,
+      "mean_input": 1522.25,
+      "total_extra_input": 40364,
+      "generated_tokens": 33562,
+      "first_phase_nat_eos": 1,
+      "modes": {
+        "insert_native_boundary": 7,
+        "natural_eos": 1
+      },
+      "peak_GiB": 17.79231309890747,
+      "total_inference_seconds": 1504.1630385130002,
+      "elapsed_phase_seconds_including_setup": 1673.79842710495
+    },
+    "raw_mask": {
+      "n": 8,
+      "mean_input": 1522.25,
+      "total_extra_input": 44962,
+      "generated_tokens": 33898,
+      "first_phase_nat_eos": 0,
+      "modes": {
+        "insert_native_boundary": 8
+      },
+      "peak_GiB": 17.79231309890747,
+      "total_inference_seconds": 1401.6112627619998,
+      "elapsed_phase_seconds_including_setup": 1568.7311072349548
+    }
+  },
+  "plan_sha256": "0436483fcd8f0156d8937de7681ff893510d85fad7618c2e7db652a760082e38",
+  "verified_remote_files": 48,
+  "checks": [
+    "registered argv and source hashes",
+    "base artifact digests, numerical adapter and tokenizer",
+    "case identity and both worlds",
+    "native EOS and final token reconstruction",
+    "prompt lengths, replay context digests and native boundary insertion",
+    "SHA-256 of all 48 files compared with the terminal remote inventory"
+  ],
+  "assignments": {
+    "daily-2026-03-05-confirm-think-raw_text": 1,
+    "daily-2026-03-05-confirm-final-raw_text": 1,
+    "daily-2026-03-05-confirm-think-learned_raw": 1,
+    "daily-2026-03-05-confirm-final-learned_raw": 1,
+    "daily-2026-03-05-confirm-think-raw_mask": 1,
+    "daily-2026-03-05-confirm-final-raw_mask": 1,
+    "unordered-2026-01-05-confirm-think-raw_text": 1,
+    "unordered-2026-01-05-confirm-final-raw_text": 1,
+    "unordered-2026-01-05-confirm-think-learned_raw": 2,
+    "unordered-2026-01-05-confirm-final-learned_raw": 2,
+    "unordered-2026-01-05-confirm-think-raw_mask": 2,
+    "unordered-2026-01-05-confirm-final-raw_mask": 2,
+    "two-fields-2026-06-01-confirm-think-raw_text": 2,
+    "two-fields-2026-06-01-confirm-final-raw_text": 2,
+    "two-fields-2026-06-01-confirm-think-learned_raw": 2,
+    "two-fields-2026-06-01-confirm-final-learned_raw": 2,
+    "two-fields-2026-06-01-confirm-think-raw_mask": 2,
+    "two-fields-2026-06-01-confirm-final-raw_mask": 2,
+    "treasury-2016-05-23-confirm-think-raw_text": 2,
+    "treasury-2016-05-23-confirm-final-raw_text": 2,
+    "treasury-2016-05-23-confirm-think-learned_raw": 2,
+    "treasury-2016-05-23-confirm-final-learned_raw": 2,
+    "treasury-2016-05-23-confirm-think-raw_mask": 2,
+    "treasury-2016-05-23-confirm-final-raw_mask": 2
+  },
+  "notes": "First instance lost at the ninth phase. The unordered text and numerical wall clocks are on different instances. Times exclude lost work except account balance differences."
+}

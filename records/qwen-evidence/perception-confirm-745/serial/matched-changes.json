@@ -1,0 +1,146 @@
+[
+  {
+    "from_model": "raw_text",
+    "to_model": "learned_raw",
+    "correct_on_both": {
+      "both": 0,
+      "gained": [],
+      "lost": [],
+      "neither": 14
+    },
+    "positive": {
+      "both": 11,
+      "gained": [],
+      "lost": [
+        "caption-05-1",
+        "caption-07-1"
+      ],
+      "neither": 1
+    }
+  },
+  {
+    "from_model": "raw_trained",
+    "to_model": "scalar_only",
+    "correct_on_both": {
+      "both": 0,
+      "gained": [],
+      "lost": [],
+      "neither": 14
+    },
+    "positive": {
+      "both": 3,
+      "gained": [
+        "caption-03-2",
+        "caption-04-2"
+      ],
+      "lost": [
+        "caption-01-1",
+        "caption-02-1",
+        "caption-04-1",
+        "caption-05-1",
+        "caption-06-2",
+        "caption-07-1",
+        "caption-07-2"
+      ],
+      "neither": 2
+    }
+  },
+  {
+    "from_model": "raw_trained",
+    "to_model": "absolute",
+    "correct_on_both": {
+      "both": 0,
+      "gained": [],
+      "lost": [],
+      "neither": 14
+    },
+    "positive": {
+      "both": 5,
+      "gained": [
+        "caption-03-2",
+        "caption-04-2",
+        "caption-06-1",
+        "caption-08-2"
+      ],
+      "lost": [
+        "caption-01-1",
+        "caption-05-1",
+        "caption-05-2",
+        "caption-06-2",
+        "caption-07-2"
+      ],
+      "neither": 0
+    }
+  },
+  {
+    "from_model": "raw_trained",
+    "to_model": "difference",
+    "correct_on_both": {
+      "both": 0,
+      "gained": [
+        "caption-07-2"
+      ],
+      "lost": [],
+      "neither": 13
+    },
+    "positive": {
+      "both": 7,
+      "gained": [
+        "caption-03-2",
+        "caption-04-2",
+        "caption-08-2"
+      ],
+      "lost": [
+        "caption-01-1",
+        "caption-02-1",
+        "caption-06-2"
+      ],
+      "neither": 1
+    }
+  },
+  {
+    "from_model": "absolute",
+    "to_model": "difference",
+    "correct_on_both": {
+      "both": 0,
+      "gained": [
+        "caption-07-2"
+      ],
+      "lost": [],
+      "neither": 13
+    },
+    "positive": {
+      "both": 7,
+      "gained": [
+        "caption-05-1",
+        "caption-05-2",
+        "caption-07-2"
+      ],
+      "lost": [
+        "caption-02-1",
+        "caption-06-1"
+      ],
+      "neither": 2
+    }
+  },
+  {
+    "from_model": "matched",
+    "to_model": "balanced",
+    "correct_on_both": {
+      "both": 1,
+      "gained": [],
+      "lost": [],
+      "neither": 13
+    },
+    "positive": {
+      "both": 8,
+      "gained": [],
+      "lost": [
+        "caption-03-2",
+        "caption-04-2",
+        "caption-05-1"
+      ],
+      "neither": 3
+    }
+  }
+]

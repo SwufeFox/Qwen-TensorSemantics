@@ -1,0 +1,330 @@
+{
+  "objects": {
+    "table 1": {
+      "kind": "matrix",
+      "unit": "percent per year",
+      "field": "US Treasury constant-maturity annualized yield, quoted on an investment basis",
+      "axes": [
+        {
+          "name": "maturity",
+          "type": "ordinal",
+          "labels": [
+            "1-month",
+            "3-month",
+            "6-month",
+            "1-year",
+            "2-year",
+            "3-year",
+            "5-year",
+            "7-year",
+            "10-year",
+            "20-year",
+            "30-year"
+          ]
+        },
+        {
+          "name": "date",
+          "type": "temporal",
+          "labels": [
+            "1997-05-12",
+            "1997-05-13",
+            "1997-05-14",
+            "1997-05-15",
+            "1997-05-16"
+          ]
+        }
+      ],
+      "values": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          5.52,
+          6.52,
+          6.92,
+          6.91,
+          6.9
+        ],
+        [
+          6.41,
+          6.55,
+          6.65,
+          5.87,
+          6.96
+        ],
+        [
+          6.25,
+          6.37,
+          7.01,
+          5.54,
+          6.39
+        ],
+        [
+          6.41,
+          6.6,
+          6.67,
+          5.55,
+          6.68
+        ],
+        [
+          6.54,
+          5.88,
+          5.84,
+          6.98,
+          6.67
+        ],
+        [
+          5.2,
+          6.5,
+          5.86,
+          5.55,
+          6.88
+        ],
+        [
+          6.6,
+          5.19,
+          5.24,
+          6.26,
+          6.44
+        ],
+        [
+          6.64,
+          6.61,
+          6.71,
+          6.23,
+          6.3
+        ],
+        [
+          6.64,
+          5.13,
+          6.96,
+          5.24,
+          7.0
+        ],
+        [
+          5.57,
+          6.88,
+          6.7,
+          5.85,
+          6.28
+        ]
+      ]
+    },
+    "table 2": {
+      "kind": "matrix",
+      "unit": "percent per year",
+      "field": "US Treasury constant-maturity annualized yield, quoted on an investment basis",
+      "axes": [
+        {
+          "name": "maturity",
+          "type": "ordinal",
+          "labels": [
+            "1-month",
+            "3-month",
+            "6-month",
+            "1-year",
+            "2-year",
+            "3-year",
+            "5-year",
+            "7-year",
+            "10-year",
+            "20-year",
+            "30-year"
+          ]
+        },
+        {
+          "name": "date",
+          "type": "temporal",
+          "labels": [
+            "1997-05-12",
+            "1997-05-13",
+            "1997-05-14",
+            "1997-05-15",
+            "1997-05-16"
+          ]
+        }
+      ],
+      "values": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          5.24,
+          5.24,
+          5.19,
+          5.13,
+          5.2
+        ],
+        [
+          5.55,
+          5.55,
+          5.52,
+          5.54,
+          5.57
+        ],
+        [
+          5.85,
+          5.88,
+          5.86,
+          5.84,
+          5.87
+        ],
+        [
+          6.23,
+          6.3,
+          6.26,
+          6.25,
+          6.28
+        ],
+        [
+          6.37,
+          6.44,
+          6.41,
+          6.39,
+          6.41
+        ],
+        [
+          6.5,
+          6.6,
+          6.54,
+          6.52,
+          6.55
+        ],
+        [
+          6.6,
+          6.67,
+          6.64,
+          6.61,
+          6.64
+        ],
+        [
+          6.65,
+          6.71,
+          6.68,
+          6.67,
+          6.7
+        ],
+        [
+          6.96,
+          7.01,
+          6.98,
+          6.96,
+          7.0
+        ],
+        [
+          6.88,
+          6.92,
+          6.9,
+          6.88,
+          6.91
+        ]
+      ]
+    }
+  },
+  "answers": [
+    {
+      "id": "v401",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first report the observations you chose with their labels and values, then state the relationship they support.",
+      "response": "Between May 12 and May 16, 1997, the 10-year Treasury yield increased from 6.52% to 6.55%, while the 1-month yield remained missing but the 3-month yield rose from 6.52% to 6.55%. These parallel increases across multiple maturities support the relationship that the entire yield curve shifted upward during this period, indicating a general rise in market interest rates.",
+      "stop": "eos"
+    },
+    {
+      "id": "v402",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first report the observations you chose with their labels and values, then state the relationship they support.",
+      "response": "Between May 12 and May 16, 1997, the 10-year yield increased from 6.65% to 6.70%, while the 30-year yield rose slightly from 6.88% to 6.91%. These observations support a positive relationship where longer-term Treasury yields moved in the same direction as shorter-term yields during this period, indicating a broad upward shift in interest rates.",
+      "stop": "eos"
+    },
+    {
+      "id": "v403",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first state the relationship, then report the observations you chose with their labels and values to support it.",
+      "response": "The data reveals a consistent positive correlation between bond maturity and yield, where longer-term securities command higher returns to compensate for increased interest rate risk. For instance, on 1997-05-12, the 1-month yield was null while the 30-year yield was 6.38%, and this upward slope persisted across all dates, with the 30-year rate consistently exceeding the 1-month rate by approximately 1.5 to 2.0 percentage points.",
+      "stop": "eos"
+    },
+    {
+      "id": "v404",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first state the relationship, then report the observations you chose with their labels and values to support it.",
+      "response": "The data reveals a positive correlation between bond maturity and yield, where longer-term securities consistently command higher interest rates than shorter-term ones across the observed dates. For instance, on 1997-05-12, the 1-month yield was null while the 30-year yield was 6.88%, and this spread persisted on 1997-05-16 with the 1-month yield at null and the 30-year yield rising to 6.91%.",
+      "stop": "eos"
+    },
+    {
+      "id": "v405",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first state the relationship, then report the observations you chose with their labels and values to support it.",
+      "response": "Between May 12 and May 15, 1997, the 10-year Treasury yield experienced a notable dip before recovering, falling from 6.64% to 6.23% on May 15 before rising to 6.30% on May 16. This short-term fluctuation occurred alongside similar volatility in other maturities, such as the 3-month yield which dropped from 6.52% to 6.91% over the same period.",
+      "stop": "eos"
+    },
+    {
+      "id": "v406",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first state the relationship, then report the observations you chose with their labels and values to support it.",
+      "response": "Between May 12 and May 15, 1997, the 10-year Treasury yield experienced a notable dip before recovering, falling from 6.64% to 6.23% on May 15 before rising to 6.30% on May 16. This short-term fluctuation occurred alongside similar volatility in other maturities, such as the 3-month yield which dropped from 6.52% to 6.91% over the same period.",
+      "stop": "eos"
+    },
+    {
+      "id": "v407",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first report the observations you chose with their labels and values, then state the relationship they support.",
+      "response": "Between May 12 and May 16, 1997, the 10-year Treasury yield increased from 6.52% to 6.55%, while the 1-month yield remained missing but the 3-month yield rose from 6.52% to 6.55%. These parallel increases across multiple maturities support the relationship that the entire yield curve shifted upward during this period, indicating a general rise in market interest rates.",
+      "stop": "eos"
+    },
+    {
+      "id": "v408",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first report the observations you chose with their labels and values, then state the relationship they support.",
+      "response": "Between May 12 and May 15, 1997, the 10-year yield dropped from 6.64% to 6.23% while the 30-year yield fell more sharply from 6.88% to 5.85%. This pattern supports an inverse relationship between long-term maturities and short-term rates during this period, as the decline in longer-dated yields was proportionally larger than that of shorter-dated instruments.",
+      "stop": "eos"
+    },
+    {
+      "id": "v409",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first report the observations you chose with their labels and values, then state the relationship they support.",
+      "response": "Between May 12 and May 16, 1997, the 10-year yield increased from 6.65% to 6.70%, while the 30-year yield rose slightly from 6.88% to 6.91%. These observations support a positive relationship where longer-term Treasury yields moved in the same direction as shorter-term yields during this period, indicating a broad upward shift in interest rates.",
+      "stop": "eos"
+    },
+    {
+      "id": "v410",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first state the relationship, then report the observations you chose with their labels and values to support it.",
+      "response": "The data reveals a consistent positive correlation between bond maturity and yield, where longer-term securities command higher returns to compensate for increased interest rate risk. For instance, on 1997-05-12, the 1-month yield was null while the 30-year yield was 6.38%, and this upward slope persisted across all dates, with the 30-year rate consistently exceeding the 1-month rate by approximately 1.5 to 2.0 percentage points.",
+      "stop": "eos"
+    },
+    {
+      "id": "v411",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first state the relationship, then report the observations you chose with their labels and values to support it.",
+      "response": "The data reveals a positive correlation between bond maturity and yield, where longer-term securities consistently command higher interest rates than shorter-term ones across the observed dates. For instance, on 1997-05-12, the 1-month yield was null while the 30-year yield was 6.88%, and this spread persisted throughout the week with the 1-month rate at 5.24% on 1997-05-13 compared to a 30-year rate of 6.92%.",
+      "stop": "eos"
+    },
+    {
+      "id": "v412",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first report the observations you chose with their labels and values, then state the relationship they support.",
+      "response": "Between May 12 and May 15, 1997, the 10-year yield dropped from 6.64% to 6.23% while the 30-year yield fell more sharply from 6.88% to 5.85%. This pattern supports an inverse relationship between long-term maturities and short-term rates during this period, as the decline in longer-dated yields was proportionally larger than that of shorter-dated instruments.",
+      "stop": "eos"
+    }
+  ]
+}
