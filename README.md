@@ -4,9 +4,15 @@
 
 ## 当前实验
 
+已补回上次停机时未保存的两组事实核验训练。固定 Qwen3.5-9B 和完整输入，同一批 32 道定性判断题，冻结数位模型直接回答时对 17 道，先举证再判断时对 29 道，其中 26 道的解释也通过核验。真实标签微调组先举证时答对 30 道，连同解释通过 25 道。遮掉数位后没有一段连同理由通过。这组诊断同时改变了指令和输出预算。它表明数值证据能用于核验已有陈述。
+
+**自主解释仍有明显缺口。** 在另一批 16 份输入上，由模型自行选择要说明的关系，真实标签组、错配组和冻结数位组都只通过 2 段。没有证据支持把新检查点设为默认模型。[749 轮方法与实测](docs/qwen_tensor_perception.md#事实核验训练能否迁移到自由解释) · [两组权重与可用命令](records/qwen-evidence/perception-verdict-749/models.json) · [判断原答](records/qwen-evidence/perception-verdict-749/answers.jsonl) · [完整解释](records/qwen-evidence/perception-verdict-749/gpu/evidence-long)
+
+## 数位校准和逻辑式训练对照
+
 本轮把数值输入、关系判断和自由解释分开检验。固定 Qwen3.5-9B，只替换一个数位的嵌入，模型在相同前文下把首选整数位从错误的 `1` 改回 `0`，反向替换又恢复为 `1`。修正数位边界后，模型在 24 个窗口的 44 对不引用数字的陈述中，有 30 对的偏好随数字向正确方向移动，只有 9 对在原表和改数表上都首选真句。它能利用数值证据，但还不能可靠解释整表。[双向替换与独立复验](docs/qwen_tensor_perception.md#一个数位能否改变整段解释) · [校准后的数位权重](records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt)
 
-用三个随机种子比较了先学逻辑式、先学相同事实的自然语言写法和直接微调。三组自由解释均通过 3/48 段，在同一窗口的两份数据上都通过的均为零。默认检查点不变。要试用校准后的数位权重，在下方的对话命令中加上 `--arm place --codec records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt`，省略 `--language`。本轮语言适配器对应原数位权重。[训练与原答](docs/qwen_tensor_perception.md#从已验证的命题迁移到自由说明) · [模型与加载方式](records/qwen-evidence/perception-decoder-746/models.json) · [用量](records/qwen-evidence/perception-decoder-746/resources.json)
+用三个随机种子比较了先学逻辑式、先学相同事实的自然语言写法和直接微调。三组自由解释均通过 3/48 段，在同一窗口的两份数据上都通过的均为零。要试用冻结语言的校准数位接口，在下方的对话命令中加上 `--arm place --codec records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt`，省略 `--language`。746 轮语言适配器对应原数位权重，749 轮对应校准后的数位权重。[训练与原答](docs/qwen_tensor_perception.md#从已验证的命题迁移到自由说明) · [模型与加载方式](records/qwen-evidence/perception-decoder-746/models.json) · [用量](records/qwen-evidence/perception-decoder-746/resources.json)
 
 ## 此前的对照
 
@@ -31,6 +37,17 @@ python -m scripts.qwen_perception_chat --base9 "$QWEN9" \
   --object records/qwen-evidence/perception-744/serving/fields.json \
   --question '这份记录中有哪些量？请用表中证据说明它们的关系。' \
   --question '你的哪项判断最有把握？请给出对应的日期和字段。'
+```
+
+749 轮的例子保留整张周收益表。下面的请求让模型同时检查周内时间顺序和跨周比较。省略 `--language` 及其路径即可使用同一数位接口上的冻结语言模型。[两种输入说明下的中文输出](records/qwen-evidence/perception-verdict-749/gpu/axis) · [算力记录](records/qwen-evidence/perception-verdict-749/resources.json)
+
+```bash
+R=records/qwen-evidence/perception-verdict-749
+python -m scripts.qwen_perception_chat --base9 "$QWEN9" --arm place \
+  --codec records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt \
+  --language "$R/gpu/verdictfit/matched/language.pt" \
+  --object "$R/axis/weekly-display.json" --max-new-tokens 1024 \
+  --question '请分别判断这两个说法，先引用相关观测，再逐项说明依据。第一，第一周 Coal 的收益在周内从低到高一路上涨。第二，从第一周到第二周，Coal 的最高单日收益下降了。'
 ```
 
 要复跑经过整体来源配对训练的数位模型，可直接在同一入口加载数位权重和对应的语言权重。末层 LoRA 共 1,277,952 个参数，完整基座仍取上面的固定快照。[数位权重](records/qwen-evidence/perception-744/places/codec.pt) · [语言权重](records/qwen-evidence/perception-744/gpu/object-alignment/matched/fit/language.pt) · [中文对话原答](records/qwen-evidence/perception-744/gpu/object-alignment/chat.jsonl)

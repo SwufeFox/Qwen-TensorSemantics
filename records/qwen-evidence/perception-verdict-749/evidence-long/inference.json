@@ -1,0 +1,70 @@
+{
+  "arms": {
+    "text": {
+      "questions": 32,
+      "eos": 32,
+      "valid": 32,
+      "median_generated": 493.0,
+      "total_generated": 17167,
+      "min_generated": 223,
+      "max_generated": 881,
+      "prior_steps_preserved": 5120,
+      "seconds": 154.77748650899957,
+      "added_tokens": 12047,
+      "peak": 22262555648,
+      "prefill": 56356,
+      "independent_checks": 4,
+      "batch_agreement": 4
+    },
+    "symmetric": {
+      "questions": 32,
+      "eos": 31,
+      "valid": 31,
+      "median_generated": 486.0,
+      "total_generated": 16980,
+      "min_generated": 303,
+      "max_generated": 1024,
+      "prior_steps_preserved": 5120,
+      "seconds": 168.08274787699975,
+      "added_tokens": 11860,
+      "peak": 22262556160,
+      "prefill": 56356,
+      "independent_checks": 4,
+      "batch_agreement": 4
+    },
+    "matched": {
+      "questions": 32,
+      "eos": 32,
+      "valid": 32,
+      "median_generated": 501.0,
+      "total_generated": 16424,
+      "min_generated": 296,
+      "max_generated": 823,
+      "prior_steps_preserved": 5120,
+      "seconds": 158.1119190710001,
+      "added_tokens": 11304,
+      "peak": 23422543360,
+      "prefill": 56356,
+      "independent_checks": 4,
+      "batch_agreement": 4
+    },
+    "matched_masked": {
+      "questions": 32,
+      "eos": 14,
+      "valid": 14,
+      "median_generated": 1024.0,
+      "total_generated": 24464,
+      "min_generated": 201,
+      "max_generated": 1024,
+      "prior_steps_preserved": 5120,
+      "seconds": 222.7532441039998,
+      "added_tokens": 19344,
+      "peak": 23422543360,
+      "prefill": 56356,
+      "independent_checks": 4,
+      "batch_agreement": 4
+    }
+  },
+  "masked_differences": [],
+  "notes": "Exact sequence prefix verified against all 160 prior IDs per answer. Cost of continuation listed separately from initial generation. Batch checks inspect the first additional token of the first sequence of each unpadded batch, not every position."
+}

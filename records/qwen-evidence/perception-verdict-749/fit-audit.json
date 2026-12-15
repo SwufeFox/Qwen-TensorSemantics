@@ -1,0 +1,43 @@
+{
+  "arms": {
+    "matched": {
+      "checkpoint": "records/qwen-evidence/perception-verdict-749/gpu/verdictfit/matched/language.pt",
+      "sha256": "aaff006423524b1e6350c9b84d02d83a1645f80b284cb7315e93e4d611dc08e9",
+      "initial": "3acef214c426bdb4fa641c93dc2aaad47e317e8cdc69cee165dda5787c043464",
+      "targets": 1152,
+      "steps": 288,
+      "positions": 1090312,
+      "schedule": "d2a1f2e2f3d80f38e31e30d9be1278814f5f08c47bdc80935646f6d93afd9534",
+      "ce_initial": 0.35949867653350037,
+      "ce_final": 0.3338175132456753,
+      "correct_by_epoch": [
+        288,
+        288
+      ],
+      "seconds": 539.0571924080002,
+      "peak_bytes": 32355576320,
+      "trainable": 1277952
+    },
+    "decorrelated": {
+      "checkpoint": "records/qwen-evidence/perception-verdict-749/gpu/verdictfit/decorrelated/language.pt",
+      "sha256": "241751d328ce1e78b116eeec147ae80cc88e8314e8d80e06d69d07623b70ffc5",
+      "initial": "3acef214c426bdb4fa641c93dc2aaad47e317e8cdc69cee165dda5787c043464",
+      "targets": 1152,
+      "steps": 288,
+      "positions": 1090312,
+      "schedule": "d2a1f2e2f3d80f38e31e30d9be1278814f5f08c47bdc80935646f6d93afd9534",
+      "ce_initial": 0.38168292337407667,
+      "ce_final": 0.3496510125696659,
+      "correct_by_epoch": [
+        144,
+        144
+      ],
+      "seconds": 244.1505463799972,
+      "peak_bytes": 32355576320,
+      "trainable": 1277952
+    }
+  },
+  "source": "bec33bf836454c6e9719dd67b8775b95d7e503f207343a9ffc7d7f9f891f0f87",
+  "codec": "efea32248bbe1077fa71377874722e74253839a184bd0e298850a308aa71b12d",
+  "validation": "Compared every prompt, learning rate, target length, layer and input length under both schedules and replayed the 288 claim truths on the original full arrays. Matched sees its correct verdict twice. Each fixed control input receives both labels once."
+}

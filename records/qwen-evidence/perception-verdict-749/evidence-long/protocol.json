@@ -1,0 +1,34 @@
+{
+  "registered": "2026-12-15T12:50:22.495747+00:00",
+  "first": "907acfb07404d8934ca589b9cb44bed921c1d0479a583ac32e784a036992e95c",
+  "first_inference": "f38c107f587d7723567ceae1c636c2d81fd1834d0d2578e5db6a3cd952162b4c",
+  "fact": "All 128 outputs in the first budget hit 160 without a final verdict. Their scores remain in the original directory. This is a separate post hoc length diagnosis.",
+  "continuation": "Keep all 128 first-pass histories including their signed ID sequences. No generated prompt, teacher rationale or model changes. Prefill all original embeddings + original suffix + exact 160 emitted tokens, append up to 864 more tokens from the same decoder. End on first native EOS or a total of 1024. Use length-sorted unpadded batches, feeding any excess prefix tokens before sampling that row. Check stored suffix lengths, model digests, input SHA and resumed prefixes. Reads are conditioned continuations; full prefill in batches may cause slight floating-point changes compared with uninterrupted serial greedy decoding.",
+  "grading": "Native complete greedy answers with EOS. Require final nonempty line matching the literal Answer: true or Answer: false ignoring whitespace, case and a trailing period. Count invalid separately and as incorrect. Score all four choices within each pair. Independently check free evidence against its own complete table without the true label. A stricter outcome requires a correct final verdict and sufficient, correct evidence addressing scope, all material relations and relevant directions, no ungrounded assertion. No hidden labels or adjudicated feedback go to the model. Report both. Mask controls keep numerical signs and layouts. Any batch discrepancies are recorded.",
+  "review_rubric": "c22c4ef5583c732faf90f396fb568e1b1bb0f70c532216493c6d14b79c4719a4",
+  "new_total_budget": 1024,
+  "conditions": [
+    "text",
+    "symmetric",
+    "matched",
+    "matched_masked"
+  ],
+  "priors": {
+    "text": {
+      "summary.json": "d773801762998cfb8e13fe375c78e23e593758e9d45b1672ae7ceb650b54686a",
+      "predictions.jsonl": "ed88e38baf6258e836a9834e6410f736d80af1bb865748b61d0ba9d9d121e2ca"
+    },
+    "symmetric": {
+      "summary.json": "33a70763a46923ba5144897239e21ebb8a2a5d13b8972631c7f9fa2e8ab8b8b8",
+      "predictions.jsonl": "ef09b53fd857ba0bd3ab72860695a0e8bcda17f665fdd36992e68f2cfb159c77"
+    },
+    "matched": {
+      "summary.json": "03929f88a9520c561a3cd4ee2d60de021adef55c6247bc0a56e4710f807b7918",
+      "predictions.jsonl": "996b7a90a26e0ad3049374d5511f1a6940028be5f981a7b853fb7addd63bca23"
+    },
+    "matched_masked": {
+      "summary.json": "befbab2134984871c13bd1d3ad166dbf68136ffac51fc3dbad36a153f2f14a0f",
+      "predictions.jsonl": "cc0d64773e466b56f2d5beaedccffce0f89798a24c875e5f45a87d499a686615"
+    }
+  }
+}

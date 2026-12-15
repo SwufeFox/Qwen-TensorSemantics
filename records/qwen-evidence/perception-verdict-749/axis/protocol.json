@@ -1,0 +1,27 @@
+{
+  "utc": "2026-12-15T14:16:36.628349+00:00",
+  "rationale": "Follow-up diagnosis on a previous direct-chat failure. The existing header already describes an unordered multiset. Is explicit metadata about the canonical display and granularity used when asked about within-cell time? No change to encoding, numbers, prompt selection, fields visible or weights. The extra description clarifies the schema, so any success cannot demonstrate inference without that description.",
+  "test": "On the original multi-turn native input replay the same two prompts, changing only the field definition and comparing to the two prior controls. Measure the exact quote, explanation of order, null, zero and empty distinctions. The model sees its own answers, so first answers may differ too. On the full old two-week bag example ask the identical Chinese question in one turn on both versions. Verify that array order cannot justify daily increases even though the maximum can be compared across weeks. Check each claim independently; no constrained decoding or output repair.",
+  "legend": " Members are printed in ascending value order for display, with missing members last. No timestamps are associated with positions inside a cell. Dates label whole cells.",
+  "rosters": [
+    "symmetric",
+    "matched"
+  ],
+  "native": "records/qwen-evidence/perception-744/serving/unordered.json",
+  "native_questions": [
+    "请用自己的话描述这份记录。先说你选择的观测和日期，再说它们能支持什么结论。只依据这份数据。",
+    "请检查“每个日期都有正的估计值，且同一天的估计能按出现顺序解释为变化趋势”是否成立。区分零、缺失值和没有条目。"
+  ],
+  "week_question": "请分别判断这两个说法，先引用相关观测，再逐项说明依据。第一，第一周 Coal 的收益在周内从低到高一路上涨。第二，从第一周到第二周，Coal 的最高单日收益下降了。",
+  "expected_weekly": {
+    "first_not_established": true,
+    "maxima": [
+      7.89,
+      7.43
+    ]
+  },
+  "previous_sha256": {
+    "symmetric": "3d9ba4960fb2ed0a389b3ad295533043ab78017f21439bbf523c2bb8c6dfd64b",
+    "matched": "b9b5c9fbcb7d4a58544cf573298f9d6ab07e17c81a9a239563639cd89b6857d7"
+  }
+}

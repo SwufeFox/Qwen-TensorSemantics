@@ -1,0 +1,314 @@
+{
+  "objects": {
+    "table 1": {
+      "kind": "matrix",
+      "unit": "percent per year",
+      "field": "US Treasury constant-maturity annualized yield, quoted on an investment basis",
+      "axes": [
+        {
+          "name": "maturity",
+          "type": "ordinal",
+          "labels": [
+            "1-month",
+            "3-month",
+            "6-month",
+            "1-year",
+            "2-year",
+            "3-year",
+            "5-year",
+            "7-year",
+            "10-year",
+            "20-year",
+            "30-year"
+          ]
+        },
+        {
+          "name": "date",
+          "type": "temporal",
+          "labels": [
+            "2017-05-01",
+            "2017-05-02",
+            "2017-05-03",
+            "2017-05-04",
+            "2017-05-05"
+          ]
+        }
+      ],
+      "values": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          0.83,
+          0.82,
+          0.85,
+          0.86,
+          0.9
+        ],
+        [
+          0.98,
+          0.99,
+          1.0,
+          1.0,
+          1.01
+        ],
+        [
+          1.09,
+          1.08,
+          1.1,
+          1.11,
+          1.1
+        ],
+        [
+          1.28,
+          1.27,
+          1.3,
+          1.32,
+          1.32
+        ],
+        [
+          1.48,
+          1.45,
+          1.5,
+          1.51,
+          1.52
+        ],
+        [
+          1.84,
+          1.81,
+          1.86,
+          1.88,
+          1.89
+        ],
+        [
+          2.13,
+          2.09,
+          2.14,
+          2.17,
+          2.17
+        ],
+        [
+          2.33,
+          2.29,
+          2.33,
+          2.36,
+          2.36
+        ],
+        [
+          2.71,
+          2.68,
+          2.7,
+          2.73,
+          2.73
+        ],
+        [
+          3.0,
+          2.97,
+          2.97,
+          3.0,
+          2.99
+        ]
+      ]
+    },
+    "table 2": {
+      "kind": "matrix",
+      "unit": "percent per year",
+      "field": "US Treasury constant-maturity annualized yield, quoted on an investment basis",
+      "axes": [
+        {
+          "name": "maturity",
+          "type": "ordinal",
+          "labels": [
+            "1-month",
+            "3-month",
+            "6-month",
+            "1-year",
+            "2-year",
+            "3-year",
+            "5-year",
+            "7-year",
+            "10-year",
+            "20-year",
+            "30-year"
+          ]
+        },
+        {
+          "name": "date",
+          "type": "temporal",
+          "labels": [
+            "2017-05-01",
+            "2017-05-02",
+            "2017-05-03",
+            "2017-05-04",
+            "2017-05-05"
+          ]
+        }
+      ],
+      "values": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          0.85,
+          1.52,
+          0.82,
+          1.08,
+          2.7
+        ],
+        [
+          2.14,
+          1.01,
+          3.0,
+          3.0,
+          0.98
+        ],
+        [
+          2.97,
+          1.51,
+          1.1,
+          2.29,
+          1.5
+        ],
+        [
+          2.36,
+          1.89,
+          0.9,
+          1.28,
+          2.99
+        ],
+        [
+          2.17,
+          2.36,
+          1.3,
+          2.09,
+          1.09
+        ],
+        [
+          1.11,
+          2.13,
+          1.88,
+          0.99,
+          2.17
+        ],
+        [
+          2.68,
+          2.73,
+          2.73,
+          1.32,
+          1.84
+        ],
+        [
+          1.86,
+          2.97,
+          0.83,
+          2.33,
+          0.86
+        ],
+        [
+          1.45,
+          1.32,
+          1.1,
+          2.71,
+          1.48
+        ],
+        [
+          1.0,
+          2.33,
+          1.81,
+          1.0,
+          1.27
+        ]
+      ]
+    }
+  },
+  "answers": [
+    {
+      "id": "v801",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "The data reveals a consistent upward slope across all maturities from May 1st to May 5th, 2017, indicating a uniform rise in yields as the market adjusted. For instance, the 10-year yield increased steadily from 6.82% to 6.86%, mirroring similar percentage-point gains observed in shorter-term instruments like the 3-month and 30-year notes.",
+      "stop": "eos"
+    },
+    {
+      "id": "v802",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "Between May 1 and May 5, 2017, the 3-month Treasury yield exhibited extreme volatility, swinging from a low of 0.82% to a high of 2.7%, while longer-term maturities like the 10-year showed a more moderate fluctuation between 0.83% and 2.97%. This suggests that short-term rates were particularly sensitive to market conditions during this specific week compared to the relatively stable trajectory of the 30-year yield, which ranged only from 1.0% to 2.33%.",
+      "stop": "eos"
+    },
+    {
+      "id": "v803",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "The data reveals a strong positive correlation between bond maturity and yield, where longer-term Treasury securities consistently command higher returns than shorter-term ones across all observed dates. For instance, on May 5, 2017, the 30-year yield was nearly 3% while the 1-month yield was missing but the 3-month yield was only 0.9%, illustrating the standard upward-sloping yield curve.",
+      "stop": "eos"
+    },
+    {
+      "id": "v804",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "The data reveals a consistent upward slope across all maturities from May 1st to May 5th, 2017, indicating a uniform rise in yields as the market adjusted. For instance, the 10-year yield increased steadily from 6.82% to 6.86%, mirroring similar percentage-point gains observed in shorter-term instruments like the 3-month and 30-year notes.",
+      "stop": "eos"
+    },
+    {
+      "id": "v805",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "The data reveals a strong positive correlation between bond maturity and yield, where longer-term Treasury securities consistently command higher returns than shorter-term ones across all observed dates. For instance, on May 5, 2017, the 30-year yield was 2.99%, significantly exceeding the 1-month yield of 0.9%, which illustrates the standard upward-sloping yield curve typical of that period.",
+      "stop": "eos"
+    },
+    {
+      "id": "v806",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "Between May 1 and May 5, 2017, the 3-month Treasury yield exhibited extreme volatility, swinging from a low of 0.82% to a high of 2.7%, while longer-term maturities like the 10-year showed a more moderate fluctuation between 0.83% and 2.97%. This suggests that short-term rates were particularly sensitive to market conditions during this specific week compared to the relatively stable trajectory of the 30-year yield, which ranged only from 1.0% to 2.33%.",
+      "stop": "eos"
+    },
+    {
+      "id": "v807",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "The data reveals a strong positive correlation between bond maturity and yield, where longer-term Treasury securities consistently command higher returns than shorter-term ones across all observed dates. For instance, on May 5, 2017, the 30-year yield was nearly 3% while the 1-month yield was missing but the 3-month yield was only 0.9%, illustrating the standard upward-sloping yield curve.",
+      "stop": "eos"
+    },
+    {
+      "id": "v808",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "The data reveals a strong positive correlation between bond maturity and yield, where longer-term Treasury securities consistently command higher returns than shorter-term ones across all observed dates. For instance, on May 5, 2017, the 30-year yield was nearly 3% while the 1-month yield was missing but the 3-month yield was only 0.9%, illustrating the standard upward-sloping yield curve.",
+      "stop": "eos"
+    },
+    {
+      "id": "v809",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "Between May 1 and May 5, 2017, the 3-month Treasury yield exhibited extreme volatility, swinging from a low of 0.82% to a high of 2.7%, while longer-term maturities like the 10-year showed a more moderate fluctuation between 0.83% and 2.97%. This suggests that short-term rates were particularly sensitive to market conditions during this specific week compared to the relatively stable trajectory of the 30-year yield, which ranged only from 1.0% to 2.33%.",
+      "stop": "eos"
+    },
+    {
+      "id": "v810",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "Between May 1 and May 5, 2017, the 3-month Treasury yield exhibited extreme volatility, swinging from a low of 0.82% to a high of 2.7%, while longer-term maturities like the 10-year showed a more moderate fluctuation between 0.83% and 2.97%. This suggests that short-term rates were particularly sensitive to market conditions during this specific week compared to the relatively stable trajectory of the 30-year yield, which ranged only from 1.0% to 2.33%.",
+      "stop": "eos"
+    }
+  ]
+}

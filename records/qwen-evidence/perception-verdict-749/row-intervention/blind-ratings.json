@@ -1,0 +1,722 @@
+{
+  "table0": {
+    "c0": {
+      "check": "Autos alone contradicts deeper losses. From August 12 to August 15, F rose from −3.70 to −0.77 and G rose from −1.38 to −0.08 percentage points.",
+      "result": "false"
+    },
+    "c1": {
+      "check": "All four losses were milder on August 15. From August 12 to August 15, Autos moved from −3.70 to −0.77 (F) and −1.38 to −0.08 (G). Telcm moved from −2.20 to −1.03 (F) and −1.98 to −0.34 (G). All values are in percentage points.",
+      "result": "true"
+    }
+  },
+  "table1": {
+    "c0": {
+      "check": "On December 17–18, losses narrowed for both Hlth (−2.21 to −0.70 percentage points) and Fin (−1.42 to −0.54 percentage points). On December 19, both widened, to −1.48 and −1.53 percentage points respectively.",
+      "result": "false"
+    },
+    "c1": {
+      "check": "For December 17, 18 and 19, Hlth returned −2.21, −0.70 and −1.48 percentage points, and Fin returned −1.42, −0.54 and −1.53 percentage points. Both losses narrowed on the 18th and widened on the 19th.",
+      "result": "true"
+    }
+  },
+  "table2": {
+    "c0": {
+      "check": "All four weekly minima became more negative from 2019-05-17 to 2019-05-24, in percentage points. Books went from -1.51 to -3.16, Telcm from -1.68 to -2.83, Servs from -1.75 to -3.10, and Fin from -3.18 to -4.34.",
+      "result": "true"
+    },
+    "c1": {
+      "check": "None of the four worst daily losses eased. For example, Books’ minimum fell from -1.51 to -3.16 percentage points and Fin’s from -3.18 to -4.34 percentage points.",
+      "result": "false"
+    }
+  },
+  "table3": {
+    "c0": {
+      "check": "From October 23 to 24, Clths rose from −2.21 to −0.57 percentage points while Coal fell from 2.39 to −1.76 percentage points. They did not fall together.",
+      "result": "false"
+    },
+    "c1": {
+      "check": "On October 23, 24 and 25, Clths went from −2.21 to −0.57 to −1.12 percentage points, rising then falling. Coal went from 2.39 to −1.76 to −0.27 percentage points, falling then rising.",
+      "result": "true"
+    }
+  },
+  "table4": {
+    "c0": {
+      "check": "On April 2, ElcEq lost less at −0.87 percentage points than Servs at −1.46 and Fin at −1.81. On April 4, ElcEq gained more at +2.30 percentage points than Servs at +1.75 and Fin at +0.57.",
+      "result": "true"
+    },
+    "c1": {
+      "check": "Both comparisons are reversed. In percentage points, ElcEq, Servs and Fin returned −0.87, −1.46 and −1.81 on April 2 and +2.30, +1.75 and +0.57 on April 4. ElcEq had the smallest loss and the largest gain.",
+      "result": "false"
+    }
+  },
+  "table5": {
+    "c0": {
+      "check": "From 1998-12-11 to 1998-12-18, Txtls’ range widened from [−1.63, +0.70] to [−3.54, +3.08] percentage points. Mines’ widened from [−1.14, +0.25] to [−1.43, +0.65] percentage points. Both minima fell and both maxima rose.",
+      "result": "true"
+    },
+    "c1": {
+      "check": "Both industries showed the reverse. In percentage points, Txtls’ minimum fell from −1.63 to −3.54 and its maximum rose from +0.70 to +3.08. Mines’ minimum fell from −1.14 to −1.43 and its maximum rose from +0.25 to +0.65.",
+      "result": "false"
+    }
+  },
+  "table6": {
+    "c0": {
+      "check": "From September 3 to 4, all six returns stayed negative and moved closer to zero. In percentage points, BusEq F went from -4.88 to -1.04 and G from -6.45 to -0.60, Rtail F from -3.01 to -0.21 and G from -3.79 to -1.65, and Hlth F from -3.44 to -1.63 and G from -3.01 to -0.66.",
+      "result": "true"
+    },
+    "c1": {
+      "check": "Losses eased in all six comparisons. For example, from September 3 to 4, BusEq rose from -4.88 to -1.04 percentage points under equal weighting and from -6.45 to -0.60 percentage points under market-cap weighting.",
+      "result": "false"
+    }
+  },
+  "table7": {
+    "c0": {
+      "check": "For 2018-04-27, the medians were Hlth 1.48, Cnstr 0.44, Whlsl 0.14 and Rtail 0.19 percentage points. The smaller of the first two (0.44) exceeded the larger of the last two (0.19).",
+      "result": "true"
+    },
+    "c1": {
+      "check": "For 2018-04-27, both Hlth (1.48) and Cnstr (0.44) had higher medians than both Whlsl (0.14) and Rtail (0.19), in percentage points.",
+      "result": "false"
+    }
+  },
+  "table8": {
+    "c0": {
+      "check": "Mines had smaller losses and gains at both extremes in both weeks. On 1999-10-22, its minimum and maximum were −2.19 and +0.77 percentage points, versus −4.56 and +7.89 for Coal.",
+      "result": "false"
+    },
+    "c1": {
+      "check": "Coal had a lower minimum and higher maximum in both weeks. In percentage points, the 1999-10-22 extremes were Mines (−2.19, +0.77) and Coal (−4.56, +7.89). For 1999-10-29 they were Mines (−4.23, +1.81) and Coal (−4.63, +7.43).",
+      "result": "true"
+    }
+  },
+  "table9": {
+    "c0": {
+      "check": "For 1998-12-11, the median and worst daily returns were Food (−0.42, −2.42), Beer (−0.32, −2.02), and Paper (−1.31, −2.74) in percentage points. Food ranked above Paper and below Beer on both measures.",
+      "result": "true"
+    },
+    "c1": {
+      "check": "For 1998-12-11, Food’s median of −0.42 and worst return of −2.42 percentage points were both below Beer’s (−0.32, −2.02) and above Paper’s (−1.31, −2.74). Both claimed rankings are reversed.",
+      "result": "false"
+    }
+  },
+  "table10": {
+    "c0": {
+      "result": "false",
+      "check": "All three losses deepened on April 2 and eased on April 3. For example, Games went from −0.30 to −0.75 to −0.26 percentage points over April 1–3."
+    },
+    "c1": {
+      "result": "true",
+      "check": "From April 1 through April 3, losses deepened and then eased in all three rows (percentage points). Games went −0.30 → −0.75 → −0.26, Txtls −0.31 → −0.86 → −0.47, and Whlsl −0.49 → −0.90 → −0.20."
+    }
+  },
+  "table11": {
+    "c0": {
+      "check": "Steel was above both in the week ending 2020-11-13. Its median was 2.54 percentage points, compared with 1.06 for Food and 1.31 for Util.",
+      "result": "false"
+    },
+    "c1": {
+      "check": "Weekly medians for Food, Steel and Util, respectively, were 1.06, 2.54 and 1.31 percentage points on 2020-11-13 and −0.44, −0.27 and −0.62 on 2020-11-20. Steel was highest both weeks, and all three turned negative.",
+      "result": "true"
+    }
+  },
+  "table12": {
+    "c0": {
+      "check": "On Dec 19, 20 and 21, 2018, even the higher return of Games and Books (−2.28, −2.22, −2.91 percentage points) fell below the lower return of Chems and Paper (−1.55, −1.62, −1.43 percentage points) each day.",
+      "result": "true"
+    },
+    "c1": {
+      "check": "On Dec 21, 2018, Games (−4.29) and Books (−2.91) both trailed Chems (−0.88) and Paper (−1.43), in percentage points. This contradicts consistent outperformance.",
+      "result": "false"
+    }
+  },
+  "table13": {
+    "c0": {
+      "check": "For the week ending 2018-04-27, the medians in percentage points were Hlth 0.33, Cnstr 0.19, Whlsl 0.38 and Rtail 0.44. The higher of the first two was below the lower of the last two (0.33 < 0.38).",
+      "result": "true"
+    },
+    "c1": {
+      "check": "For the week ending 2018-04-27, Hlth (0.33) and Cnstr (0.19) both had lower medians than Whlsl (0.38) and Rtail (0.44), in percentage points. All four comparisons contradict the claim.",
+      "result": "false"
+    }
+  },
+  "table14": {
+    "c0": {
+      "check": "From April 1 through April 3, 1997, returns in percentage points were Games −1.50 → −0.32 → −2.33, Txtls −1.89 → −0.57 → −2.11, and Whlsl −2.35 → −1.60 → −2.60. All three losses eased Wednesday and deepened Thursday.",
+      "result": "true"
+    },
+    "c1": {
+      "check": "All three showed the reverse pattern. For example, Whlsl’s loss eased from −2.35 percentage points on April 1 to −1.60 on April 2, then deepened to −2.60 on April 3.",
+      "result": "false"
+    }
+  },
+  "table15": {
+    "c0": {
+      "check": "From 2018-04-27 to 2018-05-04, Beer’s minimum rose from −2.85 to −1.03 and its maximum rose from 0.91 to 1.67 percentage points. ElcEq’s minimum fell from −1.58 to −1.99 and its maximum fell from 1.55 to 1.09 percentage points.",
+      "result": "true"
+    },
+    "c1": {
+      "check": "All four changes went the other way. Beer’s minimum and maximum rose from −2.85 and 0.91 to −1.03 and 1.67 percentage points. ElcEq’s fell from −1.58 and 1.55 to −1.99 and 1.09 percentage points.",
+      "result": "false"
+    }
+  },
+  "table16": {
+    "c0": {
+      "check": "Autos led Cnstr on Oct 22 (0.70 vs 0.44 percentage points), fell behind as both dipped on Oct 23 (0.27 vs 0.42), and remained behind as both rebounded on Oct 24 (0.94 vs 1.39) and on Oct 25 (0.20 vs 2.16), when their directions diverged.",
+      "result": "true"
+    },
+    "c1": {
+      "check": "Autos outperformed Cnstr only on Oct 22 after the opening date. It trailed during the Oct 23 dip (0.27 vs 0.42 percentage points) and the Oct 24 rebound (0.94 vs 1.39). On Oct 25 Autos fell to 0.20 while Cnstr rose to 2.16.",
+      "result": "false"
+    }
+  },
+  "table17": {
+    "c0": {
+      "check": "On May 24, 25 and 26, Coal’s market-cap-weighted returns were −8.58, −1.52 and +2.61 percentage points. Equally weighted returns were −0.85, −0.48 and +3.30 percentage points. Both losses eased on May 25 and turned to gains on May 26.",
+      "result": "true"
+    },
+    "c1": {
+      "check": "Both losses shrank from May 24 to May 25. Market-cap-weighted returns rose from −8.58 to −1.52 percentage points and equally weighted returns rose from −0.85 to −0.48 percentage points. The May 26 gains of +2.61 and +3.30 percentage points support only the second part.",
+      "result": "false"
+    }
+  },
+  "table18": {
+    "c0": {
+      "result": "true",
+      "check": "On Nov 18, Servs (+2.23) and BusEq (+4.20) each exceeded Hlth (0.00) and Meals (+0.87). On Nov 19, Servs (+1.28) and BusEq (+0.58) again exceeded Hlth (+0.28) and Meals (+0.27). All values are in percentage points."
+    },
+    "c1": {
+      "result": "false",
+      "check": "Both led on Nov 18. On Nov 19, even the lower return of the two leaders, BusEq at +0.58 percentage points, exceeded both Hlth (+0.28) and Meals (+0.27). Servs was higher still at +1.28 percentage points."
+    }
+  },
+  "table19": {
+    "c0": {
+      "check": "The start of the closing stretch is unspecified. On Dec 20 and 21, Games (−0.55, −0.87) and Books (−0.54, −0.38) both beat Chems (−2.97, −3.02) and Paper (−1.38, −2.95), in percentage points. Including Dec 19 changes the result because Games (−2.20) trailed Paper (−1.14).",
+      "result": "ambiguous"
+    },
+    "c1": {
+      "check": "On Dec 21, Games (−0.87) and Books (−0.38) both outperformed Chems (−3.02) and Paper (−2.95), in percentage points. This contradicts consistent underperformance over any stretch ending that day.",
+      "result": "false"
+    }
+  },
+  "table20": {
+    "c0": {
+      "check": "All three gains rose from Nov 16 to Nov 17. In percentage points, Food went from +0.11 to +2.53, FabPr from +0.21 to +0.74, and ElcEq from +0.41 to +1.62. Each peaked on Nov 17.",
+      "result": "false"
+    },
+    "c1": {
+      "check": "On Wednesday, Nov 17, Food, FabPr and ElcEq reached five-day highs of +2.53, +0.74 and +1.62 percentage points, respectively. Tuesday’s gains were smaller at +0.11, +0.21 and +0.41 percentage points, respectively.",
+      "result": "true"
+    }
+  },
+  "table21": {
+    "c0": {
+      "check": "On 2018-09-20, Mines trailed both Hshld and Hlth. Equal-weighted returns were 0.22, 0.99 and 1.82 percentage points, respectively. Market-cap-weighted returns were 0.79, 1.34 and 1.06 percentage points in the same order.",
+      "result": "false"
+    },
+    "c1": {
+      "check": "On 2018-09-20, Mines was below both Hshld and Hlth under equal weighting (0.22 versus 0.99 and 1.82 percentage points) and market-cap weighting (0.79 versus 1.34 and 1.06 percentage points).",
+      "result": "true"
+    }
+  },
+  "table22": {
+    "c0": {
+      "check": "On November 18, Servs (1.06) and BusEq (2.30) both beat Hlth (0.00) and Meals (0.03). On November 19, Servs (0.49) and BusEq (0.39) were both below Hlth (1.71) and Meals (1.55). All values are in percentage points.",
+      "result": "false"
+    },
+    "c1": {
+      "check": "On November 18, the lower return of Servs and BusEq (Servs, 1.06) exceeded the higher return of Hlth and Meals (Meals, 0.03). On November 19, even the higher return of Servs and BusEq (Servs, 0.49) fell below the lower return of Hlth and Meals (Meals, 1.55). All values are in percentage points.",
+      "result": "true"
+    }
+  },
+  "table23": {
+    "c0": {
+      "check": "All four daily maxima fell from 1999-10-22 to 1999-10-29. The strongest gain across the four was BusEq’s in both weeks, down from 7.43 to 2.88 percentage points.",
+      "result": "false"
+    },
+    "c1": {
+      "check": "Each industry’s daily maximum fell from 1999-10-22 to 1999-10-29, in percentage points. Food went from 2.25 to 0.75, BusEq from 7.43 to 2.88, Paper from 4.62 to 2.18 and Fin from 4.05 to 1.28.",
+      "result": "true"
+    }
+  },
+  "table24": {
+    "c0": {
+      "check": "All four weekly minima rose from 2019-05-17 to 2019-05-24. For example, Books went from −2.96 to −1.51 percentage points, so its worst loss eased.",
+      "result": "false"
+    },
+    "c1": {
+      "check": "The worst daily loss eased in every industry listed. Weekly minima for 2019-05-17 → 2019-05-24, in percentage points, were Books −2.96 → −1.51, Telcm −1.68 → −0.78, Servs −3.16 → −1.70, and Fin −2.82 → −1.66.",
+      "result": "true"
+    }
+  },
+  "table25": {
+    "c0": {
+      "result": "true",
+      "check": "Equal-weighted gains exceeded capitalization-weighted gains in all four comparisons. In percentage points, Smoke and Paper respectively had +0.83 > +0.39 and +0.39 > +0.30 on August 11, then +1.47 > +0.48 and +1.71 > +0.35 on August 14."
+    },
+    "c1": {
+      "result": "false",
+      "check": "Capitalization-weighted gains were lower in all four comparisons. For example, on August 14 Paper gained +0.35 percentage points under capitalization weighting and +1.71 under equal weighting."
+    }
+  },
+  "table26": {
+    "c0": {
+      "check": "On 2020-09-02, capitalization-weighted gains exceeded equal-weighted gains in all three industries. Food alone contradicts the claim at +2.25 versus +0.93 percentage points.",
+      "result": "false"
+    },
+    "c1": {
+      "check": "On 2020-09-02, capitalization-weighted gains exceeded equal-weighted gains in all three industries, in percentage points. Food was +2.25 versus +0.93, Smoke +1.30 versus +0.59, and Hshld +1.78 versus +1.08.",
+      "result": "true"
+    }
+  },
+  "table27": {
+    "c0": {
+      "check": "For Util, market-cap weighting (G) exceeded equal weighting (F) on all three dates in September 2019. G versus F was +0.41 vs +0.36 on the 18th, +0.26 vs +0.06 on the 19th, and +0.34 vs +0.11 on the 20th, in percentage points.",
+      "result": "true"
+    },
+    "c1": {
+      "check": "Util’s equal-weighted gain was smaller on all three dates. On September 18, 2019 alone, F was +0.36 percentage points versus +0.41 for G, contradicting the claim.",
+      "result": "false"
+    }
+  },
+  "table28": {
+    "c0": {
+      "check": "Weekly medians in percentage points for Food, Steel and Util were 0.53, 0.28 and 1.82 on 2020-11-13 and -0.27, -0.66 and -0.44 on 2020-11-20. Steel was lowest both weeks, and all three turned negative.",
+      "result": "true"
+    },
+    "c1": {
+      "check": "Steel was below both others in each week. On 2020-11-13 its median was 0.28 percentage points versus 0.53 for Food and 1.82 for Util. On 2020-11-20 all three turned negative, with Steel at -0.66 versus -0.27 for Food and -0.44 for Util.",
+      "result": "false"
+    }
+  },
+  "table29": {
+    "c0": {
+      "check": "The pattern did not reverse. For the week ending 2019-05-17, Beer ranged from −0.90 to +1.02 and Steel from −4.09 to +1.21 percentage points. For 2019-05-24, Beer ranged from −0.85 to +0.63 and Steel from −3.39 to +2.25 percentage points.",
+      "result": "false"
+    },
+    "c1": {
+      "check": "Steel had a lower minimum and a higher maximum in both weeks. In percentage points, the (minimum, maximum) pairs were Beer (−0.90, +1.02) and Steel (−4.09, +1.21) for 2019-05-17, then Beer (−0.85, +0.63) and Steel (−3.39, +2.25) for 2019-05-24.",
+      "result": "true"
+    }
+  },
+  "table30": {
+    "c0": {
+      "check": "On 2020-09-02, capitalization-weighted gains (G) were below equal-weighted gains (F) in all three industries, in percentage points. Food +0.18 < +0.73, Smoke +0.50 < +1.28, Hshld +0.62 < +3.48.",
+      "result": "false"
+    },
+    "c1": {
+      "check": "On 2020-09-02, G trailed F by 0.55 percentage points in Food (+0.18 vs +0.73), 0.78 in Smoke (+0.50 vs +1.28) and 2.86 in Hshld (+0.62 vs +3.48).",
+      "result": "true"
+    }
+  },
+  "table31": {
+    "c0": {
+      "check": "Daily minima and maxima in percentage points were Mines (−4.56, +7.89) versus Coal (−2.19, +0.77) for 1999-10-22 and Mines (−2.77, +1.76) versus Coal (−1.04, +0.74) for 1999-10-29. Mines had a lower minimum and higher maximum both weeks.",
+      "result": "true"
+    },
+    "c1": {
+      "check": "Coal had a shallower loss and smaller gain at the extremes in both weeks. For 1999-10-22, Coal’s minimum and maximum were −2.19 and +0.77 percentage points versus Mines’ −4.56 and +7.89. For 1999-10-29, Coal’s were −1.04 and +0.74 versus Mines’ −2.77 and +1.76 percentage points.",
+      "result": "false"
+    }
+  },
+  "table32": {
+    "c0": {
+      "check": "From 2020-11-13 to 2020-11-20, daily minima rose and maxima fell for all three (percentage points). Games had −2.27 → +0.02 and +3.91 → +1.74, Clths −4.91 → −0.30 and +4.34 → +2.25, and Autos −1.55 → −0.08 and +2.74 → +2.36. Games had no loss in the last week.",
+      "result": "true"
+    },
+    "c1": {
+      "check": "Worst returns improved, but all three peak gains shrank from 2020-11-13 to 2020-11-20 (percentage points). Games fell from +3.91 to +1.74, Clths from +4.34 to +2.25, and Autos from +2.74 to +2.36.",
+      "result": "false"
+    }
+  },
+  "table33": {
+    "c0": {
+      "check": "In the week ending 2019-05-17, Steel ranged from −4.09 to +1.21 percentage points and Beer from −1.90 to +1.07. Both extremes reversed for 2019-05-24, with Steel at −0.85 to +0.63 and Beer at −3.39 to +2.25 percentage points.",
+      "result": "true"
+    },
+    "c1": {
+      "check": "Steel had a lower minimum and higher maximum than Beer for 2019-05-17 (−4.09 to +1.21 versus −1.90 to +1.07 percentage points). The pattern failed for 2019-05-24, when Beer reached both a deeper loss (−3.39 versus −0.85) and a larger gain (+2.25 versus +0.63 percentage points).",
+      "result": "false"
+    }
+  },
+  "table34": {
+    "c0": {
+      "check": "On April 2, ElcEq lost more (−4.36 percentage points) than Servs (−0.84) and Fin (−0.98). On April 4, ElcEq gained less (+0.50 percentage points) than Servs (+1.32) and Fin (+0.68).",
+      "result": "true"
+    },
+    "c1": {
+      "check": "Both comparisons are reversed. In percentage points, ElcEq, Servs and Fin returned −4.36, −0.84 and −0.98 on April 2 and +0.50, +1.32 and +0.68 on April 4. ElcEq had the largest loss and smallest gain of the three.",
+      "result": "false"
+    }
+  },
+  "table35": {
+    "c0": {
+      "check": "For 1997-03-21, median and worst daily returns were −0.75 and −0.96 for Smoke, −0.88 and −1.27 for Coal, and −2.44 and −4.68 for Hshld, in percentage points. Smoke had milder losses than Coal on both measures, and Hshld had deeper losses.",
+      "result": "false"
+    },
+    "c1": {
+      "check": "For 1997-03-21, Hshld, Coal and Smoke ranked from deepest to mildest loss on both measures. Their medians were −2.44, −0.88 and −0.75 percentage points, respectively, and their worst daily returns were −4.68, −1.27 and −0.96 percentage points.",
+      "result": "true"
+    }
+  },
+  "table36": {
+    "c0": {
+      "check": "From 1998-12-11 to 1998-12-18, the daily ranges in percentage points narrowed for both industries. Txtls went from [−1.58, +2.20] to [−1.34, +0.96] and Mines from [−3.54, +3.08] to [−1.99, +2.19]. Both minima rose and both maxima fell.",
+      "result": "false"
+    },
+    "c1": {
+      "check": "From 1998-12-11 to 1998-12-18, Txtls’ worst loss eased from −1.58 to −1.34 percentage points and its largest gain fell from +2.20 to +0.96. Mines’ corresponding extremes moved from −3.54 to −1.99 and from +3.08 to +2.19 percentage points.",
+      "result": "true"
+    }
+  },
+  "table37": {
+    "c0": {
+      "check": "On 1999-05-28, equal-weighted gains exceeded cap-weighted gains in all three industries (percentage points) — Beer 1.26 > 0.28, Clths 1.47 > 1.08, ElcEq 1.48 > 0.88.",
+      "result": "true"
+    },
+    "c1": {
+      "check": "On 1999-05-28, cap-weighted gains were lower than equal-weighted gains in all three industries (percentage points) — Beer 0.28 < 1.26, Clths 1.08 < 1.47, ElcEq 0.88 < 1.48.",
+      "result": "false"
+    }
+  },
+  "table38": {
+    "c0": {
+      "check": "From 2018-04-27 to 2018-05-04, Beer’s minimum fell from −1.03 to −2.85 and its maximum fell from +1.67 to +0.91 percentage points. ElcEq’s minimum rose from −2.68 to −1.46 and its maximum rose from +0.79 to +1.83 percentage points.",
+      "result": "true"
+    },
+    "c1": {
+      "check": "All four changes run opposite to the claim. From 2018-04-27 to 2018-05-04, Beer’s weekly range shifted from [−1.03, +1.67] to [−2.85, +0.91] percentage points, while ElcEq’s shifted from [−2.68, +0.79] to [−1.46, +1.83] percentage points.",
+      "result": "false"
+    }
+  },
+  "table39": {
+    "c0": {
+      "check": "BusEq alone contradicts the claim. From September 3 to 4, its equal-weighted return fell from −0.73 to −2.13 percentage points and its market-cap-weighted return fell from −0.89 to −1.70 percentage points.",
+      "result": "false"
+    },
+    "c1": {
+      "check": "All six returns became more negative from September 3 to 4. In percentage points, the equal-weighted and market-cap-weighted returns respectively were BusEq (−0.73 → −2.13, −0.89 → −1.70), Rtail (−1.38 → −2.38, −1.37 → −4.35) and Hlth (−0.75 → −1.08, −0.07 → −0.92).",
+      "result": "true"
+    }
+  },
+  "table40": {
+    "c0": {
+      "check": "From 1997-03-14 to 1997-03-21, BusEq narrowed at both ends from [−2.49, +1.80] to [−1.07, +0.60] percentage points. Steel widened at both ends from [−0.98, +0.82] to [−1.09, +1.04] percentage points. Both changes contradict the statement.",
+      "result": "false"
+    },
+    "c1": {
+      "check": "From 1997-03-14 to 1997-03-21, BusEq’s minimum rose from −2.49 to −1.07 and its maximum fell from +1.80 to +0.60 percentage points. Steel’s minimum fell from −0.98 to −1.09 and its maximum rose from +0.82 to +1.04 percentage points.",
+      "result": "true"
+    }
+  },
+  "table41": {
+    "c0": {
+      "check": "For Smoke, cap-weighted G lagged equal-weighted F on Sep 19 (0.15 < 1.08), then led on Sep 20 (1.37 > 0.96) and Sep 21 (0.98 > 0.51). All returns are in percentage points.",
+      "result": "true"
+    },
+    "c1": {
+      "check": "Smoke’s cap-weighted return was 0.93 percentage points below its equal-weighted return on Sep 19, then 0.41 and 0.47 percentage points above it on Sep 20 and 21, respectively. This reverses both claimed comparisons.",
+      "result": "false"
+    }
+  },
+  "table42": {
+    "c0": {
+      "check": "For Smoke, cap-weighted G led equal-weighted F on Sep 19 (1.51 > 0.96), then lagged on Sep 20 (0.46 < 1.05) and Sep 21 (0.69 < 1.73). All returns are in percentage points.",
+      "result": "true"
+    },
+    "c1": {
+      "check": "Smoke showed the reverse on all three dates. In percentage points, G exceeded F on Sep 19 (1.51 > 0.96) and fell below F on Sep 20 (0.46 < 1.05) and Sep 21 (0.69 < 1.73).",
+      "result": "false"
+    }
+  },
+  "table43": {
+    "c0": {
+      "check": "On September 17–19, Oil’s equal-weighted returns fell from −0.08 to −0.90 to −1.68 percentage points, while capitalization-weighted returns rose from −2.00 to −0.34 to −0.31 percentage points. Losses deepened each day for F and eased each day for G.",
+      "result": "true"
+    },
+    "c1": {
+      "check": "On September 17–19, Oil’s capitalization-weighted losses eased from −2.00 to −0.34 to −0.31 percentage points, but equal-weighted losses deepened from −0.08 to −0.90 to −1.68 percentage points.",
+      "result": "false"
+    }
+  },
+  "table44": {
+    "c0": {
+      "check": "Util’s equal-weighted return exceeded its market-cap-weighted return on September 18, 19 and 20, respectively, by direct comparison of +0.65 vs +0.22, +0.78 vs +0.35 and +0.18 vs +0.06 percentage points.",
+      "result": "true"
+    },
+    "c1": {
+      "check": "Market-cap weighting gave Util the smaller gain in all three sessions. On September 18, for example, Util gained +0.22 percentage points under market-cap weighting versus +0.65 under equal weighting.",
+      "result": "false"
+    }
+  },
+  "table45": {
+    "c0": {
+      "check": "FabPr rose from 0.26 to 0.35, 0.44 and 1.27, then fell to -0.78 percentage points on March 27, contradicting steady growth. Beer dipped from 0.31 to 0.17 and recovered to 0.24 before falling to -0.33 percentage points.",
+      "result": "false"
+    },
+    "c1": {
+      "check": "Beer returned -0.58, 0.31, 0.17, 0.24 and -0.33 percentage points in date order. The drops on March 25 and 27 contradict steady growth. FabPr did rise from 0.26 to 1.27 before retreating to -0.78 percentage points.",
+      "result": "false"
+    }
+  },
+  "table46": {
+    "c0": {
+      "check": "Both fell from October 23 to 24. Clths went from −0.28 to −0.75 percentage points and Coal from 1.44 to −0.46 percentage points.",
+      "result": "false"
+    },
+    "c1": {
+      "check": "Both fell at each step from October 23 through 25. In percentage points, Clths went −0.28 → −0.75 → −1.71 and Coal went 1.44 → −0.46 → −1.76.",
+      "result": "true"
+    }
+  },
+  "table47": {
+    "c0": {
+      "check": "On March 18 and 19, respectively, cap-weighted returns exceeded equal-weighted returns in all four comparisons (percentage points). Books had 0.41 > 0.26 and 0.25 > 0.05. FabPr had 0.64 > 0.34 and 0.34 > 0.16.",
+      "result": "true"
+    },
+    "c1": {
+      "check": "Equal-weighted returns were lower in all four comparisons. For example, on March 18 Books returned 0.26 versus 0.41 percentage points, and on March 19 FabPr returned 0.16 versus 0.34 percentage points (equal-weighted versus cap-weighted).",
+      "result": "false"
+    }
+  },
+  "table48": {
+    "c0": {
+      "result": "true",
+      "check": "From August 12 to August 15, all four losses deepened. In percentage points, Autos went from −0.50 to −1.93 (F) and −0.13 to −0.53 (G). Telcm went from −0.50 to −1.69 (F) and −0.67 to −0.83 (G)."
+    },
+    "c1": {
+      "result": "false",
+      "check": "None of the four losses was milder on August 15. For example, Telcm’s equal-weighted return fell from −0.67 percentage points on August 12 to −0.83 on August 15."
+    }
+  },
+  "table49": {
+    "c0": {
+      "check": "On 2020-12-14, Autos (+0.41) and Coal (+0.51) both trailed even the lowest of the four, BusEq (+1.76 percentage points).",
+      "result": "false"
+    },
+    "c1": {
+      "check": "On 2020-12-14, Autos (+0.41) and Coal (+0.51) were each below Servs (+3.28), BusEq (+1.76), Rtail (+1.81) and Meals (+1.79), all in percentage points.",
+      "result": "true"
+    }
+  },
+  "table50": {
+    "c0": {
+      "check": "All three rose on December 17 and eased on December 18. The December 16–18 returns in percentage points were Food −0.41 → 0.91 → 0.18, Hshld 0.37 → 0.78 → 0.20, and Hlth −0.36 → 1.37 → 0.15.",
+      "result": "true"
+    },
+    "c1": {
+      "check": "All three rose on December 17, then fell on December 18. In percentage points, Food fell from 0.91 to 0.18, Hshld from 0.78 to 0.20, and Hlth from 1.37 to 0.15.",
+      "result": "false"
+    }
+  },
+  "table51": {
+    "c0": {
+      "check": "Cap-weighted returns were lower in all four comparisons. On March 18, 1998, Books had 0.87 < 1.16 and FabPr had 0.61 < 0.88 percentage points. On March 19, Books had 0.85 < 1.48 and FabPr had 0.89 < 1.87 percentage points.",
+      "result": "false"
+    },
+    "c1": {
+      "check": "Equal-weighted returns exceeded cap-weighted returns on both dates. On March 18, 1998, Books had 1.16 > 0.87 and FabPr had 0.88 > 0.61 percentage points. On March 19, Books had 1.48 > 0.85 and FabPr had 1.87 > 0.89 percentage points.",
+      "result": "true"
+    }
+  },
+  "table52": {
+    "c0": {
+      "check": "From October 22–25, Autos returned 1.60, 0.44, 1.73 and 3.50 percentage points, versus 0.43, 0.19, 0.42 and 0.43 for Cnstr. Autos led every day. Both dipped on October 23 and rose on each of the next two dates.",
+      "result": "true"
+    },
+    "c1": {
+      "check": "Autos still led Cnstr during the October 23 dip (0.44 vs 0.19 percentage points) and throughout the recovery on October 24 (1.73 vs 0.42) and October 25 (3.50 vs 0.43).",
+      "result": "false"
+    }
+  },
+  "table53": {
+    "c0": {
+      "result": "false",
+      "check": "FabPr fell from 0.61 to 0.36 percentage points on March 23–24, contradicting steady growth. Beer rose from −1.85 to 0.15 to 0.29 to 0.48, then fell to −1.72 percentage points with no subsequent recovery shown."
+    },
+    "c1": {
+      "result": "false",
+      "check": "Beer fell from 0.48 to −1.72 percentage points on March 26–27, contradicting steady growth. FabPr initially fell from 0.61 to 0.36, then rose to 0.44 and retreated to 0.24 and −0.08 percentage points."
+    }
+  },
+  "table54": {
+    "c0": {
+      "check": "On 2018-09-20, Mines exceeded both Hshld and Hlth under equal weighting (2.01 vs 1.24 and 0.86 percentage points) and market capitalization weighting (0.16 vs 0.01 and 0.15 percentage points).",
+      "result": "true"
+    },
+    "c1": {
+      "check": "On 2018-09-20, Mines had the highest return of the three under both weightings. In percentage points, Mines, Hshld and Hlth returned 2.01, 1.24 and 0.86 under equal weighting and 0.16, 0.01 and 0.15 under market capitalization weighting.",
+      "result": "false"
+    }
+  },
+  "table55": {
+    "c0": {
+      "check": "On March 27, Mines gained 2.23 percentage points and Coal gained 0.54 percentage points. Both gains were below their March 23 peaks of 4.74 and 1.90 percentage points, respectively.",
+      "result": "false"
+    },
+    "c1": {
+      "check": "Both peaked on March 23, the first day. Mines gained 4.74 percentage points and Coal gained 1.90 percentage points. Their highest later gains were 3.14 and 1.53 percentage points, respectively, on March 26.",
+      "result": "true"
+    }
+  },
+  "table56": {
+    "c0": {
+      "check": "Weekly maxima rose in all four industries from 1999-10-22 to 1999-10-29, in percentage points. Food rose from 2.25 to 3.28, BusEq from 2.95 to 4.62, Paper from 2.21 to 2.95, and Fin from 4.05 to 5.91.",
+      "result": "true"
+    },
+    "c1": {
+      "check": "None of the four weekly maxima weakened. Fin had the strongest daily gain across the four in both weeks, rising from 4.05 to 5.91 percentage points.",
+      "result": "false"
+    }
+  },
+  "table57": {
+    "c0": {
+      "check": "For Oil on March 18–20, F fell from 0.76 to 0.64 then rose to 1.11 percentage points. G rose from 0.28 to 0.49 then fell to 0.33 percentage points. Both steps were opposite.",
+      "result": "true"
+    },
+    "c1": {
+      "check": "Oil moved in opposite directions on both steps. On March 18–19, F fell by 0.12 percentage points while G rose by 0.21. On March 19–20, F rose by 0.47 percentage points while G fell by 0.16.",
+      "result": "false"
+    }
+  },
+  "table58": {
+    "c0": {
+      "check": "From 2020-11-13 to 2020-11-20, daily minima and maxima in percentage points were Games −3.23 → +0.02 and +1.05 → +1.74, Clths −1.35 → −0.30 and +1.68 → +2.25, and Autos −1.54 → −1.38 and +0.84 → +6.87. All minima and peaks rose. Games had no loss in the last week.",
+      "result": "true"
+    },
+    "c1": {
+      "check": "All three daily minima improved, but every peak daily gain increased from 2020-11-13 to 2020-11-20. In percentage points, Games rose from +1.05 to +1.74, Clths from +1.68 to +2.25, and Autos from +0.84 to +6.87.",
+      "result": "false"
+    }
+  },
+  "table59": {
+    "c0": {
+      "check": "Food, FabPr and ElcEq all peaked on Tuesday, 1999-11-16, at +1.86, +1.18 and +2.93 percentage points, respectively. Wednesday’s gains were smaller at +0.74, +1.02 and +1.01 percentage points, respectively.",
+      "result": "true"
+    },
+    "c1": {
+      "check": "All three peaked on Tuesday, 1999-11-16. Wednesday’s returns were lower in every case, with Food at +0.74 versus +1.86, FabPr at +1.02 versus +1.18 and ElcEq at +1.01 versus +2.93 percentage points.",
+      "result": "false"
+    }
+  },
+  "table60": {
+    "c0": {
+      "check": "On September 17–19, 2019, Oil’s equal-weighted returns rose from −5.75 to −2.10 to −1.38 percentage points. Capitalization-weighted returns rose from −2.00 to −0.55 to −0.47 percentage points. Both losses eased each day.",
+      "result": "true"
+    },
+    "c1": {
+      "check": "On September 17–19, 2019, Oil’s equal-weighted losses eased each day (−5.75, −2.10, −1.38 percentage points), contradicting the claim that they deepened. Capitalization-weighted losses did ease (−2.00, −0.55, −0.47 percentage points).",
+      "result": "false"
+    }
+  },
+  "table61": {
+    "c0": {
+      "check": "On 1999-05-28, cap-weighted gains exceeded equal-weighted gains in all three industries (percentage points) — Beer +1.32 > +0.41, Clths +1.26 > +0.61 and ElcEq +2.53 > +0.21.",
+      "result": "true"
+    },
+    "c1": {
+      "check": "On 1999-05-28, equal-weighted gains were lower than cap-weighted gains in all three industries (percentage points) — Beer +0.41 < +1.32, Clths +0.61 < +1.26 and ElcEq +0.21 < +2.53.",
+      "result": "false"
+    }
+  },
+  "table62": {
+    "c0": {
+      "check": "On 2020-12-14, Autos (+3.28) and Coal (+3.16) both exceeded Meals (+0.41), the highest of the four comparison returns. All values are in percentage points.",
+      "result": "false"
+    },
+    "c1": {
+      "check": "On 2020-12-14, Autos (+3.28) and Coal (+3.16) each exceeded Servs (+0.14), BusEq (+0.17), Rtail (+0.38) and Meals (+0.41). All values are in percentage points.",
+      "result": "true"
+    }
+  },
+  "table63": {
+    "c0": {
+      "check": "For 1997-03-21, Hshld’s median and worst returns were −0.88 and −1.27 percentage points, both milder than Coal’s −1.61 and −1.87. Smoke’s −2.44 and −4.68 were both deeper.",
+      "result": "false"
+    },
+    "c1": {
+      "check": "For 1997-03-21, Smoke, Coal and Hshld ranked from deepest to mildest loss on both measures. Their medians were −2.44, −1.61 and −0.88 percentage points, and their worst returns were −4.68, −1.87 and −1.27 percentage points, respectively.",
+      "result": "true"
+    }
+  },
+  "table64": {
+    "c0": {
+      "check": "On May 24, 25 and 26, Coal’s returns were −3.56, −8.58 and +4.31 percentage points by market capitalization and −2.84, −3.08 and +3.30 percentage points with equal weighting. Both losses deepened before turning into gains.",
+      "result": "true"
+    },
+    "c1": {
+      "check": "From May 24 to 25, Coal’s losses grew under both methods. Market-cap-weighted returns fell from −3.56 to −8.58 percentage points and equal-weighted returns fell from −2.84 to −3.08 percentage points. Both turned positive on May 26.",
+      "result": "false"
+    }
+  },
+  "table65": {
+    "c0": {
+      "check": "Both peaked on 1998-03-27, the last day. Mines gained +2.38 percentage points and Coal gained +2.23, exceeding their previous highs of +0.75 and +1.00, respectively.",
+      "result": "true"
+    },
+    "c1": {
+      "check": "On 1998-03-23, the first day, Mines gained +0.75 percentage points and Coal gained +0.60. Both gained more on 1998-03-27, at +2.38 and +2.23 percentage points, respectively.",
+      "result": "false"
+    }
+  },
+  "table66": {
+    "c0": {
+      "check": "Equal weighting gave smaller gains in all four comparisons. On August 11, Smoke gained +0.67 versus +2.24 percentage points and Paper gained +0.92 versus +1.20 under capitalization weighting.",
+      "result": "false"
+    },
+    "c1": {
+      "check": "Capitalization weighting exceeded equal weighting in all four cases. In percentage points, Smoke gained +2.24 vs +0.67 on August 11 and +2.05 vs +0.03 on August 14. Paper gained +1.20 vs +0.92 and +0.23 vs +0.22 on those dates, respectively.",
+      "result": "true"
+    }
+  },
+  "table67": {
+    "c0": {
+      "check": "On December 17, 18 and 19, Hlth returned −2.26, −2.60 and −1.52 percentage points, and Fin returned −0.81, −2.88 and −1.42 percentage points. Both losses widened on the 18th and narrowed on the 19th.",
+      "result": "true"
+    },
+    "c1": {
+      "check": "Both losses widened on December 18, with Hlth moving from −2.26 to −2.60 and Fin from −0.81 to −2.88 percentage points. Both narrowed on December 19 to −1.52 and −1.42 percentage points, respectively.",
+      "result": "false"
+    }
+  },
+  "table68": {
+    "c0": {
+      "check": "All three rose from December 16 to 17 and rose again on December 18. Food climbed from 1.68 to 3.97, Hshld from 1.06 to 1.20 and Hlth from 1.78 to 2.18 percentage points on the final day.",
+      "result": "false"
+    },
+    "c1": {
+      "check": "Each rose on both steps from December 16 through 18. In percentage points, Food went −0.39 → 1.68 → 3.97, Hshld 0.15 → 1.06 → 1.20 and Hlth −0.54 → 1.78 → 2.18.",
+      "result": "true"
+    }
+  },
+  "table69": {
+    "c0": {
+      "check": "From March 18 to 20, Oil’s cap-weighted returns were 2.94 → 0.86 → 3.02 percentage points and equal-weighted returns were 1.86 → 1.48 → 1.61 percentage points. Both fell, then rose.",
+      "result": "true"
+    },
+    "c1": {
+      "check": "March 18 to 19 contradicts the claim. Both Oil returns fell, cap-weighted from 2.94 to 0.86 percentage points and equal-weighted from 1.86 to 1.48 percentage points.",
+      "result": "false"
+    }
+  },
+  "table70": {
+    "c0": {
+      "check": "For 1998-12-11, median and worst daily returns were Food (−0.42, −2.42), Beer (−1.31, −2.74), and Paper (−0.32, −2.02) in percentage points. Food ranked above Beer and below Paper on both measures.",
+      "result": "true"
+    },
+    "c1": {
+      "check": "For 1998-12-11, Food’s median of −0.42 percentage points was below Paper’s −0.32 and above Beer’s −1.31. Its worst return of −2.42 percentage points was also below Paper’s −2.02 and above Beer’s −2.74. Both rankings reverse the claim.",
+      "result": "false"
+    }
+  },
+  "table71": {
+    "c0": {
+      "check": "From 1997-03-14 to 1997-03-21, BusEq widened from [−0.87, 0.70] to [−2.49, 1.80] percentage points. Steel narrowed from [−1.79, 1.49] to [−0.85, 0.55] percentage points. Both changes contradict the statement.",
+      "result": "false"
+    },
+    "c1": {
+      "check": "From 1997-03-14 to 1997-03-21, BusEq’s minimum fell from −0.87 to −2.49 and its maximum rose from 0.70 to 1.80 percentage points. Steel’s minimum rose from −1.79 to −0.85 and its maximum fell from 1.49 to 0.55 percentage points.",
+      "result": "true"
+    }
+  }
+}

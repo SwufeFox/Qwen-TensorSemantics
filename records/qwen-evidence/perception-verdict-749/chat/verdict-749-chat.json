@@ -1,0 +1,110 @@
+[
+  {
+    "name": "verdict-749-chat-fields-symmetric",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_chat",
+      "--base9",
+      "base",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--object",
+      "records/qwen-evidence/perception-744/serving/fields.json",
+      "--max-new-tokens",
+      "1024",
+      "--question",
+      "这两个字段随时间有什么共同点和差异？请先列出你依据的观测，再说明它们能支持什么结论。只依据这份数据。",
+      "--question",
+      "有人说，对每个对象和每一天，g 都比 f 大。请核对证据再回答，并说明例外。"
+    ],
+    "requires": [
+      "output/decoder-746/chat/fields-symmetric.jsonl"
+    ],
+    "telemetry": true,
+    "capture": "output/decoder-746/chat/fields-symmetric.jsonl"
+  },
+  {
+    "name": "verdict-749-chat-fields-matched",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_chat",
+      "--base9",
+      "base",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--language",
+      "output/decoder-746/verdictfit/matched/language.pt",
+      "--object",
+      "records/qwen-evidence/perception-744/serving/fields.json",
+      "--max-new-tokens",
+      "1024",
+      "--question",
+      "这两个字段随时间有什么共同点和差异？请先列出你依据的观测，再说明它们能支持什么结论。只依据这份数据。",
+      "--question",
+      "有人说，对每个对象和每一天，g 都比 f 大。请核对证据再回答，并说明例外。"
+    ],
+    "requires": [
+      "output/decoder-746/chat/fields-matched.jsonl"
+    ],
+    "telemetry": true,
+    "capture": "output/decoder-746/chat/fields-matched.jsonl"
+  },
+  {
+    "name": "verdict-749-chat-unordered-symmetric",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_chat",
+      "--base9",
+      "base",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--object",
+      "records/qwen-evidence/perception-744/serving/unordered.json",
+      "--max-new-tokens",
+      "1024",
+      "--question",
+      "请用自己的话描述这份记录。先说你选择的观测和日期，再说它们能支持什么结论。只依据这份数据。",
+      "--question",
+      "请检查“每个日期都有正的估计值，且同一天的估计能按出现顺序解释为变化趋势”是否成立。区分零、缺失值和没有条目。"
+    ],
+    "requires": [
+      "output/decoder-746/chat/unordered-symmetric.jsonl"
+    ],
+    "telemetry": true,
+    "capture": "output/decoder-746/chat/unordered-symmetric.jsonl"
+  },
+  {
+    "name": "verdict-749-chat-unordered-matched",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_chat",
+      "--base9",
+      "base",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--language",
+      "output/decoder-746/verdictfit/matched/language.pt",
+      "--object",
+      "records/qwen-evidence/perception-744/serving/unordered.json",
+      "--max-new-tokens",
+      "1024",
+      "--question",
+      "请用自己的话描述这份记录。先说你选择的观测和日期，再说它们能支持什么结论。只依据这份数据。",
+      "--question",
+      "请检查“每个日期都有正的估计值，且同一天的估计能按出现顺序解释为变化趋势”是否成立。区分零、缺失值和没有条目。"
+    ],
+    "requires": [
+      "output/decoder-746/chat/unordered-matched.jsonl"
+    ],
+    "telemetry": true,
+    "capture": "output/decoder-746/chat/unordered-matched.jsonl"
+  }
+]

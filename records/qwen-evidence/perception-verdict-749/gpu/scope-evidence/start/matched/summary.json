@@ -1,0 +1,193 @@
+{
+  "arm": "place",
+  "split": "test",
+  "limit_scenes": null,
+  "data_sha256": {
+    "test.cases.jsonl": "7da2c40954983849fadeb508e563f1d7479fd2618f05c27fe30170893f53444a",
+    "test.objects.jsonl": "011cdc29c00cfb19af782d46e3e5a8ab2d9c3704f02165abfec4c15c814b7229"
+  },
+  "pretrained": {
+    "model": "Qwen/Qwen3.5-9B",
+    "requested_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "local_source": "/content/tensor-verdict-749/base",
+    "loader_commit": null,
+    "torch": "2.14.1+cu130",
+    "transformers": "5.3.0",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "config_digests": {
+      "config.json": "d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05",
+      "model.safetensors.index.json": "26d3539b516be613f39563617cb9d33b3f83d401298125be392c80cefb8f7fe5",
+      "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8"
+    }
+  },
+  "adapter_sha256": "efea32248bbe1077fa71377874722e74253839a184bd0e298850a308aa71b12d",
+  "adapter_path": "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+  "language_sha256": "aaff006423524b1e6350c9b84d02d83a1645f80b284cb7315e93e4d611dc08e9",
+  "scalar_only": false,
+  "open_thinking": false,
+  "shared_model_setup_seconds": 13.637741587000164,
+  "cache_checks": [
+    {
+      "id": "9924309596989bb9b6",
+      "cached": 1206,
+      "uncached": 1206,
+      "match": true
+    },
+    {
+      "id": "2be19ca6e86ca4a5f3",
+      "cached": 1206,
+      "uncached": 1206,
+      "match": true
+    },
+    {
+      "id": "cc7c941e21f513bdbd",
+      "cached": 1206,
+      "uncached": 1206,
+      "match": true
+    }
+  ],
+  "cache_fallback": null,
+  "independent_objects": 0,
+  "batch_objects": false,
+  "batch_checks": [],
+  "batch_fallback": null,
+  "answer_style": "direct",
+  "max_new_tokens": {
+    "boolean": 24,
+    "open": 1
+  },
+  "eos_token_ids": [
+    248044,
+    248046
+  ],
+  "decoding": "native full-vocabulary greedy until EOS or length",
+  "batch_size": 1,
+  "timings": {
+    "input_seconds": 237.53028558899496,
+    "generation_seconds": 0.08084058900021773,
+    "cache_check_seconds": 0.7100539079983719,
+    "suffix_tokens_interleaved_with_generation": 0
+  },
+  "overall": {
+    "total": 56,
+    "boolean": 0,
+    "correct": 0,
+    "accuracy": null,
+    "invalid": 0,
+    "wrong_polarity": 0,
+    "boolean_missing": 0,
+    "open": 56,
+    "open_missing": 0,
+    "truncated": 56,
+    "open_truncated": 56
+  },
+  "paired": {
+    "flip": {
+      "total": 0,
+      "both_parsed": 0,
+      "both_correct": 0
+    },
+    "invariance": {
+      "total": 0,
+      "both_parsed": 0,
+      "both_correct": 0
+    },
+    "by_worlds": [],
+    "full_question_groups": {
+      "total": 0,
+      "all_correct": 0,
+      "unmatched_singletons": 0
+    }
+  },
+  "format_counts": {
+    "open": 56
+  },
+  "by_family": {
+    "claim": {
+      "total": 56,
+      "boolean": 0,
+      "correct": 0,
+      "accuracy": null,
+      "invalid": 0,
+      "wrong_polarity": 0,
+      "boolean_missing": 0,
+      "open": 56,
+      "open_missing": 0,
+      "truncated": 56,
+      "open_truncated": 56,
+      "paired": {
+        "flip": {
+          "total": 0,
+          "both_parsed": 0,
+          "both_correct": 0
+        },
+        "invariance": {
+          "total": 0,
+          "both_parsed": 0,
+          "both_correct": 0
+        },
+        "by_worlds": [],
+        "full_question_groups": {
+          "total": 0,
+          "all_correct": 0,
+          "unmatched_singletons": 0
+        }
+      }
+    }
+  },
+  "by_shape": {
+    "set:30x2": {
+      "total": 56,
+      "boolean": 0,
+      "correct": 0,
+      "accuracy": null,
+      "invalid": 0,
+      "wrong_polarity": 0,
+      "boolean_missing": 0,
+      "open": 56,
+      "open_missing": 0,
+      "truncated": 56,
+      "open_truncated": 56,
+      "paired": {
+        "flip": {
+          "total": 0,
+          "both_parsed": 0,
+          "both_correct": 0
+        },
+        "invariance": {
+          "total": 0,
+          "both_parsed": 0,
+          "both_correct": 0
+        },
+        "by_worlds": [],
+        "full_question_groups": {
+          "total": 0,
+          "all_correct": 0,
+          "unmatched_singletons": 0
+        }
+      }
+    }
+  },
+  "full_scenes": {
+    "total": 0,
+    "all_correct": 0
+  },
+  "full_objects": {
+    "total": 0,
+    "all_correct": 0
+  },
+  "predictions_sha256": "50870b8e3ab6081141013e08e93c921c3ebbea79ff5399c692f4d1c357f04167",
+  "runtime": {
+    "base": "Qwen/Qwen3.5-9B",
+    "hidden_size": 4096,
+    "peak_cuda_allocated_bytes": 18523798528,
+    "peak_cuda_reserved_bytes": 18578669568
+  },
+  "arm_seconds": 238.36628216600002,
+  "objects": 28,
+  "total_prompt_tokens": 132328,
+  "total_generated_tokens": 56,
+  "extra_decision_input_positions": 0,
+  "extra_decision_generated_tokens": 0
+}

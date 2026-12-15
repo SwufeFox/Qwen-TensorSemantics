@@ -1,0 +1,102 @@
+{
+  "summary": {
+    "text": {
+      "overall": {
+        "direct": {
+          "individual": 17,
+          "fixed_claim_both": 1,
+          "all_four": 0
+        },
+        "correct": {
+          "individual": 30,
+          "fixed_claim_both": 14,
+          "all_four": 7
+        },
+        "grounded": {
+          "individual": 25,
+          "fixed_claim_both": 12,
+          "all_four": 5
+        }
+      },
+      "valid": 32,
+      "adequate": 25,
+      "gains": 14,
+      "losses": 1
+    },
+    "symmetric": {
+      "overall": {
+        "direct": {
+          "individual": 17,
+          "fixed_claim_both": 1,
+          "all_four": 0
+        },
+        "correct": {
+          "individual": 29,
+          "fixed_claim_both": 13,
+          "all_four": 6
+        },
+        "grounded": {
+          "individual": 26,
+          "fixed_claim_both": 11,
+          "all_four": 4
+        }
+      },
+      "valid": 31,
+      "adequate": 28,
+      "gains": 14,
+      "losses": 2
+    },
+    "matched": {
+      "overall": {
+        "direct": {
+          "individual": 17,
+          "fixed_claim_both": 2,
+          "all_four": 0
+        },
+        "correct": {
+          "individual": 30,
+          "fixed_claim_both": 14,
+          "all_four": 7
+        },
+        "grounded": {
+          "individual": 25,
+          "fixed_claim_both": 11,
+          "all_four": 5
+        }
+      },
+      "valid": 32,
+      "adequate": 25,
+      "gains": 13,
+      "losses": 0
+    },
+    "matched_masked": {
+      "overall": {
+        "direct": {
+          "individual": 16,
+          "fixed_claim_both": 0,
+          "all_four": 0
+        },
+        "correct": {
+          "individual": 7,
+          "fixed_claim_both": 0,
+          "all_four": 0
+        },
+        "grounded": {
+          "individual": 0,
+          "fixed_claim_both": 0,
+          "all_four": 0
+        }
+      },
+      "valid": 14,
+      "adequate": 0,
+      "gains": 3,
+      "losses": 12
+    }
+  },
+  "restricted": "Only 8 deterministically sampled source windows. The prompt and output budget both differ from the direct request. The two arms never saw the decisions of the other. An evidence judgment plus a valid correct final response is required for grounded. The direct answer is evaluated from the prior frozen raw runs.",
+  "denominators": {
+    "answers": 32,
+    "fixed_claim_pairs": 16,
+    "source_pairs": 8
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "utc": "2026-12-15T12:23:15.589202+00:00",
+  "reason": "First-token truth supervision may learn a label prior without generating observations. Test the language base and trained model on the same quantitative inputs and unquoted relationship claims while allowing in-context evidence before a verdict. This diagnostic is separate from both raw verdict accuracy and autonomous generation.",
+  "reference": [
+    "https://aclanthology.org/2025.findings-emnlp.135.pdf",
+    "https://aclanthology.org/2026.surgellm-1.21.pdf"
+  ],
+  "sampling": "One hash-selected verified relationship pair for each of the four layouts and each period 19xx and 20xx. Choose smallest SHA256 of string 749 rationale check, newline, pair id. Keep both claims and worlds. Selection before reviewing new outputs. Measures presentation on eight windows only, not a new holdout.",
+  "samples": {
+    "daily/19": {
+      "options": [
+        "holdout-02-1",
+        "holdout-02-2",
+        "holdout-10-1",
+        "holdout-10-2",
+        "holdout-18-1",
+        "holdout-18-2"
+      ],
+      "selected": "holdout-10-1"
+    },
+    "daily/20": {
+      "options": [
+        "holdout-06-1",
+        "holdout-06-2",
+        "holdout-14-1",
+        "holdout-14-2",
+        "holdout-22-1",
+        "holdout-22-2"
+      ],
+      "selected": "holdout-22-1"
+    },
+    "unordered/19": {
+      "options": [
+        "holdout-01-1",
+        "holdout-01-2",
+        "holdout-09-1",
+        "holdout-09-2",
+        "holdout-17-1",
+        "holdout-17-2"
+      ],
+      "selected": "holdout-01-1"
+    },
+    "unordered/20": {
+      "options": [
+        "holdout-05-1",
+        "holdout-05-2",
+        "holdout-13-1",
+        "holdout-13-2",
+        "holdout-21-1",
+        "holdout-21-2"
+      ],
+      "selected": "holdout-21-1"
+    },
+    "two-fields/19": {
+      "options": [
+        "holdout-03-1",
+        "holdout-03-2",
+        "holdout-11-1",
+        "holdout-11-2",
+        "holdout-19-1",
+        "holdout-19-2"
+      ],
+      "selected": "holdout-19-2"
+    },
+    "two-fields/20": {
+      "options": [
+        "holdout-07-1",
+        "holdout-07-2",
+        "holdout-15-1",
+        "holdout-15-2",
+        "holdout-23-1",
+        "holdout-23-2"
+      ],
+      "selected": "holdout-23-2"
+    },
+    "treasury/19": {
+      "options": [
+        "holdout-04-1",
+        "holdout-12-2",
+        "holdout-20-1",
+        "holdout-20-2"
+      ],
+      "selected": "holdout-20-2"
+    },
+    "treasury/20": {
+      "options": [
+        "holdout-08-2",
+        "holdout-16-1",
+        "holdout-16-2",
+        "holdout-24-2"
+      ],
+      "selected": "holdout-08-2"
+    }
+  },
+  "conditions": [
+    "text",
+    "symmetric",
+    "matched",
+    "matched_masked"
+  ],
+  "direct": "Use the serial verdict outputs already planned for exactly these questions. No claim or number editing and no crop. Conditioning changes instruction as well as generation budget. Do not attribute a difference solely to additional tokens.",
+  "prompt": "Is the following statement supported by the observations?\n{}\nCite the relevant observations and explain your judgment briefly. Use only this table. End on a separate line with Answer: true or Answer: false.",
+  "rule": "Native complete greedy answers with EOS. Require final nonempty line matching the literal Answer: true or Answer: false ignoring whitespace, case and a trailing period. Count invalid separately and as incorrect. Score all four choices within each pair. Independently check free evidence against its own complete table without the true label. A stricter outcome requires a correct final verdict and sufficient, correct evidence addressing scope, all material relations and relevant directions, no ungrounded assertion. No hidden labels or adjudicated feedback go to the model. Report both. Mask controls keep numerical signs and layouts. Any batch discrepancies are recorded.",
+  "generated_limit": 160,
+  "exposure": "Two matched worlds, two claims. Full paired input lengths identical. 128 answers, no replacement of failure. This is a diagnostic of whether a broader supervision target is justified, not a model selection criterion.",
+  "inputs": {
+    "records/qwen-evidence/perception-verdict-749/evidence/test.objects.jsonl": "0cc5eaf0d7ba5cd3e85d2f26b4e7211e39f535020daa9de830c9642ce4e9040d",
+    "records/qwen-evidence/perception-verdict-749/evidence/test.cases.jsonl": "a28d11a9acf4b09134762ffee87f93f1c02e0b01981d8b03ae139c9690b88ad6",
+    "records/qwen-evidence/perception-verdict-749/evidence/local-key.jsonl": "17e52eb2258a37c3294fc344b1082a63cc4d275e1245ea3817d888d333cc800b"
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "counts": {
+    "text": {
+      "exposed": {
+        "correct": 24,
+        "all_four": 0,
+        "true_votes": 48,
+        "valid": 48,
+        "both_per_claim": 0,
+        "reverse_per_claim": 0,
+        "positive": 13,
+        "ties": 0
+      },
+      "family": {
+        "correct": 64,
+        "all_four": 0,
+        "true_votes": 128,
+        "valid": 128,
+        "both_per_claim": 0,
+        "reverse_per_claim": 0,
+        "positive": 49,
+        "ties": 1
+      },
+      "qualitative": {
+        "correct": 92,
+        "all_four": 0,
+        "true_votes": 168,
+        "valid": 176,
+        "both_per_claim": 5,
+        "reverse_per_claim": 1,
+        "positive": 51,
+        "ties": 7
+      }
+    },
+    "symmetric": {
+      "exposed": {
+        "correct": 24,
+        "all_four": 0,
+        "true_votes": 48,
+        "valid": 48,
+        "both_per_claim": 0,
+        "reverse_per_claim": 0,
+        "positive": 12,
+        "ties": 0
+      },
+      "family": {
+        "correct": 64,
+        "all_four": 0,
+        "true_votes": 128,
+        "valid": 128,
+        "both_per_claim": 0,
+        "reverse_per_claim": 0,
+        "positive": 51,
+        "ties": 1
+      },
+      "qualitative": {
+        "correct": 93,
+        "all_four": 0,
+        "true_votes": 169,
+        "valid": 176,
+        "both_per_claim": 5,
+        "reverse_per_claim": 0,
+        "positive": 54,
+        "ties": 5
+      }
+    },
+    "masked": {
+      "exposed": {
+        "correct": 24,
+        "all_four": 0,
+        "true_votes": 48,
+        "valid": 48,
+        "both_per_claim": 0,
+        "reverse_per_claim": 0,
+        "positive": 0,
+        "ties": 24
+      },
+      "family": {
+        "correct": 64,
+        "all_four": 0,
+        "true_votes": 128,
+        "valid": 128,
+        "both_per_claim": 0,
+        "reverse_per_claim": 0,
+        "positive": 0,
+        "ties": 64
+      },
+      "qualitative": {
+        "correct": 88,
+        "all_four": 0,
+        "true_votes": 168,
+        "valid": 176,
+        "both_per_claim": 0,
+        "reverse_per_claim": 0,
+        "positive": 0,
+        "ties": 88
+      }
+    },
+    "matched": {
+      "exposed": {
+        "correct": 25,
+        "all_four": 0,
+        "true_votes": 23,
+        "valid": 48,
+        "both_per_claim": 2,
+        "reverse_per_claim": 1,
+        "positive": 8,
+        "ties": 9
+      },
+      "family": {
+        "correct": 80,
+        "all_four": 5,
+        "true_votes": 50,
+        "valid": 128,
+        "both_per_claim": 17,
+        "reverse_per_claim": 1,
+        "positive": 39,
+        "ties": 11
+      },
+      "qualitative": {
+        "correct": 92,
+        "all_four": 1,
+        "true_votes": 12,
+        "valid": 176,
+        "both_per_claim": 5,
+        "reverse_per_claim": 1,
+        "positive": 50,
+        "ties": 13
+      }
+    },
+    "decorrelated": {
+      "exposed": {
+        "correct": 26,
+        "all_four": 0,
+        "true_votes": 36,
+        "valid": 48,
+        "both_per_claim": 4,
+        "reverse_per_claim": 2,
+        "positive": 5,
+        "ties": 14
+      },
+      "family": {
+        "correct": 71,
+        "all_four": 2,
+        "true_votes": 77,
+        "valid": 128,
+        "both_per_claim": 14,
+        "reverse_per_claim": 7,
+        "positive": 21,
+        "ties": 33
+      },
+      "qualitative": {
+        "correct": 99,
+        "all_four": 1,
+        "true_votes": 51,
+        "valid": 176,
+        "both_per_claim": 13,
+        "reverse_per_claim": 2,
+        "positive": 38,
+        "ties": 40
+      }
+    },
+    "matched_masked": {
+      "exposed": {
+        "correct": 24,
+        "all_four": 0,
+        "true_votes": 4,
+        "valid": 48,
+        "both_per_claim": 0,
+        "reverse_per_claim": 0,
+        "positive": 0,
+        "ties": 24
+      },
+      "family": {
+        "correct": 64,
+        "all_four": 0,
+        "true_votes": 14,
+        "valid": 128,
+        "both_per_claim": 0,
+        "reverse_per_claim": 0,
+        "positive": 0,
+        "ties": 64
+      },
+      "qualitative": {
+        "correct": 88,
+        "all_four": 0,
+        "true_votes": 2,
+        "valid": 176,
+        "both_per_claim": 0,
+        "reverse_per_claim": 0,
+        "positive": 0,
+        "ties": 88
+      }
+    }
+  },
+  "token_ids_replayed": 2112,
+  "quarters_recomputed": 528,
+  "equal_prompt_positions": 352,
+  "private_judgments": "858b2f80e226646b2da3ffdd16bfdc9c96537fa3f33e4e0a0388391ac4f6e204",
+  "verified_true_false_token_ids": {
+    "true": 1802,
+    "false": 3721
+  },
+  "checks": "Decoded complete native sequences independently with the pinned tokenizer. Matched all 352 prompt lengths across the six arms. Equal token IDs and first-token scores on every masked source pair. Recomputed six-year paired sign flips on 24 source means."
+}

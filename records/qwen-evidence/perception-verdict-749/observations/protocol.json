@@ -1,0 +1,23 @@
+{
+  "registered": "2026-12-15T13:00:49.147581+00:00",
+  "motivation": "On eight other windows a supplied statement with sufficient generation length raised the direct text decision count to 30/32. Is correctness also improved when no statement is supplied, and when speaker chooses their own subject? This is a separate test of general explanation on the prior open cohort.",
+  "existing_prompt": "9f001a79371b1d62d190ef65e2944b9f67ba75239fe358e65c47a0c7b51c8ae5",
+  "prompt": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first report the observations you chose with their labels and values, then state the relationship they support.",
+  "cohort": "All 8 1996 and 2017 source windows, both arrays. Same 16 full objects as the open evaluation. Reuse all 80 original short-request responses, all of which finished naturally. No supplied claims, rankings, selectors or task-specific heads. No label key on device.",
+  "models": [
+    "text",
+    "symmetric",
+    "matched",
+    "decorrelated",
+    "blank"
+  ],
+  "conditions": "Use native direct greedy answers, up to 1024 tokens from the start. All prior ordinary open answers completed with EOS by 160 tokens. Do not force or repair any output. Compare actual end-to-end outcomes; the instruction and budget differ. Use same exact-text, calibrated symmetric, matched, decorrelated weights, and blank mask. The blank here uses the same original native mask codec as its prior open answer.",
+  "criteria": "Interleave the five new and five reused conditions in both anonymous paired reads and one single-source audit under the original rubric. Count meaningful, attributable, fully grounded and complete answers including a denominator for both arrays, plus original changes and losses. Examine instability on regraded identical answers; do not select the best run. No claims about new independent sources.",
+  "prior": "112352d24c30818f8ef59d4ce6cb0b08c06f7a475fdc9664fa8f1e7001fe998d",
+  "reviews": [
+    "1c90ca58a426aa8a69e7250640cdbfad1da77fffd25740d7e73eafd8aa013da5",
+    "3aad7730f116d1ae44d7b39b8b51d721f4c192fafb7533f44ba909db57dbd541"
+  ],
+  "objects": "8ad99066d50da25e8ae1c087d7ff993e272b3d68daa67c87a13a77617dd404a8",
+  "cases": "221f779128b1174484b02c8ba7a921440d898624117dd43252b3811bf4c05bf5"
+}

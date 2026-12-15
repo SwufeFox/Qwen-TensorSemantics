@@ -1,5 +1,16 @@
 # 原始研究核对
 
+## 事实核验与证据范围
+
+| 研究 | 对本项目的启发和限制 |
+| --- | --- |
+| [Eisenschlos 等，Findings of EMNLP 2020](https://aclanthology.org/2020.findings-emnlp.27.pdf) | 作者把表格蕴涵放在中间训练阶段，再检验问答迁移。749 轮在完整张量上监督真假，用同一组输入各见一次正确和错误标签作对照。训练陈述在两个版本上分别执行，核实真假确实相反。 |
+| [Table-Text Alignment，Findings of EMNLP 2025](https://aclanthology.org/2025.findings-emnlp.135.pdf) | 作者让标注者给出核验论断所需的表格单元，观察到判断正确和找对证据经常分离。本项目另评理由是否充分，以及调换不同区域对模型回答的影响。推理时仍给全表，不提供参考证据。 |
+| [TabFaith，SURGeLLM 2026](https://aclanthology.org/2026.surgellm-1.21.pdf) | 论文区分数值、关系、比较、时间和归属错误，并研究定位和编辑错误片段。这里采用已有的数值、定性与范围、无依据推断评分。匿名核验只在模型回答后进行，不修订回答。 |
+| [Yeo 等，EMNLP 2025](https://aclanthology.org/2025.emnlp-main.529.pdf) | 论文通过替换激活研究回答与解释。本项目在输入端交叉替换陈述涉及的行与其余行，测量外部行为的变化。该对照不能证明模型内部采用了何种算法。 |
+
+[核验训练与对照](../records/qwen-evidence/perception-decoder-746/verdictfit/protocol.json) · [举证诊断](../records/qwen-evidence/perception-verdict-749/evidence/protocol.json) · [行级干预](../records/qwen-evidence/perception-verdict-749/row-intervention/protocol.json)
+
 ## 从完整张量生成有依据的解释
 
 | 研究与核对位置 | 作者如何处理这个问题 | 与本项目的关系和限制 |

@@ -1,0 +1,20 @@
+{
+  "utc": "2026-12-15T12:33:13.511753+00:00",
+  "motivation": "The original pair intervention moves all observed digits together. A correct flip cannot establish that the model used the named measurements. This is an exploratory causal specificity test after seeing the text, frozen and matched training verdicts, before considering any partial swaps.",
+  "source": "858b2f80e226646b2da3ffdd16bfdc9c96537fa3f33e4e0a0388391ac4f6e204",
+  "cases": "543222aee707ab94560a67ea24f2fcf86b1f1ecb556c3db8607ae8c04ebc9a3a",
+  "objects": "7caf4f4a801306afd7a46b43ad8aaa632895a948742dda8c662f84c71752e640",
+  "conditions": [
+    "symmetric",
+    "matched",
+    "decorrelated"
+  ],
+  "location": "No model, prompt, label or decoding changes. Use the full Qwen input for every intervention. The anonymous table ID and role tag are never rendered. Keep data and row descriptions of all rows, all columns, all members, signs and missingness. On the two existing inputs A=(named A, other A), B=(named B, other B), additionally cross the two row groups to build AB=(named A, other B) and BA=(named B, other A). Each individual row is taken intact from the appropriate observed or counterfactual version. These hybrid tables are synthetic and do not retain the global value histogram. No intervention is proposed as an inference-time routing method.",
+  "roster": "All 32 explicitly labeled formal family pairs plus all 36 natural financial relationship pairs that name industries. Take the union of exact row labels mentioned in either of the two alternatives. A two-field comparison takes the entire industry, not just the named field. Eight qualitative Treasury pairs describe implicit maturity groups with no literal row labels; report separately as outside the diagnostic. Exclude all training prompts. Do not add or remove pairs based on performance.",
+  "estimand": "Each claim has two named-row interventions (same background) and two other-row interventions (same named values). Count correctly flipped claims on both backgrounds, unchanged within both named levels on background only, and all eight correct answers per pair across the four inputs. Native true/false verdicts require EOS. Constant answers alone are not evidence of selective response. Report original 4-way successes that survive the untrained contexts, opposite directions, and any extra instability. At each fixed question, let margin=log p(true)-log p(false). Compare mean signed margin shift for evidence swaps (true evidence minus false evidence) to absolute background shifts; include 1e-5 sensitivity for near ties. Only actual native responses count as answers. Report results by family, six years for natural claims. One seed and reused sources.",
+  "validity": "Exact recomputation of the two reversed formal claims on each hybrid. For qualitative comparisons, an additional blind verification against each full hybrid, without original truth, guards against statements referencing implicit additional evidence. Retain the full designated panel and report disagreements and the independently confirmed subset separately. No moving of cells within an unordered bag. Consider zero leaked labels only if the four masked skeletons are identical. No new numerical data or verification rewards enter training.",
+  "literature": [
+    "https://aclanthology.org/2025.findings-emnlp.135.pdf",
+    "https://aclanthology.org/2025.emnlp-main.529.pdf"
+  ]
+}

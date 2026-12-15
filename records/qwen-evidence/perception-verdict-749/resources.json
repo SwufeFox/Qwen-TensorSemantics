@@ -1,0 +1,943 @@
+{
+  "utc": "2026-12-15T14:25:42.842407+00:00",
+  "stages": {
+    "train": {
+      "receipts": [
+        "matched",
+        "decorrelated"
+      ],
+      "binding": "records/qwen-evidence/perception-decoder-746/verdictfit/selection.json",
+      "hardware": "NVIDIA A100-SXM4-80GB, 81920 MiB, 580.82.07",
+      "runtime": 829.3334407806396,
+      "elapsed": 829.3340358734131,
+      "phases": [
+        {
+          "phase": "decoder-746-verdictfit-matched",
+          "seconds": 563.1345760822296,
+          "gpu": {
+            "num": 113,
+            "first": "2026/12/15 12:06:42.120",
+            "last": "2026/12/15 12:16:02.224",
+            "median_utilization": 40.0,
+            "mean_watts": 215.96,
+            "max_memory_mib": 31476.0
+          }
+        },
+        {
+          "phase": "decoder-746-verdictfit-decorrelated",
+          "seconds": 266.10062980651855,
+          "gpu": {
+            "num": 54,
+            "first": "2026/12/15 12:16:05.255",
+            "last": "2026/12/15 12:20:30.296",
+            "median_utilization": 98.0,
+            "mean_watts": 347.81796296296295,
+            "max_memory_mib": 31468.0
+          }
+        }
+      ],
+      "verified_outputs": 10,
+      "files": [
+        "output/decoder-746/verdictfit/decorrelated/config.json",
+        "output/decoder-746/verdictfit/decorrelated/language.pt",
+        "output/decoder-746/verdictfit/decorrelated/summary.json",
+        "output/decoder-746/verdictfit/decorrelated/train.jsonl",
+        "output/decoder-746/verdictfit/matched/config.json",
+        "output/decoder-746/verdictfit/matched/language.pt",
+        "output/decoder-746/verdictfit/matched/summary.json",
+        "output/decoder-746/verdictfit/matched/train.jsonl",
+        "output/telemetry/decoder-746-verdictfit-decorrelated.csv",
+        "output/telemetry/decoder-746-verdictfit-matched.csv"
+      ]
+    },
+    "heldout": {
+      "receipts": [
+        "heldout"
+      ],
+      "binding": "records/qwen-evidence/perception-verdict-749/selection.json",
+      "hardware": "NVIDIA A100-SXM4-80GB, 81920 MiB, 580.82.07",
+      "runtime": 861.7046406269073,
+      "elapsed": 861.7052292823792,
+      "phases": [
+        {
+          "phase": "decoder-746-verdicthold-claims-text",
+          "seconds": 131.08831667900085,
+          "gpu": {
+            "num": 27,
+            "first": "2026/12/15 12:22:46.144",
+            "last": "2026/12/15 12:24:56.170",
+            "median_utilization": 60.0,
+            "mean_watts": 201.62185185185186,
+            "max_memory_mib": 18198.0
+          }
+        },
+        {
+          "phase": "decoder-746-verdicthold-claims-symmetric",
+          "seconds": 96.05090641975403,
+          "gpu": {
+            "num": 20,
+            "first": "2026/12/15 12:24:57.234",
+            "last": "2026/12/15 12:26:32.252",
+            "median_utilization": 80.0,
+            "mean_watts": 247.5165,
+            "max_memory_mib": 18138.0
+          }
+        },
+        {
+          "phase": "decoder-746-verdicthold-claims-masked",
+          "seconds": 96.08632636070251,
+          "gpu": {
+            "num": 20,
+            "first": "2026/12/15 12:26:33.284",
+            "last": "2026/12/15 12:28:08.304",
+            "median_utilization": 72.0,
+            "mean_watts": 254.37199999999999,
+            "max_memory_mib": 18138.0
+          }
+        },
+        {
+          "phase": "decoder-746-verdicthold-claims-matched",
+          "seconds": 101.08975100517273,
+          "gpu": {
+            "num": 21,
+            "first": "2026/12/15 12:28:09.372",
+            "last": "2026/12/15 12:29:49.392",
+            "median_utilization": 70.0,
+            "mean_watts": 239.5742857142857,
+            "max_memory_mib": 18318.0
+          }
+        },
+        {
+          "phase": "decoder-746-verdicthold-open-matched",
+          "seconds": 118.06239557266235,
+          "gpu": {
+            "num": 24,
+            "first": "2026/12/15 12:29:50.462",
+            "last": "2026/12/15 12:31:45.482",
+            "median_utilization": 32.0,
+            "mean_watts": 112.18666666666667,
+            "max_memory_mib": 18262.0
+          }
+        },
+        {
+          "phase": "decoder-746-verdicthold-claims-decorrelated",
+          "seconds": 101.05753636360168,
+          "gpu": {
+            "num": 21,
+            "first": "2026/12/15 12:31:48.524",
+            "last": "2026/12/15 12:33:28.543",
+            "median_utilization": 75.0,
+            "mean_watts": 243.29761904761904,
+            "max_memory_mib": 18318.0
+          }
+        },
+        {
+          "phase": "decoder-746-verdicthold-open-decorrelated",
+          "seconds": 117.07237076759338,
+          "gpu": {
+            "num": 24,
+            "first": "2026/12/15 12:33:29.583",
+            "last": "2026/12/15 12:35:24.604",
+            "median_utilization": 31.5,
+            "mean_watts": 94.19791666666667,
+            "max_memory_mib": 18262.0
+          }
+        },
+        {
+          "phase": "decoder-746-verdicthold-claims-matched_masked",
+          "seconds": 101.06416940689087,
+          "gpu": {
+            "num": 21,
+            "first": "2026/12/15 12:35:26.656",
+            "last": "2026/12/15 12:37:06.675",
+            "median_utilization": 76.0,
+            "mean_watts": 220.9909523809524,
+            "max_memory_mib": 18318.0
+          }
+        }
+      ],
+      "verified_outputs": 24,
+      "files": [
+        "output/decoder-746/verdicthold/claims/decorrelated/predictions.jsonl",
+        "output/decoder-746/verdicthold/claims/decorrelated/summary.json",
+        "output/decoder-746/verdicthold/claims/masked/predictions.jsonl",
+        "output/decoder-746/verdicthold/claims/masked/summary.json",
+        "output/decoder-746/verdicthold/claims/matched/predictions.jsonl",
+        "output/decoder-746/verdicthold/claims/matched/summary.json",
+        "output/decoder-746/verdicthold/claims/matched_masked/predictions.jsonl",
+        "output/decoder-746/verdicthold/claims/matched_masked/summary.json",
+        "output/decoder-746/verdicthold/claims/symmetric/predictions.jsonl",
+        "output/decoder-746/verdicthold/claims/symmetric/summary.json",
+        "output/decoder-746/verdicthold/claims/text/predictions.jsonl",
+        "output/decoder-746/verdicthold/claims/text/summary.json",
+        "output/decoder-746/verdicthold/open/decorrelated/predictions.jsonl",
+        "output/decoder-746/verdicthold/open/decorrelated/summary.json",
+        "output/decoder-746/verdicthold/open/matched/predictions.jsonl",
+        "output/decoder-746/verdicthold/open/matched/summary.json",
+        "output/telemetry/decoder-746-verdicthold-claims-decorrelated.csv",
+        "output/telemetry/decoder-746-verdicthold-claims-masked.csv",
+        "output/telemetry/decoder-746-verdicthold-claims-matched.csv",
+        "output/telemetry/decoder-746-verdicthold-claims-matched_masked.csv",
+        "output/telemetry/decoder-746-verdicthold-claims-symmetric.csv",
+        "output/telemetry/decoder-746-verdicthold-claims-text.csv",
+        "output/telemetry/decoder-746-verdicthold-open-decorrelated.csv",
+        "output/telemetry/decoder-746-verdicthold-open-matched.csv"
+      ]
+    },
+    "evidence": {
+      "receipts": [
+        "evidence"
+      ],
+      "binding": "records/qwen-evidence/perception-verdict-749/evidence/selection.json",
+      "hardware": "NVIDIA A100-SXM4-80GB, 81920 MiB, 580.82.07",
+      "runtime": 689.4771637916565,
+      "elapsed": 689.4776985645294,
+      "phases": [
+        {
+          "phase": "verdict-749-evidence-text",
+          "seconds": 169.0811150074005,
+          "gpu": {
+            "num": 34,
+            "first": "2026/12/15 12:37:47.348",
+            "last": "2026/12/15 12:40:32.380",
+            "median_utilization": 34.0,
+            "mean_watts": 95.22411764705882,
+            "max_memory_mib": 18808.0
+          }
+        },
+        {
+          "phase": "verdict-749-evidence-symmetric",
+          "seconds": 165.08650612831116,
+          "gpu": {
+            "num": 33,
+            "first": "2026/12/15 12:40:36.429",
+            "last": "2026/12/15 12:43:16.460",
+            "median_utilization": 35.0,
+            "mean_watts": 103.33151515151515,
+            "max_memory_mib": 18808.0
+          }
+        },
+        {
+          "phase": "verdict-749-evidence-matched",
+          "seconds": 178.10116410255432,
+          "gpu": {
+            "num": 36,
+            "first": "2026/12/15 12:43:21.516",
+            "last": "2026/12/15 12:46:16.547",
+            "median_utilization": 34.0,
+            "mean_watts": 97.65888888888888,
+            "max_memory_mib": 19228.0
+          }
+        },
+        {
+          "phase": "verdict-749-evidence-matched_masked",
+          "seconds": 177.07708597183228,
+          "gpu": {
+            "num": 36,
+            "first": "2026/12/15 12:46:19.617",
+            "last": "2026/12/15 12:49:14.648",
+            "median_utilization": 35.0,
+            "mean_watts": 100.31777777777778,
+            "max_memory_mib": 19148.0
+          }
+        }
+      ],
+      "verified_outputs": 12,
+      "files": [
+        "output/decoder-746/evidence/matched/predictions.jsonl",
+        "output/decoder-746/evidence/matched/summary.json",
+        "output/decoder-746/evidence/matched_masked/predictions.jsonl",
+        "output/decoder-746/evidence/matched_masked/summary.json",
+        "output/decoder-746/evidence/symmetric/predictions.jsonl",
+        "output/decoder-746/evidence/symmetric/summary.json",
+        "output/decoder-746/evidence/text/predictions.jsonl",
+        "output/decoder-746/evidence/text/summary.json",
+        "output/telemetry/verdict-749-evidence-matched.csv",
+        "output/telemetry/verdict-749-evidence-matched_masked.csv",
+        "output/telemetry/verdict-749-evidence-symmetric.csv",
+        "output/telemetry/verdict-749-evidence-text.csv"
+      ]
+    },
+    "locality": {
+      "receipts": [
+        "locality"
+      ],
+      "binding": "records/qwen-evidence/perception-verdict-749/row-intervention/selection.json",
+      "hardware": "NVIDIA A100-SXM4-80GB, 81920 MiB, 580.82.07",
+      "runtime": 253.28810787200928,
+      "elapsed": 253.288658618927,
+      "phases": [
+        {
+          "phase": "verdict-749-locality-symmetric",
+          "seconds": 82.04935956001282,
+          "gpu": {
+            "num": 17,
+            "first": "2026/12/15 12:49:57.041",
+            "last": "2026/12/15 12:51:17.060",
+            "median_utilization": 77.0,
+            "mean_watts": 239.29588235294116,
+            "max_memory_mib": 18138.0
+          }
+        },
+        {
+          "phase": "verdict-749-locality-matched",
+          "seconds": 85.06416368484497,
+          "gpu": {
+            "num": 17,
+            "first": "2026/12/15 12:51:19.090",
+            "last": "2026/12/15 12:52:39.106",
+            "median_utilization": 74.0,
+            "mean_watts": 261.8770588235294,
+            "max_memory_mib": 18318.0
+          }
+        },
+        {
+          "phase": "verdict-749-locality-decorrelated",
+          "seconds": 86.04552292823792,
+          "gpu": {
+            "num": 18,
+            "first": "2026/12/15 12:52:44.155",
+            "last": "2026/12/15 12:54:09.175",
+            "median_utilization": 76.0,
+            "mean_watts": 232.82888888888888,
+            "max_memory_mib": 18318.0
+          }
+        }
+      ],
+      "verified_outputs": 9,
+      "files": [
+        "output/decoder-746/row-intervention/decorrelated/predictions.jsonl",
+        "output/decoder-746/row-intervention/decorrelated/summary.json",
+        "output/decoder-746/row-intervention/matched/predictions.jsonl",
+        "output/decoder-746/row-intervention/matched/summary.json",
+        "output/decoder-746/row-intervention/symmetric/predictions.jsonl",
+        "output/decoder-746/row-intervention/symmetric/summary.json",
+        "output/telemetry/verdict-749-locality-decorrelated.csv",
+        "output/telemetry/verdict-749-locality-matched.csv",
+        "output/telemetry/verdict-749-locality-symmetric.csv"
+      ]
+    },
+    "continued": {
+      "receipts": [
+        "long-text",
+        "long-other"
+      ],
+      "binding": "records/qwen-evidence/perception-verdict-749/evidence-long/selection.json",
+      "hardware": "NVIDIA A100-SXM4-80GB, 81920 MiB, 580.82.07",
+      "runtime": 788.4690968990326,
+      "elapsed": 788.4696562290192,
+      "phases": [
+        {
+          "phase": "verdict-749-long-text",
+          "seconds": 176.0896315574646,
+          "gpu": {
+            "num": 36,
+            "first": "2026/12/15 12:54:53.251",
+            "last": "2026/12/15 12:57:48.284",
+            "median_utilization": 38.0,
+            "mean_watts": 104.01138888888889,
+            "max_memory_mib": 21934.0
+          }
+        },
+        {
+          "phase": "verdict-749-long-symmetric",
+          "seconds": 189.07219696044922,
+          "gpu": {
+            "num": 38,
+            "first": "2026/12/15 12:57:49.342",
+            "last": "2026/12/15 13:00:54.373",
+            "median_utilization": 39.0,
+            "mean_watts": 98.47868421052631,
+            "max_memory_mib": 21954.0
+          }
+        },
+        {
+          "phase": "verdict-749-long-matched",
+          "seconds": 179.07809972763062,
+          "gpu": {
+            "num": 36,
+            "first": "2026/12/15 13:00:58.413",
+            "last": "2026/12/15 13:03:53.449",
+            "median_utilization": 37.0,
+            "mean_watts": 96.41111111111111,
+            "max_memory_mib": 23214.0
+          }
+        },
+        {
+          "phase": "verdict-749-long-matched_masked",
+          "seconds": 244.09768795967102,
+          "gpu": {
+            "num": 49,
+            "first": "2026/12/15 13:03:57.492",
+            "last": "2026/12/15 13:07:57.533",
+            "median_utilization": 38.0,
+            "mean_watts": 97.21020408163265,
+            "max_memory_mib": 23194.0
+          }
+        }
+      ],
+      "verified_outputs": 12,
+      "files": [
+        "output/decoder-746/evidence-long/matched/predictions.jsonl",
+        "output/decoder-746/evidence-long/matched/summary.json",
+        "output/decoder-746/evidence-long/matched_masked/predictions.jsonl",
+        "output/decoder-746/evidence-long/matched_masked/summary.json",
+        "output/decoder-746/evidence-long/symmetric/predictions.jsonl",
+        "output/decoder-746/evidence-long/symmetric/summary.json",
+        "output/decoder-746/evidence-long/text/predictions.jsonl",
+        "output/decoder-746/evidence-long/text/summary.json",
+        "output/telemetry/verdict-749-long-matched.csv",
+        "output/telemetry/verdict-749-long-matched_masked.csv",
+        "output/telemetry/verdict-749-long-symmetric.csv",
+        "output/telemetry/verdict-749-long-text.csv"
+      ]
+    },
+    "scope": {
+      "receipts": [
+        "weekly"
+      ],
+      "binding": "records/qwen-evidence/perception-verdict-749/scope/selection.json",
+      "hardware": "NVIDIA A100-SXM4-80GB, 81920 MiB, 580.82.07",
+      "runtime": 145.40059089660645,
+      "elapsed": 145.40116119384766,
+      "phases": [
+        {
+          "phase": "verdict-749-scope-symmetric",
+          "seconds": 36.04745411872864,
+          "gpu": {
+            "num": 8,
+            "first": "2026/12/15 13:08:59.217",
+            "last": "2026/12/15 13:09:34.232",
+            "median_utilization": 0.0,
+            "mean_watts": 146.9725,
+            "max_memory_mib": 18120.0
+          }
+        },
+        {
+          "phase": "verdict-749-scope-matched",
+          "seconds": 37.080419063568115,
+          "gpu": {
+            "num": 8,
+            "first": "2026/12/15 13:09:35.265",
+            "last": "2026/12/15 13:10:10.275",
+            "median_utilization": 0.0,
+            "mean_watts": 144.6975,
+            "max_memory_mib": 18260.0
+          }
+        },
+        {
+          "phase": "verdict-749-scope-decorrelated",
+          "seconds": 36.06156086921692,
+          "gpu": {
+            "num": 8,
+            "first": "2026/12/15 13:10:12.345",
+            "last": "2026/12/15 13:10:47.354",
+            "median_utilization": 0.0,
+            "mean_watts": 146.3,
+            "max_memory_mib": 18260.0
+          }
+        },
+        {
+          "phase": "verdict-749-scope-matched_masked",
+          "seconds": 36.08159899711609,
+          "gpu": {
+            "num": 8,
+            "first": "2026/12/15 13:10:48.406",
+            "last": "2026/12/15 13:11:23.419",
+            "median_utilization": 15.5,
+            "mean_watts": 79.95625,
+            "max_memory_mib": 18300.0
+          }
+        }
+      ],
+      "verified_outputs": 12,
+      "files": [
+        "output/decoder-746/scope/decorrelated/predictions.jsonl",
+        "output/decoder-746/scope/decorrelated/summary.json",
+        "output/decoder-746/scope/matched/predictions.jsonl",
+        "output/decoder-746/scope/matched/summary.json",
+        "output/decoder-746/scope/matched_masked/predictions.jsonl",
+        "output/decoder-746/scope/matched_masked/summary.json",
+        "output/decoder-746/scope/symmetric/predictions.jsonl",
+        "output/decoder-746/scope/symmetric/summary.json",
+        "output/telemetry/verdict-749-scope-decorrelated.csv",
+        "output/telemetry/verdict-749-scope-matched.csv",
+        "output/telemetry/verdict-749-scope-matched_masked.csv",
+        "output/telemetry/verdict-749-scope-symmetric.csv"
+      ]
+    },
+    "autonomous": {
+      "receipts": [
+        "observations"
+      ],
+      "binding": "records/qwen-evidence/perception-verdict-749/observations/selection.json",
+      "hardware": "NVIDIA A100-SXM4-80GB, 81920 MiB, 580.82.07",
+      "runtime": 641.4468262195587,
+      "elapsed": 641.447381734848,
+      "phases": [
+        {
+          "phase": "verdict-749-observations-text",
+          "seconds": 118.04805445671082,
+          "gpu": {
+            "num": 24,
+            "first": "2026/12/15 13:13:41.400",
+            "last": "2026/12/15 13:15:36.423",
+            "median_utilization": 31.0,
+            "mean_watts": 96.51958333333333,
+            "max_memory_mib": 18100.0
+          }
+        },
+        {
+          "phase": "verdict-749-observations-symmetric",
+          "seconds": 159.07864809036255,
+          "gpu": {
+            "num": 32,
+            "first": "2026/12/15 13:15:39.448",
+            "last": "2026/12/15 13:18:14.474",
+            "median_utilization": 34.0,
+            "mean_watts": 107.823125,
+            "max_memory_mib": 18100.0
+          }
+        },
+        {
+          "phase": "verdict-749-observations-matched",
+          "seconds": 117.05652213096619,
+          "gpu": {
+            "num": 24,
+            "first": "2026/12/15 13:18:18.527",
+            "last": "2026/12/15 13:20:13.549",
+            "median_utilization": 31.5,
+            "mean_watts": 93.51166666666667,
+            "max_memory_mib": 18240.0
+          }
+        },
+        {
+          "phase": "verdict-749-observations-decorrelated",
+          "seconds": 119.07081770896912,
+          "gpu": {
+            "num": 24,
+            "first": "2026/12/15 13:20:15.583",
+            "last": "2026/12/15 13:22:10.604",
+            "median_utilization": 32.5,
+            "mean_watts": 108.635,
+            "max_memory_mib": 18240.0
+          }
+        },
+        {
+          "phase": "verdict-749-observations-blank",
+          "seconds": 128.0631971359253,
+          "gpu": {
+            "num": 26,
+            "first": "2026/12/15 13:22:14.655",
+            "last": "2026/12/15 13:24:19.676",
+            "median_utilization": 34.0,
+            "mean_watts": 95.65653846153846,
+            "max_memory_mib": 18100.0
+          }
+        }
+      ],
+      "verified_outputs": 15,
+      "files": [
+        "output/decoder-746/observations/blank/predictions.jsonl",
+        "output/decoder-746/observations/blank/summary.json",
+        "output/decoder-746/observations/decorrelated/predictions.jsonl",
+        "output/decoder-746/observations/decorrelated/summary.json",
+        "output/decoder-746/observations/matched/predictions.jsonl",
+        "output/decoder-746/observations/matched/summary.json",
+        "output/decoder-746/observations/symmetric/predictions.jsonl",
+        "output/decoder-746/observations/symmetric/summary.json",
+        "output/decoder-746/observations/text/predictions.jsonl",
+        "output/decoder-746/observations/text/summary.json",
+        "output/telemetry/verdict-749-observations-blank.csv",
+        "output/telemetry/verdict-749-observations-decorrelated.csv",
+        "output/telemetry/verdict-749-observations-matched.csv",
+        "output/telemetry/verdict-749-observations-symmetric.csv",
+        "output/telemetry/verdict-749-observations-text.csv"
+      ]
+    },
+    "scope_evidence": {
+      "receipts": [
+        "weekly-evidence"
+      ],
+      "binding": "records/qwen-evidence/perception-verdict-749/scope-evidence/selection.json",
+      "hardware": "NVIDIA A100-SXM4-80GB, 81920 MiB, 580.82.07",
+      "runtime": 1012.5612533092499,
+      "elapsed": 1012.5619697570801,
+      "phases": [
+        {
+          "phase": "verdict-749-scope-support-first-symmetric",
+          "seconds": 240.1101257801056,
+          "gpu": {
+            "num": 48,
+            "first": "2026/12/15 13:26:32.068",
+            "last": "2026/12/15 13:30:27.108",
+            "median_utilization": 33.0,
+            "mean_watts": 93.85416666666667,
+            "max_memory_mib": 18100.0
+          }
+        },
+        {
+          "phase": "verdict-749-scope-support-complete-symmetric",
+          "seconds": 249.09469294548035,
+          "gpu": {
+            "num": 50,
+            "first": "2026/12/15 13:30:32.177",
+            "last": "2026/12/15 13:34:37.220",
+            "median_utilization": 39.0,
+            "mean_watts": 111.3618,
+            "max_memory_mib": 21992.0
+          }
+        },
+        {
+          "phase": "verdict-749-scope-support-first-matched",
+          "seconds": 260.11009097099304,
+          "gpu": {
+            "num": 52,
+            "first": "2026/12/15 13:34:41.272",
+            "last": "2026/12/15 13:38:56.312",
+            "median_utilization": 32.0,
+            "mean_watts": 111.4051923076923,
+            "max_memory_mib": 18240.0
+          }
+        },
+        {
+          "phase": "verdict-749-scope-support-complete-matched",
+          "seconds": 263.10596799850464,
+          "gpu": {
+            "num": 53,
+            "first": "2026/12/15 13:39:01.382",
+            "last": "2026/12/15 13:43:21.422",
+            "median_utilization": 38.0,
+            "mean_watts": 102.58924528301887,
+            "max_memory_mib": 23272.0
+          }
+        }
+      ],
+      "verified_outputs": 12,
+      "files": [
+        "output/decoder-746/scope-evidence/full/matched/predictions.jsonl",
+        "output/decoder-746/scope-evidence/full/matched/summary.json",
+        "output/decoder-746/scope-evidence/full/symmetric/predictions.jsonl",
+        "output/decoder-746/scope-evidence/full/symmetric/summary.json",
+        "output/decoder-746/scope-evidence/start/matched/predictions.jsonl",
+        "output/decoder-746/scope-evidence/start/matched/summary.json",
+        "output/decoder-746/scope-evidence/start/symmetric/predictions.jsonl",
+        "output/decoder-746/scope-evidence/start/symmetric/summary.json",
+        "output/telemetry/verdict-749-scope-support-complete-matched.csv",
+        "output/telemetry/verdict-749-scope-support-complete-symmetric.csv",
+        "output/telemetry/verdict-749-scope-support-first-matched.csv",
+        "output/telemetry/verdict-749-scope-support-first-symmetric.csv"
+      ]
+    },
+    "observable": {
+      "receipts": [
+        "observable"
+      ],
+      "binding": "records/qwen-evidence/perception-verdict-749/observable/selection.json",
+      "hardware": "NVIDIA A100-SXM4-80GB, 81920 MiB, 580.82.07",
+      "runtime": 624.5052137374878,
+      "elapsed": 624.5057857036591,
+      "phases": [
+        {
+          "phase": "verdict-749-observable-text",
+          "seconds": 120.07956790924072,
+          "gpu": {
+            "num": 24,
+            "first": "2026/12/15 13:44:24.015",
+            "last": "2026/12/15 13:46:19.040",
+            "median_utilization": 32.5,
+            "mean_watts": 98.45083333333334,
+            "max_memory_mib": 18100.0
+          }
+        },
+        {
+          "phase": "verdict-749-observable-symmetric",
+          "seconds": 121.08631038665771,
+          "gpu": {
+            "num": 25,
+            "first": "2026/12/15 13:46:24.094",
+            "last": "2026/12/15 13:48:24.115",
+            "median_utilization": 33.0,
+            "mean_watts": 101.9452,
+            "max_memory_mib": 18100.0
+          }
+        },
+        {
+          "phase": "verdict-749-observable-matched",
+          "seconds": 127.0630190372467,
+          "gpu": {
+            "num": 26,
+            "first": "2026/12/15 13:48:25.181",
+            "last": "2026/12/15 13:50:30.204",
+            "median_utilization": 31.5,
+            "mean_watts": 90.45192307692308,
+            "max_memory_mib": 18260.0
+          }
+        },
+        {
+          "phase": "verdict-749-observable-decorrelated",
+          "seconds": 127.07192897796631,
+          "gpu": {
+            "num": 26,
+            "first": "2026/12/15 13:50:32.245",
+            "last": "2026/12/15 13:52:37.268",
+            "median_utilization": 31.0,
+            "mean_watts": 93.93076923076923,
+            "max_memory_mib": 18260.0
+          }
+        },
+        {
+          "phase": "verdict-749-observable-blank",
+          "seconds": 129.0753722190857,
+          "gpu": {
+            "num": 26,
+            "first": "2026/12/15 13:52:39.317",
+            "last": "2026/12/15 13:54:44.340",
+            "median_utilization": 33.0,
+            "mean_watts": 89.80269230769231,
+            "max_memory_mib": 18100.0
+          }
+        }
+      ],
+      "verified_outputs": 15,
+      "files": [
+        "output/decoder-746/observable/blank/predictions.jsonl",
+        "output/decoder-746/observable/blank/summary.json",
+        "output/decoder-746/observable/decorrelated/predictions.jsonl",
+        "output/decoder-746/observable/decorrelated/summary.json",
+        "output/decoder-746/observable/matched/predictions.jsonl",
+        "output/decoder-746/observable/matched/summary.json",
+        "output/decoder-746/observable/symmetric/predictions.jsonl",
+        "output/decoder-746/observable/symmetric/summary.json",
+        "output/decoder-746/observable/text/predictions.jsonl",
+        "output/decoder-746/observable/text/summary.json",
+        "output/telemetry/verdict-749-observable-blank.csv",
+        "output/telemetry/verdict-749-observable-decorrelated.csv",
+        "output/telemetry/verdict-749-observable-matched.csv",
+        "output/telemetry/verdict-749-observable-symmetric.csv",
+        "output/telemetry/verdict-749-observable-text.csv"
+      ]
+    },
+    "chat": {
+      "receipts": [
+        "serve"
+      ],
+      "binding": "records/qwen-evidence/perception-verdict-749/chat/selection.json",
+      "hardware": "NVIDIA A100-SXM4-80GB, 81920 MiB, 580.82.07",
+      "runtime": 392.3786528110504,
+      "elapsed": 392.3792083263397,
+      "phases": [
+        {
+          "phase": "verdict-749-chat-fields-symmetric",
+          "seconds": 112.0650851726532,
+          "gpu": {
+            "num": 23,
+            "first": "2026/12/15 14:07:07.238",
+            "last": "2026/12/15 14:08:57.261",
+            "median_utilization": 34.0,
+            "mean_watts": 85.47565217391305,
+            "max_memory_mib": 17946.0
+          }
+        },
+        {
+          "phase": "verdict-749-chat-fields-matched",
+          "seconds": 119.04624366760254,
+          "gpu": {
+            "num": 24,
+            "first": "2026/12/15 14:08:59.303",
+            "last": "2026/12/15 14:10:54.323",
+            "median_utilization": 33.0,
+            "mean_watts": 83.52541666666667,
+            "max_memory_mib": 18046.0
+          }
+        },
+        {
+          "phase": "verdict-749-chat-unordered-symmetric",
+          "seconds": 77.07970952987671,
+          "gpu": {
+            "num": 16,
+            "first": "2026/12/15 14:10:58.350",
+            "last": "2026/12/15 14:12:13.367",
+            "median_utilization": 34.0,
+            "mean_watts": 80.725,
+            "max_memory_mib": 17828.0
+          }
+        },
+        {
+          "phase": "verdict-749-chat-unordered-matched",
+          "seconds": 84.05894374847412,
+          "gpu": {
+            "num": 17,
+            "first": "2026/12/15 14:12:15.430",
+            "last": "2026/12/15 14:13:35.448",
+            "median_utilization": 33.0,
+            "mean_watts": 81.35176470588236,
+            "max_memory_mib": 17864.0
+          }
+        }
+      ],
+      "verified_outputs": 8,
+      "files": [
+        "output/decoder-746/chat/fields-matched.jsonl",
+        "output/decoder-746/chat/fields-symmetric.jsonl",
+        "output/decoder-746/chat/unordered-matched.jsonl",
+        "output/decoder-746/chat/unordered-symmetric.jsonl",
+        "output/telemetry/verdict-749-chat-fields-matched.csv",
+        "output/telemetry/verdict-749-chat-fields-symmetric.csv",
+        "output/telemetry/verdict-749-chat-unordered-matched.csv",
+        "output/telemetry/verdict-749-chat-unordered-symmetric.csv"
+      ]
+    },
+    "axis": {
+      "receipts": [
+        "axis"
+      ],
+      "binding": "records/qwen-evidence/perception-verdict-749/axis/selection.json",
+      "hardware": "NVIDIA A100-SXM4-80GB, 81920 MiB, 580.82.07",
+      "runtime": 439.544127702713,
+      "elapsed": 439.54470229148865,
+      "phases": [
+        {
+          "phase": "verdict-749-axis-native-display-symmetric",
+          "seconds": 79.04458403587341,
+          "gpu": {
+            "num": 16,
+            "first": "2026/12/15 14:17:43.777",
+            "last": "2026/12/15 14:18:58.796",
+            "median_utilization": 34.0,
+            "mean_watts": 83.9675,
+            "max_memory_mib": 17824.0
+          }
+        },
+        {
+          "phase": "verdict-749-axis-native-display-matched",
+          "seconds": 87.08592295646667,
+          "gpu": {
+            "num": 18,
+            "first": "2026/12/15 14:19:02.821",
+            "last": "2026/12/15 14:20:27.838",
+            "median_utilization": 33.0,
+            "mean_watts": 80.5188888888889,
+            "max_memory_mib": 17884.0
+          }
+        },
+        {
+          "phase": "verdict-749-axis-weekly-symmetric",
+          "seconds": 79.08828854560852,
+          "gpu": {
+            "num": 16,
+            "first": "2026/12/15 14:20:29.908",
+            "last": "2026/12/15 14:21:44.924",
+            "median_utilization": 34.0,
+            "mean_watts": 84.60625,
+            "max_memory_mib": 18100.0
+          }
+        },
+        {
+          "phase": "verdict-749-axis-weekly-matched",
+          "seconds": 67.04294347763062,
+          "gpu": {
+            "num": 14,
+            "first": "2026/12/15 14:21:48.998",
+            "last": "2026/12/15 14:22:54.013",
+            "median_utilization": 33.0,
+            "mean_watts": 77.60142857142857,
+            "max_memory_mib": 18260.0
+          }
+        },
+        {
+          "phase": "verdict-749-axis-weekly-display-symmetric",
+          "seconds": 63.08316707611084,
+          "gpu": {
+            "num": 13,
+            "first": "2026/12/15 14:22:56.040",
+            "last": "2026/12/15 14:23:56.056",
+            "median_utilization": 34.0,
+            "mean_watts": 80.07,
+            "max_memory_mib": 18100.0
+          }
+        },
+        {
+          "phase": "verdict-749-axis-weekly-display-matched",
+          "seconds": 64.0691123008728,
+          "gpu": {
+            "num": 13,
+            "first": "2026/12/15 14:23:59.124",
+            "last": "2026/12/15 14:24:59.139",
+            "median_utilization": 33.0,
+            "mean_watts": 79.23,
+            "max_memory_mib": 18260.0
+          }
+        }
+      ],
+      "verified_outputs": 12,
+      "files": [
+        "output/decoder-746/axis/native-display-matched.jsonl",
+        "output/decoder-746/axis/native-display-symmetric.jsonl",
+        "output/decoder-746/axis/weekly-display-matched.jsonl",
+        "output/decoder-746/axis/weekly-display-symmetric.jsonl",
+        "output/decoder-746/axis/weekly-matched.jsonl",
+        "output/decoder-746/axis/weekly-symmetric.jsonl",
+        "output/telemetry/verdict-749-axis-native-display-matched.csv",
+        "output/telemetry/verdict-749-axis-native-display-symmetric.csv",
+        "output/telemetry/verdict-749-axis-weekly-display-matched.csv",
+        "output/telemetry/verdict-749-axis-weekly-display-symmetric.csv",
+        "output/telemetry/verdict-749-axis-weekly-matched.csv",
+        "output/telemetry/verdict-749-axis-weekly-symmetric.csv"
+      ]
+    }
+  },
+  "verified_files": 141,
+  "bytes_returned": 15596729,
+  "verified_inputs": 98,
+  "phase_count": 49,
+  "remote_s": 6678.109114646912,
+  "bootstrap_s": 92.1589744091034,
+  "active_name": "tensor-verdict-749",
+  "source_build": "134540148b76f4a53de112fedf32961c759b127f4bdf726b266fd7b61fb30d71",
+  "new_language_checkpoints": [
+    "records/qwen-evidence/perception-verdict-749/gpu/verdictfit/matched/language.pt",
+    "records/qwen-evidence/perception-verdict-749/gpu/verdictfit/decorrelated/language.pt"
+  ],
+  "weights_sha256": {
+    "records/qwen-evidence/perception-verdict-749/gpu/verdictfit/matched/language.pt": "aaff006423524b1e6350c9b84d02d83a1645f80b284cb7315e93e4d611dc08e9",
+    "records/qwen-evidence/perception-verdict-749/gpu/verdictfit/decorrelated/language.pt": "241751d328ce1e78b116eeec147ae80cc88e8314e8d80e06d69d07623b70ffc5"
+  },
+  "changed_default": false,
+  "first_balance": {
+    "observed_utc": "2026-12-15T12:01:07.830289+00:00",
+    "usage": [
+      "Current balance: 810.72 compute units",
+      "Usage rate: 0.00/hr",
+      "Active assignments: 0"
+    ],
+    "balance_cu": 810.72,
+    "none_active": true,
+    "named_session": "tensor-verdict-749",
+    "listed_hardware": null
+  },
+  "current": {
+    "observed_utc": "2026-12-15T14:25:49.918804+00:00",
+    "usage": [
+      "Current balance: 780.26 compute units",
+      "Usage rate: 13.10/hr",
+      "Active assignments: 1"
+    ],
+    "balance_cu": 780.26,
+    "none_active": false,
+    "named_session": "tensor-verdict-749",
+    "listed_hardware": "A100"
+  },
+  "change_since_start": 30.46,
+  "billing_note": "Account snapshots include idle periods, connection recovery, model download and time between jobs. Session stays allocated by user instruction. Each physical execution is recorded once, even when recovered through multiple connections. The measured rates do not imply a future charge or release time.",
+  "score_runs": [
+    "fixed verifier training",
+    "blinded attribution",
+    "sensitivity to digits",
+    "complete-tensor causal row swap",
+    "weekly alignment",
+    "evidence before response",
+    "ordinary Chinese serving"
+  ],
+  "status": "Open research goal. No default checkpoint change and no unassignment."
+}

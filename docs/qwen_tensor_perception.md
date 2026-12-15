@@ -2,6 +2,154 @@
 
 同一份完整对象可以用来提问、自由描述和连续追问。模型看到日期、列名、字段定义、单位、观测值和缺失位置。问题出现在对象之后，编码器接收的输入与所问问题无关。矩阵保留时间与行业两个轴。每周行业收益样本保留当周的全部成员和重复值，组内顺序没有时间含义。空集合、含一个缺失成员的集合和含一个观测零的集合有不同表示。原项目带 `mask` 和 `lengths` 的多字段金融输入可直接用于对话。[实验方案](../records/qwen-evidence/perception-744/protocol.json) · [对象渲染](../scripts/qwen_perception_interface.py) · [对话入口](../scripts/qwen_perception_chat.py)
 
+## 事实核验训练能否迁移到自由解释
+
+749 轮按[上次停机前冻结的方案](../records/qwen-evidence/perception-decoder-746/verdictfit/protocol.json)重跑了两组训练。真实标签组在与训练同类的比较上有局部改善，在没教过的定性陈述和自主解释上没有稳定优势。保留两个末步检查点用于研究，默认模型不变。
+
+### 两组训练怎样配对
+
+从 36 个训练窗口取 144 条陈述，涉及最大值、最小值、中位数和极差。用同一句话分别问原表和改数表，逐表计算真值，288 次都与训练标签相符。Qwen 每次只看到一份完整张量和一条陈述，保留轴、字段、单位、缺失与集合内重复值。运算只用于准备训练数据和事后核验。[逐条真值](../records/qwen-evidence/perception-decoder-746/verdictfit/truth.jsonl) · [输入核对](../records/qwen-evidence/perception-verdict-749/input-audit.json) · [方法来源](literature.md#事实核验与证据范围)
+
+固定 Qwen3.5-9B、原单位对称数位接口和种子 749。只训练第 23 层（从 0 计）的 1,277,952 个 LoRA 参数。每步两张表各给一个答案，用全词表交叉熵监督真假和结束词。真实标签组每份输入都配两次正确答案。错配组每份输入见一次正确、一次错误答案，每一轮一半配对正确。两组初始权重、逐步提示、顺序、学习率和词元数一致。各 288 次更新，1,090,312 个位置，1,152 个监督词元。前后四分之一更新的平均损失分别从 0.3595 降到 0.3338、从 0.3817 降到 0.3497。[逐步配对核验](../records/qwen-evidence/perception-verdict-749/fit-audit.json) · [语言权重与加载命令](../records/qwen-evidence/perception-verdict-749/models.json)
+
+### 模型给出的判断
+
+每组陈述有两种相反说法，各自在两张表上独立提问。只有四次回答都随真实关系变化，才算四问全对。主结果是 24 个未用于训练的窗口、44 组没有引用数值的定性陈述。它们曾用于旧模型的句子概率评估。本轮改问明确的真假问题。另有八个窗口的 32 组同类比较，以及 12 个训练窗口中的原句和反向句。全词表贪心生成，要求自然结束，只接受完整的 `true` 或 `false`，忽略大小写和首尾空白。六组共 2,112 段原答均能解析。[事前方案](../records/qwen-evidence/perception-decoder-746/verdicthold/protocol.json) · [逐题回答](../records/qwen-evidence/perception-verdict-749/answers.jsonl) · [原始词元](../records/qwen-evidence/perception-verdict-749/gpu/verdicthold/claims) · [独立复算](../records/qwen-evidence/perception-verdict-749/replay.json)
+
+| 输入与语言权重 | 定性题答 `true` / 176 | 定性题正确 / 176 | 同句两表都对 / 88 | 定性四问全对 / 44 | 同类比较正确 / 128 | 同类四问全对 / 32 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 精确文本，冻结 | 168 | 92 | 5 | 0 | 64 | 0 |
+| 对称数位，冻结 | 169 | 93 | 5 | 0 | 64 | 0 |
+| 遮数位，冻结 | 168 | 88 | 0 | 0 | 64 | 0 |
+| 对称数位，真实标签 | 12 | 92 | 5 | 1 | 80 | 5 |
+| 对称数位，均衡错配 | 51 | 99 | 13 | 1 | 71 | 2 |
+| 遮数位，真实标签 | 2 | 88 | 0 | 0 | 64 | 0 |
+
+真实标签和错配两组各自成功的定性四问来自不同窗口。先在各窗口内算通过比例，再对窗口等权，两组差为零。按年份共同翻转差值，六年共 64 种符号组合，双侧尾部比例 1。每组只训练一个种子，这个结果不能证明两种方法等效。训练窗口抽查中，真实标签组仅答对 25/48，训练原句与反向句各有 1/12 在两表都对。没有证据表明这次训练已经稳定学会了监督内容。[各组与分年配对](../records/qwen-evidence/perception-verdict-749/verdict-scores.json)
+
+精确文本和冻结数位在全部 352 次回答中只有一次不同。那道国债题数位模型给 `true` 和 `false` 的首词对数概率相等。直接答题时，两组都强烈偏向肯定。真实标签训练后，模型在定性题上大多改答否定。以该检查点自身的遮数位回答为参照，恢复数位在同类比较中改对 30 次、改错 14 次，在定性题中只改对 7 次、改错 3 次。遮数位保留符号、位数和缺失等线索，两份表逐词给出相同答案和分数。冻结文本也会出错，仅凭这种问法难以判定数值接口是否足够。[唯一不同的回答](../records/qwen-evidence/perception-verdict-749/frozen-control.json) · [遮数位对照](../records/qwen-evidence/perception-verdict-749/masked-effects.json)
+
+同一条陈述在真表上的 `true` 对 `false` 的对数概率差高于假表，只说明相对偏好向正确方向变化。首词分数由浮点运算得到，故另列差值绝对值不超过 0.00001 时按平局处理的结果。以冻结数位为例，88 条定性陈述中有 54 条分差向正确方向变化，其中 50 条超过该容差，实际只有 5 条在两张表上都判断正确。遮数分校正和候选句概率只用来诊断，均不改动原答。[首词与共同偏好](../records/qwen-evidence/perception-verdict-749/statement-effects.json) · [舍入敏感性](../records/qwen-evidence/perception-verdict-749/precision.json) · [相同语句的两种问法](../records/qwen-evidence/perception-verdict-749/cross-task.json) · [离线校正](../records/qwen-evidence/perception-verdict-749/calibration.json)
+
+### 让 Qwen 先举证
+
+在查看本轮判断前，按陈述 ID 的哈希从四类布局、两个年代各选一组，共 8 个窗口、32 道题。固定原句、表格和权重，只把“仅回答真假”改为“引用相关观测，简要说明判断，最后单独一行给出真假”，同时放宽输出长度。模型自行选择证据，没有工具、计算结果或相关行提示。[抽题与提示](../records/qwen-evidence/perception-verdict-749/evidence/protocol.json) · [匿名核验要求](../records/qwen-evidence/perception-verdict-749/evidence/rubric.json)
+
+最初上限 160 个词元，四组 128 段回答全被截断。原结果保留，严格得分均为零。事后从每段原始词元继续解码，总长上限改为 1,024，不加新提示或强制结论。逐一核对了原来的 20,480 个词元。每个批次独立复算首条记录的下一个词元，16 次都与批量解码一致。批量预填充和逐个生成可能存在浮点差异。[首次记录](../records/qwen-evidence/perception-verdict-749/evidence/metrics.json) · [续写方案](../records/qwen-evidence/perception-verdict-749/evidence-long/protocol.json) · [续写程序](../scripts/qwen_perception_continue.py) · [核验](../records/qwen-evidence/perception-verdict-749/evidence-long/inference.json)
+
+| 条件 | 直接判断正确 / 32 | 举证后自然结束 / 32 | 举证后判断正确 / 32 | 判断及理由都通过 / 32 | 只看结论四问全对 / 8 | 连同理由四问全过 / 8 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 精确文本，冻结 | 17 | 32 | 30 | 25 | 7 | 5 |
+| 对称数位，冻结 | 17 | 31 | 29 | 26 | 6 | 4 |
+| 对称数位，真实标签 | 17 | 32 | 30 | 25 | 7 | 5 |
+| 遮数位，真实标签 | 16 | 14 | 7 | 0 | 0 | 0 |
+
+三种可见数值条件均在七个窗口改善，一个不变。精确文本和真实标签组的两次错误恰好都来自有“最后一段”歧义的同一组陈述，原样计错。对称数位冻结组另有一次截断。匿名核验看完整来源、陈述和原答，检查理由是否充分且没有实质错误。遮数位的七次正确判断都未通过理由核验，同一陈述在两表上的生成词元也完全相同。举证后的判断显示基座能利用这批数值；训练组与冻结组差异很小。提示和输出预算同时变化，无法把变化单独归因于其中一项。[逐题结果](../records/qwen-evidence/perception-verdict-749/evidence-long/paired.jsonl) · [匿名依据审查](../records/qwen-evidence/perception-verdict-749/evidence-long/evidence-grades.json) · [独立复算](../records/qwen-evidence/perception-verdict-749/evidence-long/independent.json)
+
+举证组每组完整输入均为 51,236 个位置，直接判断为 50,500。真实标签组共生成 16,424 个词元，直接判断只需 64 个。按实测轨迹，512 个词元内有 16/32 段自然结束，768 个以内有 29/32 段。两次生成共用 314.8 秒，峰值分配约 21.81 GiB，包含重放前缀的推理时间，未计模型加载。这里没有输入压缩优势。[长度与开销](../records/qwen-evidence/perception-verdict-749/evidence-long/costs.json)
+
+### 没有指定陈述时
+
+另用 1996 和 2017 年的八个窗口，请模型自行选一条关系向同事解释。复用原有精确文本、冻结数位、遮数位的原答，加入两组新训练结果，重新打乱做两轮匿名归属判断，另给单张真实来源独立核验。评阅均为模型辅助。80 段都自然结束。两轮归属或弃答 80/80 一致，定性错误判断 70/80 一致。两轮共用单表核验。48 段复用回答中有一段的最终判定与旧评阅不同。[全部原答](../records/qwen-evidence/perception-verdict-749/open/delivered.jsonl) · [匿名评阅](../records/qwen-evidence/perception-verdict-749/open/reviews) · [单表核对](../records/qwen-evidence/perception-verdict-749/open/single) · [复评与差异](../records/qwen-evidence/perception-verdict-749/open/result.json)
+
+精确文本、冻结数位、真实标签、均衡错配各有 2/16 段同时满足关系可归属、整段正确、有依据。遮数位为 0/16。五组都没有一个窗口在两张表上同时合格。真实标签组有 15/16 能凭关系认回来源，但只有两段通过全部要求，且通过的两段与冻结数位和错配组相同。
+
+例如 2017 年 5 月 1 日那周，原表每天在有观测的期限上收益率都随期限上升。真实标签组正确解释了曲线，也指出 5 月 5 日缺失一个月期的报价。换值后，它引用的三个月和十年期最低、最高值仍然对，却声称十年期波动幅度较小。按它所引的区间，十年期极差为 2.14 个百分点，三个月期为 1.88。它还把变化归因为市场敏感性，单凭这份表无法验证。[两份原答与重算](../records/qwen-evidence/perception-verdict-749/open/checked-examples.json)
+
+### 让模型自行选题，先陈述观测
+
+把 746 轮用过的“先给出你选择的观测及其标签和数值，再说这些观测支持什么关系”用在本轮八个窗口上。没有给出待判断的句子。保留全部旧回答，和 80 段新回答重新混排。新回答的长度上限是 1,024，原回答都已在 160 以内自然结束。评阅能看到用户问题，不能看到模型条件和真实来源。160 段中两轮对来源或弃答的选择有 158 段相同，两轮对旧回答的完整合格判定都与前一次相同。[事前方案](../records/qwen-evidence/perception-verdict-749/observations/protocol.json) · [匿名评阅与原答](../records/qwen-evidence/perception-verdict-749/observations/evaluation) · [逐窗口增减](../records/qwen-evidence/perception-verdict-749/observations/changes.json)
+
+| 条件 | 先举证后主评合格 / 16 | 新增合格 | 原合格变为不合格 | 两张表都合格 / 8 | 复评合格 / 16 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 精确文本 | 5 | 4 | 1 | 1 | 4 |
+| 对称数位，冻结 | 2 | 1 | 1 | 0 | 2 |
+| 对称数位，真实标签 | 2 | 1 | 1 | 0 | 2 |
+| 对称数位，均衡错配 | 4 | 2 | 0 | 1 | 3 |
+| 遮数位，冻结 | 0 | 0 | 0 | 0 | 0 |
+
+真实标签组中，有 7 段提到了成立的关系，数字与方向也经得起核对，但又加入了表内无法验证的解释。例如改数表中 Mines 和 Oil 的日收益在 8 月 20 日同时达到本周最大值，分别为 2.71 和 1.22 个百分点。五天的样本相关系数约为 0.86。模型进一步推断共同的商品价格变化很可能是原因，输入没有商品价格信息。这里仍然判整段不合格。[错误分类与原值](../records/qwen-evidence/perception-verdict-749/observations/error-flags.json)
+
+### 只加一句“限于表内能证实的内容”
+
+不改权重、张量或解码设置，只在上述先举证请求末尾加上 `Limit your explanation to what the observations in this table establish.`，没有提示具体行业、运算或错误。把两种问题的全部回答重新混排。下面均用这同一轮评阅，错误类型可重叠。列中箭头表示原请求到追加一句后的变化。[事后对照方案](../records/qwen-evidence/perception-verdict-749/observable/protocol.json) · [原答和评阅](../records/qwen-evidence/perception-verdict-749/observable/evaluation) · [逐窗口比较](../records/qwen-evidence/perception-verdict-749/observable/effect.json)
+
+| 条件 | 无依据推断 / 16 | 引数错误 / 16 | 主评整段合格 / 16 | 两张表都合格 / 8 |
+| --- | ---: | ---: | ---: | ---: |
+| 精确文本 | 10 → 6 | 2 → 6 | 3 → 5 | 1 → 1 |
+| 对称数位，冻结 | 11 → 7 | 2 → 7 | 0 → 4 | 0 → 1 |
+| 对称数位，真实标签 | 11 → 7 | 3 → 8 | 1 → 3 | 0 → 1 |
+| 对称数位，均衡错配 | 11 → 7 | 1 → 5 | 3 → 6 | 1 → 2 |
+| 遮数位，冻结 | 13 → 1 | 16 → 16 | 0 → 0 | 0 → 0 |
+
+无依据推断减少的同时，所选主题也会变化。前述同一张改数表，真实标签组改谈 Mines 与 Smoke，误把 Mines 的 2.71 放到 8 月 21 日，当天实际为 −1.00。对原封不动的 80 段旧回答，前后两次主评有 6 次从通过变为未通过，4 次涉及同一张国债表的下降范围。因此只比较同一轮内的差值，报告评阅不稳定性，不据此选择最佳模型。[原值和逐项增减](../records/qwen-evidence/perception-verdict-749/observable/stable-claims.json) · [重评记录](../records/qwen-evidence/perception-verdict-749/observable/repeated-reviews.jsonl)
+
+### 只换相关行时，答案跟着变吗
+
+原表和改数表有许多行同时变化。为定位回答变化的来源，分别把陈述明确提到的行和其余行放回原表或改数表，得到四种完整输入。两种陈述各问四次。相关行的划分只用于离线构造干预，模型看不到分组信息。双字段行业保留两个字段，无序收益保留完整成员。四份输入遮数位后的结构一致。交叉组合是合成对照，不保证整表数值分布与原表相同。[方案](../records/qwen-evidence/perception-verdict-749/row-intervention/protocol.json) · [实际分组](../records/qwen-evidence/perception-verdict-749/row-intervention/design.json) · [逐条预测](../records/qwen-evidence/perception-verdict-749/row-intervention/responses.jsonl)
+
+覆盖 32 组同类比较和 36 组点名行业的定性陈述。另 8 组定性题用“长端”等隐式说法描述国债期限，未据此猜测相关行。表中“两个背景都对”要求同一句话在四张表上全对。“只换背景却改答”有两次机会，每次固定相关行，只改其余行。最后一列还要求第二种说法也通过。
+
+| 题型 | 语言权重 | 原两表都对 | 两个背景都对 | 只换背景却改答 | 八问全对 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 同类比较 | 冻结 | 0/64 | 0/64 | 0/128 | 0/32 |
+| 同类比较 | 真实标签 | 17/64 | 8/64 | 18/128 | 3/32 |
+| 同类比较 | 均衡错配 | 14/64 | 6/64 | 34/128 | 1/32 |
+| 定性陈述 | 冻结 | 3/72 | 3/72 | 0/144 | 0/36 |
+| 定性陈述 | 真实标签 | 5/72 | 4/72 | 5/144 | 1/36 |
+| 定性陈述 | 均衡错配 | 13/72 | 4/72 | 22/144 | 0/36 |
+
+不改答案本身很容易，冻结模型在同类比较中始终肯定。错配组原来分别答对两张表的定性陈述更多，换背景后优势消失。真实标签组原来的五组同类比较四问全对，其中三组在两种背景下都成立。唯一通过定性八问的例子来自 1999 年 10 月 18 日起的无序收益，比较 Coal 和 Mines 两周各自的涨跌极值。[完整结果](../records/qwen-evidence/perception-verdict-749/row-intervention/summary.json) · [独立复算](../records/qwen-evidence/perception-verdict-749/row-intervention/independent.json)
+
+单独看交叉后的表，匿名核验对 144 条新定性判断中的 141 条给出了与原标签一致的结论。三处分歧集中在两组时间范围有歧义的陈述，涉及“首末日之间”是否含端点，以及“最后一段”指几天。保留全部原题，另按 34 组一致通过复核的题重算。真实标签组仍为 1/34 组八问全对，另两组均为零。原始定性四问中去掉这两组后，真实标签与错配仍各通过 1/42 组。[核验和歧义](../records/qwen-evidence/perception-verdict-749/row-intervention/wording-sensitivity.json)
+
+### 两周的关系都成立吗
+
+只看前一节八问全对的无序收益案例，会高估模型的能力。原表两周都是 Coal 比 Mines 的最低收益更低、最高收益更高。改数表两周都相反。如果只调换其中一周的两行观测，两个“每周都成立”的句子就都应判假。分别在两种其余行业背景下检验，每种背景四份数据、两条陈述，总共 16 次判断。周内集合不赋予时序。[事后诊断方案](../records/qwen-evidence/perception-verdict-749/scope/protocol.json) · [逐周真值](../records/qwen-evidence/perception-verdict-749/scope/replay.json)
+
+真实标签组两周方向一致时答对 8/8，冲突时只对 4/8。只换第一周，每次都改答；只换第二周，从未改答。16 次输出与按第一周作答完全一致，这是该例的行为特征。不能据此断定模型内部始终只看第一周。
+
+另七个窗口中，五个存在两周都有涨跌、极值严格包围、遮数位后结构一致的行业对。提前按哈希选取，独立交换同一周的整组收益。每份输入保留 30 个行业，用同样的两条陈述检验。直接判断时真实标签组答对 33/40，只在一个窗口八问全对，三个窗口全部答否。始终答否即可答对 30/40，因为两周方向不同的情况下两句话都不成立。[候选与筛选](../records/qwen-evidence/perception-verdict-749/scope/enrollment.json) · [全部模型逐题结果](../records/qwen-evidence/perception-verdict-749/scope/results.jsonl)
+
+### 先举证能否纠正只看一周的行为
+
+保留上述全部 56 次提问的表格和陈述，对冻结数位与真实标签模型使用前面相同的举证指令，最多 1,024 个词元。先生成第一个词元，再用同一模型接着生成，期间没有外部反馈。每组首个词元的三次缓存核对和续写的七次批量首词检查均通过。两组 112 段全部自然结束。[方案和输入](../records/qwen-evidence/perception-verdict-749/scope-evidence/protocol.json) · [原始生成](../records/qwen-evidence/perception-verdict-749/gpu/scope-evidence/full) · [耗时](../records/qwen-evidence/perception-verdict-749/scope-evidence/inference.json)
+
+| 条件 | 选中窗口直接答 / 16 | 选中窗口举证后 / 16 | 另五个窗口直接答 / 40 | 另五个窗口举证后 / 40 |
+| --- | ---: | ---: | ---: | ---: |
+| 冻结数位 | 4 | 16 | 10 | 40 |
+| 真实标签 | 12 | 16 | 33 | 40 |
+
+两组都能拒绝所有周间冲突的说法。匿名核验对每段都认可其理由。另从模型原答抽取每周两个行业的观测集合，按周末日期、行业和含重复值的无序集合复核。448 组、2,240 个数值均与输入一致。从这些引用重新比较每周极值，再检查两周是否同时满足条件，112 次均与最终判断一致。[逐题盲评](../records/qwen-evidence/perception-verdict-749/scope-evidence/paired.jsonl) · [独立数值复算](../records/qwen-evidence/perception-verdict-749/scope-evidence/independent.json)
+
+例如某次两周冲突的输入中，第一周 Coal 的日收益覆盖 −4.56 到 7.89，Mines 覆盖 −2.19 到 0.77。第二周 Coal 覆盖 −1.04 到 0.74，Mines 覆盖 −2.77 到 1.76，均为百分点。真实标签组直接肯定了“Coal 每周的损失和收益极值都更大”，先举证后否定了这句话。这个例子以及五个额外窗口使用同一句式和筛选条件。它们能检验两周证据能否同时起作用，不能证明其他关系都能迁移，也没有显示真实标签微调提供额外收益。
+
+### 中文对话与原生输入
+
+通过 `scripts.qwen_perception_chat` 直接读项目已有的多字段 Matrix 和无序 Vector，分别用冻结语言和真实标签权重各问两轮。用固定分词器复核八段回答的原始词元、结束标记、完整输入长度和前文。两个例子以前用过，只作入口与错误诊断。[输入与提问](../records/qwen-evidence/perception-verdict-749/chat/protocol.json) · [四次对话原答](../records/qwen-evidence/perception-verdict-749/gpu/chat) · [核验记录](../records/qwen-evidence/perception-verdict-749/chat/audit.json)
+
+- Matrix 的两份首答都达到 1,024 个词元上限，都对字段差距作出了错误描述。追问同日 `g` 是否总大于 `f` 时，两组都指出对象 `b` 在 2005 年 8 月 10 日两者均为 2。对象 `a` 的三个差值实际都是 1，`b` 为 0、5、4。
+- Vector 的有效内容为 `[0, 4, null]`、`[]`、`[143]`。两组都认出了零、缺失和空集合，却把首日的 `0` 到 `4` 描述成上升趋势。集合只按数值排序展示，没有成员级时间戳。模型还把出现零值当成了该日不存在正值的理由，实际正值 4 已被它正确引用。只按整句最终的否定打分会漏掉这些错误。
+
+只在字段说明中补充“成员按值升序展示，缺失排在最后，位置没有时间戳，日期标记整格”，保持数值、问题和权重不变。两个模型的中文追问都改为指出显示次序没有时间含义，但仍有把“有正值”解释成“全是正值”的问题。两轮对话中前一次回答也可能随提示改变。另用一个完整的 30 行业周收益输入单轮提问，两种字段说明下两个模型都能区分周内顺序不可知和最高值跨周下降。这个改动提供了额外的格式知识，不能据此说模型已自行学会轴的语义。只保留实验输入，不改默认模板。[对照设计](../records/qwen-evidence/perception-verdict-749/axis/protocol.json) · [六份原答](../records/qwen-evidence/perception-verdict-749/gpu/axis) · [逐项结论](../records/qwen-evidence/perception-verdict-749/axis/findings.json)
+
+### 749 轮用量与结论
+
+A100 80 GB，基座快照 `c202236235762e1c871ad0ccb60c8ee5ba337b9a`。49 个远程阶段合计 6,678.1 秒，含加载和推理。两组优化步骤共 783.2 秒，其中第一次更新占 295.4 秒。141 个回传文件按服务端摘要核对，合计只计算一次每个任务的执行时间。长连接中断时，重新连接已完成的原任务取回文件。最后一个实验后的用量快照显示余额从 810.72 降至 780.26 CU，相差 30.46 CU，包含下载和持有时间。当时 A100 仍在分配，费率 13.10 CU/小时。[完整账目](../records/qwen-evidence/perception-verdict-749/resources.json) · [执行回执](../records/qwen-evidence/perception-verdict-749/receipts) · [运行依赖](../records/qwen-evidence/perception-verdict-749/bootstrap.json)
+
+现有证据支持在给定命题、有足够作答篇幅时，9B 可以用校准数位完成部分跨位置、跨时间的关系核验。冻结模型已经能做到，真假训练在自主说明上没有稳定优势。后续训练最值得检验的是，能否把模型已经能完成的举证和核验过程迁移到没有指定命题的自由描述。应在新来源上比较核验完整说明与只教最终结论的监督，另外检验未训练的字段含义、无序成员和缺失结构。直接判断、解释忠实度、压缩成本仍要分别报告。
+
+### 本地复算
+
+```bash
+R=records/qwen-evidence/perception-verdict-749
+python -m scripts.qwen_perception_verdict_score \
+  --key records/qwen-evidence/perception-decoder-746/verdicthold/key.jsonl \
+  --claims "$R/gpu/verdicthold/claims" --out runs/verdict-scores.json
+```
+
+上面的命令重算六个判断组的成绩和年度配对差。自由解释的归属评分用 `python -m scripts.qwen_perception_open_score --reviews "$R/open/reviews" --out runs/verdict-open.json`，它只重算两轮配对评阅。完整合格判定还要与单表评阅取交集。
+
 ## 关系说明能否随张量改变
 
 746 轮让同一份数值输入先于问题进入 Qwen3.5-9B。按行业或期限组织整行，双字段的列标签为日期与字段名的组合。无序收益保留每周的全部成员。对照在字段内交换同符号、同数字格式的格子，无序集合整格交换。两份输入的轴、定义、缺失位置、数字格式和各字段的原值集合一致。遮住数位后，两侧嵌入逐位置相同。原单位数位与原值文本等长，首两批自由说明的平均完整输入分别为 1,561 和 1,542.75 个位置。[可逆排布](../scripts/qwen_perception_series.py) · [训练和首批保真](../records/qwen-evidence/perception-decoder-746/fidelity.json) · [后两批逐表保真](../records/qwen-evidence/perception-decoder-746/holdout-integrity.json)
@@ -126,6 +274,8 @@ Qwen 每次只看一份完整张量，自选一条关系向同事说明，最多
 复用 A100 80 GB。27 个远程阶段共计 13,341 秒，含加载、训练与推理。23 份独立语言适配器共 2,360 次优化，逐步训练时间合计 2,154 秒。先前已训练的直接微调组只计一次。按最后一个阶段完成后的账户读数，余额由 899.15 降至 824.91 CU，差额包括阶段间持有时间。各阶段对应的代码摘要和命令分别记录，早期训练脚本有多个版本。核对 348 份回传文件、全部语言权重和六份继承关系，默认模型保持不变。[用量和运行回执](../records/qwen-evidence/perception-decoder-746/resources.json) · [权重核验](../records/qwen-evidence/perception-decoder-746/weight-audit.json) · [加载索引](../records/qwen-evidence/perception-decoder-746/models.json)
 
 ### 事实核验训练的停机记录
+
+以下是 746 轮停机时的状态。两组已在 [749 轮](#事实核验训练能否迁移到自由解释)按原输入重新训练并回收。
 
 随后用同一句陈述配对原表和改数表，准备比较真实标签与均衡错配。36 个训练窗口各取四条陈述，288 次真值复算通过。最后一份远端状态显示真实标签组已完成，均衡错配组仍在运行。释放前两组权重均未回收到本地，未运行迁移评估，不计入上述 23 份语言权重或任何成绩。复跑时需从已保存的对称数位权重和固定种子重新训练两组。[训练清单与真值](../records/qwen-evidence/perception-decoder-746/verdictfit/training-audit.json) · [评估方案](../records/qwen-evidence/perception-decoder-746/verdicthold/protocol.json) · [最后一份远端记录](../records/qwen-evidence/perception-decoder-746/verdictfit/shutdown/last-remote-state.json)
 

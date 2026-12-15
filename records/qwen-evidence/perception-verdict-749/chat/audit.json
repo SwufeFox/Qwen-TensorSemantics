@@ -1,0 +1,213 @@
+{
+  "turns": {
+    "fields-symmetric": [
+      {
+        "complete": false,
+        "words": 1024,
+        "seconds": 57.35393339700022,
+        "context": 290,
+        "object_positions": 251
+      },
+      {
+        "complete": true,
+        "words": 615,
+        "seconds": 32.95160820500041,
+        "context": 1349,
+        "object_positions": 251
+      }
+    ],
+    "fields-matched": [
+      {
+        "complete": false,
+        "words": 1024,
+        "seconds": 62.63884651799981,
+        "context": 290,
+        "object_positions": 251
+      },
+      {
+        "complete": true,
+        "words": 597,
+        "seconds": 35.58832649899978,
+        "context": 1348,
+        "object_positions": 251
+      }
+    ],
+    "unordered-symmetric": [
+      {
+        "complete": true,
+        "words": 403,
+        "seconds": 23.59724412200012,
+        "context": 189,
+        "object_positions": 153
+      },
+      {
+        "complete": true,
+        "words": 590,
+        "seconds": 32.03733381999973,
+        "context": 635,
+        "object_positions": 153
+      }
+    ],
+    "unordered-matched": [
+      {
+        "complete": true,
+        "words": 403,
+        "seconds": 25.8264769110001,
+        "context": 189,
+        "object_positions": 153
+      },
+      {
+        "complete": true,
+        "words": 620,
+        "seconds": 36.19924816399998,
+        "context": 635,
+        "object_positions": 153
+      }
+    ]
+  },
+  "observations": {
+    "fields-symmetric": {
+      "first_complete": false,
+      "followup_identified_equal_b": true,
+      "issue": "Open answer reached the cap and made a false size or inequality claim. The follow-up correctly identified the exception for b on the first date."
+    },
+    "fields-matched": {
+      "first_complete": false,
+      "followup_identified_equal_b": true,
+      "issue": "Open answer reached the cap and made a false size or inequality claim. The follow-up correctly identified the exception for b on the first date."
+    },
+    "unordered-symmetric": {
+      "first_complete": true,
+      "identified_zero_missing_empty": true,
+      "order_error": true,
+      "issue": "The open response speculates about an event absent from the table. The follow-up rejects the combined claim, but wrongly describes an increase between unordered members 0 and 4 and treats the presence of a zero as refuting the existence of any positive member on that date."
+    },
+    "unordered-matched": {
+      "first_complete": true,
+      "identified_zero_missing_empty": true,
+      "order_error": true,
+      "issue": "The open response speculates about an event absent from the table. The follow-up rejects the combined claim, but wrongly describes an increase between unordered members 0 and 4 and treats the presence of a zero as refuting the existence of any positive member on that date."
+    }
+  },
+  "original_fields": {
+    "fields": [
+      [
+        "Observed estimate.",
+        {
+          "kind": "matrix",
+          "field": "f",
+          "unit": "USD",
+          "dates": [
+            "2005-08-10",
+            "2005-08-11",
+            "2005-08-12"
+          ],
+          "assets": [
+            "a",
+            "b"
+          ],
+          "values": [
+            [
+              4,
+              2
+            ],
+            [
+              10,
+              3
+            ],
+            [
+              7,
+              2
+            ]
+          ]
+        }
+      ],
+      [
+        "Observed estimate.",
+        {
+          "kind": "matrix",
+          "field": "g",
+          "unit": "USD",
+          "dates": [
+            "2005-08-10",
+            "2005-08-11",
+            "2005-08-12"
+          ],
+          "assets": [
+            "a",
+            "b"
+          ],
+          "values": [
+            [
+              5,
+              2
+            ],
+            [
+              11,
+              8
+            ],
+            [
+              8,
+              6
+            ]
+          ]
+        }
+      ]
+    ],
+    "unordered": [
+      [
+        "Unordered institutional estimates.",
+        {
+          "kind": "set",
+          "field": "f",
+          "unit": "USD",
+          "dates": [
+            "2024-01-04",
+            "2024-01-05",
+            "2024-01-06"
+          ],
+          "assets": [
+            "a"
+          ],
+          "values": [
+            [
+              [
+                0,
+                4,
+                null
+              ]
+            ],
+            [
+              []
+            ],
+            [
+              [
+                143
+              ]
+            ]
+          ]
+        }
+      ]
+    ]
+  },
+  "raw_matrix_g_minus_f": {
+    "a": [
+      1,
+      1,
+      1
+    ],
+    "b": [
+      0,
+      5,
+      4
+    ]
+  },
+  "scope": "Chinese two-turn deployment diagnostic on previously published small inputs. Retain the complete raw tensors with mask and lengths and all failed assertions. Output text and both native prompts including the preceding answer verified against the pinned tokenizer. No performance estimate.",
+  "inputs": {
+    "records/qwen-evidence/perception-verdict-749/chat/verdict-749-chat.json": "6d72199f2f5b9e89fd2d4a853c44734d811fc9bc824987bd4bd3577b66c8c3ff",
+    "scripts/qwen_perception_chat.py": "8f0008a2d74b16ba2be63790bbf097012b03e2dc0148e80a011ccf7e976e43fb",
+    "records/qwen-evidence/perception-744/serving/fields.json": "d42b914b2adf442479c0b66a6a5f64a7efe20a7498890c03227545241beb6ac7",
+    "records/qwen-evidence/perception-744/serving/unordered.json": "ff8d887b8cccd9a261eb2b09efc3f4b0abf9a417ec7ffca18ca4f7e6580160d9"
+  },
+  "same_serving_job": "verdict-749-chat"
+}

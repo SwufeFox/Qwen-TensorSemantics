@@ -1,0 +1,47 @@
+{
+  "diagnosis": "Manual review of these particular transcripts only. In the raw two-turn comparison both second questions are identical but are conditioned on the model’s own potentially different first answers. The one-turn weekly comparison checks within-cell order vs cross-week maxima without prior history. The displayed order is an existing formatting property, not an additional measurement or solver. The change is experimental metadata only.",
+  "cases": {
+    "native-display-symmetric": {
+      "output": "records/qwen-evidence/perception-verdict-749/gpu/axis/native-display-symmetric.jsonl",
+      "last_turn_terminated": true,
+      "same_table_date_and_value": true,
+      "temporal_attribution": "Distinguishes the displayed ordering of members from the time of the observations.",
+      "unresolved": "Overgeneralizes positivity to every observed member when a date with any positive value is the relevant comparison. On the first date, 4 is positive despite the zero and the missing member."
+    },
+    "native-display-matched": {
+      "output": "records/qwen-evidence/perception-verdict-749/gpu/axis/native-display-matched.jsonl",
+      "last_turn_terminated": true,
+      "same_table_date_and_value": true,
+      "temporal_attribution": "Distinguishes the displayed ordering of members from the time of the observations.",
+      "unresolved": "Overgeneralizes positivity to every observed member when a date with any positive value is the relevant comparison. On the first date, 4 is positive despite the zero and the missing member."
+    },
+    "weekly-symmetric": {
+      "output": "records/qwen-evidence/perception-verdict-749/gpu/axis/weekly-symmetric.jsonl",
+      "last_turn_terminated": true,
+      "same_table_date_and_value": true,
+      "temporal_attribution": "Distinguishes the displayed ordering of members from the time of the observations.",
+      "unresolved": "Both variants distinguish intraperiod membership and the between-week decrease from 7.89 to 7.43. No claim that all auxiliary statements are correct."
+    },
+    "weekly-matched": {
+      "output": "records/qwen-evidence/perception-verdict-749/gpu/axis/weekly-matched.jsonl",
+      "last_turn_terminated": true,
+      "same_table_date_and_value": true,
+      "temporal_attribution": "Distinguishes the displayed ordering of members from the time of the observations.",
+      "unresolved": "Both variants distinguish intraperiod membership and the between-week decrease from 7.89 to 7.43. No claim that all auxiliary statements are correct."
+    },
+    "weekly-display-symmetric": {
+      "output": "records/qwen-evidence/perception-verdict-749/gpu/axis/weekly-display-symmetric.jsonl",
+      "last_turn_terminated": true,
+      "same_table_date_and_value": true,
+      "temporal_attribution": "Distinguishes the displayed ordering of members from the time of the observations.",
+      "unresolved": "Both variants distinguish intraperiod membership and the between-week decrease from 7.89 to 7.43. No claim that all auxiliary statements are correct."
+    },
+    "weekly-display-matched": {
+      "output": "records/qwen-evidence/perception-verdict-749/gpu/axis/weekly-display-matched.jsonl",
+      "last_turn_terminated": true,
+      "same_table_date_and_value": true,
+      "temporal_attribution": "Distinguishes the displayed ordering of members from the time of the observations.",
+      "unresolved": "Both variants distinguish intraperiod membership and the between-week decrease from 7.89 to 7.43. No claim that all auxiliary statements are correct."
+    }
+  }
+}

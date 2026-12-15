@@ -1,0 +1,210 @@
+{
+  "n_per_arm": 32,
+  "measured": {
+    "text": {
+      "profile": [
+        {
+          "token_limit": 160,
+          "naturally_finished": 0,
+          "verdict_correct": 0,
+          "answer_and_evidence": 0
+        },
+        {
+          "token_limit": 256,
+          "naturally_finished": 1,
+          "verdict_correct": 1,
+          "answer_and_evidence": 1
+        },
+        {
+          "token_limit": 384,
+          "naturally_finished": 8,
+          "verdict_correct": 8,
+          "answer_and_evidence": 8
+        },
+        {
+          "token_limit": 512,
+          "naturally_finished": 17,
+          "verdict_correct": 17,
+          "answer_and_evidence": 14
+        },
+        {
+          "token_limit": 768,
+          "naturally_finished": 27,
+          "verdict_correct": 27,
+          "answer_and_evidence": 23
+        },
+        {
+          "token_limit": 1024,
+          "naturally_finished": 32,
+          "verdict_correct": 30,
+          "answer_and_evidence": 25
+        }
+      ],
+      "execution": {
+        "prompt_positions": 51236,
+        "direct_positions": 50500,
+        "original_generated": 64,
+        "generated": 17167,
+        "prefill_with_replay": 107592,
+        "first_seconds": 147.9931918809998,
+        "continuation_seconds": 154.77748650899957,
+        "actual_two_stage_seconds": 302.7706783899994,
+        "max_allocated_gib": 20.733620643615723
+      }
+    },
+    "symmetric": {
+      "profile": [
+        {
+          "token_limit": 160,
+          "naturally_finished": 0,
+          "verdict_correct": 0,
+          "answer_and_evidence": 0
+        },
+        {
+          "token_limit": 256,
+          "naturally_finished": 0,
+          "verdict_correct": 0,
+          "answer_and_evidence": 0
+        },
+        {
+          "token_limit": 384,
+          "naturally_finished": 9,
+          "verdict_correct": 9,
+          "answer_and_evidence": 8
+        },
+        {
+          "token_limit": 512,
+          "naturally_finished": 17,
+          "verdict_correct": 17,
+          "answer_and_evidence": 15
+        },
+        {
+          "token_limit": 768,
+          "naturally_finished": 28,
+          "verdict_correct": 27,
+          "answer_and_evidence": 24
+        },
+        {
+          "token_limit": 1024,
+          "naturally_finished": 31,
+          "verdict_correct": 29,
+          "answer_and_evidence": 26
+        }
+      ],
+      "execution": {
+        "prompt_positions": 51236,
+        "direct_positions": 50500,
+        "original_generated": 64,
+        "generated": 16980,
+        "prefill_with_replay": 107592,
+        "first_seconds": 143.7175385749997,
+        "continuation_seconds": 168.08274787699975,
+        "actual_two_stage_seconds": 311.80028645199945,
+        "max_allocated_gib": 20.73362112045288
+      }
+    },
+    "matched": {
+      "profile": [
+        {
+          "token_limit": 160,
+          "naturally_finished": 0,
+          "verdict_correct": 0,
+          "answer_and_evidence": 0
+        },
+        {
+          "token_limit": 256,
+          "naturally_finished": 0,
+          "verdict_correct": 0,
+          "answer_and_evidence": 0
+        },
+        {
+          "token_limit": 384,
+          "naturally_finished": 10,
+          "verdict_correct": 10,
+          "answer_and_evidence": 9
+        },
+        {
+          "token_limit": 512,
+          "naturally_finished": 16,
+          "verdict_correct": 16,
+          "answer_and_evidence": 15
+        },
+        {
+          "token_limit": 768,
+          "naturally_finished": 29,
+          "verdict_correct": 28,
+          "answer_and_evidence": 24
+        },
+        {
+          "token_limit": 1024,
+          "naturally_finished": 32,
+          "verdict_correct": 30,
+          "answer_and_evidence": 25
+        }
+      ],
+      "execution": {
+        "prompt_positions": 51236,
+        "direct_positions": 50500,
+        "original_generated": 64,
+        "generated": 16424,
+        "prefill_with_replay": 107592,
+        "first_seconds": 156.70994514800032,
+        "continuation_seconds": 158.1119190710001,
+        "actual_two_stage_seconds": 314.8218642190004,
+        "max_allocated_gib": 21.81394338607788
+      }
+    },
+    "matched_masked": {
+      "profile": [
+        {
+          "token_limit": 160,
+          "naturally_finished": 0,
+          "verdict_correct": 0,
+          "answer_and_evidence": 0
+        },
+        {
+          "token_limit": 256,
+          "naturally_finished": 2,
+          "verdict_correct": 1,
+          "answer_and_evidence": 0
+        },
+        {
+          "token_limit": 384,
+          "naturally_finished": 4,
+          "verdict_correct": 2,
+          "answer_and_evidence": 0
+        },
+        {
+          "token_limit": 512,
+          "naturally_finished": 10,
+          "verdict_correct": 5,
+          "answer_and_evidence": 0
+        },
+        {
+          "token_limit": 768,
+          "naturally_finished": 14,
+          "verdict_correct": 7,
+          "answer_and_evidence": 0
+        },
+        {
+          "token_limit": 1024,
+          "naturally_finished": 14,
+          "verdict_correct": 7,
+          "answer_and_evidence": 0
+        }
+      ],
+      "execution": {
+        "prompt_positions": 51236,
+        "direct_positions": 50500,
+        "original_generated": 64,
+        "generated": 24464,
+        "prefill_with_replay": 107592,
+        "first_seconds": 156.049497556,
+        "continuation_seconds": 222.7532441039998,
+        "actual_two_stage_seconds": 378.8027416599998,
+        "max_allocated_gib": 21.81394338607788
+      }
+    }
+  },
+  "notes": "Each branch was originally decoded through 160 wordpieces and then continued from its exact token history. Only the two executed stages have measured durations. Smaller budgets show observed EOS counts along these same trajectories. No throughput is extrapolated. Setup times excluded, prefill counted twice for resumed inputs."
+}

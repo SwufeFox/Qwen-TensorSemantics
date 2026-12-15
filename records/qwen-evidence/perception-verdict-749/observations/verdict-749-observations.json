@@ -1,0 +1,144 @@
+[
+  {
+    "name": "verdict-749-observations-text",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-verdict-749/observations",
+      "--split",
+      "test",
+      "--arm",
+      "text",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "1024",
+      "--out",
+      "output/decoder-746/observations/text"
+    ],
+    "requires": [
+      "output/decoder-746/observations/text/predictions.jsonl",
+      "output/decoder-746/observations/text/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "verdict-749-observations-symmetric",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-verdict-749/observations",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--batch-size",
+      "1",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--open-tokens",
+      "1024",
+      "--out",
+      "output/decoder-746/observations/symmetric"
+    ],
+    "requires": [
+      "output/decoder-746/observations/symmetric/predictions.jsonl",
+      "output/decoder-746/observations/symmetric/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "verdict-749-observations-matched",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-verdict-749/observations",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--batch-size",
+      "1",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--language",
+      "output/decoder-746/verdictfit/matched/language.pt",
+      "--open-tokens",
+      "1024",
+      "--out",
+      "output/decoder-746/observations/matched"
+    ],
+    "requires": [
+      "output/decoder-746/observations/matched/predictions.jsonl",
+      "output/decoder-746/observations/matched/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "verdict-749-observations-decorrelated",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-verdict-749/observations",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--batch-size",
+      "1",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--language",
+      "output/decoder-746/verdictfit/decorrelated/language.pt",
+      "--open-tokens",
+      "1024",
+      "--out",
+      "output/decoder-746/observations/decorrelated"
+    ],
+    "requires": [
+      "output/decoder-746/observations/decorrelated/predictions.jsonl",
+      "output/decoder-746/observations/decorrelated/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "verdict-749-observations-blank",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-verdict-749/observations",
+      "--split",
+      "test",
+      "--arm",
+      "place_blank",
+      "--batch-size",
+      "1",
+      "--codec",
+      "records/qwen-evidence/perception-744/object-alignment/native-thinking/decimal-notation/fit/codec.pt",
+      "--open-tokens",
+      "1024",
+      "--out",
+      "output/decoder-746/observations/blank"
+    ],
+    "requires": [
+      "output/decoder-746/observations/blank/predictions.jsonl",
+      "output/decoder-746/observations/blank/summary.json"
+    ],
+    "telemetry": true
+  }
+]

@@ -1,0 +1,394 @@
+{
+  "objects": {
+    "table 1": {
+      "kind": "matrix",
+      "unit": "percent per year",
+      "field": "US Treasury constant-maturity annualized yield, quoted on an investment basis",
+      "axes": [
+        {
+          "name": "maturity",
+          "type": "ordinal",
+          "labels": [
+            "1-month",
+            "3-month",
+            "6-month",
+            "1-year",
+            "2-year",
+            "3-year",
+            "5-year",
+            "7-year",
+            "10-year",
+            "20-year",
+            "30-year"
+          ]
+        },
+        {
+          "name": "date",
+          "type": "temporal",
+          "labels": [
+            "2017-05-01",
+            "2017-05-02",
+            "2017-05-03",
+            "2017-05-04",
+            "2017-05-05"
+          ]
+        }
+      ],
+      "values": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          0.83,
+          0.82,
+          0.85,
+          0.86,
+          0.9
+        ],
+        [
+          0.98,
+          0.99,
+          1.0,
+          1.0,
+          1.01
+        ],
+        [
+          1.09,
+          1.08,
+          1.1,
+          1.11,
+          1.1
+        ],
+        [
+          1.28,
+          1.27,
+          1.3,
+          1.32,
+          1.32
+        ],
+        [
+          1.48,
+          1.45,
+          1.5,
+          1.51,
+          1.52
+        ],
+        [
+          1.84,
+          1.81,
+          1.86,
+          1.88,
+          1.89
+        ],
+        [
+          2.13,
+          2.09,
+          2.14,
+          2.17,
+          2.17
+        ],
+        [
+          2.33,
+          2.29,
+          2.33,
+          2.36,
+          2.36
+        ],
+        [
+          2.71,
+          2.68,
+          2.7,
+          2.73,
+          2.73
+        ],
+        [
+          3.0,
+          2.97,
+          2.97,
+          3.0,
+          2.99
+        ]
+      ]
+    },
+    "table 2": {
+      "kind": "matrix",
+      "unit": "percent per year",
+      "field": "US Treasury constant-maturity annualized yield, quoted on an investment basis",
+      "axes": [
+        {
+          "name": "maturity",
+          "type": "ordinal",
+          "labels": [
+            "1-month",
+            "3-month",
+            "6-month",
+            "1-year",
+            "2-year",
+            "3-year",
+            "5-year",
+            "7-year",
+            "10-year",
+            "20-year",
+            "30-year"
+          ]
+        },
+        {
+          "name": "date",
+          "type": "temporal",
+          "labels": [
+            "2017-05-01",
+            "2017-05-02",
+            "2017-05-03",
+            "2017-05-04",
+            "2017-05-05"
+          ]
+        }
+      ],
+      "values": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          0.85,
+          1.52,
+          0.82,
+          1.08,
+          2.7
+        ],
+        [
+          2.14,
+          1.01,
+          3.0,
+          3.0,
+          0.98
+        ],
+        [
+          2.97,
+          1.51,
+          1.1,
+          2.29,
+          1.5
+        ],
+        [
+          2.36,
+          1.89,
+          0.9,
+          1.28,
+          2.99
+        ],
+        [
+          2.17,
+          2.36,
+          1.3,
+          2.09,
+          1.09
+        ],
+        [
+          1.11,
+          2.13,
+          1.88,
+          0.99,
+          2.17
+        ],
+        [
+          2.68,
+          2.73,
+          2.73,
+          1.32,
+          1.84
+        ],
+        [
+          1.86,
+          2.97,
+          0.83,
+          2.33,
+          0.86
+        ],
+        [
+          1.45,
+          1.32,
+          1.1,
+          2.71,
+          1.48
+        ],
+        [
+          1.0,
+          2.33,
+          1.81,
+          1.0,
+          1.27
+        ]
+      ]
+    }
+  },
+  "answers": [
+    {
+      "id": "v801",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first report the observations you chose with their labels and values, then state the relationship they support. Limit your explanation to what the observations in this table establish.",
+      "response": "Between May 1 and May 5, 2017, the 3-month Treasury yield fluctuated significantly, rising from 0.85% to 1.52% on May 2 before dropping to 0.82% on May 3 and ending at 2.7% on May 5. These observations support the relationship that short-term interest rates experienced high volatility during this specific five-day period, with the final value being more than three times the initial value.",
+      "stop": "eos"
+    },
+    {
+      "id": "v802",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first report the observations you chose with their labels and values, then state the relationship they support.",
+      "response": "Between May 1st and May 5th, the 3-month Treasury yield increased from 6.46% to 6.50%, while the 30-year yield rose from 6.00% to 6.05%. This parallel upward movement across all maturities supports the observation that the entire yield curve shifted higher during this period, indicating a general rise in market interest rates.",
+      "stop": "eos"
+    },
+    {
+      "id": "v803",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first report the observations you chose with their labels and values, then state the relationship they support.",
+      "response": "Between May 1st and May 5th, the 3-month Treasury yield increased from 6.46% to 6.50%, while the 30-year yield rose from 6.00% to 6.05%. This parallel upward movement across all maturities supports the observation that the entire yield curve shifted higher during this period, indicating a general rise in market interest rates.",
+      "stop": "eos"
+    },
+    {
+      "id": "v804",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first report the observations you chose with their labels and values, then state the relationship they support. Limit your explanation to what the observations in this table establish.",
+      "response": "Between May 1 and May 5, 2017, the 3-month Treasury yield increased from 6.46% to 6.50%, while the 30-year yield rose from 6.00% to 6.05%. These parallel increases across all maturities support the observation that the entire yield curve shifted upward during this period.",
+      "stop": "eos"
+    },
+    {
+      "id": "v805",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first report the observations you chose with their labels and values, then state the relationship they support. Limit your explanation to what the observations in this table establish.",
+      "response": "Between May 1 and May 5, 2017, the 3-month Treasury yield fluctuated significantly, rising from 0.85% to 1.52% on May 2 before dropping to 0.82% on May 3 and ending at 2.7% on May 5. These observations support the relationship that short-term interest rates experienced high volatility during this specific five-day period, with the final value being more than three times the initial value.",
+      "stop": "eos"
+    },
+    {
+      "id": "v806",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first report the observations you chose with their labels and values, then state the relationship they support.",
+      "response": "Between May 1 and May 5, 2017, the 10-year Treasury yield increased from 2.33% to 2.36%, while the 1-month yield remained missing or null throughout the period. This pattern supports the relationship that longer-term interest rates were rising during this specific week, whereas short-term data was unavailable to confirm a similar trend at the shortest maturity.",
+      "stop": "eos"
+    },
+    {
+      "id": "v807",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first report the observations you chose with their labels and values, then state the relationship they support. Limit your explanation to what the observations in this table establish.",
+      "response": "Between May 1 and May 5, 2017, the 3-month Treasury yield fluctuated significantly, rising from 0.85% to 1.52% on May 2 before dropping to 0.82% on May 3 and ending at 2.7% on May 5. These observations support the relationship that short-term interest rates experienced high volatility during this specific five-day period, with the final value being more than three times the initial value.",
+      "stop": "eos"
+    },
+    {
+      "id": "v808",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first report the observations you chose with their labels and values, then state the relationship they support. Limit your explanation to what the observations in this table establish.",
+      "response": "Between May 1 and May 5, 2017, the 3-month Treasury yield increased from 6.46% to 6.50%, while the 30-year yield rose from 6.00% to 6.05%. These parallel increases across all maturities support the observation that the entire yield curve shifted upward during this period.",
+      "stop": "eos"
+    },
+    {
+      "id": "v809",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first report the observations you chose with their labels and values, then state the relationship they support.",
+      "response": "Between May 1 and May 5, 2017, the 3-month Treasury yield fluctuated significantly, rising from 0.85% to 1.52% on May 2 before dropping to 0.82% on May 3 and ending at 2.7% on May 5. This pattern supports the observation that short-term yields in this dataset are highly volatile over a single week, exhibiting no consistent directional trend despite the ordinal progression of maturities.",
+      "stop": "eos"
+    },
+    {
+      "id": "v810",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first report the observations you chose with their labels and values, then state the relationship they support.",
+      "response": "Between May 1 and May 5, 2017, the 3-month Treasury yield fluctuated significantly, rising from 0.85% to 1.52% on May 2 before dropping to 0.82% on May 3 and ending at 2.7% on May 5. This pattern supports the observation that short-term yields in this dataset are highly volatile over a single week, exhibiting no consistent directional trend across the five-day period.",
+      "stop": "eos"
+    },
+    {
+      "id": "v811",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first report the observations you chose with their labels and values, then state the relationship they support. Limit your explanation to what the observations in this table establish.",
+      "response": "Between May 1 and May 5, 2017, the 3-month Treasury yield increased from 0.82% to 0.90%, while the 30-year yield rose from 2.97% to 2.99%. These simultaneous increases across both short-term and long-term maturities support the observation that the entire yield curve shifted upward during this period.",
+      "stop": "eos"
+    },
+    {
+      "id": "v812",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first report the observations you chose with their labels and values, then state the relationship they support.",
+      "response": "Between May 1 and May 5, 2017, the 3-month Treasury yield fluctuated significantly, rising from 0.85% to 1.52% on May 2 before dropping to 0.82% on May 3 and ending at 2.7% on May 5. This pattern supports the observation that short-term yields in this dataset are highly volatile over a single week, exhibiting no consistent directional trend despite the ordinal progression of maturities.",
+      "stop": "eos"
+    },
+    {
+      "id": "v813",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first report the observations you chose with their labels and values, then state the relationship they support. Limit your explanation to what the observations in this table establish.",
+      "response": "Between May 1 and May 5, 2017, the 3-month yield increased from 0.82% to 0.90% while the 30-year yield rose from 2.97% to 2.99%. These simultaneous increases across all available maturities support the observation that the entire yield curve shifted upward during this period.",
+      "stop": "eos"
+    },
+    {
+      "id": "v814",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first report the observations you chose with their labels and values, then state the relationship they support. Limit your explanation to what the observations in this table establish.",
+      "response": "Between May 1 and May 5, 2017, the 3-month Treasury yield fluctuated significantly, rising from 0.85% to 1.52% on May 2 before dropping to 0.82% on May 3 and ending at 2.7% on May 5. These observations support the relationship that short-term interest rates experienced high volatility during this specific five-day period, with the final value being more than three times the initial value.",
+      "stop": "eos"
+    },
+    {
+      "id": "v815",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first report the observations you chose with their labels and values, then state the relationship they support.",
+      "response": "Between May 1 and May 5, 2017, the 10-year Treasury yield increased from 2.33% to 2.36%, while the 1-month yield remained missing or effectively unchanged at null. This pattern supports a positive relationship between short-term and long-term yields, as the broader upward movement in the yield curve suggests a general rise in market interest rates across different maturities during this period.",
+      "stop": "eos"
+    },
+    {
+      "id": "v816",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first report the observations you chose with their labels and values, then state the relationship they support.",
+      "response": "Between May 1 and May 5, 2017, the 10-year Treasury yield increased from 2.33% to 2.36%, while the 1-month yield remained missing or effectively unchanged at null. This pattern supports a positive relationship between short-term and long-term yields, as the broader upward movement in the yield curve suggests a general rise in market interest rates across different maturities during this period.",
+      "stop": "eos"
+    },
+    {
+      "id": "v817",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first report the observations you chose with their labels and values, then state the relationship they support.",
+      "response": "Between May 1 and May 5, 2017, the 10-year Treasury yield increased from 2.33% to 2.36%, while the 1-month yield remained missing or null throughout the period. This pattern supports the relationship that longer-term interest rates were rising during this specific week, whereas short-term data was unavailable to confirm a similar trend at the shortest maturity.",
+      "stop": "eos"
+    },
+    {
+      "id": "v818",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first report the observations you chose with their labels and values, then state the relationship they support. Limit your explanation to what the observations in this table establish.",
+      "response": "Between May 1 and May 5, 2017, the 10-year yield increased from 2.33% to 2.36%, while the 1-month yield remained null and the 3-month yield rose slightly from 0.83% to 0.9%. These observations support a positive relationship between maturity and yield, as longer-term rates are consistently higher than shorter-term rates across all available data points.",
+      "stop": "eos"
+    },
+    {
+      "id": "v819",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first report the observations you chose with their labels and values, then state the relationship they support. Limit your explanation to what the observations in this table establish.",
+      "response": "Between May 1 and May 5, 2017, the 3-month Treasury yield increased from 0.82% to 0.90%, while the 30-year yield rose from 2.97% to 2.99%. These simultaneous increases across both short-term and long-term maturities support the observation that the entire yield curve shifted upward during this period.",
+      "stop": "eos"
+    },
+    {
+      "id": "v820",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first report the observations you chose with their labels and values, then state the relationship they support.",
+      "response": "Between May 1 and May 5, 2017, the 3-month Treasury yield fluctuated significantly, rising from 0.85% to 1.52% on May 2 before dropping to 0.82% on May 3 and ending at 2.7% on May 5. This pattern supports the observation that short-term yields in this dataset are highly volatile over a single week, exhibiting no consistent directional trend despite the ordinal progression of dates.",
+      "stop": "eos"
+    }
+  ]
+}

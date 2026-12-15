@@ -1,0 +1,15 @@
+{
+  "registered": "2026-12-15T13:12:44.003926+00:00",
+  "reason": "The only matched 8/8 qualitative claim under row mixing followed week one under every direct response to mixed weeks. Can a general evidence instruction change responsiveness to both weeks? Check all five previously defined eligible independent windows without choosing cases by their direct grades. This is a targeted falsification and replication, not an estimate of general accuracy.",
+  "samples": "29d1ac52aa280afa00dc054d586c291e091ef30e27a4159628f45d327acf71cd",
+  "source_rule": "79843f6e6ce3ac466671a5e464dc3c329fa472c62f063b0500c3de75c83ae592",
+  "trace_source": "7e90d5ce33ea97e4863913cb806cdb48b84aece40a98484a65ddae40e77ed529",
+  "prompt": "Is the following statement supported by the observations?\n{}\nCite the relevant observations and explain your judgment briefly. Use only this table. End on a separate line with Answer: true or Answer: false.",
+  "responses": "No operator, date, reasoning plan or industry selected for the model beyond the two rows already in the preexisting statement. Native up to 1024 tokens from the start, no assistant history. Require natural EOS and final Answer: true or Answer: false ignoring case, space and a final period. Contrast final responses against original single-token scores. Blind full-table check with same material-error rubric. Count all 56 outcomes separately by selected and replication cohort including all failures. Report 8/8 on remaining windows and 16/16 on the selected source. A constant no baseline achieves 75%.",
+  "arms": [
+    "symmetric",
+    "matched"
+  ],
+  "control": "Reuse both direct-language conditions and the previously checked direct mask. The 16 selected cases include the two backgrounds. No extra masked evidence run here; this experiment isolates whether the model changes its verdict when just one week is moved. The independent 32-question evidence experiment contains the masked evidence intervention.",
+  "limitation": "Prompt format and length budget change together. Each independent item is a two-week panel, not a new draw of the claim family. Repeating the previous eight-week verdict pattern would refute the stronger interpretation of the model behavior, even if it gets many individual claims correct."
+}

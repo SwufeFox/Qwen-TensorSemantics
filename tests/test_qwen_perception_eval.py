@@ -169,6 +169,24 @@ def test_native_greedy_uses_full_vocabulary_and_ends_each_ragged_branch_at_eos()
         expected = lm(inputs_embeds=prefix[None]).logits[0, -1].log_softmax(-1)
         assert scored['first_token_logps'] == pytest.approx({'a': expected[4].item(), 'b': expected[5].item()})
 
+        # A continuation is conditioned on the actual tokens, including a forced prefix
+        # that the greedy decoder would not have chosen on its own.
+        from scripts.qwen_perception_continue import continue_rows
+        runner.torch, runner.device, runner.embedding = torch, 'cpu', lm.get_input_embeddings()
+        runner.head = lm.get_output_embeddings()
+        runner.eos = {6}
+        runner.suffix = lambda c: [1] if c['id'] == 'long' else []
+        prior = dict(open=dict(row, stop_reason='length', token_ids=[7]),
+                     long=dict(row, stop_reason='length', token_ids=[4], suffix_tokens=1),
+                     ended=dict(row, stop_reason='eos', token_ids=[6]))
+        cases = [dict(query, id=k) for k in ('long', 'ended', 'open')]
+        resumed = continue_rows(runner, cases, {key: {}}, prior, 'text', None, 1, {})
+        assert [z['token_ids'] for z in resumed] == [[4, 7, 6], [6], [7, 6]]
+        assert [z['response'] for z in resumed] == ['47', '', '7']
+        prior['long']['token_ids'] = [6]
+        with pytest.raises(ValueError, match='length boundary'):
+            continue_rows(runner, cases, {key: {}}, prior, 'text', None, 1, {})
+
 
 @pytest.mark.parametrize('ids,expected_start,expected_answer', [
     ([2, 3, 5, 4, 6], 3, '4'), ([5, 4], 1, '4'), ([2, 3, 6], None, ''), ([2, 3], None, ''), ([5, 6], 1, ''),

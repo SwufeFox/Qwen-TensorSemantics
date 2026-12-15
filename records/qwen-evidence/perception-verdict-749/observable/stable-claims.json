@@ -1,0 +1,221 @@
+{
+  "summary": {
+    "text": {
+      "false_quote": {
+        "before": 2,
+        "after": 6,
+        "added": 6,
+        "removed": 2
+      },
+      "unsupported_inference": {
+        "before": 10,
+        "after": 6,
+        "added": 1,
+        "removed": 5
+      },
+      "false_direction_or_scope": {
+        "before": 6,
+        "after": 5,
+        "added": 5,
+        "removed": 6
+      },
+      "supported_relation": {
+        "before": 15,
+        "after": 14,
+        "added": 1,
+        "removed": 2
+      }
+    },
+    "symmetric": {
+      "false_quote": {
+        "before": 2,
+        "after": 7,
+        "added": 6,
+        "removed": 1
+      },
+      "unsupported_inference": {
+        "before": 11,
+        "after": 7,
+        "added": 1,
+        "removed": 5
+      },
+      "false_direction_or_scope": {
+        "before": 10,
+        "after": 8,
+        "added": 3,
+        "removed": 5
+      },
+      "supported_relation": {
+        "before": 16,
+        "after": 13,
+        "added": 0,
+        "removed": 3
+      }
+    },
+    "matched": {
+      "false_quote": {
+        "before": 3,
+        "after": 8,
+        "added": 6,
+        "removed": 1
+      },
+      "unsupported_inference": {
+        "before": 11,
+        "after": 7,
+        "added": 2,
+        "removed": 6
+      },
+      "false_direction_or_scope": {
+        "before": 8,
+        "after": 9,
+        "added": 6,
+        "removed": 5
+      },
+      "supported_relation": {
+        "before": 15,
+        "after": 13,
+        "added": 0,
+        "removed": 2
+      }
+    },
+    "decorrelated": {
+      "false_quote": {
+        "before": 1,
+        "after": 5,
+        "added": 5,
+        "removed": 1
+      },
+      "unsupported_inference": {
+        "before": 11,
+        "after": 7,
+        "added": 1,
+        "removed": 5
+      },
+      "false_direction_or_scope": {
+        "before": 8,
+        "after": 6,
+        "added": 4,
+        "removed": 6
+      },
+      "supported_relation": {
+        "before": 15,
+        "after": 14,
+        "added": 1,
+        "removed": 2
+      }
+    },
+    "blank": {
+      "false_quote": {
+        "before": 16,
+        "after": 16,
+        "added": 0,
+        "removed": 0
+      },
+      "unsupported_inference": {
+        "before": 13,
+        "after": 1,
+        "added": 0,
+        "removed": 12
+      },
+      "false_direction_or_scope": {
+        "before": 14,
+        "after": 10,
+        "added": 1,
+        "removed": 5
+      },
+      "supported_relation": {
+        "before": 12,
+        "after": 12,
+        "added": 2,
+        "removed": 2
+      }
+    }
+  },
+  "prior_passes_changed": [
+    {
+      "id": "unordered-1996-09-09/changed/open",
+      "arm": "symmetric",
+      "previous": true,
+      "now": false
+    },
+    {
+      "id": "daily-1996-08-19/changed/open",
+      "arm": "text",
+      "previous": true,
+      "now": false
+    },
+    {
+      "id": "treasury-1996-06-24/original/open",
+      "arm": "matched",
+      "previous": true,
+      "now": false
+    },
+    {
+      "id": "treasury-1996-06-24/original/open",
+      "arm": "symmetric",
+      "previous": true,
+      "now": false
+    },
+    {
+      "id": "treasury-1996-06-24/original/open",
+      "arm": "text",
+      "previous": true,
+      "now": false
+    },
+    {
+      "id": "treasury-1996-06-24/original/open",
+      "arm": "decorrelated",
+      "previous": true,
+      "now": false
+    }
+  ],
+  "all_previously_true": true,
+  "shared_treasury_strict_daily_declines": {
+    "3-month": false,
+    "6-month": false,
+    "1-year": false,
+    "2-year": false,
+    "3-year": true,
+    "5-year": true,
+    "7-year": true,
+    "10-year": false,
+    "20-year": true,
+    "30-year": true
+  },
+  "boundary_example": {
+    "example": "daily-1996-08-19/changed/open",
+    "time_labels": [
+      "1996-08-19",
+      "1996-08-20",
+      "1996-08-21",
+      "1996-08-22",
+      "1996-08-23"
+    ],
+    "values": {
+      "Mines": [
+        0.85,
+        2.71,
+        -1.0,
+        1.0,
+        -0.02
+      ],
+      "Smoke": [
+        0.52,
+        0.08,
+        -0.03,
+        -0.78,
+        0.75
+      ],
+      "Oil": [
+        0.62,
+        1.22,
+        -0.09,
+        0.97,
+        -0.4
+      ]
+    },
+    "prior": "The \"Mines\" industry shows a sharp spike of 2.71 percentage points on 1996-08-20, while the \"Oil\" sector simultaneously recorded a high return of 1.22 percentage points on the same date. This co-movement suggests a strong positive relationship between the mining and oil industries during this specific period, likely driven by shared commodity price dynamics.",
+    "after": "Between August 19 and August 23, 1996, the \"Mines\" industry experienced a dramatic surge from 0.85 to 2.71 percentage points on August 21, while the \"Smoke\" industry simultaneously dropped to its lowest point of -0.03 percentage points on that same date. This inverse movement on August 21 suggests a potential negative correlation between the returns of the mining and tobacco sectors during this specific period."
+  },
+  "estimator": "Only within-read ratings for both prompts are used in effect.json. The repeated earlier assessments document fragility to a fresh rubric application. No label replacements."
+}

@@ -1,0 +1,87 @@
+{
+  "arm": "place",
+  "split": "test",
+  "data_sha256": {
+    "test.cases.jsonl": "7da2c40954983849fadeb508e563f1d7479fd2618f05c27fe30170893f53444a",
+    "test.objects.jsonl": "011cdc29c00cfb19af782d46e3e5a8ab2d9c3704f02165abfec4c15c814b7229"
+  },
+  "pretrained": {
+    "model": "Qwen/Qwen3.5-9B",
+    "requested_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "config_digests": {
+      "config.json": "d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05",
+      "model.safetensors.index.json": "26d3539b516be613f39563617cb9d33b3f83d401298125be392c80cefb8f7fe5",
+      "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8"
+    }
+  },
+  "answer_style": "direct",
+  "adapter_sha256": "efea32248bbe1077fa71377874722e74253839a184bd0e298850a308aa71b12d",
+  "eos_token_ids": [
+    248044,
+    248046
+  ],
+  "language_sha256": null,
+  "batch_size": 8,
+  "max_new_tokens": {
+    "open": 1024
+  },
+  "first_pass_sha256": "50870b8e3ab6081141013e08e93c921c3ebbea79ff5399c692f4d1c357f04167",
+  "first_pass_seconds": 218.5984331769996,
+  "batch_checks": [
+    {
+      "id": "602eb44b1eb084d822",
+      "batched": 14989,
+      "independent": 14989,
+      "rows": 8
+    },
+    {
+      "id": "eb1499db97639a1836",
+      "batched": 14989,
+      "independent": 14989,
+      "rows": 8
+    },
+    {
+      "id": "57cd4be4d57170f057",
+      "batched": 14989,
+      "independent": 14989,
+      "rows": 8
+    },
+    {
+      "id": "cc7c941e21f513bdbd",
+      "batched": 14989,
+      "independent": 14989,
+      "rows": 8
+    },
+    {
+      "id": "1020a1ce1c9b1e3d98",
+      "batched": 14989,
+      "independent": 14989,
+      "rows": 8
+    },
+    {
+      "id": "9924309596989bb9b6",
+      "batched": 14989,
+      "independent": 14989,
+      "rows": 8
+    },
+    {
+      "id": "01b04c31b02adfc1a2",
+      "batched": 14989,
+      "independent": 14989,
+      "rows": 8
+    }
+  ],
+  "previous_limit": 1,
+  "setup_seconds": 11.273364431999653,
+  "arm_seconds": 227.46543525500056,
+  "predictions_sha256": "67aa21e247372b3e254e8b4d3ae1bf4e091ef29ad9b4823d9ecf58b44a9d1053",
+  "runtime": {
+    "base": "Qwen/Qwen3.5-9B",
+    "hidden_size": 4096,
+    "peak_cuda_allocated_bytes": 22364503040,
+    "peak_cuda_reserved_bytes": 22512926720
+  },
+  "prefill_tokens": 132384,
+  "additional_tokens": 28970
+}

@@ -1,0 +1,258 @@
+[
+  {
+    "name": "decoder-746-verdicthold-claims-text",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/verdicthold/challenge",
+      "--split",
+      "test",
+      "--arm",
+      "text",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "4",
+      "--record-first-token",
+      "true",
+      "--record-first-token",
+      "false",
+      "--out",
+      "output/decoder-746/verdicthold/claims/text"
+    ],
+    "requires": [
+      "output/decoder-746/verdicthold/claims/text/predictions.jsonl",
+      "output/decoder-746/verdicthold/claims/text/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-verdicthold-claims-symmetric",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/verdicthold/challenge",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--batch-size",
+      "1",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--open-tokens",
+      "4",
+      "--record-first-token",
+      "true",
+      "--record-first-token",
+      "false",
+      "--out",
+      "output/decoder-746/verdicthold/claims/symmetric"
+    ],
+    "requires": [
+      "output/decoder-746/verdicthold/claims/symmetric/predictions.jsonl",
+      "output/decoder-746/verdicthold/claims/symmetric/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-verdicthold-claims-masked",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/verdicthold/challenge",
+      "--split",
+      "test",
+      "--arm",
+      "place_blank",
+      "--batch-size",
+      "1",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--open-tokens",
+      "4",
+      "--record-first-token",
+      "true",
+      "--record-first-token",
+      "false",
+      "--out",
+      "output/decoder-746/verdicthold/claims/masked"
+    ],
+    "requires": [
+      "output/decoder-746/verdicthold/claims/masked/predictions.jsonl",
+      "output/decoder-746/verdicthold/claims/masked/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-verdicthold-claims-matched",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/verdicthold/challenge",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--batch-size",
+      "1",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--language",
+      "output/decoder-746/verdictfit/matched/language.pt",
+      "--open-tokens",
+      "4",
+      "--record-first-token",
+      "true",
+      "--record-first-token",
+      "false",
+      "--out",
+      "output/decoder-746/verdicthold/claims/matched"
+    ],
+    "requires": [
+      "output/decoder-746/verdicthold/claims/matched/predictions.jsonl",
+      "output/decoder-746/verdicthold/claims/matched/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-verdicthold-open-matched",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/logicalhold/open",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--batch-size",
+      "1",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--language",
+      "output/decoder-746/verdictfit/matched/language.pt",
+      "--open-tokens",
+      "160",
+      "--out",
+      "output/decoder-746/verdicthold/open/matched"
+    ],
+    "requires": [
+      "output/decoder-746/verdicthold/open/matched/predictions.jsonl",
+      "output/decoder-746/verdicthold/open/matched/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-verdicthold-claims-decorrelated",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/verdicthold/challenge",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--batch-size",
+      "1",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--language",
+      "output/decoder-746/verdictfit/decorrelated/language.pt",
+      "--open-tokens",
+      "4",
+      "--record-first-token",
+      "true",
+      "--record-first-token",
+      "false",
+      "--out",
+      "output/decoder-746/verdicthold/claims/decorrelated"
+    ],
+    "requires": [
+      "output/decoder-746/verdicthold/claims/decorrelated/predictions.jsonl",
+      "output/decoder-746/verdicthold/claims/decorrelated/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-verdicthold-open-decorrelated",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/logicalhold/open",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--batch-size",
+      "1",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--language",
+      "output/decoder-746/verdictfit/decorrelated/language.pt",
+      "--open-tokens",
+      "160",
+      "--out",
+      "output/decoder-746/verdicthold/open/decorrelated"
+    ],
+    "requires": [
+      "output/decoder-746/verdicthold/open/decorrelated/predictions.jsonl",
+      "output/decoder-746/verdicthold/open/decorrelated/summary.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "decoder-746-verdicthold-claims-matched_masked",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-decoder-746/verdicthold/challenge",
+      "--split",
+      "test",
+      "--arm",
+      "place_blank",
+      "--batch-size",
+      "1",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--language",
+      "output/decoder-746/verdictfit/matched/language.pt",
+      "--open-tokens",
+      "4",
+      "--record-first-token",
+      "true",
+      "--record-first-token",
+      "false",
+      "--out",
+      "output/decoder-746/verdicthold/claims/matched_masked"
+    ],
+    "requires": [
+      "output/decoder-746/verdicthold/claims/matched_masked/predictions.jsonl",
+      "output/decoder-746/verdicthold/claims/matched_masked/summary.json"
+    ],
+    "telemetry": true
+  }
+]

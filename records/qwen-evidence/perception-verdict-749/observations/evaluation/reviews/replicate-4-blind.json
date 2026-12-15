@@ -1,0 +1,394 @@
+{
+  "objects": {
+    "table 1": {
+      "kind": "matrix",
+      "unit": "percent per year",
+      "field": "US Treasury constant-maturity annualized yield, quoted on an investment basis",
+      "axes": [
+        {
+          "name": "maturity",
+          "type": "ordinal",
+          "labels": [
+            "1-month",
+            "3-month",
+            "6-month",
+            "1-year",
+            "2-year",
+            "3-year",
+            "5-year",
+            "7-year",
+            "10-year",
+            "20-year",
+            "30-year"
+          ]
+        },
+        {
+          "name": "date",
+          "type": "temporal",
+          "labels": [
+            "1996-06-24",
+            "1996-06-25",
+            "1996-06-26",
+            "1996-06-27",
+            "1996-06-28"
+          ]
+        }
+      ],
+      "values": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          7.09,
+          5.82,
+          5.18,
+          6.9,
+          6.72
+        ],
+        [
+          6.11,
+          6.61,
+          6.91,
+          6.52,
+          5.42
+        ],
+        [
+          6.47,
+          7.19,
+          6.32,
+          5.44,
+          5.2
+        ],
+        [
+          7.06,
+          6.3,
+          6.8,
+          5.37,
+          5.83
+        ],
+        [
+          6.72,
+          7.2,
+          6.59,
+          6.82,
+          6.7
+        ],
+        [
+          7.13,
+          6.5,
+          5.83,
+          6.21,
+          6.67
+        ],
+        [
+          6.83,
+          5.44,
+          5.7,
+          6.73,
+          5.24
+        ],
+        [
+          6.86,
+          7.05,
+          5.23,
+          5.24,
+          5.77
+        ],
+        [
+          6.94,
+          6.3,
+          6.91,
+          7.24,
+          5.45
+        ],
+        [
+          6.41,
+          6.49,
+          6.99,
+          7.03,
+          6.3
+        ]
+      ]
+    },
+    "table 2": {
+      "kind": "matrix",
+      "unit": "percent per year",
+      "field": "US Treasury constant-maturity annualized yield, quoted on an investment basis",
+      "axes": [
+        {
+          "name": "maturity",
+          "type": "ordinal",
+          "labels": [
+            "1-month",
+            "3-month",
+            "6-month",
+            "1-year",
+            "2-year",
+            "3-year",
+            "5-year",
+            "7-year",
+            "10-year",
+            "20-year",
+            "30-year"
+          ]
+        },
+        {
+          "name": "date",
+          "type": "temporal",
+          "labels": [
+            "1996-06-24",
+            "1996-06-25",
+            "1996-06-26",
+            "1996-06-27",
+            "1996-06-28"
+          ]
+        }
+      ],
+      "values": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          5.23,
+          5.24,
+          5.24,
+          5.2,
+          5.18
+        ],
+        [
+          5.44,
+          5.44,
+          5.45,
+          5.42,
+          5.37
+        ],
+        [
+          5.83,
+          5.82,
+          5.83,
+          5.77,
+          5.7
+        ],
+        [
+          6.32,
+          6.3,
+          6.3,
+          6.21,
+          6.11
+        ],
+        [
+          6.52,
+          6.5,
+          6.49,
+          6.41,
+          6.3
+        ],
+        [
+          6.72,
+          6.7,
+          6.67,
+          6.59,
+          6.47
+        ],
+        [
+          6.86,
+          6.82,
+          6.8,
+          6.72,
+          6.61
+        ],
+        [
+          6.94,
+          6.91,
+          6.91,
+          6.83,
+          6.73
+        ],
+        [
+          7.24,
+          7.2,
+          7.19,
+          7.13,
+          7.03
+        ],
+        [
+          7.09,
+          7.06,
+          7.05,
+          6.99,
+          6.9
+        ]
+      ]
+    }
+  },
+  "answers": [
+    {
+      "id": "v401",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "Between June 24 and June 26, 1996, short-term yields experienced a sharp decline while long-term yields remained relatively stable, suggesting a temporary market dip in short-duration assets. For instance, the 3-month yield dropped significantly from 7.09% to 5.18% over those two days, whereas the 30-year yield only fluctuated slightly between 6.41% and 6.99%.",
+      "stop": "eos"
+    },
+    {
+      "id": "v402",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "Between June 24 and June 28, 1996, the US Treasury yield curve exhibited a distinct upward slope, with longer-term maturities consistently yielding higher returns than shorter-term ones. For instance, the 30-year yield remained above 6.9% while the 1-month yield was missing but the 3-month yield was significantly lower at 5.18%, indicating that investors demanded a premium for locking up capital over longer periods during this week.",
+      "stop": "eos"
+    },
+    {
+      "id": "v403",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "The data reveals a consistent positive correlation between bond maturity and yield across all observed dates, indicating a normal upward-sloping yield curve where longer-term investments command higher returns. For instance, on June 24, 1996, the 1-month rate was null while the 30-year rate was 6.5%, and this gap persisted throughout the week with the 30-year yield consistently exceeding the 1-month yield by approximately 1.5 to 2 percentage points.",
+      "stop": "eos"
+    },
+    {
+      "id": "v404",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "Between June 24 and June 28, 1996, the US Treasury yield curve exhibited a distinct upward slope, with longer-term maturities consistently yielding higher returns than shorter-term ones. For instance, the 30-year yield remained above 6.9% while the 1-month yield was missing but the 3-month yield was significantly lower at 5.18%, indicating that investors demanded a premium for locking up capital over longer periods during this week.",
+      "stop": "eos"
+    },
+    {
+      "id": "v405",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first report the observations you chose with their labels and values, then state the relationship they support.",
+      "response": "Between June 24 and June 26, 1996, the 3-month Treasury yield dropped sharply from 7.09% to 5.18%, while the 30-year yield rose slightly from 6.41% to 6.99%. This pattern supports an inverse relationship between short-term and long-term yields during this specific period, suggesting a temporary flattening or inversion of the yield curve.",
+      "stop": "eos"
+    },
+    {
+      "id": "v406",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first report the observations you chose with their labels and values, then state the relationship they support.",
+      "response": "Between June 24 and June 28, 1996, the 10-year Treasury yield decreased from 6.52% to 6.48%, while the 1-month yield remained missing for the entire period. This pattern supports the observation that longer-term yields were declining during this specific five-day window, whereas short-term data was unavailable to confirm a similar trend at the short end of the curve.",
+      "stop": "eos"
+    },
+    {
+      "id": "v407",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first report the observations you chose with their labels and values, then state the relationship they support.",
+      "response": "Between June 24 and June 28, 1996, the 10-year yield decreased from 6.94% to 6.73% while the 1-month yield remained null, indicating a general downward trend in longer-term rates during this period. This pattern supports the observation that yields across most maturities fell consistently over these five days, with the decline being particularly pronounced for bonds with longer tenors.",
+      "stop": "eos"
+    },
+    {
+      "id": "v408",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "The data reveals a consistent positive correlation between bond maturity and yield across all observed dates, indicating a normal upward-sloping yield curve where longer-term investments command higher returns. For instance, on June 24, 1996, the 1-month rate was null while the 30-year rate was 6.5%, and this gap persisted throughout the week with the 30-year yield consistently exceeding the 1-month yield by approximately 1.5 to 2 percentage points.",
+      "stop": "eos"
+    },
+    {
+      "id": "v409",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first report the observations you chose with their labels and values, then state the relationship they support.",
+      "response": "Between June 24 and June 26, 1996, the 3-month Treasury yield dropped sharply from 7.09% to 5.18%, while the 30-year yield remained relatively stable at 6.49% and 6.99% respectively. This pattern supports the observation that short-term yields are significantly more volatile than long-term yields during this specific period.",
+      "stop": "eos"
+    },
+    {
+      "id": "v410",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first report the observations you chose with their labels and values, then state the relationship they support.",
+      "response": "Between June 24 and June 26, 1996, the 3-month Treasury yield dropped sharply from 7.09% to 5.18%, while the 30-year yield rose slightly from 6.41% to 6.99%. This divergence supports an inverted short-term yield curve during this period, where short-term rates fell significantly more than long-term rates.",
+      "stop": "eos"
+    },
+    {
+      "id": "v411",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first report the observations you chose with their labels and values, then state the relationship they support.",
+      "response": "Between June 24 and June 28, 1996, the 10-year Treasury yield decreased from 6.52% to 6.48%, while the 1-month yield remained missing for the entire period. This pattern supports the observation that longer-term yields were declining during this specific five-day window, whereas short-term data was unavailable to confirm a similar trend at the short end of the curve.",
+      "stop": "eos"
+    },
+    {
+      "id": "v412",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "Between June 24 and June 28, 1996, the US Treasury yield curve exhibited a distinct upward slope, with longer-term maturities consistently yielding higher returns than shorter-term ones. For instance, the 30-year yield remained above 6.9% while the 1-month yield was missing but the 3-month yield was significantly lower at 5.18%, indicating a normal term structure where investors demanded a premium for locking up capital over longer periods.",
+      "stop": "eos"
+    },
+    {
+      "id": "v413",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "Between June 24 and June 26, 1996, short-term yields experienced a sharp decline while long-term yields remained relatively stable, suggesting a temporary market dip in short-duration assets. For instance, the 3-month yield dropped significantly from 7.09% to 5.18% over those two days, whereas the 30-year yield only fluctuated slightly between 6.41% and 6.99%.",
+      "stop": "eos"
+    },
+    {
+      "id": "v414",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "Between June 24 and June 26, 1996, short-term yields experienced a sharp decline while long-term yields remained relatively stable, suggesting a temporary market dip in short-duration assets. For instance, the 3-month yield dropped significantly from 7.09% to 5.18% over those two days, whereas the 30-year yield only fluctuated slightly between 6.41% and 6.99%.",
+      "stop": "eos"
+    },
+    {
+      "id": "v415",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first report the observations you chose with their labels and values, then state the relationship they support.",
+      "response": "Between June 24 and June 28, 1996, the 10-year yield decreased from 6.94% to 6.73% while the 1-month yield remained null, indicating a general downward trend in longer-term rates during this period. This supports the observation that yields across most maturities fell consistently over these five days, with the 30-year and 20-year bonds also showing significant declines from 7.09% to 6.90% and 7.24% to 7.03% respectively.",
+      "stop": "eos"
+    },
+    {
+      "id": "v416",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first report the observations you chose with their labels and values, then state the relationship they support.",
+      "response": "Between June 24 and June 26, 1996, the 3-month Treasury yield dropped sharply from 7.09% to 5.18%, while the 30-year yield rose slightly from 6.41% to 6.99%. This divergence supports an inverted short-term yield curve during this period, where short-term rates fell significantly faster than long-term rates.",
+      "stop": "eos"
+    },
+    {
+      "id": "v417",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first report the observations you chose with their labels and values, then state the relationship they support.",
+      "response": "Between June 24 and June 28, 1996, the 10-year yield decreased from 6.94% to 6.73% while the 1-month yield remained null, indicating a general downward trend in longer-term rates during this period. This supports the observation that yields across most maturities fell consistently over these five days, with the 30-year and 20-year bonds also showing significant declines from 7.09% to 6.90% and 7.24% to 7.03% respectively.",
+      "stop": "eos"
+    },
+    {
+      "id": "v418",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "Between June 24 and June 26, 1996, short-term yields experienced a sharp decline while long-term yields remained relatively stable, suggesting a temporary market dip in short-duration assets. For instance, the 3-month yield dropped significantly from 7.09% to 5.18% over those two days, whereas the 30-year yield only fluctuated slightly between 6.41% and 6.99%.",
+      "stop": "eos"
+    },
+    {
+      "id": "v419",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "Between June 24 and June 28, 1996, the US Treasury yield curve exhibited a distinct upward slope, with longer-term maturities consistently yielding higher returns than shorter-term ones. For instance, the 30-year yield remained above 6.9% while the 1-month yield was missing but the 3-month yield was significantly lower at 5.18%, indicating that investors demanded a premium for locking up capital over longer periods during this week.",
+      "stop": "eos"
+    },
+    {
+      "id": "v420",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first report the observations you chose with their labels and values, then state the relationship they support.",
+      "response": "Between June 24 and June 28, 1996, the 10-year yield decreased from 6.94% to 6.73% while the 1-month yield remained null, indicating a general downward trend in longer-term rates during this period. This supports the observation that yields across most maturities fell consistently over these five days, with the 30-year and 20-year bonds also showing significant declines from 7.09% to 6.90% and 7.24% to 7.03% respectively.",
+      "stop": "eos"
+    }
+  ]
+}

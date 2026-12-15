@@ -1,0 +1,118 @@
+[
+  {
+    "name": "verdict-749-scope-support-first-symmetric",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-verdict-749/scope-evidence",
+      "--split",
+      "test",
+      "--batch-size",
+      "1",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--open-tokens",
+      "1",
+      "--out",
+      "output/decoder-746/scope-evidence/start/symmetric"
+    ],
+    "requires": [
+      "output/decoder-746/scope-evidence/start/symmetric/summary.json",
+      "output/decoder-746/scope-evidence/start/symmetric/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "verdict-749-scope-support-complete-symmetric",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_continue",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-verdict-749/scope-evidence",
+      "--batch-size",
+      "8",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--prior",
+      "output/decoder-746/scope-evidence/start/symmetric",
+      "--open-tokens",
+      "1024",
+      "--out",
+      "output/decoder-746/scope-evidence/full/symmetric"
+    ],
+    "requires": [
+      "output/decoder-746/scope-evidence/full/symmetric/summary.json",
+      "output/decoder-746/scope-evidence/full/symmetric/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "verdict-749-scope-support-first-matched",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-verdict-749/scope-evidence",
+      "--split",
+      "test",
+      "--batch-size",
+      "1",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--language",
+      "output/decoder-746/verdictfit/matched/language.pt",
+      "--open-tokens",
+      "1",
+      "--out",
+      "output/decoder-746/scope-evidence/start/matched"
+    ],
+    "requires": [
+      "output/decoder-746/scope-evidence/start/matched/summary.json",
+      "output/decoder-746/scope-evidence/start/matched/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "verdict-749-scope-support-complete-matched",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_continue",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-verdict-749/scope-evidence",
+      "--batch-size",
+      "8",
+      "--arm",
+      "place",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--language",
+      "output/decoder-746/verdictfit/matched/language.pt",
+      "--prior",
+      "output/decoder-746/scope-evidence/start/matched",
+      "--open-tokens",
+      "1024",
+      "--out",
+      "output/decoder-746/scope-evidence/full/matched"
+    ],
+    "requires": [
+      "output/decoder-746/scope-evidence/full/matched/summary.json",
+      "output/decoder-746/scope-evidence/full/matched/predictions.jsonl"
+    ],
+    "telemetry": true
+  }
+]

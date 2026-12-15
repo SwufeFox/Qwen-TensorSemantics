@@ -1,0 +1,15 @@
+{
+  "utc": "2026-12-15T13:46:34.887903+00:00",
+  "questions": {
+    "fields": [
+      "这两个字段随时间有什么共同点和差异？请先列出你依据的观测，再说明它们能支持什么结论。只依据这份数据。",
+      "有人说，对每个对象和每一天，g 都比 f 大。请核对证据再回答，并说明例外。"
+    ],
+    "unordered": [
+      "请用自己的话描述这份记录。先说你选择的观测和日期，再说它们能支持什么结论。只依据这份数据。",
+      "请检查“每个日期都有正的估计值，且同一天的估计能按出现顺序解释为变化趋势”是否成立。区分零、缺失值和没有条目。"
+    ]
+  },
+  "purpose": "Serving check only. Use the existing user-facing command on unmodified native financial fields, without a conversion, candidate data or new training. Compare the frozen language and matched language parameters. Preserve all answers and verify the actual words in each response. Both inputs are small previous demonstrations. Do not treat as held-out generalization.",
+  "checks": "Three dates and two entities. In the matrix f=g=2 for b on the first date, other g exceed f. In the unordered input a visible zero exists in the first bag alongside 4 and a missing member. The next bag is empty. The last has a single 143. No chronological order exists inside a bag. Active lengths exclude padded nulls."
+}

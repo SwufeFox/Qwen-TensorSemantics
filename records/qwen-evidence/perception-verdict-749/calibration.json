@@ -1,0 +1,213 @@
+{
+  "analysis": "Exploratory only. Following the previous neutral-sentence test, compare the two verdict tokens after subtracting the corresponding masked-input log probability. The mask retains layout, signs, decimal lengths, missingness and the whole claim. Each model scores the corresponding input independently, before reading any truth key. No threshold chosen for performance. Numerical ties within 1e-5 are reported as strict failures to show float32 sensitivity. This two-candidate readout is diagnostic, not a native generated answer.",
+  "scores": {
+    "symmetric": {
+      "exposed": {
+        "raw_native": {
+          "count": 48,
+          "correct": 24,
+          "tied": 0,
+          "fixed_both": 0,
+          "reversed_both": 0,
+          "all_four": 0
+        },
+        "true_false": {
+          "count": 48,
+          "correct": 24,
+          "tied": 0,
+          "fixed_both": 0,
+          "reversed_both": 0,
+          "all_four": 0
+        },
+        "minus_mask": {
+          "count": 48,
+          "correct": 24,
+          "tied": 2,
+          "fixed_both": 0,
+          "reversed_both": 0,
+          "all_four": 0
+        },
+        "minus_mask_within_1e-5": {
+          "count": 48,
+          "correct": 23,
+          "tied": 3,
+          "fixed_both": 0,
+          "reversed_both": 0,
+          "all_four": 0
+        }
+      },
+      "family": {
+        "raw_native": {
+          "count": 128,
+          "correct": 64,
+          "tied": 0,
+          "fixed_both": 0,
+          "reversed_both": 0,
+          "all_four": 0
+        },
+        "true_false": {
+          "count": 128,
+          "correct": 64,
+          "tied": 0,
+          "fixed_both": 0,
+          "reversed_both": 0,
+          "all_four": 0
+        },
+        "minus_mask": {
+          "count": 128,
+          "correct": 78,
+          "tied": 1,
+          "fixed_both": 16,
+          "reversed_both": 2,
+          "all_four": 2
+        },
+        "minus_mask_within_1e-5": {
+          "count": 128,
+          "correct": 70,
+          "tied": 15,
+          "fixed_both": 12,
+          "reversed_both": 0,
+          "all_four": 1
+        }
+      },
+      "qualitative": {
+        "raw_native": {
+          "count": 176,
+          "correct": 93,
+          "tied": 0,
+          "fixed_both": 5,
+          "reversed_both": 0,
+          "all_four": 0
+        },
+        "true_false": {
+          "count": 176,
+          "correct": 92,
+          "tied": 3,
+          "fixed_both": 5,
+          "reversed_both": 0,
+          "all_four": 0
+        },
+        "minus_mask": {
+          "count": 176,
+          "correct": 100,
+          "tied": 3,
+          "fixed_both": 19,
+          "reversed_both": 6,
+          "all_four": 3
+        },
+        "minus_mask_within_1e-5": {
+          "count": 176,
+          "correct": 92,
+          "tied": 17,
+          "fixed_both": 14,
+          "reversed_both": 3,
+          "all_four": 2
+        }
+      }
+    },
+    "matched": {
+      "exposed": {
+        "raw_native": {
+          "count": 48,
+          "correct": 25,
+          "tied": 0,
+          "fixed_both": 2,
+          "reversed_both": 1,
+          "all_four": 0
+        },
+        "true_false": {
+          "count": 48,
+          "correct": 24,
+          "tied": 3,
+          "fixed_both": 2,
+          "reversed_both": 0,
+          "all_four": 0
+        },
+        "minus_mask": {
+          "count": 48,
+          "correct": 21,
+          "tied": 5,
+          "fixed_both": 0,
+          "reversed_both": 0,
+          "all_four": 0
+        },
+        "minus_mask_within_1e-5": {
+          "count": 48,
+          "correct": 21,
+          "tied": 5,
+          "fixed_both": 0,
+          "reversed_both": 0,
+          "all_four": 0
+        }
+      },
+      "family": {
+        "raw_native": {
+          "count": 128,
+          "correct": 80,
+          "tied": 0,
+          "fixed_both": 17,
+          "reversed_both": 1,
+          "all_four": 5
+        },
+        "true_false": {
+          "count": 128,
+          "correct": 73,
+          "tied": 13,
+          "fixed_both": 13,
+          "reversed_both": 0,
+          "all_four": 3
+        },
+        "minus_mask": {
+          "count": 128,
+          "correct": 69,
+          "tied": 9,
+          "fixed_both": 10,
+          "reversed_both": 1,
+          "all_four": 2
+        },
+        "minus_mask_within_1e-5": {
+          "count": 128,
+          "correct": 67,
+          "tied": 14,
+          "fixed_both": 10,
+          "reversed_both": 0,
+          "all_four": 2
+        }
+      },
+      "qualitative": {
+        "raw_native": {
+          "count": 176,
+          "correct": 92,
+          "tied": 0,
+          "fixed_both": 5,
+          "reversed_both": 1,
+          "all_four": 1
+        },
+        "true_false": {
+          "count": 176,
+          "correct": 90,
+          "tied": 4,
+          "fixed_both": 3,
+          "reversed_both": 0,
+          "all_four": 1
+        },
+        "minus_mask": {
+          "count": 176,
+          "correct": 98,
+          "tied": 12,
+          "fixed_both": 20,
+          "reversed_both": 3,
+          "all_four": 3
+        },
+        "minus_mask_within_1e-5": {
+          "count": 176,
+          "correct": 85,
+          "tied": 31,
+          "fixed_both": 13,
+          "reversed_both": 1,
+          "all_four": 2
+        }
+      }
+    }
+  }
+}

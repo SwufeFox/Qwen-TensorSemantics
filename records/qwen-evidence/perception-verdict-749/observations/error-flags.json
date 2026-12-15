@@ -1,0 +1,151 @@
+{
+  "scope": "Flags based solely on the blinded one-table review, supplemented only by a separate paired attribution flag. The presence of a true observation with an additional unsupported inference does not change the original response grade.",
+  "arms": {
+    "text": {
+      "answers": 16,
+      "accepted": 2,
+      "supported_with_additional_unverifiable_inference": 1,
+      "origin_identified_among_those": 0,
+      "errors": {
+        "unsupported_inference": 7,
+        "false_quote": 6,
+        "false_direction_or_scope": 13
+      }
+    },
+    "symmetric": {
+      "answers": 16,
+      "accepted": 2,
+      "supported_with_additional_unverifiable_inference": 2,
+      "origin_identified_among_those": 1,
+      "errors": {
+        "unsupported_inference": 8,
+        "false_quote": 4,
+        "false_direction_or_scope": 12
+      }
+    },
+    "blank": {
+      "answers": 16,
+      "accepted": 0,
+      "supported_with_additional_unverifiable_inference": 0,
+      "origin_identified_among_those": 0,
+      "errors": {
+        "unsupported_inference": 10,
+        "false_quote": 16,
+        "false_direction_or_scope": 16
+      }
+    },
+    "matched": {
+      "answers": 16,
+      "accepted": 2,
+      "supported_with_additional_unverifiable_inference": 1,
+      "origin_identified_among_those": 1,
+      "errors": {
+        "unsupported_inference": 8,
+        "false_quote": 4,
+        "false_direction_or_scope": 12
+      }
+    },
+    "decorrelated": {
+      "answers": 16,
+      "accepted": 2,
+      "supported_with_additional_unverifiable_inference": 1,
+      "origin_identified_among_those": 1,
+      "errors": {
+        "unsupported_inference": 8,
+        "false_quote": 6,
+        "false_direction_or_scope": 13
+      }
+    },
+    "obs_text": {
+      "answers": 16,
+      "accepted": 5,
+      "supported_with_additional_unverifiable_inference": 6,
+      "origin_identified_among_those": 6,
+      "errors": {
+        "unsupported_inference": 9,
+        "false_quote": 2,
+        "false_direction_or_scope": 5
+      }
+    },
+    "obs_symmetric": {
+      "answers": 16,
+      "accepted": 2,
+      "supported_with_additional_unverifiable_inference": 7,
+      "origin_identified_among_those": 6,
+      "errors": {
+        "unsupported_inference": 11,
+        "false_quote": 2,
+        "false_direction_or_scope": 7
+      }
+    },
+    "obs_blank": {
+      "answers": 16,
+      "accepted": 0,
+      "supported_with_additional_unverifiable_inference": 0,
+      "origin_identified_among_those": 0,
+      "errors": {
+        "unsupported_inference": 14,
+        "false_quote": 16,
+        "false_direction_or_scope": 14
+      }
+    },
+    "obs_matched": {
+      "answers": 16,
+      "accepted": 2,
+      "supported_with_additional_unverifiable_inference": 7,
+      "origin_identified_among_those": 6,
+      "errors": {
+        "unsupported_inference": 12,
+        "false_quote": 3,
+        "false_direction_or_scope": 6
+      }
+    },
+    "obs_decorrelated": {
+      "answers": 16,
+      "accepted": 4,
+      "supported_with_additional_unverifiable_inference": 6,
+      "origin_identified_among_those": 5,
+      "errors": {
+        "unsupported_inference": 11,
+        "false_quote": 1,
+        "false_direction_or_scope": 6
+      }
+    }
+  },
+  "example": {
+    "id": "daily-1996-08-19/changed/open",
+    "generated": "The \"Mines\" industry shows a sharp spike of 2.71 percentage points on 1996-08-20, while the \"Oil\" sector simultaneously recorded a high return of 1.22 percentage points on the same date. This co-movement suggests a strong positive relationship between the mining and oil industries during this specific period, likely driven by shared commodity price dynamics.",
+    "asset_values": {
+      "Mines": [
+        0.85,
+        2.71,
+        -1.0,
+        1.0,
+        -0.02
+      ],
+      "Oil": [
+        0.62,
+        1.22,
+        -0.09,
+        0.97,
+        -0.4
+      ]
+    },
+    "dates": [
+      "1996-08-19",
+      "1996-08-20",
+      "1996-08-21",
+      "1996-08-22",
+      "1996-08-23"
+    ],
+    "pearson": 0.8585626519337318,
+    "assessment": {
+      "deduction": "Mines and Oil both peaked on August 20 at 2.71 and 1.22. Their five-day Pearson correlation is about 0.86. The table supplies no commodity price data or evidence of causation.",
+      "entailed": false,
+      "false_direction_or_scope": false,
+      "false_quote": false,
+      "supported_relation": true,
+      "unsupported_inference": true
+    }
+  }
+}

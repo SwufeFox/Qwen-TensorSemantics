@@ -1,0 +1,24 @@
+{
+  "utc": "2026-12-15T13:27:54.541126+00:00",
+  "status": "Exploratory diagnosis after the open observation results. No new training or output selection. A useful relationship accompanied by an ungrounded explanation still fails.",
+  "hypothesis": "Adding only a general scope instruction may reduce unsupported extrapolation when Qwen chooses what to say, without making it better at interpreting values. Track additional errors and regressions on changed values.",
+  "old": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first report the observations you chose with their labels and values, then state the relationship they support.",
+  "added": " Limit your explanation to what the observations in this table establish.",
+  "new": "What would you tell a colleague about these measurements? Choose one informative relationship. In two sentences, first report the observations you chose with their labels and values, then state the relationship they support. Limit your explanation to what the observations in this table establish.",
+  "allowed": "Only the appended sentence differs. No supplied entities, coordinates, relations, or target fields. Full same arrays including missingness and weekly bags, same five conditions, same continuation cap of 1024, same frozen decoder configurations. All 80 new responses. Rerate with all 80 evidence-first responses in a new randomized paired and single-source review. Answer and visible question supplied to each assessor as before. Treat the eight source windows, not individual descriptions, as units, with no blinded assertion of instruction identity.",
+  "metrics": "Compare unsupported-inference flags, numerical error, directional/scope error, relationship assignment, entire responses accepted, and both-world acceptance. Changes may reflect different topics or chosen scope. Do not substitute shorter passages or revised judgments into previous outcomes. No claim of generalization beyond these sources.",
+  "baseline": "records/qwen-evidence/perception-verdict-749/observations/protocol.json",
+  "roster": [
+    "text",
+    "symmetric",
+    "matched",
+    "decorrelated",
+    "blank"
+  ],
+  "baseline_reviews": "34405e5bfe8bcb57558f4bd4371c7d7d882adc4d183aa3c185fcd6189a48508d",
+  "raw_observations": "8ad99066d50da25e8ae1c087d7ff993e272b3d68daa67c87a13a77617dd404a8",
+  "same_rubrics": [
+    "1c90ca58a426aa8a69e7250640cdbfad1da77fffd25740d7e73eafd8aa013da5",
+    "3aad7730f116d1ae44d7b39b8b51d721f4c192fafb7533f44ba909db57dbd541"
+  ]
+}

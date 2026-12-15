@@ -1,0 +1,595 @@
+{
+  "scope": "Retrospective diagnostic. Each log-odds margin is log p(true) minus log p(false), evaluated before the first generated token. The prior is their mean on the two inputs and the signed response is half the difference, oriented true-input first. A positive change need not overcome a common bias. This decomposition uses the pair and truth labels only offline, never in generation. No four-way success is awarded by logits.",
+  "groups": {
+    "text": {
+      "exposed": {
+        "n": 24,
+        "median_prior_signed": 1.8749999925494194,
+        "median_abs_prior": 1.8749999925494194,
+        "median_abs_shift": 0.12499995529651642,
+        "same_preference": 24,
+        "both_restricted": 0,
+        "shift_positive": 13,
+        "source_positive": 5,
+        "windows": 12
+      },
+      "family": {
+        "n": 64,
+        "median_prior_signed": 1.687500011175871,
+        "median_abs_prior": 1.687500011175871,
+        "median_abs_shift": 0.187499912455678,
+        "same_preference": 64,
+        "both_restricted": 0,
+        "shift_positive": 49,
+        "source_positive": 6,
+        "windows": 8
+      },
+      "qualitative": {
+        "n": 88,
+        "median_prior_signed": 1.0625,
+        "median_abs_prior": 1.0625,
+        "median_abs_shift": 0.12499997764825821,
+        "same_preference": 78,
+        "both_restricted": 5,
+        "shift_positive": 51,
+        "source_positive": 17,
+        "windows": 24
+      }
+    },
+    "symmetric": {
+      "exposed": {
+        "n": 24,
+        "median_prior_signed": 1.8125000298023224,
+        "median_abs_prior": 1.8125000298023224,
+        "median_abs_shift": 0.06250002980232239,
+        "same_preference": 24,
+        "both_restricted": 0,
+        "shift_positive": 12,
+        "source_positive": 5,
+        "windows": 12
+      },
+      "family": {
+        "n": 64,
+        "median_prior_signed": 1.7187499925494194,
+        "median_abs_prior": 1.7187499925494194,
+        "median_abs_shift": 0.12500003725290298,
+        "same_preference": 64,
+        "both_restricted": 0,
+        "shift_positive": 51,
+        "source_positive": 7,
+        "windows": 8
+      },
+      "qualitative": {
+        "n": 88,
+        "median_prior_signed": 1.000000037252903,
+        "median_abs_prior": 1.000000037252903,
+        "median_abs_shift": 0.12499995902180672,
+        "same_preference": 80,
+        "both_restricted": 5,
+        "shift_positive": 54,
+        "source_positive": 17,
+        "windows": 24
+      }
+    },
+    "masked": {
+      "exposed": {
+        "n": 24,
+        "median_prior_signed": 1.3749999701976776,
+        "median_abs_prior": 1.3749999701976776,
+        "median_abs_shift": 0.0,
+        "same_preference": 24,
+        "both_restricted": 0,
+        "shift_positive": 0,
+        "source_positive": 0,
+        "windows": 12
+      },
+      "family": {
+        "n": 64,
+        "median_prior_signed": 1.499999962747097,
+        "median_abs_prior": 1.499999962747097,
+        "median_abs_shift": 0.0,
+        "same_preference": 64,
+        "both_restricted": 0,
+        "shift_positive": 0,
+        "source_positive": 0,
+        "windows": 8
+      },
+      "qualitative": {
+        "n": 88,
+        "median_prior_signed": 0.8749999850988388,
+        "median_abs_prior": 0.8749999850988388,
+        "median_abs_shift": 0.0,
+        "same_preference": 85,
+        "both_restricted": 0,
+        "shift_positive": 0,
+        "source_positive": 0,
+        "windows": 24
+      }
+    },
+    "matched": {
+      "exposed": {
+        "n": 24,
+        "median_prior_signed": -0.0625,
+        "median_abs_prior": 0.28125,
+        "median_abs_shift": 0.0625,
+        "same_preference": 20,
+        "both_restricted": 2,
+        "shift_positive": 8,
+        "source_positive": 6,
+        "windows": 12
+      },
+      "family": {
+        "n": 64,
+        "median_prior_signed": -0.21875,
+        "median_abs_prior": 0.3124999850988388,
+        "median_abs_shift": 0.125,
+        "same_preference": 39,
+        "both_restricted": 13,
+        "shift_positive": 39,
+        "source_positive": 6,
+        "windows": 8
+      },
+      "qualitative": {
+        "n": 88,
+        "median_prior_signed": -0.59375,
+        "median_abs_prior": 0.59375,
+        "median_abs_shift": 0.0625000149011612,
+        "same_preference": 81,
+        "both_restricted": 3,
+        "shift_positive": 50,
+        "source_positive": 17,
+        "windows": 24
+      }
+    },
+    "decorrelated": {
+      "exposed": {
+        "n": 24,
+        "median_prior_signed": 0.0,
+        "median_abs_prior": 0.0625,
+        "median_abs_shift": 0.0,
+        "same_preference": 4,
+        "both_restricted": 0,
+        "shift_positive": 5,
+        "source_positive": 5,
+        "windows": 12
+      },
+      "family": {
+        "n": 64,
+        "median_prior_signed": -0.0625,
+        "median_abs_prior": 0.0625,
+        "median_abs_shift": 0.0,
+        "same_preference": 16,
+        "both_restricted": 1,
+        "shift_positive": 21,
+        "source_positive": 6,
+        "windows": 8
+      },
+      "qualitative": {
+        "n": 88,
+        "median_prior_signed": -0.125,
+        "median_abs_prior": 0.125,
+        "median_abs_shift": 0.0625,
+        "same_preference": 56,
+        "both_restricted": 0,
+        "shift_positive": 38,
+        "source_positive": 19,
+        "windows": 24
+      }
+    },
+    "matched_masked": {
+      "exposed": {
+        "n": 24,
+        "median_prior_signed": -0.375,
+        "median_abs_prior": 0.375,
+        "median_abs_shift": 0.0,
+        "same_preference": 23,
+        "both_restricted": 0,
+        "shift_positive": 0,
+        "source_positive": 0,
+        "windows": 12
+      },
+      "family": {
+        "n": 64,
+        "median_prior_signed": -0.4999999701976776,
+        "median_abs_prior": 0.4999999701976776,
+        "median_abs_shift": 0.0,
+        "same_preference": 61,
+        "both_restricted": 0,
+        "shift_positive": 0,
+        "source_positive": 0,
+        "windows": 8
+      },
+      "qualitative": {
+        "n": 88,
+        "median_prior_signed": -0.7499999850988388,
+        "median_abs_prior": 0.7499999850988388,
+        "median_abs_shift": 0.0,
+        "same_preference": 87,
+        "both_restricted": 0,
+        "shift_positive": 0,
+        "source_positive": 0,
+        "windows": 24
+      }
+    }
+  },
+  "matched_minus": {
+    "text": {
+      "family": {
+        "counts": {
+          "new_native_both": 17,
+          "lost_native_both": 0,
+          "larger_response": 22,
+          "smaller_response": 42
+        },
+        "source_response_change": {
+          "unordered-1996-09-09": -0.039062478579580784,
+          "daily-1996-08-19": -0.08593750500585884,
+          "two-fields-1996-04-22": 0.007812467869371176,
+          "treasury-1996-06-24": 3.4924596548080444e-09,
+          "unordered-2017-10-09": -0.023437492782250047,
+          "daily-2017-03-06": -0.07031249720603228,
+          "two-fields-2017-07-17": -0.023437516763806343,
+          "treasury-2017-05-01": -0.0468750074505806
+        },
+        "source_success_change": {
+          "unordered-1996-09-09": 0.625,
+          "daily-1996-08-19": 0.375,
+          "two-fields-1996-04-22": 0,
+          "treasury-1996-06-24": 0.125,
+          "unordered-2017-10-09": 0.125,
+          "daily-2017-03-06": 0.375,
+          "two-fields-2017-07-17": 0.25,
+          "treasury-2017-05-01": 0.25
+        }
+      },
+      "qualitative": {
+        "counts": {
+          "new_native_both": 5,
+          "lost_native_both": 5,
+          "larger_response": 33,
+          "smaller_response": 50
+        },
+        "source_response_change": {
+          "unordered-1997-03-10": 0.03124999813735485,
+          "daily-1997-03-31": -0.015624964609742165,
+          "two-fields-1997-08-11": 0.015624994412064552,
+          "treasury-1997-05-12": -1.30385160446167e-08,
+          "unordered-2020-11-09": -0.0625000149011612,
+          "daily-2020-12-14": -0.03124999161809683,
+          "two-fields-2020-08-31": 0.01562500186264515,
+          "treasury-2020-05-04": -0.03125004470348358,
+          "unordered-1998-12-07": 0.015625,
+          "daily-1998-03-23": -0.07812499906867743,
+          "two-fields-1998-03-16": 0.01562500186264515,
+          "treasury-1998-04-27": -1.1175870895385742e-08,
+          "unordered-2019-05-13": -0.0781249850988388,
+          "daily-2019-10-21": 3.073364496231079e-08,
+          "two-fields-2019-09-16": -0.031249992549419403,
+          "treasury-2019-06-17": -0.015625011175870895,
+          "unordered-1999-10-18": -0.07812500838190317,
+          "daily-1999-11-15": 0.03125000186264515,
+          "two-fields-1999-05-24": 0.03125000558793545,
+          "treasury-1999-11-15": -0.015625,
+          "unordered-2018-04-23": -0.04687497206032276,
+          "daily-2018-12-17": -0.03124998603016138,
+          "two-fields-2018-09-17": -0.03124998789280653,
+          "treasury-2018-04-23": -0.0937499925494194
+        },
+        "source_success_change": {
+          "unordered-1997-03-10": 0.25,
+          "daily-1997-03-31": 0,
+          "two-fields-1997-08-11": 0,
+          "treasury-1997-05-12": -0.5,
+          "unordered-2020-11-09": 0,
+          "daily-2020-12-14": 0.25,
+          "two-fields-2020-08-31": 0,
+          "treasury-2020-05-04": 0,
+          "unordered-1998-12-07": 0,
+          "daily-1998-03-23": -0.25,
+          "two-fields-1998-03-16": 0,
+          "treasury-1998-04-27": 0,
+          "unordered-2019-05-13": 0,
+          "daily-2019-10-21": -0.25,
+          "two-fields-2019-09-16": 0,
+          "treasury-2019-06-17": -0.25,
+          "unordered-1999-10-18": 0.5,
+          "daily-1999-11-15": 0,
+          "two-fields-1999-05-24": 0,
+          "treasury-1999-11-15": 0,
+          "unordered-2018-04-23": 0,
+          "daily-2018-12-17": 0,
+          "two-fields-2018-09-17": 0,
+          "treasury-2018-04-23": 0
+        }
+      },
+      "exposed": {
+        "counts": {
+          "new_native_both": 2,
+          "lost_native_both": 0,
+          "larger_response": 13,
+          "smaller_response": 10
+        },
+        "source_response_change": {
+          "daily-2012-11-26": -0.03124998603016138,
+          "daily-2005-12-05": -0.0625,
+          "daily-2013-06-10": 0.0625000074505806,
+          "daily-2009-08-10": 5.587935447692871e-09,
+          "two-fields-2007-12-10": -0.03124997206032276,
+          "two-fields-2006-05-01": -0.062499985098838806,
+          "two-fields-2003-08-04": -2.2351741790771484e-08,
+          "two-fields-2009-08-03": 0.0624999962747097,
+          "unordered-2003-09-15": -8.381903171539307e-09,
+          "unordered-2007-08-06": 0.0937500149011612,
+          "unordered-2006-03-13": 0.03124997951090336,
+          "unordered-2011-05-02": -0.06250005774199963
+        },
+        "source_success_change": {
+          "daily-2012-11-26": 0.5,
+          "daily-2005-12-05": 0,
+          "daily-2013-06-10": 0,
+          "daily-2009-08-10": 0.5,
+          "two-fields-2007-12-10": 0,
+          "two-fields-2006-05-01": 0,
+          "two-fields-2003-08-04": 0,
+          "two-fields-2009-08-03": 0,
+          "unordered-2003-09-15": 0,
+          "unordered-2007-08-06": 0,
+          "unordered-2006-03-13": 0,
+          "unordered-2011-05-02": 0
+        }
+      }
+    },
+    "symmetric": {
+      "family": {
+        "counts": {
+          "new_native_both": 17,
+          "lost_native_both": 0,
+          "larger_response": 18,
+          "smaller_response": 45
+        },
+        "source_response_change": {
+          "unordered-1996-09-09": -0.02343749743886292,
+          "daily-1996-08-19": -0.11718752037268132,
+          "two-fields-1996-04-22": -0.007812513504177332,
+          "treasury-1996-06-24": -0.015625024097971618,
+          "unordered-2017-10-09": -0.03125000582076609,
+          "daily-2017-03-06": -0.054687517462298274,
+          "two-fields-2017-07-17": -0.015624999068677425,
+          "treasury-2017-05-01": -0.07812499022111297
+        },
+        "source_success_change": {
+          "unordered-1996-09-09": 0.625,
+          "daily-1996-08-19": 0.375,
+          "two-fields-1996-04-22": 0,
+          "treasury-1996-06-24": 0.125,
+          "unordered-2017-10-09": 0.125,
+          "daily-2017-03-06": 0.375,
+          "two-fields-2017-07-17": 0.25,
+          "treasury-2017-05-01": 0.25
+        }
+      },
+      "qualitative": {
+        "counts": {
+          "new_native_both": 5,
+          "lost_native_both": 5,
+          "larger_response": 36,
+          "smaller_response": 48
+        },
+        "source_response_change": {
+          "unordered-1997-03-10": 0.015625,
+          "daily-1997-03-31": -3.725290298461914e-09,
+          "two-fields-1997-08-11": -0.015624981373548508,
+          "treasury-1997-05-12": -2.421438694000244e-08,
+          "unordered-2020-11-09": -1.4901161193847656e-08,
+          "daily-2020-12-14": -0.046875023283064365,
+          "two-fields-2020-08-31": -0.031249983236193657,
+          "treasury-2020-05-04": -0.06250002980232239,
+          "unordered-1998-12-07": 3.725290298461914e-09,
+          "daily-1998-03-23": -0.03125002980232239,
+          "two-fields-1998-03-16": 0.031249990686774254,
+          "treasury-1998-04-27": -0.0624999925494194,
+          "unordered-2019-05-13": 2.421438694000244e-08,
+          "daily-2019-10-21": 8.381903171539307e-09,
+          "two-fields-2019-09-16": -0.0312499962747097,
+          "treasury-2019-06-17": -0.015625007450580597,
+          "unordered-1999-10-18": -0.12500001210719347,
+          "daily-1999-11-15": 0.015625005587935448,
+          "two-fields-1999-05-24": 0.031250013038516045,
+          "treasury-1999-11-15": 0.015624985098838806,
+          "unordered-2018-04-23": -0.0781249850988388,
+          "daily-2018-12-17": -0.031249974854290485,
+          "two-fields-2018-09-17": -0.0156250037252903,
+          "treasury-2018-04-23": -0.12499997392296791
+        },
+        "source_success_change": {
+          "unordered-1997-03-10": 0.25,
+          "daily-1997-03-31": 0,
+          "two-fields-1997-08-11": 0,
+          "treasury-1997-05-12": -0.5,
+          "unordered-2020-11-09": 0,
+          "daily-2020-12-14": 0.25,
+          "two-fields-2020-08-31": 0,
+          "treasury-2020-05-04": 0,
+          "unordered-1998-12-07": 0,
+          "daily-1998-03-23": -0.25,
+          "two-fields-1998-03-16": 0,
+          "treasury-1998-04-27": 0,
+          "unordered-2019-05-13": 0,
+          "daily-2019-10-21": -0.25,
+          "two-fields-2019-09-16": 0,
+          "treasury-2019-06-17": -0.25,
+          "unordered-1999-10-18": 0.5,
+          "daily-1999-11-15": 0,
+          "two-fields-1999-05-24": 0,
+          "treasury-1999-11-15": 0,
+          "unordered-2018-04-23": 0,
+          "daily-2018-12-17": 0,
+          "two-fields-2018-09-17": 0,
+          "treasury-2018-04-23": 0
+        }
+      },
+      "exposed": {
+        "counts": {
+          "new_native_both": 2,
+          "lost_native_both": 0,
+          "larger_response": 10,
+          "smaller_response": 13
+        },
+        "source_response_change": {
+          "daily-2012-11-26": -0.0937500074505806,
+          "daily-2005-12-05": -0.062499988824129105,
+          "daily-2013-06-10": 3.725290298461914e-08,
+          "daily-2009-08-10": -0.03124997764825821,
+          "two-fields-2007-12-10": -0.03125002235174179,
+          "two-fields-2006-05-01": -0.0624999925494194,
+          "two-fields-2003-08-04": 0.0312500074505806,
+          "two-fields-2009-08-03": 0.03125002980232239,
+          "unordered-2003-09-15": -0.031250051222741604,
+          "unordered-2007-08-06": 0.03125002235174179,
+          "unordered-2006-03-13": 0.06250001303851604,
+          "unordered-2011-05-02": -0.031250033527612686
+        },
+        "source_success_change": {
+          "daily-2012-11-26": 0.5,
+          "daily-2005-12-05": 0,
+          "daily-2013-06-10": 0,
+          "daily-2009-08-10": 0.5,
+          "two-fields-2007-12-10": 0,
+          "two-fields-2006-05-01": 0,
+          "two-fields-2003-08-04": 0,
+          "two-fields-2009-08-03": 0,
+          "unordered-2003-09-15": 0,
+          "unordered-2007-08-06": 0,
+          "unordered-2006-03-13": 0,
+          "unordered-2011-05-02": 0
+        }
+      }
+    },
+    "decorrelated": {
+      "family": {
+        "counts": {
+          "new_native_both": 6,
+          "lost_native_both": 3,
+          "larger_response": 38,
+          "smaller_response": 14
+        },
+        "source_response_change": {
+          "unordered-1996-09-09": 0.1875000037252903,
+          "daily-1996-08-19": 0.1406249962747097,
+          "two-fields-1996-04-22": -0.0234375,
+          "treasury-1996-06-24": 0.007812494412064552,
+          "unordered-2017-10-09": 0.04687499813735485,
+          "daily-2017-03-06": 0.1796875037252903,
+          "two-fields-2017-07-17": 0.0859374962747097,
+          "treasury-2017-05-01": 0.2109375037252903
+        },
+        "source_success_change": {
+          "unordered-1996-09-09": 0.5,
+          "daily-1996-08-19": -0.125,
+          "two-fields-1996-04-22": -0.125,
+          "treasury-1996-06-24": 0,
+          "unordered-2017-10-09": 0,
+          "daily-2017-03-06": 0.125,
+          "two-fields-2017-07-17": 0.125,
+          "treasury-2017-05-01": -0.125
+        }
+      },
+      "qualitative": {
+        "counts": {
+          "new_native_both": 2,
+          "lost_native_both": 10,
+          "larger_response": 49,
+          "smaller_response": 27
+        },
+        "source_response_change": {
+          "unordered-1997-03-10": 0.0468750074505806,
+          "daily-1997-03-31": 0.0156250037252903,
+          "two-fields-1997-08-11": -0.0156250037252903,
+          "treasury-1997-05-12": 0.15624996833503246,
+          "unordered-2020-11-09": 0.07812497764825821,
+          "daily-2020-12-14": 0.1718749850988388,
+          "two-fields-2020-08-31": -0.03124999813735485,
+          "treasury-2020-05-04": -0.06250002235174179,
+          "unordered-1998-12-07": -0.0468750037252903,
+          "daily-1998-03-23": 0.18750000931322575,
+          "two-fields-1998-03-16": -0.015624988824129105,
+          "treasury-1998-04-27": 0.21875,
+          "unordered-2019-05-13": 0.0312500074505806,
+          "daily-2019-10-21": 0.15625001210719347,
+          "two-fields-2019-09-16": -0.0468749925494194,
+          "treasury-2019-06-17": 0.2031249888241291,
+          "unordered-1999-10-18": 0.2031249888241291,
+          "daily-1999-11-15": 0.0156250037252903,
+          "two-fields-1999-05-24": 0.015625011175870895,
+          "treasury-1999-11-15": 0.09375000186264515,
+          "unordered-2018-04-23": 0.17187501303851604,
+          "daily-2018-12-17": 2.8870999813079834e-08,
+          "two-fields-2018-09-17": -0.0312500037252903,
+          "treasury-2018-04-23": 0.2187500149011612
+        },
+        "source_success_change": {
+          "unordered-1997-03-10": 0,
+          "daily-1997-03-31": -0.25,
+          "two-fields-1997-08-11": -0.25,
+          "treasury-1997-05-12": 0,
+          "unordered-2020-11-09": -0.5,
+          "daily-2020-12-14": 0.25,
+          "two-fields-2020-08-31": 0,
+          "treasury-2020-05-04": 0,
+          "unordered-1998-12-07": -0.25,
+          "daily-1998-03-23": 0,
+          "two-fields-1998-03-16": 0,
+          "treasury-1998-04-27": 0,
+          "unordered-2019-05-13": -0.5,
+          "daily-2019-10-21": 0,
+          "two-fields-2019-09-16": 0,
+          "treasury-2019-06-17": 0,
+          "unordered-1999-10-18": 0,
+          "daily-1999-11-15": 0,
+          "two-fields-1999-05-24": 0,
+          "treasury-1999-11-15": 0,
+          "unordered-2018-04-23": -0.25,
+          "daily-2018-12-17": -0.25,
+          "two-fields-2018-09-17": 0,
+          "treasury-2018-04-23": 0
+        }
+      },
+      "exposed": {
+        "counts": {
+          "new_native_both": 1,
+          "lost_native_both": 3,
+          "larger_response": 9,
+          "smaller_response": 9
+        },
+        "source_response_change": {
+          "daily-2012-11-26": -0.031249985098838806,
+          "daily-2005-12-05": -0.0625,
+          "daily-2013-06-10": -0.0625,
+          "daily-2009-08-10": 0.125,
+          "two-fields-2007-12-10": -0.0625,
+          "two-fields-2006-05-01": 0.0625,
+          "two-fields-2003-08-04": -0.0625,
+          "two-fields-2009-08-03": 0.0625,
+          "unordered-2003-09-15": 0.03125002235174179,
+          "unordered-2007-08-06": -0.03125,
+          "unordered-2006-03-13": -0.03125,
+          "unordered-2011-05-02": 0.125
+        },
+        "source_success_change": {
+          "daily-2012-11-26": 0,
+          "daily-2005-12-05": 0,
+          "daily-2013-06-10": 0,
+          "daily-2009-08-10": 0,
+          "two-fields-2007-12-10": 0,
+          "two-fields-2006-05-01": 0,
+          "two-fields-2003-08-04": -0.5,
+          "two-fields-2009-08-03": 0,
+          "unordered-2003-09-15": 0,
+          "unordered-2007-08-06": 0,
+          "unordered-2006-03-13": 0,
+          "unordered-2011-05-02": -0.5
+        }
+      }
+    }
+  }
+}
