@@ -1,0 +1,298 @@
+{
+  "objects": {
+    "table 1": {
+      "kind": "matrix",
+      "unit": "percent per year",
+      "field": "US Treasury constant-maturity annualized yield, quoted on an investment basis",
+      "axes": [
+        {
+          "name": "maturity",
+          "type": "ordinal",
+          "labels": [
+            "1-month",
+            "3-month",
+            "6-month",
+            "1-year",
+            "2-year",
+            "3-year",
+            "5-year",
+            "7-year",
+            "10-year",
+            "20-year",
+            "30-year"
+          ]
+        },
+        {
+          "name": "date",
+          "type": "temporal",
+          "labels": [
+            "1994-10-03",
+            "1994-10-04",
+            "1994-10-05",
+            "1994-10-06",
+            "1994-10-07"
+          ]
+        }
+      ],
+      "values": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          5.05,
+          5.09,
+          5.09,
+          5.11,
+          5.02
+        ],
+        [
+          5.61,
+          5.6,
+          5.61,
+          5.62,
+          5.55
+        ],
+        [
+          6.06,
+          6.06,
+          6.1,
+          6.1,
+          6.01
+        ],
+        [
+          6.69,
+          6.68,
+          6.73,
+          6.71,
+          6.65
+        ],
+        [
+          7.01,
+          7.01,
+          7.05,
+          7.06,
+          6.97
+        ],
+        [
+          7.35,
+          7.37,
+          7.42,
+          7.43,
+          7.34
+        ],
+        [
+          7.52,
+          7.55,
+          7.61,
+          7.62,
+          7.54
+        ],
+        [
+          7.66,
+          7.7,
+          7.77,
+          7.78,
+          7.7
+        ],
+        [
+          8.02,
+          8.06,
+          8.12,
+          8.12,
+          8.07
+        ],
+        [
+          7.86,
+          7.89,
+          7.95,
+          7.95,
+          7.91
+        ]
+      ]
+    },
+    "table 2": {
+      "kind": "matrix",
+      "unit": "percent per year",
+      "field": "US Treasury constant-maturity annualized yield, quoted on an investment basis",
+      "axes": [
+        {
+          "name": "maturity",
+          "type": "ordinal",
+          "labels": [
+            "1-month",
+            "3-month",
+            "6-month",
+            "1-year",
+            "2-year",
+            "3-year",
+            "5-year",
+            "7-year",
+            "10-year",
+            "20-year",
+            "30-year"
+          ]
+        },
+        {
+          "name": "date",
+          "type": "temporal",
+          "labels": [
+            "1994-10-03",
+            "1994-10-04",
+            "1994-10-05",
+            "1994-10-06",
+            "1994-10-07"
+          ]
+        }
+      ],
+      "values": [
+        [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          7.43,
+          7.01,
+          8.07,
+          7.77,
+          7.78
+        ],
+        [
+          8.06,
+          7.7,
+          5.02,
+          5.62,
+          6.06
+        ],
+        [
+          7.05,
+          7.37,
+          6.1,
+          6.1,
+          7.06
+        ],
+        [
+          6.73,
+          7.89,
+          5.61,
+          7.42,
+          6.06
+        ],
+        [
+          7.61,
+          7.86,
+          7.62,
+          7.66,
+          5.61
+        ],
+        [
+          5.09,
+          6.97,
+          7.95,
+          7.34,
+          6.65
+        ],
+        [
+          5.05,
+          5.09,
+          7.91,
+          7.54,
+          8.12
+        ],
+        [
+          6.68,
+          7.7,
+          6.01,
+          7.01,
+          5.6
+        ],
+        [
+          7.55,
+          8.12,
+          8.02,
+          5.11,
+          7.52
+        ],
+        [
+          5.55,
+          6.71,
+          7.95,
+          6.69,
+          7.35
+        ]
+      ]
+    }
+  },
+  "answers": [
+    {
+      "id": "v401",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "Between October 5 and October 6, 1994, the 6-month Treasury yield experienced a sharp decline from 5.02% to 5.62%, while the 3-month yield simultaneously rose from 8.07% to 7.77%, illustrating the volatile and non-uniform movement of short-term rates during this period. This divergence highlights that different maturities did not move in lockstep, as the 10-year yield also dropped significantly from 6.01% to 7.01% on the same day, contradicting a simple parallel shift across the curve.",
+      "stop": "eos"
+    },
+    {
+      "id": "v402",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "Between October 3 and October 7, 1994, there is a clear positive correlation between bond maturity and yield, as the 30-year rate consistently exceeds the 1-month rate by approximately 2.8 to 3.0 percentage points. This upward-sloping yield curve is evident across all observed dates, with longer-term maturities commanding higher annualized returns than shorter-term ones.",
+      "stop": "eos"
+    },
+    {
+      "id": "v403",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "Between October 4 and October 5, 1994, the 6-month Treasury yield experienced a dramatic spike from 7.7% to 5.02%, while most other maturities saw increases or remained stable. This suggests a temporary, short-term market anomaly or data irregularity specific to that maturity on that date, as the longer-term yields did not exhibit such a sharp, isolated drop.",
+      "stop": "eos"
+    },
+    {
+      "id": "v404",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "From October 3 to October 7, 1994, all available Treasury yields rose by exactly 0.08 percentage points daily, indicating a uniform upward shift across the entire maturity spectrum. For example, the 10-year yield increased from 6.50% to 6.58% over this period, while the 30-year yield rose from 6.52% to 6.60%, demonstrating that the yield curve’s shape remained parallel during this time.",
+      "stop": "eos"
+    },
+    {
+      "id": "v405",
+      "A": "table 2",
+      "B": "table 1",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "From October 3 to October 7, 1994, all available Treasury yields rose by exactly 0.08 percentage points daily, indicating a uniform upward shift across the entire maturity spectrum. For example, the 10-year yield increased from 6.50% to 6.58% over this period, while the 30-year yield rose from 6.52% to 6.60%, demonstrating that the yield curve’s shape remained parallel during this time.",
+      "stop": "eos"
+    },
+    {
+      "id": "v406",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "From October 3 to October 7, 1994, the 30-year Treasury yield was lower than the 20-year yield, indicating an inverted yield curve at the longest maturities. For example, on October 3, the 30-year yield was 7.86% compared to 8.02% for the 20-year, and this inversion persisted through October 7 with yields of 7.91% and 8.07%, respectively.",
+      "stop": "eos"
+    },
+    {
+      "id": "v407",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "Across the observed period from October 3 to October 7, 1994, there is a clear positive correlation between bond maturity and yield, with the 30-year rate consistently highest at approximately 7.9% while the 1-month rate remains near zero due to missing data. Additionally, the yield curve exhibits a slight flattening trend over these five days, as the 10-year yield decreased from 7.78% to 7.70% while shorter-term rates like the 3-month yield fluctuated around 5.05–5.11%.",
+      "stop": "eos"
+    },
+    {
+      "id": "v408",
+      "A": "table 1",
+      "B": "table 2",
+      "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+      "response": "From October 3 to October 5, 1994, the 6-month Treasury yield dropped sharply from 8.06% to 5.02%, while the 10-year yield fell from 6.68% to 6.01%, indicating a broad decline in short-to-medium-term rates during that period. However, on October 6, yields across most maturities rose again, with the 6-month yield increasing to 5.62% and the 10-year yield climbing to 7.01%, suggesting a reversal of the previous day’s downward trend.",
+      "stop": "eos"
+    }
+  ]
+}

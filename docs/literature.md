@@ -1,5 +1,11 @@
 # 原始研究核对
 
+## 用模型自己的错误构造监督
+
+[Thorne 与 Vlachos，ACL 2021，第 3 节](https://aclanthology.org/2021.acl-long.256.pdf)要求纠正后的陈述能独立读懂、有证据支持、与待纠正的内容相关。只换成同一主体的另一件真事也可能偏离原意。750 轮让编辑者保留原来的主要对象和比较，再独立检查是否换了话题；额外记录行名保留率和文字变化，不把复用名称等同于语义一致。
+
+[Balachandran 等，EMNLP 2022](https://aclanthology.org/2022.emnlp-main.667.pdf)讨论了手工注入的错误和模型实际产生的错误之间的差距，提出用语言模型填空合成训练数据来训练后编辑模型。这里直接采集 Qwen 在训练张量上的草稿，用原稿、纠正稿分别训练同一模型的语言适配器。测试时两组都直接从完整张量写说明，不会收到草稿、编辑建议或独立核验结果。目标的措辞和长度也会随编辑改变。[训练设计](../records/qwen-evidence/perception-revision-750/protocol.json) · [修订与复核指令](../records/qwen-evidence/perception-revision-750/draft/review-protocol.json)
+
 ## 事实核验与证据范围
 
 | 研究 | 对本项目的启发和限制 |

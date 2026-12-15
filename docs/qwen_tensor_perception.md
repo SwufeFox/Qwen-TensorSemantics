@@ -2,6 +2,37 @@
 
 同一份完整对象可以用来提问、自由描述和连续追问。模型看到日期、列名、字段定义、单位、观测值和缺失位置。问题出现在对象之后，编码器接收的输入与所问问题无关。矩阵保留时间与行业两个轴。每周行业收益样本保留当周的全部成员和重复值，组内顺序没有时间含义。空集合、含一个缺失成员的集合和含一个观测零的集合有不同表示。原项目带 `mask` 和 `lengths` 的多字段金融输入可直接用于对话。[实验方案](../records/qwen-evidence/perception-744/protocol.json) · [对象渲染](../scripts/qwen_perception_interface.py) · [对话入口](../scripts/qwen_perception_chat.py)
 
+## 修订自主说明后再训练
+
+750 轮把训练直接放在自主解释上。让冻结的 Qwen3.5-9B 根据完整张量写一条值得向同事说明的关系，比较用原稿和用事实修订稿训练后的表现。**在两个新年份，修订稿组的无依据推断较少，完整合格的回答没有增加。** 这些结果不支持更换默认权重。[事前方案](../records/qwen-evidence/perception-revision-750/protocol.json) · [文献依据和差别](literature.md#用模型自己的错误构造监督)
+
+### 两组用相同的训练窗口
+
+复用 36 对金融张量和 8 对含缺失或空集合的其他测量。草稿和测试使用同一条开放请求，要求模型自选一条关系，最多用两句给出证据。没有指定任务、行业、日期或候选解释。88 份原稿均自然结束。另一个模型只看到一份训练输入和对应原稿，尽量保留原来的主题，纠正数值、方向和不受支持的断言。独立核验检查证据、原意和全部实质性判断。首轮有两段没通过，各修订一次后重新独立核验，44 对都符合入选条件。没有用留出窗口做反馈。[草稿原答](../records/qwen-evidence/perception-revision-750/gpu/draft/predictions.jsonl) · [编辑与核验](../records/qwen-evidence/perception-revision-750/draft) · [训练样本清单](../records/qwen-evidence/perception-revision-750/fit/selection-audit.json)
+
+训练集锁定后，重新匿名混排原稿和修订稿作质量核验。原稿有 6/88 段完全有据，修订稿有 87/88 段。余下一处涉及集合日期能否解释为单个观测的日期。没有据此更改训练数据。所有修订稿都保留了至少一个原稿中的行名，79 段保留了全部行名。69 段变短，按原生词元计算的序列相似度中位数为 0.297。编辑同时改变了用词、篇幅和细节选择，不能把组间差异只归给改正事实。[独立质量复评](../records/qwen-evidence/perception-revision-750/fit/quality/summary.json) · [逐稿对齐](../records/qwen-evidence/perception-revision-750/fit/topic-audit.json)
+
+两组从相同的 Qwen 和对称数位权重开始，用种子 750 训练第 23 层的 1,277,952 个 LoRA 参数。每组两轮、88 次更新，累计 282,212 个输入位置。原稿和修订稿分别监督 16,416 和 13,744 个词元。逐步核对了样本、提示、输入长度、学习率和标签来源，均取末步导出。没有继承 749 轮的真假判断微调。测试时不提供草稿或纠错器。[训练核验](../records/qwen-evidence/perception-revision-750/fit/comparison.json) · [两份权重和加载命令](../records/qwen-evidence/perception-revision-750/models.json)
+
+### 先写对训练样本，能否在新表上也写对
+
+从冻结的行业和国债数据按历法取 1994、1995 年的八个窗口，覆盖 50 个日期，避开训练和前几次开放复验的年份。包括周内无序收益、日收益、两种加权字段与国债期限曲线。每张表按字段和遮数后相同的单元格格式分组，用固定种子在组内交换整格数值，保留每个无序集合的全部成员、缺失、日期、标签和单位。原表合计 1,600 个观测、10 个缺失位置，另有八份相应改数输入。不能排除基座在预训练中接触过原始金融资料。[取样日期与版本](../records/qwen-evidence/perception-revision-750/holdout/enrollment.json) · [原始来源](../records/qwen-evidence/perception-revision-750/holdout/original-source.jsonl) · [输入核验](../records/qwen-evidence/perception-revision-750/holdout/audit.json)
+
+每份回答都必须凭正确关系认回来源，整段通过定性、数量和单表证据核验，并自然结束。两次匿名配对评阅各自判断来源、方向和数值，共用一次单表核验。64 段回答都自然结束。两次评阅的来源选择或弃答有 63/64 一致，四组最终合格数也一致。下表的错误列来自单表核验，可重叠。
+
+| 语言权重 | 凭关系认回 / 16 | 无依据推断 / 16 | 引数错误 / 16 | 方向或范围错误 / 16 | 整段合格 / 16 | 两张表都合格 / 8 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 冻结基座 | 16 | 5 | 3 | 8 | 5 | 0 |
+| 学原稿 | 16 | 5 | 5 | 12 | 4 | 0 |
+| 学修订稿 | 14 | 1 | 6 | 11 | 3 | 0 |
+| 学修订稿，遮数位 | 2 | 6 | 16 | 16 | 0 | 0 |
+
+对照原稿组，修订稿组新通过 3 段，同时丢失了原来通过的 4 段。按八个来源共同翻转各自的配对差，双侧尾部比例为 1。样本少，只有一个种子。三组可见数位的回答都随改数变化，遮数位组八对的全部生成词元都相同。改答和认回来源本身不能证明整段可靠。[64 段原答](../records/qwen-evidence/perception-revision-750/holdout/review/delivered.jsonl) · [匿名评分](../records/qwen-evidence/perception-revision-750/holdout/review/result.json) · [配对增减](../records/qwen-evidence/perception-revision-750/holdout/review/effects.json) · [逐项错误](../records/qwen-evidence/perception-revision-750/holdout/review/changes.json)
+
+修订稿组的两段国债说明都正确指出了 30 年期收益率在五天内始终低于 20 年期。另一个通过的例子是 Steel 在改数表中的周内日收益范围收窄。错误也很具体。1994 年 7 月的表有五个交易日、每天两种加权方式，模型把它们解释成十天。它还把 Coal 的市值加权最高收益 2.15 个百分点写成了 1.11。自主说明的主要问题仍包括轴、取值和比较范围，减少无依据的解释只解决了其中一部分。[原值复算](../records/qwen-evidence/perception-revision-750/holdout/review/checked-examples.json)
+
+沿用 749 轮的 A100，七个远程阶段共 1,110.9 秒，含两组训练合计 143.0 秒。回传 25 份文件，按服务端摘要核验。此轮前后余额为 778.08 和 771.55 CU，差额包含持有和回传时间，未重复计算先前的基座加载。[运行回执和资源](../records/qwen-evidence/perception-revision-750/resources.json)
+
 ## 事实核验训练能否迁移到自由解释
 
 749 轮按[上次停机前冻结的方案](../records/qwen-evidence/perception-decoder-746/verdictfit/protocol.json)重跑了两组训练。真实标签组在与训练同类的比较上有局部改善，在没教过的定性陈述和自主解释上没有稳定优势。保留两个末步检查点用于研究，默认模型不变。

@@ -1,0 +1,25 @@
+{
+  "registered": "2026-12-15T14:32:39.173077+00:00",
+  "question": "Can correcting the model’s own spontaneous summaries before language training help it make reliable, self-selected claims about full, unseen financial tensors?",
+  "sources": [
+    "https://aclanthology.org/2021.acl-long.256.pdf",
+    "https://aclanthology.org/2022.emnlp-main.667.pdf"
+  ],
+  "adaptation": "Use training-only drafts of Qwen itself rather than artificial deletion errors. A separate model sees a single full training object and the exact draft, corrects it under the original topic, and is then independently checked. Only the final training target changes. No factual verifier, row filter, summary features, supplied candidate relations or post-editing at inference.",
+  "base": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "codec": "efea32248bbe1077fa71377874722e74253839a184bd0e298850a308aa71b12d",
+  "draft_sources": {
+    "records/qwen-evidence/perception-decoder-746/fit/pairs.jsonl": "8053864b32cddceaabd950b612a43c1e6a322c9fb014c4029dfd7084b3c69595"
+  },
+  "draft": "All 44 earlier training pairs, both worlds, native digit embeddings with symmetric scale and frozen Qwen. What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+  "eligibility": "Never use evaluations as feedback to annotators. Both original drafts must terminate and have content. Do not select by score or a particular topic. Preserve every draft and evaluation. Retain a pair only when both corrections pass independent single-source verification and a same-topic check. One blind targeted repair using the initial rejection reason, then independent recheck without earlier grades. Reject the entire pair for unresolved failures. Record eligibility and exclusions once before training. Both training groups use identical retained inputs. Correct answers may be identical to their draft.",
+  "training": "Two epochs of native caption CE with EOS, using seed 750 and only language layer index 23. Same fixed prompt as drafting for both alignment groups. Raw arm learns unchanged Qwen outputs, repaired arm learns the verified edits, both assigned to the actual source. No higher checkpoint search. Compare both to unadapted same numerical parent and include a masked repaired control. Target length changes are measured and confounded with correction. One seed gives diagnostic evidence, not statistical replication.",
+  "held_out": "Years 1994 and 1995, outside 2002–13 financial training, 1996–99 and 2017–20 diagnostics. Four sources per year: first complete paired weeks in January or later, a separate daily window in April or later, a two-field window in July or later, and a Treasury week in October or later. Include all 30 industries, all 11 tenors with missingness, every original entry and the existing field semantics. Each counterfactual permutes complete cells within field and exact visible skeleton strata with a fixed seed. No filtering by difficulty or model outputs. The time labels and axes remain in place. Test unknown pretraining overlap is not ruled out. Same neutral request, 384 generated tokens, completed responses only for acceptance.",
+  "estimand": "Primary: compare corrected versus raw-target LoRA on volunteered, relationship-attributed complete answers without factual, scalar, scope or unsupported-inference errors. Require separate blind single-source review as well as first paired review. Show second attribution pass and duplicate stability. Compare frozen parent and matched-mask. Both answers correct per source and wrong quotes, unsupported extrapolation and non-answers reported. Treat each week jointly. Do not select by a single aggregate, accept the null. Split by layout and use a second independent review without previous votes.",
+  "source_sha256": {
+    "30_Industry_Portfolios_daily_CSV.zip": "e9278f00793c8b6d59f2ef6fd813af97d02ec601bfe8a835b111c6b65c1b24c6",
+    "fred-treasury-train.csv": "4a14be1c5a03e5072411af6b0d58b19fe903aa6e85d46e8f857868b898295d1f"
+  },
+  "limits": "This estimates correcting real drafts, not generic EBM-style training, and no fixed template is required for final content. Ill-posed scopes count against credibility. Evaluators are model calls and see the prompt. Outcomes of previously completed studies stay unchanged."
+}

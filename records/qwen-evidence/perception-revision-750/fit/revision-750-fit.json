@@ -1,0 +1,70 @@
+[
+  {
+    "name": "revision-750-fit-raw",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_brief_fit",
+      "--base9",
+      "base",
+      "--arm",
+      "place",
+      "--adapter",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--objects",
+      "records/qwen-evidence/perception-revision-750/fit/pairs.jsonl",
+      "--captions",
+      "records/qwen-evidence/perception-revision-750/fit/raw.jsonl",
+      "--alignment",
+      "matched",
+      "--language-layer",
+      "23",
+      "--epochs",
+      "2",
+      "--seed",
+      "750",
+      "--out",
+      "output/decoder-746/fit750/raw"
+    ],
+    "requires": [
+      "output/decoder-746/fit750/raw/config.json",
+      "output/decoder-746/fit750/raw/summary.json",
+      "output/decoder-746/fit750/raw/train.jsonl",
+      "output/decoder-746/fit750/raw/language.pt"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "revision-750-fit-corrected",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_brief_fit",
+      "--base9",
+      "base",
+      "--arm",
+      "place",
+      "--adapter",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--objects",
+      "records/qwen-evidence/perception-revision-750/fit/pairs.jsonl",
+      "--captions",
+      "records/qwen-evidence/perception-revision-750/fit/corrected.jsonl",
+      "--alignment",
+      "matched",
+      "--language-layer",
+      "23",
+      "--epochs",
+      "2",
+      "--seed",
+      "750",
+      "--out",
+      "output/decoder-746/fit750/corrected"
+    ],
+    "requires": [
+      "output/decoder-746/fit750/corrected/config.json",
+      "output/decoder-746/fit750/corrected/summary.json",
+      "output/decoder-746/fit750/corrected/train.jsonl",
+      "output/decoder-746/fit750/corrected/language.pt"
+    ],
+    "telemetry": true
+  }
+]

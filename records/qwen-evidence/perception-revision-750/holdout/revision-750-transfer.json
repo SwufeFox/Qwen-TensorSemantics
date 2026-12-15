@@ -1,0 +1,92 @@
+[
+  {
+    "name": "revision-750-eval-raw",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-revision-750/holdout",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--batch-size",
+      "1",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--open-tokens",
+      "384",
+      "--language",
+      "output/decoder-746/fit750/raw/language.pt",
+      "--out",
+      "output/decoder-746/hold/raw"
+    ],
+    "requires": [
+      "output/decoder-746/hold/raw/summary.json",
+      "output/decoder-746/hold/raw/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "revision-750-eval-corrected",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-revision-750/holdout",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--batch-size",
+      "1",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--open-tokens",
+      "384",
+      "--language",
+      "output/decoder-746/fit750/corrected/language.pt",
+      "--out",
+      "output/decoder-746/hold/corrected"
+    ],
+    "requires": [
+      "output/decoder-746/hold/corrected/summary.json",
+      "output/decoder-746/hold/corrected/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "revision-750-eval-masked",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-revision-750/holdout",
+      "--split",
+      "test",
+      "--arm",
+      "place_blank",
+      "--batch-size",
+      "1",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--open-tokens",
+      "384",
+      "--language",
+      "output/decoder-746/fit750/corrected/language.pt",
+      "--out",
+      "output/decoder-746/hold/masked"
+    ],
+    "requires": [
+      "output/decoder-746/hold/masked/summary.json",
+      "output/decoder-746/hold/masked/predictions.jsonl"
+    ],
+    "telemetry": true
+  }
+]
