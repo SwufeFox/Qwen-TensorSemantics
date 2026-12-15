@@ -1,0 +1,54 @@
+{
+  "train": {
+    "instruction": "Check the proposed supervision sentence against its single complete source and question. Treat each row as labeled by its industry. The column pairs encode dates and fields. A group of daily returns has no order inside a week. Ignore unrelated missing data, but do not infer missing numbers. Verify the requested maximum, minimum or spread (max minus min) across the named observed industry rows for the correct field, and both numeric quotes. When the requested series is all missing the comparison cannot be made. Mark correct only if the answer resolves exactly the stated comparison or correctly notes an unavailable series, with all quantities right. Do not rewrite the training text or guess the origin of any example. Briefly specify the actual values or the missing series.",
+    "fields": {
+      "type": "object",
+      "properties": {
+        "evidence": {
+          "type": "string"
+        },
+        "correct": {
+          "type": "boolean"
+        },
+        "scope_ok": {
+          "type": "boolean"
+        },
+        "quantities_ok": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "evidence",
+        "correct",
+        "scope_ok",
+        "quantities_ok"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "probe": {
+    "instruction": "You are validating an answer key independently. Read the complete table, including field labels, missingness, signs, and dates. Determine whether the question can be answered, and determine which of the two named series wins if so. A null is unobserved, never zero. Within each set cell members have no time order. Use ordinary medians over each week. Changes are signed last minus first unless explicitly absolute. When two fields are compared, use the absolute difference at each matching date and compare the largest such difference. A single-day move in yield uses consecutive trading dates. Return winner as the exact row name, or unavailable when not determinable, and give short checkable numeric evidence. Use only the supplied observations. Do not rely on any further assumptions.",
+    "fields": {
+      "type": "object",
+      "properties": {
+        "winner": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "string"
+        },
+        "answerable": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "winner",
+        "evidence",
+        "answerable"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "preamble": "You will receive a dictionary of independent examples. Judge each using only its own table. ",
+  "status": "Secondary model-assisted checks run after sealing training. Never used for fitting or filtering. Exact arithmetic keys are authoritative."
+}

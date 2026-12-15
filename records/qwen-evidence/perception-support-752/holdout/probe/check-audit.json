@@ -1,0 +1,70 @@
+{
+  "check-text": {
+    "source": "records/qwen-evidence/perception-support-752/gpu/support752/check-text",
+    "sha256": "1901e58b1f7a2c15c6a42d20e741f639d5640c7b1fe3120b7c0fed1a5e0e0812",
+    "seconds": 387.2331064030004,
+    "setup": 13.304480139002408,
+    "peak_bytes": 18959397376,
+    "input_tokens": 70574,
+    "output_tokens": 6903,
+    "stop": {
+      "length": 38,
+      "eos": 6
+    },
+    "cache_mode": {
+      "independent": 44
+    },
+    "check_ids": [
+      {
+        "id": "treasury-1992-10-05/gap_b/probe",
+        "independent": 27775,
+        "batched": 27775
+      },
+      {
+        "id": "treasury-1992-10-05/eligible_a/probe",
+        "independent": 1206,
+        "batched": 27775
+      },
+      {
+        "id": "treasury-1992-10-05/eligible_b/probe",
+        "independent": 1206,
+        "batched": 1206
+      }
+    ],
+    "fallback": "batched and independent first tokens differ"
+  },
+  "check-masked": {
+    "source": "records/qwen-evidence/perception-support-752/gpu/support752/check-masked",
+    "sha256": "e3912b06b427b75782ba47122bd0b7045eefdce34753eb1339f50efee0681ce8",
+    "seconds": 61.12474558000031,
+    "setup": 13.43430278100277,
+    "peak_bytes": 20070151168,
+    "input_tokens": 70574,
+    "output_tokens": 1349,
+    "stop": {
+      "eos": 44
+    },
+    "cache_mode": {
+      "independent": 22,
+      "independent_objects_batched": 22
+    },
+    "check_ids": [
+      {
+        "id": "treasury-1992-10-05/gap_b/probe",
+        "independent": 760,
+        "batched": 760
+      },
+      {
+        "id": "treasury-1992-10-05/eligible_a/probe",
+        "independent": 760,
+        "batched": 760
+      },
+      {
+        "id": "treasury-1992-10-05/eligible_b/probe",
+        "independent": 760,
+        "batched": 760
+      }
+    ],
+    "fallback": null
+  }
+}

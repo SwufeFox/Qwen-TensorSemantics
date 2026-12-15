@@ -1,0 +1,61 @@
+{
+  "conditions": {
+    "matched": {
+      "by_epoch": {
+        "1_eligible": {
+          "n": 144,
+          "mean_view_ce": 0.6196861232682649
+        },
+        "1_gap": {
+          "n": 144,
+          "mean_view_ce": 1.0478763493916228
+        },
+        "2_gap": {
+          "n": 144,
+          "mean_view_ce": 0.17908675891036788
+        },
+        "2_eligible": {
+          "n": 144,
+          "mean_view_ce": 0.20733907267761728
+        }
+      },
+      "by_correct_exposure": {
+        "True": {
+          "n": 576,
+          "mean_view_ce": 0.5134970760619681
+        }
+      }
+    },
+    "decorrelated": {
+      "by_epoch": {
+        "1_eligible": {
+          "n": 144,
+          "mean_view_ce": 0.9852703022770584
+        },
+        "1_gap": {
+          "n": 144,
+          "mean_view_ce": 1.0573915575320523
+        },
+        "2_gap": {
+          "n": 144,
+          "mean_view_ce": 0.37891382517086136
+        },
+        "2_eligible": {
+          "n": 144,
+          "mean_view_ce": 0.3443378400471475
+        }
+      },
+      "by_correct_exposure": {
+        "False": {
+          "n": 432,
+          "mean_view_ce": 0.7445161434890771
+        },
+        "True": {
+          "n": 144,
+          "mean_view_ce": 0.532365094559888
+        }
+      }
+    }
+  },
+  "interpretation": "Observed teacher-forced pre-update losses, averaged equally by view within the recorded epoch, not held-out performance. In the decorrelated arm only one fourth of input-target exposures are source matched."
+}

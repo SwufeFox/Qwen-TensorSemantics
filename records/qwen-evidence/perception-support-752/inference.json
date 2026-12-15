@@ -1,0 +1,396 @@
+{
+  "metrics": {
+    "base-parent": {
+      "examples": 16,
+      "prompt_positions": 24402,
+      "mean_positions": 1525.125,
+      "generated": 1486,
+      "eos": 16,
+      "truncation": 0,
+      "seconds": 85.88176818700049,
+      "gpu_peak_gib": 17.14337921142578,
+      "independent_replays": [],
+      "fallback": null,
+      "cache_mode": {
+        "independent": 16
+      }
+    },
+    "base-text": {
+      "examples": 16,
+      "prompt_positions": 24402,
+      "mean_positions": 1525.125,
+      "generated": 1503,
+      "eos": 16,
+      "truncation": 0,
+      "seconds": 87.72169206000035,
+      "gpu_peak_gib": 17.143378734588623,
+      "independent_replays": [],
+      "fallback": null,
+      "cache_mode": {
+        "independent": 16
+      }
+    },
+    "open-matched": {
+      "examples": 16,
+      "prompt_positions": 24402,
+      "mean_positions": 1525.125,
+      "generated": 1514,
+      "eos": 16,
+      "truncation": 0,
+      "seconds": 92.39417442000013,
+      "gpu_peak_gib": 17.26427698135376,
+      "independent_replays": [],
+      "fallback": null,
+      "cache_mode": {
+        "independent": 16
+      }
+    },
+    "open-decorrelated": {
+      "examples": 16,
+      "prompt_positions": 24402,
+      "mean_positions": 1525.125,
+      "generated": 1410,
+      "eos": 16,
+      "truncation": 0,
+      "seconds": 87.33546024600219,
+      "gpu_peak_gib": 17.26427698135376,
+      "independent_replays": [],
+      "fallback": null,
+      "cache_mode": {
+        "independent": 16
+      }
+    },
+    "open-masked": {
+      "examples": 16,
+      "prompt_positions": 24402,
+      "mean_positions": 1525.125,
+      "generated": 1390,
+      "eos": 16,
+      "truncation": 0,
+      "seconds": 86.7186613619997,
+      "gpu_peak_gib": 17.26427698135376,
+      "independent_replays": [],
+      "fallback": null,
+      "cache_mode": {
+        "independent": 16
+      }
+    },
+    "held-parent": {
+      "examples": 44,
+      "prompt_positions": 70574,
+      "mean_positions": 1603.9545454545455,
+      "generated": 6901,
+      "eos": 6,
+      "truncation": 38,
+      "seconds": 243.44284068699926,
+      "gpu_peak_gib": 18.331403255462646,
+      "independent_replays": [
+        {
+          "id": "treasury-1992-10-05/gap_b/probe",
+          "independent": 27775,
+          "batched": 27775
+        },
+        {
+          "id": "treasury-1992-10-05/eligible_a/probe",
+          "independent": 1206,
+          "batched": 1206
+        },
+        {
+          "id": "treasury-1992-10-05/eligible_b/probe",
+          "independent": 1206,
+          "batched": 1206
+        }
+      ],
+      "fallback": null,
+      "cache_mode": {
+        "independent": 22,
+        "independent_objects_batched": 22
+      }
+    },
+    "held-matched": {
+      "examples": 44,
+      "prompt_positions": 70574,
+      "mean_positions": 1603.9545454545455,
+      "generated": 1713,
+      "eos": 44,
+      "truncation": 0,
+      "seconds": 81.04589052799929,
+      "gpu_peak_gib": 18.691784858703613,
+      "independent_replays": [
+        {
+          "id": "treasury-1992-10-05/gap_b/probe",
+          "independent": 760,
+          "batched": 760
+        },
+        {
+          "id": "treasury-1992-10-05/eligible_a/probe",
+          "independent": 760,
+          "batched": 760
+        },
+        {
+          "id": "treasury-1992-10-05/eligible_b/probe",
+          "independent": 760,
+          "batched": 760
+        }
+      ],
+      "fallback": null,
+      "cache_mode": {
+        "independent": 22,
+        "independent_objects_batched": 22
+      }
+    },
+    "held-decorrelated": {
+      "examples": 44,
+      "prompt_positions": 70574,
+      "mean_positions": 1603.9545454545455,
+      "generated": 1714,
+      "eos": 42,
+      "truncation": 2,
+      "seconds": 82.26058685899989,
+      "gpu_peak_gib": 18.691784858703613,
+      "independent_replays": [
+        {
+          "id": "treasury-1992-10-05/gap_b/probe",
+          "independent": 760,
+          "batched": 760
+        },
+        {
+          "id": "treasury-1992-10-05/eligible_a/probe",
+          "independent": 760,
+          "batched": 760
+        },
+        {
+          "id": "treasury-1992-10-05/eligible_b/probe",
+          "independent": 760,
+          "batched": 760
+        }
+      ],
+      "fallback": null,
+      "cache_mode": {
+        "independent": 22,
+        "independent_objects_batched": 22
+      }
+    },
+    "check-text": {
+      "examples": 44,
+      "prompt_positions": 70574,
+      "mean_positions": 1603.9545454545455,
+      "generated": 6903,
+      "eos": 6,
+      "truncation": 38,
+      "seconds": 387.2331064030004,
+      "gpu_peak_gib": 17.657314777374268,
+      "independent_replays": [
+        {
+          "id": "treasury-1992-10-05/gap_b/probe",
+          "independent": 27775,
+          "batched": 27775
+        },
+        {
+          "id": "treasury-1992-10-05/eligible_a/probe",
+          "independent": 1206,
+          "batched": 27775
+        },
+        {
+          "id": "treasury-1992-10-05/eligible_b/probe",
+          "independent": 1206,
+          "batched": 1206
+        }
+      ],
+      "fallback": "batched and independent first tokens differ",
+      "cache_mode": {
+        "independent": 44
+      }
+    },
+    "check-masked": {
+      "examples": 44,
+      "prompt_positions": 70574,
+      "mean_positions": 1603.9545454545455,
+      "generated": 1349,
+      "eos": 44,
+      "truncation": 0,
+      "seconds": 61.12474558000031,
+      "gpu_peak_gib": 18.691784858703613,
+      "independent_replays": [
+        {
+          "id": "treasury-1992-10-05/gap_b/probe",
+          "independent": 760,
+          "batched": 760
+        },
+        {
+          "id": "treasury-1992-10-05/eligible_a/probe",
+          "independent": 760,
+          "batched": 760
+        },
+        {
+          "id": "treasury-1992-10-05/eligible_b/probe",
+          "independent": 760,
+          "batched": 760
+        }
+      ],
+      "fallback": null,
+      "cache_mode": {
+        "independent": 22,
+        "independent_objects_batched": 22
+      }
+    }
+  },
+  "same_on_digit_change": {
+    "base-parent": {
+      "unchanged": 0,
+      "pairs": 8,
+      "same": {
+        "unordered-1992-01-06": false,
+        "daily-1992-04-06": false,
+        "two-fields-1992-07-06": false,
+        "treasury-1992-10-05": false,
+        "unordered-1993-01-04": false,
+        "daily-1993-04-12": false,
+        "two-fields-1993-07-12": false,
+        "treasury-1993-10-04": false
+      }
+    },
+    "base-text": {
+      "unchanged": 0,
+      "pairs": 8,
+      "same": {
+        "unordered-1992-01-06": false,
+        "daily-1992-04-06": false,
+        "two-fields-1992-07-06": false,
+        "treasury-1992-10-05": false,
+        "unordered-1993-01-04": false,
+        "daily-1993-04-12": false,
+        "two-fields-1993-07-12": false,
+        "treasury-1993-10-04": false
+      }
+    },
+    "open-matched": {
+      "unchanged": 0,
+      "pairs": 8,
+      "same": {
+        "unordered-1992-01-06": false,
+        "daily-1992-04-06": false,
+        "two-fields-1992-07-06": false,
+        "treasury-1992-10-05": false,
+        "unordered-1993-01-04": false,
+        "daily-1993-04-12": false,
+        "two-fields-1993-07-12": false,
+        "treasury-1993-10-04": false
+      }
+    },
+    "open-decorrelated": {
+      "unchanged": 0,
+      "pairs": 8,
+      "same": {
+        "unordered-1992-01-06": false,
+        "daily-1992-04-06": false,
+        "two-fields-1992-07-06": false,
+        "treasury-1992-10-05": false,
+        "unordered-1993-01-04": false,
+        "daily-1993-04-12": false,
+        "two-fields-1993-07-12": false,
+        "treasury-1993-10-04": false
+      }
+    },
+    "open-masked": {
+      "unchanged": 8,
+      "pairs": 8,
+      "same": {
+        "unordered-1992-01-06": true,
+        "daily-1992-04-06": true,
+        "two-fields-1992-07-06": true,
+        "treasury-1992-10-05": true,
+        "unordered-1993-01-04": true,
+        "daily-1993-04-12": true,
+        "two-fields-1993-07-12": true,
+        "treasury-1993-10-04": true
+      }
+    },
+    "held-parent": {
+      "unchanged": 1,
+      "pairs": 11,
+      "same": {
+        "unordered-1992-01-06": true,
+        "two-fields-1992-07-06": false,
+        "unordered-1993-01-04": false,
+        "two-fields-1993-07-12": false,
+        "unordered-2002-08-05": false,
+        "two-fields-2002-05-13": false,
+        "treasury-1992-10-05": false,
+        "treasury-1993-10-04": false,
+        "daily-1993-04-12": false,
+        "daily-2002-01-28": false,
+        "daily-1992-04-06": false
+      }
+    },
+    "held-matched": {
+      "unchanged": 0,
+      "pairs": 11,
+      "same": {
+        "unordered-1992-01-06": false,
+        "two-fields-1992-07-06": false,
+        "unordered-1993-01-04": false,
+        "two-fields-1993-07-12": false,
+        "unordered-2002-08-05": false,
+        "two-fields-2002-05-13": false,
+        "treasury-1992-10-05": false,
+        "treasury-1993-10-04": false,
+        "daily-1993-04-12": false,
+        "daily-2002-01-28": false,
+        "daily-1992-04-06": false
+      }
+    },
+    "held-decorrelated": {
+      "unchanged": 0,
+      "pairs": 11,
+      "same": {
+        "unordered-1992-01-06": false,
+        "two-fields-1992-07-06": false,
+        "unordered-1993-01-04": false,
+        "two-fields-1993-07-12": false,
+        "unordered-2002-08-05": false,
+        "two-fields-2002-05-13": false,
+        "treasury-1992-10-05": false,
+        "treasury-1993-10-04": false,
+        "daily-1993-04-12": false,
+        "daily-2002-01-28": false,
+        "daily-1992-04-06": false
+      }
+    },
+    "check-text": {
+      "unchanged": 1,
+      "pairs": 11,
+      "same": {
+        "unordered-1992-01-06": true,
+        "two-fields-1992-07-06": false,
+        "unordered-1993-01-04": false,
+        "two-fields-1993-07-12": false,
+        "unordered-2002-08-05": false,
+        "two-fields-2002-05-13": false,
+        "treasury-1992-10-05": false,
+        "treasury-1993-10-04": false,
+        "daily-1993-04-12": false,
+        "daily-2002-01-28": false,
+        "daily-1992-04-06": false
+      }
+    },
+    "check-masked": {
+      "unchanged": 11,
+      "pairs": 11,
+      "same": {
+        "unordered-1992-01-06": true,
+        "two-fields-1992-07-06": true,
+        "unordered-1993-01-04": true,
+        "two-fields-1993-07-12": true,
+        "unordered-2002-08-05": true,
+        "two-fields-2002-05-13": true,
+        "treasury-1992-10-05": true,
+        "treasury-1993-10-04": true,
+        "daily-1993-04-12": true,
+        "daily-2002-01-28": true,
+        "daily-1992-04-06": true
+      }
+    }
+  },
+  "description": "Complete input counts include both user frame and question. Every arm has identical prefixes in length and identical question text. Same-world identity is compared on eligible A and B under a fixed request in the structured test, and on original versus changed complete numbers under the unprompted request. Arithmetic keys were not uploaded to the worker."
+}

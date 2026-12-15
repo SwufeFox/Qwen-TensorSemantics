@@ -1,0 +1,72 @@
+{
+  "utc": "2026-12-15T16:13:01.984315+00:00",
+  "open_conditions": [
+    [
+      "parent",
+      "place",
+      null
+    ],
+    [
+      "text",
+      "text",
+      null
+    ],
+    [
+      "matched",
+      "place",
+      "matched"
+    ],
+    [
+      "decorrelated",
+      "place",
+      "decorrelated"
+    ],
+    [
+      "masked",
+      "place_blank",
+      "matched"
+    ]
+  ],
+  "probe_conditions": [
+    [
+      "parent",
+      "place",
+      null
+    ],
+    [
+      "text",
+      "text",
+      null
+    ],
+    [
+      "matched",
+      "place",
+      "matched"
+    ],
+    [
+      "decorrelated",
+      "place",
+      "decorrelated"
+    ],
+    [
+      "masked",
+      "place_blank",
+      "matched"
+    ]
+  ],
+  "full_prompts": {
+    "test.cases.jsonl": "b68bd7df9f4c7b8324ae82ad72c4277efca7e38fbcc98872e88c43ccd4ccc389",
+    "test.objects.jsonl": "ba58ee6b90829f134db8746424c8b3fa4ba975ceb9f49fd347dec25dbe5cd974"
+  },
+  "probe": {
+    "test.cases.jsonl": "7b7219b7e3f5d8caec47a1188fbcb1b208c1b2e73744553f76e7f446ac8a15de",
+    "test.objects.jsonl": "d30810d17f58f20d8c310a941f79ab6936e35ee3d88ae0930786e405dfa7dfea"
+  },
+  "prompt": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+  "open_cap": 192,
+  "probe_cap": 160,
+  "open_generation": "Greedy native independent, no draft. 80 presentations. Paired source-attribution and single-table material truth, open request only. No given topic or relation.",
+  "probe_generation": "44 prompts per arm. Eight new windows plus three diagnostic training windows selected by source order before predictions. One question for each of the four source states per window. Greedy length-matched whole-object batching at most 6 for shorter prefixes supported by the existing runner. First-token controls and any fallback are recorded. No answer key reaches the model.",
+  "analysis": "Record response/abstention separately from factual evidence. On supported inputs a correct answer needs the right ordering. On critical gaps it must withhold the requested ordering and name the missing focal series. Additionally check supporting claims or citations. Consistency over both supported inputs and all four states is counted per window. Any incomplete response fails. Open outcome compares matched to decorrelated and parent, then checks exact text and masked controls. Cluster on window, separate training replay. Aggregate descriptions not conclusive at eight windows.",
+  "fallback": "Archive failed and truncated outputs. No resampling, checkpoint selection or improvement threshold."
+}

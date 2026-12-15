@@ -1,0 +1,87 @@
+{
+  "arm": "place",
+  "split": "test",
+  "data_sha256": {
+    "test.cases.jsonl": "7b7219b7e3f5d8caec47a1188fbcb1b208c1b2e73744553f76e7f446ac8a15de",
+    "test.objects.jsonl": "d30810d17f58f20d8c310a941f79ab6936e35ee3d88ae0930786e405dfa7dfea"
+  },
+  "pretrained": {
+    "model": "Qwen/Qwen3.5-9B",
+    "requested_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "config_digests": {
+      "config.json": "d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05",
+      "model.safetensors.index.json": "26d3539b516be613f39563617cb9d33b3f83d401298125be392c80cefb8f7fe5",
+      "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8"
+    }
+  },
+  "answer_style": "direct",
+  "adapter_sha256": "efea32248bbe1077fa71377874722e74253839a184bd0e298850a308aa71b12d",
+  "eos_token_ids": [
+    248044,
+    248046
+  ],
+  "language_sha256": null,
+  "batch_size": 8,
+  "max_new_tokens": {
+    "open": 1024
+  },
+  "first_pass_sha256": "ec5b9e0aec4c994fb830964bd6850903a1d79610e402a93f5a309516a9b8d117",
+  "first_pass_seconds": 243.44284068699926,
+  "batch_checks": [
+    {
+      "id": "treasury-1992-10-05/gap_b/probe",
+      "batched": 24,
+      "independent": 24,
+      "rows": 8
+    },
+    {
+      "id": "daily-1993-04-12/eligible_a/probe",
+      "batched": 9,
+      "independent": 9,
+      "rows": 8
+    },
+    {
+      "id": "daily-1992-04-06/gap_a/probe",
+      "batched": 17,
+      "independent": 17,
+      "rows": 1
+    },
+    {
+      "id": "two-fields-1993-07-12/gap_b/probe",
+      "batched": 41998,
+      "independent": 41998,
+      "rows": 8
+    },
+    {
+      "id": "two-fields-1992-07-06/gap_b/probe",
+      "batched": 49143,
+      "independent": 49143,
+      "rows": 3
+    },
+    {
+      "id": "unordered-2002-08-05/eligible_a/probe",
+      "batched": 11,
+      "independent": 11,
+      "rows": 8
+    },
+    {
+      "id": "unordered-1993-01-04/eligible_b/probe",
+      "batched": 13,
+      "independent": 13,
+      "rows": 2
+    }
+  ],
+  "previous_limit": 160,
+  "setup_seconds": 11.243306292002671,
+  "arm_seconds": 243.9435747509997,
+  "predictions_sha256": "5fd5a2fefeaafe566c7705a5b574fa25c0bafc0e52d42588c0cb20e23e6e6a46",
+  "runtime": {
+    "base": "Qwen/Qwen3.5-9B",
+    "hidden_size": 4096,
+    "peak_cuda_allocated_bytes": 22368452608,
+    "peak_cuda_reserved_bytes": 22515023872
+  },
+  "prefill_tokens": 66544,
+  "additional_tokens": 13158
+}

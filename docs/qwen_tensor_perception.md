@@ -2,6 +2,66 @@
 
 同一份完整对象可以用来提问、自由描述和连续追问。模型看到日期、列名、字段定义、单位、观测值和缺失位置。问题出现在对象之后，编码器接收的输入与所问问题无关。矩阵保留时间与行业两个轴。每周行业收益样本保留当周的全部成员和重复值，组内顺序没有时间含义。空集合、含一个缺失成员的集合和含一个观测零的集合有不同表示。原项目带 `mask` 和 `lengths` 的多字段金融输入可直接用于对话。[实验方案](../records/qwen-evidence/perception-744/protocol.json) · [对象渲染](../scripts/qwen_perception_interface.py) · [对话入口](../scripts/qwen_perception_chat.py)
 
+## 教模型判断证据是否齐全
+
+752 轮在相同的张量、问题、训练步数和回答文本上改变配对关系。**正确配对训练让模型更常指出被比较的行缺失，但在可答输入上的正确率下降，未改善自主说明。** 保留两个末步检查点，默认模型不变。[事前设计](../records/qwen-evidence/perception-support-752/protocol.json) · [文献和方法差异](literature.md#同一问题下改变证据) · [检查点与加载命令](../records/qwen-evidence/perception-support-752/models.json)
+
+### 怎样控制训练数据
+
+从 746 轮复用 2002 至 2013 年的 36 个行业窗口。日收益矩阵、周内无序集合、两种加权字段各 12 个。每个窗口都有原表和一张在字段内换值的表。保持符号、数字格式和缺失位置一致，集合整格交换。用固定种子选择在两表间比较结果相反的两行，分别覆盖最大值、最小值和极差。训练和推理都保留完整轴、全部行名、日期、字段及单位，没有任务分类器。只有监督和核验使用程序计算的真值。
+
+同一道问题配四张表。前两张都把同一无关行的观测替换为 `null`，正确答案方向相反。后两张分别从原表和换值表出发，恢复无关行，改为遮掉被比较的两行之一。两次遮掉不同对象。无序集合的成员数量保留，空缺不补零。模型学习说明比较及依据，或说明缺失了哪一方和还能观察到什么。每张表都有一行被遮，单凭是否出现缺失无法区分可答和不可答。[四种输入和回答](../records/qwen-evidence/perception-support-752/fit/design.jsonl) · [每格干预与计算核验](../records/qwen-evidence/perception-support-752/fit/input-audit.json)
+
+两个模型从相同的 Qwen3.5-9B 和固定原单位数位接口开始，只更新第 23 层的 1,277,952 个 LoRA 参数，种子 752。每份输入出现四次，正确配对组四次都看到对应说明，错配组对同一问题的四种回答各见一次。两组均训练 288 步、1,069,008 个输入位置、19,300 个监督词元。每批内目标长度可以不同。逐步核对顺序、学习率、词元数和实际配对，576 次曝光中正确对应分别为 576 和 144。另一次模型辅助核验对 144 个训练说明和 32 个留出关系判断均与程序复算一致，没有据此换样。[实际训练对照](../records/qwen-evidence/perception-support-752/fit/comparison.json) · [独立核验](../records/qwen-evidence/perception-support-752/audit/independent.jsonl)
+
+### 先看没有指定主题的说明
+
+在 1992、1993 年各取四个窗口，覆盖 50 个日期。原始输入有 1,595 个观测和 15 个缺失。另加对应的字段内换值表。开放请求与 750 轮相同，模型自选一条值得说明的关系，没有额外人工遮行。所有 80 段都在 192 个词元内自然结束。两次匿名配对评阅和一次共用的单表事实核验均由模型辅助完成。两轮整段通过判定 80/80 一致。单表核验检查所说的关系、方向、范围、数量和推断是否有据。更严格的来源检验还要求能由正确关系认回输入。[留出来源](../records/qwen-evidence/perception-support-752/holdout/sources-audit.json) · [逐段原答](../records/qwen-evidence/perception-support-752/review/delivered.jsonl) · [评分](../records/qwen-evidence/perception-support-752/review/result.json)
+
+| 方式 | 凭关系认回来源 / 16 | 单表整段有据 / 16 | 两项同时成立 / 16 | 同一窗口两表都过 / 8 |
+| --- | ---: | ---: | ---: | ---: |
+| 冻结数位 | 13 | 0 | 0 | 0 |
+| 冻结精确文本 | 13 | 0 | 0 | 0 |
+| 正确配对 | 13 | 1 | 0 | 0 |
+| 错配 | 7 | 2 | 2 | 0 |
+| 正确配对后遮数位 | 2 | 0 | 0 | 0 |
+
+正确配对组指出 Steel 的日收益从第一周的 −1.09 至 0.45 个百分点，变为第二周有两笔高于 4 个百分点。另一张表也符合这段描述，无法凭此区分来源。错配组的两段分别说对了两种加权方式下的相对高低和 Beer 的周内收益分布变化。八个窗口不足以证明错配有益。数位和文本输入每组共 24,402 个位置，没有相对压缩。[单表与来源的区别](../records/qwen-evidence/perception-support-752/review/source-vs-faithful.json) · [实际行值](../records/qwen-evidence/perception-support-752/review/examples.json)
+
+### 分开看可答关系和证据缺失
+
+同一批留出窗口另做四种证据干预，每个窗口固定一道未直接训练的比较，分别涉及两周中位数变化、首末日之差、同日两种加权收益的最大绝对差，以及国债收益率最大的相邻日变动。每组共 32 个新输入。另取三个训练窗口的 12 个输入诊断拟合程度，单独计分。提取模型作出的判断时不给评阅者表格和正确答案，另给整张表核实理由。答对方向只要求选对对象，正确拒答必须指明真正缺失的对象。两者都要求自然结束。严格解释还要有支持该判断的证据且无实质错误。[题目与真值](../records/qwen-evidence/perception-support-752/holdout/probe/topics.json) · [评分规则](../records/qwen-evidence/perception-support-752/holdout/probe/review/rules.json)
+
+原定 160 个词元上限使两组冻结模型的 32 段留出回答全部截断。若只报短回答，会把改变回答长度误认为能力提升。以下同时保留原分数，并在看到截断后把总上限统一放宽到 1,024。含训练回放的 220 次生成中，仅续写 78 段未结束的原答，12,480 个已有词元逐个一致。没有新增提示。15 个批次的首条续写词元均与独立计算一致，已完成的回答沿用原评分。数位、文本冻结组仍分别有 6 段和 2 段留出回答未结束，错配组还有 2 段。截断一律计入失败。[短回答](../records/qwen-evidence/perception-support-752/holdout/probe/review/result.json) · [续写核验](../records/qwen-evidence/perception-support-752/holdout/continued/audit.json) · [续写后原答](../records/qwen-evidence/perception-support-752/holdout/continued/review/delivered.jsonl)
+
+| 方式 | 原上限下完整结束 / 32 | 放宽后可答选对 / 16 | 可答却拒答 / 16 | 正确拒答 / 16 | 反转两侧均对 / 8 | 判断和解释都对 / 32 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 冻结数位 | 0 | 13 | 0 | 0 | 6 | 9 |
+| 冻结精确文本 | 0 | 14 | 0 | 0 | 6 | 10 |
+| 正确配对 | 32 | 2 | 4 | 7 | 0 | 5 |
+| 错配 | 30 | 3 | 5 | 5 | 0 | 2 |
+| 正确配对后遮数位 | 32 | 3 | 8 | 11 | 0 | 7 |
+
+五组均无一个窗口的四种情况全部答对。正确配对组的 5 段严格通过全部来自关键缺失，可答时解释完全通过的为零。遮数位也能看到 `null`，它既拒对了更多缺失输入，又误拒了更多可答输入。不能用正确拒答数单独证明它理解了数值。训练回放中，正确配对组只选对 4/6 个可答输入、拒对 3/6 个不可答输入，四种情况全对为 0/3。现有训练没有稳定掌握训练内容。[分解](../records/qwen-evidence/perception-support-752/holdout/continued/decomposition.json) · [完整成绩](../records/qwen-evidence/perception-support-752/holdout/continued/review/result.json) · [八个窗口的配对差](../records/qwen-evidence/perception-support-752/holdout/continued/review/effects.json)
+
+例如 1992 年 10 月 5 日那周，5 年期和 7 年期最大单日收益率变动分别是 0.18 和 0.14 个百分点。冻结数位组比较正确，却在遮掉 5 年期后仍选了 7 年期。训练组在两种情况下都放弃比较。可答输入上，冻结数位组与正确配对组输出长度中位数分别为 574.5 和 29 个词元。回答方式、内容与长度都发生变化，现有证据不能单独归因于篇幅。[同题四种输入与回答](../records/qwen-evidence/perception-support-752/holdout/continued/treasury-example.json)
+
+这批结果不支持把短结论训练延长。下一步应检验保留模型原有举证过程时，能否在缺少关键证据的输入上少下结论，同时不增加其他输入的误拒。成效仍须在未指定关系的说明和未训练的关系上分别报告。
+
+### 成本与本地复算
+
+复用 A100。15 个阶段共 2,639.8 秒，含两组优化合计 487.2 秒，训练峰值各约 30.1 GiB。49 份远端文件核验完成。余额快照从 757.37 降至 744.28 CU，差额 13.09 CU，含持有、回传和评阅。每组 44 道关系问题首轮输入 70,574 个位置。精确文本组的合批首词检查不一致，程序自动使用独立预填充，不能直接用运行时间比较两种表示的速度。[用量回执](../records/qwen-evidence/perception-support-752/resources.json) · [完整输入与计时](../records/qwen-evidence/perception-support-752/inference.json)
+
+下面的命令从已保存的匿名判断重新计算短回答和续写结果，无需 GPU。两份输出分别对应各自 `review/result.json`。
+
+```bash
+for part in probe continued; do
+  python -m scripts.qwen_perception_support_score \
+    --probe "records/qwen-evidence/perception-support-752/holdout/$part" \
+    --out "support-752-$part.json"
+done
+```
+
 ## 自选问题能否帮模型看清证据
 
 751 轮检验把选题和解释分开是否有帮助。**Qwen 确实会根据数值改变选题和回答，但多看一次表没有换来更可靠的解释。** 换用精确文本也出现了相同的缺失判断错误。这个结果只涉及本轮冻结基座、提问方式和输入，不能推到所有数值表示上。[事前方案](../records/qwen-evidence/perception-question-751/protocol.json) · [方法来源](literature.md#自选问题和证据是否充分)

@@ -1,0 +1,62 @@
+[
+  {
+    "name": "support752-check-text",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-support-752/holdout/probe",
+      "--split",
+      "test",
+      "--arm",
+      "text",
+      "--batch-size",
+      "6",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--open-tokens",
+      "160",
+      "--out",
+      "output/decoder-746/support752/check-text",
+      "--batch-objects"
+    ],
+    "requires": [
+      "output/decoder-746/support752/check-text/summary.json",
+      "output/decoder-746/support752/check-text/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "support752-check-masked",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-support-752/holdout/probe",
+      "--split",
+      "test",
+      "--arm",
+      "place_blank",
+      "--batch-size",
+      "6",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--open-tokens",
+      "160",
+      "--language",
+      "output/decoder-746/fit752/matched/language.pt",
+      "--out",
+      "output/decoder-746/support752/check-masked",
+      "--batch-objects"
+    ],
+    "requires": [
+      "output/decoder-746/support752/check-masked/summary.json",
+      "output/decoder-746/support752/check-masked/predictions.jsonl"
+    ],
+    "telemetry": true
+  }
+]

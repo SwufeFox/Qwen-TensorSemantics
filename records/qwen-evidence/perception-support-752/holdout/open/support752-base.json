@@ -1,0 +1,58 @@
+[
+  {
+    "name": "support752-base-parent",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-support-752/holdout/open",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--batch-size",
+      "1",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--open-tokens",
+      "192",
+      "--out",
+      "output/decoder-746/support752/base-parent"
+    ],
+    "requires": [
+      "output/decoder-746/support752/base-parent/summary.json",
+      "output/decoder-746/support752/base-parent/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "support752-base-text",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-support-752/holdout/open",
+      "--split",
+      "test",
+      "--arm",
+      "text",
+      "--batch-size",
+      "1",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--open-tokens",
+      "192",
+      "--out",
+      "output/decoder-746/support752/base-text"
+    ],
+    "requires": [
+      "output/decoder-746/support752/base-text/summary.json",
+      "output/decoder-746/support752/base-text/predictions.jsonl"
+    ],
+    "telemetry": true
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "name": "support752-open-matched",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-support-752/holdout/open",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--batch-size",
+      "1",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--open-tokens",
+      "192",
+      "--language",
+      "output/decoder-746/fit752/matched/language.pt",
+      "--out",
+      "output/decoder-746/support752/open-matched"
+    ],
+    "requires": [
+      "output/decoder-746/support752/open-matched/summary.json",
+      "output/decoder-746/support752/open-matched/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "support752-open-decorrelated",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-support-752/holdout/open",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--batch-size",
+      "1",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--open-tokens",
+      "192",
+      "--language",
+      "output/decoder-746/fit752/decorrelated/language.pt",
+      "--out",
+      "output/decoder-746/support752/open-decorrelated"
+    ],
+    "requires": [
+      "output/decoder-746/support752/open-decorrelated/summary.json",
+      "output/decoder-746/support752/open-decorrelated/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "support752-open-masked",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-support-752/holdout/open",
+      "--split",
+      "test",
+      "--arm",
+      "place_blank",
+      "--batch-size",
+      "1",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--open-tokens",
+      "192",
+      "--language",
+      "output/decoder-746/fit752/matched/language.pt",
+      "--out",
+      "output/decoder-746/support752/open-masked"
+    ],
+    "requires": [
+      "output/decoder-746/support752/open-masked/summary.json",
+      "output/decoder-746/support752/open-masked/predictions.jsonl"
+    ],
+    "telemetry": true
+  }
+]

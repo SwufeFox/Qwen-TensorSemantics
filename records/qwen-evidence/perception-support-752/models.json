@@ -1,0 +1,42 @@
+{
+  "base": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "numeric": "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+  "numeric_sha256": "efea32248bbe1077fa71377874722e74253839a184bd0e298850a308aa71b12d",
+  "adapters": {
+    "matched": {
+      "sha256": "161933ca837f3a37d5324a55b0bc048feb8dba8edaff5fefcb0b7caa9b495ef4",
+      "path": "records/qwen-evidence/perception-support-752/gpu/fit752/matched/language.pt",
+      "initial": "8b77b7484b0a7db8cbd194766ae08a4127581b8011961ee9b3b12bfdcbb024c4",
+      "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "layer": 23,
+      "parameters": 1277952,
+      "steps": 288,
+      "target_tokens": 19300,
+      "prompt_positions": 1069008,
+      "matching_texts": 576,
+      "loss_first_quarter": 1.2403512633302145,
+      "loss_last_quarter": 0.193232962085555,
+      "seconds": 243.15168922300472,
+      "peak_gib": 30.09947681427002
+    },
+    "decorrelated": {
+      "sha256": "ddbe0a424ef29bfd0d783e03c7c7ec925ac8db8a5bdf99ac657d7a1dfe478efc",
+      "path": "records/qwen-evidence/perception-support-752/gpu/fit752/decorrelated/language.pt",
+      "initial": "8b77b7484b0a7db8cbd194766ae08a4127581b8011961ee9b3b12bfdcbb024c4",
+      "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "layer": 23,
+      "parameters": 1277952,
+      "steps": 288,
+      "target_tokens": 19300,
+      "prompt_positions": 1069008,
+      "matching_texts": 144,
+      "loss_first_quarter": 1.4436209607455466,
+      "loss_last_quarter": 0.3415244085610741,
+      "seconds": 243.9863510260111,
+      "peak_gib": 30.100160598754883
+    }
+  },
+  "default_changed": false,
+  "serve": "python -m scripts.qwen_perception_chat --base9 \"$QWEN9\" --arm place --codec records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt --language records/qwen-evidence/perception-support-752/gpu/fit752/matched/language.pt --object \"$OBJECT\" --question \"What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.\" --max-new-tokens 192"
+}

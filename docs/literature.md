@@ -1,5 +1,11 @@
 # 原始研究核对
 
+## 同一问题下改变证据
+
+[Robustifying Multi-hop QA through Pseudo-Evidentiality Training，第 3.2 节](https://aclanthology.org/2021.acl-long.476.pdf) 把答案出现和推理链所需证据齐全分开。[EviScope](https://aclanthology.org/2026.groundlm-1.20/) 固定问题，分别改变支持信息、干扰信息和矛盾证据，联合检查四种输入上的回答。两篇论文研究文本问答，不能直接说明金融张量上的迁移效果。
+
+752 轮用完整张量改变证据。每份输入都缺一行，缺少无关行业时所问关系仍能判断，缺少被比较行业时应说明缺口。保留其余行业、日期、字段、单位和全部可见观测。可答的两份输入保持遮数位后的格式相同，正确关系相反。模型用同一词表生成解释。另让每份输入等量配到四种说明，控制模板、词频和训练曝光。给定关系的四种回答和没有指定主题的整表说明分别检验。[训练设计](../records/qwen-evidence/perception-support-752/protocol.json) · [实际数据和对应关系](../records/qwen-evidence/perception-support-752/fit/design.jsonl)
+
 ## 自选问题和证据是否充分
 
 [Dhuliawala 等，ACL Findings 2024](https://aclanthology.org/2024.findings-acl.212/) 在 Chain-of-Verification 中先生成草稿，再设计核验问题，独立作答后重写。751 轮只借用把提问和回答分开的做法。Qwen 先看完整张量，自选一个问题。新对话只接收完整张量和原样问题，另把这道题移到同一窗口的改数表上。模型提问时选定的对象本身可能泄露结论，所以另查问题是否中立、遮数后能否答对，以及表中证据改变时同一问题的实质答案是否应当变化。[问题和交叉输入方案](../records/qwen-evidence/perception-question-751/protocol.json)

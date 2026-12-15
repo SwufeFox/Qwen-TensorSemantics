@@ -1,0 +1,86 @@
+[
+  {
+    "name": "support752-extended-decorrelated",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_continue",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-support-752/holdout/probe",
+      "--arm",
+      "place",
+      "--batch-size",
+      "8",
+      "--open-tokens",
+      "1024",
+      "--prior",
+      "output/decoder-746/support752/held-decorrelated",
+      "--out",
+      "output/decoder-746/support752/extended-decorrelated",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--language",
+      "output/decoder-746/fit752/decorrelated/language.pt"
+    ],
+    "requires": [
+      "output/decoder-746/support752/extended-decorrelated/summary.json",
+      "output/decoder-746/support752/extended-decorrelated/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "support752-extended-parent",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_continue",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-support-752/holdout/probe",
+      "--arm",
+      "place",
+      "--batch-size",
+      "8",
+      "--open-tokens",
+      "1024",
+      "--prior",
+      "output/decoder-746/support752/held-parent",
+      "--out",
+      "output/decoder-746/support752/extended-parent",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt"
+    ],
+    "requires": [
+      "output/decoder-746/support752/extended-parent/summary.json",
+      "output/decoder-746/support752/extended-parent/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "support752-extended-text",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_continue",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-support-752/holdout/probe",
+      "--arm",
+      "text",
+      "--batch-size",
+      "8",
+      "--open-tokens",
+      "1024",
+      "--prior",
+      "output/decoder-746/support752/check-text",
+      "--out",
+      "output/decoder-746/support752/extended-text"
+    ],
+    "requires": [
+      "output/decoder-746/support752/extended-text/summary.json",
+      "output/decoder-746/support752/extended-text/predictions.jsonl"
+    ],
+    "telemetry": true
+  }
+]

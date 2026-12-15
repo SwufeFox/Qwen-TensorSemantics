@@ -1,0 +1,22 @@
+{
+  "utc": "2026-12-15T16:54:05.137655+00:00",
+  "purpose": "Post hoc sensitivity to output length. The original 160-token protocol capped 38/44 frozen digit responses and 38/44 frozen text responses but no aligned-digit responses. Retain its scores without alteration. Only continue incomplete generations, carrying every initial token into an independent native branch, with no additional prompt or answer correction. Preserve identical finished answers and reuse their ratings. Repeat blind extraction and support assessment for new responses only. Check the retained first token of every continuation batch against an independent prefill, and preserve discrepancies.",
+  "censored": {
+    "parent": 38,
+    "matched": 0,
+    "decorrelated": 2,
+    "text": 38,
+    "masked": 0
+  },
+  "original_digests": {
+    "held-parent": "ec5b9e0aec4c994fb830964bd6850903a1d79610e402a93f5a309516a9b8d117",
+    "held-matched": "81a843bc93f05e5828b1990f50255398fb475b6e67a55808ce2773a5368224c7",
+    "held-decorrelated": "b3003896bdf9780fad387e7f868828cfe35e19c853d7186a6e0aa949b135b1ff",
+    "check-text": "1901e58b1f7a2c15c6a42d20e741f639d5640c7b1fe3120b7c0fed1a5e0e0812",
+    "check-masked": "e3912b06b427b75782ba47122bd0b7045eefdce34753eb1339f50efee0681ce8"
+  },
+  "original_limit": 160,
+  "new_limit": 1024,
+  "method": "scripts.qwen_perception_continue",
+  "scope": "Same 220 presentations. Native greedy continuation prefills the prompt and the 160 original tokens together. Numerical batching can change the suffix. Original input, selected series, target question and weights remain fixed."
+}

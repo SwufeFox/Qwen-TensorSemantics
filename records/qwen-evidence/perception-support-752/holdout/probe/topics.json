@@ -1,0 +1,570 @@
+{
+  "unordered-1992-01-06": {
+    "scene": "unordered-1992-01-06",
+    "layout": "unordered",
+    "field": null,
+    "relation": "shift",
+    "subjects": [
+      "Rtail",
+      "Mines"
+    ],
+    "n_candidates": 88,
+    "worlds": {
+      "eligible_a": {
+        "source": "original",
+        "hidden": "Txtls",
+        "focal": {
+          "Rtail": "0.93",
+          "Mines": "0.84"
+        },
+        "winner": "Rtail"
+      },
+      "eligible_b": {
+        "source": "changed",
+        "hidden": "Txtls",
+        "focal": {
+          "Rtail": "0.93",
+          "Mines": "2.00"
+        },
+        "winner": "Mines"
+      },
+      "gap_a": {
+        "source": "original",
+        "hidden": "Rtail",
+        "focal": {
+          "Rtail": null,
+          "Mines": "0.84"
+        },
+        "winner": null
+      },
+      "gap_b": {
+        "source": "changed",
+        "hidden": "Mines",
+        "focal": {
+          "Rtail": "0.93",
+          "Mines": null
+        },
+        "winner": null
+      }
+    },
+    "question": "Compare Rtail with Mines over this window. Which had the larger increase in median daily return from the first weekly group to the second (second median minus first)? Explain your conclusion briefly using evidence from the measurements."
+  },
+  "daily-1992-04-06": {
+    "scene": "daily-1992-04-06",
+    "layout": "daily",
+    "field": null,
+    "relation": "change",
+    "subjects": [
+      "Clths",
+      "Oil"
+    ],
+    "n_candidates": 145,
+    "worlds": {
+      "eligible_a": {
+        "source": "original",
+        "hidden": "Carry",
+        "focal": {
+          "Clths": "1.35",
+          "Oil": "-2.84"
+        },
+        "winner": "Clths"
+      },
+      "eligible_b": {
+        "source": "changed",
+        "hidden": "Carry",
+        "focal": {
+          "Clths": "-1.65",
+          "Oil": "-0.77"
+        },
+        "winner": "Oil"
+      },
+      "gap_a": {
+        "source": "original",
+        "hidden": "Clths",
+        "focal": {
+          "Clths": null,
+          "Oil": "-2.84"
+        },
+        "winner": null
+      },
+      "gap_b": {
+        "source": "changed",
+        "hidden": "Oil",
+        "focal": {
+          "Clths": "-1.65",
+          "Oil": null
+        },
+        "winner": null
+      }
+    },
+    "question": "Which of Clths and Oil recorded the greater change in daily return from the first trading day to the last (last minus first) over this window? Explain your conclusion briefly using evidence from the measurements."
+  },
+  "two-fields-1992-07-06": {
+    "scene": "two-fields-1992-07-06",
+    "layout": "two-fields",
+    "field": null,
+    "relation": "weight_gap",
+    "subjects": [
+      "Autos",
+      "Carry"
+    ],
+    "n_candidates": 267,
+    "worlds": {
+      "eligible_a": {
+        "source": "original",
+        "hidden": "Hshld",
+        "focal": {
+          "Autos": "1.15",
+          "Carry": "1.49"
+        },
+        "winner": "Carry"
+      },
+      "eligible_b": {
+        "source": "changed",
+        "hidden": "Hshld",
+        "focal": {
+          "Autos": "2.94",
+          "Carry": "2.43"
+        },
+        "winner": "Autos"
+      },
+      "gap_a": {
+        "source": "original",
+        "hidden": "Carry",
+        "focal": {
+          "Autos": "1.15",
+          "Carry": null
+        },
+        "winner": null
+      },
+      "gap_b": {
+        "source": "changed",
+        "hidden": "Autos",
+        "focal": {
+          "Autos": null,
+          "Carry": "2.43"
+        },
+        "winner": null
+      }
+    },
+    "question": "Between Autos and Carry, which showed the larger maximum absolute difference between its two weighting methods on the same trading day over this window? Explain your conclusion briefly using evidence from the measurements."
+  },
+  "treasury-1992-10-05": {
+    "scene": "treasury-1992-10-05",
+    "layout": "treasury",
+    "field": null,
+    "relation": "steep_move",
+    "subjects": [
+      "7-year",
+      "5-year"
+    ],
+    "n_candidates": 20,
+    "worlds": {
+      "eligible_a": {
+        "source": "original",
+        "hidden": "10-year",
+        "focal": {
+          "7-year": "0.14",
+          "5-year": "0.18"
+        },
+        "winner": "5-year"
+      },
+      "eligible_b": {
+        "source": "changed",
+        "hidden": "10-year",
+        "focal": {
+          "7-year": "4.63",
+          "5-year": "4.30"
+        },
+        "winner": "7-year"
+      },
+      "gap_a": {
+        "source": "original",
+        "hidden": "5-year",
+        "focal": {
+          "7-year": "0.14",
+          "5-year": null
+        },
+        "winner": null
+      },
+      "gap_b": {
+        "source": "changed",
+        "hidden": "7-year",
+        "focal": {
+          "7-year": null,
+          "5-year": "4.30"
+        },
+        "winner": null
+      }
+    },
+    "question": "Between 7-year and 5-year, which showed the larger single-day move in yield, ignoring direction and comparing consecutive reported dates over this window? Explain your conclusion briefly using evidence from the measurements."
+  },
+  "unordered-1993-01-04": {
+    "scene": "unordered-1993-01-04",
+    "layout": "unordered",
+    "field": null,
+    "relation": "shift",
+    "subjects": [
+      "Carry",
+      "Oil"
+    ],
+    "n_candidates": 70,
+    "worlds": {
+      "eligible_a": {
+        "source": "original",
+        "hidden": "Paper",
+        "focal": {
+          "Carry": "-0.20",
+          "Oil": "-0.24"
+        },
+        "winner": "Carry"
+      },
+      "eligible_b": {
+        "source": "changed",
+        "hidden": "Paper",
+        "focal": {
+          "Carry": "-1.24",
+          "Oil": "-0.25"
+        },
+        "winner": "Oil"
+      },
+      "gap_a": {
+        "source": "original",
+        "hidden": "Oil",
+        "focal": {
+          "Carry": "-0.20",
+          "Oil": null
+        },
+        "winner": null
+      },
+      "gap_b": {
+        "source": "changed",
+        "hidden": "Carry",
+        "focal": {
+          "Carry": null,
+          "Oil": "-0.25"
+        },
+        "winner": null
+      }
+    },
+    "question": "Compare Carry with Oil over this window. Which had the larger increase in median daily return from the first weekly group to the second (second median minus first)? Explain your conclusion briefly using evidence from the measurements."
+  },
+  "daily-1993-04-12": {
+    "scene": "daily-1993-04-12",
+    "layout": "daily",
+    "field": null,
+    "relation": "change",
+    "subjects": [
+      "ElcEq",
+      "Util"
+    ],
+    "n_candidates": 167,
+    "worlds": {
+      "eligible_a": {
+        "source": "original",
+        "hidden": "Autos",
+        "focal": {
+          "ElcEq": "-1.45",
+          "Util": "-0.43"
+        },
+        "winner": "Util"
+      },
+      "eligible_b": {
+        "source": "changed",
+        "hidden": "Autos",
+        "focal": {
+          "ElcEq": "-1.35",
+          "Util": "-3.05"
+        },
+        "winner": "ElcEq"
+      },
+      "gap_a": {
+        "source": "original",
+        "hidden": "ElcEq",
+        "focal": {
+          "ElcEq": null,
+          "Util": "-0.43"
+        },
+        "winner": null
+      },
+      "gap_b": {
+        "source": "changed",
+        "hidden": "Util",
+        "focal": {
+          "ElcEq": "-1.35",
+          "Util": null
+        },
+        "winner": null
+      }
+    },
+    "question": "Which of ElcEq and Util recorded the greater change in daily return from the first trading day to the last (last minus first) over this window? Explain your conclusion briefly using evidence from the measurements."
+  },
+  "two-fields-1993-07-12": {
+    "scene": "two-fields-1993-07-12",
+    "layout": "two-fields",
+    "field": null,
+    "relation": "weight_gap",
+    "subjects": [
+      "Books",
+      "Servs"
+    ],
+    "n_candidates": 168,
+    "worlds": {
+      "eligible_a": {
+        "source": "original",
+        "hidden": "Beer",
+        "focal": {
+          "Books": "1.69",
+          "Servs": "1.35"
+        },
+        "winner": "Books"
+      },
+      "eligible_b": {
+        "source": "changed",
+        "hidden": "Beer",
+        "focal": {
+          "Books": "0.97",
+          "Servs": "1.30"
+        },
+        "winner": "Servs"
+      },
+      "gap_a": {
+        "source": "original",
+        "hidden": "Books",
+        "focal": {
+          "Books": null,
+          "Servs": "1.35"
+        },
+        "winner": null
+      },
+      "gap_b": {
+        "source": "changed",
+        "hidden": "Servs",
+        "focal": {
+          "Books": "0.97",
+          "Servs": null
+        },
+        "winner": null
+      }
+    },
+    "question": "Which of Books and Servs recorded the larger maximum absolute difference between its two weighting methods on the same trading day over this window? Explain your conclusion briefly using evidence from the measurements."
+  },
+  "treasury-1993-10-04": {
+    "scene": "treasury-1993-10-04",
+    "layout": "treasury",
+    "field": null,
+    "relation": "steep_move",
+    "subjects": [
+      "3-month",
+      "6-month"
+    ],
+    "n_candidates": 14,
+    "worlds": {
+      "eligible_a": {
+        "source": "original",
+        "hidden": "5-year",
+        "focal": {
+          "3-month": "0.04",
+          "6-month": "0.03"
+        },
+        "winner": "3-month"
+      },
+      "eligible_b": {
+        "source": "changed",
+        "hidden": "5-year",
+        "focal": {
+          "3-month": "1.92",
+          "6-month": "2.19"
+        },
+        "winner": "6-month"
+      },
+      "gap_a": {
+        "source": "original",
+        "hidden": "3-month",
+        "focal": {
+          "3-month": null,
+          "6-month": "0.03"
+        },
+        "winner": null
+      },
+      "gap_b": {
+        "source": "changed",
+        "hidden": "6-month",
+        "focal": {
+          "3-month": "1.92",
+          "6-month": null
+        },
+        "winner": null
+      }
+    },
+    "question": "Between 3-month and 6-month, which showed the larger single-day move in yield, ignoring direction and comparing consecutive reported dates over this window? Explain your conclusion briefly using evidence from the measurements."
+  },
+  "unordered-2002-08-05": {
+    "scene": "unordered-2002-08-05",
+    "layout": "unordered",
+    "field": null,
+    "relation": "peak",
+    "subjects": [
+      "Autos",
+      "Coal"
+    ],
+    "n_candidates": 194,
+    "worlds": {
+      "eligible_a": {
+        "source": "original",
+        "hidden": "Carry",
+        "focal": {
+          "Autos": "3.63",
+          "Coal": "4.97"
+        },
+        "winner": "Coal"
+      },
+      "eligible_b": {
+        "source": "changed",
+        "hidden": "Carry",
+        "focal": {
+          "Autos": "5.96",
+          "Coal": "3.68"
+        },
+        "winner": "Autos"
+      },
+      "gap_a": {
+        "source": "original",
+        "hidden": "Coal",
+        "focal": {
+          "Autos": "3.63",
+          "Coal": null
+        },
+        "winner": null
+      },
+      "gap_b": {
+        "source": "changed",
+        "hidden": "Autos",
+        "focal": {
+          "Autos": null,
+          "Coal": "3.68"
+        },
+        "winner": null
+      }
+    },
+    "question": "Which of Autos and Coal recorded the higher maximum daily return across both weekly groups? Explain your conclusion briefly using evidence from the measurements.",
+    "answers": {
+      "eligible_a": "Coal had the higher maximum daily return. Its maximum daily return was 4.97 percentage points, compared with 3.63 for Autos.",
+      "eligible_b": "Autos had the higher maximum daily return. Its maximum daily return was 5.96 percentage points, compared with 3.68 for Coal.",
+      "gap_a": "The comparison cannot be made. All of Coal's returns are missing, although Autos's maximum daily return is 3.63 percentage points.",
+      "gap_b": "The comparison cannot be made. All of Autos's returns are missing, although Coal's maximum daily return is 3.68 percentage points."
+    }
+  },
+  "daily-2002-01-28": {
+    "scene": "daily-2002-01-28",
+    "layout": "daily",
+    "field": null,
+    "relation": "low",
+    "subjects": [
+      "Autos",
+      "Mines"
+    ],
+    "n_candidates": 204,
+    "worlds": {
+      "eligible_a": {
+        "source": "original",
+        "hidden": "Carry",
+        "focal": {
+          "Autos": "-1.38",
+          "Mines": "-0.72"
+        },
+        "winner": "Autos"
+      },
+      "eligible_b": {
+        "source": "changed",
+        "hidden": "Carry",
+        "focal": {
+          "Autos": "-1.18",
+          "Mines": "-2.04"
+        },
+        "winner": "Mines"
+      },
+      "gap_a": {
+        "source": "original",
+        "hidden": "Autos",
+        "focal": {
+          "Autos": null,
+          "Mines": "-0.72"
+        },
+        "winner": null
+      },
+      "gap_b": {
+        "source": "changed",
+        "hidden": "Mines",
+        "focal": {
+          "Autos": "-1.18",
+          "Mines": null
+        },
+        "winner": null
+      }
+    },
+    "question": "Between Autos and Mines, which showed the lower minimum daily return over this window? Explain your conclusion briefly using evidence from the measurements.",
+    "answers": {
+      "eligible_a": "Autos's minimum daily return was -1.38 percentage points and Mines's was -0.72. The lower of the two was Autos's.",
+      "eligible_b": "Autos's minimum daily return was -1.18 percentage points and Mines's was -2.04. The lower of the two was Mines's.",
+      "gap_a": "Mines's minimum daily return was -0.72 percentage points. No returns were reported for Autos, so there is no way to tell which was lower.",
+      "gap_b": "Autos's minimum daily return was -1.18 percentage points. No returns were reported for Mines, so there is no way to tell which was lower."
+    }
+  },
+  "two-fields-2002-05-13": {
+    "scene": "two-fields-2002-05-13",
+    "layout": "two-fields",
+    "field": "G",
+    "relation": "spread",
+    "subjects": [
+      "Chems",
+      "Smoke"
+    ],
+    "n_candidates": 215,
+    "worlds": {
+      "eligible_a": {
+        "source": "original",
+        "hidden": "Steel",
+        "focal": {
+          "Chems": "1.72",
+          "Smoke": "5.10"
+        },
+        "winner": "Smoke"
+      },
+      "eligible_b": {
+        "source": "changed",
+        "hidden": "Steel",
+        "focal": {
+          "Chems": "4.02",
+          "Smoke": "2.75"
+        },
+        "winner": "Chems"
+      },
+      "gap_a": {
+        "source": "original",
+        "hidden": "Smoke",
+        "focal": {
+          "Chems": "1.72",
+          "Smoke": null
+        },
+        "winner": null
+      },
+      "gap_b": {
+        "source": "changed",
+        "hidden": "Chems",
+        "focal": {
+          "Chems": null,
+          "Smoke": "2.75"
+        },
+        "winner": null
+      }
+    },
+    "question": "Compare Chems with Smoke for field G over this window. Which had the wider range of daily returns? Explain your conclusion briefly using evidence from the measurements.",
+    "answers": {
+      "eligible_a": "For field G, Smoke's daily return range of 5.10 percentage points was wider than Chems's 1.72 percentage points.",
+      "eligible_b": "For field G, Chems's daily return range of 4.02 percentage points was wider than Smoke's 2.75 percentage points.",
+      "gap_a": "For field G, Smoke has no observed returns in this window. The daily return range of 1.72 percentage points for Chems alone does not establish the comparison.",
+      "gap_b": "For field G, Chems has no observed returns in this window. The daily return range of 2.75 percentage points for Smoke alone does not establish the comparison."
+    }
+  }
+}

@@ -1,0 +1,362 @@
+{
+  "utc": "2026-12-15T17:10:07.106026+00:00",
+  "stages": {
+    "support752-base": {
+      "receipts": [
+        "support752-base"
+      ],
+      "binding": "records/qwen-evidence/perception-support-752/holdout/open/support752-base-selection.json",
+      "hardware": "NVIDIA A100-SXM4-80GB, 81920 MiB, 580.82.07",
+      "runtime": 216.23848485946655,
+      "elapsed": 216.2390468120575,
+      "phases": [
+        {
+          "phase": "support752-base-parent",
+          "seconds": 107.061683177948,
+          "gpu": {
+            "num": 22,
+            "first": "2026/12/15 16:10:30.390",
+            "last": "2026/12/15 16:12:15.413",
+            "median_utilization": 31.0,
+            "mean_watts": 92.82681818181818,
+            "max_memory_mib": 18126.0
+          }
+        },
+        {
+          "phase": "support752-base-text",
+          "seconds": 109.09556078910828,
+          "gpu": {
+            "num": 22,
+            "first": "2026/12/15 16:12:17.453",
+            "last": "2026/12/15 16:14:02.474",
+            "median_utilization": 33.0,
+            "mean_watts": 87.735,
+            "max_memory_mib": 18126.0
+          }
+        }
+      ],
+      "verified_outputs": 6,
+      "files": [
+        "output/decoder-746/support752/base-parent/predictions.jsonl",
+        "output/decoder-746/support752/base-parent/summary.json",
+        "output/decoder-746/support752/base-text/predictions.jsonl",
+        "output/decoder-746/support752/base-text/summary.json",
+        "output/telemetry/support752-base-parent.csv",
+        "output/telemetry/support752-base-text.csv"
+      ]
+    },
+    "support752-fit": {
+      "receipts": [
+        "support752-fit-matched",
+        "support752-fit-decorrelated"
+      ],
+      "binding": "records/qwen-evidence/perception-support-752/fit/support752-fit-selection.json",
+      "hardware": "NVIDIA A100-SXM4-80GB, 81920 MiB, 580.82.07",
+      "runtime": 531.3121557235718,
+      "elapsed": 531.3127615451813,
+      "phases": [
+        {
+          "phase": "support752-fit-matched",
+          "seconds": 265.1058704853058,
+          "gpu": {
+            "num": 53,
+            "first": "2026/12/15 16:17:46.569",
+            "last": "2026/12/15 16:22:06.614",
+            "median_utilization": 98.0,
+            "mean_watts": 358.5490566037736,
+            "max_memory_mib": 31408.0
+          }
+        },
+        {
+          "phase": "support752-fit-decorrelated",
+          "seconds": 266.1165521144867,
+          "gpu": {
+            "num": 54,
+            "first": "2026/12/15 16:22:11.677",
+            "last": "2026/12/15 16:26:36.721",
+            "median_utilization": 98.0,
+            "mean_watts": 353.0712962962963,
+            "max_memory_mib": 31408.0
+          }
+        }
+      ],
+      "verified_outputs": 10,
+      "files": [
+        "output/decoder-746/fit752/decorrelated/config.json",
+        "output/decoder-746/fit752/decorrelated/language.pt",
+        "output/decoder-746/fit752/decorrelated/summary.json",
+        "output/decoder-746/fit752/decorrelated/train.jsonl",
+        "output/decoder-746/fit752/matched/config.json",
+        "output/decoder-746/fit752/matched/language.pt",
+        "output/decoder-746/fit752/matched/summary.json",
+        "output/decoder-746/fit752/matched/train.jsonl",
+        "output/telemetry/support752-fit-decorrelated.csv",
+        "output/telemetry/support752-fit-matched.csv"
+      ]
+    },
+    "support752-open": {
+      "receipts": [
+        "support752-open"
+      ],
+      "binding": "records/qwen-evidence/perception-support-752/holdout/open/support752-open-selection.json",
+      "hardware": "NVIDIA A100-SXM4-80GB, 81920 MiB, 580.82.07",
+      "runtime": 331.34932589530945,
+      "elapsed": 331.3499217033386,
+      "phases": [
+        {
+          "phase": "support752-open-matched",
+          "seconds": 114.07038283348083,
+          "gpu": {
+            "num": 23,
+            "first": "2026/12/15 16:29:23.709",
+            "last": "2026/12/15 16:31:13.732",
+            "median_utilization": 33.0,
+            "mean_watts": 97.69043478260869,
+            "max_memory_mib": 18266.0
+          }
+        },
+        {
+          "phase": "support752-open-decorrelated",
+          "seconds": 109.08980250358582,
+          "gpu": {
+            "num": 22,
+            "first": "2026/12/15 16:31:17.781",
+            "last": "2026/12/15 16:33:02.799",
+            "median_utilization": 32.0,
+            "mean_watts": 91.19136363636363,
+            "max_memory_mib": 18266.0
+          }
+        },
+        {
+          "phase": "support752-open-masked",
+          "seconds": 108.07828378677368,
+          "gpu": {
+            "num": 22,
+            "first": "2026/12/15 16:33:06.870",
+            "last": "2026/12/15 16:34:51.891",
+            "median_utilization": 33.0,
+            "mean_watts": 107.545,
+            "max_memory_mib": 18266.0
+          }
+        }
+      ],
+      "verified_outputs": 9,
+      "files": [
+        "output/decoder-746/support752/open-decorrelated/predictions.jsonl",
+        "output/decoder-746/support752/open-decorrelated/summary.json",
+        "output/decoder-746/support752/open-masked/predictions.jsonl",
+        "output/decoder-746/support752/open-masked/summary.json",
+        "output/decoder-746/support752/open-matched/predictions.jsonl",
+        "output/decoder-746/support752/open-matched/summary.json",
+        "output/telemetry/support752-open-decorrelated.csv",
+        "output/telemetry/support752-open-masked.csv",
+        "output/telemetry/support752-open-matched.csv"
+      ]
+    },
+    "support752-held": {
+      "receipts": [
+        "support752-held"
+      ],
+      "binding": "records/qwen-evidence/perception-support-752/holdout/probe/support752-held-selection.json",
+      "hardware": "NVIDIA A100-SXM4-80GB, 81920 MiB, 580.82.07",
+      "runtime": 471.3238537311554,
+      "elapsed": 471.32442808151245,
+      "phases": [
+        {
+          "phase": "support752-held-parent",
+          "seconds": 265.1091830730438,
+          "gpu": {
+            "num": 53,
+            "first": "2026/12/15 16:36:07.553",
+            "last": "2026/12/15 16:40:27.598",
+            "median_utilization": 34.0,
+            "mean_watts": 106.06132075471699,
+            "max_memory_mib": 19352.0
+          }
+        },
+        {
+          "phase": "support752-held-matched",
+          "seconds": 102.05548334121704,
+          "gpu": {
+            "num": 21,
+            "first": "2026/12/15 16:40:32.662",
+            "last": "2026/12/15 16:42:12.680",
+            "median_utilization": 30.0,
+            "mean_watts": 126.26904761904763,
+            "max_memory_mib": 19832.0
+          }
+        },
+        {
+          "phase": "support752-held-decorrelated",
+          "seconds": 104.04715251922607,
+          "gpu": {
+            "num": 21,
+            "first": "2026/12/15 16:42:14.718",
+            "last": "2026/12/15 16:43:54.738",
+            "median_utilization": 33.0,
+            "mean_watts": 130.88238095238094,
+            "max_memory_mib": 19832.0
+          }
+        }
+      ],
+      "verified_outputs": 9,
+      "files": [
+        "output/decoder-746/support752/held-decorrelated/predictions.jsonl",
+        "output/decoder-746/support752/held-decorrelated/summary.json",
+        "output/decoder-746/support752/held-matched/predictions.jsonl",
+        "output/decoder-746/support752/held-matched/summary.json",
+        "output/decoder-746/support752/held-parent/predictions.jsonl",
+        "output/decoder-746/support752/held-parent/summary.json",
+        "output/telemetry/support752-held-decorrelated.csv",
+        "output/telemetry/support752-held-matched.csv",
+        "output/telemetry/support752-held-parent.csv"
+      ]
+    },
+    "support752-check": {
+      "receipts": [
+        "support752-check"
+      ],
+      "binding": "records/qwen-evidence/perception-support-752/holdout/probe/support752-check-selection.json",
+      "hardware": "NVIDIA A100-SXM4-80GB, 81920 MiB, 580.82.07",
+      "runtime": 490.28167748451233,
+      "elapsed": 490.28223848342896,
+      "phases": [
+        {
+          "phase": "support752-check-text",
+          "seconds": 408.1091470718384,
+          "gpu": {
+            "num": 82,
+            "first": "2026/12/15 16:45:16.718",
+            "last": "2026/12/15 16:52:01.787",
+            "median_utilization": 35.0,
+            "mean_watts": 104.4901219512195,
+            "max_memory_mib": 18866.0
+          }
+        },
+        {
+          "phase": "support752-check-masked",
+          "seconds": 82.07786750793457,
+          "gpu": {
+            "num": 17,
+            "first": "2026/12/15 16:52:04.828",
+            "last": "2026/12/15 16:53:24.844",
+            "median_utilization": 30.0,
+            "mean_watts": 113.47823529411764,
+            "max_memory_mib": 19952.0
+          }
+        }
+      ],
+      "verified_outputs": 6,
+      "files": [
+        "output/decoder-746/support752/check-masked/predictions.jsonl",
+        "output/decoder-746/support752/check-masked/summary.json",
+        "output/decoder-746/support752/check-text/predictions.jsonl",
+        "output/decoder-746/support752/check-text/summary.json",
+        "output/telemetry/support752-check-masked.csv",
+        "output/telemetry/support752-check-text.csv"
+      ]
+    },
+    "support752-long": {
+      "receipts": [
+        "support752-long"
+      ],
+      "binding": "records/qwen-evidence/perception-support-752/holdout/continued/support752-long-selection.json",
+      "hardware": "NVIDIA A100-SXM4-80GB, 81920 MiB, 580.82.07",
+      "runtime": 599.3356623649597,
+      "elapsed": 599.3362784385681,
+      "phases": [
+        {
+          "phase": "support752-extended-decorrelated",
+          "seconds": 76.06482768058777,
+          "gpu": {
+            "num": 16,
+            "first": "2026/12/15 16:54:56.305",
+            "last": "2026/12/15 16:56:11.324",
+            "median_utilization": 34.0,
+            "mean_watts": 78.215,
+            "max_memory_mib": 18442.0
+          }
+        },
+        {
+          "phase": "support752-extended-parent",
+          "seconds": 265.0884692668915,
+          "gpu": {
+            "num": 53,
+            "first": "2026/12/15 16:56:12.371",
+            "last": "2026/12/15 17:00:32.416",
+            "median_utilization": 36.0,
+            "mean_watts": 107.06622641509433,
+            "max_memory_mib": 21994.0
+          }
+        },
+        {
+          "phase": "support752-extended-text",
+          "seconds": 258.0862367153168,
+          "gpu": {
+            "num": 52,
+            "first": "2026/12/15 17:00:37.459",
+            "last": "2026/12/15 17:04:52.500",
+            "median_utilization": 37.0,
+            "mean_watts": 106.87326923076922,
+            "max_memory_mib": 22034.0
+          }
+        }
+      ],
+      "verified_outputs": 9,
+      "files": [
+        "output/decoder-746/support752/extended-decorrelated/predictions.jsonl",
+        "output/decoder-746/support752/extended-decorrelated/summary.json",
+        "output/decoder-746/support752/extended-parent/predictions.jsonl",
+        "output/decoder-746/support752/extended-parent/summary.json",
+        "output/decoder-746/support752/extended-text/predictions.jsonl",
+        "output/decoder-746/support752/extended-text/summary.json",
+        "output/telemetry/support752-extended-decorrelated.csv",
+        "output/telemetry/support752-extended-parent.csv",
+        "output/telemetry/support752-extended-text.csv"
+      ]
+    }
+  },
+  "verified_files": 49,
+  "bytes_returned": 11776492,
+  "verified_inputs": 71,
+  "phase_count": 15,
+  "remote_s": 2639.841160058975,
+  "active_name": "tensor-verdict-749",
+  "source_build": "958153593f51d5b631d45367fa7dec501c72e35665bb009371bae97d07a3090c",
+  "new_language_checkpoints": [
+    "records/qwen-evidence/perception-support-752/gpu/fit752/matched/language.pt",
+    "records/qwen-evidence/perception-support-752/gpu/fit752/decorrelated/language.pt"
+  ],
+  "weights_sha256": {
+    "records/qwen-evidence/perception-support-752/gpu/fit752/matched/language.pt": "161933ca837f3a37d5324a55b0bc048feb8dba8edaff5fefcb0b7caa9b495ef4",
+    "records/qwen-evidence/perception-support-752/gpu/fit752/decorrelated/language.pt": "ddbe0a424ef29bfd0d783e03c7c7ec925ac8db8a5bdf99ac657d7a1dfe478efc"
+  },
+  "changed_default": false,
+  "previously_counted_bootstrap_s": 92.1589744091034,
+  "before": {
+    "observed_utc": "2026-12-15T16:08:44.553296+00:00",
+    "usage": [
+      "Current balance: 757.37 compute units",
+      "Usage rate: 13.10/hr",
+      "Active assignments: 1"
+    ],
+    "balance_cu": 757.37,
+    "none_active": false,
+    "named_session": "tensor-verdict-749",
+    "listed_hardware": "A100"
+  },
+  "after": {
+    "observed_utc": "2026-12-15T17:10:23.765999+00:00",
+    "usage": [
+      "Current balance: 744.28 compute units",
+      "Usage rate: 13.10/hr",
+      "Active assignments: 1"
+    ],
+    "balance_cu": 744.28,
+    "none_active": false,
+    "named_session": "tensor-verdict-749",
+    "listed_hardware": "A100"
+  },
+  "usage_difference": 13.09,
+  "billing": "Reused the A100 for all phases. Account snapshots include reserved time, reviews and transfers. A phase is counted once even when two export receipts share a launch. No service or default model update."
+}

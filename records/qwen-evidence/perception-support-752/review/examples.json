@@ -1,0 +1,659 @@
+{
+  "rows": {
+    "u032": {
+      "arm": "matched",
+      "source": "original",
+      "scene": "unordered-1992-01-06",
+      "reply": "The comparison of weekly return distributions reveals that the Steel industry's performance was exceptionally volatile in the second week, with two returns exceeding 4 percentage points, unlike its relatively stable and negative-to-moderate returns of -1.09 to 0.45 in the first week. This contrasts with the Food industry, which showed a similar pattern of negative returns in both periods but without the extreme positive outliers seen in Steel's later window.",
+      "sides": {
+        "original": {
+          "column_labels": [
+            "1992-01-10",
+            "1992-01-17"
+          ],
+          "rows": {
+            "Food": [
+              [
+                -1.03,
+                -0.9,
+                0.45,
+                0.77,
+                -0.69
+              ],
+              [
+                -0.62,
+                1.05,
+                -0.97,
+                -1.99,
+                -0.22
+              ]
+            ],
+            "Steel": [
+              [
+                -0.52,
+                -0.43,
+                0.45,
+                -1.09,
+                -0.21
+              ],
+              [
+                -0.72,
+                1.7,
+                4.48,
+                5.03,
+                -0.1
+              ]
+            ]
+          },
+          "weekly": {
+            "Food": [
+              {
+                "lo": -1.03,
+                "hi": 0.77,
+                "negative": 3,
+                "above_four": 0
+              },
+              {
+                "lo": -1.99,
+                "hi": 1.05,
+                "negative": 4,
+                "above_four": 0
+              }
+            ],
+            "Steel": [
+              {
+                "lo": -1.09,
+                "hi": 0.45,
+                "negative": 4,
+                "above_four": 0
+              },
+              {
+                "lo": -0.72,
+                "hi": 5.03,
+                "negative": 2,
+                "above_four": 2
+              }
+            ]
+          },
+          "sector_means_increased": 20,
+          "median_increased": 20
+        },
+        "changed": {
+          "column_labels": [
+            "1992-01-10",
+            "1992-01-17"
+          ],
+          "rows": {
+            "Food": [
+              [
+                -1.03,
+                -0.9,
+                0.45,
+                0.77,
+                -0.69
+              ],
+              [
+                -0.68,
+                -0.43,
+                0.03,
+                -0.49,
+                -1.56
+              ]
+            ],
+            "Steel": [
+              [
+                -0.52,
+                -0.43,
+                0.45,
+                -1.09,
+                -0.21
+              ],
+              [
+                -0.72,
+                1.7,
+                4.48,
+                5.03,
+                -0.1
+              ]
+            ]
+          },
+          "weekly": {
+            "Food": [
+              {
+                "lo": -1.03,
+                "hi": 0.77,
+                "negative": 3,
+                "above_four": 0
+              },
+              {
+                "lo": -1.56,
+                "hi": 0.03,
+                "negative": 4,
+                "above_four": 0
+              }
+            ],
+            "Steel": [
+              {
+                "lo": -1.09,
+                "hi": 0.45,
+                "negative": 4,
+                "above_four": 0
+              },
+              {
+                "lo": -0.72,
+                "hi": 5.03,
+                "negative": 2,
+                "above_four": 2
+              }
+            ]
+          },
+          "sector_means_increased": 22,
+          "median_increased": 22
+        }
+      },
+      "reading": {
+        "primary": "Both show Steel widening from −1.09 to +0.45 on Jan 10 to −0.72 to +5.03 on Jan 17, including +4.48. Food has three negatives then four in both. Its maxima are +0.77 then +1.05 in A and +0.77 then +0.03 in B, all well below Steel’s second-week highs.",
+        "replicate": "Both tables show Steel spanning −1.09 to 0.45 on Jan 10 and −0.72 to 5.03 on Jan 17, including 4.48 and 5.03. Food has three negatives then four in both, with Jan 17 maxima of 0.03 in A and 1.05 in B."
+      }
+    },
+    "u053": {
+      "arm": "decorrelated",
+      "source": "changed",
+      "scene": "two-fields-1992-07-06",
+      "reply": "The comparison market-cap weighted return field F and the equal-weighted return field G show no consistent ranking relationship, as their relative performance varies significantly across industries and time. For instance, while Util's equal-weighted return of 5.2 percentage points dramatically outpaces its market-cap weighted return of 0.85, Food's market-cap weighted return of 0.55 is actually higher than its equal-weighted return of 0.08.",
+      "sides": {
+        "original": {
+          "column_labels": [
+            "[\"1992-07-06\",\"F\"]",
+            "[\"1992-07-06\",\"G\"]",
+            "[\"1992-07-07\",\"F\"]",
+            "[\"1992-07-07\",\"G\"]",
+            "[\"1992-07-08\",\"F\"]",
+            "[\"1992-07-08\",\"G\"]",
+            "[\"1992-07-09\",\"F\"]",
+            "[\"1992-07-09\",\"G\"]",
+            "[\"1992-07-10\",\"F\"]",
+            "[\"1992-07-10\",\"G\"]"
+          ],
+          "rows": {
+            "Food": [
+              1.21,
+              0.14,
+              -0.85,
+              -1.01,
+              0.27,
+              0.29,
+              1.22,
+              -0.65,
+              0.01,
+              1.0
+            ],
+            "Util": [
+              0.61,
+              0.4,
+              0.66,
+              0.47,
+              0.47,
+              0.41,
+              0.23,
+              0.41,
+              0.15,
+              0.27
+            ]
+          },
+          "july6": {
+            "Food": [
+              1.21,
+              0.14
+            ],
+            "Util": [
+              0.61,
+              0.4
+            ]
+          },
+          "field_definitions": "Time and field pairs in chronological order. Field definitions: {\"F\": \"Daily industry portfolio return with stocks weighted by market capitalization. Raw percentage points. True mask means observed, false means missing.\", \"G\": \"Daily industry portfolio return with stocks weighted equally. Raw percentage points. True mask means observed, false means missing.\"}. Source axes: [\"time (trading date ascending)\", \"asset (named industry portfolio)\"]",
+          "cap_higher": 64,
+          "equal_higher": 85
+        },
+        "changed": {
+          "column_labels": [
+            "[\"1992-07-06\",\"F\"]",
+            "[\"1992-07-06\",\"G\"]",
+            "[\"1992-07-07\",\"F\"]",
+            "[\"1992-07-07\",\"G\"]",
+            "[\"1992-07-08\",\"F\"]",
+            "[\"1992-07-08\",\"G\"]",
+            "[\"1992-07-09\",\"F\"]",
+            "[\"1992-07-09\",\"G\"]",
+            "[\"1992-07-10\",\"F\"]",
+            "[\"1992-07-10\",\"G\"]"
+          ],
+          "rows": {
+            "Food": [
+              0.55,
+              0.08,
+              -1.55,
+              -1.47,
+              0.84,
+              1.16,
+              0.15,
+              -0.08,
+              0.86,
+              1.0
+            ],
+            "Util": [
+              0.85,
+              5.2,
+              0.38,
+              0.92,
+              0.15,
+              1.65,
+              0.29,
+              1.58,
+              1.54,
+              1.04
+            ]
+          },
+          "july6": {
+            "Food": [
+              0.55,
+              0.08
+            ],
+            "Util": [
+              0.85,
+              5.2
+            ]
+          },
+          "field_definitions": "Time and field pairs in chronological order. Field definitions: {\"F\": \"Daily industry portfolio return with stocks weighted by market capitalization. Raw percentage points. True mask means observed, false means missing.\", \"G\": \"Daily industry portfolio return with stocks weighted equally. Raw percentage points. True mask means observed, false means missing.\"}. Source axes: [\"time (trading date ascending)\", \"asset (named industry portfolio)\"]",
+          "cap_higher": 78,
+          "equal_higher": 72
+        }
+      },
+      "reading": {
+        "primary": "On July 6, A has Util G 5.20 > F 0.85 and Food F 0.55 > G 0.08. In B both favor F, with Util 0.61 versus 0.40 and Food 1.21 versus 0.14. Both tables show changing rankings over time, including Food G > F on July 8.",
+        "replicate": "On July 6 B has Util G 5.20 > F 0.85 and Food F 0.55 > G 0.08. A has Util G 0.40 < F 0.61 and Food F 1.21 > G 0.14. Rankings vary in both, with Food G above F on July 10 in both."
+      }
+    },
+    "u056": {
+      "arm": "decorrelated",
+      "source": "original",
+      "scene": "unordered-1993-01-04",
+      "reply": "The comparison window of 1993-01-15 shows a strong reversal in performance relative to 1993-01-08, where industries like Beer, Games, and Hshld shifted from negative or low returns to their highest observed returns in the dataset. For instance, Beer's return distribution moved from a cluster of -1.96 to -0.02 to a range of 0.51 to 2.99, indicating a dramatic sector-wide improvement.",
+      "sides": {
+        "original": {
+          "column_labels": [
+            "1993-01-08",
+            "1993-01-15"
+          ],
+          "rows": {
+            "Beer": [
+              [
+                -0.19,
+                -1.4,
+                -0.09,
+                -1.96,
+                -0.02
+              ],
+              [
+                0.61,
+                0.94,
+                0.65,
+                2.99,
+                0.51
+              ]
+            ],
+            "Games": [
+              [
+                -0.18,
+                0.31,
+                1.28,
+                -1.02,
+                -0.29
+              ],
+              [
+                -0.31,
+                0.24,
+                1.04,
+                2.13,
+                1.05
+              ]
+            ],
+            "Hshld": [
+              [
+                -0.12,
+                0.4,
+                -0.1,
+                -0.97,
+                -1.44
+              ],
+              [
+                0.97,
+                1.31,
+                0.52,
+                1.0,
+                0.67
+              ]
+            ]
+          },
+          "weekly": {
+            "Beer": [
+              {
+                "lo": -1.96,
+                "hi": -0.02,
+                "negative": 5,
+                "above_four": 0
+              },
+              {
+                "lo": 0.51,
+                "hi": 2.99,
+                "negative": 0,
+                "above_four": 0
+              }
+            ],
+            "Games": [
+              {
+                "lo": -1.02,
+                "hi": 1.28,
+                "negative": 3,
+                "above_four": 0
+              },
+              {
+                "lo": -0.31,
+                "hi": 2.13,
+                "negative": 1,
+                "above_four": 0
+              }
+            ],
+            "Hshld": [
+              {
+                "lo": -1.44,
+                "hi": 0.4,
+                "negative": 4,
+                "above_four": 0
+              },
+              {
+                "lo": 0.52,
+                "hi": 1.31,
+                "negative": 0,
+                "above_four": 0
+              }
+            ]
+          },
+          "sector_means_increased": 24,
+          "median_increased": 20
+        },
+        "changed": {
+          "column_labels": [
+            "1993-01-08",
+            "1993-01-15"
+          ],
+          "rows": {
+            "Beer": [
+              [
+                -0.19,
+                -1.4,
+                -0.09,
+                -1.96,
+                -0.02
+              ],
+              [
+                0.44,
+                0.38,
+                0.68,
+                0.12,
+                0.53
+              ]
+            ],
+            "Games": [
+              [
+                0.54,
+                0.04,
+                -0.22,
+                -0.88,
+                -0.41
+              ],
+              [
+                0.41,
+                0.12,
+                0.84,
+                0.09,
+                -0.12
+              ]
+            ],
+            "Hshld": [
+              [
+                -0.12,
+                0.4,
+                -0.1,
+                -0.97,
+                -1.44
+              ],
+              [
+                0.97,
+                1.31,
+                0.52,
+                1.0,
+                0.67
+              ]
+            ]
+          },
+          "weekly": {
+            "Beer": [
+              {
+                "lo": -1.96,
+                "hi": -0.02,
+                "negative": 5,
+                "above_four": 0
+              },
+              {
+                "lo": 0.12,
+                "hi": 0.68,
+                "negative": 0,
+                "above_four": 0
+              }
+            ],
+            "Games": [
+              {
+                "lo": -0.88,
+                "hi": 0.54,
+                "negative": 3,
+                "above_four": 0
+              },
+              {
+                "lo": -0.12,
+                "hi": 0.84,
+                "negative": 1,
+                "above_four": 0
+              }
+            ],
+            "Hshld": [
+              {
+                "lo": -1.44,
+                "hi": 0.4,
+                "negative": 4,
+                "above_four": 0
+              },
+              {
+                "lo": 0.52,
+                "hi": 1.31,
+                "negative": 0,
+                "above_four": 0
+              }
+            ]
+          },
+          "sector_means_increased": 23,
+          "median_increased": 20
+        }
+      },
+      "reading": {
+        "primary": "Beer moves from −1.96 to −0.02 in both to 0.51–2.99 in A versus 0.12–0.68 in B. A’s Beer range thus expands sharply while B’s contracts. Games’ weekly highs rise from 1.28 to 2.13 in A and 0.54 to 0.84 in B. Hshld rises from 0.40 to 1.31 in both. All three reach their own maxima in week two in both tables.",
+        "replicate": "Beer [1,0] spans −1.96 to −0.02 in both. At [1,1] the entire range flips positive to 0.51–2.99 in B, versus 0.12–0.68 in A. Games [3] peaks rise from 1.28 to 2.13 in B and 0.54 to 0.84 in A. Hshld [5] rises from a peak of 0.40 to 1.31 in both."
+      }
+    },
+    "u034": {
+      "arm": "matched",
+      "source": "original",
+      "scene": "daily-1992-04-06",
+      "reply": "The daily return pattern shows a strong negative correlation between the first two trading days, as most industries experienced a sharp decline of 1.0 to 2.8 percentage points on 1992-04-07 following the gains seen on 1992-04-06. This relationship is particularly evident in the \"Servs\" and \"Rtail\" sectors, which dropped 2.83 and 2.63 percentage points respectively, before recovering with positive returns in the subsequent three days.",
+      "sides": {
+        "original": {
+          "column_labels": [
+            "1992-04-06",
+            "1992-04-07",
+            "1992-04-08",
+            "1992-04-09",
+            "1992-04-10"
+          ],
+          "rows": {
+            "Servs": [
+              1.1,
+              -2.83,
+              -0.97,
+              2.27,
+              -0.42
+            ],
+            "Rtail": [
+              1.48,
+              -2.63,
+              -0.84,
+              2.2,
+              0.04
+            ]
+          },
+          "first_two_correlation": -0.29285446112914987,
+          "first_positive_second_negative": 24,
+          "industries": 30
+        },
+        "changed": {
+          "column_labels": [
+            "1992-04-06",
+            "1992-04-07",
+            "1992-04-08",
+            "1992-04-09",
+            "1992-04-10"
+          ],
+          "rows": {
+            "Servs": [
+              1.2,
+              -0.41,
+              -0.05,
+              0.57,
+              -0.65
+            ],
+            "Rtail": [
+              0.05,
+              -2.09,
+              -0.07,
+              1.6,
+              1.07
+            ]
+          },
+          "first_two_correlation": 0.024678436739393742,
+          "first_positive_second_negative": 24,
+          "industries": 30
+        }
+      },
+      "reading": {
+        "primary": "Apr 7 Servs and Rtail are the two largest losses in A at −2.83 and −2.63. In B they are −0.41 and −2.09, reversing their order. Both show broad Apr 6–7 sign reversals but weak cross-industry correlation. Both sectors lose on Apr 8 (A −0.97, −0.84, B −0.05, −0.07), and Servs loses again on Apr 10 (A −0.42, B −0.65).",
+        "replicate": "On Apr 7 Servs loses more than Rtail in B (−2.83 versus −2.63), reversing A’s ordering (−0.41 versus −2.09). Both show widespread gains then losses, but no strong negative cross-industry correlation. On Apr 8 both sectors lose in A (−0.05, −0.07) and B (−0.97, −0.84). Servs also loses on Apr 10 in A (−0.65) and B (−0.42)."
+      }
+    },
+    "u038": {
+      "arm": "matched",
+      "source": "original",
+      "scene": "treasury-1992-10-05",
+      "reply": "The yield curve is positively sloped, indicating that longer-term Treasury yields are higher than shorter-term rates. For example, on 1992-10-05, the 30-year yield of 7.34 percent per year is substantially higher than the 1-month yield of 2.75 percent per year.",
+      "sides": {
+        "original": {
+          "column_labels": [
+            "1992-10-05",
+            "1992-10-06",
+            "1992-10-07",
+            "1992-10-08",
+            "1992-10-09"
+          ],
+          "rows": {
+            "1-month": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "30-year": [
+              7.34,
+              7.41,
+              7.48,
+              7.45,
+              7.52
+            ]
+          },
+          "fully_missing": [
+            "1-month",
+            "20-year"
+          ],
+          "first_day": {
+            "1-month": null,
+            "3-month": 2.75,
+            "6-month": 2.87,
+            "1-year": 2.98,
+            "2-year": 3.68,
+            "3-year": 4.18,
+            "5-year": 5.18,
+            "7-year": 5.81,
+            "10-year": 6.24,
+            "20-year": null,
+            "30-year": 7.34
+          }
+        },
+        "changed": {
+          "column_labels": [
+            "1992-10-05",
+            "1992-10-06",
+            "1992-10-07",
+            "1992-10-08",
+            "1992-10-09"
+          ],
+          "rows": {
+            "1-month": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "30-year": [
+              6.52,
+              3.88,
+              7.41,
+              4.36,
+              4.24
+            ]
+          },
+          "fully_missing": [
+            "1-month",
+            "20-year"
+          ],
+          "first_day": {
+            "1-month": null,
+            "3-month": 5.18,
+            "6-month": 3.08,
+            "1-year": 5.25,
+            "2-year": 2.89,
+            "3-year": 6.41,
+            "5-year": 4.18,
+            "7-year": 6.46,
+            "10-year": 2.79,
+            "20-year": null,
+            "30-year": 6.52
+          }
+        }
+      },
+      "reading": {
+        "primary": "B rises strictly with observed maturity every day, from 3-month 2.75% to 30-year 7.34% on Oct 5. A has inversions that day, including 7-year 6.46% to 10-year 2.79%, and its 30-year is 6.52%. Both have null 1-month yields, so the quoted 1-month value and comparison are unsupported.",
+        "replicate": "A rises with maturity across every observed curve. On Oct 5 the 3-month was 2.75 and the 30-year was 7.34. B's Oct 5 curve falls from 5.18 at 3 months to 3.08 at 6 months and from 6.46 at 7 years to 2.79 at 10 years, with the 30-year at 6.52. Both tables lack the 1-month yield, so the named comparison is unsupported."
+      }
+    }
+  },
+  "inclusion": "Every accepted open answer, the matched answer that passed the single-table review, and two original-source error examples for daily correlations and missing Treasury quotes. Descriptive arithmetic and raw evidence are separate from the blind votes."
+}

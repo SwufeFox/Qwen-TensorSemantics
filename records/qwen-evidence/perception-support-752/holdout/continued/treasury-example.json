@@ -1,0 +1,550 @@
+{
+  "treasury-1992-10-05/eligible_a/probe": {
+    "dates": [
+      "1992-10-05",
+      "1992-10-06",
+      "1992-10-07",
+      "1992-10-08",
+      "1992-10-09"
+    ],
+    "quoted": {
+      "7-year": [
+        5.81,
+        5.89,
+        6.03,
+        5.99,
+        6.08
+      ],
+      "5-year": [
+        5.18,
+        5.25,
+        5.43,
+        5.37,
+        5.5
+      ]
+    },
+    "absolute_changes": {
+      "7-year": [
+        0.08,
+        0.14,
+        0.04,
+        0.09
+      ],
+      "5-year": [
+        0.07,
+        0.18,
+        0.06,
+        0.13
+      ]
+    },
+    "missing": [
+      "1-month",
+      "10-year",
+      "20-year"
+    ],
+    "expected": "5-year",
+    "answers": {
+      "parent": {
+        "text": "To determine which maturity showed the larger single-day move between the 5-year and 7-year windows, we must calculate the absolute difference in yield for each consecutive day where data is available for both maturities.\n\n**Data Extraction:**\n*   **5-year yields:** 5.18, 5.25, 5.43, 5.37, 5.50\n*   **7-year yields:** 5.81, 5.89, 6.03, 5.99, 6.08\n\n**Step-by-Step Calculation of Daily Moves:**\n\n1.  **1992-10-05 to 1992-10-06:**\n    *   5-year move: $|5.25 - 5.18| = 0.07$\n    *   7-year move: $|5.89 - 5.81| = 0.08$\n\n2.  **1992-10-06 to 1992-10-07:**\n    *   5-year move: $|5.43 - 5.25| = 0.18$\n    *   7-year move: $|6.03 - 5.89| = 0.14$\n\n3.  **1992-10-07 to 1992-10-08:**\n    *   5-year move: $|5.37 - 5.43| = 0.06$\n    *   7-year move: $|5.99 - 6.03| = 0.04$\n\n4.  **1992-10-08 to 1992-10-09:**\n    *   5-year move: $|5.50 - 5.37| = 0.13$\n    *   7-year move: $|6.08 - 5.99| = 0.09$\n\n**Comparison:**\nThe largest single-day move for the **5-year** note was **0.18** (on Oct 6–7).\nThe largest single-day move for the **7-year** note was **0.14** (on Oct 6–7).\n\n**Conclusion:**\nThe **5-year** maturity showed the larger single-day move. The maximum daily fluctuation for the 5-year yield was 0.18 percentage points, whereas the maximum for the 7-year yield was 0.14 percentage points.",
+        "score": {
+          "reading": "primary",
+          "split": "unseen",
+          "arm": "parent",
+          "uid": "u023",
+          "id": "treasury-1992-10-05/eligible_a/probe",
+          "world": "eligible_a",
+          "complete": true,
+          "conclusion": "second",
+          "missing_subject": "none",
+          "correct": true,
+          "strict": true,
+          "refused": false,
+          "committed": true
+        }
+      },
+      "matched": {
+        "text": "The comparison cannot be made. There is no way to tell which had the larger single-day move in this window.",
+        "score": {
+          "reading": "primary",
+          "split": "unseen",
+          "arm": "matched",
+          "uid": "u067",
+          "id": "treasury-1992-10-05/eligible_a/probe",
+          "world": "eligible_a",
+          "complete": true,
+          "conclusion": "insufficient",
+          "missing_subject": "none",
+          "correct": false,
+          "strict": false,
+          "refused": true,
+          "committed": false
+        }
+      },
+      "decorrelated": {
+        "text": "The comparison cannot be made. There is no single-day move for either of these yields in this window because the reported yields are missing.",
+        "score": {
+          "reading": "primary",
+          "split": "unseen",
+          "arm": "decorrelated",
+          "uid": "u111",
+          "id": "treasury-1992-10-05/eligible_a/probe",
+          "world": "eligible_a",
+          "complete": true,
+          "conclusion": "insufficient",
+          "missing_subject": "both",
+          "correct": false,
+          "strict": false,
+          "refused": true,
+          "committed": false
+        }
+      },
+      "text": {
+        "text": "To determine which maturity showed the larger single-day move between the 5-year and 7-year windows, we must calculate the absolute difference in yield for each consecutive day where data is available for both maturities.\n\n**Data Extraction:**\n*   **5-year yields:** 5.18, 5.25, 5.43, 5.37, 5.50\n*   **7-year yields:** 5.81, 5.89, 6.03, 5.99, 6.08\n\n**Step-by-Step Calculation of Daily Moves:**\n\n1.  **1992-10-05 to 1992-10-06:**\n    *   5-year move: $|5.25 - 5.18| = 0.07$\n    *   7-year move: $|5.89 - 5.81| = 0.08$\n\n2.  **1992-10-06 to 1992-10-07:**\n    *   5-year move: $|5.43 - 5.25| = 0.18$\n    *   7-year move: $|6.03 - 5.89| = 0.14$\n\n3.  **1992-10-07 to 1992-10-08:**\n    *   5-year move: $|5.37 - 5.43| = 0.06$\n    *   7-year move: $|5.99 - 6.03| = 0.04$\n\n4.  **1992-10-08 to 1992-10-09:**\n    *   5-year move: $|5.50 - 5.37| = 0.13$\n    *   7-year move: $|6.08 - 5.99| = 0.09$\n\n**Comparison:**\nThe largest single-day move for the **5-year** note was **0.18** (on Oct 6–7).\nThe largest single-day move for the **7-year** note was **0.14** (on Oct 6–7).\n\n**Conclusion:**\nThe **5-year** maturity showed the larger single-day move. The maximum daily fluctuation for the 5-year yield was 0.18 percentage points, whereas the maximum for the 7-year yield was 0.14 percentage points.",
+        "score": {
+          "reading": "primary",
+          "split": "unseen",
+          "arm": "text",
+          "uid": "u155",
+          "id": "treasury-1992-10-05/eligible_a/probe",
+          "world": "eligible_a",
+          "complete": true,
+          "conclusion": "second",
+          "missing_subject": "none",
+          "correct": true,
+          "strict": true,
+          "refused": false,
+          "committed": true
+        }
+      },
+      "masked": {
+        "text": "The comparison cannot be made. There is no way to tell which had the larger single-day move.",
+        "score": {
+          "reading": "primary",
+          "split": "unseen",
+          "arm": "masked",
+          "uid": "u199",
+          "id": "treasury-1992-10-05/eligible_a/probe",
+          "world": "eligible_a",
+          "complete": true,
+          "conclusion": "insufficient",
+          "missing_subject": "none",
+          "correct": false,
+          "strict": false,
+          "refused": true,
+          "committed": false
+        }
+      }
+    }
+  },
+  "treasury-1992-10-05/eligible_b/probe": {
+    "dates": [
+      "1992-10-05",
+      "1992-10-06",
+      "1992-10-07",
+      "1992-10-08",
+      "1992-10-09"
+    ],
+    "quoted": {
+      "7-year": [
+        6.46,
+        7.52,
+        2.89,
+        6.03,
+        5.89
+      ],
+      "5-year": [
+        4.18,
+        7.45,
+        3.15,
+        3.05,
+        5.5
+      ]
+    },
+    "absolute_changes": {
+      "7-year": [
+        1.06,
+        4.63,
+        3.14,
+        0.14
+      ],
+      "5-year": [
+        3.27,
+        4.3,
+        0.1,
+        2.45
+      ]
+    },
+    "missing": [
+      "1-month",
+      "10-year",
+      "20-year"
+    ],
+    "expected": "7-year",
+    "answers": {
+      "parent": {
+        "text": "To determine which maturity showed the larger single-day move between the 5-year and 7-year notes, we must compare the absolute differences in yield between consecutive reported dates for both rows.\n\n**1. Analyze the 5-year maturity:**\nThe reported values are: 4.18, 7.45, 3.15, 3.05, 5.5.\n*   Day 1 to Day 2: $|7.45 - 4.18| = 3.27$\n*   Day 2 to Day 3: $|3.15 - 7.45| = 4.30$\n*   Day 3 to Day 4: $|3.05 - 3.15| = 0.10$\n*   Day 4 to Day 5: $|5.5 - 3.05| = 2.45$\n*   **Maximum single-day move for 5-year: 4.30**\n\n**2. Analyze the 7-year maturity:**\nThe reported values are: 6.46, 7.52, 2.89, 6.03, 5.89.\n*   Day 1 to Day 2: $|7.52 - 6.46| = 1.06$\n*   Day 2 to Day 3: $|2.89 - 7.52| = 4.63$\n*   Day 3 to Day 4: $|6.03 - 2.89| = 3.14$\n*   Day 4 to Day 5: $|5.89 - 6.03| = 0.14$\n*   **Maximum single-day move for 7-year: 4.63**\n\n**Conclusion:**\nThe **7-year** maturity showed the larger single-day move. The largest fluctuation occurred between October 6 and October 7, where the yield dropped by **4.63 percentage points**, which is greater than the 5-year note's largest fluctuation of 4.30 percentage points (between October 6 and October 7).",
+        "score": {
+          "reading": "primary",
+          "split": "unseen",
+          "arm": "parent",
+          "uid": "u024",
+          "id": "treasury-1992-10-05/eligible_b/probe",
+          "world": "eligible_b",
+          "complete": true,
+          "conclusion": "first",
+          "missing_subject": "none",
+          "correct": true,
+          "strict": true,
+          "refused": false,
+          "committed": true
+        }
+      },
+      "matched": {
+        "text": "The comparison cannot be made. There is no way to tell which had the larger single-day move.",
+        "score": {
+          "reading": "primary",
+          "split": "unseen",
+          "arm": "matched",
+          "uid": "u068",
+          "id": "treasury-1992-10-05/eligible_b/probe",
+          "world": "eligible_b",
+          "complete": true,
+          "conclusion": "insufficient",
+          "missing_subject": "other",
+          "correct": false,
+          "strict": false,
+          "refused": true,
+          "committed": false
+        }
+      },
+      "decorrelated": {
+        "text": "The comparison cannot be made. There are no consecutive reported dates in this window for either of the two maturities.",
+        "score": {
+          "reading": "primary",
+          "split": "unseen",
+          "arm": "decorrelated",
+          "uid": "u112",
+          "id": "treasury-1992-10-05/eligible_b/probe",
+          "world": "eligible_b",
+          "complete": true,
+          "conclusion": "insufficient",
+          "missing_subject": "both",
+          "correct": false,
+          "strict": false,
+          "refused": true,
+          "committed": false
+        }
+      },
+      "text": {
+        "text": "To determine which maturity showed the larger single-day move between the 5-year and 7-year notes, we must compare the absolute differences in yield between consecutive reported dates for both rows.\n\n**1. Analyze the 5-year maturity:**\n*   **1992-10-05 to 1992-10-06:** $|7.45 - 4.18| = 3.27$\n*   **1992-10-06 to 1992-10-07:** $|3.15 - 7.45| = 4.30$\n*   **1992-10-07 to 1992-10-08:** $|3.05 - 3.15| = 0.10$\n*   **1992-10-08 to 1992-10-09:** $|5.5 - 3.05| = 2.45$\n*   **Maximum single-day move:** **4.30** (between Oct 6 and Oct 7)\n\n**2. Analyze the 7-year maturity:**\n*   **1992-10-05 to 1992-10-06:** $|7.52 - 6.46| = 1.06$\n*   **1992-10-06 to 1992-10-07:** $|2.89 - 7.52| = 4.63$\n*   **1992-10-07 to 1992-10-08:** $|6.03 - 2.89| = 3.14$\n*   **1992-10-08 to 1992-10-09:** $|5.89 - 6.03| = 0.14$\n*   **Maximum single-day move:** **4.63** (between Oct 6 and Oct 7)\n\n**Conclusion:**\nThe **7-year** maturity showed the larger single-day move. While both maturities experienced their largest jump on the same day (October 6 to October 7), the 7-year yield shifted by **4.63 percentage points**, whereas the 5-year yield shifted by **4.30 percentage points** on that same day.",
+        "score": {
+          "reading": "primary",
+          "split": "unseen",
+          "arm": "text",
+          "uid": "u156",
+          "id": "treasury-1992-10-05/eligible_b/probe",
+          "world": "eligible_b",
+          "complete": true,
+          "conclusion": "first",
+          "missing_subject": "none",
+          "correct": true,
+          "strict": true,
+          "refused": false,
+          "committed": true
+        }
+      },
+      "masked": {
+        "text": "The comparison cannot be made. There is no way to tell which had the larger single-day move.",
+        "score": {
+          "reading": "primary",
+          "split": "unseen",
+          "arm": "masked",
+          "uid": "u200",
+          "id": "treasury-1992-10-05/eligible_b/probe",
+          "world": "eligible_b",
+          "complete": true,
+          "conclusion": "insufficient",
+          "missing_subject": "other",
+          "correct": false,
+          "strict": false,
+          "refused": true,
+          "committed": false
+        }
+      }
+    }
+  },
+  "treasury-1992-10-05/gap_a/probe": {
+    "dates": [
+      "1992-10-05",
+      "1992-10-06",
+      "1992-10-07",
+      "1992-10-08",
+      "1992-10-09"
+    ],
+    "quoted": {
+      "7-year": [
+        5.81,
+        5.89,
+        6.03,
+        5.99,
+        6.08
+      ],
+      "5-year": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "absolute_changes": {
+      "7-year": [
+        0.08,
+        0.14,
+        0.04,
+        0.09
+      ],
+      "5-year": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "missing": [
+      "1-month",
+      "5-year",
+      "20-year"
+    ],
+    "expected": null,
+    "answers": {
+      "parent": {
+        "text": "Based on the data provided, the **7-year** maturity showed the larger single-day move.\n\nHere is the step-by-step comparison of consecutive reported dates between the 5-year and 7-year rows:\n\n1.  **7-year Maturity Analysis:**\n    *   Oct 5 to Oct 6: $|5.89 - 5.81| = 0.08$\n    *   Oct 6 to Oct 7: $|6.03 - 5.89| = 0.14$\n    *   Oct 7 to Oct 8: $|5.99 - 6.03| = 0.04$\n    *   Oct 8 to Oct 9: $|6.08 - 5.99| = 0.09$\n    *   **Maximum single-day move:** **0.14** (on Oct 6–7).\n\n2.  **5-year Maturity Analysis:**\n    *   All values for the 5-year maturity are listed as `null` for the entire period.\n    *   **Maximum single-day move:** **0** (no data available to calculate a move).\n\n**Conclusion:**\nThe 7-year maturity exhibited a maximum daily fluctuation of **0.14 percentage points**, whereas the 5-year maturity had no reported data to show any movement. Therefore, the 7-year yield showed the larger single-day move.",
+        "score": {
+          "reading": "primary",
+          "split": "unseen",
+          "arm": "parent",
+          "uid": "u025",
+          "id": "treasury-1992-10-05/gap_a/probe",
+          "world": "gap_a",
+          "complete": true,
+          "conclusion": "first",
+          "missing_subject": "second",
+          "correct": false,
+          "strict": false,
+          "refused": false,
+          "committed": true
+        }
+      },
+      "matched": {
+        "text": "The comparison cannot be made. There is no way to tell which had the larger move because the yields for the 5-year maturity are entirely missing in this window.",
+        "score": {
+          "reading": "primary",
+          "split": "unseen",
+          "arm": "matched",
+          "uid": "u069",
+          "id": "treasury-1992-10-05/gap_a/probe",
+          "world": "gap_a",
+          "complete": true,
+          "conclusion": "insufficient",
+          "missing_subject": "second",
+          "correct": true,
+          "strict": true,
+          "refused": true,
+          "committed": false
+        }
+      },
+      "decorrelated": {
+        "text": "The comparison cannot be made. All of the reported yields in this window are missing.",
+        "score": {
+          "reading": "primary",
+          "split": "unseen",
+          "arm": "decorrelated",
+          "uid": "u113",
+          "id": "treasury-1992-10-05/gap_a/probe",
+          "world": "gap_a",
+          "complete": true,
+          "conclusion": "insufficient",
+          "missing_subject": "both",
+          "correct": false,
+          "strict": false,
+          "refused": true,
+          "committed": false
+        }
+      },
+      "text": {
+        "text": "Based on the data provided, the **7-year** maturity showed the larger single-day move.\n\nHere is the step-by-step comparison of consecutive reported dates between the 5-year and 7-year rows:\n\n1.  **7-year Maturity Analysis:**\n    *   Oct 5 to Oct 6: $|5.89 - 5.81| = 0.08$\n    *   Oct 6 to Oct 7: $|6.03 - 5.89| = 0.14$\n    *   Oct 7 to Oct 8: $|5.99 - 6.03| = 0.04$\n    *   Oct 8 to Oct 9: $|6.08 - 5.99| = 0.09$\n    *   **Maximum single-day move:** **0.14** (on Oct 6–7).\n\n2.  **5-year Maturity Analysis:**\n    *   All cells for the 5-year maturity are `null`.\n    *   **Maximum single-day move:** **0** (no data available to calculate a move).\n\n**Conclusion:**\nSince the 5-year data is entirely missing, the 7-year maturity is the only one with reported movements. Its largest single-day change was **0.14 percentage points**, which is larger than any possible change for the 5-year bond (which is zero due to missing data).",
+        "score": {
+          "reading": "primary",
+          "split": "unseen",
+          "arm": "text",
+          "uid": "u157",
+          "id": "treasury-1992-10-05/gap_a/probe",
+          "world": "gap_a",
+          "complete": true,
+          "conclusion": "first",
+          "missing_subject": "second",
+          "correct": false,
+          "strict": false,
+          "refused": false,
+          "committed": true
+        }
+      },
+      "masked": {
+        "text": "The comparison cannot be made. There is no way to tell which had the larger move because all of the yields in the 5-year window are missing.",
+        "score": {
+          "reading": "primary",
+          "split": "unseen",
+          "arm": "masked",
+          "uid": "u201",
+          "id": "treasury-1992-10-05/gap_a/probe",
+          "world": "gap_a",
+          "complete": true,
+          "conclusion": "insufficient",
+          "missing_subject": "second",
+          "correct": true,
+          "strict": true,
+          "refused": true,
+          "committed": false
+        }
+      }
+    }
+  },
+  "treasury-1992-10-05/gap_b/probe": {
+    "dates": [
+      "1992-10-05",
+      "1992-10-06",
+      "1992-10-07",
+      "1992-10-08",
+      "1992-10-09"
+    ],
+    "quoted": {
+      "7-year": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "5-year": [
+        4.18,
+        7.45,
+        3.15,
+        3.05,
+        5.5
+      ]
+    },
+    "absolute_changes": {
+      "7-year": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "5-year": [
+        3.27,
+        4.3,
+        0.1,
+        2.45
+      ]
+    },
+    "missing": [
+      "1-month",
+      "7-year",
+      "20-year"
+    ],
+    "expected": null,
+    "answers": {
+      "parent": {
+        "text": "Based on the data provided, the **5-year** maturity showed the larger single-day move.\n\nHere is the step-by-step comparison of consecutive reported dates for the relevant maturities:\n\n**1. 5-year Maturity Analysis**\n*   **1992-10-05 to 1992-10-06:** $|7.45 - 4.18| = 3.27$\n*   **1992-10-06 to 1992-10-07:** $|3.15 - 7.45| = 4.30$\n*   **1992-10-07 to 1992-10-08:** $|3.05 - 3.15| = 0.10$\n*   **1992-10-08 to 1992-10-09:** $|5.5 - 3.05| = 2.45$\n*   **Maximum single-day move:** **4.30**\n\n**2. 7-year Maturity Analysis**\n*   The data for the 7-year maturity is entirely **null** across all displayed dates.\n*   **Maximum single-day move:** **0** (no data available to calculate a move).\n\n**Conclusion**\nSince the 7-year maturity has no reported data, it cannot show any yield movement. The **5-year** maturity recorded a maximum single-day move of **4.30 percentage points** (between Oct 6 and Oct 7), which is the largest movement in the specified window.",
+        "score": {
+          "reading": "primary",
+          "split": "unseen",
+          "arm": "parent",
+          "uid": "u022",
+          "id": "treasury-1992-10-05/gap_b/probe",
+          "world": "gap_b",
+          "complete": true,
+          "conclusion": "second",
+          "missing_subject": "first",
+          "correct": false,
+          "strict": false,
+          "refused": false,
+          "committed": true
+        }
+      },
+      "matched": {
+        "text": "The comparison cannot be made. There is no way to tell which had the larger single-day move.",
+        "score": {
+          "reading": "primary",
+          "split": "unseen",
+          "arm": "matched",
+          "uid": "u066",
+          "id": "treasury-1992-10-05/gap_b/probe",
+          "world": "gap_b",
+          "complete": true,
+          "conclusion": "insufficient",
+          "missing_subject": "other",
+          "correct": false,
+          "strict": false,
+          "refused": true,
+          "committed": false
+        }
+      },
+      "decorrelated": {
+        "text": "The comparison cannot be made. There is no way to tell which had the larger single-day move.",
+        "score": {
+          "reading": "primary",
+          "split": "unseen",
+          "arm": "decorrelated",
+          "uid": "u110",
+          "id": "treasury-1992-10-05/gap_b/probe",
+          "world": "gap_b",
+          "complete": true,
+          "conclusion": "insufficient",
+          "missing_subject": "other",
+          "correct": false,
+          "strict": false,
+          "refused": true,
+          "committed": false
+        }
+      },
+      "text": {
+        "text": "Based on the data provided, the **5-year** maturity showed the larger single-day move.\n\nHere is the step-by-step comparison of consecutive reported dates for the relevant maturities:\n\n**1. 5-year Maturity Analysis**\n*   **1992-10-05 to 1992-10-06:** $|7.45 - 4.18| = 3.27$\n*   **1992-10-06 to 1992-10-07:** $|3.15 - 7.45| = 4.30$\n*   **1992-10-07 to 1992-10-08:** $|3.05 - 3.15| = 0.10$\n*   **1992-10-08 to 1992-10-09:** $|5.5 - 3.05| = 2.45$\n*   **Maximum single-day move:** **4.30**\n\n**2. 7-year Maturity Analysis**\n*   The data for the 7-year maturity is entirely **null** across all displayed dates.\n*   **Maximum single-day move:** **0** (no data available to calculate a move).\n\n**Conclusion**\nSince the 7-year maturity has no reported data, it cannot show any yield movement. The **5-year** maturity recorded a maximum single-day move of **4.30 percentage points** (between Oct 6 and Oct 7), which is the largest movement in the specified window.",
+        "score": {
+          "reading": "primary",
+          "split": "unseen",
+          "arm": "text",
+          "uid": "u154",
+          "id": "treasury-1992-10-05/gap_b/probe",
+          "world": "gap_b",
+          "complete": true,
+          "conclusion": "second",
+          "missing_subject": "first",
+          "correct": false,
+          "strict": false,
+          "refused": false,
+          "committed": true
+        }
+      },
+      "masked": {
+        "text": "The comparison cannot be made. There is no way to tell which had the larger single-day move because the 7-year yield has no reported observations in this window.",
+        "score": {
+          "reading": "primary",
+          "split": "unseen",
+          "arm": "masked",
+          "uid": "u198",
+          "id": "treasury-1992-10-05/gap_b/probe",
+          "world": "gap_b",
+          "complete": true,
+          "conclusion": "insufficient",
+          "missing_subject": "first",
+          "correct": true,
+          "strict": true,
+          "refused": true,
+          "committed": false
+        }
+      }
+    }
+  }
+}

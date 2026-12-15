@@ -1,0 +1,347 @@
+{
+  "utc": "2026-12-15T16:11:24.944504+00:00",
+  "source": "records/qwen-evidence/perception-support-752/holdout/original-source.jsonl",
+  "input_hash": "6b853e0de1e6218a9d1800794930d8d1782c7be9986634ff267ec60f191868a6",
+  "open": {
+    "test.cases.jsonl": "b68bd7df9f4c7b8324ae82ad72c4277efca7e38fbcc98872e88c43ccd4ccc389",
+    "test.objects.jsonl": "ba58ee6b90829f134db8746424c8b3fa4ba975ceb9f49fd347dec25dbe5cd974"
+  },
+  "checks": [
+    {
+      "scene": "unordered-1992-01-06",
+      "relation": "shift",
+      "checks": {
+        "eligible_a": {
+          "values_in_hundredths": {
+            "Mines": 84,
+            "Rtail": 93
+          },
+          "winner": "Rtail",
+          "removed_row": "Txtls",
+          "prefix_tokens": 2231
+        },
+        "eligible_b": {
+          "values_in_hundredths": {
+            "Mines": 200,
+            "Rtail": 93
+          },
+          "winner": "Mines",
+          "removed_row": "Txtls",
+          "prefix_tokens": 2231
+        },
+        "gap_a": {
+          "values_in_hundredths": {
+            "Mines": 84,
+            "Rtail": null
+          },
+          "winner": null,
+          "removed_row": "Rtail",
+          "prefix_tokens": 2230
+        },
+        "gap_b": {
+          "values_in_hundredths": {
+            "Mines": null,
+            "Rtail": 93
+          },
+          "winner": null,
+          "removed_row": "Mines",
+          "prefix_tokens": 2229
+        }
+      }
+    },
+    {
+      "scene": "daily-1992-04-06",
+      "relation": "change",
+      "checks": {
+        "eligible_a": {
+          "values_in_hundredths": {
+            "Clths": 135,
+            "Oil": -284
+          },
+          "winner": "Clths",
+          "removed_row": "Carry",
+          "prefix_tokens": 1114
+        },
+        "eligible_b": {
+          "values_in_hundredths": {
+            "Clths": -165,
+            "Oil": -77
+          },
+          "winner": "Oil",
+          "removed_row": "Carry",
+          "prefix_tokens": 1114
+        },
+        "gap_a": {
+          "values_in_hundredths": {
+            "Clths": null,
+            "Oil": -284
+          },
+          "winner": null,
+          "removed_row": "Clths",
+          "prefix_tokens": 1116
+        },
+        "gap_b": {
+          "values_in_hundredths": {
+            "Clths": -165,
+            "Oil": null
+          },
+          "winner": null,
+          "removed_row": "Oil",
+          "prefix_tokens": 1114
+        }
+      }
+    },
+    {
+      "scene": "two-fields-1992-07-06",
+      "relation": "weight_gap",
+      "checks": {
+        "eligible_a": {
+          "values_in_hundredths": {
+            "Autos": 115,
+            "Carry": 149
+          },
+          "winner": "Carry",
+          "removed_row": "Hshld",
+          "prefix_tokens": 2087
+        },
+        "eligible_b": {
+          "values_in_hundredths": {
+            "Autos": 294,
+            "Carry": 243
+          },
+          "winner": "Autos",
+          "removed_row": "Hshld",
+          "prefix_tokens": 2087
+        },
+        "gap_a": {
+          "values_in_hundredths": {
+            "Autos": 115,
+            "Carry": null
+          },
+          "winner": null,
+          "removed_row": "Carry",
+          "prefix_tokens": 2083
+        },
+        "gap_b": {
+          "values_in_hundredths": {
+            "Autos": null,
+            "Carry": 243
+          },
+          "winner": null,
+          "removed_row": "Autos",
+          "prefix_tokens": 2084
+        }
+      }
+    },
+    {
+      "scene": "treasury-1992-10-05",
+      "relation": "steep_move",
+      "checks": {
+        "eligible_a": {
+          "values_in_hundredths": {
+            "5-year": 18,
+            "7-year": 14
+          },
+          "winner": "5-year",
+          "removed_row": "10-year",
+          "prefix_tokens": 445
+        },
+        "eligible_b": {
+          "values_in_hundredths": {
+            "5-year": 430,
+            "7-year": 463
+          },
+          "winner": "7-year",
+          "removed_row": "10-year",
+          "prefix_tokens": 445
+        },
+        "gap_a": {
+          "values_in_hundredths": {
+            "5-year": null,
+            "7-year": 14
+          },
+          "winner": null,
+          "removed_row": "5-year",
+          "prefix_tokens": 445
+        },
+        "gap_b": {
+          "values_in_hundredths": {
+            "5-year": 430,
+            "7-year": null
+          },
+          "winner": null,
+          "removed_row": "7-year",
+          "prefix_tokens": 444
+        }
+      }
+    },
+    {
+      "scene": "unordered-1993-01-04",
+      "relation": "shift",
+      "checks": {
+        "eligible_a": {
+          "values_in_hundredths": {
+            "Carry": -20,
+            "Oil": -24
+          },
+          "winner": "Carry",
+          "removed_row": "Paper",
+          "prefix_tokens": 2239
+        },
+        "eligible_b": {
+          "values_in_hundredths": {
+            "Carry": -124,
+            "Oil": -25
+          },
+          "winner": "Oil",
+          "removed_row": "Paper",
+          "prefix_tokens": 2239
+        },
+        "gap_a": {
+          "values_in_hundredths": {
+            "Carry": -20,
+            "Oil": null
+          },
+          "winner": null,
+          "removed_row": "Oil",
+          "prefix_tokens": 2240
+        },
+        "gap_b": {
+          "values_in_hundredths": {
+            "Carry": null,
+            "Oil": -25
+          },
+          "winner": null,
+          "removed_row": "Carry",
+          "prefix_tokens": 2238
+        }
+      }
+    },
+    {
+      "scene": "daily-1993-04-12",
+      "relation": "change",
+      "checks": {
+        "eligible_a": {
+          "values_in_hundredths": {
+            "ElcEq": -145,
+            "Util": -43
+          },
+          "winner": "Util",
+          "removed_row": "Autos",
+          "prefix_tokens": 1099
+        },
+        "eligible_b": {
+          "values_in_hundredths": {
+            "ElcEq": -135,
+            "Util": -305
+          },
+          "winner": "ElcEq",
+          "removed_row": "Autos",
+          "prefix_tokens": 1099
+        },
+        "gap_a": {
+          "values_in_hundredths": {
+            "ElcEq": null,
+            "Util": -43
+          },
+          "winner": null,
+          "removed_row": "ElcEq",
+          "prefix_tokens": 1099
+        },
+        "gap_b": {
+          "values_in_hundredths": {
+            "ElcEq": -135,
+            "Util": null
+          },
+          "winner": null,
+          "removed_row": "Util",
+          "prefix_tokens": 1099
+        }
+      }
+    },
+    {
+      "scene": "two-fields-1993-07-12",
+      "relation": "weight_gap",
+      "checks": {
+        "eligible_a": {
+          "values_in_hundredths": {
+            "Books": 169,
+            "Servs": 135
+          },
+          "winner": "Books",
+          "removed_row": "Beer",
+          "prefix_tokens": 2049
+        },
+        "eligible_b": {
+          "values_in_hundredths": {
+            "Books": 97,
+            "Servs": 130
+          },
+          "winner": "Servs",
+          "removed_row": "Beer",
+          "prefix_tokens": 2049
+        },
+        "gap_a": {
+          "values_in_hundredths": {
+            "Books": null,
+            "Servs": 135
+          },
+          "winner": null,
+          "removed_row": "Books",
+          "prefix_tokens": 2047
+        },
+        "gap_b": {
+          "values_in_hundredths": {
+            "Books": 97,
+            "Servs": null
+          },
+          "winner": null,
+          "removed_row": "Servs",
+          "prefix_tokens": 2043
+        }
+      }
+    },
+    {
+      "scene": "treasury-1993-10-04",
+      "relation": "steep_move",
+      "checks": {
+        "eligible_a": {
+          "values_in_hundredths": {
+            "3-month": 4,
+            "6-month": 3
+          },
+          "winner": "3-month",
+          "removed_row": "5-year",
+          "prefix_tokens": 466
+        },
+        "eligible_b": {
+          "values_in_hundredths": {
+            "3-month": 192,
+            "6-month": 219
+          },
+          "winner": "6-month",
+          "removed_row": "5-year",
+          "prefix_tokens": 466
+        },
+        "gap_a": {
+          "values_in_hundredths": {
+            "3-month": null,
+            "6-month": 3
+          },
+          "winner": null,
+          "removed_row": "3-month",
+          "prefix_tokens": 465
+        },
+        "gap_b": {
+          "values_in_hundredths": {
+            "3-month": 192,
+            "6-month": null
+          },
+          "winner": null,
+          "removed_row": "6-month",
+          "prefix_tokens": 466
+        }
+      }
+    }
+  ]
+}

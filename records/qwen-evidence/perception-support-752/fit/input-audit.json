@@ -1,0 +1,1534 @@
+{
+  "utc": "2026-12-15T16:11:24.886008+00:00",
+  "source_train": "records/qwen-evidence/perception-decoder-746/fit/pairs.jsonl",
+  "train_hash": "8053864b32cddceaabd950b612a43c1e6a322c9fb014c4029dfd7084b3c69595",
+  "schedule": {
+    "matched": {
+      "count": 288,
+      "tokens_including_eos": 19300,
+      "groups": 144,
+      "steps": 288
+    },
+    "decorrelated": {
+      "count": 288,
+      "tokens_including_eos": 19300,
+      "groups": 144,
+      "steps": 288
+    }
+  },
+  "paired_rule": "Within each question, each of four inputs receives four matching captions in the aligned arm or each of four captions exactly once for the decorrelated arm. Repeated objects and their prompts are identical across conditions. The total target token count and per-question caption multiset match, though lengths within a minibatch can differ.",
+  "checked_cases": [
+    {
+      "scene": "unordered-2002-08-05",
+      "relation": "peak",
+      "checks": {
+        "eligible_a": {
+          "values_in_hundredths": {
+            "Autos": 363,
+            "Coal": 497
+          },
+          "winner": "Coal",
+          "removed_row": "Carry",
+          "prefix_tokens": 2238
+        },
+        "eligible_b": {
+          "values_in_hundredths": {
+            "Autos": 596,
+            "Coal": 368
+          },
+          "winner": "Autos",
+          "removed_row": "Carry",
+          "prefix_tokens": 2238
+        },
+        "gap_a": {
+          "values_in_hundredths": {
+            "Autos": 363,
+            "Coal": null
+          },
+          "winner": null,
+          "removed_row": "Coal",
+          "prefix_tokens": 2240
+        },
+        "gap_b": {
+          "values_in_hundredths": {
+            "Autos": null,
+            "Coal": 368
+          },
+          "winner": null,
+          "removed_row": "Autos",
+          "prefix_tokens": 2239
+        }
+      }
+    },
+    {
+      "scene": "daily-2002-01-28",
+      "relation": "low",
+      "checks": {
+        "eligible_a": {
+          "values_in_hundredths": {
+            "Autos": -138,
+            "Mines": -72
+          },
+          "winner": "Autos",
+          "removed_row": "Carry",
+          "prefix_tokens": 1120
+        },
+        "eligible_b": {
+          "values_in_hundredths": {
+            "Autos": -118,
+            "Mines": -204
+          },
+          "winner": "Mines",
+          "removed_row": "Carry",
+          "prefix_tokens": 1120
+        },
+        "gap_a": {
+          "values_in_hundredths": {
+            "Autos": null,
+            "Mines": -72
+          },
+          "winner": null,
+          "removed_row": "Autos",
+          "prefix_tokens": 1119
+        },
+        "gap_b": {
+          "values_in_hundredths": {
+            "Autos": -118,
+            "Mines": null
+          },
+          "winner": null,
+          "removed_row": "Mines",
+          "prefix_tokens": 1120
+        }
+      }
+    },
+    {
+      "scene": "two-fields-2002-05-13",
+      "relation": "spread",
+      "checks": {
+        "eligible_a": {
+          "values_in_hundredths": {
+            "Smoke": 510,
+            "Chems": 172
+          },
+          "winner": "Smoke",
+          "removed_row": "Steel",
+          "prefix_tokens": 2051
+        },
+        "eligible_b": {
+          "values_in_hundredths": {
+            "Smoke": 275,
+            "Chems": 402
+          },
+          "winner": "Chems",
+          "removed_row": "Steel",
+          "prefix_tokens": 2051
+        },
+        "gap_a": {
+          "values_in_hundredths": {
+            "Smoke": null,
+            "Chems": 172
+          },
+          "winner": null,
+          "removed_row": "Smoke",
+          "prefix_tokens": 2050
+        },
+        "gap_b": {
+          "values_in_hundredths": {
+            "Smoke": 275,
+            "Chems": null
+          },
+          "winner": null,
+          "removed_row": "Chems",
+          "prefix_tokens": 2050
+        }
+      }
+    },
+    {
+      "scene": "unordered-2003-09-15",
+      "relation": "low",
+      "checks": {
+        "eligible_a": {
+          "values_in_hundredths": {
+            "Cnstr": -157,
+            "Coal": -203
+          },
+          "winner": "Coal",
+          "removed_row": "BusEq",
+          "prefix_tokens": 2289
+        },
+        "eligible_b": {
+          "values_in_hundredths": {
+            "Cnstr": -253,
+            "Coal": -139
+          },
+          "winner": "Cnstr",
+          "removed_row": "BusEq",
+          "prefix_tokens": 2289
+        },
+        "gap_a": {
+          "values_in_hundredths": {
+            "Cnstr": -157,
+            "Coal": null
+          },
+          "winner": null,
+          "removed_row": "Coal",
+          "prefix_tokens": 2290
+        },
+        "gap_b": {
+          "values_in_hundredths": {
+            "Cnstr": null,
+            "Coal": -139
+          },
+          "winner": null,
+          "removed_row": "Cnstr",
+          "prefix_tokens": 2289
+        }
+      }
+    },
+    {
+      "scene": "daily-2003-10-13",
+      "relation": "spread",
+      "checks": {
+        "eligible_a": {
+          "values_in_hundredths": {
+            "Beer": 52,
+            "Oil": 205
+          },
+          "winner": "Oil",
+          "removed_row": "Autos",
+          "prefix_tokens": 1115
+        },
+        "eligible_b": {
+          "values_in_hundredths": {
+            "Beer": 319,
+            "Oil": 263
+          },
+          "winner": "Beer",
+          "removed_row": "Autos",
+          "prefix_tokens": 1115
+        },
+        "gap_a": {
+          "values_in_hundredths": {
+            "Beer": null,
+            "Oil": 205
+          },
+          "winner": null,
+          "removed_row": "Beer",
+          "prefix_tokens": 1115
+        },
+        "gap_b": {
+          "values_in_hundredths": {
+            "Beer": 319,
+            "Oil": null
+          },
+          "winner": null,
+          "removed_row": "Oil",
+          "prefix_tokens": 1114
+        }
+      }
+    },
+    {
+      "scene": "two-fields-2003-08-04",
+      "relation": "peak",
+      "checks": {
+        "eligible_a": {
+          "values_in_hundredths": {
+            "Hshld": 20,
+            "Txtls": 109
+          },
+          "winner": "Txtls",
+          "removed_row": "Servs",
+          "prefix_tokens": 2121
+        },
+        "eligible_b": {
+          "values_in_hundredths": {
+            "Hshld": 20,
+            "Txtls": 17
+          },
+          "winner": "Hshld",
+          "removed_row": "Servs",
+          "prefix_tokens": 2121
+        },
+        "gap_a": {
+          "values_in_hundredths": {
+            "Hshld": 20,
+            "Txtls": null
+          },
+          "winner": null,
+          "removed_row": "Txtls",
+          "prefix_tokens": 2123
+        },
+        "gap_b": {
+          "values_in_hundredths": {
+            "Hshld": null,
+            "Txtls": 17
+          },
+          "winner": null,
+          "removed_row": "Hshld",
+          "prefix_tokens": 2124
+        }
+      }
+    },
+    {
+      "scene": "unordered-2004-06-21",
+      "relation": "spread",
+      "checks": {
+        "eligible_a": {
+          "values_in_hundredths": {
+            "Servs": 191,
+            "Trans": 253
+          },
+          "winner": "Trans",
+          "removed_row": "BusEq",
+          "prefix_tokens": 2278
+        },
+        "eligible_b": {
+          "values_in_hundredths": {
+            "Servs": 299,
+            "Trans": 210
+          },
+          "winner": "Servs",
+          "removed_row": "BusEq",
+          "prefix_tokens": 2278
+        },
+        "gap_a": {
+          "values_in_hundredths": {
+            "Servs": null,
+            "Trans": 253
+          },
+          "winner": null,
+          "removed_row": "Servs",
+          "prefix_tokens": 2276
+        },
+        "gap_b": {
+          "values_in_hundredths": {
+            "Servs": 299,
+            "Trans": null
+          },
+          "winner": null,
+          "removed_row": "Trans",
+          "prefix_tokens": 2278
+        }
+      }
+    },
+    {
+      "scene": "daily-2004-09-27",
+      "relation": "peak",
+      "checks": {
+        "eligible_a": {
+          "values_in_hundredths": {
+            "Steel": 402,
+            "Coal": 272
+          },
+          "winner": "Steel",
+          "removed_row": "Beer",
+          "prefix_tokens": 1090
+        },
+        "eligible_b": {
+          "values_in_hundredths": {
+            "Steel": 135,
+            "Coal": 253
+          },
+          "winner": "Coal",
+          "removed_row": "Beer",
+          "prefix_tokens": 1090
+        },
+        "gap_a": {
+          "values_in_hundredths": {
+            "Steel": null,
+            "Coal": 272
+          },
+          "winner": null,
+          "removed_row": "Steel",
+          "prefix_tokens": 1090
+        },
+        "gap_b": {
+          "values_in_hundredths": {
+            "Steel": 135,
+            "Coal": null
+          },
+          "winner": null,
+          "removed_row": "Coal",
+          "prefix_tokens": 1090
+        }
+      }
+    },
+    {
+      "scene": "two-fields-2004-08-23",
+      "relation": "low",
+      "checks": {
+        "eligible_a": {
+          "values_in_hundredths": {
+            "Books": -47,
+            "Txtls": -30
+          },
+          "winner": "Books",
+          "removed_row": "Paper",
+          "prefix_tokens": 2060
+        },
+        "eligible_b": {
+          "values_in_hundredths": {
+            "Books": -16,
+            "Txtls": -60
+          },
+          "winner": "Txtls",
+          "removed_row": "Paper",
+          "prefix_tokens": 2060
+        },
+        "gap_a": {
+          "values_in_hundredths": {
+            "Books": -47,
+            "Txtls": null
+          },
+          "winner": null,
+          "removed_row": "Txtls",
+          "prefix_tokens": 2060
+        },
+        "gap_b": {
+          "values_in_hundredths": {
+            "Books": null,
+            "Txtls": -60
+          },
+          "winner": null,
+          "removed_row": "Books",
+          "prefix_tokens": 2056
+        }
+      }
+    },
+    {
+      "scene": "unordered-2005-04-25",
+      "relation": "peak",
+      "checks": {
+        "eligible_a": {
+          "values_in_hundredths": {
+            "Hshld": 79,
+            "Mines": 197
+          },
+          "winner": "Mines",
+          "removed_row": "Util",
+          "prefix_tokens": 2230
+        },
+        "eligible_b": {
+          "values_in_hundredths": {
+            "Hshld": 177,
+            "Mines": 175
+          },
+          "winner": "Hshld",
+          "removed_row": "Util",
+          "prefix_tokens": 2230
+        },
+        "gap_a": {
+          "values_in_hundredths": {
+            "Hshld": 79,
+            "Mines": null
+          },
+          "winner": null,
+          "removed_row": "Mines",
+          "prefix_tokens": 2231
+        },
+        "gap_b": {
+          "values_in_hundredths": {
+            "Hshld": null,
+            "Mines": 175
+          },
+          "winner": null,
+          "removed_row": "Hshld",
+          "prefix_tokens": 2232
+        }
+      }
+    },
+    {
+      "scene": "daily-2005-12-05",
+      "relation": "low",
+      "checks": {
+        "eligible_a": {
+          "values_in_hundredths": {
+            "Games": -80,
+            "Txtls": -150
+          },
+          "winner": "Txtls",
+          "removed_row": "Steel",
+          "prefix_tokens": 1132
+        },
+        "eligible_b": {
+          "values_in_hundredths": {
+            "Games": -188,
+            "Txtls": -84
+          },
+          "winner": "Games",
+          "removed_row": "Steel",
+          "prefix_tokens": 1132
+        },
+        "gap_a": {
+          "values_in_hundredths": {
+            "Games": null,
+            "Txtls": -150
+          },
+          "winner": null,
+          "removed_row": "Games",
+          "prefix_tokens": 1132
+        },
+        "gap_b": {
+          "values_in_hundredths": {
+            "Games": -188,
+            "Txtls": null
+          },
+          "winner": null,
+          "removed_row": "Txtls",
+          "prefix_tokens": 1133
+        }
+      }
+    },
+    {
+      "scene": "two-fields-2005-01-03",
+      "relation": "spread",
+      "checks": {
+        "eligible_a": {
+          "values_in_hundredths": {
+            "Smoke": 207,
+            "Other": 195
+          },
+          "winner": "Smoke",
+          "removed_row": "Beer",
+          "prefix_tokens": 2192
+        },
+        "eligible_b": {
+          "values_in_hundredths": {
+            "Smoke": 147,
+            "Other": 246
+          },
+          "winner": "Other",
+          "removed_row": "Beer",
+          "prefix_tokens": 2192
+        },
+        "gap_a": {
+          "values_in_hundredths": {
+            "Smoke": null,
+            "Other": 195
+          },
+          "winner": null,
+          "removed_row": "Smoke",
+          "prefix_tokens": 2191
+        },
+        "gap_b": {
+          "values_in_hundredths": {
+            "Smoke": 147,
+            "Other": null
+          },
+          "winner": null,
+          "removed_row": "Other",
+          "prefix_tokens": 2188
+        }
+      }
+    },
+    {
+      "scene": "unordered-2006-03-13",
+      "relation": "low",
+      "checks": {
+        "eligible_a": {
+          "values_in_hundredths": {
+            "Autos": -66,
+            "Other": -68
+          },
+          "winner": "Other",
+          "removed_row": "Trans",
+          "prefix_tokens": 2206
+        },
+        "eligible_b": {
+          "values_in_hundredths": {
+            "Autos": -191,
+            "Other": -83
+          },
+          "winner": "Autos",
+          "removed_row": "Trans",
+          "prefix_tokens": 2206
+        },
+        "gap_a": {
+          "values_in_hundredths": {
+            "Autos": -66,
+            "Other": null
+          },
+          "winner": null,
+          "removed_row": "Other",
+          "prefix_tokens": 2208
+        },
+        "gap_b": {
+          "values_in_hundredths": {
+            "Autos": null,
+            "Other": -83
+          },
+          "winner": null,
+          "removed_row": "Autos",
+          "prefix_tokens": 2206
+        }
+      }
+    },
+    {
+      "scene": "daily-2006-09-18",
+      "relation": "spread",
+      "checks": {
+        "eligible_a": {
+          "values_in_hundredths": {
+            "Food": 65,
+            "Trans": 247
+          },
+          "winner": "Trans",
+          "removed_row": "Meals",
+          "prefix_tokens": 1131
+        },
+        "eligible_b": {
+          "values_in_hundredths": {
+            "Food": 390,
+            "Trans": 104
+          },
+          "winner": "Food",
+          "removed_row": "Meals",
+          "prefix_tokens": 1131
+        },
+        "gap_a": {
+          "values_in_hundredths": {
+            "Food": 65,
+            "Trans": null
+          },
+          "winner": null,
+          "removed_row": "Trans",
+          "prefix_tokens": 1131
+        },
+        "gap_b": {
+          "values_in_hundredths": {
+            "Food": null,
+            "Trans": 104
+          },
+          "winner": null,
+          "removed_row": "Food",
+          "prefix_tokens": 1133
+        }
+      }
+    },
+    {
+      "scene": "two-fields-2006-05-01",
+      "relation": "peak",
+      "checks": {
+        "eligible_a": {
+          "values_in_hundredths": {
+            "Smoke": 69,
+            "Telcm": 56
+          },
+          "winner": "Smoke",
+          "removed_row": "Clths",
+          "prefix_tokens": 2020
+        },
+        "eligible_b": {
+          "values_in_hundredths": {
+            "Smoke": 128,
+            "Telcm": 164
+          },
+          "winner": "Telcm",
+          "removed_row": "Clths",
+          "prefix_tokens": 2020
+        },
+        "gap_a": {
+          "values_in_hundredths": {
+            "Smoke": 69,
+            "Telcm": null
+          },
+          "winner": null,
+          "removed_row": "Telcm",
+          "prefix_tokens": 2020
+        },
+        "gap_b": {
+          "values_in_hundredths": {
+            "Smoke": null,
+            "Telcm": 164
+          },
+          "winner": null,
+          "removed_row": "Smoke",
+          "prefix_tokens": 2021
+        }
+      }
+    },
+    {
+      "scene": "unordered-2007-08-06",
+      "relation": "spread",
+      "checks": {
+        "eligible_a": {
+          "values_in_hundredths": {
+            "Whlsl": 587,
+            "Other": 598
+          },
+          "winner": "Other",
+          "removed_row": "Clths",
+          "prefix_tokens": 2253
+        },
+        "eligible_b": {
+          "values_in_hundredths": {
+            "Whlsl": 619,
+            "Other": 451
+          },
+          "winner": "Whlsl",
+          "removed_row": "Clths",
+          "prefix_tokens": 2253
+        },
+        "gap_a": {
+          "values_in_hundredths": {
+            "Whlsl": null,
+            "Other": 598
+          },
+          "winner": null,
+          "removed_row": "Whlsl",
+          "prefix_tokens": 2254
+        },
+        "gap_b": {
+          "values_in_hundredths": {
+            "Whlsl": 619,
+            "Other": null
+          },
+          "winner": null,
+          "removed_row": "Other",
+          "prefix_tokens": 2253
+        }
+      }
+    },
+    {
+      "scene": "daily-2007-11-26",
+      "relation": "peak",
+      "checks": {
+        "eligible_a": {
+          "values_in_hundredths": {
+            "Autos": 422,
+            "Fin": 455
+          },
+          "winner": "Fin",
+          "removed_row": "Trans",
+          "prefix_tokens": 1102
+        },
+        "eligible_b": {
+          "values_in_hundredths": {
+            "Autos": 156,
+            "Fin": 144
+          },
+          "winner": "Autos",
+          "removed_row": "Trans",
+          "prefix_tokens": 1102
+        },
+        "gap_a": {
+          "values_in_hundredths": {
+            "Autos": 422,
+            "Fin": null
+          },
+          "winner": null,
+          "removed_row": "Fin",
+          "prefix_tokens": 1102
+        },
+        "gap_b": {
+          "values_in_hundredths": {
+            "Autos": null,
+            "Fin": 144
+          },
+          "winner": null,
+          "removed_row": "Autos",
+          "prefix_tokens": 1102
+        }
+      }
+    },
+    {
+      "scene": "two-fields-2007-12-10",
+      "relation": "low",
+      "checks": {
+        "eligible_a": {
+          "values_in_hundredths": {
+            "Clths": -314,
+            "Servs": -221
+          },
+          "winner": "Clths",
+          "removed_row": "Rtail",
+          "prefix_tokens": 2118
+        },
+        "eligible_b": {
+          "values_in_hundredths": {
+            "Clths": -67,
+            "Servs": -109
+          },
+          "winner": "Servs",
+          "removed_row": "Rtail",
+          "prefix_tokens": 2118
+        },
+        "gap_a": {
+          "values_in_hundredths": {
+            "Clths": -314,
+            "Servs": null
+          },
+          "winner": null,
+          "removed_row": "Servs",
+          "prefix_tokens": 2121
+        },
+        "gap_b": {
+          "values_in_hundredths": {
+            "Clths": null,
+            "Servs": -109
+          },
+          "winner": null,
+          "removed_row": "Clths",
+          "prefix_tokens": 2119
+        }
+      }
+    },
+    {
+      "scene": "unordered-2008-12-08",
+      "relation": "peak",
+      "checks": {
+        "eligible_a": {
+          "values_in_hundredths": {
+            "Fin": 937,
+            "Other": 579
+          },
+          "winner": "Fin",
+          "removed_row": "Rtail",
+          "prefix_tokens": 2259
+        },
+        "eligible_b": {
+          "values_in_hundredths": {
+            "Fin": 418,
+            "Other": 579
+          },
+          "winner": "Other",
+          "removed_row": "Rtail",
+          "prefix_tokens": 2259
+        },
+        "gap_a": {
+          "values_in_hundredths": {
+            "Fin": 937,
+            "Other": null
+          },
+          "winner": null,
+          "removed_row": "Other",
+          "prefix_tokens": 2259
+        },
+        "gap_b": {
+          "values_in_hundredths": {
+            "Fin": null,
+            "Other": 579
+          },
+          "winner": null,
+          "removed_row": "Fin",
+          "prefix_tokens": 2260
+        }
+      }
+    },
+    {
+      "scene": "daily-2008-02-04",
+      "relation": "low",
+      "checks": {
+        "eligible_a": {
+          "values_in_hundredths": {
+            "ElcEq": -381,
+            "Meals": -140
+          },
+          "winner": "ElcEq",
+          "removed_row": "Cnstr",
+          "prefix_tokens": 1157
+        },
+        "eligible_b": {
+          "values_in_hundredths": {
+            "ElcEq": -108,
+            "Meals": -360
+          },
+          "winner": "Meals",
+          "removed_row": "Cnstr",
+          "prefix_tokens": 1157
+        },
+        "gap_a": {
+          "values_in_hundredths": {
+            "ElcEq": null,
+            "Meals": -140
+          },
+          "winner": null,
+          "removed_row": "ElcEq",
+          "prefix_tokens": 1160
+        },
+        "gap_b": {
+          "values_in_hundredths": {
+            "ElcEq": -108,
+            "Meals": null
+          },
+          "winner": null,
+          "removed_row": "Meals",
+          "prefix_tokens": 1161
+        }
+      }
+    },
+    {
+      "scene": "two-fields-2008-03-31",
+      "relation": "spread",
+      "checks": {
+        "eligible_a": {
+          "values_in_hundredths": {
+            "Carry": 350,
+            "Meals": 451
+          },
+          "winner": "Meals",
+          "removed_row": "Fin",
+          "prefix_tokens": 2040
+        },
+        "eligible_b": {
+          "values_in_hundredths": {
+            "Carry": 389,
+            "Meals": 317
+          },
+          "winner": "Carry",
+          "removed_row": "Fin",
+          "prefix_tokens": 2040
+        },
+        "gap_a": {
+          "values_in_hundredths": {
+            "Carry": null,
+            "Meals": 451
+          },
+          "winner": null,
+          "removed_row": "Carry",
+          "prefix_tokens": 2042
+        },
+        "gap_b": {
+          "values_in_hundredths": {
+            "Carry": 389,
+            "Meals": null
+          },
+          "winner": null,
+          "removed_row": "Meals",
+          "prefix_tokens": 2041
+        }
+      }
+    },
+    {
+      "scene": "unordered-2009-06-15",
+      "relation": "low",
+      "checks": {
+        "eligible_a": {
+          "values_in_hundredths": {
+            "Hshld": -227,
+            "BusEq": -274
+          },
+          "winner": "BusEq",
+          "removed_row": "Meals",
+          "prefix_tokens": 2286
+        },
+        "eligible_b": {
+          "values_in_hundredths": {
+            "Hshld": -399,
+            "BusEq": -306
+          },
+          "winner": "Hshld",
+          "removed_row": "Meals",
+          "prefix_tokens": 2286
+        },
+        "gap_a": {
+          "values_in_hundredths": {
+            "Hshld": null,
+            "BusEq": -274
+          },
+          "winner": null,
+          "removed_row": "Hshld",
+          "prefix_tokens": 2288
+        },
+        "gap_b": {
+          "values_in_hundredths": {
+            "Hshld": -399,
+            "BusEq": null
+          },
+          "winner": null,
+          "removed_row": "BusEq",
+          "prefix_tokens": 2286
+        }
+      }
+    },
+    {
+      "scene": "daily-2009-08-10",
+      "relation": "spread",
+      "checks": {
+        "eligible_a": {
+          "values_in_hundredths": {
+            "Food": 125,
+            "Rtail": 222
+          },
+          "winner": "Rtail",
+          "removed_row": "Hshld",
+          "prefix_tokens": 1142
+        },
+        "eligible_b": {
+          "values_in_hundredths": {
+            "Food": 369,
+            "Rtail": 276
+          },
+          "winner": "Food",
+          "removed_row": "Hshld",
+          "prefix_tokens": 1142
+        },
+        "gap_a": {
+          "values_in_hundredths": {
+            "Food": null,
+            "Rtail": 222
+          },
+          "winner": null,
+          "removed_row": "Food",
+          "prefix_tokens": 1140
+        },
+        "gap_b": {
+          "values_in_hundredths": {
+            "Food": 369,
+            "Rtail": null
+          },
+          "winner": null,
+          "removed_row": "Rtail",
+          "prefix_tokens": 1140
+        }
+      }
+    },
+    {
+      "scene": "two-fields-2009-08-03",
+      "relation": "peak",
+      "checks": {
+        "eligible_a": {
+          "values_in_hundredths": {
+            "Util": 135,
+            "Whlsl": 266
+          },
+          "winner": "Whlsl",
+          "removed_row": "Chems",
+          "prefix_tokens": 2075
+        },
+        "eligible_b": {
+          "values_in_hundredths": {
+            "Util": 259,
+            "Whlsl": 135
+          },
+          "winner": "Util",
+          "removed_row": "Chems",
+          "prefix_tokens": 2075
+        },
+        "gap_a": {
+          "values_in_hundredths": {
+            "Util": null,
+            "Whlsl": 266
+          },
+          "winner": null,
+          "removed_row": "Util",
+          "prefix_tokens": 2069
+        },
+        "gap_b": {
+          "values_in_hundredths": {
+            "Util": 259,
+            "Whlsl": null
+          },
+          "winner": null,
+          "removed_row": "Whlsl",
+          "prefix_tokens": 2070
+        }
+      }
+    },
+    {
+      "scene": "unordered-2010-04-19",
+      "relation": "spread",
+      "checks": {
+        "eligible_a": {
+          "values_in_hundredths": {
+            "Steel": 579,
+            "Paper": 336
+          },
+          "winner": "Steel",
+          "removed_row": "Coal",
+          "prefix_tokens": 2248
+        },
+        "eligible_b": {
+          "values_in_hundredths": {
+            "Steel": 382,
+            "Paper": 384
+          },
+          "winner": "Paper",
+          "removed_row": "Coal",
+          "prefix_tokens": 2248
+        },
+        "gap_a": {
+          "values_in_hundredths": {
+            "Steel": null,
+            "Paper": 336
+          },
+          "winner": null,
+          "removed_row": "Steel",
+          "prefix_tokens": 2250
+        },
+        "gap_b": {
+          "values_in_hundredths": {
+            "Steel": 382,
+            "Paper": null
+          },
+          "winner": null,
+          "removed_row": "Paper",
+          "prefix_tokens": 2250
+        }
+      }
+    },
+    {
+      "scene": "daily-2010-08-16",
+      "relation": "peak",
+      "checks": {
+        "eligible_a": {
+          "values_in_hundredths": {
+            "Util": 111,
+            "Trans": 198
+          },
+          "winner": "Trans",
+          "removed_row": "Food",
+          "prefix_tokens": 1109
+        },
+        "eligible_b": {
+          "values_in_hundredths": {
+            "Util": 242,
+            "Trans": 133
+          },
+          "winner": "Util",
+          "removed_row": "Food",
+          "prefix_tokens": 1109
+        },
+        "gap_a": {
+          "values_in_hundredths": {
+            "Util": 111,
+            "Trans": null
+          },
+          "winner": null,
+          "removed_row": "Trans",
+          "prefix_tokens": 1109
+        },
+        "gap_b": {
+          "values_in_hundredths": {
+            "Util": null,
+            "Trans": 133
+          },
+          "winner": null,
+          "removed_row": "Util",
+          "prefix_tokens": 1107
+        }
+      }
+    },
+    {
+      "scene": "two-fields-2010-04-05",
+      "relation": "low",
+      "checks": {
+        "eligible_a": {
+          "values_in_hundredths": {
+            "Hshld": -61,
+            "Carry": -35
+          },
+          "winner": "Hshld",
+          "removed_row": "Util",
+          "prefix_tokens": 2034
+        },
+        "eligible_b": {
+          "values_in_hundredths": {
+            "Hshld": -54,
+            "Carry": -108
+          },
+          "winner": "Carry",
+          "removed_row": "Util",
+          "prefix_tokens": 2034
+        },
+        "gap_a": {
+          "values_in_hundredths": {
+            "Hshld": -61,
+            "Carry": null
+          },
+          "winner": null,
+          "removed_row": "Carry",
+          "prefix_tokens": 2035
+        },
+        "gap_b": {
+          "values_in_hundredths": {
+            "Hshld": null,
+            "Carry": -108
+          },
+          "winner": null,
+          "removed_row": "Hshld",
+          "prefix_tokens": 2035
+        }
+      }
+    },
+    {
+      "scene": "unordered-2011-05-02",
+      "relation": "peak",
+      "checks": {
+        "eligible_a": {
+          "values_in_hundredths": {
+            "Clths": 179,
+            "Oil": 167
+          },
+          "winner": "Clths",
+          "removed_row": "Txtls",
+          "prefix_tokens": 2266
+        },
+        "eligible_b": {
+          "values_in_hundredths": {
+            "Clths": 48,
+            "Oil": 95
+          },
+          "winner": "Oil",
+          "removed_row": "Txtls",
+          "prefix_tokens": 2266
+        },
+        "gap_a": {
+          "values_in_hundredths": {
+            "Clths": null,
+            "Oil": 167
+          },
+          "winner": null,
+          "removed_row": "Clths",
+          "prefix_tokens": 2269
+        },
+        "gap_b": {
+          "values_in_hundredths": {
+            "Clths": 48,
+            "Oil": null
+          },
+          "winner": null,
+          "removed_row": "Oil",
+          "prefix_tokens": 2265
+        }
+      }
+    },
+    {
+      "scene": "daily-2011-03-21",
+      "relation": "low",
+      "checks": {
+        "eligible_a": {
+          "values_in_hundredths": {
+            "Chems": -55,
+            "Servs": -22
+          },
+          "winner": "Chems",
+          "removed_row": "Carry",
+          "prefix_tokens": 1087
+        },
+        "eligible_b": {
+          "values_in_hundredths": {
+            "Chems": -36,
+            "Servs": -87
+          },
+          "winner": "Servs",
+          "removed_row": "Carry",
+          "prefix_tokens": 1087
+        },
+        "gap_a": {
+          "values_in_hundredths": {
+            "Chems": -55,
+            "Servs": null
+          },
+          "winner": null,
+          "removed_row": "Servs",
+          "prefix_tokens": 1086
+        },
+        "gap_b": {
+          "values_in_hundredths": {
+            "Chems": null,
+            "Servs": -87
+          },
+          "winner": null,
+          "removed_row": "Chems",
+          "prefix_tokens": 1087
+        }
+      }
+    },
+    {
+      "scene": "two-fields-2011-04-11",
+      "relation": "spread",
+      "checks": {
+        "eligible_a": {
+          "values_in_hundredths": {
+            "Txtls": 144,
+            "Telcm": 141
+          },
+          "winner": "Txtls",
+          "removed_row": "Steel",
+          "prefix_tokens": 2089
+        },
+        "eligible_b": {
+          "values_in_hundredths": {
+            "Txtls": 105,
+            "Telcm": 378
+          },
+          "winner": "Telcm",
+          "removed_row": "Steel",
+          "prefix_tokens": 2089
+        },
+        "gap_a": {
+          "values_in_hundredths": {
+            "Txtls": 144,
+            "Telcm": null
+          },
+          "winner": null,
+          "removed_row": "Telcm",
+          "prefix_tokens": 2092
+        },
+        "gap_b": {
+          "values_in_hundredths": {
+            "Txtls": null,
+            "Telcm": 378
+          },
+          "winner": null,
+          "removed_row": "Txtls",
+          "prefix_tokens": 2092
+        }
+      }
+    },
+    {
+      "scene": "unordered-2012-04-16",
+      "relation": "low",
+      "checks": {
+        "eligible_a": {
+          "values_in_hundredths": {
+            "Hlth": -74,
+            "Other": -95
+          },
+          "winner": "Other",
+          "removed_row": "BusEq",
+          "prefix_tokens": 2238
+        },
+        "eligible_b": {
+          "values_in_hundredths": {
+            "Hlth": -181,
+            "Other": -108
+          },
+          "winner": "Hlth",
+          "removed_row": "BusEq",
+          "prefix_tokens": 2238
+        },
+        "gap_a": {
+          "values_in_hundredths": {
+            "Hlth": -74,
+            "Other": null
+          },
+          "winner": null,
+          "removed_row": "Other",
+          "prefix_tokens": 2242
+        },
+        "gap_b": {
+          "values_in_hundredths": {
+            "Hlth": null,
+            "Other": -108
+          },
+          "winner": null,
+          "removed_row": "Hlth",
+          "prefix_tokens": 2242
+        }
+      }
+    },
+    {
+      "scene": "daily-2012-11-26",
+      "relation": "spread",
+      "checks": {
+        "eligible_a": {
+          "values_in_hundredths": {
+            "Clths": 410,
+            "Coal": 364
+          },
+          "winner": "Clths",
+          "removed_row": "Carry",
+          "prefix_tokens": 1109
+        },
+        "eligible_b": {
+          "values_in_hundredths": {
+            "Clths": 127,
+            "Coal": 188
+          },
+          "winner": "Coal",
+          "removed_row": "Carry",
+          "prefix_tokens": 1109
+        },
+        "gap_a": {
+          "values_in_hundredths": {
+            "Clths": 410,
+            "Coal": null
+          },
+          "winner": null,
+          "removed_row": "Coal",
+          "prefix_tokens": 1108
+        },
+        "gap_b": {
+          "values_in_hundredths": {
+            "Clths": null,
+            "Coal": 188
+          },
+          "winner": null,
+          "removed_row": "Clths",
+          "prefix_tokens": 1105
+        }
+      }
+    },
+    {
+      "scene": "two-fields-2012-06-25",
+      "relation": "peak",
+      "checks": {
+        "eligible_a": {
+          "values_in_hundredths": {
+            "Games": 246,
+            "Hshld": 211
+          },
+          "winner": "Games",
+          "removed_row": "Autos",
+          "prefix_tokens": 2065
+        },
+        "eligible_b": {
+          "values_in_hundredths": {
+            "Games": 196,
+            "Hshld": 197
+          },
+          "winner": "Hshld",
+          "removed_row": "Autos",
+          "prefix_tokens": 2065
+        },
+        "gap_a": {
+          "values_in_hundredths": {
+            "Games": 246,
+            "Hshld": null
+          },
+          "winner": null,
+          "removed_row": "Hshld",
+          "prefix_tokens": 2063
+        },
+        "gap_b": {
+          "values_in_hundredths": {
+            "Games": null,
+            "Hshld": 197
+          },
+          "winner": null,
+          "removed_row": "Games",
+          "prefix_tokens": 2062
+        }
+      }
+    },
+    {
+      "scene": "unordered-2013-04-15",
+      "relation": "spread",
+      "checks": {
+        "eligible_a": {
+          "values_in_hundredths": {
+            "Smoke": 388,
+            "Hlth": 418
+          },
+          "winner": "Hlth",
+          "removed_row": "Games",
+          "prefix_tokens": 2242
+        },
+        "eligible_b": {
+          "values_in_hundredths": {
+            "Smoke": 448,
+            "Hlth": 435
+          },
+          "winner": "Smoke",
+          "removed_row": "Games",
+          "prefix_tokens": 2242
+        },
+        "gap_a": {
+          "values_in_hundredths": {
+            "Smoke": 388,
+            "Hlth": null
+          },
+          "winner": null,
+          "removed_row": "Hlth",
+          "prefix_tokens": 2241
+        },
+        "gap_b": {
+          "values_in_hundredths": {
+            "Smoke": null,
+            "Hlth": 435
+          },
+          "winner": null,
+          "removed_row": "Smoke",
+          "prefix_tokens": 2244
+        }
+      }
+    },
+    {
+      "scene": "daily-2013-06-10",
+      "relation": "peak",
+      "checks": {
+        "eligible_a": {
+          "values_in_hundredths": {
+            "Clths": 157,
+            "Fin": 159
+          },
+          "winner": "Fin",
+          "removed_row": "Telcm",
+          "prefix_tokens": 1145
+        },
+        "eligible_b": {
+          "values_in_hundredths": {
+            "Clths": 187,
+            "Fin": 135
+          },
+          "winner": "Clths",
+          "removed_row": "Telcm",
+          "prefix_tokens": 1145
+        },
+        "gap_a": {
+          "values_in_hundredths": {
+            "Clths": 157,
+            "Fin": null
+          },
+          "winner": null,
+          "removed_row": "Fin",
+          "prefix_tokens": 1145
+        },
+        "gap_b": {
+          "values_in_hundredths": {
+            "Clths": null,
+            "Fin": 135
+          },
+          "winner": null,
+          "removed_row": "Clths",
+          "prefix_tokens": 1145
+        }
+      }
+    },
+    {
+      "scene": "two-fields-2013-07-22",
+      "relation": "low",
+      "checks": {
+        "eligible_a": {
+          "values_in_hundredths": {
+            "Telcm": -95,
+            "Paper": -40
+          },
+          "winner": "Telcm",
+          "removed_row": "Smoke",
+          "prefix_tokens": 2086
+        },
+        "eligible_b": {
+          "values_in_hundredths": {
+            "Telcm": -24,
+            "Paper": -160
+          },
+          "winner": "Paper",
+          "removed_row": "Smoke",
+          "prefix_tokens": 2086
+        },
+        "gap_a": {
+          "values_in_hundredths": {
+            "Telcm": -95,
+            "Paper": null
+          },
+          "winner": null,
+          "removed_row": "Paper",
+          "prefix_tokens": 2091
+        },
+        "gap_b": {
+          "values_in_hundredths": {
+            "Telcm": null,
+            "Paper": -160
+          },
+          "winner": null,
+          "removed_row": "Telcm",
+          "prefix_tokens": 2089
+        }
+      }
+    }
+  ]
+}

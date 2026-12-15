@@ -1,0 +1,36 @@
+{
+  "utc": "2026-12-15T16:08:44.675584+00:00",
+  "base": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "numeric": {
+    "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt": "efea32248bbe1077fa71377874722e74253839a184bd0e298850a308aa71b12d"
+  },
+  "motivation": "Test whether learning which evidence is needed reduces unsupported relational explanations and false refusals. Free descriptions of intact tensors and held-out relations are the transfer tests. This is not a claim that learning answerability achieves general understanding.",
+  "evidence_sources": [
+    "https://aclanthology.org/2021.acl-long.476/",
+    "https://aclanthology.org/2026.groundlm-1.20/"
+  ],
+  "train": {
+    "records/qwen-evidence/perception-decoder-746/fit/pairs.jsonl": "8053864b32cddceaabd950b612a43c1e6a322c9fb014c4029dfd7084b3c69595"
+  },
+  "enrollment": "First 36 real paired five-session or two-week industry observations (2002 to 2013). All layouts. For each pair choose a pair of rows for which an aggregate relation reverses under the original within-field same-format shuffle, by seeded sampling independent of model answers. Train only on higher maximum, lower minimum, and wider range. One row is withheld per variant, either a different row or one queried row. Preserve whole rows, dates, names, units and set lengths, including explicit null placeholders. Both available worlds have exactly the same masked digit presentation. No observations are invented.",
+  "worlds": "Each topic has four inputs. A and B retain the queried series and omit the SAME unrelated row. C and D remove one required row instead from A and B source versions respectively, restoring the unrelated row. No row is dropped. One common prompt for all four. Supported explanations include both values and comparison, incomplete ones identify the unavailable and surviving series. Missingness is a deliberate evidence intervention, not original raw data.",
+  "arm": "Train 9B with native place digits. Only 1,277,952 language LoRA parameters at layer index 23. Four presentations of each input via two duplicate pairs and two epochs in existing fitter. Proper arm sees four true targets per input. Decorrelated sees each of the four target texts exactly once per input, including the true one. Exactly equal prompt, step order, optimizer settings, overall token budgets. Verify realized schedule and hashes. No updates to default model.",
+  "training": {
+    "seed": 752,
+    "epochs": 2,
+    "expected_steps": 288,
+    "layer": 23,
+    "lr": 0.0001,
+    "checkpoint": "last only"
+  },
+  "holdout": "Freeze 1992 and 1993 under the prior first full January two weeks, April week, July week and October week convention. No shared year with tuning or 750-751, no zero-imputation. Unordered, daily, dual return series and Treasury. Treasury has entirely unobserved maturities. Apply the seeded same-format shuffle within field. Keep those sixteen complete inputs for the same 750 open request; no relation specified. Separate structured probe uses an unseen relationship per layout on each new window, with the same four evidence states. Check response correctness, refusal conditioned on need, evidence and full four-way success, no answer choices. One training-topic replay per layout, in all four states, for diagnosis only.",
+  "open_request": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+  "conditions": "Evaluate end weights of both arms and frozen numeric parent. Exact text on this identical frozen language parent and matched-adapter masked-digit control. Equal decoding budget. No reasoning injected at test time. No answer-conditioned sampling. Do not infer positive transfer merely from a rise in generic abstention.",
+  "gates": "All information available in the full field view; all scalars not marked as deliberately withheld must match the source. Domain and relation holdout. Keep natural truncations. Blind paired source and single-source checks score open questions. Programmatic validation plus model-aided checks for train targets and probe rubrics. Training eligibility solely determined by source arithmetic before model outputs.",
+  "limits": "Small one-seed intervention. Probing one missing row does not cover all patterns of incompleteness. Pretraining data exposure unknown. Digit-masked labels retain sign, shape and missingness. Group by physical window.",
+  "sources": {
+    "30_Industry_Portfolios_daily_CSV.zip": "e9278f00793c8b6d59f2ef6fd813af97d02ec601bfe8a835b111c6b65c1b24c6",
+    "fred-treasury-train.csv": "4a14be1c5a03e5072411af6b0d58b19fe903aa6e85d46e8f857868b898295d1f"
+  }
+}
