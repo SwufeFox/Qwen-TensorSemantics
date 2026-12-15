@@ -1,0 +1,31 @@
+{
+  "utc": "2026-12-15T15:57:31.330879+00:00",
+  "intent": "Post hoc wording control, after seeing references to absent Boolean indicators. All two-field inputs, same evidence sufficiency question. No change in source observations, labels, date positions in the grid, missingness, raw units, weighting definitions, or generation settings. Check whether prior refusals change. A change cannot establish that a substantive answer would be correct. No deployment change.",
+  "original": "True mask means observed, false means missing.",
+  "replacement": "A printed number is observed. A null means missing.",
+  "base": {
+    "test.cases.jsonl": "d5dd73bc40310350c964144be8e1d5c0e1ad44e22cf3b6ce031459a398517e11",
+    "test.objects.jsonl": "5932f841de5ee524a165eef6e9194bf3b588385f354a53f457459e42cbea2b34"
+  },
+  "inputs": {
+    "test.cases.jsonl": "1cf298cc4257f0cd6a68d73609cfa7ea39d08059639e9d88a8ab2d28d8c7c2fc",
+    "test.objects.jsonl": "3a23088c390a6479f14ac7e3703758539ffec4ddaad067c4a9763d7fba7e0b75"
+  },
+  "conditions": [
+    "place",
+    "text"
+  ],
+  "prompt_prefix_tokens": {
+    "two-fields-1994-07-11/original/open": 2076,
+    "two-fields-1994-07-11/changed/open": 2076,
+    "two-fields-1995-07-10/original/open": 2095,
+    "two-fields-1995-07-10/changed/open": 2095
+  },
+  "original_prefix_tokens": {
+    "two-fields-1994-07-11/original/open": 2072,
+    "two-fields-1994-07-11/changed/open": 2072,
+    "two-fields-1995-07-10/original/open": 2091,
+    "two-fields-1995-07-10/changed/open": 2091
+  },
+  "registration": "No case selection by prior response. Each of the four tensors is fully observed. Length can change with prose. Reversing the literal change reproduces each original tensor and its full decoded text exactly."
+}

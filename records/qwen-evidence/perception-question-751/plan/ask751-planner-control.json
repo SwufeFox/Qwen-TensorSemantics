@@ -1,0 +1,58 @@
+[
+  {
+    "name": "ask751-plain-plan",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-question-751/plan",
+      "--split",
+      "test",
+      "--arm",
+      "text",
+      "--batch-size",
+      "1",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--open-tokens",
+      "160",
+      "--out",
+      "output/decoder-746/ask751/plain-plan"
+    ],
+    "requires": [
+      "output/decoder-746/ask751/plain-plan/summary.json",
+      "output/decoder-746/ask751/plain-plan/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "ask751-blank-plan",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-question-751/plan",
+      "--split",
+      "test",
+      "--arm",
+      "place_blank",
+      "--batch-size",
+      "1",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--open-tokens",
+      "160",
+      "--out",
+      "output/decoder-746/ask751/blank-plan"
+    ],
+    "requires": [
+      "output/decoder-746/ask751/blank-plan/summary.json",
+      "output/decoder-746/ask751/blank-plan/predictions.jsonl"
+    ],
+    "telemetry": true
+  }
+]

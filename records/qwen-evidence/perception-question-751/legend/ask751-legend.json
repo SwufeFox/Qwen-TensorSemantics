@@ -1,0 +1,58 @@
+[
+  {
+    "name": "ask751-legend-visible",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-question-751/legend",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--batch-size",
+      "1",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--open-tokens",
+      "256",
+      "--out",
+      "output/decoder-746/ask751/legend-visible"
+    ],
+    "requires": [
+      "output/decoder-746/ask751/legend-visible/summary.json",
+      "output/decoder-746/ask751/legend-visible/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "ask751-legend-text",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-question-751/legend",
+      "--split",
+      "test",
+      "--arm",
+      "text",
+      "--batch-size",
+      "1",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--open-tokens",
+      "256",
+      "--out",
+      "output/decoder-746/ask751/legend-text"
+    ],
+    "requires": [
+      "output/decoder-746/ask751/legend-text/summary.json",
+      "output/decoder-746/ask751/legend-text/predictions.jsonl"
+    ],
+    "telemetry": true
+  }
+]

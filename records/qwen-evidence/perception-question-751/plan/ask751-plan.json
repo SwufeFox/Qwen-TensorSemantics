@@ -1,0 +1,30 @@
+[
+  {
+    "name": "ask751-plan",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-question-751/plan",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--batch-size",
+      "1",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--open-tokens",
+      "160",
+      "--out",
+      "output/decoder-746/ask751/plan"
+    ],
+    "requires": [
+      "output/decoder-746/ask751/plan/summary.json",
+      "output/decoder-746/ask751/plan/predictions.jsonl"
+    ],
+    "telemetry": true
+  }
+]

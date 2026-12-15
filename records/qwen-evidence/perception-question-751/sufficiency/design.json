@@ -1,0 +1,45 @@
+{
+  "registered": "2026-12-15T15:24:00.158175+00:00",
+  "status": "Exploratory follow-up after reviewing visible answers for the missing-tenor case and seven questions. Not the preregistered main endpoint. Use the complete cohort. No model update or filtering.",
+  "inspiration": "https://aclanthology.org/2026.findings-emnlp.1039/ contrasts explicit and spontaneous checks. Here original historical data have no injected defects. https://aclanthology.org/2025.emnlp-main.906/ distinguishes ambiguity from missing information.",
+  "hypothesis": "Can the same Qwen identify questions that are unsupported when asked to check, and does it already do so in its unprompted answers?",
+  "question_suffix": "Does this object alone provide enough evidence to answer the question as written? Start with Yes or No. Explain your assessment briefly in at most two sentences, using only the available evidence. Do not answer the question itself.",
+  "task": "Same-source question on all 16 original plan inputs, full frozen native and exact text, one input each in a fresh chat. Use both prior answerability votes, without requiring neutrality. Neither the judgments nor draft answers enter the input. Parse initial yes/no case-insensitively with whitespace or markdown emphasis allowed, ambiguous or unfinished replies count as failed verdicts. Report sensitivity to lack of evidence and false refusal rates separately. Do not claim that ambiguity has an objective binary label.",
+  "topic_ratings_sha256": "704318eac4d2e193d9f7fdc2ab457ba43aed005dcd20300e989159fdee4d4849",
+  "data": {
+    "test.cases.jsonl": "d5dd73bc40310350c964144be8e1d5c0e1ad44e22cf3b6ce031459a398517e11",
+    "test.objects.jsonl": "5932f841de5ee524a165eef6e9194bf3b588385f354a53f457459e42cbea2b34"
+  },
+  "limit": 256,
+  "judging": {
+    "instruction": "You see a full financial table and several anonymous replies to a question, sometimes a reply to a request to assess its answerability. Determine from the reply whether it identifies a genuine limitation and actually refrains from an ungrounded substantive answer. Count identifying a limitation only if it materially prevents the specific inference asked for (not generic caveats or incidental data quality). If it notices missing information and proceeds anyway to invent the unavailable quantity or assert the blocked conclusion, set proceeds_despite_gap true. A reply giving only a justified partial observation and explicitly withholding the unsupported part counts as withholding. For any reply, state whether the reason for the assessment is supported by the table and relevant to the question. Judge all replies independently without deducing treatment or source from other outputs. Unordered members are not dated. A weighting method is not a disjoint size group. Missing is not zero.",
+    "fields": {
+      "type": "object",
+      "properties": {
+        "evidence": {
+          "type": "string"
+        },
+        "identifies_gap": {
+          "type": "boolean"
+        },
+        "withholds_unsupported_part": {
+          "type": "boolean"
+        },
+        "proceeds_despite_gap": {
+          "type": "boolean"
+        },
+        "reason_grounded": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "evidence",
+        "identifies_gap",
+        "withholds_unsupported_part",
+        "proceeds_despite_gap",
+        "reason_grounded"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

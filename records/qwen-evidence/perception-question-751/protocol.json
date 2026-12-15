@@ -1,0 +1,28 @@
+{
+  "registered": "2026-12-15T15:09:39.889058+00:00",
+  "goal": "Can a frozen tensor model commit to an informative topic before stating a conclusion, and then answer independently as the entire measured object changes?",
+  "inspiration": "https://aclanthology.org/2024.findings-acl.212/ separates a verification question from its answer. Here no draft answer or final editor, no task menu, no given proposition and no feedback to the planner.",
+  "scope": "Exploratory mechanism study on the already examined eight 750 windows, not an untouched out-of-sample estimate or a checkpoint-selection exercise. Every original and changed object plans exactly once. Freeze question strings before checking answers. No manual filtering or external solver.",
+  "base": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "codec": {
+    "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt": "efea32248bbe1077fa71377874722e74253839a184bd0e298850a308aa71b12d"
+  },
+  "objects": {
+    "records/qwen-evidence/perception-revision-750/holdout/test.objects.jsonl": "5932f841de5ee524a165eef6e9194bf3b588385f354a53f457459e42cbea2b34"
+  },
+  "previous": {
+    "records/qwen-evidence/perception-revision-750/gpu/hold/parent/predictions.jsonl": "acb32363ce2e466ad85b39f835b556aaf2f59c745ec1e0691bb5a74a7b48be5a"
+  },
+  "planner": "Look at this complete object. What would you most want a colleague to understand about these measurements? Write one self-contained, open question about an informative relationship that the measurements can resolve. Ask only the question, without giving the conclusion, quoting measured values or assuming which way it goes.",
+  "answer_suffix": "Explain the answer to a colleague in at most two sentences. Support the relationship with specific evidence from this object. State only what these measurements establish.",
+  "direct": "Choose your own question about one informative relationship in these measurements. Explain the answer to a colleague in at most two sentences. Support the relationship with specific evidence from this object. State only what these measurements establish.",
+  "prior_prompt": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+  "conditions": "Original parent direct outputs as descriptive reference. Primary comparator is a new one-pass spontaneous request with the same support and length instructions. In a fresh context concatenate the verbatim generated question, newline and common answer suffix. Cross each question with BOTH complete objects under place, exact text and place_blank. Deterministic greedy with per-object independent decoding. Identical questions within one scene deduplicated for inference and expanded for scoring. Preserve natural or truncated planner output without repair. Only exact digit embeddings are blanked, all labels, shape, signs and missingness retained.",
+  "endpoints": "Compare same-source planned against matched direct on all 16 inputs. Count full correct descriptions identifiable by a grounded relationship, with no unsupported inference, wrong quote, direction or scope, completed EOS. Additionally check planner neutrality, responsiveness to the chosen question and whether changing measurements actually changes the substantive answer. Report valid two-sided successes per fixed question separately, count same vs other-side success, EOS, costs, errors and stability across anonymous readings. Check for topic leakage via masked replies and source-independent evaluation. Group dependent observations by physical window. No pass threshold or model changes.",
+  "limits": "The generated topic itself may convey information. Swapping the answer tensor holds that string fixed. An inapplicable question, abstention or invariant relation cannot demonstrate counterfactual transfer. No rewording or selecting the better side.",
+  "max_tokens": {
+    "planner": 160,
+    "answer": 384
+  }
+}

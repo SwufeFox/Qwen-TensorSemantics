@@ -1,0 +1,30 @@
+[
+  {
+    "name": "ask751-isolation",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-question-751/isolation",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--batch-size",
+      "1",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--open-tokens",
+      "384",
+      "--out",
+      "output/decoder-746/ask751/isolation"
+    ],
+    "requires": [
+      "output/decoder-746/ask751/isolation/summary.json",
+      "output/decoder-746/ask751/isolation/predictions.jsonl"
+    ],
+    "telemetry": true
+  }
+]

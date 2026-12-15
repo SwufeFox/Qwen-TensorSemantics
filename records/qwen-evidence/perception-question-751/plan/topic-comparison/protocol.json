@@ -1,0 +1,23 @@
+{
+  "instruction": "You see only pairs of questions, not answers or tables. Compare the actual scope a correct answer must address, not phrasing. For each pair: same_theme means the main type of relationship is the same, even if individual entities vary. same_question requires the same entities or populations, relationship, scope and requested interpretation. Do not count merely spotting the domain. Difference in punctuation or paraphrase alone is immaterial. Record which substantive topic changed, if any.",
+  "fields": {
+    "type": "object",
+    "properties": {
+      "evidence": {
+        "type": "string"
+      },
+      "same_theme": {
+        "type": "boolean"
+      },
+      "same_question": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "evidence",
+      "same_theme",
+      "same_question"
+    ],
+    "additionalProperties": false
+  }
+}

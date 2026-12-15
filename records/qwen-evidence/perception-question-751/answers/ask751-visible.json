@@ -1,0 +1,30 @@
+[
+  {
+    "name": "ask751-visible",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-question-751/answers",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--batch-size",
+      "1",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--open-tokens",
+      "384",
+      "--out",
+      "output/decoder-746/ask751/visible"
+    ],
+    "requires": [
+      "output/decoder-746/ask751/visible/summary.json",
+      "output/decoder-746/ask751/visible/predictions.jsonl"
+    ],
+    "telemetry": true
+  }
+]

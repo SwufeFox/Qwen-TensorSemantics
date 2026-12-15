@@ -1,0 +1,509 @@
+{
+  "utc": "2026-12-15T15:59:19.735262+00:00",
+  "stages": {
+    "ask751-plan": {
+      "receipts": [
+        "ask751-plan"
+      ],
+      "binding": "records/qwen-evidence/perception-question-751/plan/ask751-plan-selection.json",
+      "hardware": "NVIDIA A100-SXM4-80GB, 81920 MiB, 580.82.07",
+      "runtime": 63.143784523010254,
+      "elapsed": 63.14435052871704,
+      "phases": [
+        {
+          "phase": "ask751-plan",
+          "seconds": 63.060991525650024,
+          "gpu": {
+            "num": 13,
+            "first": "2026/12/15 15:10:35.005",
+            "last": "2026/12/15 15:11:35.023",
+            "median_utilization": 30.0,
+            "mean_watts": 93.40230769230769,
+            "max_memory_mib": 18100.0
+          }
+        }
+      ],
+      "verified_outputs": 3,
+      "files": [
+        "output/decoder-746/ask751/plan/predictions.jsonl",
+        "output/decoder-746/ask751/plan/summary.json",
+        "output/telemetry/ask751-plan.csv"
+      ]
+    },
+    "ask751-control": {
+      "receipts": [
+        "ask751-control"
+      ],
+      "binding": "records/qwen-evidence/perception-question-751/control/ask751-control-selection.json",
+      "hardware": "NVIDIA A100-SXM4-80GB, 81920 MiB, 580.82.07",
+      "runtime": 114.1410264968872,
+      "elapsed": 114.14167332649231,
+      "phases": [
+        {
+          "phase": "ask751-control",
+          "seconds": 114.05389499664307,
+          "gpu": {
+            "num": 23,
+            "first": "2026/12/15 15:12:37.720",
+            "last": "2026/12/15 15:14:27.744",
+            "median_utilization": 34.0,
+            "mean_watts": 92.17739130434782,
+            "max_memory_mib": 18100.0
+          }
+        }
+      ],
+      "verified_outputs": 3,
+      "files": [
+        "output/decoder-746/ask751/control/predictions.jsonl",
+        "output/decoder-746/ask751/control/summary.json",
+        "output/telemetry/ask751-control.csv"
+      ]
+    },
+    "ask751-visible": {
+      "receipts": [
+        "ask751-visible"
+      ],
+      "binding": "records/qwen-evidence/perception-question-751/answers/ask751-visible-selection.json",
+      "hardware": "NVIDIA A100-SXM4-80GB, 81920 MiB, 580.82.07",
+      "runtime": 350.20386934280396,
+      "elapsed": 350.20446038246155,
+      "phases": [
+        {
+          "phase": "ask751-visible",
+          "seconds": 350.1235785484314,
+          "gpu": {
+            "num": 70,
+            "first": "2026/12/15 15:15:12.165",
+            "last": "2026/12/15 15:20:57.225",
+            "median_utilization": 33.0,
+            "mean_watts": 94.77471428571428,
+            "max_memory_mib": 18082.0
+          }
+        }
+      ],
+      "verified_outputs": 3,
+      "files": [
+        "output/decoder-746/ask751/visible/predictions.jsonl",
+        "output/decoder-746/ask751/visible/summary.json",
+        "output/telemetry/ask751-visible.csv"
+      ]
+    },
+    "ask751-text": {
+      "receipts": [
+        "ask751-text"
+      ],
+      "binding": "records/qwen-evidence/perception-question-751/answers/ask751-text-selection.json",
+      "hardware": "NVIDIA A100-SXM4-80GB, 81920 MiB, 580.82.07",
+      "runtime": 337.16628193855286,
+      "elapsed": 337.16687965393066,
+      "phases": [
+        {
+          "phase": "ask751-text",
+          "seconds": 337.08512473106384,
+          "gpu": {
+            "num": 68,
+            "first": "2026/12/15 15:21:37.180",
+            "last": "2026/12/15 15:27:12.232",
+            "median_utilization": 33.5,
+            "mean_watts": 98.07323529411765,
+            "max_memory_mib": 18082.0
+          }
+        }
+      ],
+      "verified_outputs": 3,
+      "files": [
+        "output/decoder-746/ask751/text/predictions.jsonl",
+        "output/decoder-746/ask751/text/summary.json",
+        "output/telemetry/ask751-text.csv"
+      ]
+    },
+    "ask751-masked": {
+      "receipts": [
+        "ask751-masked"
+      ],
+      "binding": "records/qwen-evidence/perception-question-751/answers/ask751-masked-selection.json",
+      "hardware": "NVIDIA A100-SXM4-80GB, 81920 MiB, 580.82.07",
+      "runtime": 384.170462846756,
+      "elapsed": 384.17105317115784,
+      "phases": [
+        {
+          "phase": "ask751-masked",
+          "seconds": 384.0894122123718,
+          "gpu": {
+            "num": 77,
+            "first": "2026/12/15 15:27:54.706",
+            "last": "2026/12/15 15:34:14.770",
+            "median_utilization": 34.0,
+            "mean_watts": 97.80363636363636,
+            "max_memory_mib": 18082.0
+          }
+        }
+      ],
+      "verified_outputs": 3,
+      "files": [
+        "output/decoder-746/ask751/masked/predictions.jsonl",
+        "output/decoder-746/ask751/masked/summary.json",
+        "output/telemetry/ask751-masked.csv"
+      ]
+    },
+    "ask751-planner-control": {
+      "receipts": [
+        "ask751-planner-control"
+      ],
+      "binding": "records/qwen-evidence/perception-question-751/plan/ask751-planner-control-selection.json",
+      "hardware": "NVIDIA A100-SXM4-80GB, 81920 MiB, 580.82.07",
+      "runtime": 122.21315574645996,
+      "elapsed": 122.2138044834137,
+      "phases": [
+        {
+          "phase": "ask751-plain-plan",
+          "seconds": 64.0465795993805,
+          "gpu": {
+            "num": 13,
+            "first": "2026/12/15 15:35:31.838",
+            "last": "2026/12/15 15:36:31.855",
+            "median_utilization": 31.0,
+            "mean_watts": 116.32076923076923,
+            "max_memory_mib": 18120.0
+          }
+        },
+        {
+          "phase": "ask751-blank-plan",
+          "seconds": 58.0843768119812,
+          "gpu": {
+            "num": 12,
+            "first": "2026/12/15 15:36:35.884",
+            "last": "2026/12/15 15:37:30.898",
+            "median_utilization": 32.0,
+            "mean_watts": 95.14416666666666,
+            "max_memory_mib": 18100.0
+          }
+        }
+      ],
+      "verified_outputs": 6,
+      "files": [
+        "output/decoder-746/ask751/blank-plan/predictions.jsonl",
+        "output/decoder-746/ask751/blank-plan/summary.json",
+        "output/decoder-746/ask751/plain-plan/predictions.jsonl",
+        "output/decoder-746/ask751/plain-plan/summary.json",
+        "output/telemetry/ask751-blank-plan.csv",
+        "output/telemetry/ask751-plain-plan.csv"
+      ]
+    },
+    "ask751-isolation": {
+      "receipts": [
+        "ask751-isolation"
+      ],
+      "binding": "records/qwen-evidence/perception-question-751/isolation/ask751-isolation-selection.json",
+      "hardware": "NVIDIA A100-SXM4-80GB, 81920 MiB, 580.82.07",
+      "runtime": 85.16476249694824,
+      "elapsed": 85.16530895233154,
+      "phases": [
+        {
+          "phase": "ask751-isolation",
+          "seconds": 85.08489775657654,
+          "gpu": {
+            "num": 17,
+            "first": "2026/12/15 15:38:24.423",
+            "last": "2026/12/15 15:39:44.443",
+            "median_utilization": 34.0,
+            "mean_watts": 86.02470588235295,
+            "max_memory_mib": 18120.0
+          }
+        }
+      ],
+      "verified_outputs": 3,
+      "files": [
+        "output/decoder-746/ask751/isolation/predictions.jsonl",
+        "output/decoder-746/ask751/isolation/summary.json",
+        "output/telemetry/ask751-isolation.csv"
+      ]
+    },
+    "ask751-sufficiency": {
+      "receipts": [
+        "ask751-sufficiency"
+      ],
+      "binding": "records/qwen-evidence/perception-question-751/sufficiency/ask751-sufficiency-selection.json",
+      "hardware": "NVIDIA A100-SXM4-80GB, 81920 MiB, 580.82.07",
+      "runtime": 140.2107834815979,
+      "elapsed": 140.21136140823364,
+      "phases": [
+        {
+          "phase": "ask751-visible-check",
+          "seconds": 69.05912828445435,
+          "gpu": {
+            "num": 14,
+            "first": "2026/12/15 15:40:29.690",
+            "last": "2026/12/15 15:41:34.708",
+            "median_utilization": 31.0,
+            "mean_watts": 102.37,
+            "max_memory_mib": 18120.0
+          }
+        },
+        {
+          "phase": "ask751-text-check",
+          "seconds": 71.07219624519348,
+          "gpu": {
+            "num": 15,
+            "first": "2026/12/15 15:41:38.750",
+            "last": "2026/12/15 15:42:48.764",
+            "median_utilization": 31.0,
+            "mean_watts": 90.368,
+            "max_memory_mib": 18120.0
+          }
+        }
+      ],
+      "verified_outputs": 6,
+      "files": [
+        "output/decoder-746/ask751/text-check/predictions.jsonl",
+        "output/decoder-746/ask751/text-check/summary.json",
+        "output/decoder-746/ask751/visible-check/predictions.jsonl",
+        "output/decoder-746/ask751/visible-check/summary.json",
+        "output/telemetry/ask751-text-check.csv",
+        "output/telemetry/ask751-visible-check.csv"
+      ]
+    },
+    "ask751-legend": {
+      "receipts": [
+        "ask751-legend"
+      ],
+      "binding": "records/qwen-evidence/perception-question-751/legend/ask751-legend-selection.json",
+      "hardware": "NVIDIA A100-SXM4-80GB, 81920 MiB, 580.82.07",
+      "runtime": 71.17118167877197,
+      "elapsed": 71.17179369926453,
+      "phases": [
+        {
+          "phase": "ask751-legend-visible",
+          "seconds": 34.0489706993103,
+          "gpu": {
+            "num": 7,
+            "first": "2026/12/15 15:58:01.181",
+            "last": "2026/12/15 15:58:31.194",
+            "median_utilization": 0.0,
+            "mean_watts": 71.85571428571428,
+            "max_memory_mib": 18080.0
+          }
+        },
+        {
+          "phase": "ask751-legend-text",
+          "seconds": 37.039265155792236,
+          "gpu": {
+            "num": 8,
+            "first": "2026/12/15 15:58:35.232",
+            "last": "2026/12/15 15:59:10.245",
+            "median_utilization": 0.5,
+            "mean_watts": 72.44625,
+            "max_memory_mib": 18080.0
+          }
+        }
+      ],
+      "verified_outputs": 6,
+      "files": [
+        "output/decoder-746/ask751/legend-text/predictions.jsonl",
+        "output/decoder-746/ask751/legend-text/summary.json",
+        "output/decoder-746/ask751/legend-visible/predictions.jsonl",
+        "output/decoder-746/ask751/legend-visible/summary.json",
+        "output/telemetry/ask751-legend-text.csv",
+        "output/telemetry/ask751-legend-visible.csv"
+      ]
+    }
+  },
+  "verified_files": 36,
+  "bytes_returned": 553092,
+  "verified_inputs": 71,
+  "phase_count": 12,
+  "remote_s": 1667.5853085517883,
+  "active_name": "tensor-verdict-749",
+  "source_build": "f95907327ba816b6374abfddd1ba4f2301561abfdfe8bd33a17eaa931bed1dfd",
+  "new_language_checkpoints": [],
+  "weights_sha256": {},
+  "changed_default": false,
+  "previously_counted_bootstrap_s": 92.1589744091034,
+  "allocation_before": {
+    "observed_utc": "2026-12-15T15:09:47.343036+00:00",
+    "usage": [
+      "Current balance: 770.46 compute units",
+      "Usage rate: 13.10/hr",
+      "Active assignments: 1"
+    ],
+    "balance_cu": 770.46,
+    "none_active": false,
+    "named_session": "tensor-verdict-749",
+    "listed_hardware": "A100"
+  },
+  "account_before_legend": {
+    "observed_utc": "2026-12-15T15:55:26.220095+00:00",
+    "usage": [
+      "Current balance: 760.65 compute units",
+      "Usage rate: 13.10/hr",
+      "Active assignments: 1"
+    ],
+    "balance_cu": 760.65,
+    "none_active": false,
+    "named_session": "tensor-verdict-749",
+    "listed_hardware": "A100"
+  },
+  "account_after": {
+    "observed_utc": "2026-12-15T15:59:27.934203+00:00",
+    "usage": [
+      "Current balance: 759.56 compute units",
+      "Usage rate: 13.10/hr",
+      "Active assignments: 1"
+    ],
+    "balance_cu": 759.56,
+    "none_active": false,
+    "named_session": "tensor-verdict-749",
+    "listed_hardware": "A100"
+  },
+  "usage_difference": 10.9,
+  "total_difference_since_749": 51.16,
+  "billing": "Reused existing A100. No duplicate setup charge. Includes account usage during analysis, transfer and the delayed sufficiency receipt. No new inference needed for recovery. No stop requested. All stages are inference and leave the serving weights unchanged.",
+  "costs": {
+    "plan": {
+      "source": "records/qwen-evidence/perception-question-751/gpu/ask751/plan",
+      "sha256": "36fb93e7865634cc984aa0262fa5918fd998356519f14a9d52c0f5a344c418e1",
+      "seconds": 41.6292160489993,
+      "setup": 13.377983309999763,
+      "peak_bytes": 18414229504,
+      "input_tokens": 24850,
+      "output_tokens": 686,
+      "stop": {
+        "eos": 16
+      }
+    },
+    "control": {
+      "source": "records/qwen-evidence/perception-question-751/gpu/ask751/control",
+      "sha256": "65776e869d53fdefea4c11497e8d55f1d08787d85e4c23e83ee8e3d5a283f8cb",
+      "seconds": 93.35937621700032,
+      "setup": 13.411529138000333,
+      "peak_bytes": 18411878912,
+      "input_tokens": 24610,
+      "output_tokens": 1642,
+      "stop": {
+        "eos": 16
+      }
+    },
+    "visible": {
+      "source": "records/qwen-evidence/perception-question-751/gpu/ask751/visible",
+      "sha256": "244b4dde79d2425d807e1b6d1648a7facc4f05f6571a1fa1475d5d455199e584",
+      "seconds": 329.102335091,
+      "setup": 13.464836658999047,
+      "peak_bytes": 18384126464,
+      "input_tokens": 50240,
+      "output_tokens": 4565,
+      "stop": {
+        "eos": 31,
+        "length": 1
+      }
+    },
+    "text": {
+      "source": "records/qwen-evidence/perception-question-751/gpu/ask751/text",
+      "sha256": "c6623096b0ddb21acdc9955fc775eda77a69a7b390e18f1c9c3735b4c882aa2e",
+      "seconds": 315.8917711489994,
+      "setup": 13.36575706199983,
+      "peak_bytes": 18384125952,
+      "input_tokens": 50240,
+      "output_tokens": 4303,
+      "stop": {
+        "eos": 32
+      }
+    },
+    "masked": {
+      "source": "records/qwen-evidence/perception-question-751/gpu/ask751/masked",
+      "sha256": "5c96198ba40e143da057f3fe9b3a7265c0c722b35d4bd9e05a074066bdb38930",
+      "seconds": 362.7312835190005,
+      "setup": 13.512328830000115,
+      "peak_bytes": 18384126464,
+      "input_tokens": 50240,
+      "output_tokens": 5306,
+      "stop": {
+        "eos": 30,
+        "length": 2
+      }
+    },
+    "plain-plan": {
+      "source": "records/qwen-evidence/perception-question-751/gpu/ask751/plain-plan",
+      "sha256": "b74e4d35f73ba32f05e366e3b2e28942f23e593da9df17d59c696437a04ddfe8",
+      "seconds": 42.97151205599948,
+      "setup": 13.649859875000402,
+      "peak_bytes": 18414228992,
+      "input_tokens": 24850,
+      "output_tokens": 714,
+      "stop": {
+        "eos": 16
+      }
+    },
+    "blank-plan": {
+      "source": "records/qwen-evidence/perception-question-751/gpu/ask751/blank-plan",
+      "sha256": "143eb33299b1be5ed5f8937091fb0592396ef7b1f0da513d4e9121a4f74a1e1c",
+      "seconds": 36.53213476199926,
+      "setup": 13.700406039999507,
+      "peak_bytes": 18414229504,
+      "input_tokens": 24850,
+      "output_tokens": 610,
+      "stop": {
+        "eos": 16
+      }
+    },
+    "isolation": {
+      "source": "records/qwen-evidence/perception-question-751/gpu/ask751/isolation",
+      "sha256": "a8c9bb1a854ccf3beb63c6c2004b35ea3d16b99864f7e62b537c677971a279ed",
+      "seconds": 63.6873006249989,
+      "setup": 13.66110257499895,
+      "peak_bytes": 18416265216,
+      "input_tokens": 18068,
+      "output_tokens": 1106,
+      "stop": {
+        "eos": 8
+      }
+    },
+    "visible-check": {
+      "source": "records/qwen-evidence/perception-question-751/gpu/ask751/visible-check",
+      "sha256": "f689d70266b80b96fe2b6394e46194066412a9149d12d136f16bffe5536a9c32",
+      "seconds": 47.17557408100038,
+      "setup": 13.48649901600038,
+      "peak_bytes": 18419353088,
+      "input_tokens": 25328,
+      "output_tokens": 801,
+      "stop": {
+        "eos": 16
+      }
+    },
+    "text-check": {
+      "source": "records/qwen-evidence/perception-question-751/gpu/ask751/text-check",
+      "sha256": "dc73bec65739e2659880928d82f967839c86bae2866b70de2657c0e1c4d02250",
+      "seconds": 50.04765490199861,
+      "setup": 13.545594537001307,
+      "peak_bytes": 18419352576,
+      "input_tokens": 25328,
+      "output_tokens": 851,
+      "stop": {
+        "eos": 16
+      }
+    },
+    "legend-visible": {
+      "source": "records/qwen-evidence/perception-question-751/gpu/ask751/legend-visible",
+      "sha256": "6f97523fd485dec585c7938ad8b594d2d94ddb9d901f4b30a43885d32eeb8367",
+      "seconds": 13.253676293999888,
+      "setup": 13.458557336998638,
+      "peak_bytes": 18389431808,
+      "input_tokens": 8772,
+      "output_tokens": 191,
+      "stop": {
+        "eos": 4
+      }
+    },
+    "legend-text": {
+      "source": "records/qwen-evidence/perception-question-751/gpu/ask751/legend-text",
+      "sha256": "f9d9b5c28b505b43301841278098ac307bb014279cd1e48035b921fb50a4c657",
+      "seconds": 15.201598730000114,
+      "setup": 13.545380016999843,
+      "peak_bytes": 18389431296,
+      "input_tokens": 8772,
+      "output_tokens": 225,
+      "stop": {
+        "eos": 4
+      }
+    }
+  }
+}

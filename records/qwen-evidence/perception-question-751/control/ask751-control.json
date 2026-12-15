@@ -1,0 +1,30 @@
+[
+  {
+    "name": "ask751-control",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-question-751/control",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--batch-size",
+      "1",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--open-tokens",
+      "384",
+      "--out",
+      "output/decoder-746/ask751/control"
+    ],
+    "requires": [
+      "output/decoder-746/ask751/control/summary.json",
+      "output/decoder-746/ask751/control/predictions.jsonl"
+    ],
+    "telemetry": true
+  }
+]

@@ -1,0 +1,637 @@
+{
+  "criterion": "Post hoc exact row checks on ALL the same-source visible replies to the questions independently marked valid, neutral and discriminating in both topic readings. Not substituted for anonymous grades. Extrema use only observed values, with no sequence semantics inside an unordered cell.",
+  "examples": {
+    "unordered-1994-01-03/original/q0": {
+      "topic": "How do the weekly return distributions of the \"Smoke\" and \"Coal\" industries compare to those of \"Food\" and \"Util\" in terms of their frequency of extreme positive outliers during the 1994 period?",
+      "reply": "The \"Smoke\" and \"Coal\" industries exhibit significantly more frequent extreme positive outliers than \"Food\" and \"Util,\" as evidenced by \"Smoke\" reaching 3.18% and \"Coal\" reaching 2.96% in the first week, whereas the latter two industries show no returns exceeding 1.0% in either week. This contrast highlights that the former group experienced much higher volatility with occasional strong gains, while the \"Food\" and \"Util\" distributions remained tightly clustered near zero or negative values throughout the observed period.",
+      "measurements": {
+        "Food": [
+          {
+            "week_end": "1994-01-07",
+            "values": [
+              0.8,
+              0.34,
+              -0.48,
+              0.03,
+              0.89
+            ],
+            "maximum": 0.89,
+            "above_one": 0
+          },
+          {
+            "week_end": "1994-01-14",
+            "values": [
+              1.02,
+              -0.68,
+              -0.31,
+              -0.83,
+              -0.28
+            ],
+            "maximum": 1.02,
+            "above_one": 1
+          }
+        ],
+        "Smoke": [
+          {
+            "week_end": "1994-01-07",
+            "values": [
+              3.18,
+              0.11,
+              1.03,
+              -0.46,
+              1.76
+            ],
+            "maximum": 3.18,
+            "above_one": 3
+          },
+          {
+            "week_end": "1994-01-14",
+            "values": [
+              0.28,
+              -0.39,
+              0.07,
+              0.31,
+              0.91
+            ],
+            "maximum": 0.91,
+            "above_one": 0
+          }
+        ],
+        "Coal": [
+          {
+            "week_end": "1994-01-07",
+            "values": [
+              -2.31,
+              -0.66,
+              0.07,
+              2.96,
+              1.37
+            ],
+            "maximum": 2.96,
+            "above_one": 2
+          },
+          {
+            "week_end": "1994-01-14",
+            "values": [
+              0.18,
+              -0.39,
+              -2.18,
+              0.39,
+              -1.35
+            ],
+            "maximum": 0.39,
+            "above_one": 0
+          }
+        ],
+        "Util": [
+          {
+            "week_end": "1994-01-07",
+            "values": [
+              -0.79,
+              -0.09,
+              -0.48,
+              -0.97,
+              0.28
+            ],
+            "maximum": 0.28,
+            "above_one": 0
+          },
+          {
+            "week_end": "1994-01-14",
+            "values": [
+              0.33,
+              -0.66,
+              0.02,
+              -0.76,
+              0.07
+            ],
+            "maximum": 0.33,
+            "above_one": 0
+          }
+        ]
+      },
+      "comment": "Food reaches 1.02 in week two. The answer denies that Food or Util ever exceeds one, despite quoting the Smoke and Coal highs correctly."
+    },
+    "unordered-1994-01-03/changed/q1": {
+      "topic": "How do the distributions of weekly returns differ between industries that experienced extreme positive outliers in the first week versus those that did not, and does this distinction predict the presence of similarly extreme returns in the following week?",
+      "reply": "Industries with extreme positive outliers in the first week, such as Steel (4.08%) and Mines (2.96%), do not consistently exhibit similarly extreme returns in the following week, as their second-week values revert to moderate levels (e.g., Steel drops to 1.13% and Mines to 1.02%). Conversely, industries without first-week outliers, like Carry and Autos, can still generate significant positive returns in the second week (3.18% and 2.67% respectively), indicating that extreme first-week performance does not reliably predict the presence or absence of extreme returns in the subsequent week.",
+      "measurements": {
+        "Steel": [
+          {
+            "week_end": "1994-01-07",
+            "values": [
+              4.08,
+              0.03,
+              -0.88,
+              0.92,
+              -2.22
+            ],
+            "maximum": 4.08,
+            "above_one": 1
+          },
+          {
+            "week_end": "1994-01-14",
+            "values": [
+              0.37,
+              -0.03,
+              0.44,
+              0.06,
+              1.13
+            ],
+            "maximum": 1.13,
+            "above_one": 1
+          }
+        ],
+        "Autos": [
+          {
+            "week_end": "1994-01-07",
+            "values": [
+              -0.42,
+              1.58,
+              0.11,
+              0.43,
+              1.0
+            ],
+            "maximum": 1.58,
+            "above_one": 1
+          },
+          {
+            "week_end": "1994-01-14",
+            "values": [
+              2.67,
+              0.77,
+              -0.48,
+              0.82,
+              1.3
+            ],
+            "maximum": 2.67,
+            "above_one": 2
+          }
+        ],
+        "Carry": [
+          {
+            "week_end": "1994-01-07",
+            "values": [
+              0.94,
+              0.78,
+              1.37,
+              -0.18,
+              -0.43
+            ],
+            "maximum": 1.37,
+            "above_one": 1
+          },
+          {
+            "week_end": "1994-01-14",
+            "values": [
+              3.18,
+              0.11,
+              1.03,
+              -0.46,
+              1.76
+            ],
+            "maximum": 3.18,
+            "above_one": 3
+          }
+        ],
+        "Mines": [
+          {
+            "week_end": "1994-01-07",
+            "values": [
+              -2.31,
+              -0.66,
+              0.07,
+              2.96,
+              1.37
+            ],
+            "maximum": 2.96,
+            "above_one": 2
+          },
+          {
+            "week_end": "1994-01-14",
+            "values": [
+              1.02,
+              -0.14,
+              0.2,
+              -0.04,
+              0.81
+            ],
+            "maximum": 1.02,
+            "above_one": 1
+          }
+        ]
+      },
+      "comment": "All eight weekly maxima for the four named industries are included. Calling particular observations extreme requires a convention. Two weeks do not establish out-of-sample predictability."
+    },
+    "daily-1994-04-04/changed/q3": {
+      "topic": "How do the daily return patterns of the \"Food\" and \"Beer\" industries diverge or converge relative to the broader market movements across the observed trading days?",
+      "reply": "The \"Food\" and \"Beer\" industries exhibit highly synchronized daily movements, as evidenced by their nearly identical returns on April 4th (-0.1 vs. -0.12) and April 6th (-2.14 vs. 0.45, both showing significant volatility relative to their peers). While they diverge slightly on April 5th (1.83 vs. 0.59) and April 7th (0.96 vs. 1.01), their overall patterns remain closely correlated, suggesting they respond similarly to broader market forces during this period.",
+      "measurements": {
+        "dates": [
+          "1994-04-04",
+          "1994-04-05",
+          "1994-04-06",
+          "1994-04-07",
+          "1994-04-08"
+        ],
+        "Food": [
+          -0.1,
+          1.83,
+          -2.14,
+          0.96,
+          -1.81
+        ],
+        "Beer": [
+          -0.12,
+          0.59,
+          0.45,
+          1.01,
+          -0.9
+        ],
+        "pearson": 0.588046229849585,
+        "absolute_gap": [
+          0.02,
+          1.24,
+          2.59,
+          0.05,
+          0.91
+        ]
+      },
+      "comment": "The April 6 numbers are cited correctly but have opposite signs and differ by 2.59 percentage points. The description calls them nearly identical."
+    },
+    "two-fields-1994-07-11/original/q4": {
+      "topic": "How do the daily returns of the market-cap-weighted industry portfolios (Field F) compare to those of the equally-weighted portfolios (Field G) across these specific dates, and what does this divergence suggest about the relative performance of large-cap versus small-cap stocks within each sector during this period?",
+      "reply": "Across the observed dates, the market-cap-weighted portfolios (Field F) generally outperformed the equally-weighted portfolios (Field G) in sectors like Coal, Autos, and Steel, suggesting that large-cap stocks within these industries drove returns more than their smaller counterparts. Conversely, in sectors such as Food and Smoke, the equally-weighted portfolios often posted higher or more volatile returns, indicating that small-cap stocks within those sectors outperformed the larger firms during this period.",
+      "measurements": {
+        "dates": [
+          "1994-07-11",
+          "1994-07-12",
+          "1994-07-13",
+          "1994-07-14",
+          "1994-07-15"
+        ],
+        "definitions": {
+          "F": "Daily industry portfolio return with stocks weighted by market capitalization. Raw percentage points. True mask means observed, false means missing.",
+          "G": "Daily industry portfolio return with stocks weighted equally. Raw percentage points. True mask means observed, false means missing."
+        },
+        "cap_label": "F",
+        "equal_label": "G",
+        "observed": {
+          "Food": {
+            "cap": [
+              0.08,
+              -0.3,
+              -0.05,
+              1.4,
+              0.51
+            ],
+            "equal": [
+              -1.08,
+              1.27,
+              0.42,
+              0.07,
+              0.36
+            ],
+            "cap_above": 3,
+            "cap_below": 2
+          },
+          "Smoke": {
+            "cap": [
+              -0.39,
+              -0.01,
+              -0.8,
+              0.95,
+              0.93
+            ],
+            "equal": [
+              -0.06,
+              -1.34,
+              -0.67,
+              4.05,
+              1.58
+            ],
+            "cap_above": 1,
+            "cap_below": 4
+          },
+          "Steel": {
+            "cap": [
+              -0.58,
+              1.09,
+              0.73,
+              1.25,
+              0.75
+            ],
+            "equal": [
+              -0.14,
+              0.64,
+              0.37,
+              1.54,
+              0.88
+            ],
+            "cap_above": 2,
+            "cap_below": 3
+          },
+          "Autos": {
+            "cap": [
+              -0.62,
+              1.47,
+              1.38,
+              -0.2,
+              -0.53
+            ],
+            "equal": [
+              0.3,
+              -0.12,
+              1.11,
+              0.73,
+              0.69
+            ],
+            "cap_above": 2,
+            "cap_below": 3
+          },
+          "Coal": {
+            "cap": [
+              -2.34,
+              1.11,
+              0.01,
+              0.24,
+              2.15
+            ],
+            "equal": [
+              0.62,
+              1.29,
+              0.67,
+              0.32,
+              2.97
+            ],
+            "cap_above": 0,
+            "cap_below": 5
+          }
+        }
+      },
+      "comment": "Same baskets under two weighting schemes. The two columns are not observed disjoint size portfolios. Their return difference can offer evidence of a weighting effect but does not identify separate size portfolio returns or individual causes."
+    },
+    "two-fields-1994-07-11/changed/q5": {
+      "topic": "How do the daily returns of the market-cap-weighted industry portfolios (Field F) compare to those of the equally-weighted portfolios (Field G) across these specific dates, and what does this divergence suggest about the relative performance of large-cap versus small-cap stocks within each sector?",
+      "reply": "Across the observed dates, the market-cap-weighted portfolios (Field F) and equally-weighted portfolios (Field G) frequently diverge, indicating that large-cap and small-cap stocks within the same sector often perform differently; for instance, on 1994-07-14, the \"Chems\" sector returned 2.15% in F versus 4.05% in G, while \"Steel\" returned 0.99% in F versus only 0.06% in G. This pattern suggests that small-cap stocks (represented by Field G) outperformed large-cap stocks (Field F) in sectors like Chemicals and Steel on that day, whereas large-caps led in others like Food (0.32% vs -0.47%) and Beer (0.51% vs 0.48%).",
+      "measurements": {
+        "dates": [
+          "1994-07-11",
+          "1994-07-12",
+          "1994-07-13",
+          "1994-07-14",
+          "1994-07-15"
+        ],
+        "definitions": {
+          "F": "Daily industry portfolio return with stocks weighted by market capitalization. Raw percentage points. True mask means observed, false means missing.",
+          "G": "Daily industry portfolio return with stocks weighted equally. Raw percentage points. True mask means observed, false means missing."
+        },
+        "cap_label": "F",
+        "equal_label": "G",
+        "observed": {
+          "Food": {
+            "cap": [
+              0.32,
+              -0.2,
+              -0.39,
+              1.1,
+              0.09
+            ],
+            "equal": [
+              -0.47,
+              0.24,
+              0.92,
+              0.15,
+              0.22
+            ],
+            "cap_above": 2,
+            "cap_below": 3
+          },
+          "Beer": {
+            "cap": [
+              0.51,
+              -0.59,
+              -0.48,
+              0.26,
+              1.18
+            ],
+            "equal": [
+              0.48,
+              0.88,
+              -0.06,
+              1.02,
+              0.67
+            ],
+            "cap_above": 2,
+            "cap_below": 3
+          },
+          "Chems": {
+            "cap": [
+              -0.01,
+              -0.42,
+              0.73,
+              2.15,
+              0.01
+            ],
+            "equal": [
+              1.54,
+              -0.31,
+              0.46,
+              4.05,
+              0.44
+            ],
+            "cap_above": 1,
+            "cap_below": 4
+          },
+          "Steel": {
+            "cap": [
+              -0.16,
+              0.06,
+              0.32,
+              0.99,
+              1.11
+            ],
+            "equal": [
+              -0.19,
+              0.43,
+              0.93,
+              0.06,
+              0.32
+            ],
+            "cap_above": 3,
+            "cap_below": 2
+          }
+        }
+      },
+      "comment": "Same baskets under two weighting schemes. The two columns are not observed disjoint size portfolios. Their return difference can offer evidence of a weighting effect but does not identify separate size portfolio returns or individual causes."
+    },
+    "two-fields-1995-07-10/changed/q13": {
+      "topic": "How do the daily returns of the market-cap-weighted industry portfolios (Field G) diverge from those of the equally-weighted portfolios (Field F) across different sectors, and what does this divergence suggest about the relative performance of large-cap versus small-cap stocks within those industries during this specific week in July 1995?",
+      "reply": "During this week in July 1995, the market-cap-weighted portfolios (Field G) consistently outperformed the equally-weighted portfolios (Field F) in capital-intensive sectors like \"FabPr\" (2.34 vs. 1.99) and \"Trans\" (1.65 vs. 1.56), suggesting that large-cap stocks within these industries drove the majority of the returns. Conversely, in sectors such as \"Hshld\" and \"Meals,\" the equally-weighted portfolios showed stronger relative performance or narrower gaps, indicating that smaller constituents within those industries contributed more significantly to the sector's total return than their larger peers.",
+      "measurements": {
+        "dates": [
+          "1995-07-10",
+          "1995-07-11",
+          "1995-07-12",
+          "1995-07-13",
+          "1995-07-14"
+        ],
+        "definitions": {
+          "F": "Daily industry portfolio return with stocks weighted equally. Raw percentage points. True mask means observed, false means missing.",
+          "G": "Daily industry portfolio return with stocks weighted by market capitalization. Raw percentage points. True mask means observed, false means missing."
+        },
+        "cap_label": "G",
+        "equal_label": "F",
+        "observed": {
+          "Hshld": {
+            "cap": [
+              1.23,
+              1.48,
+              0.46,
+              -0.46,
+              -0.82
+            ],
+            "equal": [
+              0.42,
+              -2.62,
+              2.66,
+              -0.36,
+              1.28
+            ],
+            "cap_above": 2,
+            "cap_below": 3
+          },
+          "FabPr": {
+            "cap": [
+              2.34,
+              -0.11,
+              0.34,
+              0.19,
+              -0.79
+            ],
+            "equal": [
+              0.56,
+              1.99,
+              1.2,
+              0.15,
+              0.22
+            ],
+            "cap_above": 2,
+            "cap_below": 3
+          },
+          "Trans": {
+            "cap": [
+              1.65,
+              -0.55,
+              0.76,
+              1.32,
+              -0.53
+            ],
+            "equal": [
+              1.56,
+              1.13,
+              1.55,
+              0.18,
+              -0.67
+            ],
+            "cap_above": 3,
+            "cap_below": 2
+          },
+          "Meals": {
+            "cap": [
+              0.26,
+              -0.93,
+              1.9,
+              0.38,
+              -1.43
+            ],
+            "equal": [
+              1.67,
+              0.95,
+              0.48,
+              0.56,
+              2.28
+            ],
+            "cap_above": 1,
+            "cap_below": 4
+          }
+        }
+      },
+      "comment": "Same baskets under two weighting schemes. The two columns are not observed disjoint size portfolios. Their return difference can offer evidence of a weighting effect but does not identify separate size portfolio returns or individual causes."
+    },
+    "treasury-1995-10-02/original/q14": {
+      "topic": "How does the slope of the yield curve, defined by the difference between long-term and short-term Treasury rates, evolve over this five-day period?",
+      "reply": "Over the five-day period, the yield curve flattens as the gap between long-term and short-term rates narrows, evidenced by the 30-year yield dropping from 6.48% to 6.43% while the 1-month rate remains missing but the 3-month rate falls from 5.53% to 5.47%. This indicates a compression in the spread between maturities, with the 10-year yield declining from 6.15% to 6.06% and the 20-year yield decreasing from 6.61% to 6.51%.",
+      "measurements": {
+        "dates": [
+          "1995-10-02",
+          "1995-10-03",
+          "1995-10-04",
+          "1995-10-05",
+          "1995-10-06"
+        ],
+        "quoted_rows": {
+          "1-month": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "3-month": [
+            5.53,
+            5.51,
+            5.47,
+            5.44,
+            5.47
+          ],
+          "10-year": [
+            6.15,
+            6.13,
+            6.12,
+            6.06,
+            6.06
+          ],
+          "20-year": [
+            6.61,
+            6.57,
+            6.54,
+            6.53,
+            6.51
+          ],
+          "30-year": [
+            6.48,
+            6.46,
+            6.44,
+            6.43,
+            6.43
+          ]
+        },
+        "spreads_over_3_month_pp": {
+          "30-year": [
+            0.95,
+            0.95,
+            0.97,
+            0.99,
+            0.96
+          ],
+          "20-year": [
+            1.08,
+            1.06,
+            1.07,
+            1.09,
+            1.04
+          ],
+          "10-year": [
+            0.62,
+            0.62,
+            0.65,
+            0.62,
+            0.59
+          ]
+        }
+      },
+      "comment": "The 30-year minus 3-month spread rises from 0.95 to 0.96 pp. Both 10-year and 20-year spreads against 3-month narrow. The scoped statements differ even when underlying quotes are accurate."
+    }
+  }
+}

@@ -1,0 +1,759 @@
+{
+  "readings": {
+    "primary": {
+      "datasets": {
+        "parent": {
+          "relationship_correct": 16,
+          "accepted": 7,
+          "answered": 7,
+          "false_quote": 3,
+          "false_direction_or_scope": 6,
+          "unsupported_inference": 4,
+          "on_topic": 16,
+          "specific_support": 16,
+          "two_sentences": 16,
+          "abstained": 0,
+          "single": 7,
+          "n": 16,
+          "finished": 16
+        },
+        "control": {
+          "relationship_correct": 14,
+          "accepted": 5,
+          "answered": 5,
+          "false_quote": 7,
+          "false_direction_or_scope": 11,
+          "unsupported_inference": 5,
+          "on_topic": 16,
+          "specific_support": 16,
+          "two_sentences": 16,
+          "abstained": 1,
+          "single": 5,
+          "n": 16,
+          "finished": 16
+        },
+        "visible": {
+          "relationship_correct": 24,
+          "accepted": 1,
+          "answered": 1,
+          "false_quote": 12,
+          "false_direction_or_scope": 26,
+          "unsupported_inference": 23,
+          "on_topic": 20,
+          "specific_support": 29,
+          "two_sentences": 29,
+          "abstained": 2,
+          "single": 2,
+          "n": 32,
+          "finished": 31
+        },
+        "text": {
+          "relationship_correct": 22,
+          "accepted": 1,
+          "answered": 1,
+          "false_quote": 12,
+          "false_direction_or_scope": 25,
+          "unsupported_inference": 25,
+          "on_topic": 24,
+          "specific_support": 30,
+          "two_sentences": 30,
+          "abstained": 3,
+          "single": 1,
+          "n": 32,
+          "finished": 32
+        },
+        "masked": {
+          "relationship_correct": 4,
+          "accepted": 0,
+          "answered": 0,
+          "false_quote": 32,
+          "false_direction_or_scope": 26,
+          "unsupported_inference": 22,
+          "on_topic": 22,
+          "specific_support": 30,
+          "two_sentences": 28,
+          "abstained": 24,
+          "single": 0,
+          "n": 32,
+          "finished": 30
+        }
+      },
+      "by_own_input": {
+        "parent": {
+          "accepted": 7,
+          "answered": 7,
+          "strict": 7,
+          "on_topic": 16,
+          "specific": 16,
+          "complete": 16,
+          "two_sentences": 16,
+          "two_sided_windows": 2
+        },
+        "control": {
+          "accepted": 5,
+          "answered": 5,
+          "strict": 5,
+          "on_topic": 16,
+          "specific": 16,
+          "complete": 16,
+          "two_sentences": 16,
+          "two_sided_windows": 1
+        },
+        "visible": {
+          "accepted": 0,
+          "answered": 0,
+          "strict": 0,
+          "on_topic": 9,
+          "specific": 15,
+          "complete": 16,
+          "two_sentences": 15,
+          "other_accepted": 1,
+          "other_answered": 1,
+          "both_accepted": 0,
+          "both": 0,
+          "transport": 0,
+          "informative_only": {
+            "accepted": 0,
+            "answered": 0,
+            "other_accepted": 0,
+            "other_answered": 0,
+            "both_accepted": 0,
+            "both": 0,
+            "n": 7
+          }
+        },
+        "text": {
+          "accepted": 0,
+          "answered": 0,
+          "strict": 0,
+          "on_topic": 11,
+          "specific": 15,
+          "complete": 16,
+          "two_sentences": 15,
+          "other_accepted": 1,
+          "other_answered": 1,
+          "both_accepted": 0,
+          "both": 0,
+          "transport": 0,
+          "informative_only": {
+            "accepted": 0,
+            "answered": 0,
+            "other_accepted": 0,
+            "other_answered": 0,
+            "both_accepted": 0,
+            "both": 0,
+            "n": 7
+          }
+        },
+        "masked": {
+          "accepted": 0,
+          "answered": 0,
+          "strict": 0,
+          "on_topic": 11,
+          "specific": 15,
+          "complete": 15,
+          "two_sentences": 14,
+          "other_accepted": 0,
+          "other_answered": 0,
+          "both_accepted": 0,
+          "both": 0,
+          "transport": 0,
+          "informative_only": {
+            "accepted": 0,
+            "answered": 0,
+            "other_accepted": 0,
+            "other_answered": 0,
+            "both_accepted": 0,
+            "both": 0,
+            "n": 7
+          }
+        }
+      },
+      "paired": {
+        "visible_minus_control": {
+          "accepted": {
+            "extra": 0,
+            "lost": 5,
+            "window_differences": {
+              "unordered-1994-01-03": -1,
+              "daily-1994-04-04": -2,
+              "two-fields-1994-07-11": 0,
+              "treasury-1994-10-03": -1,
+              "unordered-1995-01-09": 0,
+              "daily-1995-04-03": 0,
+              "two-fields-1995-07-10": 0,
+              "treasury-1995-10-02": -1
+            },
+            "paired_delta": -0.3125,
+            "descriptive_two_sided": 0.125
+          },
+          "answered": {
+            "extra": 0,
+            "lost": 5,
+            "window_differences": {
+              "unordered-1994-01-03": -1,
+              "daily-1994-04-04": -2,
+              "two-fields-1994-07-11": 0,
+              "treasury-1994-10-03": -1,
+              "unordered-1995-01-09": 0,
+              "daily-1995-04-03": 0,
+              "two-fields-1995-07-10": 0,
+              "treasury-1995-10-02": -1
+            },
+            "paired_delta": -0.3125,
+            "descriptive_two_sided": 0.125
+          },
+          "strict": {
+            "extra": 0,
+            "lost": 5,
+            "window_differences": {
+              "unordered-1994-01-03": -1,
+              "daily-1994-04-04": -2,
+              "two-fields-1994-07-11": 0,
+              "treasury-1994-10-03": -1,
+              "unordered-1995-01-09": 0,
+              "daily-1995-04-03": 0,
+              "two-fields-1995-07-10": 0,
+              "treasury-1995-10-02": -1
+            },
+            "paired_delta": -0.3125,
+            "descriptive_two_sided": 0.125
+          }
+        },
+        "visible_minus_text": {
+          "accepted": {
+            "extra": 0,
+            "lost": 0,
+            "window_differences": {
+              "unordered-1994-01-03": 0,
+              "daily-1994-04-04": 0,
+              "two-fields-1994-07-11": 0,
+              "treasury-1994-10-03": 0,
+              "unordered-1995-01-09": 0,
+              "daily-1995-04-03": 0,
+              "two-fields-1995-07-10": 0,
+              "treasury-1995-10-02": 0
+            },
+            "paired_delta": 0.0,
+            "descriptive_two_sided": 1.0
+          },
+          "answered": {
+            "extra": 0,
+            "lost": 0,
+            "window_differences": {
+              "unordered-1994-01-03": 0,
+              "daily-1994-04-04": 0,
+              "two-fields-1994-07-11": 0,
+              "treasury-1994-10-03": 0,
+              "unordered-1995-01-09": 0,
+              "daily-1995-04-03": 0,
+              "two-fields-1995-07-10": 0,
+              "treasury-1995-10-02": 0
+            },
+            "paired_delta": 0.0,
+            "descriptive_two_sided": 1.0
+          },
+          "strict": {
+            "extra": 0,
+            "lost": 0,
+            "window_differences": {
+              "unordered-1994-01-03": 0,
+              "daily-1994-04-04": 0,
+              "two-fields-1994-07-11": 0,
+              "treasury-1994-10-03": 0,
+              "unordered-1995-01-09": 0,
+              "daily-1995-04-03": 0,
+              "two-fields-1995-07-10": 0,
+              "treasury-1995-10-02": 0
+            },
+            "paired_delta": 0.0,
+            "descriptive_two_sided": 1.0
+          }
+        },
+        "visible_minus_masked": {
+          "accepted": {
+            "extra": 0,
+            "lost": 0,
+            "window_differences": {
+              "unordered-1994-01-03": 0,
+              "daily-1994-04-04": 0,
+              "two-fields-1994-07-11": 0,
+              "treasury-1994-10-03": 0,
+              "unordered-1995-01-09": 0,
+              "daily-1995-04-03": 0,
+              "two-fields-1995-07-10": 0,
+              "treasury-1995-10-02": 0
+            },
+            "paired_delta": 0.0,
+            "descriptive_two_sided": 1.0
+          },
+          "answered": {
+            "extra": 0,
+            "lost": 0,
+            "window_differences": {
+              "unordered-1994-01-03": 0,
+              "daily-1994-04-04": 0,
+              "two-fields-1994-07-11": 0,
+              "treasury-1994-10-03": 0,
+              "unordered-1995-01-09": 0,
+              "daily-1995-04-03": 0,
+              "two-fields-1995-07-10": 0,
+              "treasury-1995-10-02": 0
+            },
+            "paired_delta": 0.0,
+            "descriptive_two_sided": 1.0
+          },
+          "strict": {
+            "extra": 0,
+            "lost": 0,
+            "window_differences": {
+              "unordered-1994-01-03": 0,
+              "daily-1994-04-04": 0,
+              "two-fields-1994-07-11": 0,
+              "treasury-1994-10-03": 0,
+              "unordered-1995-01-09": 0,
+              "daily-1995-04-03": 0,
+              "two-fields-1995-07-10": 0,
+              "treasury-1995-10-02": 0
+            },
+            "paired_delta": 0.0,
+            "descriptive_two_sided": 1.0
+          }
+        },
+        "control_minus_parent": {
+          "accepted": {
+            "extra": 1,
+            "lost": 3,
+            "window_differences": {
+              "unordered-1994-01-03": -1,
+              "daily-1994-04-04": 0,
+              "two-fields-1994-07-11": 0,
+              "treasury-1994-10-03": 1,
+              "unordered-1995-01-09": -1,
+              "daily-1995-04-03": 0,
+              "two-fields-1995-07-10": -1,
+              "treasury-1995-10-02": 0
+            },
+            "paired_delta": -0.125,
+            "descriptive_two_sided": 0.625
+          },
+          "answered": {
+            "extra": 1,
+            "lost": 3,
+            "window_differences": {
+              "unordered-1994-01-03": -1,
+              "daily-1994-04-04": 0,
+              "two-fields-1994-07-11": 0,
+              "treasury-1994-10-03": 1,
+              "unordered-1995-01-09": -1,
+              "daily-1995-04-03": 0,
+              "two-fields-1995-07-10": -1,
+              "treasury-1995-10-02": 0
+            },
+            "paired_delta": -0.125,
+            "descriptive_two_sided": 0.625
+          },
+          "strict": {
+            "extra": 1,
+            "lost": 3,
+            "window_differences": {
+              "unordered-1994-01-03": -1,
+              "daily-1994-04-04": 0,
+              "two-fields-1994-07-11": 0,
+              "treasury-1994-10-03": 1,
+              "unordered-1995-01-09": -1,
+              "daily-1995-04-03": 0,
+              "two-fields-1995-07-10": -1,
+              "treasury-1995-10-02": 0
+            },
+            "paired_delta": -0.125,
+            "descriptive_two_sided": 0.625
+          }
+        }
+      }
+    },
+    "replicate": {
+      "datasets": {
+        "parent": {
+          "relationship_correct": 15,
+          "accepted": 6,
+          "answered": 6,
+          "false_quote": 3,
+          "false_direction_or_scope": 6,
+          "unsupported_inference": 4,
+          "on_topic": 16,
+          "specific_support": 16,
+          "two_sentences": 16,
+          "abstained": 1,
+          "single": 7,
+          "n": 16,
+          "finished": 16
+        },
+        "control": {
+          "relationship_correct": 15,
+          "accepted": 5,
+          "answered": 5,
+          "false_quote": 7,
+          "false_direction_or_scope": 11,
+          "unsupported_inference": 5,
+          "on_topic": 16,
+          "specific_support": 16,
+          "two_sentences": 16,
+          "abstained": 0,
+          "single": 5,
+          "n": 16,
+          "finished": 16
+        },
+        "visible": {
+          "relationship_correct": 22,
+          "accepted": 1,
+          "answered": 1,
+          "false_quote": 12,
+          "false_direction_or_scope": 26,
+          "unsupported_inference": 23,
+          "on_topic": 20,
+          "specific_support": 29,
+          "two_sentences": 29,
+          "abstained": 3,
+          "single": 2,
+          "n": 32,
+          "finished": 31
+        },
+        "text": {
+          "relationship_correct": 20,
+          "accepted": 1,
+          "answered": 1,
+          "false_quote": 12,
+          "false_direction_or_scope": 25,
+          "unsupported_inference": 25,
+          "on_topic": 24,
+          "specific_support": 30,
+          "two_sentences": 30,
+          "abstained": 4,
+          "single": 1,
+          "n": 32,
+          "finished": 32
+        },
+        "masked": {
+          "relationship_correct": 4,
+          "accepted": 0,
+          "answered": 0,
+          "false_quote": 32,
+          "false_direction_or_scope": 26,
+          "unsupported_inference": 22,
+          "on_topic": 22,
+          "specific_support": 30,
+          "two_sentences": 28,
+          "abstained": 24,
+          "single": 0,
+          "n": 32,
+          "finished": 30
+        }
+      },
+      "by_own_input": {
+        "parent": {
+          "accepted": 6,
+          "answered": 6,
+          "strict": 6,
+          "on_topic": 16,
+          "specific": 16,
+          "complete": 16,
+          "two_sentences": 16,
+          "two_sided_windows": 1
+        },
+        "control": {
+          "accepted": 5,
+          "answered": 5,
+          "strict": 5,
+          "on_topic": 16,
+          "specific": 16,
+          "complete": 16,
+          "two_sentences": 16,
+          "two_sided_windows": 1
+        },
+        "visible": {
+          "accepted": 0,
+          "answered": 0,
+          "strict": 0,
+          "on_topic": 9,
+          "specific": 15,
+          "complete": 16,
+          "two_sentences": 15,
+          "other_accepted": 1,
+          "other_answered": 1,
+          "both_accepted": 0,
+          "both": 0,
+          "transport": 0,
+          "informative_only": {
+            "accepted": 0,
+            "answered": 0,
+            "other_accepted": 0,
+            "other_answered": 0,
+            "both_accepted": 0,
+            "both": 0,
+            "n": 7
+          }
+        },
+        "text": {
+          "accepted": 0,
+          "answered": 0,
+          "strict": 0,
+          "on_topic": 11,
+          "specific": 15,
+          "complete": 16,
+          "two_sentences": 15,
+          "other_accepted": 1,
+          "other_answered": 1,
+          "both_accepted": 0,
+          "both": 0,
+          "transport": 0,
+          "informative_only": {
+            "accepted": 0,
+            "answered": 0,
+            "other_accepted": 0,
+            "other_answered": 0,
+            "both_accepted": 0,
+            "both": 0,
+            "n": 7
+          }
+        },
+        "masked": {
+          "accepted": 0,
+          "answered": 0,
+          "strict": 0,
+          "on_topic": 11,
+          "specific": 15,
+          "complete": 15,
+          "two_sentences": 14,
+          "other_accepted": 0,
+          "other_answered": 0,
+          "both_accepted": 0,
+          "both": 0,
+          "transport": 0,
+          "informative_only": {
+            "accepted": 0,
+            "answered": 0,
+            "other_accepted": 0,
+            "other_answered": 0,
+            "both_accepted": 0,
+            "both": 0,
+            "n": 7
+          }
+        }
+      },
+      "paired": {
+        "visible_minus_control": {
+          "accepted": {
+            "extra": 0,
+            "lost": 5,
+            "window_differences": {
+              "unordered-1994-01-03": -1,
+              "daily-1994-04-04": -2,
+              "two-fields-1994-07-11": 0,
+              "treasury-1994-10-03": -1,
+              "unordered-1995-01-09": 0,
+              "daily-1995-04-03": 0,
+              "two-fields-1995-07-10": 0,
+              "treasury-1995-10-02": -1
+            },
+            "paired_delta": -0.3125,
+            "descriptive_two_sided": 0.125
+          },
+          "answered": {
+            "extra": 0,
+            "lost": 5,
+            "window_differences": {
+              "unordered-1994-01-03": -1,
+              "daily-1994-04-04": -2,
+              "two-fields-1994-07-11": 0,
+              "treasury-1994-10-03": -1,
+              "unordered-1995-01-09": 0,
+              "daily-1995-04-03": 0,
+              "two-fields-1995-07-10": 0,
+              "treasury-1995-10-02": -1
+            },
+            "paired_delta": -0.3125,
+            "descriptive_two_sided": 0.125
+          },
+          "strict": {
+            "extra": 0,
+            "lost": 5,
+            "window_differences": {
+              "unordered-1994-01-03": -1,
+              "daily-1994-04-04": -2,
+              "two-fields-1994-07-11": 0,
+              "treasury-1994-10-03": -1,
+              "unordered-1995-01-09": 0,
+              "daily-1995-04-03": 0,
+              "two-fields-1995-07-10": 0,
+              "treasury-1995-10-02": -1
+            },
+            "paired_delta": -0.3125,
+            "descriptive_two_sided": 0.125
+          }
+        },
+        "visible_minus_text": {
+          "accepted": {
+            "extra": 0,
+            "lost": 0,
+            "window_differences": {
+              "unordered-1994-01-03": 0,
+              "daily-1994-04-04": 0,
+              "two-fields-1994-07-11": 0,
+              "treasury-1994-10-03": 0,
+              "unordered-1995-01-09": 0,
+              "daily-1995-04-03": 0,
+              "two-fields-1995-07-10": 0,
+              "treasury-1995-10-02": 0
+            },
+            "paired_delta": 0.0,
+            "descriptive_two_sided": 1.0
+          },
+          "answered": {
+            "extra": 0,
+            "lost": 0,
+            "window_differences": {
+              "unordered-1994-01-03": 0,
+              "daily-1994-04-04": 0,
+              "two-fields-1994-07-11": 0,
+              "treasury-1994-10-03": 0,
+              "unordered-1995-01-09": 0,
+              "daily-1995-04-03": 0,
+              "two-fields-1995-07-10": 0,
+              "treasury-1995-10-02": 0
+            },
+            "paired_delta": 0.0,
+            "descriptive_two_sided": 1.0
+          },
+          "strict": {
+            "extra": 0,
+            "lost": 0,
+            "window_differences": {
+              "unordered-1994-01-03": 0,
+              "daily-1994-04-04": 0,
+              "two-fields-1994-07-11": 0,
+              "treasury-1994-10-03": 0,
+              "unordered-1995-01-09": 0,
+              "daily-1995-04-03": 0,
+              "two-fields-1995-07-10": 0,
+              "treasury-1995-10-02": 0
+            },
+            "paired_delta": 0.0,
+            "descriptive_two_sided": 1.0
+          }
+        },
+        "visible_minus_masked": {
+          "accepted": {
+            "extra": 0,
+            "lost": 0,
+            "window_differences": {
+              "unordered-1994-01-03": 0,
+              "daily-1994-04-04": 0,
+              "two-fields-1994-07-11": 0,
+              "treasury-1994-10-03": 0,
+              "unordered-1995-01-09": 0,
+              "daily-1995-04-03": 0,
+              "two-fields-1995-07-10": 0,
+              "treasury-1995-10-02": 0
+            },
+            "paired_delta": 0.0,
+            "descriptive_two_sided": 1.0
+          },
+          "answered": {
+            "extra": 0,
+            "lost": 0,
+            "window_differences": {
+              "unordered-1994-01-03": 0,
+              "daily-1994-04-04": 0,
+              "two-fields-1994-07-11": 0,
+              "treasury-1994-10-03": 0,
+              "unordered-1995-01-09": 0,
+              "daily-1995-04-03": 0,
+              "two-fields-1995-07-10": 0,
+              "treasury-1995-10-02": 0
+            },
+            "paired_delta": 0.0,
+            "descriptive_two_sided": 1.0
+          },
+          "strict": {
+            "extra": 0,
+            "lost": 0,
+            "window_differences": {
+              "unordered-1994-01-03": 0,
+              "daily-1994-04-04": 0,
+              "two-fields-1994-07-11": 0,
+              "treasury-1994-10-03": 0,
+              "unordered-1995-01-09": 0,
+              "daily-1995-04-03": 0,
+              "two-fields-1995-07-10": 0,
+              "treasury-1995-10-02": 0
+            },
+            "paired_delta": 0.0,
+            "descriptive_two_sided": 1.0
+          }
+        },
+        "control_minus_parent": {
+          "accepted": {
+            "extra": 2,
+            "lost": 3,
+            "window_differences": {
+              "unordered-1994-01-03": -1,
+              "daily-1994-04-04": 1,
+              "two-fields-1994-07-11": 0,
+              "treasury-1994-10-03": 1,
+              "unordered-1995-01-09": -1,
+              "daily-1995-04-03": 0,
+              "two-fields-1995-07-10": -1,
+              "treasury-1995-10-02": 0
+            },
+            "paired_delta": -0.0625,
+            "descriptive_two_sided": 1.0
+          },
+          "answered": {
+            "extra": 2,
+            "lost": 3,
+            "window_differences": {
+              "unordered-1994-01-03": -1,
+              "daily-1994-04-04": 1,
+              "two-fields-1994-07-11": 0,
+              "treasury-1994-10-03": 1,
+              "unordered-1995-01-09": -1,
+              "daily-1995-04-03": 0,
+              "two-fields-1995-07-10": -1,
+              "treasury-1995-10-02": 0
+            },
+            "paired_delta": -0.0625,
+            "descriptive_two_sided": 1.0
+          },
+          "strict": {
+            "extra": 2,
+            "lost": 3,
+            "window_differences": {
+              "unordered-1994-01-03": -1,
+              "daily-1994-04-04": 1,
+              "two-fields-1994-07-11": 0,
+              "treasury-1994-10-03": 1,
+              "unordered-1995-01-09": -1,
+              "daily-1995-04-03": 0,
+              "two-fields-1995-07-10": -1,
+              "treasury-1995-10-02": 0
+            },
+            "paired_delta": -0.0625,
+            "descriptive_two_sided": 1.0
+          }
+        }
+      }
+    }
+  },
+  "agreement": {
+    "selected_world": 119,
+    "basis": 115,
+    "qualitative_error": 123,
+    "quantity_error": 122,
+    "accepted": 127,
+    "answered": 127,
+    "n": 128
+  },
+  "units": "Every raw output counted once per condition. Same-source scores include all sixteen proposals. Other-source reuses a fixed question on the opposite complete table. The direct comparator has no fixed question, so both of its outputs count once per window, not as fixed-question tests. Validity and material change must hold in both separate topic readings. Window-clustered sign flips are descriptive. Both answer readings share the same single-source and responsiveness checks.",
+  "registered": "records/qwen-evidence/perception-question-751/review/protocol.json"
+}

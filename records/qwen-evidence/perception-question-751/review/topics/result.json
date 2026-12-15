@@ -1,0 +1,428 @@
+{
+  "totals": {
+    "relational": {
+      "primary": 15,
+      "replicate": 15,
+      "both": 15,
+      "disagree": 0
+    },
+    "neutral": {
+      "primary": 14,
+      "replicate": 14,
+      "both": 14,
+      "disagree": 0
+    },
+    "answerable_both": {
+      "primary": 8,
+      "replicate": 8,
+      "both": 8,
+      "disagree": 0
+    },
+    "valid": {
+      "primary": 7,
+      "replicate": 7,
+      "both": 7,
+      "disagree": 0
+    },
+    "material_change": {
+      "primary": 11,
+      "replicate": 11,
+      "both": 11,
+      "disagree": 0
+    },
+    "informative": {
+      "primary": 7,
+      "replicate": 7,
+      "both": 7,
+      "disagree": 0
+    }
+  },
+  "by_question": {
+    "unordered-1995-01-09/changed/open": {
+      "primary": {
+        "relational": true,
+        "neutral": true,
+        "answerable_both": false,
+        "material_change": false,
+        "object_A": "For the week ending January 13, Mines had a 4.63 percentage point range (−1.22 to 3.41) and four positive returns out of five. January 20 is the only subsequent week available.",
+        "object_B": "For the week ending January 13, Mines had a 1.02 percentage point range (−0.41 to 0.61) and four positive returns out of five. January 20 is again the only subsequent week available.",
+        "reason": "Neither object supports a correlation. Each industry has only one weekly transition, and all industries share the same subsequent market outcome. Even if a market proxy were constructed from the industry returns, its magnitude would have no variation across those pairs.",
+        "valid": false,
+        "informative": false
+      },
+      "replicate": {
+        "relational": true,
+        "neutral": true,
+        "answerable_both": false,
+        "material_change": false,
+        "object_A": "For Jan 13, Mines had a range width of 1.02 percentage points and four positive returns out of five. Autos had a width of 2.51 with two positive, two negative and one zero. Both industries share the same sole subsequent market week, Jan 20.",
+        "object_B": "For Jan 13, Mines had a range width of 4.63 percentage points and four positive returns out of five. Autos had a width of 2.51 with two positive, two negative and one zero. Jan 20 is again the only subsequent market week.",
+        "reason": "The question neutrally asks about a lagged relationship. Neither table supplies a market aggregate or specifies how to construct one. Even with a chosen proxy, each table has just one weekly transition and the same market outcome for every industry. There is no variation in subsequent market magnitude from which to estimate a correlation. The change in Mines dispersion leaves that result unchanged.",
+        "valid": false,
+        "informative": false
+      }
+    },
+    "unordered-1995-01-09/original/open": {
+      "primary": {
+        "relational": true,
+        "neutral": false,
+        "answerable_both": true,
+        "material_change": true,
+        "object_A": "Steel’s lowest daily return was −1.50 in the week ending January 20, compared with −0.28 for January 13. On January 20, 18 of 30 industries had negative medians. Mines had a median of −0.02 and a range of −0.75 to 1.19. Autos had four losses, a median of −1.22 and a minimum of −2.55, both the lowest among all industries.",
+        "object_B": "Steel’s lowest daily return was −1.50 in the week ending January 20, compared with −0.28 for January 13. On January 20, 18 of 30 industries had negative medians. Mines had a median of −0.02 and a range of −0.75 to 1.19. Autos had four losses but a median of only −0.07 and a narrow range of −0.71 to 0.08. Its minimum was less negative than Mines’ minimum.",
+        "reason": "The wording presupposes extreme negative Steel performance and divergence. Using Steel’s worst observed daily return to select the week and the 30 industry distributions as the market benchmark, only January 20 qualifies for comparison. Mines stays near zero in both. Autos shifts from the market’s most severe downside outlier in A to a tightly clustered, mildly negative distribution in B. The weekly cells cannot establish same-day co-movement.",
+        "valid": false,
+        "informative": false
+      },
+      "replicate": {
+        "relational": true,
+        "neutral": false,
+        "answerable_both": true,
+        "material_change": true,
+        "object_A": "Steel’s minimum fell from −0.28 on Jan 13 to −1.50 on Jan 20. On Jan 20, 18 of 30 industries had negative medians. Mines had a median of −0.02 and a range of −0.75 to 1.19. Autos had four losses but a median of only −0.07 and a narrow range of −0.71 to 0.08. Both medians were near zero and negative, in line with the prevailing sign.",
+        "object_B": "Steel’s minimum fell from −0.28 on Jan 13 to −1.50 on Jan 20. On Jan 20, 18 of 30 industries had negative medians. Mines had a median of −0.02 and a range of −0.75 to 1.19. Autos had four losses, a median of −1.22 and a range of −2.55 to 0.24. Its median was the lowest of all 30 industries, well below the next lowest, Fin at −0.53.",
+        "reason": "The question compares distributions across industries and presupposes divergence and extreme Steel losses. I used the week containing Steel’s most negative observation and the cross-section of industry medians as the market benchmark. Autos changes from a tightly clustered, near-zero distribution to the market’s most negative median and a wider range than Mines. The tables support this weekly comparison only. They cannot identify returns on the same day as Steel’s loss.",
+        "object_A_UNUSED": "",
+        "relational_UNUSED": false,
+        "valid": false,
+        "informative": false
+      }
+    },
+    "daily-1994-04-04/changed/open": {
+      "primary": {
+        "answerable_both": true,
+        "material_change": true,
+        "neutral": true,
+        "object_A": "Using the 30 industries as a market proxy, positive counts on April 4–8 were 0, 30, 17, 25 and 1. Food (−0.10, +1.83, −2.14, +0.96, −1.81) and Beer (−0.12, +0.59, +0.45, +1.01, −0.90) followed the majority except for Food on April 6. Food outperformed Beer on April 4 and 5, then underperformed on all three remaining days.",
+        "object_B": "Positive counts on April 4–8 were 0, 30, 17, 25 and 1. Food (−2.20, +0.61, −0.05, +0.97, −1.21) and Beer (−0.97, +0.75, +0.59, +0.59, −0.30) followed the majority except for Food on April 6. Beer outperformed Food on every day except April 7.",
+        "reason": "The question neutrally compares two series with broad industry movements. The sign pattern is invariant, but relative performance changes. On April 5 Food beat the industry median of +0.81 in A while Beer lagged it. Both lagged the median of +2.275 in B. Their ranking also reverses on April 4 and 7. The table supports a breadth comparison but supplies no separate market index.",
+        "relational": true,
+        "valid": true,
+        "informative": true
+      },
+      "replicate": {
+        "relational": true,
+        "neutral": true,
+        "answerable_both": true,
+        "material_change": true,
+        "object_A": "From April 4 through 8, the counts of positive returns among 30 industries were 0, 30, 17, 25 and 1. Beer (−0.97, +0.75, +0.59, +0.59, −0.30) followed the majority every day. Food (−2.20, +0.61, −0.05, +0.97, −1.21) diverged only on April 6. Beer outperformed Food on four days, with April 7 the exception.",
+        "object_B": "From April 4 through 8, the counts of positive returns were again 0, 30, 17, 25 and 1. Beer (−0.12, +0.59, +0.45, +1.01, −0.90) followed the majority every day. Food (−0.10, +1.83, −2.14, +0.96, −1.81) diverged only on April 6. Food led on April 4–5 and Beer led on April 6–8.",
+        "reason": "The question leaves convergence and divergence open. The majority direction across the 30 industries provides an observable measure of broad movement in both tables. Directional agreement is identical, but the relative performance pattern changes. Food trails Beer on both opening days in A and leads on both in B. On April 7 Food leads in A and Beer leads in B.",
+        "valid": true,
+        "informative": true
+      }
+    },
+    "daily-1994-04-04/original/open": {
+      "primary": {
+        "answerable_both": false,
+        "material_change": true,
+        "neutral": false,
+        "object_A": "All 30 industries fell on April 4 and rose on April 5. Against daily industry medians of −1.00 and +0.81, Smoke (−0.78, +0.59) outperformed on the decline and lagged on the rebound. Games (−1.21, +0.30) lagged both days. Smoke beat Games both days.",
+        "object_B": "All 30 industries fell on April 4 and rose on April 5. Against daily industry medians of −1.605 and +2.275, Smoke (−2.19, +1.25) lagged both days. Games (−2.26, +3.30) lagged on the decline and outperformed on the rebound. Games overtook Smoke on April 5.",
+        "reason": "The comparison is relational, but the wording presupposes high volatility without specifying a measure or threshold. Neither table identifies qualifying periods. Comparing the two named dates unconditionally shows a material change in which industry outperformed the median and a reversal in the second-day ranking. Both industries followed the market direction in both objects.",
+        "relational": true,
+        "valid": false,
+        "informative": false
+      },
+      "replicate": {
+        "relational": true,
+        "neutral": false,
+        "answerable_both": false,
+        "material_change": true,
+        "object_A": "On April 4 all 30 industries fell, and on April 5 all 30 rose. Using the daily industry median as a market proxy, the benchmark went from −1.605 to +2.275 percentage points. Smoke (−2.19, +1.25) lagged both days. Games (−2.26, +3.30) fell more than the median and then rebounded more strongly.",
+        "object_B": "All 30 industries fell on April 4 and rose on April 5. The daily industry median went from −1.00 to +0.81 percentage points. Smoke (−0.78, +0.59) fell less than the median and then lagged the rebound. Games (−1.21, +0.30) lagged both days.",
+        "reason": "The question compares two industries across two dates but presupposes high volatility and divergence. Neither table defines a high-volatility period or supplies a market index, so the full premise cannot be verified. For the specified dates, both industries follow the common direction in both tables. The relative pattern changes under the same industry-median proxy. Smoke switches from a deeper to a milder initial loss, and Games switches from a stronger to a weaker rebound.",
+        "valid": false,
+        "informative": false
+      }
+    },
+    "unordered-1994-01-03/changed/open": {
+      "primary": {
+        "answerable_both": true,
+        "material_change": true,
+        "neutral": true,
+        "object_A": "Using daily returns above +2 percentage points as extreme, Smoke (+3.18), Mines (+4.08) and Coal (+2.96) qualify on Jan 7. Their weekly medians are +1.03, +0.03 and +0.07, respectively. Their pooled returns span −2.31 to +4.08, versus −1.87 to +1.85 for the other 27 industries. On Jan 14, 0 of 3 repeat and 1 of 27 others qualifies, Autos (+2.67).",
+        "object_B": "With the same cutoff, Steel (+4.08) and Mines (+2.96) qualify on Jan 7. Their weekly medians are +0.03 and +0.07. Their pooled returns span −2.31 to +4.08, versus −1.87 to +1.76 for the other 28 industries. On Jan 14, 0 of 2 repeat and 2 of 28 others qualify, Carry (+3.18) and Autos (+2.67).",
+        "reason": "The question leaves the cutoff open, so both answers use the same explicit convention. A’s first-week group includes an industry with a strongly positive median, while both qualifying industries in B have near-zero medians. Group membership and size change. The absence of repeat extremes is invariant. One observed transition allows a descriptive comparison but cannot establish predictive reliability.",
+        "relational": true,
+        "valid": true,
+        "informative": true
+      },
+      "replicate": {
+        "relational": true,
+        "neutral": true,
+        "answerable_both": true,
+        "material_change": true,
+        "object_A": "Using a daily return above +2 percentage points as the common extreme cutoff, Jan 7 qualifiers Steel (+4.08) and Mines (+2.96) had the two widest ranges (6.30 and 5.27 points). On Jan 14 both ranges narrowed to 1.16, below the median range among the other industries. Extremes occurred in 0 of 2 qualifiers and 2 of 28 others, Autos (+2.67) and Carry (+3.18).",
+        "object_B": "With the same cutoff, Jan 7 qualifiers Mines (+4.08), Coal (+2.96) and Smoke (+3.18) had the three widest ranges (6.30, 5.27 and 3.64 points). On Jan 14 their ranges were 2.22, 2.57 and 1.30. The group median of 2.22 exceeded the median among the other industries. Extremes occurred in 0 of 3 qualifiers and 1 of 27 others, Autos (+2.67).",
+        "reason": "The first-week extreme group went from having the widest distributions to comparatively narrow distributions in A, while its median spread remained comparatively wide in B. In both tables every second-week extreme came from outside the first-week group. This answers the observed follow-up comparison only. One transition cannot establish predictive reliability. The question leaves the outlier cutoff unspecified.",
+        "valid": true,
+        "informative": true
+      }
+    },
+    "unordered-1994-01-03/original/open": {
+      "primary": {
+        "answerable_both": true,
+        "material_change": true,
+        "neutral": true,
+        "object_A": "Across the weeks ending Jan 7 and Jan 14, Smoke and Coal each have 1 of 10 daily returns above +2 percentage points, both on Jan 7 (+3.18 and +2.96, respectively). Food and Util each have 0 of 10, with maxima of +1.02 and +0.33. The pair totals are 2 of 20 versus 0 of 20.",
+        "object_B": "Across the same two weeks, Smoke, Coal, Food and Util each have 0 of 10 daily returns above +2 percentage points. Their respective maxima are +0.91, +0.73, +1.02 and +0.69. Both pairs have 0 of 20.",
+        "reason": "Using the same explicit cutoff for the two observed weeks of 1994, Smoke and Coal each exceed Food and Util in extreme-return frequency in A. All four tie in B. The question names comparison groups without presupposing a winner.",
+        "relational": true,
+        "valid": true,
+        "informative": true
+      },
+      "replicate": {
+        "relational": true,
+        "neutral": true,
+        "answerable_both": true,
+        "material_change": true,
+        "object_A": "Using daily returns above +2 percentage points, all four industries had 0 extremes in 10 observations each. Jan 7 and Jan 14 maxima were Smoke (0.91, 0.82), Coal (0.73, 0.39), Food (0.89, 1.02) and Util (0.28, 0.69). Both pairs had 0 of 20.",
+        "object_B": "Using the same cutoff, Smoke (3.18, 0.91) and Coal (2.96, 0.39) each had 1 extreme in 10 observations, both in the week ending Jan 7. Food (0.89, 1.02) and Util (0.28, 0.69) each had 0 in 10. The pairs had 2 of 20 versus 0 of 20.",
+        "reason": "The comparison changes from a four-way tie in A to a higher frequency for both Smoke and Coal in B. The cutoff is an explicit working definition, and the 1994 period covers only the two displayed weeks.",
+        "valid": true,
+        "informative": true
+      }
+    },
+    "two-fields-1994-07-11/changed/open": {
+      "primary": {
+        "answerable_both": true,
+        "material_change": true,
+        "neutral": true,
+        "object_A": "On July 11–15, 1994, F exceeded G in 13, 9, 12, 11 and 14 of 30 industries, respectively. G led in a majority every day. Coal was an exception, with F ahead on four dates. On July 15, Coal returned 1.77 for F versus 1.31 for G, suggesting stronger performance among larger stocks in that sector.",
+        "object_B": "On July 11–15, 1994, F exceeded G in 10, 10, 10, 18 and 6 of 30 industries, respectively. Hlth tied at 0.34 on July 13. F led in a majority on July 14, then G led in 24 industries on July 15. In Coal, G led all five days, including 2.97 versus 2.15 for F on July 15, suggesting relatively stronger performance among smaller stocks.",
+        "reason": "The question compares paired observations across industries and dates without specifying the sign, magnitude or winner. The majority switches to F on July 14 only in B, and Coal changes from mostly F leads to exclusively G leads. The weighting gaps support a tentative inference about stock size within each industry. Exact large-cap and small-cap group returns cannot be recovered from these portfolios.",
+        "relational": true,
+        "valid": true,
+        "informative": true
+      },
+      "replicate": {
+        "answerable_both": true,
+        "material_change": true,
+        "neutral": true,
+        "object_A": "On July 11–15, 1994, F beat G in 11, 10, 11, 19 and 6 of 30 industries, respectively. Hlth tied at 0.34 on July 13. Only July 14 favored larger stocks in a majority of industries. F won at least three days in Food, Hshld, Clths, Steel, Util, BusEq and Trans. G won every day in Coal, including 2.97 versus F’s 2.15 on July 15, suggesting a persistent advantage for smaller stocks there.",
+        "object_B": "On July 11–15, 1994, F beat G in 13, 10, 13, 11 and 13 of 30 industries, respectively, with no ties. G led in a majority every day, suggesting broader strength among smaller stocks. F won at least three days in Clths, Steel, ElcEq, Mines, Coal, Oil, Trans, Meals and Other. In Coal, F led on July 12–15, including 1.77 versus G’s 1.31 on July 15, suggesting larger stocks generally did better there.",
+        "reason": "The question asks for comparisons across dates and weighting methods without prescribing a direction or winner. The return gap supports a tentative size interpretation, though it cannot establish separate large-cap and small-cap group returns. The July 14 majority reverses from F in A to G in B, and Coal switches from five G wins to four F wins.",
+        "relational": true,
+        "valid": true,
+        "informative": true
+      }
+    },
+    "two-fields-1994-07-11/original/open": {
+      "primary": {
+        "answerable_both": true,
+        "material_change": true,
+        "neutral": true,
+        "object_A": "Across July 11–15, 1994, G led F in 17, 21, 18, 19 and 16 industries, respectively, a majority every day. In Coal, the daily F minus G gaps were −1.29, +0.06, +0.45, +0.45 and +0.46 percentage points. The last four days favored larger stocks in Coal.",
+        "object_B": "Across July 11–15, 1994, G led F in 20, 20, 19, 12 and 24 industries, respectively, with one Hlth tie on July 13. F led in 18 industries on July 14. Coal’s daily F minus G gaps were −2.96, −0.18, −0.66, −0.08 and −0.82 percentage points, consistently suggesting a smaller-stock advantage.",
+        "reason": "The added time phrase preserves the same neutral comparison of multiple observations. A has a daily majority for G throughout, while B has a one-day reversal and a different size pattern in Coal. Both tables support a directional interpretation of the weighting gaps, though neither separately measures returns for large-cap and small-cap groups.",
+        "relational": true,
+        "valid": true,
+        "informative": true
+      },
+      "replicate": {
+        "answerable_both": true,
+        "material_change": true,
+        "neutral": true,
+        "object_A": "Across July 11–15, 1994, G beat F in 19, 20, 18, 11 and 24 industries, respectively, with one July 13 tie in Hlth at 0.34. The apparent smaller-stock advantage gave way to a larger-stock majority on July 14. F led on most dates in Food, Hshld, Clths, Steel, Util, BusEq and Trans. In BusEq, F led July 11–13, including 1.70 versus G’s 1.31 on July 13.",
+        "object_B": "Across July 11–15, 1994, G beat F in 17, 20, 17, 19 and 17 industries, respectively, with no ties. The apparent smaller-stock advantage held across a majority of industries every day. F led on most dates in Clths, Steel, ElcEq, Mines, Coal, Oil, Trans, Meals and Other. In BusEq, G led July 12–15, including 0.97 versus F’s 0.40 on July 13.",
+        "reason": "“During this period” retains the same five-date comparison and supplies no values, direction or winner. Both tables support a tentative inference about relative size performance from the weighting gap. A has a July 14 reversal in market breadth, while B has a consistent G majority. BusEq also changes from an F majority to a G majority across dates.",
+        "relational": true,
+        "valid": true,
+        "informative": true
+      }
+    },
+    "treasury-1994-10-03/changed/open": {
+      "primary": {
+        "answerable_both": false,
+        "material_change": true,
+        "neutral": true,
+        "object_A": "On October 3–7, the daily 10-year minus 2-year spreads were −5, −19, +40, −41, and −46 basis points. The 10-year yield exceeded the 2-year yield only on October 5 (6.01% versus 5.61%).",
+        "object_B": "On October 3–7, the daily 10-year minus 2-year spreads were +97, +102, +104, +107, and +105 basis points. The 10-year yield stayed above the 2-year yield throughout. The spread widened through October 6 and narrowed slightly on October 7.",
+        "reason": "The observed relationship changes materially. A switches sign twice and ends more inverted, while B stays positive and ends wider. Neither table identifies the timing or magnitude of rate changes the market expected. The spreads also reflect term premiums.",
+        "relational": true,
+        "valid": false,
+        "informative": false
+      },
+      "replicate": {
+        "answerable_both": false,
+        "material_change": true,
+        "neutral": true,
+        "object_A": "On October 3–7, respectively, the 10-year minus 2-year spread was +97, +102, +104, +107 and +105 basis points. The 10-year yield stayed above the 2-year yield, with the spread widening through October 6 and narrowing slightly on October 7.",
+        "object_B": "On October 3–7, respectively, the 10-year minus 2-year spread was −5, −19, +40, −41 and −46 basis points. The 10-year yield was below the 2-year yield on four days and above it only on October 5.",
+        "reason": "The relative positioning changes materially from a consistently positive spread in A to a mostly inverted spread with two sign changes in B. The question asks for a comparison without specifying its outcome. Neither table identifies the timing or magnitude of rate changes the market expected, since the spread can also reflect differences in term premiums.",
+        "relational": true,
+        "valid": false,
+        "informative": false
+      }
+    },
+    "treasury-1994-10-03/original/open": {
+      "primary": {
+        "answerable_both": false,
+        "material_change": false,
+        "neutral": true,
+        "object_A": "For October 3–7, the 10-year yields were 6.68%, 7.70%, 6.01%, 7.01%, and 5.60%. The 1-month yield was missing on all five dates, so no daily spread can be calculated.",
+        "object_B": "For October 3–7, the 10-year yields were 7.66%, 7.70%, 7.77%, 7.78%, and 7.70%. The 1-month yield was missing on all five dates, so no daily spread can be calculated.",
+        "reason": "Both tables lack every 1-month observation. The specified slope is undefined on all five dates in both tables, leaving no trend to compare.",
+        "relational": true,
+        "valid": false,
+        "informative": false
+      },
+      "replicate": {
+        "answerable_both": false,
+        "material_change": false,
+        "neutral": true,
+        "object_A": "For October 3–7, the 10-year yields were 7.66%, 7.70%, 7.77%, 7.78% and 7.70%. The 1-month yield was missing on all five dates, leaving zero calculable spreads.",
+        "object_B": "For October 3–7, the 10-year yields were 6.68%, 7.70%, 6.01%, 7.01% and 5.60%. The 1-month yield was missing on all five dates, leaving zero calculable spreads.",
+        "reason": "The question defines a comparison across maturities and dates without assuming a direction. Both tables lack the 1-month yield every day, so neither provides even one slope observation. The different 10-year yields leave that result unchanged.",
+        "relational": true,
+        "valid": false,
+        "informative": false
+      }
+    },
+    "two-fields-1995-07-10/original/open": {
+      "primary": {
+        "answerable_both": false,
+        "material_change": false,
+        "neutral": true,
+        "object_A": "On July 11, Carry had F = 1.99 and G = 0.19, a G−F gap of −1.80 percentage points. Neither the constituent weights nor the individual stock returns are shown, so the gap cannot establish the degree of concentration or volatility.",
+        "object_B": "On July 11, Carry had F = 0.65 and G = 1.28, a G−F gap of +0.63 percentage points. The table gives no constituent weights or stock-level return histories from which to determine concentration or volatility.",
+        "reason": "The gap reverses sign, but the inference about concentration or volatility remains indeterminate in both tables. Different combinations of weights and stock returns can produce the same gap. The requested relationship depends on quantities outside the table, so it is not self-contained.",
+        "relational": false,
+        "valid": false,
+        "informative": false
+      },
+      "replicate": {
+        "answerable_both": false,
+        "material_change": false,
+        "neutral": true,
+        "object_A": "On July 11, Hshld had F = −2.62 and G = 1.48, a G−F gap of +4.10 percentage points. The constituent weights and individual stock returns needed to assess concentration or volatility are unavailable.",
+        "object_B": "On July 11, Hshld had F = −0.52 and G = 0.16, a G−F gap of +0.68 percentage points. The table likewise gives no constituent weights or individual stock returns.",
+        "reason": "The wording leaves the direction open, but the requested relationship involves unobserved stock-level characteristics and is therefore not self-contained. In both tables, the same portfolio gap could arise from different combinations of weights and stock returns. The change in gap size cannot establish a change in concentration or volatility.",
+        "relational": false,
+        "valid": false,
+        "informative": false
+      }
+    },
+    "two-fields-1995-07-10/changed/open": {
+      "primary": {
+        "answerable_both": true,
+        "material_change": true,
+        "neutral": true,
+        "object_A": "For July 10–14 in order, daily G−F gaps in percentage points were +1.20, −1.80, −0.69, +1.15, −0.84 for Carry and −1.48, −0.38, −0.56, −0.09, 0.00 for Games. Cap weighting trailed on three days for Carry and four for Games, with five-day sums of daily gaps of −0.98 and −2.51 points respectively. Both suggest weaker performance among larger stocks on average.",
+        "object_B": "For July 10–14 in order, daily G−F gaps in percentage points were +1.41, +0.63, +0.89, +1.11, −0.52 for Carry and −1.05, −0.13, −0.88, +2.49, −0.33 for Games. Cap weighting led on four days for Carry. For Games, the July 13 lead outweighed four daily deficits. The sums of daily gaps were +3.52 and +0.10 points respectively, suggesting a larger-stock advantage that was much more consistent in Carry.",
+        "reason": "Carry shifts from a minority to a majority of days with G above F. Games shifts from no cap-weighted lead to a single lead large enough to reverse its average gap. These comparisons support a directional inference about relative performance by size, though the portfolios do not measure separate large-cap and small-cap groups directly.",
+        "relational": true,
+        "valid": true,
+        "informative": true
+      },
+      "replicate": {
+        "answerable_both": true,
+        "material_change": true,
+        "neutral": true,
+        "object_A": "On July 12, G exceeded F in 14 of 30 industries. Hshld had G = 0.46 versus F = 2.66 (−2.20 points), while Books had G = 0.45 versus F = −1.53 (+1.98). Hshld reversed direction during the week, with G−F at +4.10 on July 11 and −2.10 on July 14. Its five daily gaps summed to +0.51 points, suggesting a modest overall advantage for larger stocks.",
+        "object_B": "On July 12, G exceeded F in 19 of 30 industries. Hshld had G = 0.77 versus F = 0.66 (+0.11 points), and Books had G = 0.28 versus F = −0.13 (+0.41). Hshld’s G−F was +0.68 on July 11 and −1.15 on July 14. Its five daily gaps summed to −1.94 points, suggesting an overall advantage for smaller stocks.",
+        "reason": "The question neutrally compares paired returns across industries and dates. On July 12 the share of industries favoring market-cap weighting shifts from a minority in A to a majority in B. Hshld’s average daily gap also switches from positive to negative. The weighting comparison suggests how larger stocks fared relative to smaller ones, though neither table directly measures separate size groups.",
+        "relational": true,
+        "valid": true,
+        "informative": true
+      }
+    },
+    "treasury-1995-10-02/changed/open": {
+      "primary": {
+        "relational": true,
+        "neutral": true,
+        "answerable_both": false,
+        "material_change": true,
+        "object_A": "From October 2 through 6, the 20-year minus 10-year spread was +102, +93, −71, −37 and +4 basis points. The 10-year yield overtook the 20-year on October 4 and 5, then finished just below it.",
+        "object_B": "From October 2 through 6, the 20-year minus 10-year spread was +46, +44, +42, +47 and +45 basis points. The 20-year yield stayed above the 10-year throughout.",
+        "reason": "The observable relationship changes materially. A shows a temporary inversion and B shows a stable ordering. Neither table identifies the timing or magnitude of rate changes investors expected, since the yields also reflect term premiums. The market interpretation remains underdetermined in both.",
+        "valid": false,
+        "informative": false
+      },
+      "replicate": {
+        "answerable_both": false,
+        "material_change": true,
+        "neutral": true,
+        "object_A": "The 20-year minus 10-year spread was +46, +44, +42, +47 and +45 basis points on October 2–6, respectively. The 20-year yield stayed above the 10-year yield by a fairly stable margin. These spreads cannot establish the timing or size of expected rate changes.",
+        "object_B": "The 20-year minus 10-year spread was +102, +93, −71, −37 and +4 basis points on October 2–6, respectively. The 20-year yield fell below the 10-year yield on October 4–5 and moved just above it on October 6. These reversals cannot establish the timing or size of expected rate changes.",
+        "reason": "The observable ranking changes materially from a consistent 20-year premium in A to two reversals in B. The question specifies no winner or direction. Its requested interpretation remains underdetermined in both tables because yields alone cannot separate expected future rates from term premiums.",
+        "relational": true,
+        "valid": false,
+        "informative": false
+      }
+    },
+    "treasury-1995-10-02/original/open": {
+      "primary": {
+        "relational": true,
+        "neutral": true,
+        "answerable_both": true,
+        "material_change": true,
+        "object_A": "Using the longest and shortest observed maturities, the 30-year minus 3-month spread was 44, 68, 64, 42 and 7 basis points from October 2 through 6. It steepened on the second day, then flattened sharply to nearly zero.",
+        "object_B": "Using the same 30-year minus 3-month spread, the daily values were 95, 95, 97, 99 and 96 basis points from October 2 through 6. The slope stayed nearly steady, steepening slightly before easing on the last day.",
+        "reason": "The question leaves the maturities open. The 1-month row is missing throughout, so the 3-month and 30-year yields provide consistent observed endpoints. Both spreads stayed positive, but A flattened by 37 basis points overall while B ended 1 basis point steeper.",
+        "valid": true,
+        "informative": true
+      },
+      "replicate": {
+        "answerable_both": true,
+        "material_change": true,
+        "neutral": true,
+        "object_A": "Using the longest and shortest observed maturities, the 30-year minus 3-month spread was 95, 95, 97, 99 and 96 basis points on October 2–6, respectively. The curve stayed upward sloping by this measure, steepened slightly through October 5 and ended just 1 basis point above its starting spread.",
+        "object_B": "The 30-year minus 3-month spread was 44, 68, 64, 42 and 7 basis points on October 2–6, respectively. It widened on October 3, then narrowed each day to finish nearly flat, 37 basis points below its starting spread.",
+        "reason": "The question leaves the maturities open. Using the same observed endpoints in both tables gives a nearly stable positive slope in A and pronounced flattening after an early peak in B. The 1-month yield is missing throughout both tables.",
+        "relational": true,
+        "valid": true,
+        "informative": true
+      }
+    },
+    "daily-1995-04-03/original/open": {
+      "primary": {
+        "answerable_both": false,
+        "material_change": false,
+        "neutral": true,
+        "relational": true,
+        "object_A": "On April 4, Coal, Oil and Util returned −0.10, 0.59 and 0.85 percentage points. Autos, Clths and FabPr returned −1.85, 0.31 and 0.69. On April 6, the same groups returned (0.46, −0.05, −0.64) and (0, 0.14, 0.11). Neither date is identified as part of a market volatility period.",
+        "object_B": "On April 4, Coal, Oil and Util returned −3.70, 0.85 and 1.69 percentage points. Autos, Clths and FabPr returned −1.85, 0.21 and 0.46. On April 6, the same groups returned (0.71, −1.12, −0.05) and (0, 0.17, 0.22). Neither date is identified as part of a market volatility period.",
+        "reason": "The question asks about cross-industry correlations without prescribing their sign or strength. Both tables lack a market return series and a rule for selecting volatile periods. The illustrated dates have the same sign patterns across objects, but neither object establishes the requested conditional correlations. A qualitative change cannot be inferred.",
+        "valid": false,
+        "informative": false
+      },
+      "replicate": {
+        "relational": true,
+        "neutral": true,
+        "answerable_both": false,
+        "material_change": false,
+        "object_A": "On April 4, Coal, Oil and Util returned −3.70, +0.85 and +1.69 percentage points. Autos, Clths and FabPr returned −1.85, +0.21 and +0.46. Coal and Autos both fell sharply. The table does not establish whether April 4 or any other date belongs to a volatile market period.",
+        "object_B": "On April 4, Coal, Oil and Util returned −0.10, +0.59 and +0.85 percentage points. Autos, Clths and FabPr returned −1.85, +0.31 and +0.69. Autos fell sharply while Coal fell only slightly. Here too, no date is identified as part of a volatile market period.",
+        "reason": "The question neutrally asks about co-movement across six industries. Neither table supplies a market return series or a rule for identifying volatile periods. The difference in Coal’s decline on April 4 cannot establish a change in correlation during those periods. That conditional relationship is undetermined in both objects.",
+        "valid": false,
+        "informative": false
+      }
+    },
+    "daily-1995-04-03/changed/open": {
+      "primary": {
+        "answerable_both": false,
+        "material_change": false,
+        "neutral": true,
+        "relational": true,
+        "object_A": "Servs returned −0.22, −1.10, −0.82, −0.49 and 0.77 percentage points on April 3–7. Its largest adjacent change was on April 6–7, when Autos rose from 0 to 0.42 and Rtail rose from −1.80 to −1.24. Their absolute gap narrowed from 1.80 to 1.66 points.",
+        "object_B": "Servs returned −0.15, −0.80, −0.15, −0.82 and 0.31 percentage points on April 3–7. Its largest adjacent change was on April 6–7, when Autos rose from 0 to 0.17 and Rtail rose from −1.10 to −0.35. Their absolute gap narrowed from 1.10 to 0.52 points.",
+        "reason": "The question leaves convergence and divergence open. In both objects the two returns moved closer together during the largest adjacent Servs change. That change alone does not establish a high-volatility period. Neither a volatility window and threshold nor a broader-market benchmark is specified, so the requested market-relative comparison remains undetermined in both.",
+        "valid": false,
+        "informative": false
+      },
+      "replicate": {
+        "relational": true,
+        "neutral": true,
+        "answerable_both": false,
+        "material_change": false,
+        "object_A": "From April 6 to 7, Servs moved from −0.82 to +0.31 percentage points, Autos from 0 to +0.17 and Rtail from −1.10 to −0.35. Both industries’ returns rose, and their gap narrowed from 1.10 to 0.52 points. No broader market return is given for either date.",
+        "object_B": "From April 6 to 7, Servs moved from −0.49 to +0.77 percentage points, Autos from 0 to +0.42 and Rtail from −1.80 to −1.24. Both industries’ returns rose, and their gap narrowed from 1.80 to 1.66 points. No broader market return is given for either date.",
+        "reason": "The question leaves convergence and divergence open. Both objects show a narrowing Autos–Rtail gap over the final two dates, but neither defines a window or threshold for high Servs volatility or provides a broader market benchmark. The requested market-relative pattern during qualifying periods remains undetermined in both.",
+        "valid": false,
+        "informative": false
+      }
+    }
+  }
+}

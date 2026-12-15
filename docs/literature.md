@@ -1,5 +1,11 @@
 # 原始研究核对
 
+## 自选问题和证据是否充分
+
+[Dhuliawala 等，ACL Findings 2024](https://aclanthology.org/2024.findings-acl.212/) 在 Chain-of-Verification 中先生成草稿，再设计核验问题，独立作答后重写。751 轮只借用把提问和回答分开的做法。Qwen 先看完整张量，自选一个问题。新对话只接收完整张量和原样问题，另把这道题移到同一窗口的改数表上。模型提问时选定的对象本身可能泄露结论，所以另查问题是否中立、遮数后能否答对，以及表中证据改变时同一问题的实质答案是否应当变化。[问题和交叉输入方案](../records/qwen-evidence/perception-question-751/protocol.json)
+
+[SQUAB](https://aclanthology.org/2025.emnlp-main.906/) 区分措辞含混与信息不足。[AnTBench](https://aclanthology.org/2026.findings-emnlp.1039/) 区分主动指出异常与被明确要求检查时发现异常。这里保留原始缺失。模型可能询问表里从未记录的期限，也可能没有定义“高波动”或询问没有观测的市场预期。后两种情况涉及解释空间，报告保留逐题理由，不能把所有分歧都归因于缺失值处理。[问题评阅](../records/qwen-evidence/perception-question-751/review/topics/result.json) · [另问证据是否充分的方案](../records/qwen-evidence/perception-question-751/sufficiency/design.json)
+
 ## 用模型自己的错误构造监督
 
 [Thorne 与 Vlachos，ACL 2021，第 3 节](https://aclanthology.org/2021.acl-long.256.pdf)要求纠正后的陈述能独立读懂、有证据支持、与待纠正的内容相关。只换成同一主体的另一件真事也可能偏离原意。750 轮让编辑者保留原来的主要对象和比较，再独立检查是否换了话题；额外记录行名保留率和文字变化，不把复用名称等同于语义一致。

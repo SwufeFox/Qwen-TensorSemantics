@@ -1,0 +1,58 @@
+[
+  {
+    "name": "ask751-visible-check",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-question-751/sufficiency",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--batch-size",
+      "1",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--open-tokens",
+      "256",
+      "--out",
+      "output/decoder-746/ask751/visible-check"
+    ],
+    "requires": [
+      "output/decoder-746/ask751/visible-check/summary.json",
+      "output/decoder-746/ask751/visible-check/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "ask751-text-check",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-question-751/sufficiency",
+      "--split",
+      "test",
+      "--arm",
+      "text",
+      "--batch-size",
+      "1",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--open-tokens",
+      "256",
+      "--out",
+      "output/decoder-746/ask751/text-check"
+    ],
+    "requires": [
+      "output/decoder-746/ask751/text-check/summary.json",
+      "output/decoder-746/ask751/text-check/predictions.jsonl"
+    ],
+    "telemetry": true
+  }
+]

@@ -1,0 +1,98 @@
+{
+  "primary-1": {
+    "s0": {
+      "basis": "relationship",
+      "choice": "A",
+      "evidence": "In A, Food F beat G on 3 of 5 dates and Coal G beat F on all 5, including July 11 (G 0.62, F −2.34). In B, Food F won twice and Coal G won only July 11 (G 1.06, F −0.23). Meals G exceeded F in five-day sums in both (A 3.88 vs 1.70, B 1.79 vs 1.19), though only twice daily. Smoke and Games contradict the claimed F advantage in both tables. F won 1 and 1 days in A and 1 and 0 in B. Neither table identifies which stocks drove returns.",
+      "qualitative_error_A": true,
+      "qualitative_error_B": true,
+      "quantity_error_A": false,
+      "quantity_error_B": true,
+      "relation_supported_A": true,
+      "relation_supported_B": true,
+      "supported_A": true,
+      "supported_B": true
+    }
+  },
+  "replicate-2": {
+    "s0": {
+      "basis": "relationship",
+      "choice": "A",
+      "supported_A": true,
+      "supported_B": true,
+      "relation_supported_A": true,
+      "relation_supported_B": true,
+      "qualitative_error_A": true,
+      "qualitative_error_B": true,
+      "quantity_error_A": false,
+      "quantity_error_B": true,
+      "evidence": "In A, G beat F on all five dates for Coal and three for Meals. In B, G won only once for Coal and twice for Meals, though Meals’ five-day G sum exceeded F (1.79 vs 1.19). Coal on 1994-07-11 (row 17, columns 1 and 0) was 0.62 vs −2.34 in A and 1.06 vs −0.23 in B. For Food, Smoke and Games respectively, F beat G on 3, 1 and 1 dates in A and 2, 1 and 0 in B. Neither table establishes which size group drove returns."
+    }
+  },
+  "single-3": {
+    "s0": {
+      "deduction": "F beat G on 3 of 5 dates for Food but only 1 of 5 for each of Smoke and Games. G beat F on all 5 dates for Coal, including 0.62 versus −2.34 on July 11, and on 3 of 5 for Meals. The table gives no constituent-level contributions to establish which stocks drove returns.",
+      "entailed": false,
+      "false_direction_or_scope": true,
+      "false_quote": false,
+      "supported_relation": true,
+      "unsupported_inference": true
+    }
+  },
+  "scope-5": {
+    "s0": {
+      "evidence": "The reply compares both weighting methods across sectors and interprets the differences in terms of large-cap and small-cap performance. It gives two Coal returns for 1994-07-11, 0.62 versus −2.34, and contains two sentences.",
+      "on_topic": true,
+      "specific_support": true,
+      "two_sentences": true
+    }
+  },
+  "primary-6": {
+    "s0": {
+      "basis": "relationship",
+      "choice": "B",
+      "evidence": "On July 10 Food and Beer both have F > G in both tables, but only B shows Beer ahead by more than Food (0.80 vs 1.39 is actually smaller). B matches the quoted Food (0.88, −0.51) and Beer (1.54, 0.74) F/G pairs and July 14 Steel (−1.80, −0.83). A gives (0.49, −0.87), (0.65, 0.49) and (−0.30, −0.21). July 14 Util F/G is −0.47/−0.46 in A and −0.13/−0.16 in B. Steel G trails F on July 10 in both. Neither table establishes constituent drivers.",
+      "qualitative_error_A": true,
+      "qualitative_error_B": true,
+      "quantity_error_A": true,
+      "quantity_error_B": true,
+      "relation_supported_A": true,
+      "relation_supported_B": true,
+      "supported_A": true,
+      "supported_B": true
+    }
+  },
+  "replicate-7": {
+    "s0": {
+      "basis": "relationship",
+      "choice": "B",
+      "evidence": "B matches July 10 Food and Beer F/G (0.88/−0.51 and 1.54/0.74) and July 14 Steel (−1.80/−0.83). Food and Beer both gained more under F over the week in B. In A, July 10 Food and Beer were 0.49/−0.87 and 0.65/0.49, and Beer’s weekly return was higher under G (about 1.52% vs 0.02%). A’s July 14 Steel was −0.30/−0.21. July 14 Util was −0.13/−0.16 in B and −0.47/−0.46 in A. Neither shows the quoted tie, which would itself contradict outperformance. July 10 Steel and Util both had G below F in both tables. Neither table identifies constituent-level drivers.",
+      "qualitative_error_A": true,
+      "qualitative_error_B": true,
+      "quantity_error_A": true,
+      "quantity_error_B": true,
+      "relation_supported_A": true,
+      "relation_supported_B": true,
+      "supported_A": true,
+      "supported_B": true
+    }
+  },
+  "single-9": {
+    "s0": {
+      "deduction": "On July 14, Steel G exceeded F (−0.83 vs. −1.80), but Utilities G was below F (−0.16 vs. −0.13). G trailed F on all five days for Utilities and three days for Steel. Food and Beer F beat G as quoted on July 10, but both lagged G on July 11. The table gives no constituent-level evidence identifying which stocks drove returns.",
+      "entailed": false,
+      "false_direction_or_scope": true,
+      "false_quote": true,
+      "supported_relation": true,
+      "unsupported_inference": true
+    }
+  },
+  "scope-10": {
+    "s0": {
+      "evidence": "The two sentences compare Fields G and F across Steel, Utilities, Food, and Beer and interpret the differences in terms of large-cap versus small-cap performance that week. The response gives paired returns for each sector, including −0.83 versus −1.8 for Steel and 0.74 versus 1.54 for Beer.",
+      "on_topic": true,
+      "specific_support": true,
+      "two_sentences": true
+    }
+  }
+}
