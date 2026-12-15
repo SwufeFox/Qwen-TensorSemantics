@@ -1,0 +1,70 @@
+[
+  {
+    "name": "order753-fit-evidence",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_brief_fit",
+      "--base9",
+      "base",
+      "--arm",
+      "place",
+      "--adapter",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--objects",
+      "records/qwen-evidence/perception-support-752/fit/pairs.jsonl",
+      "--captions",
+      "records/qwen-evidence/perception-order-753/fit/evidence.jsonl",
+      "--alignment",
+      "matched",
+      "--language-layer",
+      "23",
+      "--epochs",
+      "2",
+      "--seed",
+      "752",
+      "--out",
+      "output/decoder-746/fit753/evidence"
+    ],
+    "requires": [
+      "output/decoder-746/fit753/evidence/config.json",
+      "output/decoder-746/fit753/evidence/summary.json",
+      "output/decoder-746/fit753/evidence/train.jsonl",
+      "output/decoder-746/fit753/evidence/language.pt"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "order753-fit-conclusion",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_brief_fit",
+      "--base9",
+      "base",
+      "--arm",
+      "place",
+      "--adapter",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--objects",
+      "records/qwen-evidence/perception-support-752/fit/pairs.jsonl",
+      "--captions",
+      "records/qwen-evidence/perception-order-753/fit/conclusion.jsonl",
+      "--alignment",
+      "matched",
+      "--language-layer",
+      "23",
+      "--epochs",
+      "2",
+      "--seed",
+      "752",
+      "--out",
+      "output/decoder-746/fit753/conclusion"
+    ],
+    "requires": [
+      "output/decoder-746/fit753/conclusion/config.json",
+      "output/decoder-746/fit753/conclusion/summary.json",
+      "output/decoder-746/fit753/conclusion/train.jsonl",
+      "output/decoder-746/fit753/conclusion/language.pt"
+    ],
+    "telemetry": true
+  }
+]

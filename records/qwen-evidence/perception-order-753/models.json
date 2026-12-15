@@ -1,0 +1,44 @@
+{
+  "base": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "numeric": "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+  "numeric_sha256": "efea32248bbe1077fa71377874722e74253839a184bd0e298850a308aa71b12d",
+  "default_changed": false,
+  "weights": {
+    "evidence": {
+      "sha256": "bdc293fd147726017f048eef295f866642e258b92c3cd5b31aa8554315746711",
+      "path": "records/qwen-evidence/perception-order-753/gpu/fit753/evidence/language.pt",
+      "layer": 23,
+      "seed": 752,
+      "initial": "8b77b7484b0a7db8cbd194766ae08a4127581b8011961ee9b3b12bfdcbb024c4",
+      "parameters": 1277952,
+      "steps": 288,
+      "prompt_positions": 1069008,
+      "target_tokens": 98528,
+      "mean_epoch_ce": {
+        "1": 0.2784716222862092,
+        "2": 0.03080313972855543
+      },
+      "seconds": 257.879961756018,
+      "peak_gib": 31.27179479598999
+    },
+    "conclusion": {
+      "sha256": "17b8de2273c27413a1d26c8cb3dd9d7a234df5934e22efe66c17f786f4bc7aa2",
+      "path": "records/qwen-evidence/perception-order-753/gpu/fit753/conclusion/language.pt",
+      "layer": 23,
+      "seed": 752,
+      "initial": "8b77b7484b0a7db8cbd194766ae08a4127581b8011961ee9b3b12bfdcbb024c4",
+      "parameters": 1277952,
+      "steps": 288,
+      "prompt_positions": 1069008,
+      "target_tokens": 98528,
+      "mean_epoch_ce": {
+        "1": 0.29987749671434155,
+        "2": 0.041318091950314634
+      },
+      "seconds": 257.82409082896265,
+      "peak_gib": 31.27179479598999
+    }
+  },
+  "example": "python -m scripts.qwen_perception_chat --base9 \"$QWEN9\" --arm place --codec records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt --language records/qwen-evidence/perception-order-753/gpu/fit753/evidence/language.pt --object \"$OBJECT\" --question \"What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.\" --max-new-tokens 192"
+}

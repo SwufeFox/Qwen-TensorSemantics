@@ -1,5 +1,9 @@
 # 原始研究核对
 
+## 举证和结论的顺序
+
+[Wadhwa 等，EMNLP 2024](https://aclanthology.org/2024.emnlp-main.349.pdf) 发现，在他们的蒸馏实验里，把理由放在标签后面仍能提高下游表现，有些设置还优于理由在前。因而不能仅凭增加理由后得分上升，就判断模型在作答时利用了先前生成的依据。746 轮交换过简短证据句和判断句。753 轮检验 752 轮新发现的缺失处理与比较能力之间的冲突，要求模型学习写出被比较行的观测、日期及空缺，再比较相同内容的两种顺序。每份目标的原生词元多重集完全相同，保留每次曝光的全部标签。[方案](../records/qwen-evidence/perception-order-753/protocol.json) · [逐表核对](../records/qwen-evidence/perception-order-753/fit/alignment.json)
+
 ## 同一问题下改变证据
 
 [Robustifying Multi-hop QA through Pseudo-Evidentiality Training，第 3.2 节](https://aclanthology.org/2021.acl-long.476.pdf) 把答案出现和推理链所需证据齐全分开。[EviScope](https://aclanthology.org/2026.groundlm-1.20/) 固定问题，分别改变支持信息、干扰信息和矛盾证据，联合检查四种输入上的回答。两篇论文研究文本问答，不能直接说明金融张量上的迁移效果。
