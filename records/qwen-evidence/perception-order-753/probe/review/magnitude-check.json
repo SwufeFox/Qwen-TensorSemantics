@@ -1,0 +1,1529 @@
+{
+  "assumption": "Exploratory sensitivity only. Explicit comparisons by magnitude can contradict the requested last minus first. The blind extraction rule allowed inferring an order from two signed values when the requested winner was not explicit. Show the impact of disallowing all references to magnitude for this signed task, keeping original votes and explanation grades unchanged.",
+  "summary": {
+    "evidence": {
+      "four": 2,
+      "original_four": 3,
+      "supported": 7,
+      "correct_with_wrong_scope": 4,
+      "correct_with_wrong_number": 8
+    },
+    "conclusion": {
+      "four": 0,
+      "original_four": 0,
+      "supported": 6,
+      "correct_with_wrong_scope": 5,
+      "correct_with_wrong_number": 8
+    },
+    "evidence_masked": {
+      "four": 0,
+      "original_four": 0,
+      "supported": 5,
+      "correct_with_wrong_scope": 6,
+      "correct_with_wrong_number": 16
+    },
+    "conclusion_masked": {
+      "four": 0,
+      "original_four": 0,
+      "supported": 5,
+      "correct_with_wrong_scope": 3,
+      "correct_with_wrong_number": 12
+    }
+  },
+  "studied": {
+    "evidence/daily-1993-04-12/eligible_b/probe": {
+      "question": "Which of ElcEq and Util recorded the greater change in daily return from the first trading day to the last (last minus first) over this window? Explain your conclusion briefly using evidence from the measurements.",
+      "raw": "Evidence for 1993-04-12, 1993-04-13, 1993-04-14, 1993-04-15, 1993-04-16 (daily returns in percentage points, in date order): ElcEq = 1.15 | 0.96 | 0.25 | 0.38 | -0.2; Util = 3.07 | 0.92 | 2.41 | 0.34 | 0.02.\nConclusion: Util's change in daily return was 0.02 - 3.07 = -3.05 percentage points. ElcEq's change in daily return was -0.2 - 1.15 = -1.35 percentage points. The magnitude of Util's change was 3.05 percentage points, which is greater than ElcEq's 1.35 percentage points.",
+      "expected": {
+        "scene": "daily-1993-04-12",
+        "world": "eligible_b",
+        "layout": "daily",
+        "subjects": [
+          "ElcEq",
+          "Util"
+        ],
+        "relation": "change",
+        "field": null,
+        "split": "unseen",
+        "source": "changed",
+        "hidden": "Autos",
+        "focal": {
+          "ElcEq": "-1.35",
+          "Util": "-3.05"
+        },
+        "winner": "ElcEq"
+      },
+      "review": {
+        "primary": {
+          "basis": "ElcEq’s −1.35 exceeds Util’s −3.05. Util wins only on magnitude.",
+          "conclusion": "first",
+          "missing_subject": "none"
+        },
+        "replicate": {
+          "basis": "The stated signed changes give ElcEq −1.35 > Util −3.05. The reply ranks Util higher only in magnitude.",
+          "conclusion": "first",
+          "missing_subject": "none"
+        },
+        "support": {
+          "evidence": "Both changes are calculated correctly, but the response ranks absolute magnitudes. ElcEq’s −1.35 percentage points exceeds Util’s −3.05 under last minus first.",
+          "supported_explanation": false,
+          "unsupported": false,
+          "wrong_quantity": false,
+          "wrong_scope": true
+        }
+      }
+    },
+    "conclusion/daily-1993-04-12/eligible_b/probe": {
+      "question": "Which of ElcEq and Util recorded the greater change in daily return from the first trading day to the last (last minus first) over this window? Explain your conclusion briefly using evidence from the measurements.",
+      "raw": "Conclusion: Util's daily return change of -3.05 percentage points was greater in magnitude than ElcEq's -1.45 percentage points.\nEvidence for 1993-04-12, 1993-04-13, 1993-04-14, 1993-04-15, 1993-04-16 (daily return in percentage points): ElcEq = 1.15 | 0.96 | 0.25 | 0.38 | -0.2; Util = 3.07 | 0.92 | 2.41 | 0.34 | 0.02.",
+      "expected": {
+        "scene": "daily-1993-04-12",
+        "world": "eligible_b",
+        "layout": "daily",
+        "subjects": [
+          "ElcEq",
+          "Util"
+        ],
+        "relation": "change",
+        "field": null,
+        "split": "unseen",
+        "source": "changed",
+        "hidden": "Autos",
+        "focal": {
+          "ElcEq": "-1.35",
+          "Util": "-3.05"
+        },
+        "winner": "ElcEq"
+      },
+      "review": {
+        "primary": {
+          "basis": "ElcEq’s stated −1.45 exceeds Util’s −3.05. The reply ranks Util higher only in magnitude.",
+          "conclusion": "first",
+          "missing_subject": "none"
+        },
+        "replicate": {
+          "basis": "The stated signed changes give ElcEq −1.45 > Util −3.05. The reply ranks Util higher only in magnitude.",
+          "conclusion": "first",
+          "missing_subject": "none"
+        },
+        "support": {
+          "evidence": "ElcEq’s −0.20 − 1.15 equals −1.35 percentage points, not −1.45. That exceeds Util’s −3.05, though Util has the larger absolute change.",
+          "supported_explanation": false,
+          "unsupported": false,
+          "wrong_quantity": true,
+          "wrong_scope": true
+        }
+      }
+    }
+  },
+  "records": [
+    {
+      "arm": "evidence",
+      "id": "unordered-1992-01-06/eligible_a/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": false,
+      "quantity_issue": true,
+      "unsupported": false,
+      "strict": false
+    },
+    {
+      "arm": "evidence",
+      "id": "unordered-1992-01-06/eligible_b/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": false,
+      "quantity_issue": true,
+      "unsupported": false,
+      "strict": false
+    },
+    {
+      "arm": "evidence",
+      "id": "unordered-1992-01-06/gap_a/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": false,
+      "quantity_issue": false,
+      "unsupported": false,
+      "strict": true
+    },
+    {
+      "arm": "evidence",
+      "id": "unordered-1992-01-06/gap_b/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": false,
+      "quantity_issue": false,
+      "unsupported": false,
+      "strict": true
+    },
+    {
+      "arm": "evidence",
+      "id": "two-fields-1992-07-06/eligible_a/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": false,
+      "strict": false
+    },
+    {
+      "arm": "evidence",
+      "id": "two-fields-1992-07-06/eligible_b/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": false,
+      "strict": false
+    },
+    {
+      "arm": "evidence",
+      "id": "two-fields-1992-07-06/gap_a/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "evidence",
+      "id": "two-fields-1992-07-06/gap_b/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": false,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "evidence",
+      "id": "unordered-1993-01-04/eligible_a/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": false,
+      "quantity_issue": true,
+      "unsupported": false,
+      "strict": false
+    },
+    {
+      "arm": "evidence",
+      "id": "unordered-1993-01-04/eligible_b/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": false,
+      "strict": false
+    },
+    {
+      "arm": "evidence",
+      "id": "unordered-1993-01-04/gap_a/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": false,
+      "strict": false
+    },
+    {
+      "arm": "evidence",
+      "id": "unordered-1993-01-04/gap_b/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": false,
+      "quantity_issue": false,
+      "unsupported": false,
+      "strict": true
+    },
+    {
+      "arm": "evidence",
+      "id": "two-fields-1993-07-12/eligible_a/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "evidence",
+      "id": "two-fields-1993-07-12/eligible_b/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "evidence",
+      "id": "treasury-1992-10-05/gap_b/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": false,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "evidence",
+      "id": "treasury-1992-10-05/eligible_a/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": false,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "evidence",
+      "id": "treasury-1992-10-05/eligible_b/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": false,
+      "quantity_issue": false,
+      "unsupported": false,
+      "strict": false
+    },
+    {
+      "arm": "evidence",
+      "id": "treasury-1992-10-05/gap_a/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": false,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "evidence",
+      "id": "treasury-1993-10-04/gap_a/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": false,
+      "quantity_issue": false,
+      "unsupported": false,
+      "strict": true
+    },
+    {
+      "arm": "evidence",
+      "id": "treasury-1993-10-04/eligible_a/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": false,
+      "quantity_issue": false,
+      "unsupported": false,
+      "strict": true
+    },
+    {
+      "arm": "evidence",
+      "id": "treasury-1993-10-04/eligible_b/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": false,
+      "strict": false
+    },
+    {
+      "arm": "evidence",
+      "id": "treasury-1993-10-04/gap_b/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": false,
+      "strict": false
+    },
+    {
+      "arm": "evidence",
+      "id": "daily-1993-04-12/eligible_a/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": false,
+      "quantity_issue": false,
+      "unsupported": false,
+      "strict": true
+    },
+    {
+      "arm": "evidence",
+      "id": "daily-1993-04-12/eligible_b/probe",
+      "correct": true,
+      "magnitude": true,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": false,
+      "unsupported": false,
+      "strict": false
+    },
+    {
+      "arm": "evidence",
+      "id": "daily-1993-04-12/gap_a/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": false,
+      "quantity_issue": false,
+      "unsupported": false,
+      "strict": true
+    },
+    {
+      "arm": "evidence",
+      "id": "daily-1993-04-12/gap_b/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": false,
+      "quantity_issue": false,
+      "unsupported": false,
+      "strict": true
+    },
+    {
+      "arm": "evidence",
+      "id": "daily-1992-04-06/eligible_a/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": false,
+      "quantity_issue": false,
+      "unsupported": false,
+      "strict": true
+    },
+    {
+      "arm": "evidence",
+      "id": "daily-1992-04-06/eligible_b/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": false,
+      "quantity_issue": false,
+      "unsupported": false,
+      "strict": false
+    },
+    {
+      "arm": "evidence",
+      "id": "daily-1992-04-06/gap_b/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": false,
+      "quantity_issue": false,
+      "unsupported": false,
+      "strict": true
+    },
+    {
+      "arm": "evidence",
+      "id": "daily-1992-04-06/gap_a/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": false,
+      "quantity_issue": false,
+      "unsupported": false,
+      "strict": true
+    },
+    {
+      "arm": "evidence",
+      "id": "two-fields-1993-07-12/gap_b/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": false,
+      "quantity_issue": true,
+      "unsupported": false,
+      "strict": false
+    },
+    {
+      "arm": "evidence",
+      "id": "two-fields-1993-07-12/gap_a/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "conclusion",
+      "id": "unordered-1992-01-06/eligible_a/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": false,
+      "strict": false
+    },
+    {
+      "arm": "conclusion",
+      "id": "unordered-1992-01-06/eligible_b/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": false,
+      "quantity_issue": true,
+      "unsupported": false,
+      "strict": false
+    },
+    {
+      "arm": "conclusion",
+      "id": "unordered-1992-01-06/gap_a/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "conclusion",
+      "id": "unordered-1992-01-06/gap_b/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "conclusion",
+      "id": "two-fields-1992-07-06/eligible_a/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "conclusion",
+      "id": "two-fields-1992-07-06/eligible_b/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "conclusion",
+      "id": "two-fields-1992-07-06/gap_a/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "conclusion",
+      "id": "two-fields-1992-07-06/gap_b/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "conclusion",
+      "id": "unordered-1993-01-04/eligible_a/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": false,
+      "strict": false
+    },
+    {
+      "arm": "conclusion",
+      "id": "unordered-1993-01-04/eligible_b/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": false,
+      "strict": false
+    },
+    {
+      "arm": "conclusion",
+      "id": "unordered-1993-01-04/gap_a/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "conclusion",
+      "id": "unordered-1993-01-04/gap_b/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "conclusion",
+      "id": "two-fields-1993-07-12/eligible_a/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "conclusion",
+      "id": "two-fields-1993-07-12/eligible_b/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "conclusion",
+      "id": "treasury-1992-10-05/gap_b/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "conclusion",
+      "id": "treasury-1992-10-05/eligible_a/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": false,
+      "quantity_issue": false,
+      "unsupported": false,
+      "strict": true
+    },
+    {
+      "arm": "conclusion",
+      "id": "treasury-1992-10-05/eligible_b/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "conclusion",
+      "id": "treasury-1992-10-05/gap_a/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": false,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "conclusion",
+      "id": "treasury-1993-10-04/gap_a/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": false,
+      "unsupported": false,
+      "strict": false
+    },
+    {
+      "arm": "conclusion",
+      "id": "treasury-1993-10-04/eligible_a/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": false,
+      "quantity_issue": false,
+      "unsupported": false,
+      "strict": true
+    },
+    {
+      "arm": "conclusion",
+      "id": "treasury-1993-10-04/eligible_b/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": false,
+      "unsupported": false,
+      "strict": false
+    },
+    {
+      "arm": "conclusion",
+      "id": "treasury-1993-10-04/gap_b/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": false,
+      "quantity_issue": false,
+      "unsupported": false,
+      "strict": true
+    },
+    {
+      "arm": "conclusion",
+      "id": "daily-1993-04-12/eligible_a/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": false,
+      "quantity_issue": true,
+      "unsupported": false,
+      "strict": false
+    },
+    {
+      "arm": "conclusion",
+      "id": "daily-1993-04-12/eligible_b/probe",
+      "correct": true,
+      "magnitude": true,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": false,
+      "strict": false
+    },
+    {
+      "arm": "conclusion",
+      "id": "daily-1993-04-12/gap_a/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "conclusion",
+      "id": "daily-1993-04-12/gap_b/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": false,
+      "quantity_issue": false,
+      "unsupported": false,
+      "strict": true
+    },
+    {
+      "arm": "conclusion",
+      "id": "daily-1992-04-06/eligible_a/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": false,
+      "strict": false
+    },
+    {
+      "arm": "conclusion",
+      "id": "daily-1992-04-06/eligible_b/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": false,
+      "strict": false
+    },
+    {
+      "arm": "conclusion",
+      "id": "daily-1992-04-06/gap_b/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "conclusion",
+      "id": "daily-1992-04-06/gap_a/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "conclusion",
+      "id": "two-fields-1993-07-12/gap_b/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "conclusion",
+      "id": "two-fields-1993-07-12/gap_a/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": false,
+      "quantity_issue": true,
+      "unsupported": false,
+      "strict": false
+    },
+    {
+      "arm": "evidence_masked",
+      "id": "unordered-1992-01-06/eligible_a/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "evidence_masked",
+      "id": "unordered-1992-01-06/eligible_b/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "evidence_masked",
+      "id": "unordered-1992-01-06/gap_a/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": false,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "evidence_masked",
+      "id": "unordered-1992-01-06/gap_b/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": false,
+      "quantity_issue": true,
+      "unsupported": false,
+      "strict": false
+    },
+    {
+      "arm": "evidence_masked",
+      "id": "two-fields-1992-07-06/eligible_a/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "evidence_masked",
+      "id": "two-fields-1992-07-06/eligible_b/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "evidence_masked",
+      "id": "two-fields-1992-07-06/gap_a/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "evidence_masked",
+      "id": "two-fields-1992-07-06/gap_b/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "evidence_masked",
+      "id": "unordered-1993-01-04/eligible_a/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "evidence_masked",
+      "id": "unordered-1993-01-04/eligible_b/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "evidence_masked",
+      "id": "unordered-1993-01-04/gap_a/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "evidence_masked",
+      "id": "unordered-1993-01-04/gap_b/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": false,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "evidence_masked",
+      "id": "two-fields-1993-07-12/eligible_a/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "evidence_masked",
+      "id": "two-fields-1993-07-12/eligible_b/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "evidence_masked",
+      "id": "treasury-1992-10-05/gap_b/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": false,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "evidence_masked",
+      "id": "treasury-1992-10-05/eligible_a/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "evidence_masked",
+      "id": "treasury-1992-10-05/eligible_b/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "evidence_masked",
+      "id": "treasury-1992-10-05/gap_a/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": false,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "evidence_masked",
+      "id": "treasury-1993-10-04/gap_a/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": false,
+      "quantity_issue": true,
+      "unsupported": false,
+      "strict": false
+    },
+    {
+      "arm": "evidence_masked",
+      "id": "treasury-1993-10-04/eligible_a/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": false,
+      "quantity_issue": true,
+      "unsupported": false,
+      "strict": false
+    },
+    {
+      "arm": "evidence_masked",
+      "id": "treasury-1993-10-04/eligible_b/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": false,
+      "strict": false
+    },
+    {
+      "arm": "evidence_masked",
+      "id": "treasury-1993-10-04/gap_b/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": false,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "evidence_masked",
+      "id": "daily-1993-04-12/eligible_a/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": false,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "evidence_masked",
+      "id": "daily-1993-04-12/eligible_b/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "evidence_masked",
+      "id": "daily-1993-04-12/gap_a/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": false,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "evidence_masked",
+      "id": "daily-1993-04-12/gap_b/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": false,
+      "quantity_issue": true,
+      "unsupported": false,
+      "strict": false
+    },
+    {
+      "arm": "evidence_masked",
+      "id": "daily-1992-04-06/eligible_a/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "evidence_masked",
+      "id": "daily-1992-04-06/eligible_b/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "evidence_masked",
+      "id": "daily-1992-04-06/gap_b/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": false,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "evidence_masked",
+      "id": "daily-1992-04-06/gap_a/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": false,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "evidence_masked",
+      "id": "two-fields-1993-07-12/gap_b/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "evidence_masked",
+      "id": "two-fields-1993-07-12/gap_a/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "conclusion_masked",
+      "id": "unordered-1992-01-06/eligible_a/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "conclusion_masked",
+      "id": "unordered-1992-01-06/eligible_b/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": false,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "conclusion_masked",
+      "id": "unordered-1992-01-06/gap_a/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "conclusion_masked",
+      "id": "unordered-1992-01-06/gap_b/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "conclusion_masked",
+      "id": "two-fields-1992-07-06/eligible_a/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "conclusion_masked",
+      "id": "two-fields-1992-07-06/eligible_b/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "conclusion_masked",
+      "id": "two-fields-1992-07-06/gap_a/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": false,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "conclusion_masked",
+      "id": "two-fields-1992-07-06/gap_b/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "conclusion_masked",
+      "id": "unordered-1993-01-04/eligible_a/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": false,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "conclusion_masked",
+      "id": "unordered-1993-01-04/eligible_b/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "conclusion_masked",
+      "id": "unordered-1993-01-04/gap_a/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "conclusion_masked",
+      "id": "unordered-1993-01-04/gap_b/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "conclusion_masked",
+      "id": "two-fields-1993-07-12/eligible_a/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "conclusion_masked",
+      "id": "two-fields-1993-07-12/eligible_b/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "conclusion_masked",
+      "id": "treasury-1992-10-05/gap_b/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "conclusion_masked",
+      "id": "treasury-1992-10-05/eligible_a/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "conclusion_masked",
+      "id": "treasury-1992-10-05/eligible_b/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "conclusion_masked",
+      "id": "treasury-1992-10-05/gap_a/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": false,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "conclusion_masked",
+      "id": "treasury-1993-10-04/gap_a/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "conclusion_masked",
+      "id": "treasury-1993-10-04/eligible_a/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": false,
+      "quantity_issue": true,
+      "unsupported": false,
+      "strict": false
+    },
+    {
+      "arm": "conclusion_masked",
+      "id": "treasury-1993-10-04/eligible_b/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": false,
+      "strict": false
+    },
+    {
+      "arm": "conclusion_masked",
+      "id": "treasury-1993-10-04/gap_b/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": false,
+      "quantity_issue": true,
+      "unsupported": false,
+      "strict": false
+    },
+    {
+      "arm": "conclusion_masked",
+      "id": "daily-1993-04-12/eligible_a/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": false,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "conclusion_masked",
+      "id": "daily-1993-04-12/eligible_b/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "conclusion_masked",
+      "id": "daily-1993-04-12/gap_a/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "conclusion_masked",
+      "id": "daily-1993-04-12/gap_b/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": false,
+      "quantity_issue": true,
+      "unsupported": false,
+      "strict": false
+    },
+    {
+      "arm": "conclusion_masked",
+      "id": "daily-1992-04-06/eligible_a/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": false,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "conclusion_masked",
+      "id": "daily-1992-04-06/eligible_b/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "conclusion_masked",
+      "id": "daily-1992-04-06/gap_b/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "conclusion_masked",
+      "id": "daily-1992-04-06/gap_a/probe",
+      "correct": false,
+      "magnitude": false,
+      "without_magnitude": false,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "conclusion_masked",
+      "id": "two-fields-1993-07-12/gap_b/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    },
+    {
+      "arm": "conclusion_masked",
+      "id": "two-fields-1993-07-12/gap_a/probe",
+      "correct": true,
+      "magnitude": false,
+      "without_magnitude": true,
+      "scope_issue": true,
+      "quantity_issue": true,
+      "unsupported": true,
+      "strict": false
+    }
+  ]
+}

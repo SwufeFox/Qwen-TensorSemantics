@@ -1,0 +1,260 @@
+{
+  "stages": {
+    "held": {
+      "plan": "records/qwen-evidence/perception-order-753/evaluation/resume/order753-held.json",
+      "binding": "records/qwen-evidence/perception-order-753/evaluation/resume/order753-held-selection.json",
+      "receipt": "records/qwen-evidence/perception-order-753/receipts/order753-held.json",
+      "seconds": 1354.369066476822,
+      "all_hashes_verified": true
+    },
+    "mask": {
+      "plan": "records/qwen-evidence/perception-order-753/evaluation/resume/order753-mask.json",
+      "binding": "records/qwen-evidence/perception-order-753/evaluation/resume/order753-mask-selection.json",
+      "receipt": "records/qwen-evidence/perception-order-753/receipts/order753-mask.json",
+      "seconds": 888.3196008205414,
+      "all_hashes_verified": true
+    },
+    "extended": {
+      "plan": "records/qwen-evidence/perception-order-753/evaluation/continued/order753-extended.json",
+      "binding": "records/qwen-evidence/perception-order-753/evaluation/continued/order753-extended-selection.json",
+      "receipt": "records/qwen-evidence/perception-order-753/receipts/order753-extended.json",
+      "seconds": 254.3265736103058,
+      "all_hashes_verified": true
+    },
+    "isolation": {
+      "plan": "records/qwen-evidence/perception-order-753/evaluation/isolation/order753-isolation.json",
+      "binding": "records/qwen-evidence/perception-order-753/evaluation/isolation/order753-isolation-selection.json",
+      "receipt": "records/qwen-evidence/perception-order-753/receipts/order753-isolation.json",
+      "seconds": 92.24409127235413,
+      "all_hashes_verified": true
+    }
+  },
+  "metrics": {
+    "order753-held-evidence": {
+      "phase_seconds": 653.1118516921997,
+      "arm_seconds": 631.293616532,
+      "n_inputs": 44,
+      "n_fresh": 44,
+      "prompt_or_reprefill": 70574,
+      "generated": 9521,
+      "peak_gib": 18.691784858703613,
+      "telemetry_samples": 131,
+      "device_peak_mib": 19552,
+      "mean_utilization": 83.09160305343511
+    },
+    "order753-held-conclusion": {
+      "phase_seconds": 701.1484084129333,
+      "arm_seconds": 680.999502354,
+      "n_inputs": 44,
+      "n_fresh": 44,
+      "prompt_or_reprefill": 70574,
+      "generated": 12286,
+      "peak_gib": 18.691784858703613,
+      "telemetry_samples": 141,
+      "device_peak_mib": 19550,
+      "mean_utilization": 93.99290780141844
+    },
+    "order753-mask-evidence_masked": {
+      "phase_seconds": 444.1022412776947,
+      "arm_seconds": 424.26466982400007,
+      "n_inputs": 44,
+      "n_fresh": 44,
+      "prompt_or_reprefill": 70574,
+      "generated": 8729,
+      "peak_gib": 18.691784858703613,
+      "telemetry_samples": 89,
+      "device_peak_mib": 19672,
+      "mean_utilization": 93.08988764044943
+    },
+    "order753-mask-conclusion_masked": {
+      "phase_seconds": 444.1075122356415,
+      "arm_seconds": 424.52807738399997,
+      "n_inputs": 44,
+      "n_fresh": 44,
+      "prompt_or_reprefill": 70574,
+      "generated": 8610,
+      "peak_gib": 18.691784858703613,
+      "telemetry_samples": 89,
+      "device_peak_mib": 19670,
+      "mean_utilization": 93.38202247191012
+    },
+    "order753-extended-evidence": {
+      "phase_seconds": 90.0687518119812,
+      "arm_seconds": 70.55865009099989,
+      "n_inputs": 16,
+      "n_fresh": 2,
+      "prompt_or_reprefill": 4653,
+      "generated": 1664,
+      "peak_gib": 17.85545539855957,
+      "telemetry_samples": 18,
+      "device_peak_mib": 18622,
+      "mean_utilization": 77.5
+    },
+    "order753-extended-conclusion": {
+      "phase_seconds": 56.05980610847473,
+      "arm_seconds": 36.336875580000196,
+      "n_inputs": 16,
+      "n_fresh": 9,
+      "prompt_or_reprefill": 18335,
+      "generated": 460,
+      "peak_gib": 19.228487968444824,
+      "telemetry_samples": 12,
+      "device_peak_mib": 20148,
+      "mean_utilization": 68.0
+    },
+    "order753-extended-conclusion_masked": {
+      "phase_seconds": 108.08580350875854,
+      "arm_seconds": 88.3347400460002,
+      "n_inputs": 16,
+      "n_fresh": 10,
+      "prompt_or_reprefill": 18770,
+      "generated": 2060,
+      "peak_gib": 19.230074882507324,
+      "telemetry_samples": 22,
+      "device_peak_mib": 20102,
+      "mean_utilization": 85.63636363636364
+    },
+    "order753-isolate-evidence_masked": {
+      "phase_seconds": 46.06739544868469,
+      "arm_seconds": 26.126735391999773,
+      "n_inputs": 2,
+      "n_fresh": 2,
+      "prompt_or_reprefill": 2312,
+      "generated": 338,
+      "peak_gib": 17.008881092071533,
+      "telemetry_samples": 10,
+      "device_peak_mib": 17718,
+      "mean_utilization": 59.3
+    },
+    "order753-isolate-conclusion_masked": {
+      "phase_seconds": 46.06599283218384,
+      "arm_seconds": 26.63468024699978,
+      "n_inputs": 2,
+      "n_fresh": 2,
+      "prompt_or_reprefill": 2312,
+      "generated": 346,
+      "peak_gib": 17.008881092071533,
+      "telemetry_samples": 10,
+      "device_peak_mib": 17718,
+      "mean_utilization": 61.2
+    }
+  },
+  "files_verified": 27,
+  "inputs_bound": 71,
+  "bootstrap_s": 85.62770676612854,
+  "new_execution_s": 2589.259332180023,
+  "compared_to_training_env": {
+    "gpu": [
+      "NVIDIA A100-SXM4-80GB",
+      "NVIDIA L4"
+    ],
+    "bytes": [
+      85094825984,
+      23659151360
+    ]
+  },
+  "generation_tokens_new": 44014,
+  "positions_new": 328678,
+  "charge_before": {
+    "utc": "2026-12-16T00:32:49.308718+00:00",
+    "usage": [
+      "Current balance: 738.82 compute units",
+      "Usage rate: 0.00/hr",
+      "Active assignments: 0"
+    ]
+  },
+  "hardware": "NVIDIA L4, 23034 MiB, 580.82.07",
+  "usage_at_launch": {
+    "utc": "2026-12-16T00:58:31.451395+00:00",
+    "usage": [
+      "Current balance: 738.82 compute units",
+      "Usage rate: 2.73/hr",
+      "Active assignments: 1"
+    ]
+  },
+  "default_changed": false,
+  "archive": {
+    "assignment": [
+      "Current balance: 743.19 compute units",
+      "Usage rate: 13.10/hr",
+      "Active assignments: 1"
+    ],
+    "closed": [
+      "Current balance: 738.82 compute units",
+      "Usage rate: 0.00/hr",
+      "Active assignments: 0"
+    ],
+    "completed_previously": true,
+    "training": {
+      "evidence": {
+        "sha256": "bdc293fd147726017f048eef295f866642e258b92c3cd5b31aa8554315746711",
+        "steps": 288,
+        "prompt_positions": 1069008,
+        "target_tokens": 98528,
+        "seconds": 257.879961756018,
+        "peak_gib": 31.27179479598999
+      },
+      "conclusion": {
+        "sha256": "17b8de2273c27413a1d26c8cb3dd9d7a234df5934e22efe66c17f786f4bc7aa2",
+        "steps": 288,
+        "prompt_positions": 1069008,
+        "target_tokens": 98528,
+        "seconds": 257.82409082896265,
+        "peak_gib": 31.27179479598999
+      }
+    },
+    "open": {
+      "open-evidence": {
+        "count": 16,
+        "eos": 14,
+        "seconds": 100.5894155040005,
+        "predictions_sha256": "82228fdea509847e622df24db9d3cdcae3b81b2ecb7df97561bc2aafa1f20939"
+      },
+      "open-conclusion": {
+        "count": 16,
+        "eos": 7,
+        "seconds": 166.53342027300096,
+        "predictions_sha256": "82bdfd22624ffdb0bc4c478633dba361a3fd8465424e2bf46b3de8031583d726"
+      },
+      "open-evidence_masked": {
+        "count": 16,
+        "eos": 16,
+        "seconds": 88.69558466400122,
+        "predictions_sha256": "10bece8b915c25f81dc977861fda82fa386685cf0d1aa7a886c69ab9606f3fbf"
+      },
+      "open-conclusion_masked": {
+        "count": 16,
+        "eos": 6,
+        "seconds": 178.26093487400067,
+        "predictions_sha256": "a73feec5fb694a2ce3df2cddd7d4f9e4a5d04e9158c1279491c428cabafc3589"
+      }
+    },
+    "gpu": "NVIDIA A100-SXM4-80GB, 81920 MiB, 580.82.07",
+    "initial_compute_delta": 4.37
+  },
+  "account_after_jobs": {
+    "utc": "2026-12-16T01:50:19.552839+00:00",
+    "usage": [
+      "Current balance: 736.66 compute units",
+      "Usage rate: 2.73/hr",
+      "Active assignments: 1"
+    ]
+  },
+  "review_reuse": {
+    "original": 112,
+    "fresh_continuations": 21,
+    "reused_unchanged": 91,
+    "kept_initial_tokens": 4032
+  },
+  "note": "Reused the archived A100 outputs. Current frozen-inference work is all on one L4. Account differences include billing during transfer and CPU-side analysis. The two training arms used identical input order and starting weights. No default model was changed.",
+  "account_after_release": {
+    "utc": "2026-12-16T01:50:57.734273+00:00",
+    "usage": [
+      "Current balance: 736.66 compute units",
+      "Usage rate: 0.00/hr",
+      "Active assignments: 0"
+    ]
+  },
+  "temporary_l4_usage_delta": 2.16,
+  "temporary_l4_released": true
+}

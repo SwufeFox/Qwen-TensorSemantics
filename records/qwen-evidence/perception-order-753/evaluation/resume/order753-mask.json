@@ -1,0 +1,64 @@
+[
+  {
+    "name": "order753-mask-evidence_masked",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-support-752/holdout/probe",
+      "--split",
+      "test",
+      "--arm",
+      "place_blank",
+      "--batch-size",
+      "6",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--open-tokens",
+      "1024",
+      "--language",
+      "output/decoder-746/fit753/evidence/language.pt",
+      "--out",
+      "output/decoder-746/order753/mask-evidence_masked",
+      "--batch-objects"
+    ],
+    "requires": [
+      "output/decoder-746/order753/mask-evidence_masked/summary.json",
+      "output/decoder-746/order753/mask-evidence_masked/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "order753-mask-conclusion_masked",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-support-752/holdout/probe",
+      "--split",
+      "test",
+      "--arm",
+      "place_blank",
+      "--batch-size",
+      "6",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--open-tokens",
+      "1024",
+      "--language",
+      "output/decoder-746/fit753/conclusion/language.pt",
+      "--out",
+      "output/decoder-746/order753/mask-conclusion_masked",
+      "--batch-objects"
+    ],
+    "requires": [
+      "output/decoder-746/order753/mask-conclusion_masked/summary.json",
+      "output/decoder-746/order753/mask-conclusion_masked/predictions.jsonl"
+    ],
+    "telemetry": true
+  }
+]

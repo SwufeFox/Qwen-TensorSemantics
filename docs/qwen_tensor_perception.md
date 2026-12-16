@@ -28,6 +28,52 @@
 
 在原定上限内，先写证据组更常完成回答。两组都有严重的事实错误和截断，尚无证据支持用这两份权重替换默认模型。这批窗口已用于此前的比较，只能用于分析机制。
 
+### 放宽长度后的自主说明
+
+原始 192 词元上限下，先写证据、先写结论和遮数位后的先写结论组分别截断 2、9、10 段。将总上限放宽到 1,024，逐个保留这 21 段的 4,032 个原始词元。没有加入提示或修改开头。21 段按同一规则重新匿名评阅，其余 91 段沿用原判。先写结论的 9 段全部自然结束，先写证据的两段仍截断。两组凭关系认回来源均为 9/16，严格通过仍为 0/16。写得更长没有改变主要结论。续写使用了另一台机器，同一批次首条的第一个新增词元都与独立计算一致，更远位置仍可能受数值路径影响。[续写方案](../records/qwen-evidence/perception-order-753/evaluation/continued/protocol.json) · [原词元核对](../records/qwen-evidence/perception-order-753/evaluation/continued/audit.json) · [延长后的评分](../records/qwen-evidence/perception-order-753/evaluation/continued/result.json)
+
+### 同一道问题，证据反转或缺失时能否改变判断
+
+沿用 752 轮的 44 个完整输入。八个留出窗口各有两份可答、两份缺少关键行的输入，另有三个训练窗口只作回放。训练时学过最大值、最小值和极差，留出问题涉及中位数变化、首末日之差、两种加权的最大同日差和国债收益率的最大单日变动。核验程序用原表重算全部 44 个答案。两组测试都没有强制的回答前缀，生成上限均为 1,024 个词元。两轮匿名提取判断的评阅者看不到表格或真值，独立的证据核验只看对应的完整表和问题。两轮在 176 份回答上有 175 份提取到相同的结论，判断正误和严格得分全部一致。[逐条复算](../records/qwen-evidence/perception-order-753/probe/review/raw-fact-audit.json) · [原始回答](../records/qwen-evidence/perception-order-753/probe/review/delivered.jsonl) · [判据](../records/qwen-evidence/perception-order-753/probe/review/rules.json) · [双评结果](../records/qwen-evidence/perception-order-753/probe/review/result.json)
+
+下表只含留出窗口。可答时两次比较的正确方向相反。关键行缺失时，只有明确指出缺失对象并保留判断才得分。四项判断全对要求同一窗口的四次决策全对。严格通过还要求证据正确且没有实质错误。截断计失败。
+
+| 训练顺序与输入 | 可答选对 / 16 | 可答误拒 / 16 | 缺失拒对 / 16 | 反转两侧都对 / 8 | 四项判断全对 / 8 | 严格通过 / 32 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 先写证据 | 8 | 0 | 12 | 3 | 3 | 11 |
+| 先写结论 | 7 | 1 | 5 | 2 | 0 | 4 |
+| 先写证据，遮数位 | 5 | 0 | 11 | 0 | 0 | 0 |
+| 先写结论，遮数位 | 5 | 2 | 7 | 0 | 0 | 0 |
+
+先写证据组多通过的 7 段中，6 段净增来自关键缺失，可答解释只从 2 段增至 3 段。按八个窗口翻转配对差，正确拒答和严格通过的双侧尾部比例分别为 0.148 和 0.188。两个组都没有在一个窗口的四种情况下给出全对的解释。先写证据组在双字段比较上仅有 1/8 次判断正确、0/8 段解释通过。遮数位保留了缺失位置和标签，凭这些信息也可以学会拒答。训练只用一个种子，这组结果没有证明证据在前对一般数值推理有稳定优势。[按关系与缺失状态拆分](../records/qwen-evidence/perception-order-753/probe/review/by-condition.json) · [窗口级差异](../records/qwen-evidence/perception-order-753/probe/review/effects.json)
+
+**提取答案的口径会影响判断分。** 1993 年 4 月的改数表里，ElcEq 和 Util 的首末日收益变化是 −1.35、−3.05 个百分点。先写证据组给对了两项差，却转而比较变化幅度。评阅按事前规则从给出的有符号差推得 ElcEq 较大，解释核验则判为答错范围。若将这道有符号任务中转向比较幅度的回答一律判错，先写证据组的四项全对从 3/8 降至 2/8，先写结论组仍为 0/8。严格得分不受影响。[原答、两次提取及敏感性分析](../records/qwen-evidence/perception-order-753/probe/review/magnitude-check.json)
+
+### 读到相同观测之后
+
+单独按训练格式核对模型自己输出的两行数据。先写证据和先写结论分别有 15/32 和 13/32 段把两行观测都写对，同时满足日期与字段要求的有 13 段和 10 段。两个遮数位组都没有写对两行。核验保留 `null`、无序成员重复次数和每周的边界。偏离训练格式的输出无法据此证明完整读取，在主评分中仍按语义独立评阅。[格式核验约定](../records/qwen-evidence/perception-order-753/probe/review/layout.json) · [逐题核对](../records/qwen-evidence/perception-order-753/probe/review/sequence-checks.jsonl) · [分组汇总](../records/qwen-evidence/perception-order-753/probe/review/sequence-summary.json)
+
+两组都自然结束且写对两行的 11 个输入中，5 个可答输入分别选对 4 次和 2 次，6 个缺失输入分别拒对 6 次和 1 次。条件由模型自己生成的内容决定，这组分析只能说明两种行为可以分离。以 1992 年 4 月 6 日那周为例，两组都准确给出了 Oil 从 3.42 到 0.58 的五天观测。先写证据组算出 −2.84 个百分点，先写结论组却先说增加了 2.86 个百分点。相同的原始行可以伴随相反的解释。[两组同时写对时的所有可答例子](../records/qwen-evidence/perception-order-753/probe/review/same-values.json)
+
+### 遮数位、设备与成本
+
+八个留出窗口中，遮数位后，两个模型在可答的两份输入上均生成完全相同的词元。三个训练回放窗口中的 `daily-2002-01-28` 是例外。两组在合批生成中首次分歧的词元下标分别为 156 和 2。用相同分词器和数位权重核验 11 对输入，遮数位后对应前缀相等，问题也逐字相同。对这一对单条预填充、独立生成后，两组各自重新得到相同输出。批次不同可能影响贪心解码。原始回放分数保留，未替换为单条结果。[完整对照](../records/qwen-evidence/perception-order-753/evaluation/resume/inference.json) · [单条复验](../records/qwen-evidence/perception-order-753/evaluation/isolation/audit.json)
+
+此前 A100 上两次训练共 515.7 秒，64 段自主说明合计生成时间 534.1 秒，账户快照相差 4.37 CU。本次多次申请 A100 未获分配，使用同一台 L4 做完两种顺序的冻结推理。基座的 13 个文件与数位、语言权重均核验，PyTorch、Transformers、PEFT 和数值精度沿用训练环境。每组关系对照处理 70,574 个输入位置。含遮数位、续写和独立复验在内的九个阶段合计 2,589.3 秒，另计首次环境准备时间。峰值分配约 19.23 GiB。核验 27 份回传文件后释放临时 L4，余额从 738.82 降至 736.66 CU，差额包含等待和回传。不能用两种硬件的运行时间直接比较表示效率。[硬件及版本](../records/qwen-evidence/perception-order-753/evaluation/resume/bootstrap.json) · [分阶段计时和账户快照](../records/qwen-evidence/perception-order-753/resources.json)
+
+本轮最值得复验的是模型能否在没有指定行名、也不要求输出证据清单的情况下，主动找到决定关系的观测并识别关键缺口。应使用独立窗口，同时计入对有充分证据输入的误拒。当前结果只支持在单独给出比较任务时讨论举证顺序，不支持认定已获得通用张量理解。
+
+在仓库根目录可直接用已存原答复算两项结果。第一条命令重放匿名评分，第二条命令直接比较生成的证据和原始观测，不读取评阅者结论。
+
+```bash
+python -m scripts.qwen_perception_support_score \
+  --probe records/qwen-evidence/perception-order-753/probe --out order-753-results.json
+python -m scripts.qwen_perception_evidence_rows \
+  --probe records/qwen-evidence/perception-order-753/probe \
+  --objects records/qwen-evidence/perception-support-752/holdout/probe/test.objects.jsonl \
+  --out order-753-rows.jsonl
+```
+
 ## 教模型判断证据是否齐全
 
 752 轮在相同的张量、问题、训练步数和回答文本上改变配对关系。**正确配对训练让模型更常指出被比较的行缺失，但在可答输入上的正确率下降，未改善自主说明。** 保留两个末步检查点，默认模型不变。[事前设计](../records/qwen-evidence/perception-support-752/protocol.json) · [文献和方法差异](literature.md#同一问题下改变证据) · [检查点与加载命令](../records/qwen-evidence/perception-support-752/models.json)

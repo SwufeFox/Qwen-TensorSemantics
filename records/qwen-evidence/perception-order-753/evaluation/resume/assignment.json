@@ -1,0 +1,74 @@
+{
+  "utc": "2026-12-16T00:58:49.494374+00:00",
+  "first_two_attempts": "Before the timestamped loop, a standard and a high-memory A100 call did not assign a runtime. Server reconciled empty before retry.",
+  "attempts": [
+    {
+      "utc": "2026-12-16T00:36:03.699977+00:00",
+      "outcome": "Service Unavailable",
+      "high_memory": false
+    },
+    {
+      "utc": "2026-12-16T00:37:23.305473+00:00",
+      "outcome": "Service Unavailable",
+      "high_memory": true
+    },
+    {
+      "utc": "2026-12-16T00:38:49.396969+00:00",
+      "outcome": "Service Unavailable",
+      "high_memory": false
+    },
+    {
+      "utc": "2026-12-16T00:40:32.060817+00:00",
+      "outcome": "Service Unavailable",
+      "high_memory": true
+    },
+    {
+      "utc": "2026-12-16T00:42:28.803826+00:00",
+      "outcome": "Service Unavailable",
+      "high_memory": false
+    },
+    {
+      "utc": "2026-12-16T00:44:42.844346+00:00",
+      "outcome": "Service Unavailable",
+      "high_memory": true
+    },
+    {
+      "utc": "2026-12-16T00:47:22.820386+00:00",
+      "outcome": "Service Unavailable",
+      "high_memory": false
+    },
+    {
+      "utc": "2026-12-16T00:50:24.458738+00:00",
+      "outcome": "Service Unavailable",
+      "high_memory": true
+    },
+    {
+      "utc": "2026-12-16T00:55:37.531259+00:00",
+      "start": "2026-12-16T00:50:58.722826+00:00",
+      "native_retries": 3,
+      "outcome": "unknown",
+      "high_memory": false
+    },
+    {
+      "start": "2026-12-16T00:56:18.665868+00:00",
+      "utc": "2026-12-16T00:56:55.534059+00:00",
+      "outcome": "Service Unavailable",
+      "high_memory": true
+    },
+    {
+      "start": "2026-12-16T00:57:36.194000+00:00",
+      "utc": "2026-12-16T00:58:14.424158+00:00",
+      "hardware": "L4",
+      "outcome": "allocated"
+    }
+  ],
+  "decision": "Colab did not assign an A100 on either memory shape after repeated service failures. Only frozen inference uses this L4. Both original experiments trained on the same A100. Compare the two new probe arms on their common device. Continuation after earlier A100 prefill is a sensitivity analysis only.",
+  "cost_rate": [
+    "Current balance: 738.82 compute units",
+    "Usage rate: 2.73/hr",
+    "Active assignments: 1"
+  ],
+  "bootstrap_sha256": "f3fe6d09a80f6abff2d42f1d38ce93de875543a8b43780104220382b5b2b8841",
+  "bootstrap_parent_sha256": "cb58d0dcb219ec17fe97fa512c49acb61d58724a9df727b79b06cbeb45bae39a",
+  "worker_changes": "Only accelerator type assertion and its error message differ in bootstrap. Same pinned Transformers and package requirements and same base model file manifest. All inference scripts remain bound by hashes."
+}

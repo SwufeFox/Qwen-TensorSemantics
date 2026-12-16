@@ -1,0 +1,164 @@
+{
+  "results": {
+    "unseen": {
+      "evidence": {
+        "all_parsed": 15,
+        "both_values": 15,
+        "exact_coordinates_and_values": 13,
+        "dates_ok": 17,
+        "field_ok": 24,
+        "raw_slots": 220,
+        "matching_slots": 220,
+        "decision": 20,
+        "full": 11,
+        "n": 32,
+        "order": {
+          "evidence": 26,
+          "other": 6
+        },
+        "correct_eligible_given_values": 5,
+        "eligible_with_values": 6,
+        "correct_gap_given_values": 9,
+        "gap_with_values": 9
+      },
+      "conclusion": {
+        "all_parsed": 13,
+        "both_values": 13,
+        "exact_coordinates_and_values": 10,
+        "dates_ok": 13,
+        "field_ok": 24,
+        "raw_slots": 190,
+        "matching_slots": 190,
+        "decision": 12,
+        "full": 4,
+        "n": 32,
+        "order": {
+          "conclusion": 31,
+          "other": 1
+        },
+        "correct_eligible_given_values": 3,
+        "eligible_with_values": 7,
+        "correct_gap_given_values": 1,
+        "gap_with_values": 6
+      },
+      "evidence_masked": {
+        "all_parsed": 18,
+        "both_values": 0,
+        "exact_coordinates_and_values": 0,
+        "dates_ok": 14,
+        "field_ok": 24,
+        "raw_slots": 290,
+        "matching_slots": 70,
+        "decision": 16,
+        "full": 0,
+        "n": 32,
+        "order": {
+          "evidence": 26,
+          "other": 6
+        },
+        "correct_eligible_given_values": 0,
+        "eligible_with_values": 0,
+        "correct_gap_given_values": 0,
+        "gap_with_values": 0
+      },
+      "conclusion_masked": {
+        "all_parsed": 11,
+        "both_values": 0,
+        "exact_coordinates_and_values": 0,
+        "dates_ok": 15,
+        "field_ok": 24,
+        "raw_slots": 185,
+        "matching_slots": 45,
+        "decision": 12,
+        "full": 0,
+        "n": 32,
+        "order": {
+          "conclusion": 32
+        },
+        "correct_eligible_given_values": 0,
+        "eligible_with_values": 0,
+        "correct_gap_given_values": 0,
+        "gap_with_values": 0
+      }
+    },
+    "train_replay": {
+      "evidence": {
+        "all_parsed": 12,
+        "both_values": 12,
+        "exact_coordinates_and_values": 12,
+        "dates_ok": 12,
+        "field_ok": 12,
+        "raw_slots": 160,
+        "matching_slots": 160,
+        "decision": 9,
+        "full": 5,
+        "n": 12,
+        "order": {
+          "evidence": 12
+        },
+        "correct_eligible_given_values": 6,
+        "eligible_with_values": 6,
+        "correct_gap_given_values": 3,
+        "gap_with_values": 6
+      },
+      "conclusion": {
+        "all_parsed": 12,
+        "both_values": 11,
+        "exact_coordinates_and_values": 11,
+        "dates_ok": 12,
+        "field_ok": 12,
+        "raw_slots": 160,
+        "matching_slots": 155,
+        "decision": 6,
+        "full": 2,
+        "n": 12,
+        "order": {
+          "conclusion": 12
+        },
+        "correct_eligible_given_values": 4,
+        "eligible_with_values": 5,
+        "correct_gap_given_values": 2,
+        "gap_with_values": 6
+      },
+      "evidence_masked": {
+        "all_parsed": 11,
+        "both_values": 0,
+        "exact_coordinates_and_values": 0,
+        "dates_ok": 12,
+        "field_ok": 12,
+        "raw_slots": 140,
+        "matching_slots": 30,
+        "decision": 6,
+        "full": 0,
+        "n": 12,
+        "order": {
+          "evidence": 12
+        },
+        "correct_eligible_given_values": 0,
+        "eligible_with_values": 0,
+        "correct_gap_given_values": 0,
+        "gap_with_values": 0
+      },
+      "conclusion_masked": {
+        "all_parsed": 12,
+        "both_values": 0,
+        "exact_coordinates_and_values": 0,
+        "dates_ok": 12,
+        "field_ok": 12,
+        "raw_slots": 160,
+        "matching_slots": 35,
+        "decision": 5,
+        "full": 0,
+        "n": 12,
+        "order": {
+          "conclusion": 12
+        },
+        "correct_eligible_given_values": 0,
+        "eligible_with_values": 0,
+        "correct_gap_given_values": 0,
+        "gap_with_values": 0
+      }
+    }
+  },
+  "limitation": "Literal equality and canonical Evidence/Conclusion extraction are diagnostics. Unparsed answers can pass the original judgment rubric. A case with accurate values and an incorrect comparison separates access and use without identifying the internal mechanism."
+}

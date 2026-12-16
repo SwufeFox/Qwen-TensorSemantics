@@ -1,0 +1,58 @@
+{
+  "utc": "2026-12-16T00:40:01.999880+00:00",
+  "status": "Post hoc inference sensitivity. Preexisting open limit is 192. Evidence-first has two censored texts, conclusion-first nine, masked evidence zero and masked conclusion ten. The sequence below will change no existing judgments or checkpoints.",
+  "primary": "records/qwen-evidence/perception-order-753/review/result.json",
+  "prior": {
+    "evidence": {
+      "source": "records/qwen-evidence/perception-order-753/gpu/order753/open-evidence",
+      "sha256": "82228fdea509847e622df24db9d3cdcae3b81b2ecb7df97561bc2aafa1f20939",
+      "items": 16,
+      "natural": 14,
+      "input_positions": 24402,
+      "output_tokens": 1660,
+      "seconds": 100.5894155040005,
+      "peak_gib": 17.26427698135376,
+      "first_token_checks": [],
+      "batch_fallback": null
+    },
+    "conclusion": {
+      "source": "records/qwen-evidence/perception-order-753/gpu/order753/open-conclusion",
+      "sha256": "82bdfd22624ffdb0bc4c478633dba361a3fd8465424e2bf46b3de8031583d726",
+      "items": 16,
+      "natural": 7,
+      "input_positions": 24402,
+      "output_tokens": 2746,
+      "seconds": 166.53342027300096,
+      "peak_gib": 17.26427698135376,
+      "first_token_checks": [],
+      "batch_fallback": null
+    },
+    "evidence_masked": {
+      "source": "records/qwen-evidence/perception-order-753/gpu/order753/open-evidence_masked",
+      "sha256": "10bece8b915c25f81dc977861fda82fa386685cf0d1aa7a886c69ab9606f3fbf",
+      "items": 16,
+      "natural": 16,
+      "input_positions": 24402,
+      "output_tokens": 1440,
+      "seconds": 88.69558466400122,
+      "peak_gib": 17.26427698135376,
+      "first_token_checks": [],
+      "batch_fallback": null
+    },
+    "conclusion_masked": {
+      "source": "records/qwen-evidence/perception-order-753/gpu/order753/open-conclusion_masked",
+      "sha256": "a73feec5fb694a2ce3df2cddd7d4f9e4a5d04e9158c1279491c428cabafc3589",
+      "items": 16,
+      "natural": 6,
+      "input_positions": 24402,
+      "output_tokens": 2988,
+      "seconds": 178.26093487400067,
+      "peak_gib": 17.26427698135376,
+      "first_token_checks": [],
+      "batch_fallback": null
+    }
+  },
+  "cap": 1024,
+  "method": "Continue only 21 censored answers from all 192 original tokens, within the same model and prompt using qwen_perception_continue. Retain unchanged answers and votes without resampling. Judge the continuations alone with both blinded attribution passes, independent factuality and relevance checks. Count unfinished texts as failures. No answer prefixes, decoding hints or source tags.",
+  "note": "Different machines and prefill shapes can perturb the suffix. This sensitivity analysis does not supersede registered scores."
+}

@@ -1,0 +1,92 @@
+[
+  {
+    "name": "order753-extended-evidence",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_continue",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-support-752/holdout/open",
+      "--arm",
+      "place",
+      "--batch-size",
+      "8",
+      "--open-tokens",
+      "1024",
+      "--prior",
+      "output/decoder-746/order753/open-evidence",
+      "--out",
+      "output/decoder-746/order753/extended-evidence",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--language",
+      "output/decoder-746/fit753/evidence/language.pt"
+    ],
+    "requires": [
+      "output/decoder-746/order753/extended-evidence/summary.json",
+      "output/decoder-746/order753/extended-evidence/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "order753-extended-conclusion",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_continue",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-support-752/holdout/open",
+      "--arm",
+      "place",
+      "--batch-size",
+      "8",
+      "--open-tokens",
+      "1024",
+      "--prior",
+      "output/decoder-746/order753/open-conclusion",
+      "--out",
+      "output/decoder-746/order753/extended-conclusion",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--language",
+      "output/decoder-746/fit753/conclusion/language.pt"
+    ],
+    "requires": [
+      "output/decoder-746/order753/extended-conclusion/summary.json",
+      "output/decoder-746/order753/extended-conclusion/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "order753-extended-conclusion_masked",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_continue",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-support-752/holdout/open",
+      "--arm",
+      "place_blank",
+      "--batch-size",
+      "8",
+      "--open-tokens",
+      "1024",
+      "--prior",
+      "output/decoder-746/order753/open-conclusion_masked",
+      "--out",
+      "output/decoder-746/order753/extended-conclusion_masked",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--language",
+      "output/decoder-746/fit753/conclusion/language.pt"
+    ],
+    "requires": [
+      "output/decoder-746/order753/extended-conclusion_masked/summary.json",
+      "output/decoder-746/order753/extended-conclusion_masked/predictions.jsonl"
+    ],
+    "telemetry": true
+  }
+]

@@ -1,0 +1,119 @@
+{
+  "visible_vs_blank": {
+    "unordered-1992-01-06": {
+      "length": 2231,
+      "masked_inputs_equal": true,
+      "unmasked_different_positions": 414,
+      "same_question": true
+    },
+    "daily-1992-04-06": {
+      "length": 1114,
+      "masked_inputs_equal": true,
+      "unmasked_different_positions": 342,
+      "same_question": true
+    },
+    "two-fields-1992-07-06": {
+      "length": 2087,
+      "masked_inputs_equal": true,
+      "unmasked_different_positions": 636,
+      "same_question": true
+    },
+    "treasury-1992-10-05": {
+      "length": 445,
+      "masked_inputs_equal": true,
+      "unmasked_different_positions": 90,
+      "same_question": true
+    },
+    "unordered-1993-01-04": {
+      "length": 2239,
+      "masked_inputs_equal": true,
+      "unmasked_different_positions": 385,
+      "same_question": true
+    },
+    "daily-1993-04-12": {
+      "length": 1099,
+      "masked_inputs_equal": true,
+      "unmasked_different_positions": 333,
+      "same_question": true
+    },
+    "two-fields-1993-07-12": {
+      "length": 2049,
+      "masked_inputs_equal": true,
+      "unmasked_different_positions": 615,
+      "same_question": true
+    },
+    "treasury-1993-10-04": {
+      "length": 466,
+      "masked_inputs_equal": true,
+      "unmasked_different_positions": 105,
+      "same_question": true
+    },
+    "unordered-2002-08-05": {
+      "length": 2238,
+      "masked_inputs_equal": true,
+      "unmasked_different_positions": 602,
+      "same_question": true
+    },
+    "daily-2002-01-28": {
+      "length": 1120,
+      "masked_inputs_equal": true,
+      "unmasked_different_positions": 376,
+      "same_question": true
+    },
+    "two-fields-2002-05-13": {
+      "length": 2051,
+      "masked_inputs_equal": true,
+      "unmasked_different_positions": 688,
+      "same_question": true
+    }
+  },
+  "standalone": {
+    "evidence_masked": {
+      "original_first_difference": 156,
+      "original_mode": "independent_objects_batched",
+      "isolated_identical": true,
+      "identical_to_prior": {
+        "daily-2002-01-28/eligible_a/probe": false,
+        "daily-2002-01-28/eligible_b/probe": true
+      },
+      "same_lengths": true
+    },
+    "conclusion_masked": {
+      "original_first_difference": 2,
+      "original_mode": "independent_objects_batched",
+      "isolated_identical": true,
+      "identical_to_prior": {
+        "daily-2002-01-28/eligible_a/probe": false,
+        "daily-2002-01-28/eligible_b/probe": true
+      },
+      "same_lengths": true
+    }
+  },
+  "costs": {
+    "evidence_masked": {
+      "source": "records/qwen-evidence/perception-order-753/gpu/order753/isolate-evidence_masked",
+      "sha256": "d971da5ebf4305978bfc4951b487c507448faf045664e540329aaec70648bc89",
+      "items": 2,
+      "natural": 2,
+      "input_positions": 2312,
+      "output_tokens": 338,
+      "seconds": 26.126735391999773,
+      "peak_gib": 17.008881092071533,
+      "first_token_checks": [],
+      "batch_fallback": null
+    },
+    "conclusion_masked": {
+      "source": "records/qwen-evidence/perception-order-753/gpu/order753/isolate-conclusion_masked",
+      "sha256": "7d4586d8a4f1a04d3ce1903ba88887e3413417bd3e438206dbc6fadce46498c3",
+      "items": 2,
+      "natural": 2,
+      "input_positions": 2312,
+      "output_tokens": 346,
+      "seconds": 26.63468024699978,
+      "peak_gib": 17.008881092071533,
+      "first_token_checks": [],
+      "batch_fallback": null
+    }
+  },
+  "origin": "Trace uses the pinned numeric codec and text token indices in a scalar lookup. Every masked prefix is equal within each complete pair and at least one native digit differs. Only the 2002 daily training replay diverged under batching. Original native outputs and grades are preserved, including this control. Isolated single-object outputs are an independent diagnostic."
+}

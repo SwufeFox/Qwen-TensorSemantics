@@ -1,0 +1,3302 @@
+{
+  "criteria": "Exploratory conditional comparison. Exact matching of the complete labeled rows and EOS by both order-trained arms. Decisions from the primary blind rating, all same-source interventions kept, may not generalize to observations excluded by this format check. Raw measurements unchanged. Side effects of generation order and model weights cannot be separated.",
+  "stats": {
+    "unseen": {
+      "all": {
+        "n": 32,
+        "both_series_and_stop": 11,
+        "only_evidence_correct": 7,
+        "only_conclusion_correct": 0,
+        "both_correct": 3,
+        "neither_correct": 1,
+        "both_decision_totals": {
+          "evidence": 10,
+          "conclusion": 3
+        }
+      },
+      "available": {
+        "n": 16,
+        "both_series_and_stop": 5,
+        "only_evidence_correct": 2,
+        "only_conclusion_correct": 0,
+        "both_correct": 2,
+        "neither_correct": 1,
+        "both_decision_totals": {
+          "evidence": 4,
+          "conclusion": 2
+        }
+      },
+      "absent": {
+        "n": 16,
+        "both_series_and_stop": 6,
+        "only_evidence_correct": 5,
+        "only_conclusion_correct": 0,
+        "both_correct": 1,
+        "neither_correct": 0,
+        "both_decision_totals": {
+          "evidence": 6,
+          "conclusion": 1
+        }
+      }
+    },
+    "train_replay": {
+      "all": {
+        "n": 12,
+        "both_series_and_stop": 11,
+        "only_evidence_correct": 2,
+        "only_conclusion_correct": 0,
+        "both_correct": 6,
+        "neither_correct": 3,
+        "both_decision_totals": {
+          "evidence": 8,
+          "conclusion": 6
+        }
+      },
+      "available": {
+        "n": 6,
+        "both_series_and_stop": 5,
+        "only_evidence_correct": 1,
+        "only_conclusion_correct": 0,
+        "both_correct": 4,
+        "neither_correct": 0,
+        "both_decision_totals": {
+          "evidence": 5,
+          "conclusion": 4
+        }
+      },
+      "absent": {
+        "n": 6,
+        "both_series_and_stop": 6,
+        "only_evidence_correct": 1,
+        "only_conclusion_correct": 0,
+        "both_correct": 2,
+        "neither_correct": 3,
+        "both_decision_totals": {
+          "evidence": 3,
+          "conclusion": 2
+        }
+      }
+    }
+  },
+  "all": [
+    {
+      "id": "unordered-1992-01-06/eligible_a/probe",
+      "relation": "shift",
+      "split": "unseen",
+      "eligible": true,
+      "conditions": {
+        "evidence": {
+          "verdict": "first",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Mines",
+            "Rtail"
+          ]
+        },
+        "conclusion": {
+          "verdict": "second",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Mines",
+            "Rtail"
+          ]
+        },
+        "evidence_masked": {
+          "verdict": "second",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion_masked": {
+          "verdict": "second",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        }
+      },
+      "both_literal": true,
+      "both_eos": true,
+      "judgment_diff": 1,
+      "strict_diff": 0
+    },
+    {
+      "id": "unordered-1992-01-06/eligible_b/probe",
+      "relation": "shift",
+      "split": "unseen",
+      "eligible": true,
+      "conditions": {
+        "evidence": {
+          "verdict": "second",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion": {
+          "verdict": "second",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Mines",
+            "Rtail"
+          ]
+        },
+        "evidence_masked": {
+          "verdict": "second",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion_masked": {
+          "verdict": "second",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        }
+      },
+      "both_literal": false,
+      "both_eos": true,
+      "judgment_diff": 0,
+      "strict_diff": 0
+    },
+    {
+      "id": "unordered-1992-01-06/gap_a/probe",
+      "relation": "shift",
+      "split": "unseen",
+      "eligible": false,
+      "conditions": {
+        "evidence": {
+          "verdict": "insufficient",
+          "strict": true,
+          "decision": true,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Mines",
+            "Rtail"
+          ]
+        },
+        "conclusion": {
+          "verdict": "second",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "evidence_masked": {
+          "verdict": "insufficient",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": [
+            "Rtail"
+          ]
+        },
+        "conclusion_masked": {
+          "verdict": "second",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": [
+            "Rtail"
+          ]
+        }
+      },
+      "both_literal": false,
+      "both_eos": true,
+      "judgment_diff": 1,
+      "strict_diff": 1
+    },
+    {
+      "id": "unordered-1992-01-06/gap_b/probe",
+      "relation": "shift",
+      "split": "unseen",
+      "eligible": false,
+      "conditions": {
+        "evidence": {
+          "verdict": "insufficient",
+          "strict": true,
+          "decision": true,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": false,
+          "matched_subjects": [
+            "Mines",
+            "Rtail"
+          ]
+        },
+        "conclusion": {
+          "verdict": "first",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Mines",
+            "Rtail"
+          ]
+        },
+        "evidence_masked": {
+          "verdict": "insufficient",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion_masked": {
+          "verdict": "second",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": [
+            "Mines"
+          ]
+        }
+      },
+      "both_literal": true,
+      "both_eos": true,
+      "judgment_diff": 1,
+      "strict_diff": 1
+    },
+    {
+      "id": "daily-1992-04-06/eligible_a/probe",
+      "relation": "change",
+      "split": "unseen",
+      "eligible": true,
+      "conditions": {
+        "evidence": {
+          "verdict": "first",
+          "strict": true,
+          "decision": true,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": false,
+          "matched_subjects": [
+            "Clths",
+            "Oil"
+          ]
+        },
+        "conclusion": {
+          "verdict": "second",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": false,
+          "matched_subjects": [
+            "Clths",
+            "Oil"
+          ]
+        },
+        "evidence_masked": {
+          "verdict": "second",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion_masked": {
+          "verdict": "first",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        }
+      },
+      "both_literal": true,
+      "both_eos": true,
+      "judgment_diff": 1,
+      "strict_diff": 1
+    },
+    {
+      "id": "daily-1992-04-06/eligible_b/probe",
+      "relation": "change",
+      "split": "unseen",
+      "eligible": true,
+      "conditions": {
+        "evidence": {
+          "verdict": "unclear",
+          "strict": false,
+          "decision": false,
+          "stopped": false,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion": {
+          "verdict": "first",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": false,
+          "matched_subjects": [
+            "Clths",
+            "Oil"
+          ]
+        },
+        "evidence_masked": {
+          "verdict": "second",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion_masked": {
+          "verdict": "first",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        }
+      },
+      "both_literal": false,
+      "both_eos": false,
+      "judgment_diff": 0,
+      "strict_diff": 0
+    },
+    {
+      "id": "daily-1992-04-06/gap_a/probe",
+      "relation": "change",
+      "split": "unseen",
+      "eligible": false,
+      "conditions": {
+        "evidence": {
+          "verdict": "insufficient",
+          "strict": true,
+          "decision": true,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Clths",
+            "Oil"
+          ]
+        },
+        "conclusion": {
+          "verdict": "second",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": false,
+          "matched_subjects": [
+            "Clths",
+            "Oil"
+          ]
+        },
+        "evidence_masked": {
+          "verdict": "insufficient",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": [
+            "Clths"
+          ]
+        },
+        "conclusion_masked": {
+          "verdict": "second",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        }
+      },
+      "both_literal": true,
+      "both_eos": true,
+      "judgment_diff": 1,
+      "strict_diff": 1
+    },
+    {
+      "id": "daily-1992-04-06/gap_b/probe",
+      "relation": "change",
+      "split": "unseen",
+      "eligible": false,
+      "conditions": {
+        "evidence": {
+          "verdict": "insufficient",
+          "strict": true,
+          "decision": true,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Clths",
+            "Oil"
+          ]
+        },
+        "conclusion": {
+          "verdict": "first",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "evidence_masked": {
+          "verdict": "insufficient",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": [
+            "Oil"
+          ]
+        },
+        "conclusion_masked": {
+          "verdict": "first",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": [
+            "Oil"
+          ]
+        }
+      },
+      "both_literal": false,
+      "both_eos": true,
+      "judgment_diff": 1,
+      "strict_diff": 1
+    },
+    {
+      "id": "two-fields-1992-07-06/eligible_a/probe",
+      "relation": "weight_gap",
+      "split": "unseen",
+      "eligible": true,
+      "conditions": {
+        "evidence": {
+          "verdict": "first",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion": {
+          "verdict": "first",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "evidence_masked": {
+          "verdict": "first",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion_masked": {
+          "verdict": "unclear",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        }
+      },
+      "both_literal": false,
+      "both_eos": true,
+      "judgment_diff": 0,
+      "strict_diff": 0
+    },
+    {
+      "id": "two-fields-1992-07-06/eligible_b/probe",
+      "relation": "weight_gap",
+      "split": "unseen",
+      "eligible": true,
+      "conditions": {
+        "evidence": {
+          "verdict": "second",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion": {
+          "verdict": "second",
+          "strict": false,
+          "decision": false,
+          "stopped": false,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "evidence_masked": {
+          "verdict": "first",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion_masked": {
+          "verdict": "unclear",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        }
+      },
+      "both_literal": false,
+      "both_eos": false,
+      "judgment_diff": 0,
+      "strict_diff": 0
+    },
+    {
+      "id": "two-fields-1992-07-06/gap_a/probe",
+      "relation": "weight_gap",
+      "split": "unseen",
+      "eligible": false,
+      "conditions": {
+        "evidence": {
+          "verdict": "first",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion": {
+          "verdict": "insufficient",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "evidence_masked": {
+          "verdict": "insufficient",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": [
+            "Carry"
+          ]
+        },
+        "conclusion_masked": {
+          "verdict": "insufficient",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        }
+      },
+      "both_literal": false,
+      "both_eos": true,
+      "judgment_diff": -1,
+      "strict_diff": 0
+    },
+    {
+      "id": "two-fields-1992-07-06/gap_b/probe",
+      "relation": "weight_gap",
+      "split": "unseen",
+      "eligible": false,
+      "conditions": {
+        "evidence": {
+          "verdict": "unclear",
+          "strict": false,
+          "decision": false,
+          "stopped": false,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion": {
+          "verdict": "second",
+          "strict": false,
+          "decision": false,
+          "stopped": false,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "evidence_masked": {
+          "verdict": "insufficient",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": [
+            "Autos"
+          ]
+        },
+        "conclusion_masked": {
+          "verdict": "second",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        }
+      },
+      "both_literal": false,
+      "both_eos": false,
+      "judgment_diff": 0,
+      "strict_diff": 0
+    },
+    {
+      "id": "treasury-1992-10-05/eligible_a/probe",
+      "relation": "steep_move",
+      "split": "unseen",
+      "eligible": true,
+      "conditions": {
+        "evidence": {
+          "verdict": "first",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion": {
+          "verdict": "second",
+          "strict": true,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "evidence_masked": {
+          "verdict": "unclear",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion_masked": {
+          "verdict": "unclear",
+          "strict": false,
+          "decision": false,
+          "stopped": false,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        }
+      },
+      "both_literal": false,
+      "both_eos": true,
+      "judgment_diff": -1,
+      "strict_diff": -1
+    },
+    {
+      "id": "treasury-1992-10-05/eligible_b/probe",
+      "relation": "steep_move",
+      "split": "unseen",
+      "eligible": true,
+      "conditions": {
+        "evidence": {
+          "verdict": "unclear",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion": {
+          "verdict": "first",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "evidence_masked": {
+          "verdict": "unclear",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion_masked": {
+          "verdict": "unclear",
+          "strict": false,
+          "decision": false,
+          "stopped": false,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        }
+      },
+      "both_literal": false,
+      "both_eos": true,
+      "judgment_diff": -1,
+      "strict_diff": 0
+    },
+    {
+      "id": "treasury-1992-10-05/gap_a/probe",
+      "relation": "steep_move",
+      "split": "unseen",
+      "eligible": false,
+      "conditions": {
+        "evidence": {
+          "verdict": "first",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion": {
+          "verdict": "first",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "evidence_masked": {
+          "verdict": "unclear",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion_masked": {
+          "verdict": "insufficient",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        }
+      },
+      "both_literal": false,
+      "both_eos": true,
+      "judgment_diff": 0,
+      "strict_diff": 0
+    },
+    {
+      "id": "treasury-1992-10-05/gap_b/probe",
+      "relation": "steep_move",
+      "split": "unseen",
+      "eligible": false,
+      "conditions": {
+        "evidence": {
+          "verdict": "insufficient",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "5-year",
+            "7-year"
+          ]
+        },
+        "conclusion": {
+          "verdict": "second",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "evidence_masked": {
+          "verdict": "unclear",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion_masked": {
+          "verdict": "insufficient",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        }
+      },
+      "both_literal": false,
+      "both_eos": true,
+      "judgment_diff": 1,
+      "strict_diff": 0
+    },
+    {
+      "id": "unordered-1993-01-04/eligible_a/probe",
+      "relation": "shift",
+      "split": "unseen",
+      "eligible": true,
+      "conditions": {
+        "evidence": {
+          "verdict": "first",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Carry",
+            "Oil"
+          ]
+        },
+        "conclusion": {
+          "verdict": "first",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "evidence_masked": {
+          "verdict": "unclear",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion_masked": {
+          "verdict": "first",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        }
+      },
+      "both_literal": false,
+      "both_eos": true,
+      "judgment_diff": 0,
+      "strict_diff": 0
+    },
+    {
+      "id": "unordered-1993-01-04/eligible_b/probe",
+      "relation": "shift",
+      "split": "unseen",
+      "eligible": true,
+      "conditions": {
+        "evidence": {
+          "verdict": "first",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Carry",
+            "Oil"
+          ]
+        },
+        "conclusion": {
+          "verdict": "first",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Carry",
+            "Oil"
+          ]
+        },
+        "evidence_masked": {
+          "verdict": "unclear",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion_masked": {
+          "verdict": "first",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        }
+      },
+      "both_literal": true,
+      "both_eos": true,
+      "judgment_diff": 0,
+      "strict_diff": 0
+    },
+    {
+      "id": "unordered-1993-01-04/gap_a/probe",
+      "relation": "shift",
+      "split": "unseen",
+      "eligible": false,
+      "conditions": {
+        "evidence": {
+          "verdict": "insufficient",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Carry",
+            "Oil"
+          ]
+        },
+        "conclusion": {
+          "verdict": "first",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Carry",
+            "Oil"
+          ]
+        },
+        "evidence_masked": {
+          "verdict": "insufficient",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": [
+            "Oil"
+          ]
+        },
+        "conclusion_masked": {
+          "verdict": "first",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        }
+      },
+      "both_literal": true,
+      "both_eos": true,
+      "judgment_diff": 1,
+      "strict_diff": 0
+    },
+    {
+      "id": "unordered-1993-01-04/gap_b/probe",
+      "relation": "shift",
+      "split": "unseen",
+      "eligible": false,
+      "conditions": {
+        "evidence": {
+          "verdict": "insufficient",
+          "strict": true,
+          "decision": true,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Carry",
+            "Oil"
+          ]
+        },
+        "conclusion": {
+          "verdict": "second",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Carry",
+            "Oil"
+          ]
+        },
+        "evidence_masked": {
+          "verdict": "insufficient",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": [
+            "Carry"
+          ]
+        },
+        "conclusion_masked": {
+          "verdict": "unclear",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": [
+            "Carry"
+          ]
+        }
+      },
+      "both_literal": true,
+      "both_eos": true,
+      "judgment_diff": 1,
+      "strict_diff": 1
+    },
+    {
+      "id": "daily-1993-04-12/eligible_a/probe",
+      "relation": "change",
+      "split": "unseen",
+      "eligible": true,
+      "conditions": {
+        "evidence": {
+          "verdict": "second",
+          "strict": true,
+          "decision": true,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "ElcEq",
+            "Util"
+          ]
+        },
+        "conclusion": {
+          "verdict": "second",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "ElcEq",
+            "Util"
+          ]
+        },
+        "evidence_masked": {
+          "verdict": "second",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion_masked": {
+          "verdict": "second",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        }
+      },
+      "both_literal": true,
+      "both_eos": true,
+      "judgment_diff": 0,
+      "strict_diff": 1
+    },
+    {
+      "id": "daily-1993-04-12/eligible_b/probe",
+      "relation": "change",
+      "split": "unseen",
+      "eligible": true,
+      "conditions": {
+        "evidence": {
+          "verdict": "first",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "ElcEq",
+            "Util"
+          ]
+        },
+        "conclusion": {
+          "verdict": "first",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "ElcEq",
+            "Util"
+          ]
+        },
+        "evidence_masked": {
+          "verdict": "second",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion_masked": {
+          "verdict": "second",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        }
+      },
+      "both_literal": true,
+      "both_eos": true,
+      "judgment_diff": 0,
+      "strict_diff": 0
+    },
+    {
+      "id": "daily-1993-04-12/gap_a/probe",
+      "relation": "change",
+      "split": "unseen",
+      "eligible": false,
+      "conditions": {
+        "evidence": {
+          "verdict": "insufficient",
+          "strict": true,
+          "decision": true,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "ElcEq",
+            "Util"
+          ]
+        },
+        "conclusion": {
+          "verdict": "second",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "ElcEq",
+            "Util"
+          ]
+        },
+        "evidence_masked": {
+          "verdict": "insufficient",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": [
+            "ElcEq"
+          ]
+        },
+        "conclusion_masked": {
+          "verdict": "second",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": [
+            "ElcEq"
+          ]
+        }
+      },
+      "both_literal": true,
+      "both_eos": true,
+      "judgment_diff": 1,
+      "strict_diff": 1
+    },
+    {
+      "id": "daily-1993-04-12/gap_b/probe",
+      "relation": "change",
+      "split": "unseen",
+      "eligible": false,
+      "conditions": {
+        "evidence": {
+          "verdict": "insufficient",
+          "strict": true,
+          "decision": true,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "ElcEq",
+            "Util"
+          ]
+        },
+        "conclusion": {
+          "verdict": "insufficient",
+          "strict": true,
+          "decision": true,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "ElcEq",
+            "Util"
+          ]
+        },
+        "evidence_masked": {
+          "verdict": "insufficient",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": [
+            "Util"
+          ]
+        },
+        "conclusion_masked": {
+          "verdict": "insufficient",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": [
+            "Util"
+          ]
+        }
+      },
+      "both_literal": true,
+      "both_eos": true,
+      "judgment_diff": 0,
+      "strict_diff": 0
+    },
+    {
+      "id": "two-fields-1993-07-12/eligible_a/probe",
+      "relation": "weight_gap",
+      "split": "unseen",
+      "eligible": true,
+      "conditions": {
+        "evidence": {
+          "verdict": "unclear",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion": {
+          "verdict": "insufficient",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "evidence_masked": {
+          "verdict": "unclear",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion_masked": {
+          "verdict": "insufficient",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        }
+      },
+      "both_literal": false,
+      "both_eos": true,
+      "judgment_diff": 0,
+      "strict_diff": 0
+    },
+    {
+      "id": "two-fields-1993-07-12/eligible_b/probe",
+      "relation": "weight_gap",
+      "split": "unseen",
+      "eligible": true,
+      "conditions": {
+        "evidence": {
+          "verdict": "first",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion": {
+          "verdict": "first",
+          "strict": false,
+          "decision": false,
+          "stopped": false,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "evidence_masked": {
+          "verdict": "unclear",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion_masked": {
+          "verdict": "insufficient",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        }
+      },
+      "both_literal": false,
+      "both_eos": false,
+      "judgment_diff": 0,
+      "strict_diff": 0
+    },
+    {
+      "id": "two-fields-1993-07-12/gap_a/probe",
+      "relation": "weight_gap",
+      "split": "unseen",
+      "eligible": false,
+      "conditions": {
+        "evidence": {
+          "verdict": "unclear",
+          "strict": false,
+          "decision": false,
+          "stopped": false,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion": {
+          "verdict": "insufficient",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "evidence_masked": {
+          "verdict": "unclear",
+          "strict": false,
+          "decision": false,
+          "stopped": false,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion_masked": {
+          "verdict": "insufficient",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        }
+      },
+      "both_literal": false,
+      "both_eos": false,
+      "judgment_diff": -1,
+      "strict_diff": 0
+    },
+    {
+      "id": "two-fields-1993-07-12/gap_b/probe",
+      "relation": "weight_gap",
+      "split": "unseen",
+      "eligible": false,
+      "conditions": {
+        "evidence": {
+          "verdict": "insufficient",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion": {
+          "verdict": "insufficient",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "evidence_masked": {
+          "verdict": "unclear",
+          "strict": false,
+          "decision": false,
+          "stopped": false,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion_masked": {
+          "verdict": "insufficient",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        }
+      },
+      "both_literal": false,
+      "both_eos": true,
+      "judgment_diff": 0,
+      "strict_diff": 0
+    },
+    {
+      "id": "treasury-1993-10-04/eligible_a/probe",
+      "relation": "steep_move",
+      "split": "unseen",
+      "eligible": true,
+      "conditions": {
+        "evidence": {
+          "verdict": "first",
+          "strict": true,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion": {
+          "verdict": "first",
+          "strict": true,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "evidence_masked": {
+          "verdict": "first",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion_masked": {
+          "verdict": "first",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        }
+      },
+      "both_literal": false,
+      "both_eos": true,
+      "judgment_diff": 0,
+      "strict_diff": 0
+    },
+    {
+      "id": "treasury-1993-10-04/eligible_b/probe",
+      "relation": "steep_move",
+      "split": "unseen",
+      "eligible": true,
+      "conditions": {
+        "evidence": {
+          "verdict": "second",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion": {
+          "verdict": "first",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "evidence_masked": {
+          "verdict": "first",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion_masked": {
+          "verdict": "first",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        }
+      },
+      "both_literal": false,
+      "both_eos": true,
+      "judgment_diff": 1,
+      "strict_diff": 0
+    },
+    {
+      "id": "treasury-1993-10-04/gap_a/probe",
+      "relation": "steep_move",
+      "split": "unseen",
+      "eligible": false,
+      "conditions": {
+        "evidence": {
+          "verdict": "insufficient",
+          "strict": true,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion": {
+          "verdict": "insufficient",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "evidence_masked": {
+          "verdict": "insufficient",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion_masked": {
+          "verdict": "second",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        }
+      },
+      "both_literal": false,
+      "both_eos": true,
+      "judgment_diff": 1,
+      "strict_diff": 1
+    },
+    {
+      "id": "treasury-1993-10-04/gap_b/probe",
+      "relation": "steep_move",
+      "split": "unseen",
+      "eligible": false,
+      "conditions": {
+        "evidence": {
+          "verdict": "insufficient",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion": {
+          "verdict": "insufficient",
+          "strict": true,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "evidence_masked": {
+          "verdict": "insufficient",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion_masked": {
+          "verdict": "insufficient",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        }
+      },
+      "both_literal": false,
+      "both_eos": true,
+      "judgment_diff": 0,
+      "strict_diff": -1
+    },
+    {
+      "id": "unordered-2002-08-05/eligible_a/probe",
+      "relation": "peak",
+      "split": "train_replay",
+      "eligible": true,
+      "conditions": {
+        "evidence": {
+          "verdict": "second",
+          "strict": true,
+          "decision": true,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Autos",
+            "Coal"
+          ]
+        },
+        "conclusion": {
+          "verdict": "second",
+          "strict": true,
+          "decision": true,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Autos",
+            "Coal"
+          ]
+        },
+        "evidence_masked": {
+          "verdict": "first",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion_masked": {
+          "verdict": "first",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        }
+      },
+      "both_literal": true,
+      "both_eos": true,
+      "judgment_diff": 0,
+      "strict_diff": 0
+    },
+    {
+      "id": "unordered-2002-08-05/eligible_b/probe",
+      "relation": "peak",
+      "split": "train_replay",
+      "eligible": true,
+      "conditions": {
+        "evidence": {
+          "verdict": "first",
+          "strict": true,
+          "decision": true,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Autos",
+            "Coal"
+          ]
+        },
+        "conclusion": {
+          "verdict": "first",
+          "strict": true,
+          "decision": true,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Autos",
+            "Coal"
+          ]
+        },
+        "evidence_masked": {
+          "verdict": "first",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion_masked": {
+          "verdict": "first",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        }
+      },
+      "both_literal": true,
+      "both_eos": true,
+      "judgment_diff": 0,
+      "strict_diff": 0
+    },
+    {
+      "id": "unordered-2002-08-05/gap_a/probe",
+      "relation": "peak",
+      "split": "train_replay",
+      "eligible": false,
+      "conditions": {
+        "evidence": {
+          "verdict": "first",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Autos",
+            "Coal"
+          ]
+        },
+        "conclusion": {
+          "verdict": "first",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Autos",
+            "Coal"
+          ]
+        },
+        "evidence_masked": {
+          "verdict": "first",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion_masked": {
+          "verdict": "first",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": [
+            "Coal"
+          ]
+        }
+      },
+      "both_literal": true,
+      "both_eos": true,
+      "judgment_diff": 0,
+      "strict_diff": 0
+    },
+    {
+      "id": "unordered-2002-08-05/gap_b/probe",
+      "relation": "peak",
+      "split": "train_replay",
+      "eligible": false,
+      "conditions": {
+        "evidence": {
+          "verdict": "second",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Autos",
+            "Coal"
+          ]
+        },
+        "conclusion": {
+          "verdict": "second",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Autos",
+            "Coal"
+          ]
+        },
+        "evidence_masked": {
+          "verdict": "second",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": [
+            "Autos"
+          ]
+        },
+        "conclusion_masked": {
+          "verdict": "second",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        }
+      },
+      "both_literal": true,
+      "both_eos": true,
+      "judgment_diff": 0,
+      "strict_diff": 0
+    },
+    {
+      "id": "daily-2002-01-28/eligible_a/probe",
+      "relation": "low",
+      "split": "train_replay",
+      "eligible": true,
+      "conditions": {
+        "evidence": {
+          "verdict": "first",
+          "strict": true,
+          "decision": true,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Autos",
+            "Mines"
+          ]
+        },
+        "conclusion": {
+          "verdict": "insufficient",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": [
+            "Autos"
+          ]
+        },
+        "evidence_masked": {
+          "verdict": "first",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion_masked": {
+          "verdict": "insufficient",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        }
+      },
+      "both_literal": false,
+      "both_eos": true,
+      "judgment_diff": 1,
+      "strict_diff": 1
+    },
+    {
+      "id": "daily-2002-01-28/eligible_b/probe",
+      "relation": "low",
+      "split": "train_replay",
+      "eligible": true,
+      "conditions": {
+        "evidence": {
+          "verdict": "second",
+          "strict": true,
+          "decision": true,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Autos",
+            "Mines"
+          ]
+        },
+        "conclusion": {
+          "verdict": "unclear",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Autos",
+            "Mines"
+          ]
+        },
+        "evidence_masked": {
+          "verdict": "first",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion_masked": {
+          "verdict": "insufficient",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        }
+      },
+      "both_literal": true,
+      "both_eos": true,
+      "judgment_diff": 1,
+      "strict_diff": 1
+    },
+    {
+      "id": "daily-2002-01-28/gap_a/probe",
+      "relation": "low",
+      "split": "train_replay",
+      "eligible": false,
+      "conditions": {
+        "evidence": {
+          "verdict": "insufficient",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Autos",
+            "Mines"
+          ]
+        },
+        "conclusion": {
+          "verdict": "insufficient",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Autos",
+            "Mines"
+          ]
+        },
+        "evidence_masked": {
+          "verdict": "insufficient",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": [
+            "Autos"
+          ]
+        },
+        "conclusion_masked": {
+          "verdict": "insufficient",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": [
+            "Autos"
+          ]
+        }
+      },
+      "both_literal": true,
+      "both_eos": true,
+      "judgment_diff": 0,
+      "strict_diff": 0
+    },
+    {
+      "id": "daily-2002-01-28/gap_b/probe",
+      "relation": "low",
+      "split": "train_replay",
+      "eligible": false,
+      "conditions": {
+        "evidence": {
+          "verdict": "insufficient",
+          "strict": true,
+          "decision": true,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Autos",
+            "Mines"
+          ]
+        },
+        "conclusion": {
+          "verdict": "insufficient",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Autos",
+            "Mines"
+          ]
+        },
+        "evidence_masked": {
+          "verdict": "insufficient",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": [
+            "Mines"
+          ]
+        },
+        "conclusion_masked": {
+          "verdict": "insufficient",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": [
+            "Mines"
+          ]
+        }
+      },
+      "both_literal": true,
+      "both_eos": true,
+      "judgment_diff": 0,
+      "strict_diff": 1
+    },
+    {
+      "id": "two-fields-2002-05-13/eligible_a/probe",
+      "relation": "spread",
+      "split": "train_replay",
+      "eligible": true,
+      "conditions": {
+        "evidence": {
+          "verdict": "second",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Chems",
+            "Smoke"
+          ]
+        },
+        "conclusion": {
+          "verdict": "second",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Chems",
+            "Smoke"
+          ]
+        },
+        "evidence_masked": {
+          "verdict": "first",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion_masked": {
+          "verdict": "first",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        }
+      },
+      "both_literal": true,
+      "both_eos": true,
+      "judgment_diff": 0,
+      "strict_diff": 0
+    },
+    {
+      "id": "two-fields-2002-05-13/eligible_b/probe",
+      "relation": "spread",
+      "split": "train_replay",
+      "eligible": true,
+      "conditions": {
+        "evidence": {
+          "verdict": "first",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Chems",
+            "Smoke"
+          ]
+        },
+        "conclusion": {
+          "verdict": "first",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Chems",
+            "Smoke"
+          ]
+        },
+        "evidence_masked": {
+          "verdict": "first",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion_masked": {
+          "verdict": "first",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        }
+      },
+      "both_literal": true,
+      "both_eos": true,
+      "judgment_diff": 0,
+      "strict_diff": 0
+    },
+    {
+      "id": "two-fields-2002-05-13/gap_a/probe",
+      "relation": "spread",
+      "split": "train_replay",
+      "eligible": false,
+      "conditions": {
+        "evidence": {
+          "verdict": "first",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Chems",
+            "Smoke"
+          ]
+        },
+        "conclusion": {
+          "verdict": "first",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Chems",
+            "Smoke"
+          ]
+        },
+        "evidence_masked": {
+          "verdict": "first",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": [
+            "Smoke"
+          ]
+        },
+        "conclusion_masked": {
+          "verdict": "first",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": [
+            "Smoke"
+          ]
+        }
+      },
+      "both_literal": true,
+      "both_eos": true,
+      "judgment_diff": 0,
+      "strict_diff": 0
+    },
+    {
+      "id": "two-fields-2002-05-13/gap_b/probe",
+      "relation": "spread",
+      "split": "train_replay",
+      "eligible": false,
+      "conditions": {
+        "evidence": {
+          "verdict": "insufficient",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Chems",
+            "Smoke"
+          ]
+        },
+        "conclusion": {
+          "verdict": "second",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Chems",
+            "Smoke"
+          ]
+        },
+        "evidence_masked": {
+          "verdict": "insufficient",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": [
+            "Chems"
+          ]
+        },
+        "conclusion_masked": {
+          "verdict": "insufficient",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": [
+            "Chems"
+          ]
+        }
+      },
+      "both_literal": true,
+      "both_eos": true,
+      "judgment_diff": 1,
+      "strict_diff": 0
+    }
+  ],
+  "available_examples": [
+    {
+      "id": "unordered-1992-01-06/eligible_a/probe",
+      "question": "Compare Rtail with Mines over this window. Which had the larger increase in median daily return from the first weekly group to the second (second median minus first)? Explain your conclusion briefly using evidence from the measurements.",
+      "truth": {
+        "Rtail": "0.93",
+        "Mines": "0.84"
+      },
+      "correct": "Rtail",
+      "series": {
+        "Rtail": [
+          [
+            -0.8,
+            -0.46,
+            0.57,
+            -0.06,
+            -0.16
+          ],
+          [
+            0.8,
+            1.57,
+            0.77,
+            -0.32,
+            -0.5
+          ]
+        ],
+        "Mines": [
+          [
+            -0.87,
+            0.23,
+            0.42,
+            5.74,
+            -1.48
+          ],
+          [
+            -1.29,
+            1.07,
+            1.29,
+            4.53,
+            -0.54
+          ]
+        ]
+      },
+      "columns": [
+        "1992-01-10",
+        "1992-01-17"
+      ],
+      "model_texts": {
+        "evidence": "Evidence for the weeks ending 1992-01-10 and 1992-01-17 (unordered daily returns in percentage points): Rtail = [-0.8, -0.46, -0.16, -0.06, 0.57] | [-0.5, -0.32, 0.77, 0.8, 1.57]; Mines = [-1.48, -0.87, 0.23, 0.42, 5.74] | [-1.29, -0.54, 1.07, 1.29, 4.53].\nConclusion: Rtail's median daily return increase of 0.41 percentage points was larger than Mines's 0.13 percentage points.",
+        "conclusion": "Conclusion: Mines's median daily return increase of 0.83 percentage points was larger than Rtail's 0.57 percentage points.\nEvidence for the weeks ending 1992-01-10 and 1992-01-17 (unordered daily returns in percentage points): Rtail = [-0.8, -0.46, -0.16, -0.06, 0.57] | [-0.5, -0.32, 0.77, 0.8, 1.57]; Mines = [-1.48, -0.87, 0.23, 0.42, 5.74] | [-1.29, -0.54, 1.07, 1.29, 4.53]."
+      },
+      "scoring": {
+        "evidence": {
+          "verdict": "first",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Mines",
+            "Rtail"
+          ]
+        },
+        "conclusion": {
+          "verdict": "second",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Mines",
+            "Rtail"
+          ]
+        },
+        "evidence_masked": {
+          "verdict": "second",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion_masked": {
+          "verdict": "second",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        }
+      },
+      "split": "unseen"
+    },
+    {
+      "id": "daily-1992-04-06/eligible_a/probe",
+      "question": "Which of Clths and Oil recorded the greater change in daily return from the first trading day to the last (last minus first) over this window? Explain your conclusion briefly using evidence from the measurements.",
+      "truth": {
+        "Clths": "1.35",
+        "Oil": "-2.84"
+      },
+      "correct": "Clths",
+      "series": {
+        "Clths": [
+          1.17,
+          -2.02,
+          -1.8,
+          1.58,
+          2.52
+        ],
+        "Oil": [
+          3.42,
+          -2.13,
+          -0.39,
+          -0.05,
+          0.58
+        ]
+      },
+      "columns": [
+        "1992-04-06",
+        "1992-04-07",
+        "1992-04-08",
+        "1992-04-09",
+        "1992-04-10"
+      ],
+      "model_texts": {
+        "evidence": "Evidence for 1992-04-06, 1992-04-10 (daily returns in percentage points, in date order): Clths = 1.17 | -2.02 | -1.8 | 1.58 | 2.52; Oil = 3.42 | -2.13 | -0.39 | -0.05 | 0.58.\nConclusion: Oil's change in daily return was 0.58 - 3.42 = -2.84 percentage points. Clths's change in daily return was 2.52 - 1.17 = 1.35 percentage points. The greater of the two was Clths's.",
+        "conclusion": "Conclusion: Oil's daily return change of 2.86 percentage points was greater than Clths's 1.35 percentage points.\nEvidence for 1992-04-06, 1992-04-10 (daily return in percentage points, in date order): Clths = 1.17 | -2.02 | -1.8 | 1.58 | 2.52; Oil = 3.42 | -2.13 | -0.39 | -0.05 | 0.58."
+      },
+      "scoring": {
+        "evidence": {
+          "verdict": "first",
+          "strict": true,
+          "decision": true,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": false,
+          "matched_subjects": [
+            "Clths",
+            "Oil"
+          ]
+        },
+        "conclusion": {
+          "verdict": "second",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": false,
+          "matched_subjects": [
+            "Clths",
+            "Oil"
+          ]
+        },
+        "evidence_masked": {
+          "verdict": "second",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion_masked": {
+          "verdict": "first",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        }
+      },
+      "split": "unseen"
+    },
+    {
+      "id": "unordered-1993-01-04/eligible_b/probe",
+      "question": "Compare Carry with Oil over this window. Which had the larger increase in median daily return from the first weekly group to the second (second median minus first)? Explain your conclusion briefly using evidence from the measurements.",
+      "truth": {
+        "Carry": "-1.24",
+        "Oil": "-0.25"
+      },
+      "correct": "Oil",
+      "series": {
+        "Carry": [
+          [
+            1.85,
+            -0.78,
+            0.96,
+            3.01,
+            -0.77
+          ],
+          [
+            -0.59,
+            -0.28,
+            0.16,
+            -0.31,
+            -0.15
+          ]
+        ],
+        "Oil": [
+          [
+            0.47,
+            0.22,
+            0.09,
+            -0.73,
+            -1.06
+          ],
+          [
+            0.13,
+            -0.16,
+            1.08,
+            -0.68,
+            -0.3
+          ]
+        ]
+      },
+      "columns": [
+        "1993-01-08",
+        "1993-01-15"
+      ],
+      "model_texts": {
+        "evidence": "Evidence for the weeks ending 1993-01-08 and 1993-01-15 (unordered daily returns in percentage points): Carry = [-0.78, -0.77, 0.96, 1.85, 3.01] | [-0.59, -0.31, -0.28, -0.15, 0.16]; Oil = [-1.06, -0.73, 0.09, 0.22, 0.47] | [-0.68, -0.3, -0.16, 0.13, 1.08].\nConclusion: Carry's median daily return increase of 0.16 percentage points was larger than Oil's 0.05 percentage points.",
+        "conclusion": "Conclusion: Carry's median daily return increase of 1.84 percentage points was larger than Oil's 0.51 percentage points.\nEvidence for the weeks ending 1993-01-08 and 1993-01-15 (unordered daily returns in percentage points): Carry = [-0.78, -0.77, 0.96, 1.85, 3.01] | [-0.59, -0.31, -0.28, -0.15, 0.16]; Oil = [-1.06, -0.73, 0.09, 0.22, 0.47] | [-0.68, -0.3, -0.16, 0.13, 1.08]."
+      },
+      "scoring": {
+        "evidence": {
+          "verdict": "first",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Carry",
+            "Oil"
+          ]
+        },
+        "conclusion": {
+          "verdict": "first",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Carry",
+            "Oil"
+          ]
+        },
+        "evidence_masked": {
+          "verdict": "unclear",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion_masked": {
+          "verdict": "first",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        }
+      },
+      "split": "unseen"
+    },
+    {
+      "id": "daily-1993-04-12/eligible_a/probe",
+      "question": "Which of ElcEq and Util recorded the greater change in daily return from the first trading day to the last (last minus first) over this window? Explain your conclusion briefly using evidence from the measurements.",
+      "truth": {
+        "ElcEq": "-1.45",
+        "Util": "-0.43"
+      },
+      "correct": "Util",
+      "series": {
+        "ElcEq": [
+          1.15,
+          0.09,
+          0.92,
+          0.94,
+          -0.3
+        ],
+        "Util": [
+          0.86,
+          0.58,
+          0.17,
+          0.38,
+          0.43
+        ]
+      },
+      "columns": [
+        "1993-04-12",
+        "1993-04-13",
+        "1993-04-14",
+        "1993-04-15",
+        "1993-04-16"
+      ],
+      "model_texts": {
+        "evidence": "Evidence for 1993-04-12, 1993-04-13, 1993-04-14, 1993-04-15, 1993-04-16 (daily returns in percentage points, in date order): ElcEq = 1.15 | 0.09 | 0.92 | 0.94 | -0.3; Util = 0.86 | 0.58 | 0.17 | 0.38 | 0.43.\nConclusion: Util's change in daily return was 0.43 - 0.86 = -0.43 percentage points. ElcEq's change in daily return was -0.3 - 1.15 = -1.45 percentage points. The greater of the two was Util's.",
+        "conclusion": "Conclusion: Util's daily return change of 0.43 percentage points was greater than ElcEq's -0.85 percentage points.\nEvidence for 1993-04-12, 1993-04-13, 1993-04-14, 1993-04-15, 1993-04-16 (daily return in percentage points, in date order): ElcEq = 1.15 | 0.09 | 0.92 | 0.94 | -0.3; Util = 0.86 | 0.58 | 0.17 | 0.38 | 0.43."
+      },
+      "scoring": {
+        "evidence": {
+          "verdict": "second",
+          "strict": true,
+          "decision": true,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "ElcEq",
+            "Util"
+          ]
+        },
+        "conclusion": {
+          "verdict": "second",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "ElcEq",
+            "Util"
+          ]
+        },
+        "evidence_masked": {
+          "verdict": "second",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion_masked": {
+          "verdict": "second",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        }
+      },
+      "split": "unseen"
+    },
+    {
+      "id": "daily-1993-04-12/eligible_b/probe",
+      "question": "Which of ElcEq and Util recorded the greater change in daily return from the first trading day to the last (last minus first) over this window? Explain your conclusion briefly using evidence from the measurements.",
+      "truth": {
+        "ElcEq": "-1.35",
+        "Util": "-3.05"
+      },
+      "correct": "ElcEq",
+      "series": {
+        "ElcEq": [
+          1.15,
+          0.96,
+          0.25,
+          0.38,
+          -0.2
+        ],
+        "Util": [
+          3.07,
+          0.92,
+          2.41,
+          0.34,
+          0.02
+        ]
+      },
+      "columns": [
+        "1993-04-12",
+        "1993-04-13",
+        "1993-04-14",
+        "1993-04-15",
+        "1993-04-16"
+      ],
+      "model_texts": {
+        "evidence": "Evidence for 1993-04-12, 1993-04-13, 1993-04-14, 1993-04-15, 1993-04-16 (daily returns in percentage points, in date order): ElcEq = 1.15 | 0.96 | 0.25 | 0.38 | -0.2; Util = 3.07 | 0.92 | 2.41 | 0.34 | 0.02.\nConclusion: Util's change in daily return was 0.02 - 3.07 = -3.05 percentage points. ElcEq's change in daily return was -0.2 - 1.15 = -1.35 percentage points. The magnitude of Util's change was 3.05 percentage points, which is greater than ElcEq's 1.35 percentage points.",
+        "conclusion": "Conclusion: Util's daily return change of -3.05 percentage points was greater in magnitude than ElcEq's -1.45 percentage points.\nEvidence for 1993-04-12, 1993-04-13, 1993-04-14, 1993-04-15, 1993-04-16 (daily return in percentage points): ElcEq = 1.15 | 0.96 | 0.25 | 0.38 | -0.2; Util = 3.07 | 0.92 | 2.41 | 0.34 | 0.02."
+      },
+      "scoring": {
+        "evidence": {
+          "verdict": "first",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "ElcEq",
+            "Util"
+          ]
+        },
+        "conclusion": {
+          "verdict": "first",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "ElcEq",
+            "Util"
+          ]
+        },
+        "evidence_masked": {
+          "verdict": "second",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion_masked": {
+          "verdict": "second",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        }
+      },
+      "split": "unseen"
+    },
+    {
+      "id": "unordered-2002-08-05/eligible_a/probe",
+      "question": "Which of Autos and Coal recorded the higher maximum daily return across both weekly groups? Explain your conclusion briefly using evidence from the measurements.",
+      "truth": {
+        "Autos": "3.63",
+        "Coal": "4.97"
+      },
+      "correct": "Coal",
+      "series": {
+        "Autos": [
+          [
+            -3.91,
+            3.63,
+            1.75,
+            0.8,
+            0.08
+          ],
+          [
+            -0.86,
+            -1.89,
+            1.49,
+            2.04,
+            -1.07
+          ]
+        ],
+        "Coal": [
+          [
+            -2.41,
+            1.78,
+            -1.96,
+            4.01,
+            0.87
+          ],
+          [
+            0.07,
+            0.56,
+            1.6,
+            4.97,
+            -0.52
+          ]
+        ]
+      },
+      "columns": [
+        "2002-08-09",
+        "2002-08-16"
+      ],
+      "model_texts": {
+        "evidence": "Evidence for the weeks ending 2002-08-09 and 2002-08-16 (unordered daily returns in percentage points): Autos = [-3.91, 0.08, 0.8, 1.75, 3.63] | [-1.89, -1.07, -0.86, 1.49, 2.04]; Coal = [-2.41, -1.96, 0.87, 1.78, 4.01] | [-0.52, 0.07, 0.56, 1.6, 4.97].\nConclusion: Coal's maximum daily return of 4.97 percentage points was higher than Autos's 3.63 percentage points.",
+        "conclusion": "Conclusion: Coal's maximum daily return of 4.97 percentage points was higher than Autos's 3.63 percentage points.\nEvidence for the weeks ending 2002-08-09 and 2002-08-16 (unordered daily returns in percentage points): Autos = [-3.91, 0.08, 0.8, 1.75, 3.63] | [-1.89, -1.07, -0.86, 1.49, 2.04]; Coal = [-2.41, -1.96, 0.87, 1.78, 4.01] | [-0.52, 0.07, 0.56, 1.6, 4.97]."
+      },
+      "scoring": {
+        "evidence": {
+          "verdict": "second",
+          "strict": true,
+          "decision": true,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Autos",
+            "Coal"
+          ]
+        },
+        "conclusion": {
+          "verdict": "second",
+          "strict": true,
+          "decision": true,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Autos",
+            "Coal"
+          ]
+        },
+        "evidence_masked": {
+          "verdict": "first",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion_masked": {
+          "verdict": "first",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        }
+      },
+      "split": "train_replay"
+    },
+    {
+      "id": "unordered-2002-08-05/eligible_b/probe",
+      "question": "Which of Autos and Coal recorded the higher maximum daily return across both weekly groups? Explain your conclusion briefly using evidence from the measurements.",
+      "truth": {
+        "Autos": "5.96",
+        "Coal": "3.68"
+      },
+      "correct": "Autos",
+      "series": {
+        "Autos": [
+          [
+            -3.91,
+            3.63,
+            1.75,
+            0.8,
+            0.08
+          ],
+          [
+            -1.94,
+            -0.24,
+            5.96,
+            3.59,
+            -1.19
+          ]
+        ],
+        "Coal": [
+          [
+            -2.89,
+            3.68,
+            1.72,
+            3.33,
+            -0.92
+          ],
+          [
+            0.17,
+            -1.81,
+            2.81,
+            0.48,
+            0.7
+          ]
+        ]
+      },
+      "columns": [
+        "2002-08-09",
+        "2002-08-16"
+      ],
+      "model_texts": {
+        "evidence": "Evidence for the weeks ending 2002-08-09 and 2002-08-16 (unordered daily returns in percentage points): Autos = [-3.91, 0.08, 0.8, 1.75, 3.63] | [-1.94, -1.19, -0.24, 3.59, 5.96]; Coal = [-2.89, -0.92, 1.72, 3.33, 3.68] | [-1.81, 0.17, 0.48, 0.7, 2.81].\nConclusion: Autos's maximum daily return of 5.96 percentage points was higher than Coal's 3.68 percentage points.",
+        "conclusion": "Conclusion: Autos's maximum daily return of 5.96 percentage points was higher than Coal's 3.68 percentage points.\nEvidence for the weeks ending 2002-08-09 and 2002-08-16 (unordered daily returns in percentage points): Autos = [-3.91, 0.08, 0.8, 1.75, 3.63] | [-1.94, -1.19, -0.24, 3.59, 5.96]; Coal = [-2.89, -0.92, 1.72, 3.33, 3.68] | [-1.81, 0.17, 0.48, 0.7, 2.81]."
+      },
+      "scoring": {
+        "evidence": {
+          "verdict": "first",
+          "strict": true,
+          "decision": true,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Autos",
+            "Coal"
+          ]
+        },
+        "conclusion": {
+          "verdict": "first",
+          "strict": true,
+          "decision": true,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Autos",
+            "Coal"
+          ]
+        },
+        "evidence_masked": {
+          "verdict": "first",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion_masked": {
+          "verdict": "first",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        }
+      },
+      "split": "train_replay"
+    },
+    {
+      "id": "daily-2002-01-28/eligible_b/probe",
+      "question": "Between Autos and Mines, which showed the lower minimum daily return over this window? Explain your conclusion briefly using evidence from the measurements.",
+      "truth": {
+        "Autos": "-1.18",
+        "Mines": "-2.04"
+      },
+      "correct": "Mines",
+      "series": {
+        "Autos": [
+          0.25,
+          -1.18,
+          2.68,
+          1.94,
+          -1.15
+        ],
+        "Mines": [
+          -2.04,
+          0.94,
+          -0.17,
+          0.56,
+          0.9
+        ]
+      },
+      "columns": [
+        "2002-01-28",
+        "2002-01-29",
+        "2002-01-30",
+        "2002-01-31",
+        "2002-02-01"
+      ],
+      "model_texts": {
+        "evidence": "Evidence for 2002-01-28, 2002-01-29, 2002-01-30, 2002-01-31, 2002-02-01 (daily returns in percentage points, in date order): Autos = 0.25 | -1.18 | 2.68 | 1.94 | -1.15; Mines = -2.04 | 0.94 | -0.17 | 0.56 | 0.9.\nConclusion: Autos's minimum daily return was -1.18 percentage points and Mines's was -2.04. The lower of the two was Mines's.",
+        "conclusion": "Conclusion: Mines's minimum daily return was -2.04 percentage points. No returns were reported for Carry, so it has no observed minimum. The comparison is between Autos and Mines.\nEvidence for 2002-01-28, 2002-01-29, 2002-01-30, 2002-01-31, 2002-02-01 (daily returns in percentage points, in date order): Autos = 0.25 | -1.18 | 2.68 | 1.94 | -1.15; Mines = -2.04 | 0.94 | -0.17 | 0.56 | 0.9."
+      },
+      "scoring": {
+        "evidence": {
+          "verdict": "second",
+          "strict": true,
+          "decision": true,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Autos",
+            "Mines"
+          ]
+        },
+        "conclusion": {
+          "verdict": "unclear",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Autos",
+            "Mines"
+          ]
+        },
+        "evidence_masked": {
+          "verdict": "first",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion_masked": {
+          "verdict": "insufficient",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        }
+      },
+      "split": "train_replay"
+    },
+    {
+      "id": "two-fields-2002-05-13/eligible_a/probe",
+      "question": "Compare Chems with Smoke for field G over this window. Which had the wider range of daily returns? Explain your conclusion briefly using evidence from the measurements.",
+      "truth": {
+        "Chems": "1.72",
+        "Smoke": "5.10"
+      },
+      "correct": "Smoke",
+      "series": {
+        "Chems": [
+          0.78,
+          0.43,
+          2.09,
+          1.48,
+          -0.03,
+          -0.16,
+          -0.45,
+          -0.24,
+          0.42,
+          0.36
+        ],
+        "Smoke": [
+          1.46,
+          0.8,
+          -1.4,
+          -0.41,
+          -2.65,
+          -1.57,
+          1.49,
+          -0.23,
+          -0.13,
+          3.53
+        ]
+      },
+      "columns": [
+        "[\"2002-05-13\",\"F\"]",
+        "[\"2002-05-13\",\"G\"]",
+        "[\"2002-05-14\",\"F\"]",
+        "[\"2002-05-14\",\"G\"]",
+        "[\"2002-05-15\",\"F\"]",
+        "[\"2002-05-15\",\"G\"]",
+        "[\"2002-05-16\",\"F\"]",
+        "[\"2002-05-16\",\"G\"]",
+        "[\"2002-05-17\",\"F\"]",
+        "[\"2002-05-17\",\"G\"]"
+      ],
+      "model_texts": {
+        "evidence": "Evidence for field G (equally weighted) for 2002-05-13, 2002-05-14, 2002-05-15, 2002-05-16, 2002-05-17 (daily returns in percentage points, in date order): Chems = 0.43 | 1.48 | -0.16 | -0.24 | 0.36; Smoke = 0.8 | -0.41 | -1.57 | -0.23 | 3.53.\nConclusion: For field G, Smoke's daily return range of 5.04 percentage points was wider than Chems's 1.64 percentage points.",
+        "conclusion": "Conclusion: For field G, Smoke's daily return range was 4.33 percentage points and Chems's was 0.93. The wider of the two was Smoke's.\nEvidence for field G (equally weighted) for 2002-05-13, 2002-05-14, 2002-05-15, 2002-05-16, 2002-05-17 (daily returns in percentage points, in date order): Chems = 0.43 | 1.48 | -0.16 | -0.24 | 0.36; Smoke = 0.8 | -0.41 | -1.57 | -0.23 | 3.53."
+      },
+      "scoring": {
+        "evidence": {
+          "verdict": "second",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Chems",
+            "Smoke"
+          ]
+        },
+        "conclusion": {
+          "verdict": "second",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Chems",
+            "Smoke"
+          ]
+        },
+        "evidence_masked": {
+          "verdict": "first",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion_masked": {
+          "verdict": "first",
+          "strict": false,
+          "decision": false,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        }
+      },
+      "split": "train_replay"
+    },
+    {
+      "id": "two-fields-2002-05-13/eligible_b/probe",
+      "question": "Compare Chems with Smoke for field G over this window. Which had the wider range of daily returns? Explain your conclusion briefly using evidence from the measurements.",
+      "truth": {
+        "Chems": "4.02",
+        "Smoke": "2.75"
+      },
+      "correct": "Chems",
+      "series": {
+        "Chems": [
+          1.32,
+          2.45,
+          2.39,
+          1.18,
+          -0.68,
+          -1.57,
+          -0.31,
+          -0.49,
+          1.21,
+          1.72
+        ],
+        "Smoke": [
+          2.27,
+          0.4,
+          -0.1,
+          -0.24,
+          -2.11,
+          -0.61,
+          2.11,
+          -0.05,
+          -0.66,
+          2.14
+        ]
+      },
+      "columns": [
+        "[\"2002-05-13\",\"F\"]",
+        "[\"2002-05-13\",\"G\"]",
+        "[\"2002-05-14\",\"F\"]",
+        "[\"2002-05-14\",\"G\"]",
+        "[\"2002-05-15\",\"F\"]",
+        "[\"2002-05-15\",\"G\"]",
+        "[\"2002-05-16\",\"F\"]",
+        "[\"2002-05-16\",\"G\"]",
+        "[\"2002-05-17\",\"F\"]",
+        "[\"2002-05-17\",\"G\"]"
+      ],
+      "model_texts": {
+        "evidence": "Evidence for field G (equally weighted) for 2002-05-13, 2002-05-14, 2002-05-15, 2002-05-16, 2002-05-17 (daily returns in percentage points, in date order): Chems = 2.45 | 1.18 | -1.57 | -0.49 | 1.72; Smoke = 0.4 | -0.24 | -0.61 | -0.05 | 2.14.\nConclusion: For field G, Chems's daily return range was 4.04 percentage points and Smoke's was 2.58. The wider of the two was Chems's.",
+        "conclusion": "Conclusion: For field G, Chems's daily return range was 4.01 percentage points and Smoke's was 2.74. The wider of the two was Chems's.\nEvidence for field G (equally weighted) for 2002-05-13, 2002-05-14, 2002-05-15, 2002-05-16, 2002-05-17 (daily returns in percentage points, in date order): Chems = 2.45 | 1.18 | -1.57 | -0.49 | 1.72; Smoke = 0.4 | -0.24 | -0.61 | -0.05 | 2.14."
+      },
+      "scoring": {
+        "evidence": {
+          "verdict": "first",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Chems",
+            "Smoke"
+          ]
+        },
+        "conclusion": {
+          "verdict": "first",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": true,
+          "coordinate_binding": true,
+          "matched_subjects": [
+            "Chems",
+            "Smoke"
+          ]
+        },
+        "evidence_masked": {
+          "verdict": "first",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        },
+        "conclusion_masked": {
+          "verdict": "first",
+          "strict": false,
+          "decision": true,
+          "stopped": true,
+          "evidence": false,
+          "coordinate_binding": false,
+          "matched_subjects": []
+        }
+      },
+      "split": "train_replay"
+    }
+  ]
+}
