@@ -41,7 +41,7 @@
 
 ## 自主说明写完后，模型能否发现并改正错误
 
-**本轮进度为草稿核验完成，五组新的 9B 推理未启动。** 下面先列预先确定的实验，再单列已有回答的复算。没有新检查点，默认权重保持不变。
+第 758 轮在转向原生思考前留下两组已完成的量化短预算对照。原计划采用 BF16 的五组实验未运行。没有训练或改动默认检查点。
 
 758 轮将 757 轮四种呈现加 KL 的 24 段自主说明原样放回 Qwen 对话。这个版本在上一轮的单表核验中通过最多，属于事后选择。它在 6 个行业窗口的两种行序和两份数值下各写了一次，共 23 段自然结束和 1 段截断。对每份草稿，分别呈现生成这段原答的完整数据和只有数位被交换的另一张表。第二轮不透露数据是否改变，也不告知初评结果。只有第一种配对是对模型自己实际回答的复核。换值配对专门检查模型会不会受原答牵制。[研究方案](../records/qwen-evidence/perception-recheck-758/protocol.json) · [全部草稿](../records/qwen-evidence/perception-recheck-758/inputs/drafts.jsonl) · [来源、截断和位置](../records/qwen-evidence/perception-recheck-758/inputs/provenance.json)
 
@@ -63,14 +63,24 @@
 
 旧样本没有一份已经完全正确的草稿，因此无法估计误改率。即使局部事实得到纠正，仍可能残留其他错误。这组历史复评不计入 758 轮新干预的成绩。[旧输出与来源](../records/qwen-evidence/perception-recheck-758/review/historical-744/delivered.jsonl) · [复算结果](../records/qwen-evidence/perception-recheck-758/review/historical-744/result.json)
 
-本轮向 Colab 申请 A100 27 次、L4 20 次、G4 和 H100 各 3 次。47 次返回服务不可用，4 次发生传输错误或超时，另外两次高内存申请被后端拒绝。没有获配实例，服务端显示活动分配为零。两次空闲查询之间余额从 725.80 变为 2,429.18 CU，不能由此推断本次费用。已核对 240 份预定输入的完整对话词元和两种第二轮指令长度。没有观察到本轮新模型输出，尚不能判断自主复核是否优于重写。[分配记录](../records/qwen-evidence/perception-recheck-758/resources.json) · [输入摘要](../records/qwen-evidence/perception-recheck-758/sources.json)
+### 9B 量化直答的历史对照
 
-在仓库根目录可复算两组已有证据。
+57 次分配请求未获可用的原生 BF16 实例，随后获配 T4。使用已有 NF4 双重量化和 float32 计算，两份等长对话一起解码。复核与重写各使用 98,166 个完整提示位置，各 46 份自然结束、2 份达到上限。所有 96 份输出均纳入，逐条核对提示和生成词元。主线转向充分思考后，未启动的遮数、冻结数位和冻结精确文本三组撤下，未将它们记为零分。[量化入口](../records/qwen-evidence/perception-recheck-758/evaluation/t4/review.py) · [复核原答](../records/qwen-evidence/perception-recheck-758/gpu/check758/review/predictions.jsonl) · [重写原答](../records/qwen-evidence/perception-recheck-758/gpu/check758/rewrite/predictions.jsonl)
+
+| 已执行条件 | 整段有据 / 48（主评、复评） | 同主题修正 / 44（主评、复评） | 损坏正确草稿 / 4 | 生成词元 | 推理秒数 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 复核 | 7、6 | 4、3 | 1 | 4,926 | 1,311.4 |
+| 重写 | 5、5 | 1、1 | 0 | 4,651 | 1,201.5 |
+
+复核组 48 次都给出 `REVISE`，4 份由真变假的草稿均未做出正确的决定切换。尽管有少量修正，这组量化、未开启思考的输出无法说明原生基座的能力上限，也不足以据此训练。两次评阅对整段是否有据的判断有 95/96 一致。T4 实例从获配前至移交原生思考实验时，账户余额减少 1.19 CU。先前空闲期间余额由 725.80 变为 2,429.18 CU，未计入消耗。移交时仍有一张 T4 运行。[分配记录](../records/qwen-evidence/perception-recheck-758/resources.json) · [复核汇总](../records/qwen-evidence/perception-recheck-758/review/result.json) · [原计划输入摘要](../records/qwen-evidence/perception-recheck-758/sources.json)
+
+在仓库根目录可复算初稿、历史修订和实际完成的量化对照。
 
 ```bash
 W=records/qwen-evidence/perception-recheck-758/evaluation/workers
 python "$W/score.py" --drafts
 python "$W/score.py" --historical
+python "$W/score.py"
 ```
 
 ## 模型在比较词之前想写什么

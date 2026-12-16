@@ -36,7 +36,10 @@ def collect(root=ROOT):
     config = read(root / 'protocol.json')
     bindings = {r['id']: r for r in rows(root / 'inputs/bindings.jsonl')}
     output = []
-    for label in config['conditions']:
+    completed = read(root / 'resources.json')['completed']
+    if not {'review', 'rewrite'} <= set(completed) <= config['conditions'].keys():
+        raise ValueError('expected paired review and rewrite receipts')
+    for label in completed:
         predictions = rows(root / 'gpu/check758' / label / 'predictions.jsonl')
         assert len(predictions) == len(bindings) and {r['id'] for r in predictions} == set(bindings)
         for r in predictions:
@@ -200,6 +203,8 @@ def score():
         for condition in ('same', 'crossed'):
             diffs[condition] = {}
             for control in ('rewrite', 'masked', 'parent', 'text'):
+                if control not in aggregate:
+                    continue
                 diffs[condition][control] = {}
                 for metric in ('repaired', 'after', 'corrupted'):
                     window = defaultdict(int)

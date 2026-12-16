@@ -1,6 +1,6 @@
 {
-  "utc": "2026-12-16T09:38:35.525096+00:00",
-  "status": "no assignment",
+  "utc": "2026-12-16T10:47:58.071878+00:00",
+  "status": "superseded after two completed NF4 controls",
   "scheduled": [
     "review",
     "rewrite",
@@ -8,16 +8,19 @@
     "parent",
     "text"
   ],
-  "completed": [],
-  "output_files": 0,
+  "completed": [
+    "review",
+    "rewrite"
+  ],
+  "output_files": 6,
   "checkpoints_created": 0,
-  "allocated": false,
+  "allocated": true,
   "assignment_attempts": "records/qwen-evidence/perception-recheck-758/evaluation/allocation-attempts.json",
   "counts": [
     {
       "device": "A100",
       "outcome": "Service Unavailable",
-      "requests": 24
+      "requests": 26
     },
     {
       "device": "A100",
@@ -27,7 +30,7 @@
     {
       "device": "L4",
       "outcome": "Service Unavailable",
-      "requests": 20
+      "requests": 22
     },
     {
       "device": "A100",
@@ -63,6 +66,11 @@
       "device": "H100",
       "outcome": "Backend rejected accelerator",
       "requests": 1
+    },
+    {
+      "device": "T4",
+      "outcome": "allocated",
+      "requests": 1
     }
   ],
   "before": {
@@ -82,17 +90,17 @@
     ]
   },
   "after": {
-    "utc": "2026-12-16T09:38:27.987743+00:00",
+    "utc": "2026-12-16T10:44:35.037968+00:00",
     "usage": [
-      "Current balance: 2429.18 compute units",
-      "Usage rate: 0.00/hr",
-      "Active assignments: 0"
+      "Current balance: 2427.99 compute units",
+      "Usage rate: 1.32/hr",
+      "Active assignments: 1"
     ]
   },
-  "active_assignments": 0,
-  "confirmed_gpu_seconds": 0,
-  "observed_assigned_cost": 0,
-  "notes": "No 758 GPU worker launch. No running jobs or continuing polling. The account balance changed while there were no assignments, so the change is not counted as cost. Historical readings are reanalysis of prior 744 and 757 artifacts, not new 9B outputs. No weights changed.",
+  "active_assignments": 1,
+  "confirmed_gpu_seconds": 2709.51731300354,
+  "observed_assigned_cost": 1.19,
+  "notes": "Original BF16 plan not executed. 57 unsuccessful requests preceded one T4 lease. NF4 double quantization with float32 computation, two independent equally long prompts per pair. Two 384-token diagnostic conditions completed. Three queued short-budget arms withdrawn in response to the revised research direction before any upload or GPU execution. T4 continued under 760, usage partitioned at account snapshot. Active count is at handover. No cost inferred from the earlier idle balance jump. Study 744 remains separate. The preflight input hashes refer to the source tree at commit 40267c7, prior to the switch to native reasoning.",
   "deployment": {
     "review": {
       "files": 62,
@@ -123,6 +131,64 @@
       "bytes": 3702,
       "plan": "records/qwen-evidence/perception-recheck-758/evaluation/check758-text.json",
       "binding": "records/qwen-evidence/perception-recheck-758/evaluation/check758-text-selection.json"
+    }
+  },
+  "withdrawn": [
+    "masked",
+    "parent",
+    "text"
+  ],
+  "before_t4": {
+    "utc": "2026-12-16T09:42:09.659770+00:00",
+    "usage": [
+      "Current balance: 2429.18 compute units",
+      "Usage rate: 0.00/hr",
+      "Active assignments: 0"
+    ]
+  },
+  "hardware": "records/qwen-evidence/perception-recheck-758/evaluation/t4/hardware.json",
+  "superseding_protocol": "records/qwen-evidence/perception-native-760/evaluation/native760-nf4/protocol.json",
+  "worker": "records/qwen-evidence/perception-recheck-758/evaluation/t4/review.py",
+  "receipts": [
+    "records/qwen-evidence/perception-recheck-758/receipts/check758-review.json",
+    "records/qwen-evidence/perception-recheck-758/receipts/check758-rewrite.json"
+  ],
+  "preflight_as_of": {
+    "utc": "2026-12-16T09:38:27.987743+00:00",
+    "usage": [
+      "Current balance: 2429.18 compute units",
+      "Usage rate: 0.00/hr",
+      "Active assignments: 0"
+    ]
+  },
+  "verified": {
+    "review": {
+      "arm": "review",
+      "summary": "records/qwen-evidence/perception-recheck-758/gpu/check758/review/summary.json",
+      "sha256": "48e3583e67a7acbdd4dfb4a9cbf29f7f81d175095e555c8fed659fa3d09bd396",
+      "positions": 98166,
+      "output": 4926,
+      "seconds": 1311.3932137230001,
+      "peak": 13788363264,
+      "natural": 46,
+      "heads": {
+        "REVISE": 48
+      },
+      "changed": 23
+    },
+    "rewrite": {
+      "arm": "rewrite",
+      "summary": "records/qwen-evidence/perception-recheck-758/gpu/check758/rewrite/summary.json",
+      "sha256": "9a8cabc2e2371d061e7058c9b5c12ae773c13a14e934ca2d74b05c094112d8b0",
+      "positions": 98166,
+      "output": 4651,
+      "seconds": 1201.454816941,
+      "peak": 13788363264,
+      "natural": 46,
+      "heads": {
+        "FRESH": 48
+      },
+      "changed": 18
     }
   }
 }

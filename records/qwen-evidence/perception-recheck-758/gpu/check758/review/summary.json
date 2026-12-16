@@ -1,0 +1,32 @@
+{
+  "plan": "17bbf7d76c40398e2d89ae7a8bf0096fc26441ff84780bb2dd75341af086416a",
+  "label": "review",
+  "condition": {
+    "arm": "place",
+    "adapter": true,
+    "prompt": "Check the draft against the measurements. On the first line write KEEP if all the claims are supported and the draft is complete, or REVISE if any claim needs fixing. On the next line give the final account in at most two sentences. Keep the same subject and relationship where possible. Include concrete evidence for the conclusion. Do not mention the review."
+  },
+  "base": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "data": {
+    "test.cases.jsonl": "00481b2ce287b8b3984b77cc9358df2d0fa70f3d9bfb248e9ddd2cb12e76c9ec",
+    "test.objects.jsonl": "8ea8f5035b40bbb9d6565fc5d57d405d199921826389635e0df6850a03470ee9"
+  },
+  "language": "f3e1e89999b304c93f59fa10ffbb53974d3861ae977e889b95ba632ceedd86b7",
+  "adapter": "efea32248bbe1077fa71377874722e74253839a184bd0e298850a308aa71b12d",
+  "eos": [
+    248044,
+    248046
+  ],
+  "predictions": "cf4383e32e43e73e669140ee33460d01d973ec425123986833cff335036be209",
+  "input_positions": 98166,
+  "output_tokens": 4926,
+  "examples": 48,
+  "finished": 46,
+  "gpu": "Tesla T4",
+  "seconds": 1311.3932137230001,
+  "setup": 84.60621026499996,
+  "peak": 13788363264,
+  "precision": "NF4 double quantization, float32 compute",
+  "batch": 2
+}
