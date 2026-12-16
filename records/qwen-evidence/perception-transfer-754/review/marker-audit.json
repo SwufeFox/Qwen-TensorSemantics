@@ -1,0 +1,196 @@
+{
+  "registered_after_generation": true,
+  "closing": 248069,
+  "opening": 248068,
+  "stop_ids": [
+    248044,
+    248046
+  ],
+  "assistant_prefix": "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+  "reference": "records/qwen-evidence/perception-order-753/models.json",
+  "training_occurrences": {
+    "evidence": 0,
+    "conclusion": 0
+  },
+  "checks": {
+    "original_open_753": {
+      "evidence": {
+        "records": 16,
+        "with_closing": 0,
+        "with_opening": 0,
+        "count": 0,
+        "exact_repeats": 0,
+        "any_exact_repeat": 0,
+        "tokens_after_first": 0,
+        "marker_and_truncated": 0
+      },
+      "conclusion": {
+        "records": 16,
+        "with_closing": 14,
+        "with_opening": 0,
+        "count": 14,
+        "exact_repeats": 5,
+        "any_exact_repeat": 5,
+        "tokens_after_first": 1060,
+        "marker_and_truncated": 9
+      },
+      "evidence_masked": {
+        "records": 16,
+        "with_closing": 0,
+        "with_opening": 0,
+        "count": 0,
+        "exact_repeats": 0,
+        "any_exact_repeat": 0,
+        "tokens_after_first": 0,
+        "marker_and_truncated": 0
+      },
+      "conclusion_masked": {
+        "records": 16,
+        "with_closing": 16,
+        "with_opening": 0,
+        "count": 16,
+        "exact_repeats": 6,
+        "any_exact_repeat": 6,
+        "tokens_after_first": 1270,
+        "marker_and_truncated": 10
+      }
+    },
+    "probe_753": {
+      "evidence": {
+        "records": 44,
+        "with_closing": 0,
+        "with_opening": 0,
+        "count": 0,
+        "exact_repeats": 0,
+        "any_exact_repeat": 0,
+        "tokens_after_first": 0,
+        "marker_and_truncated": 0
+      },
+      "conclusion": {
+        "records": 44,
+        "with_closing": 3,
+        "with_opening": 0,
+        "count": 3,
+        "exact_repeats": 0,
+        "any_exact_repeat": 0,
+        "tokens_after_first": 635,
+        "marker_and_truncated": 0
+      },
+      "evidence_masked": {
+        "records": 44,
+        "with_closing": 0,
+        "with_opening": 0,
+        "count": 0,
+        "exact_repeats": 0,
+        "any_exact_repeat": 0,
+        "tokens_after_first": 0,
+        "marker_and_truncated": 0
+      },
+      "conclusion_masked": {
+        "records": 44,
+        "with_closing": 3,
+        "with_opening": 0,
+        "count": 3,
+        "exact_repeats": 3,
+        "any_exact_repeat": 3,
+        "tokens_after_first": 291,
+        "marker_and_truncated": 0
+      }
+    },
+    "fresh_open_754": {
+      "parent": {
+        "records": 16,
+        "with_closing": 0,
+        "with_opening": 0,
+        "count": 0,
+        "exact_repeats": 0,
+        "any_exact_repeat": 0,
+        "tokens_after_first": 0,
+        "marker_and_truncated": 0
+      },
+      "text": {
+        "records": 16,
+        "with_closing": 0,
+        "with_opening": 0,
+        "count": 0,
+        "exact_repeats": 0,
+        "any_exact_repeat": 0,
+        "tokens_after_first": 0,
+        "marker_and_truncated": 0
+      },
+      "evidence": {
+        "records": 16,
+        "with_closing": 0,
+        "with_opening": 0,
+        "count": 0,
+        "exact_repeats": 0,
+        "any_exact_repeat": 0,
+        "tokens_after_first": 0,
+        "marker_and_truncated": 0
+      },
+      "conclusion": {
+        "records": 16,
+        "with_closing": 14,
+        "with_opening": 0,
+        "count": 15,
+        "exact_repeats": 14,
+        "any_exact_repeat": 14,
+        "tokens_after_first": 1667,
+        "marker_and_truncated": 0
+      },
+      "masked": {
+        "records": 16,
+        "with_closing": 0,
+        "with_opening": 0,
+        "count": 0,
+        "exact_repeats": 0,
+        "any_exact_repeat": 0,
+        "tokens_after_first": 0,
+        "marker_and_truncated": 0
+      }
+    },
+    "extended_open_753": {
+      "evidence": {
+        "records": 16,
+        "with_closing": 0,
+        "with_opening": 0,
+        "count": 0,
+        "exact_repeats": 0,
+        "any_exact_repeat": 0,
+        "tokens_after_first": 0,
+        "marker_and_truncated": 0
+      },
+      "conclusion": {
+        "records": 16,
+        "with_closing": 14,
+        "with_opening": 0,
+        "count": 14,
+        "exact_repeats": 14,
+        "any_exact_repeat": 14,
+        "tokens_after_first": 1520,
+        "marker_and_truncated": 0
+      },
+      "evidence_masked": {
+        "records": 16,
+        "with_closing": 0,
+        "with_opening": 0,
+        "count": 0,
+        "exact_repeats": 0,
+        "any_exact_repeat": 0,
+        "tokens_after_first": 0,
+        "marker_and_truncated": 0
+      },
+      "conclusion_masked": {
+        "records": 16,
+        "with_closing": 16,
+        "with_opening": 0,
+        "count": 32,
+        "exact_repeats": 14,
+        "any_exact_repeat": 16,
+        "tokens_after_first": 3330,
+        "marker_and_truncated": 2
+      }
+    }
+  },
+  "notes": "Only model-generated token IDs counted, excluding the chat frame. Exact duplicate means at least two nonempty segments separated by a closing marker with identical strings after stripping surrounding whitespace. Tokens after first marker include any generated EOS. This diagnostic never trims or re-scores model answers. No causal attribution to a particular weight or template component."
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "name": "transfer754-parent",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-transfer-754/open",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "512",
+      "--out",
+      "output/decoder-746/transfer754/parent",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt"
+    ],
+    "requires": [
+      "output/decoder-746/transfer754/parent/summary.json",
+      "output/decoder-746/transfer754/parent/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "transfer754-text",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-transfer-754/open",
+      "--split",
+      "test",
+      "--arm",
+      "text",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "512",
+      "--out",
+      "output/decoder-746/transfer754/text"
+    ],
+    "requires": [
+      "output/decoder-746/transfer754/text/summary.json",
+      "output/decoder-746/transfer754/text/predictions.jsonl"
+    ],
+    "telemetry": true
+  }
+]

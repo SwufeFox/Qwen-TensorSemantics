@@ -2,6 +2,44 @@
 
 同一份完整对象可以用来提问、自由描述和连续追问。模型看到日期、列名、字段定义、单位、观测值和缺失位置。问题出现在对象之后，编码器接收的输入与所问问题无关。矩阵保留时间与行业两个轴。每周行业收益样本保留当周的全部成员和重复值，组内顺序没有时间含义。空集合、含一个缺失成员的集合和含一个观测零的集合有不同表示。原项目带 `mask` 和 `lengths` 的多字段金融输入可直接用于对话。[实验方案](../records/qwen-evidence/perception-744/protocol.json) · [对象渲染](../scripts/qwen_perception_interface.py) · [对话入口](../scripts/qwen_perception_chat.py)
 
+## 把完整轨迹换到别的名称下
+
+753 轮有两段真实说明恰好在原表和换值表里都成立。754 轮在不同年份重新给出同一条开放请求。模型需要自己挑出值得向同事说明的关系，最多两句，并给出证据。没有指定行业、期限、日期或运算。**在这批资料上，先举证训练没有显示出稳定的自主说明优势。** 不新增训练或选择检查点，保留默认模型。[事前方案](../records/qwen-evidence/perception-transfer-754/protocol.json) · [复用的 9B 权重](../records/qwen-evidence/perception-order-753/models.json)
+
+### 新窗口和证据变化
+
+在 1990、1991 年各取四个窗口。按历法选择一月的两周无序行业收益、四月的逐日收益、七月的两种加权收益和十月的国债期限曲线。原始输入共 50 个日期、1,590 个观测和 20 个缺失，六个真实零值保留。两个年份与这一轮所用适配器的 752、753 训练输入和此前的 750 至 753 自主说明窗口均不重合，不能排除预训练时见过这些公开资料。[原始窗口](../records/qwen-evidence/perception-transfer-754/source.jsonl) · [逐值核对](../records/qwen-evidence/perception-transfer-754/source-audit.json)
+
+每张原表配一个改数版本。固定行名、日期、字段定义和缺失位置，在相同缺失模式内随机循环交换完整行。六张行业表的 30 行全部换位，两张国债表上各九条有观测的期限轨迹换位。一个月期和二十年期在两周均缺失，仍显示为 `null`。同一行业的两种加权方式一起移动，无序集合保留全部成员和重复次数。逐列观测分布不变。有观测的 198 行都变了，但整张表的分布以及部分比较关系仍可能不变。改数版本是人工构造的检验输入，不能当作当年的市场事实。[每行的来源和日期](../records/qwen-evidence/perception-transfer-754/audit.json) · [输入原件](../records/qwen-evidence/perception-transfer-754/open/test.objects.jsonl)
+
+**本轮的遮数位对照仍能看到布局变化。** 符号、小数格式及后续文字位置可能随轨迹移动。虽然每对前缀长度相同，八对遮数位前缀仍各有不同位置。因此只将其作为移除具体数字后的参照，单独检验数位作用应看 753 轮可答对照。[位置核验](../records/qwen-evidence/perception-transfer-754/layout-audit.json)
+
+### 整段是否有据与是否能识别来源分开计
+
+本轮预先指定的主指标是自然结束且单表核验整段有据。另让两轮匿名评阅根据回答独立选择来源。严判还要求能用正确的关系认回来源，且没有实质矛盾。一个陈述即使在两表都成立，只要整段有据就计入主分。80 段都在 512 个词元内自然结束。两轮来源选择或弃答有 77/80 一致，严格判定 80/80 一致。两轮共享一次单表事实核验。评分由模型辅助完成，所有主分通过的原答另从原始行复算。下表的来源识别采用第一轮结果。[判据](../records/qwen-evidence/perception-transfer-754/review/protocol.json) · [完整原答](../records/qwen-evidence/perception-transfer-754/review/delivered.jsonl) · [匿名评阅](../records/qwen-evidence/perception-transfer-754/review/answers/ratings.json) · [逐项判定](../records/qwen-evidence/perception-transfer-754/review/grades.jsonl)
+
+| 输入与语言权重 | 至少一条有据关系 / 16 | 凭关系认回来源 / 16 | 原表整段有据 / 8 | 改数表整段有据 / 8 | 整段有据 / 16 | 同一窗口两侧均有据 / 8 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 冻结数位 | 16 | 14 | 1 | 2 | 3 | 0 |
+| 冻结精确文本 | 16 | 14 | 1 | 2 | 3 | 0 |
+| 先写证据 | 13 | 12 | 0 | 4 | 4 | 0 |
+| 先写结论 | 15 | 11 | 1 | 1 | 2 | 0 |
+| 先写证据，遮数位 | 8 | 5 | 0 | 0 | 0 | 0 |
+
+12 段主分通过的回答也都通过来源严判。两条冻结路径有 7/16 段逐词元相同，通过的三段也分别相同。先写证据相对冻结数位净增一段，按八个物理窗口成组翻转差值，双侧尾部比例为 1。相对先写结论净增两段，尾部比例为 0.5。先写证据通过的四段都来自改数表，不能从这点差异推出普遍提升。[按窗口计分](../records/qwen-evidence/perception-transfer-754/review/result.json) · [全部通过样本的依据](../records/qwen-evidence/perception-transfer-754/review/supported-records.json)
+
+有价值的局部结果是，先写证据组能从 1990 年 7 月 9 日的改数表里选出两种加权关系方向相反的行业。Food 的市值加权和等权收益为 0.03 和 0.04 个百分点，Beer 对应为 1.08 和 −0.10 个百分点。但同一句使用了“显著改变”的措辞，不能从中得到统计显著性。另有三段回答称 Other 最稳定。它的全周极差 1.40 个百分点是最小值，按总体标准差却是 Hshld 最小。若坚持按标准差解释，冻结数位、文本和先结论组各少通过一段。保留原判和敏感性结果。[原值复算](../records/qwen-evidence/perception-transfer-754/review/recomputed.json) · [歧义及对得分的影响](../records/qwen-evidence/perception-transfer-754/review/claim-audit.json)
+
+### 先写结论组会重复输出
+
+检查模型生成的原生词元后发现，先写结论组有 14/16 段生成了额外的 `</think>`，并在标记后逐字重复整段说明。该标记的词元编号为 248069，不在停止词元中。聊天模板本来已有结束标记，这里只统计模板之后的生成序列。两组各 288 份训练目标均未包含这个标记。753 轮延长上限后的先写结论组也有 14/16 段完全重复。两轮先写证据组均未出现。这个行为与训练顺序相关，尚不能据此确定产生它的参数或解码机制。
+
+保留全部生成文字、不在标记处截断。先写结论组的两段事实通过中有一段因重复超过两句。若额外执行句数限制，只剩一段。下一次训练前应检查模型在没有指定回答格式时能否正常结束，特别留意回答结构是否随训练外溢到其他请求。[原生标记审计](../records/qwen-evidence/perception-transfer-754/review/marker-audit.json) · [每段标记位置](../records/qwen-evidence/perception-transfer-754/review/marker-traces.jsonl)
+
+### 本轮算力
+
+A100 未获分配，五组在同一台 L4 上完成，13 份基座文件和两份语言权重与原记录一致。每组输入 24,526 个位置，五组共生成 9,428 个词元。冻结数位、精确文本、先写证据、先写结论和遮数位分别生成 1,541、1,568、1,529、3,356 和 1,434 个词元。环境准备 83.8 秒，推理阶段合计 870.6 秒，峰值约 17.28 GiB。回收 15 份文件并核对服务端摘要后释放实例。新分配前后账户快照分别为 736.43 和 735.43 CU，差值包含持有和回传时间，计费更新可能滞后。[运行记录](../records/qwen-evidence/perception-transfer-754/resources.json) · [配置与每组耗时](../records/qwen-evidence/perception-transfer-754/evaluation/inference.json)
+
 ## 相同证据放在结论前后
 
 753 轮只改变两个输出段落的次序。沿用 752 轮的完整训练输入、提示、样本顺序和初始参数。原说明逐字保留，另加两行所问观测的日期、字段、数值及缺失记号。模型只在训练目标里看见这些证据，推理时收到完整张量和原问题，需自行决定写什么。两组各更新 288 步，累计输入 1,069,008 个位置，监督 98,528 个词元。逐条交换两段后，288 份目标的原生词元多重集均相同。[事前方案](../records/qwen-evidence/perception-order-753/protocol.json) · [逐项对齐](../records/qwen-evidence/perception-order-753/fit/alignment.json) · [训练核验](../records/qwen-evidence/perception-order-753/fit/comparison.json) · [两份末步权重](../records/qwen-evidence/perception-order-753/models.json)

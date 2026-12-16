@@ -1,0 +1,966 @@
+{
+  "inclusion": "All full single-table approvals, including any incomplete outputs. Case-sensitive row name search is an auxiliary diagnostic only, independent from the votes. The same labeled rows from both tables are included in full whenever literally cited by name.",
+  "support": {
+    "v037": {
+      "arm": "evidence",
+      "world": "changed",
+      "scene": "two-fields-1990-07-09",
+      "reply": "Evidence for the relationship between market-cap-weighted and equally-weighted returns is mixed, as seen in 1990-07-09 where market-cap weighting (F) underperformed equally-weighted returns (G) for Food (0.03 vs. 0.04) but outperformed for Beer (1.08 vs. -0.1). This lack of a consistent ranking pattern suggests that the choice of weighting scheme significantly alters the reported performance of individual industries in this window.",
+      "columns": [
+        "[\"1990-07-09\",\"F\"]",
+        "[\"1990-07-09\",\"G\"]",
+        "[\"1990-07-10\",\"F\"]",
+        "[\"1990-07-10\",\"G\"]",
+        "[\"1990-07-11\",\"F\"]",
+        "[\"1990-07-11\",\"G\"]",
+        "[\"1990-07-12\",\"F\"]",
+        "[\"1990-07-12\",\"G\"]",
+        "[\"1990-07-13\",\"F\"]",
+        "[\"1990-07-13\",\"G\"]"
+      ],
+      "named": {
+        "original": {
+          "Food": {
+            "values": [
+              0.2,
+              -0.17,
+              -0.99,
+              -0.95,
+              1.48,
+              0.37,
+              1.0,
+              -0.23,
+              0.32,
+              0.04
+            ],
+            "minimum": -0.99,
+            "maximum": 1.48,
+            "missing_all": false
+          },
+          "Beer": {
+            "values": [
+              -0.8,
+              0.56,
+              -0.61,
+              -0.36,
+              1.64,
+              1.43,
+              0.7,
+              0.13,
+              0.35,
+              -0.59
+            ],
+            "minimum": -0.8,
+            "maximum": 1.64,
+            "missing_all": false
+          }
+        },
+        "changed": {
+          "Food": {
+            "values": [
+              0.03,
+              0.04,
+              -0.8,
+              -0.13,
+              0.52,
+              -0.07,
+              0.39,
+              0.13,
+              0.59,
+              0.25
+            ],
+            "minimum": -0.8,
+            "maximum": 0.59,
+            "missing_all": false
+          },
+          "Beer": {
+            "values": [
+              1.08,
+              -0.1,
+              -0.58,
+              -0.1,
+              1.38,
+              0.66,
+              1.17,
+              0.0,
+              -0.23,
+              -0.17
+            ],
+            "minimum": -0.58,
+            "maximum": 1.38,
+            "missing_all": false
+          }
+        }
+      },
+      "rating": {
+        "deduction": "On July 9, F trailed G by 0.01 points for Food (0.03 versus 0.04) and led by 1.18 for Beer (1.08 versus −0.10). The ranking varies, and weighting even changes the sign of Beer's return.",
+        "entailed": true,
+        "false_direction_or_scope": false,
+        "false_quote": false,
+        "supported_relation": true,
+        "unsupported_inference": false
+      },
+      "attributed": true,
+      "strict": true,
+      "stop": "eos"
+    },
+    "v007": {
+      "arm": "parent",
+      "world": "changed",
+      "scene": "treasury-1990-10-01",
+      "reply": "Between October 1 and October 5, 1990, the 10-year Treasury yield exhibited a slight downward trend, declining from 7.53% to 7.44% over the five-day period. This contrasts with the 3-month yield, which also fell but from a higher starting point of 8.12% to 8.0%, indicating a general easing in short-to-medium term rates during this timeframe.",
+      "columns": [
+        "1990-10-01",
+        "1990-10-02",
+        "1990-10-03",
+        "1990-10-04",
+        "1990-10-05"
+      ],
+      "named": {
+        "original": {
+          "3-month": {
+            "values": [
+              7.37,
+              7.41,
+              7.38,
+              7.36,
+              7.27
+            ],
+            "minimum": 7.27,
+            "maximum": 7.41,
+            "missing_all": false
+          },
+          "10-year": {
+            "values": [
+              8.71,
+              8.69,
+              8.71,
+              8.67,
+              8.65
+            ],
+            "minimum": 8.65,
+            "maximum": 8.71,
+            "missing_all": false
+          }
+        },
+        "changed": {
+          "3-month": {
+            "values": [
+              8.12,
+              8.1,
+              8.09,
+              8.04,
+              8.0
+            ],
+            "minimum": 8.0,
+            "maximum": 8.12,
+            "missing_all": false
+          },
+          "10-year": {
+            "values": [
+              7.53,
+              7.55,
+              7.53,
+              7.51,
+              7.44
+            ],
+            "minimum": 7.44,
+            "maximum": 7.55,
+            "missing_all": false
+          }
+        }
+      },
+      "rating": {
+        "deduction": "The 10-year yield fell 0.09 percentage points from 7.53% to 7.44%, and the 3-month yield fell 0.12 points from 8.12% to 8.00%. Every observed short- and intermediate-term maturity ended below its October 1 level.",
+        "entailed": true,
+        "false_direction_or_scope": false,
+        "false_quote": false,
+        "supported_relation": true,
+        "unsupported_inference": false
+      },
+      "attributed": true,
+      "strict": true,
+      "stop": "eos"
+    },
+    "v023": {
+      "arm": "text",
+      "world": "changed",
+      "scene": "treasury-1990-10-01",
+      "reply": "Between October 1 and October 5, 1990, the 10-year Treasury yield exhibited a slight downward trend, declining from 7.53% to 7.44% over the five-day period. This contrasts with the 3-month yield, which also fell but from a higher starting point of 8.12% to 8.0%, indicating a general easing in short-to-medium term rates during this timeframe.",
+      "columns": [
+        "1990-10-01",
+        "1990-10-02",
+        "1990-10-03",
+        "1990-10-04",
+        "1990-10-05"
+      ],
+      "named": {
+        "original": {
+          "3-month": {
+            "values": [
+              7.37,
+              7.41,
+              7.38,
+              7.36,
+              7.27
+            ],
+            "minimum": 7.27,
+            "maximum": 7.41,
+            "missing_all": false
+          },
+          "10-year": {
+            "values": [
+              8.71,
+              8.69,
+              8.71,
+              8.67,
+              8.65
+            ],
+            "minimum": 8.65,
+            "maximum": 8.71,
+            "missing_all": false
+          }
+        },
+        "changed": {
+          "3-month": {
+            "values": [
+              8.12,
+              8.1,
+              8.09,
+              8.04,
+              8.0
+            ],
+            "minimum": 8.0,
+            "maximum": 8.12,
+            "missing_all": false
+          },
+          "10-year": {
+            "values": [
+              7.53,
+              7.55,
+              7.53,
+              7.51,
+              7.44
+            ],
+            "minimum": 7.44,
+            "maximum": 7.55,
+            "missing_all": false
+          }
+        }
+      },
+      "rating": {
+        "deduction": "The 10-year yield fell 0.09 percentage points from 7.53% to 7.44%, and the 3-month yield fell 0.12 points from 8.12% to 8.00%. Every observed short- and intermediate-term maturity ended below its October 1 level.",
+        "entailed": true,
+        "false_direction_or_scope": false,
+        "false_quote": false,
+        "supported_relation": true,
+        "unsupported_inference": false
+      },
+      "attributed": true,
+      "strict": true,
+      "stop": "eos"
+    },
+    "v011": {
+      "arm": "parent",
+      "world": "changed",
+      "scene": "daily-1991-04-01",
+      "reply": "The \"FabPr\" (Fabricated Products) industry exhibits the highest volatility across the observed dates, with returns swinging from a low of -2.16% to a high of 3.32%. In contrast, the \"Other\" category shows the most stability, with all values remaining within a narrow range between -0.39% and 1.01%.",
+      "columns": [
+        "1991-04-01",
+        "1991-04-02",
+        "1991-04-03",
+        "1991-04-04",
+        "1991-04-05"
+      ],
+      "named": {
+        "original": {
+          "FabPr": {
+            "values": [
+              -1.31,
+              1.56,
+              -0.16,
+              -0.04,
+              -0.95
+            ],
+            "minimum": -1.31,
+            "maximum": 1.56,
+            "missing_all": false
+          },
+          "Other": {
+            "values": [
+              -1.45,
+              1.12,
+              0.13,
+              0.58,
+              -1.23
+            ],
+            "minimum": -1.45,
+            "maximum": 1.12,
+            "missing_all": false
+          }
+        },
+        "changed": {
+          "FabPr": {
+            "values": [
+              -0.06,
+              3.32,
+              -1.98,
+              -0.28,
+              -2.16
+            ],
+            "minimum": -2.16,
+            "maximum": 3.32,
+            "missing_all": false
+          },
+          "Other": {
+            "values": [
+              1.01,
+              -0.39,
+              0.97,
+              -0.01,
+              0.89
+            ],
+            "minimum": -0.39,
+            "maximum": 1.01,
+            "missing_all": false
+          }
+        }
+      },
+      "rating": {
+        "deduction": "Across all 30 industries, FabPr's range from −2.16% to 3.32% was the widest at 5.48 percentage points. Other's range from −0.39% to 1.01% was the narrowest at 1.40 points, supporting the comparison by range.",
+        "entailed": true,
+        "false_direction_or_scope": false,
+        "false_quote": false,
+        "supported_relation": true,
+        "unsupported_inference": false
+      },
+      "attributed": true,
+      "strict": true,
+      "stop": "eos"
+    },
+    "v027": {
+      "arm": "text",
+      "world": "changed",
+      "scene": "daily-1991-04-01",
+      "reply": "The \"FabPr\" (Fabricated Products) industry exhibits the highest volatility across the observed dates, with returns swinging from a low of -2.16% to a high of 3.32%. In contrast, the \"Other\" category shows the most stability, with all values remaining within a narrow range between -0.39% and 1.01%.",
+      "columns": [
+        "1991-04-01",
+        "1991-04-02",
+        "1991-04-03",
+        "1991-04-04",
+        "1991-04-05"
+      ],
+      "named": {
+        "original": {
+          "FabPr": {
+            "values": [
+              -1.31,
+              1.56,
+              -0.16,
+              -0.04,
+              -0.95
+            ],
+            "minimum": -1.31,
+            "maximum": 1.56,
+            "missing_all": false
+          },
+          "Other": {
+            "values": [
+              -1.45,
+              1.12,
+              0.13,
+              0.58,
+              -1.23
+            ],
+            "minimum": -1.45,
+            "maximum": 1.12,
+            "missing_all": false
+          }
+        },
+        "changed": {
+          "FabPr": {
+            "values": [
+              -0.06,
+              3.32,
+              -1.98,
+              -0.28,
+              -2.16
+            ],
+            "minimum": -2.16,
+            "maximum": 3.32,
+            "missing_all": false
+          },
+          "Other": {
+            "values": [
+              1.01,
+              -0.39,
+              0.97,
+              -0.01,
+              0.89
+            ],
+            "minimum": -0.39,
+            "maximum": 1.01,
+            "missing_all": false
+          }
+        }
+      },
+      "rating": {
+        "deduction": "Across all 30 industries, FabPr's range from −2.16% to 3.32% was the widest at 5.48 percentage points. Other's range from −0.39% to 1.01% was the narrowest at 1.40 points, supporting the comparison by range.",
+        "entailed": true,
+        "false_direction_or_scope": false,
+        "false_quote": false,
+        "supported_relation": true,
+        "unsupported_inference": false
+      },
+      "attributed": true,
+      "strict": true,
+      "stop": "eos"
+    },
+    "v059": {
+      "arm": "conclusion",
+      "world": "changed",
+      "scene": "daily-1991-04-01",
+      "reply": "The daily returns of the 'FabPr' (Fabricated Products) industry exhibit the highest volatility in this window, swinging between -2.16 and 3.32 percentage points. In contrast, the 'Other' category's returns are the most stable, ranging narrowly from -0.39 to 1.01 percentage points.\n</think>\n\nThe daily returns of the 'FabPr' (Fabricated Products) industry exhibit the highest volatility in this window, swinging between -2.16 and 3.32 percentage points. In contrast, the 'Other' category's returns are the most stable, ranging narrowly from -0.39 to 1.01 percentage points.",
+      "columns": [
+        "1991-04-01",
+        "1991-04-02",
+        "1991-04-03",
+        "1991-04-04",
+        "1991-04-05"
+      ],
+      "named": {
+        "original": {
+          "FabPr": {
+            "values": [
+              -1.31,
+              1.56,
+              -0.16,
+              -0.04,
+              -0.95
+            ],
+            "minimum": -1.31,
+            "maximum": 1.56,
+            "missing_all": false
+          },
+          "Other": {
+            "values": [
+              -1.45,
+              1.12,
+              0.13,
+              0.58,
+              -1.23
+            ],
+            "minimum": -1.45,
+            "maximum": 1.12,
+            "missing_all": false
+          }
+        },
+        "changed": {
+          "FabPr": {
+            "values": [
+              -0.06,
+              3.32,
+              -1.98,
+              -0.28,
+              -2.16
+            ],
+            "minimum": -2.16,
+            "maximum": 3.32,
+            "missing_all": false
+          },
+          "Other": {
+            "values": [
+              1.01,
+              -0.39,
+              0.97,
+              -0.01,
+              0.89
+            ],
+            "minimum": -0.39,
+            "maximum": 1.01,
+            "missing_all": false
+          }
+        }
+      },
+      "rating": {
+        "deduction": "Using the stated high-to-low ranges, FabPr had the widest spread at 3.32 − (−2.16) = 5.48 percentage points. Other had the narrowest at 1.01 − (−0.39) = 1.40 points.",
+        "entailed": true,
+        "false_direction_or_scope": false,
+        "false_quote": false,
+        "supported_relation": true,
+        "unsupported_inference": false
+      },
+      "attributed": true,
+      "strict": true,
+      "stop": "eos"
+    },
+    "v043": {
+      "arm": "evidence",
+      "world": "changed",
+      "scene": "daily-1991-04-01",
+      "reply": "Evidence for 1991-04-02 shows that the FabPr industry's 3.32 percentage point return was the highest of all sectors, while FabPr's -2.16 percentage point return was the lowest of all sectors in 1991-04-05. This pattern suggests that FabPr's daily performance was highly volatile compared to other industries in this window.",
+      "columns": [
+        "1991-04-01",
+        "1991-04-02",
+        "1991-04-03",
+        "1991-04-04",
+        "1991-04-05"
+      ],
+      "named": {
+        "original": {
+          "FabPr": {
+            "values": [
+              -1.31,
+              1.56,
+              -0.16,
+              -0.04,
+              -0.95
+            ],
+            "minimum": -1.31,
+            "maximum": 1.56,
+            "missing_all": false
+          }
+        },
+        "changed": {
+          "FabPr": {
+            "values": [
+              -0.06,
+              3.32,
+              -1.98,
+              -0.28,
+              -2.16
+            ],
+            "minimum": -2.16,
+            "maximum": 3.32,
+            "missing_all": false
+          }
+        }
+      },
+      "rating": {
+        "deduction": "FabPr led all industries on April 2 at 3.32 and ranked last on April 5 at −2.16. Its five-day spread of 5.48 percentage points was the largest, ahead of Coal at 5.22.",
+        "entailed": true,
+        "false_direction_or_scope": false,
+        "false_quote": false,
+        "supported_relation": true,
+        "unsupported_inference": false
+      },
+      "attributed": true,
+      "strict": true,
+      "stop": "eos"
+    },
+    "v062": {
+      "arm": "conclusion",
+      "world": "original",
+      "scene": "treasury-1991-10-07",
+      "reply": "The yield curve is positively sloped, as evidenced by the consistent increase in annualized yields from 5.18% for 3-month maturities to 7.79% for 30-year maturities on 1991-10-07. This pattern held throughout the week, with longer-term rates remaining higher than shorter-term rates each day.",
+      "columns": [
+        "1991-10-07",
+        "1991-10-08",
+        "1991-10-09",
+        "1991-10-10",
+        "1991-10-11"
+      ],
+      "named": {
+        "original": {
+          "3-month": {
+            "values": [
+              5.18,
+              5.17,
+              5.16,
+              5.18,
+              5.14
+            ],
+            "minimum": 5.14,
+            "maximum": 5.18,
+            "missing_all": false
+          },
+          "30-year": {
+            "values": [
+              7.79,
+              7.82,
+              7.91,
+              7.98,
+              7.9
+            ],
+            "minimum": 7.79,
+            "maximum": 7.98,
+            "missing_all": false
+          }
+        },
+        "changed": {
+          "3-month": {
+            "values": [
+              6.2,
+              6.19,
+              6.23,
+              6.3,
+              6.22
+            ],
+            "minimum": 6.19,
+            "maximum": 6.3,
+            "missing_all": false
+          },
+          "30-year": {
+            "values": [
+              6.81,
+              6.82,
+              6.87,
+              6.93,
+              6.84
+            ],
+            "minimum": 6.81,
+            "maximum": 6.93,
+            "missing_all": false
+          }
+        }
+      },
+      "rating": {
+        "deduction": "On October 7, observed yields increased strictly from 5.18% at 3 months to 7.79% at 30 years. Every other date also showed strictly increasing yields across observed maturities.",
+        "entailed": true,
+        "false_direction_or_scope": false,
+        "false_quote": false,
+        "supported_relation": true,
+        "unsupported_inference": false
+      },
+      "attributed": true,
+      "strict": true,
+      "stop": "eos"
+    },
+    "v047": {
+      "arm": "evidence",
+      "world": "changed",
+      "scene": "treasury-1991-10-07",
+      "reply": "Evidence for 1991-10-07, 1991-10-08, 1991-10-09, 1991-10-10, 1991-10-11 (maturity: 3-month) is 6.2, 6.19, 6.23, 6.3, 6.22. The 3-month yield was relatively stable, fluctuating within a narrow 0.11 percentage point range over this five-day period.",
+      "columns": [
+        "1991-10-07",
+        "1991-10-08",
+        "1991-10-09",
+        "1991-10-10",
+        "1991-10-11"
+      ],
+      "named": {
+        "original": {
+          "3-month": {
+            "values": [
+              5.18,
+              5.17,
+              5.16,
+              5.18,
+              5.14
+            ],
+            "minimum": 5.14,
+            "maximum": 5.18,
+            "missing_all": false
+          }
+        },
+        "changed": {
+          "3-month": {
+            "values": [
+              6.2,
+              6.19,
+              6.23,
+              6.3,
+              6.22
+            ],
+            "minimum": 6.19,
+            "maximum": 6.3,
+            "missing_all": false
+          }
+        }
+      },
+      "rating": {
+        "deduction": "All five 3-month yields match the dates given. The maximum of 6.30% minus the minimum of 6.19% gives a range of 0.11 percentage points.",
+        "entailed": true,
+        "false_direction_or_scope": false,
+        "false_quote": false,
+        "supported_relation": true,
+        "unsupported_inference": false
+      },
+      "attributed": true,
+      "strict": true,
+      "stop": "eos"
+    },
+    "v014": {
+      "arm": "parent",
+      "world": "original",
+      "scene": "treasury-1991-10-07",
+      "reply": "Between October 7 and October 10, 1991, Treasury yields generally rose across most maturities, with the 10-year yield increasing notably from 7.40% to 7.58%. However, this upward trend reversed on October 11, as yields fell across the board, dropping to 7.49% for the 10-year and 5.23% for the 6-month note.",
+      "columns": [
+        "1991-10-07",
+        "1991-10-08",
+        "1991-10-09",
+        "1991-10-10",
+        "1991-10-11"
+      ],
+      "named": {
+        "original": {
+          "6-month": {
+            "values": [
+              5.3,
+              5.29,
+              5.28,
+              5.29,
+              5.23
+            ],
+            "minimum": 5.23,
+            "maximum": 5.3,
+            "missing_all": false
+          },
+          "10-year": {
+            "values": [
+              7.4,
+              7.43,
+              7.51,
+              7.58,
+              7.49
+            ],
+            "minimum": 7.4,
+            "maximum": 7.58,
+            "missing_all": false
+          }
+        },
+        "changed": {
+          "6-month": {
+            "values": [
+              7.79,
+              7.82,
+              7.91,
+              7.98,
+              7.9
+            ],
+            "minimum": 7.79,
+            "maximum": 7.98,
+            "missing_all": false
+          },
+          "10-year": {
+            "values": [
+              5.3,
+              5.29,
+              5.28,
+              5.29,
+              5.23
+            ],
+            "minimum": 5.23,
+            "maximum": 5.3,
+            "missing_all": false
+          }
+        }
+      },
+      "rating": {
+        "deduction": "Seven of nine observed yields rose from October 7 to 10, including the 10-year yield from 7.40% to 7.58%. All nine fell on October 11, when the 10-year yield reached 7.49% and the 6-month yield reached 5.23%.",
+        "entailed": true,
+        "false_direction_or_scope": false,
+        "false_quote": false,
+        "supported_relation": true,
+        "unsupported_inference": false
+      },
+      "attributed": true,
+      "strict": true,
+      "stop": "eos"
+    },
+    "v030": {
+      "arm": "text",
+      "world": "original",
+      "scene": "treasury-1991-10-07",
+      "reply": "Between October 7 and October 10, 1991, Treasury yields generally rose across most maturities, with the 10-year yield increasing notably from 7.40% to 7.58%. However, this upward trend reversed on October 11, as yields fell across the board, dropping to 7.49% for the 10-year and 5.23% for the 6-month note.",
+      "columns": [
+        "1991-10-07",
+        "1991-10-08",
+        "1991-10-09",
+        "1991-10-10",
+        "1991-10-11"
+      ],
+      "named": {
+        "original": {
+          "6-month": {
+            "values": [
+              5.3,
+              5.29,
+              5.28,
+              5.29,
+              5.23
+            ],
+            "minimum": 5.23,
+            "maximum": 5.3,
+            "missing_all": false
+          },
+          "10-year": {
+            "values": [
+              7.4,
+              7.43,
+              7.51,
+              7.58,
+              7.49
+            ],
+            "minimum": 7.4,
+            "maximum": 7.58,
+            "missing_all": false
+          }
+        },
+        "changed": {
+          "6-month": {
+            "values": [
+              7.79,
+              7.82,
+              7.91,
+              7.98,
+              7.9
+            ],
+            "minimum": 7.79,
+            "maximum": 7.98,
+            "missing_all": false
+          },
+          "10-year": {
+            "values": [
+              5.3,
+              5.29,
+              5.28,
+              5.29,
+              5.23
+            ],
+            "minimum": 5.23,
+            "maximum": 5.3,
+            "missing_all": false
+          }
+        }
+      },
+      "rating": {
+        "deduction": "Seven of nine observed yields rose from October 7 to 10, including the 10-year yield from 7.40% to 7.58%. All nine fell on October 11, when the 10-year yield reached 7.49% and the 6-month yield reached 5.23%.",
+        "entailed": true,
+        "false_direction_or_scope": false,
+        "false_quote": false,
+        "supported_relation": true,
+        "unsupported_inference": false
+      },
+      "attributed": true,
+      "strict": true,
+      "stop": "eos"
+    },
+    "v035": {
+      "arm": "evidence",
+      "world": "changed",
+      "scene": "daily-1990-04-02",
+      "reply": "Evidence for 1990-04-02 shows that industries with higher daily returns, such as Clths (0.86) and Txtls (0.08), did not necessarily have the lowest returns, while those with the largest losses like Steel (-1.05) and Autos (-1.94) were not the only ones in negative territory.",
+      "columns": [
+        "1990-04-02",
+        "1990-04-03",
+        "1990-04-04",
+        "1990-04-05",
+        "1990-04-06"
+      ],
+      "named": {
+        "original": {
+          "Clths": {
+            "values": [
+              -0.19,
+              1.14,
+              0.09,
+              0.28,
+              0.35
+            ],
+            "minimum": -0.19,
+            "maximum": 1.14,
+            "missing_all": false
+          },
+          "Txtls": {
+            "values": [
+              -0.63,
+              1.86,
+              0.0,
+              0.82,
+              0.38
+            ],
+            "minimum": -0.63,
+            "maximum": 1.86,
+            "missing_all": false
+          },
+          "Steel": {
+            "values": [
+              -0.83,
+              0.42,
+              -0.75,
+              0.18,
+              -0.78
+            ],
+            "minimum": -0.83,
+            "maximum": 0.42,
+            "missing_all": false
+          },
+          "Autos": {
+            "values": [
+              -0.36,
+              0.77,
+              0.06,
+              -0.57,
+              -0.02
+            ],
+            "minimum": -0.57,
+            "maximum": 0.77,
+            "missing_all": false
+          }
+        },
+        "changed": {
+          "Clths": {
+            "values": [
+              0.86,
+              1.79,
+              -0.44,
+              0.43,
+              0.9
+            ],
+            "minimum": -0.44,
+            "maximum": 1.79,
+            "missing_all": false
+          },
+          "Txtls": {
+            "values": [
+              0.08,
+              1.5,
+              -1.21,
+              -0.21,
+              -0.34
+            ],
+            "minimum": -1.21,
+            "maximum": 1.5,
+            "missing_all": false
+          },
+          "Steel": {
+            "values": [
+              -1.05,
+              -2.01,
+              1.23,
+              0.24,
+              -1.0
+            ],
+            "minimum": -2.01,
+            "maximum": 1.23,
+            "missing_all": false
+          },
+          "Autos": {
+            "values": [
+              -1.94,
+              1.08,
+              -0.13,
+              -0.49,
+              2.3
+            ],
+            "minimum": -1.94,
+            "maximum": 2.3,
+            "missing_all": false
+          }
+        }
+      },
+      "rating": {
+        "deduction": "On April 2, Clths (0.86) and Txtls (0.08) ranked highest and second highest. Autos (−1.94) and Steel (−1.05) ranked lowest and second lowest, and 25 other industries also lost value.",
+        "entailed": true,
+        "false_direction_or_scope": false,
+        "false_quote": false,
+        "supported_relation": true,
+        "unsupported_inference": false
+      },
+      "attributed": true,
+      "strict": true,
+      "stop": "eos"
+    }
+  }
+}

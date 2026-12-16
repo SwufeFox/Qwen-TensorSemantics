@@ -1,0 +1,105 @@
+{
+  "stages": {
+    "base": {
+      "plan": "records/qwen-evidence/perception-transfer-754/evaluation/transfer754-base.json",
+      "receipt": "records/qwen-evidence/perception-transfer-754/receipts/transfer754-base.json",
+      "binding": "records/qwen-evidence/perception-transfer-754/evaluation/transfer754-base-selection.json",
+      "seconds": 339.29278016090393
+    },
+    "orders": {
+      "plan": "records/qwen-evidence/perception-transfer-754/evaluation/transfer754-orders.json",
+      "receipt": "records/qwen-evidence/perception-transfer-754/receipts/transfer754-orders.json",
+      "binding": "records/qwen-evidence/perception-transfer-754/evaluation/transfer754-orders-selection.json",
+      "seconds": 531.3290977478027
+    }
+  },
+  "base_verified_files": 13,
+  "frozen_inputs": 58,
+  "returned_files": 15,
+  "metrics": {
+    "transfer754-parent": {
+      "generated": 1541,
+      "n": 16,
+      "prompt": 24526,
+      "seconds": 180.14800043000002,
+      "wall": 201.0928671360016,
+      "peak_gib": 17.274807453155518,
+      "ended": 16
+    },
+    "transfer754-text": {
+      "generated": 1568,
+      "n": 16,
+      "prompt": 24526,
+      "seconds": 118.28727976100004,
+      "wall": 138.09206700325012,
+      "peak_gib": 17.15243148803711,
+      "ended": 16
+    },
+    "transfer754-evidence": {
+      "generated": 1529,
+      "n": 16,
+      "prompt": 24526,
+      "seconds": 116.93559374600011,
+      "wall": 136.05298376083374,
+      "peak_gib": 17.277344226837158,
+      "ended": 16
+    },
+    "transfer754-conclusion": {
+      "generated": 3356,
+      "n": 16,
+      "prompt": 24526,
+      "seconds": 244.96153252099998,
+      "wall": 265.0887362957001,
+      "peak_gib": 17.277344226837158,
+      "ended": 16
+    },
+    "transfer754-masked": {
+      "generated": 1434,
+      "n": 16,
+      "prompt": 24526,
+      "seconds": 110.49824223900009,
+      "wall": 130.07981777191162,
+      "peak_gib": 17.277344226837158,
+      "ended": 16
+    }
+  },
+  "execution_seconds": 870.6218779087067,
+  "boot_seconds": 83.79415583610535,
+  "after_jobs": {
+    "utc": "2026-12-16T02:48:04.044273+00:00",
+    "usage": [
+      "Current balance: 735.43 compute units",
+      "Usage rate: 2.73/hr",
+      "Active assignments: 1"
+    ]
+  },
+  "default_changed": false,
+  "hardware": "NVIDIA L4, 23034 MiB, 580.82.07",
+  "previous_753_shutdown": {
+    "utc": "2026-12-16T01:50:57.734273+00:00",
+    "usage": [
+      "Current balance: 736.66 compute units",
+      "Usage rate: 0.00/hr",
+      "Active assignments: 0"
+    ]
+  },
+  "before": {
+    "utc": "2026-12-16T02:23:55.119751+00:00",
+    "usage": [
+      "Current balance: 736.43 compute units",
+      "Usage rate: 2.73/hr",
+      "Active assignments: 1"
+    ]
+  },
+  "after_release": {
+    "utc": "2026-12-16T02:48:40.037234+00:00",
+    "usage": [
+      "Current balance: 735.43 compute units",
+      "Usage rate: 0.00/hr",
+      "Active assignments: 0"
+    ]
+  },
+  "usage_delta_cu": 1.0,
+  "temporary_l4_released": true,
+  "billing": "Opening balance is the fresh 754 allocation snapshot. Preceding stop and subsequent billing lag can differ. Charge includes reservation, transfer and review."
+}

@@ -1,0 +1,1748 @@
+{
+  "inclusion": "All single-source approvals, including any truncated responses. Recomputed by layout after blind ratings. These figures do not adjust any model output or selection. Industry dispersion uses the observed range and population SD. Week members stay unordered. Treasury rates are annual percentages.",
+  "details": {
+    "v007": {
+      "id": "treasury-1990-10-01/changed/open",
+      "arm": "parent",
+      "reply": "Between October 1 and October 5, 1990, the 10-year Treasury yield exhibited a slight downward trend, declining from 7.53% to 7.44% over the five-day period. This contrasts with the 3-month yield, which also fell but from a higher starting point of 8.12% to 8.0%, indicating a general easing in short-to-medium term rates during this timeframe.",
+      "ended": true,
+      "axes": [
+        {
+          "name": "maturity",
+          "type": "ordinal",
+          "labels": [
+            "1-month",
+            "3-month",
+            "6-month",
+            "1-year",
+            "2-year",
+            "3-year",
+            "5-year",
+            "7-year",
+            "10-year",
+            "20-year",
+            "30-year"
+          ]
+        },
+        {
+          "name": "date",
+          "type": "temporal",
+          "labels": [
+            "1990-10-01",
+            "1990-10-02",
+            "1990-10-03",
+            "1990-10-04",
+            "1990-10-05"
+          ]
+        }
+      ],
+      "named": {
+        "3-month": [
+          8.12,
+          8.1,
+          8.09,
+          8.04,
+          8.0
+        ],
+        "10-year": [
+          7.53,
+          7.55,
+          7.53,
+          7.51,
+          7.44
+        ]
+      },
+      "checks": {
+        "gaps": [
+          "1-month",
+          "20-year"
+        ],
+        "curves": [
+          {
+            "3-month": 8.12,
+            "6-month": 7.37,
+            "1-year": 8.63,
+            "2-year": 7.63,
+            "3-year": 8.38,
+            "5-year": 8.84,
+            "7-year": 8.71,
+            "10-year": 7.53,
+            "30-year": 7.94
+          },
+          {
+            "3-month": 8.1,
+            "6-month": 7.41,
+            "1-year": 8.6,
+            "2-year": 7.61,
+            "3-year": 8.35,
+            "5-year": 8.84,
+            "7-year": 8.69,
+            "10-year": 7.55,
+            "30-year": 7.92
+          },
+          {
+            "3-month": 8.09,
+            "6-month": 7.38,
+            "1-year": 8.6,
+            "2-year": 7.57,
+            "3-year": 8.33,
+            "5-year": 8.85,
+            "7-year": 8.71,
+            "10-year": 7.53,
+            "30-year": 7.88
+          },
+          {
+            "3-month": 8.04,
+            "6-month": 7.36,
+            "1-year": 8.58,
+            "2-year": 7.56,
+            "3-year": 8.3,
+            "5-year": 8.81,
+            "7-year": 8.67,
+            "10-year": 7.51,
+            "30-year": 7.87
+          },
+          {
+            "3-month": 8.0,
+            "6-month": 7.27,
+            "1-year": 8.54,
+            "2-year": 7.51,
+            "3-year": 8.27,
+            "5-year": 8.79,
+            "7-year": 8.65,
+            "10-year": 7.44,
+            "30-year": 7.81
+          }
+        ],
+        "10y_minus_2y": [
+          -0.1,
+          -0.06,
+          -0.04,
+          -0.05,
+          -0.07
+        ]
+      }
+    },
+    "v011": {
+      "id": "daily-1991-04-01/changed/open",
+      "arm": "parent",
+      "reply": "The \"FabPr\" (Fabricated Products) industry exhibits the highest volatility across the observed dates, with returns swinging from a low of -2.16% to a high of 3.32%. In contrast, the \"Other\" category shows the most stability, with all values remaining within a narrow range between -0.39% and 1.01%.",
+      "ended": true,
+      "axes": [
+        {
+          "name": "industry",
+          "type": "nominal",
+          "labels": [
+            "Food",
+            "Beer",
+            "Smoke",
+            "Games",
+            "Books",
+            "Hshld",
+            "Clths",
+            "Hlth",
+            "Chems",
+            "Txtls",
+            "Cnstr",
+            "Steel",
+            "FabPr",
+            "ElcEq",
+            "Autos",
+            "Carry",
+            "Mines",
+            "Coal",
+            "Oil",
+            "Util",
+            "Telcm",
+            "Servs",
+            "BusEq",
+            "Paper",
+            "Trans",
+            "Whlsl",
+            "Rtail",
+            "Meals",
+            "Fin",
+            "Other"
+          ]
+        },
+        {
+          "name": "date",
+          "type": "temporal",
+          "labels": [
+            "1991-04-01",
+            "1991-04-02",
+            "1991-04-03",
+            "1991-04-04",
+            "1991-04-05"
+          ]
+        }
+      ],
+      "named": {
+        "FabPr": [
+          -0.06,
+          3.32,
+          -1.98,
+          -0.28,
+          -2.16
+        ],
+        "Other": [
+          1.01,
+          -0.39,
+          0.97,
+          -0.01,
+          0.89
+        ]
+      },
+      "checks": {
+        "fields": {
+          "value": {
+            "daily": [
+              {
+                "minimum": -1.7,
+                "lowest": [
+                  "Clths"
+                ],
+                "maximum": 1.63,
+                "highest": [
+                  "Steel"
+                ],
+                "negative": 26
+              },
+              {
+                "minimum": -0.39,
+                "lowest": [
+                  "Other"
+                ],
+                "maximum": 3.32,
+                "highest": [
+                  "FabPr"
+                ],
+                "negative": 1
+              },
+              {
+                "minimum": -2.33,
+                "lowest": [
+                  "Coal"
+                ],
+                "maximum": 1.16,
+                "highest": [
+                  "Steel"
+                ],
+                "negative": 13
+              },
+              {
+                "minimum": -1.08,
+                "lowest": [
+                  "Clths"
+                ],
+                "maximum": 1.29,
+                "highest": [
+                  "Autos"
+                ],
+                "negative": 12
+              },
+              {
+                "minimum": -2.16,
+                "lowest": [
+                  "FabPr"
+                ],
+                "maximum": 0.89,
+                "highest": [
+                  "Other"
+                ],
+                "negative": 29
+              }
+            ],
+            "largest_range": "FabPr",
+            "largest_sd": "FabPr",
+            "named": {
+              "FabPr": {
+                "minimum": -2.16,
+                "maximum": 3.32,
+                "spread": 5.48,
+                "population_sd": 1.9708515925863113,
+                "mean": -0.23200000000000007
+              },
+              "Other": {
+                "minimum": -0.39,
+                "maximum": 1.01,
+                "spread": 1.4,
+                "population_sd": 0.5805376818088556,
+                "mean": 0.494
+              }
+            }
+          }
+        }
+      }
+    },
+    "v014": {
+      "id": "treasury-1991-10-07/original/open",
+      "arm": "parent",
+      "reply": "Between October 7 and October 10, 1991, Treasury yields generally rose across most maturities, with the 10-year yield increasing notably from 7.40% to 7.58%. However, this upward trend reversed on October 11, as yields fell across the board, dropping to 7.49% for the 10-year and 5.23% for the 6-month note.",
+      "ended": true,
+      "axes": [
+        {
+          "name": "maturity",
+          "type": "ordinal",
+          "labels": [
+            "1-month",
+            "3-month",
+            "6-month",
+            "1-year",
+            "2-year",
+            "3-year",
+            "5-year",
+            "7-year",
+            "10-year",
+            "20-year",
+            "30-year"
+          ]
+        },
+        {
+          "name": "date",
+          "type": "temporal",
+          "labels": [
+            "1991-10-07",
+            "1991-10-08",
+            "1991-10-09",
+            "1991-10-10",
+            "1991-10-11"
+          ]
+        }
+      ],
+      "named": {
+        "6-month": [
+          5.3,
+          5.29,
+          5.28,
+          5.29,
+          5.23
+        ],
+        "10-year": [
+          7.4,
+          7.43,
+          7.51,
+          7.58,
+          7.49
+        ]
+      },
+      "checks": {
+        "gaps": [
+          "1-month",
+          "20-year"
+        ],
+        "curves": [
+          {
+            "3-month": 5.18,
+            "6-month": 5.3,
+            "1-year": 5.35,
+            "2-year": 5.93,
+            "3-year": 6.2,
+            "5-year": 6.81,
+            "7-year": 7.18,
+            "10-year": 7.4,
+            "30-year": 7.79
+          },
+          {
+            "3-month": 5.17,
+            "6-month": 5.29,
+            "1-year": 5.35,
+            "2-year": 5.89,
+            "3-year": 6.19,
+            "5-year": 6.82,
+            "7-year": 7.2,
+            "10-year": 7.43,
+            "30-year": 7.82
+          },
+          {
+            "3-month": 5.16,
+            "6-month": 5.28,
+            "1-year": 5.36,
+            "2-year": 5.93,
+            "3-year": 6.23,
+            "5-year": 6.87,
+            "7-year": 7.24,
+            "10-year": 7.51,
+            "30-year": 7.91
+          },
+          {
+            "3-month": 5.18,
+            "6-month": 5.29,
+            "1-year": 5.4,
+            "2-year": 5.98,
+            "3-year": 6.3,
+            "5-year": 6.93,
+            "7-year": 7.3,
+            "10-year": 7.58,
+            "30-year": 7.98
+          },
+          {
+            "3-month": 5.14,
+            "6-month": 5.23,
+            "1-year": 5.33,
+            "2-year": 5.91,
+            "3-year": 6.22,
+            "5-year": 6.84,
+            "7-year": 7.19,
+            "10-year": 7.49,
+            "30-year": 7.9
+          }
+        ],
+        "10y_minus_2y": [
+          1.47,
+          1.54,
+          1.58,
+          1.6,
+          1.58
+        ]
+      }
+    },
+    "v023": {
+      "id": "treasury-1990-10-01/changed/open",
+      "arm": "text",
+      "reply": "Between October 1 and October 5, 1990, the 10-year Treasury yield exhibited a slight downward trend, declining from 7.53% to 7.44% over the five-day period. This contrasts with the 3-month yield, which also fell but from a higher starting point of 8.12% to 8.0%, indicating a general easing in short-to-medium term rates during this timeframe.",
+      "ended": true,
+      "axes": [
+        {
+          "name": "maturity",
+          "type": "ordinal",
+          "labels": [
+            "1-month",
+            "3-month",
+            "6-month",
+            "1-year",
+            "2-year",
+            "3-year",
+            "5-year",
+            "7-year",
+            "10-year",
+            "20-year",
+            "30-year"
+          ]
+        },
+        {
+          "name": "date",
+          "type": "temporal",
+          "labels": [
+            "1990-10-01",
+            "1990-10-02",
+            "1990-10-03",
+            "1990-10-04",
+            "1990-10-05"
+          ]
+        }
+      ],
+      "named": {
+        "3-month": [
+          8.12,
+          8.1,
+          8.09,
+          8.04,
+          8.0
+        ],
+        "10-year": [
+          7.53,
+          7.55,
+          7.53,
+          7.51,
+          7.44
+        ]
+      },
+      "checks": {
+        "gaps": [
+          "1-month",
+          "20-year"
+        ],
+        "curves": [
+          {
+            "3-month": 8.12,
+            "6-month": 7.37,
+            "1-year": 8.63,
+            "2-year": 7.63,
+            "3-year": 8.38,
+            "5-year": 8.84,
+            "7-year": 8.71,
+            "10-year": 7.53,
+            "30-year": 7.94
+          },
+          {
+            "3-month": 8.1,
+            "6-month": 7.41,
+            "1-year": 8.6,
+            "2-year": 7.61,
+            "3-year": 8.35,
+            "5-year": 8.84,
+            "7-year": 8.69,
+            "10-year": 7.55,
+            "30-year": 7.92
+          },
+          {
+            "3-month": 8.09,
+            "6-month": 7.38,
+            "1-year": 8.6,
+            "2-year": 7.57,
+            "3-year": 8.33,
+            "5-year": 8.85,
+            "7-year": 8.71,
+            "10-year": 7.53,
+            "30-year": 7.88
+          },
+          {
+            "3-month": 8.04,
+            "6-month": 7.36,
+            "1-year": 8.58,
+            "2-year": 7.56,
+            "3-year": 8.3,
+            "5-year": 8.81,
+            "7-year": 8.67,
+            "10-year": 7.51,
+            "30-year": 7.87
+          },
+          {
+            "3-month": 8.0,
+            "6-month": 7.27,
+            "1-year": 8.54,
+            "2-year": 7.51,
+            "3-year": 8.27,
+            "5-year": 8.79,
+            "7-year": 8.65,
+            "10-year": 7.44,
+            "30-year": 7.81
+          }
+        ],
+        "10y_minus_2y": [
+          -0.1,
+          -0.06,
+          -0.04,
+          -0.05,
+          -0.07
+        ]
+      }
+    },
+    "v027": {
+      "id": "daily-1991-04-01/changed/open",
+      "arm": "text",
+      "reply": "The \"FabPr\" (Fabricated Products) industry exhibits the highest volatility across the observed dates, with returns swinging from a low of -2.16% to a high of 3.32%. In contrast, the \"Other\" category shows the most stability, with all values remaining within a narrow range between -0.39% and 1.01%.",
+      "ended": true,
+      "axes": [
+        {
+          "name": "industry",
+          "type": "nominal",
+          "labels": [
+            "Food",
+            "Beer",
+            "Smoke",
+            "Games",
+            "Books",
+            "Hshld",
+            "Clths",
+            "Hlth",
+            "Chems",
+            "Txtls",
+            "Cnstr",
+            "Steel",
+            "FabPr",
+            "ElcEq",
+            "Autos",
+            "Carry",
+            "Mines",
+            "Coal",
+            "Oil",
+            "Util",
+            "Telcm",
+            "Servs",
+            "BusEq",
+            "Paper",
+            "Trans",
+            "Whlsl",
+            "Rtail",
+            "Meals",
+            "Fin",
+            "Other"
+          ]
+        },
+        {
+          "name": "date",
+          "type": "temporal",
+          "labels": [
+            "1991-04-01",
+            "1991-04-02",
+            "1991-04-03",
+            "1991-04-04",
+            "1991-04-05"
+          ]
+        }
+      ],
+      "named": {
+        "FabPr": [
+          -0.06,
+          3.32,
+          -1.98,
+          -0.28,
+          -2.16
+        ],
+        "Other": [
+          1.01,
+          -0.39,
+          0.97,
+          -0.01,
+          0.89
+        ]
+      },
+      "checks": {
+        "fields": {
+          "value": {
+            "daily": [
+              {
+                "minimum": -1.7,
+                "lowest": [
+                  "Clths"
+                ],
+                "maximum": 1.63,
+                "highest": [
+                  "Steel"
+                ],
+                "negative": 26
+              },
+              {
+                "minimum": -0.39,
+                "lowest": [
+                  "Other"
+                ],
+                "maximum": 3.32,
+                "highest": [
+                  "FabPr"
+                ],
+                "negative": 1
+              },
+              {
+                "minimum": -2.33,
+                "lowest": [
+                  "Coal"
+                ],
+                "maximum": 1.16,
+                "highest": [
+                  "Steel"
+                ],
+                "negative": 13
+              },
+              {
+                "minimum": -1.08,
+                "lowest": [
+                  "Clths"
+                ],
+                "maximum": 1.29,
+                "highest": [
+                  "Autos"
+                ],
+                "negative": 12
+              },
+              {
+                "minimum": -2.16,
+                "lowest": [
+                  "FabPr"
+                ],
+                "maximum": 0.89,
+                "highest": [
+                  "Other"
+                ],
+                "negative": 29
+              }
+            ],
+            "largest_range": "FabPr",
+            "largest_sd": "FabPr",
+            "named": {
+              "FabPr": {
+                "minimum": -2.16,
+                "maximum": 3.32,
+                "spread": 5.48,
+                "population_sd": 1.9708515925863113,
+                "mean": -0.23200000000000007
+              },
+              "Other": {
+                "minimum": -0.39,
+                "maximum": 1.01,
+                "spread": 1.4,
+                "population_sd": 0.5805376818088556,
+                "mean": 0.494
+              }
+            }
+          }
+        }
+      }
+    },
+    "v030": {
+      "id": "treasury-1991-10-07/original/open",
+      "arm": "text",
+      "reply": "Between October 7 and October 10, 1991, Treasury yields generally rose across most maturities, with the 10-year yield increasing notably from 7.40% to 7.58%. However, this upward trend reversed on October 11, as yields fell across the board, dropping to 7.49% for the 10-year and 5.23% for the 6-month note.",
+      "ended": true,
+      "axes": [
+        {
+          "name": "maturity",
+          "type": "ordinal",
+          "labels": [
+            "1-month",
+            "3-month",
+            "6-month",
+            "1-year",
+            "2-year",
+            "3-year",
+            "5-year",
+            "7-year",
+            "10-year",
+            "20-year",
+            "30-year"
+          ]
+        },
+        {
+          "name": "date",
+          "type": "temporal",
+          "labels": [
+            "1991-10-07",
+            "1991-10-08",
+            "1991-10-09",
+            "1991-10-10",
+            "1991-10-11"
+          ]
+        }
+      ],
+      "named": {
+        "6-month": [
+          5.3,
+          5.29,
+          5.28,
+          5.29,
+          5.23
+        ],
+        "10-year": [
+          7.4,
+          7.43,
+          7.51,
+          7.58,
+          7.49
+        ]
+      },
+      "checks": {
+        "gaps": [
+          "1-month",
+          "20-year"
+        ],
+        "curves": [
+          {
+            "3-month": 5.18,
+            "6-month": 5.3,
+            "1-year": 5.35,
+            "2-year": 5.93,
+            "3-year": 6.2,
+            "5-year": 6.81,
+            "7-year": 7.18,
+            "10-year": 7.4,
+            "30-year": 7.79
+          },
+          {
+            "3-month": 5.17,
+            "6-month": 5.29,
+            "1-year": 5.35,
+            "2-year": 5.89,
+            "3-year": 6.19,
+            "5-year": 6.82,
+            "7-year": 7.2,
+            "10-year": 7.43,
+            "30-year": 7.82
+          },
+          {
+            "3-month": 5.16,
+            "6-month": 5.28,
+            "1-year": 5.36,
+            "2-year": 5.93,
+            "3-year": 6.23,
+            "5-year": 6.87,
+            "7-year": 7.24,
+            "10-year": 7.51,
+            "30-year": 7.91
+          },
+          {
+            "3-month": 5.18,
+            "6-month": 5.29,
+            "1-year": 5.4,
+            "2-year": 5.98,
+            "3-year": 6.3,
+            "5-year": 6.93,
+            "7-year": 7.3,
+            "10-year": 7.58,
+            "30-year": 7.98
+          },
+          {
+            "3-month": 5.14,
+            "6-month": 5.23,
+            "1-year": 5.33,
+            "2-year": 5.91,
+            "3-year": 6.22,
+            "5-year": 6.84,
+            "7-year": 7.19,
+            "10-year": 7.49,
+            "30-year": 7.9
+          }
+        ],
+        "10y_minus_2y": [
+          1.47,
+          1.54,
+          1.58,
+          1.6,
+          1.58
+        ]
+      }
+    },
+    "v035": {
+      "id": "daily-1990-04-02/changed/open",
+      "arm": "evidence",
+      "reply": "Evidence for 1990-04-02 shows that industries with higher daily returns, such as Clths (0.86) and Txtls (0.08), did not necessarily have the lowest returns, while those with the largest losses like Steel (-1.05) and Autos (-1.94) were not the only ones in negative territory.",
+      "ended": true,
+      "axes": [
+        {
+          "name": "industry",
+          "type": "nominal",
+          "labels": [
+            "Food",
+            "Beer",
+            "Smoke",
+            "Games",
+            "Books",
+            "Hshld",
+            "Clths",
+            "Hlth",
+            "Chems",
+            "Txtls",
+            "Cnstr",
+            "Steel",
+            "FabPr",
+            "ElcEq",
+            "Autos",
+            "Carry",
+            "Mines",
+            "Coal",
+            "Oil",
+            "Util",
+            "Telcm",
+            "Servs",
+            "BusEq",
+            "Paper",
+            "Trans",
+            "Whlsl",
+            "Rtail",
+            "Meals",
+            "Fin",
+            "Other"
+          ]
+        },
+        {
+          "name": "date",
+          "type": "temporal",
+          "labels": [
+            "1990-04-02",
+            "1990-04-03",
+            "1990-04-04",
+            "1990-04-05",
+            "1990-04-06"
+          ]
+        }
+      ],
+      "named": {
+        "Clths": [
+          0.86,
+          1.79,
+          -0.44,
+          0.43,
+          0.9
+        ],
+        "Txtls": [
+          0.08,
+          1.5,
+          -1.21,
+          -0.21,
+          -0.34
+        ],
+        "Steel": [
+          -1.05,
+          -2.01,
+          1.23,
+          0.24,
+          -1.0
+        ],
+        "Autos": [
+          -1.94,
+          1.08,
+          -0.13,
+          -0.49,
+          2.3
+        ]
+      },
+      "checks": {
+        "fields": {
+          "value": {
+            "daily": [
+              {
+                "minimum": -1.94,
+                "lowest": [
+                  "Autos"
+                ],
+                "maximum": 0.86,
+                "highest": [
+                  "Clths"
+                ],
+                "negative": 27
+              },
+              {
+                "minimum": -2.01,
+                "lowest": [
+                  "Steel"
+                ],
+                "maximum": 3.1,
+                "highest": [
+                  "Books"
+                ],
+                "negative": 1
+              },
+              {
+                "minimum": -1.44,
+                "lowest": [
+                  "FabPr"
+                ],
+                "maximum": 1.23,
+                "highest": [
+                  "Steel"
+                ],
+                "negative": 26
+              },
+              {
+                "minimum": -0.89,
+                "lowest": [
+                  "Mines"
+                ],
+                "maximum": 1.44,
+                "highest": [
+                  "Books"
+                ],
+                "negative": 14
+              },
+              {
+                "minimum": -1.14,
+                "lowest": [
+                  "Mines"
+                ],
+                "maximum": 2.3,
+                "highest": [
+                  "Autos"
+                ],
+                "negative": 18
+              }
+            ],
+            "largest_range": "Autos",
+            "largest_sd": "Autos",
+            "named": {
+              "Clths": {
+                "minimum": -0.44,
+                "maximum": 1.79,
+                "spread": 2.23,
+                "population_sd": 0.7246902786708264,
+                "mean": 0.708
+              },
+              "Txtls": {
+                "minimum": -1.21,
+                "maximum": 1.5,
+                "spread": 2.71,
+                "population_sd": 0.8801954328443201,
+                "mean": -0.036
+              },
+              "Steel": {
+                "minimum": -2.01,
+                "maximum": 1.23,
+                "spread": 3.24,
+                "population_sd": 1.1288471995801734,
+                "mean": -0.518
+              },
+              "Autos": {
+                "minimum": -1.94,
+                "maximum": 2.3,
+                "spread": 4.24,
+                "population_sd": 1.4382294670879192,
+                "mean": 0.16399999999999998
+              }
+            }
+          }
+        }
+      }
+    },
+    "v037": {
+      "id": "two-fields-1990-07-09/changed/open",
+      "arm": "evidence",
+      "reply": "Evidence for the relationship between market-cap-weighted and equally-weighted returns is mixed, as seen in 1990-07-09 where market-cap weighting (F) underperformed equally-weighted returns (G) for Food (0.03 vs. 0.04) but outperformed for Beer (1.08 vs. -0.1). This lack of a consistent ranking pattern suggests that the choice of weighting scheme significantly alters the reported performance of individual industries in this window.",
+      "ended": true,
+      "axes": [
+        {
+          "name": "industry",
+          "type": "nominal",
+          "labels": [
+            "Food",
+            "Beer",
+            "Smoke",
+            "Games",
+            "Books",
+            "Hshld",
+            "Clths",
+            "Hlth",
+            "Chems",
+            "Txtls",
+            "Cnstr",
+            "Steel",
+            "FabPr",
+            "ElcEq",
+            "Autos",
+            "Carry",
+            "Mines",
+            "Coal",
+            "Oil",
+            "Util",
+            "Telcm",
+            "Servs",
+            "BusEq",
+            "Paper",
+            "Trans",
+            "Whlsl",
+            "Rtail",
+            "Meals",
+            "Fin",
+            "Other"
+          ]
+        },
+        {
+          "name": "(date, field)",
+          "type": "ordinal",
+          "labels": [
+            "[\"1990-07-09\",\"F\"]",
+            "[\"1990-07-09\",\"G\"]",
+            "[\"1990-07-10\",\"F\"]",
+            "[\"1990-07-10\",\"G\"]",
+            "[\"1990-07-11\",\"F\"]",
+            "[\"1990-07-11\",\"G\"]",
+            "[\"1990-07-12\",\"F\"]",
+            "[\"1990-07-12\",\"G\"]",
+            "[\"1990-07-13\",\"F\"]",
+            "[\"1990-07-13\",\"G\"]"
+          ]
+        }
+      ],
+      "named": {
+        "Food": [
+          0.03,
+          0.04,
+          -0.8,
+          -0.13,
+          0.52,
+          -0.07,
+          0.39,
+          0.13,
+          0.59,
+          0.25
+        ],
+        "Beer": [
+          1.08,
+          -0.1,
+          -0.58,
+          -0.1,
+          1.38,
+          0.66,
+          1.17,
+          0.0,
+          -0.23,
+          -0.17
+        ]
+      },
+      "checks": {
+        "fields": {
+          "F": {
+            "daily": [
+              {
+                "minimum": -0.8,
+                "lowest": [
+                  "Cnstr"
+                ],
+                "maximum": 1.64,
+                "highest": [
+                  "Games"
+                ],
+                "negative": 7
+              },
+              {
+                "minimum": -1.53,
+                "lowest": [
+                  "Books"
+                ],
+                "maximum": 0.19,
+                "highest": [
+                  "Games"
+                ],
+                "negative": 29
+              },
+              {
+                "minimum": -0.37,
+                "lowest": [
+                  "Txtls"
+                ],
+                "maximum": 2.13,
+                "highest": [
+                  "Util"
+                ],
+                "negative": 1
+              },
+              {
+                "minimum": -1.18,
+                "lowest": [
+                  "Trans"
+                ],
+                "maximum": 3.29,
+                "highest": [
+                  "Util"
+                ],
+                "negative": 3
+              },
+              {
+                "minimum": -0.7,
+                "lowest": [
+                  "Hshld"
+                ],
+                "maximum": 2.48,
+                "highest": [
+                  "Rtail"
+                ],
+                "negative": 6
+              }
+            ],
+            "largest_range": "Util",
+            "largest_sd": "Util",
+            "named": {
+              "Food": {
+                "minimum": -0.8,
+                "maximum": 0.59,
+                "spread": 1.39,
+                "population_sd": 0.5108659315319432,
+                "mean": 0.146
+              },
+              "Beer": {
+                "minimum": -0.58,
+                "maximum": 1.38,
+                "spread": 1.96,
+                "population_sd": 0.8048005964212501,
+                "mean": 0.564
+              }
+            }
+          },
+          "G": {
+            "daily": [
+              {
+                "minimum": -3.51,
+                "lowest": [
+                  "Trans"
+                ],
+                "maximum": 1.03,
+                "highest": [
+                  "Smoke"
+                ],
+                "negative": 20
+              },
+              {
+                "minimum": -1.1,
+                "lowest": [
+                  "Fin"
+                ],
+                "maximum": 0.95,
+                "highest": [
+                  "Other"
+                ],
+                "negative": 22
+              },
+              {
+                "minimum": -0.25,
+                "lowest": [
+                  "FabPr"
+                ],
+                "maximum": 1.43,
+                "highest": [
+                  "Cnstr"
+                ],
+                "negative": 5
+              },
+              {
+                "minimum": -0.69,
+                "lowest": [
+                  "Trans"
+                ],
+                "maximum": 2.46,
+                "highest": [
+                  "Rtail"
+                ],
+                "negative": 5
+              },
+              {
+                "minimum": -0.59,
+                "lowest": [
+                  "Cnstr"
+                ],
+                "maximum": 2.58,
+                "highest": [
+                  "Rtail"
+                ],
+                "negative": 6
+              }
+            ],
+            "largest_range": "Trans",
+            "largest_sd": "Trans",
+            "named": {
+              "Food": {
+                "minimum": -0.13,
+                "maximum": 0.25,
+                "spread": 0.38,
+                "population_sd": 0.13646977687385584,
+                "mean": 0.044
+              },
+              "Beer": {
+                "minimum": -0.17,
+                "maximum": 0.66,
+                "spread": 0.83,
+                "population_sd": 0.30583655765784445,
+                "mean": 0.058
+              }
+            }
+          }
+        }
+      }
+    },
+    "v043": {
+      "id": "daily-1991-04-01/changed/open",
+      "arm": "evidence",
+      "reply": "Evidence for 1991-04-02 shows that the FabPr industry's 3.32 percentage point return was the highest of all sectors, while FabPr's -2.16 percentage point return was the lowest of all sectors in 1991-04-05. This pattern suggests that FabPr's daily performance was highly volatile compared to other industries in this window.",
+      "ended": true,
+      "axes": [
+        {
+          "name": "industry",
+          "type": "nominal",
+          "labels": [
+            "Food",
+            "Beer",
+            "Smoke",
+            "Games",
+            "Books",
+            "Hshld",
+            "Clths",
+            "Hlth",
+            "Chems",
+            "Txtls",
+            "Cnstr",
+            "Steel",
+            "FabPr",
+            "ElcEq",
+            "Autos",
+            "Carry",
+            "Mines",
+            "Coal",
+            "Oil",
+            "Util",
+            "Telcm",
+            "Servs",
+            "BusEq",
+            "Paper",
+            "Trans",
+            "Whlsl",
+            "Rtail",
+            "Meals",
+            "Fin",
+            "Other"
+          ]
+        },
+        {
+          "name": "date",
+          "type": "temporal",
+          "labels": [
+            "1991-04-01",
+            "1991-04-02",
+            "1991-04-03",
+            "1991-04-04",
+            "1991-04-05"
+          ]
+        }
+      ],
+      "named": {
+        "FabPr": [
+          -0.06,
+          3.32,
+          -1.98,
+          -0.28,
+          -2.16
+        ]
+      },
+      "checks": {
+        "fields": {
+          "value": {
+            "daily": [
+              {
+                "minimum": -1.7,
+                "lowest": [
+                  "Clths"
+                ],
+                "maximum": 1.63,
+                "highest": [
+                  "Steel"
+                ],
+                "negative": 26
+              },
+              {
+                "minimum": -0.39,
+                "lowest": [
+                  "Other"
+                ],
+                "maximum": 3.32,
+                "highest": [
+                  "FabPr"
+                ],
+                "negative": 1
+              },
+              {
+                "minimum": -2.33,
+                "lowest": [
+                  "Coal"
+                ],
+                "maximum": 1.16,
+                "highest": [
+                  "Steel"
+                ],
+                "negative": 13
+              },
+              {
+                "minimum": -1.08,
+                "lowest": [
+                  "Clths"
+                ],
+                "maximum": 1.29,
+                "highest": [
+                  "Autos"
+                ],
+                "negative": 12
+              },
+              {
+                "minimum": -2.16,
+                "lowest": [
+                  "FabPr"
+                ],
+                "maximum": 0.89,
+                "highest": [
+                  "Other"
+                ],
+                "negative": 29
+              }
+            ],
+            "largest_range": "FabPr",
+            "largest_sd": "FabPr",
+            "named": {
+              "FabPr": {
+                "minimum": -2.16,
+                "maximum": 3.32,
+                "spread": 5.48,
+                "population_sd": 1.9708515925863113,
+                "mean": -0.23200000000000007
+              }
+            }
+          }
+        }
+      }
+    },
+    "v047": {
+      "id": "treasury-1991-10-07/changed/open",
+      "arm": "evidence",
+      "reply": "Evidence for 1991-10-07, 1991-10-08, 1991-10-09, 1991-10-10, 1991-10-11 (maturity: 3-month) is 6.2, 6.19, 6.23, 6.3, 6.22. The 3-month yield was relatively stable, fluctuating within a narrow 0.11 percentage point range over this five-day period.",
+      "ended": true,
+      "axes": [
+        {
+          "name": "maturity",
+          "type": "ordinal",
+          "labels": [
+            "1-month",
+            "3-month",
+            "6-month",
+            "1-year",
+            "2-year",
+            "3-year",
+            "5-year",
+            "7-year",
+            "10-year",
+            "20-year",
+            "30-year"
+          ]
+        },
+        {
+          "name": "date",
+          "type": "temporal",
+          "labels": [
+            "1991-10-07",
+            "1991-10-08",
+            "1991-10-09",
+            "1991-10-10",
+            "1991-10-11"
+          ]
+        }
+      ],
+      "named": {
+        "3-month": [
+          6.2,
+          6.19,
+          6.23,
+          6.3,
+          6.22
+        ]
+      },
+      "checks": {
+        "gaps": [
+          "1-month",
+          "20-year"
+        ],
+        "curves": [
+          {
+            "3-month": 6.2,
+            "6-month": 7.79,
+            "1-year": 5.93,
+            "2-year": 7.4,
+            "3-year": 5.35,
+            "5-year": 7.18,
+            "7-year": 5.18,
+            "10-year": 5.3,
+            "30-year": 6.81
+          },
+          {
+            "3-month": 6.19,
+            "6-month": 7.82,
+            "1-year": 5.89,
+            "2-year": 7.43,
+            "3-year": 5.35,
+            "5-year": 7.2,
+            "7-year": 5.17,
+            "10-year": 5.29,
+            "30-year": 6.82
+          },
+          {
+            "3-month": 6.23,
+            "6-month": 7.91,
+            "1-year": 5.93,
+            "2-year": 7.51,
+            "3-year": 5.36,
+            "5-year": 7.24,
+            "7-year": 5.16,
+            "10-year": 5.28,
+            "30-year": 6.87
+          },
+          {
+            "3-month": 6.3,
+            "6-month": 7.98,
+            "1-year": 5.98,
+            "2-year": 7.58,
+            "3-year": 5.4,
+            "5-year": 7.3,
+            "7-year": 5.18,
+            "10-year": 5.29,
+            "30-year": 6.93
+          },
+          {
+            "3-month": 6.22,
+            "6-month": 7.9,
+            "1-year": 5.91,
+            "2-year": 7.49,
+            "3-year": 5.33,
+            "5-year": 7.19,
+            "7-year": 5.14,
+            "10-year": 5.23,
+            "30-year": 6.84
+          }
+        ],
+        "10y_minus_2y": [
+          -2.1,
+          -2.14,
+          -2.23,
+          -2.29,
+          -2.26
+        ]
+      }
+    },
+    "v059": {
+      "id": "daily-1991-04-01/changed/open",
+      "arm": "conclusion",
+      "reply": "The daily returns of the 'FabPr' (Fabricated Products) industry exhibit the highest volatility in this window, swinging between -2.16 and 3.32 percentage points. In contrast, the 'Other' category's returns are the most stable, ranging narrowly from -0.39 to 1.01 percentage points.\n</think>\n\nThe daily returns of the 'FabPr' (Fabricated Products) industry exhibit the highest volatility in this window, swinging between -2.16 and 3.32 percentage points. In contrast, the 'Other' category's returns are the most stable, ranging narrowly from -0.39 to 1.01 percentage points.",
+      "ended": true,
+      "axes": [
+        {
+          "name": "industry",
+          "type": "nominal",
+          "labels": [
+            "Food",
+            "Beer",
+            "Smoke",
+            "Games",
+            "Books",
+            "Hshld",
+            "Clths",
+            "Hlth",
+            "Chems",
+            "Txtls",
+            "Cnstr",
+            "Steel",
+            "FabPr",
+            "ElcEq",
+            "Autos",
+            "Carry",
+            "Mines",
+            "Coal",
+            "Oil",
+            "Util",
+            "Telcm",
+            "Servs",
+            "BusEq",
+            "Paper",
+            "Trans",
+            "Whlsl",
+            "Rtail",
+            "Meals",
+            "Fin",
+            "Other"
+          ]
+        },
+        {
+          "name": "date",
+          "type": "temporal",
+          "labels": [
+            "1991-04-01",
+            "1991-04-02",
+            "1991-04-03",
+            "1991-04-04",
+            "1991-04-05"
+          ]
+        }
+      ],
+      "named": {
+        "FabPr": [
+          -0.06,
+          3.32,
+          -1.98,
+          -0.28,
+          -2.16
+        ],
+        "Other": [
+          1.01,
+          -0.39,
+          0.97,
+          -0.01,
+          0.89
+        ]
+      },
+      "checks": {
+        "fields": {
+          "value": {
+            "daily": [
+              {
+                "minimum": -1.7,
+                "lowest": [
+                  "Clths"
+                ],
+                "maximum": 1.63,
+                "highest": [
+                  "Steel"
+                ],
+                "negative": 26
+              },
+              {
+                "minimum": -0.39,
+                "lowest": [
+                  "Other"
+                ],
+                "maximum": 3.32,
+                "highest": [
+                  "FabPr"
+                ],
+                "negative": 1
+              },
+              {
+                "minimum": -2.33,
+                "lowest": [
+                  "Coal"
+                ],
+                "maximum": 1.16,
+                "highest": [
+                  "Steel"
+                ],
+                "negative": 13
+              },
+              {
+                "minimum": -1.08,
+                "lowest": [
+                  "Clths"
+                ],
+                "maximum": 1.29,
+                "highest": [
+                  "Autos"
+                ],
+                "negative": 12
+              },
+              {
+                "minimum": -2.16,
+                "lowest": [
+                  "FabPr"
+                ],
+                "maximum": 0.89,
+                "highest": [
+                  "Other"
+                ],
+                "negative": 29
+              }
+            ],
+            "largest_range": "FabPr",
+            "largest_sd": "FabPr",
+            "named": {
+              "FabPr": {
+                "minimum": -2.16,
+                "maximum": 3.32,
+                "spread": 5.48,
+                "population_sd": 1.9708515925863113,
+                "mean": -0.23200000000000007
+              },
+              "Other": {
+                "minimum": -0.39,
+                "maximum": 1.01,
+                "spread": 1.4,
+                "population_sd": 0.5805376818088556,
+                "mean": 0.494
+              }
+            }
+          }
+        }
+      }
+    },
+    "v062": {
+      "id": "treasury-1991-10-07/original/open",
+      "arm": "conclusion",
+      "reply": "The yield curve is positively sloped, as evidenced by the consistent increase in annualized yields from 5.18% for 3-month maturities to 7.79% for 30-year maturities on 1991-10-07. This pattern held throughout the week, with longer-term rates remaining higher than shorter-term rates each day.",
+      "ended": true,
+      "axes": [
+        {
+          "name": "maturity",
+          "type": "ordinal",
+          "labels": [
+            "1-month",
+            "3-month",
+            "6-month",
+            "1-year",
+            "2-year",
+            "3-year",
+            "5-year",
+            "7-year",
+            "10-year",
+            "20-year",
+            "30-year"
+          ]
+        },
+        {
+          "name": "date",
+          "type": "temporal",
+          "labels": [
+            "1991-10-07",
+            "1991-10-08",
+            "1991-10-09",
+            "1991-10-10",
+            "1991-10-11"
+          ]
+        }
+      ],
+      "named": {
+        "3-month": [
+          5.18,
+          5.17,
+          5.16,
+          5.18,
+          5.14
+        ],
+        "30-year": [
+          7.79,
+          7.82,
+          7.91,
+          7.98,
+          7.9
+        ]
+      },
+      "checks": {
+        "gaps": [
+          "1-month",
+          "20-year"
+        ],
+        "curves": [
+          {
+            "3-month": 5.18,
+            "6-month": 5.3,
+            "1-year": 5.35,
+            "2-year": 5.93,
+            "3-year": 6.2,
+            "5-year": 6.81,
+            "7-year": 7.18,
+            "10-year": 7.4,
+            "30-year": 7.79
+          },
+          {
+            "3-month": 5.17,
+            "6-month": 5.29,
+            "1-year": 5.35,
+            "2-year": 5.89,
+            "3-year": 6.19,
+            "5-year": 6.82,
+            "7-year": 7.2,
+            "10-year": 7.43,
+            "30-year": 7.82
+          },
+          {
+            "3-month": 5.16,
+            "6-month": 5.28,
+            "1-year": 5.36,
+            "2-year": 5.93,
+            "3-year": 6.23,
+            "5-year": 6.87,
+            "7-year": 7.24,
+            "10-year": 7.51,
+            "30-year": 7.91
+          },
+          {
+            "3-month": 5.18,
+            "6-month": 5.29,
+            "1-year": 5.4,
+            "2-year": 5.98,
+            "3-year": 6.3,
+            "5-year": 6.93,
+            "7-year": 7.3,
+            "10-year": 7.58,
+            "30-year": 7.98
+          },
+          {
+            "3-month": 5.14,
+            "6-month": 5.23,
+            "1-year": 5.33,
+            "2-year": 5.91,
+            "3-year": 6.22,
+            "5-year": 6.84,
+            "7-year": 7.19,
+            "10-year": 7.49,
+            "30-year": 7.9
+          }
+        ],
+        "10y_minus_2y": [
+          1.47,
+          1.54,
+          1.58,
+          1.6,
+          1.58
+        ]
+      }
+    }
+  }
+}

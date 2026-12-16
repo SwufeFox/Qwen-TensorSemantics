@@ -1,0 +1,92 @@
+[
+  {
+    "name": "transfer754-evidence",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-transfer-754/open",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "512",
+      "--out",
+      "output/decoder-746/transfer754/evidence",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--language",
+      "output/decoder-746/fit753/evidence/language.pt"
+    ],
+    "requires": [
+      "output/decoder-746/transfer754/evidence/summary.json",
+      "output/decoder-746/transfer754/evidence/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "transfer754-conclusion",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-transfer-754/open",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "512",
+      "--out",
+      "output/decoder-746/transfer754/conclusion",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--language",
+      "output/decoder-746/fit753/conclusion/language.pt"
+    ],
+    "requires": [
+      "output/decoder-746/transfer754/conclusion/summary.json",
+      "output/decoder-746/transfer754/conclusion/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "transfer754-masked",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-transfer-754/open",
+      "--split",
+      "test",
+      "--arm",
+      "place_blank",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "512",
+      "--out",
+      "output/decoder-746/transfer754/masked",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--language",
+      "output/decoder-746/fit753/evidence/language.pt"
+    ],
+    "requires": [
+      "output/decoder-746/transfer754/masked/summary.json",
+      "output/decoder-746/transfer754/masked/predictions.jsonl"
+    ],
+    "telemetry": true
+  }
+]

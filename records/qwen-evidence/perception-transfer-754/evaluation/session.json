@@ -1,0 +1,106 @@
+{
+  "registered": "2026-12-16T02:24:37.510831+00:00",
+  "requested": "A100",
+  "selected": "NVIDIA L4, 23034 MiB, 580.82.07",
+  "previous_lease_terminated": true,
+  "attempts": [
+    {
+      "utc": "2026-12-16T01:56:53.921729+00:00",
+      "outcome": "Service Unavailable",
+      "high_memory": false
+    },
+    {
+      "utc": "2026-12-16T01:58:13.024647+00:00",
+      "outcome": "Service Unavailable",
+      "high_memory": true
+    },
+    {
+      "utc": "2026-12-16T01:59:46.038779+00:00",
+      "outcome": "Service Unavailable",
+      "high_memory": false
+    },
+    {
+      "utc": "2026-12-16T02:01:31.793719+00:00",
+      "outcome": "Service Unavailable",
+      "high_memory": true
+    },
+    {
+      "utc": "2026-12-16T02:03:33.652725+00:00",
+      "outcome": "Service Unavailable",
+      "high_memory": false
+    },
+    {
+      "utc": "2026-12-16T02:05:51.852357+00:00",
+      "outcome": "Service Unavailable",
+      "high_memory": true
+    },
+    {
+      "utc": "2026-12-16T02:08:16.774282+00:00",
+      "outcome": "Unclassified CLI failure, no server assignment confirmed",
+      "high_memory": false
+    },
+    {
+      "utc": "2026-12-16T02:11:17.429297+00:00",
+      "outcome": "Service Unavailable",
+      "high_memory": true
+    },
+    {
+      "start": "2026-12-16T02:11:27.474830+00:00",
+      "utc": "2026-12-16T02:12:09.310327+00:00",
+      "hardware": "L4",
+      "outcome": "Service Unavailable"
+    },
+    {
+      "start": "2026-12-16T02:14:12.176223+00:00",
+      "utc": "2026-12-16T02:14:50.192723+00:00",
+      "hardware": "L4",
+      "outcome": "Service Unavailable"
+    },
+    {
+      "start": "2026-12-16T02:15:50.065363+00:00",
+      "utc": "2026-12-16T02:16:28.326969+00:00",
+      "hardware": "A100",
+      "outcome": "Service Unavailable"
+    },
+    {
+      "start": "2026-12-16T02:17:48.601067+00:00",
+      "utc": "2026-12-16T02:18:26.444037+00:00",
+      "hardware": "L4",
+      "outcome": "Service Unavailable"
+    },
+    {
+      "start": "2026-12-16T02:20:16.768703+00:00",
+      "utc": "2026-12-16T02:20:54.839849+00:00",
+      "hardware": "A100",
+      "outcome": "Service Unavailable"
+    },
+    {
+      "start": "2026-12-16T02:22:59.136452+00:00",
+      "utc": "2026-12-16T02:23:38.801134+00:00",
+      "hardware": "L4",
+      "outcome": "allocated"
+    }
+  ],
+  "base": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "authorization": {
+    "utc": "2026-12-16T02:23:55.119751+00:00",
+    "usage": [
+      "Current balance: 736.43 compute units",
+      "Usage rate: 2.73/hr",
+      "Active assignments: 1"
+    ]
+  },
+  "identity": "New allocation after the previous study. No training or update to the default model. Original Qwen9B, original digit codec and the two fixed 753 language adapters reused unchanged.",
+  "market": {
+    "30_Industry_Portfolios_daily_CSV.zip": "e9278f00793c8b6d59f2ef6fd813af97d02ec601bfe8a835b111c6b65c1b24c6",
+    "fred-treasury-train.csv": "4a14be1c5a03e5072411af6b0d58b19fe903aa6e85d46e8f857868b898295d1f"
+  },
+  "weights_index": {
+    "records/qwen-evidence/perception-order-753/models.json": "68dad72c70b00300fe5b9024f72dd2e12fe16935b788131986c8d183d94143f2"
+  },
+  "source_dir": "scripts",
+  "deployment_sha256": "b2a48f87dea4b28f711e6757a54035e986bca0b8402bc35a675f53008376db4a",
+  "bootstrap_sha256": "f3fe6d09a80f6abff2d42f1d38ce93de875543a8b43780104220382b5b2b8841",
+  "manual_release": true
+}

@@ -1,0 +1,30 @@
+{
+  "registered": "2026-12-16T01:57:54.981961+00:00",
+  "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+  "cohort": "1990 and 1991. First complete two consecutive five-day weeks starting in January for weekly unordered industry bags, first complete April and July weeks for the value-only and dual-weight panels, first complete October Treasury week. No overlap with the 752 paired-caption years or 750-753 free-description calendar. Previous research does not establish pretraining exclusion.",
+  "source_hashes": {
+    "30_Industry_Portfolios_daily_CSV.zip": "e9278f00793c8b6d59f2ef6fd813af97d02ec601bfe8a835b111c6b65c1b24c6",
+    "fred-treasury-train.csv": "4a14be1c5a03e5072411af6b0d58b19fe903aa6e85d46e8f857868b898295d1f"
+  },
+  "condition": "Every row of each complete observed tensor moves to a different label by one random permutation cycle within each identical missingness/shape class. The same map applies to every date and both fields for that row. Keep actual order of maturity labels, missing cells and axes fixed. A cohort consisting of one row cannot move. Preserve all values and dates. No chosen rows, date labels or arithmetic operators are supplied in the request. The potentially implausible altered yield curve is a synthetic binding stressor, not a historical series.",
+  "reason": "In 753 two fully supported free answers could be true on both panels because the same exact weekly observations survived the swaps. Here move complete observed trajectories, keep the overall distributions and correlations among unlabeled rows. A correct population-level statement may remain invariant. Score whole-answer truth independently from attribution. This is a new challenge and cannot directly establish improvement against the prior cohort.",
+  "arms": [
+    "parent",
+    "text",
+    "evidence",
+    "conclusion",
+    "masked"
+  ],
+  "treatments": "Same 9B base, exact text or the 746 digital path. Reuse 753 evidence and conclusion adapters, no further training. Masked control uses evidence-first. Native token order, signs, lengths and missingness can themselves distinguish these counterfactuals. This intervention is not digit-only. No claim of pure digit causality.",
+  "protocol": "Single blind full-table verification, two paired source readings, separate scope. Report nonempty EOS plus wholly factual as the primary endpoint. Report a supported partial relation, any error and paired strict credit separately, with two-sided outcomes per physical window. No check selects a model. Cap 512 for every run. Show refusals and report when a statement cannot distinguish sources. No training on these observations. Use the established 753 prompt with no new formatting instructions.",
+  "seed": 754,
+  "default_changed": false,
+  "source_study": "records/qwen-evidence/perception-order-753/models.json",
+  "adapters": {
+    "evidence": "bdc293fd147726017f048eef295f866642e258b92c3cd5b31aa8554315746711",
+    "conclusion": "17b8de2273c27413a1d26c8cb3dd9d7a234df5934e22efe66c17f786f4bc7aa2"
+  },
+  "codec": "efea32248bbe1077fa71377874722e74253839a184bd0e298850a308aa71b12d",
+  "base": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+}
