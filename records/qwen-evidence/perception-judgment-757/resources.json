@@ -1,0 +1,118 @@
+{
+  "receipts": {
+    "parent": {
+      "verified": 2,
+      "binding": "records/qwen-evidence/perception-judgment-757/evaluation/view757-parent-selection.json",
+      "plan": "records/qwen-evidence/perception-judgment-757/evaluation/view757-parent.json",
+      "receipt": "records/qwen-evidence/perception-judgment-757/receipts/view757-parent.json",
+      "seconds": 396.24056935310364
+    },
+    "grid_kl": {
+      "verified": 2,
+      "binding": "records/qwen-evidence/perception-judgment-757/evaluation/view757-grid_kl-selection.json",
+      "plan": "records/qwen-evidence/perception-judgment-757/evaluation/view757-grid_kl.json",
+      "receipt": "records/qwen-evidence/perception-judgment-757/receipts/view757-grid_kl.json",
+      "seconds": 299.2153103351593
+    },
+    "grid_contrast": {
+      "verified": 2,
+      "binding": "records/qwen-evidence/perception-judgment-757/evaluation/view757-grid_contrast-selection.json",
+      "plan": "records/qwen-evidence/perception-judgment-757/evaluation/view757-grid_contrast.json",
+      "receipt": "records/qwen-evidence/perception-judgment-757/receipts/view757-grid_contrast.json",
+      "seconds": 301.2506294250488
+    },
+    "masked": {
+      "verified": 2,
+      "binding": "records/qwen-evidence/perception-judgment-757/evaluation/view757-masked-selection.json",
+      "plan": "records/qwen-evidence/perception-judgment-757/evaluation/view757-masked.json",
+      "receipt": "records/qwen-evidence/perception-judgment-757/receipts/view757-masked.json",
+      "seconds": 304.24119567871094
+    },
+    "text": {
+      "verified": 2,
+      "binding": "records/qwen-evidence/perception-judgment-757/evaluation/view757-text-selection.json",
+      "plan": "records/qwen-evidence/perception-judgment-757/evaluation/view757-text.json",
+      "receipt": "records/qwen-evidence/perception-judgment-757/receipts/view757-text.json",
+      "seconds": 404.2517533302307
+    },
+    "fields": {
+      "verified": 2,
+      "binding": "records/qwen-evidence/perception-judgment-757/evaluation/view757-fields-selection.json",
+      "plan": "records/qwen-evidence/perception-judgment-757/evaluation/view757-fields.json",
+      "receipt": "records/qwen-evidence/perception-judgment-757/receipts/view757-fields.json",
+      "seconds": 81.16923689842224
+    },
+    "fields-text": {
+      "verified": 2,
+      "binding": "records/qwen-evidence/perception-judgment-757/evaluation/view757-fields-text-selection.json",
+      "plan": "records/qwen-evidence/perception-judgment-757/evaluation/view757-fields-text.json",
+      "receipt": "records/qwen-evidence/perception-judgment-757/receipts/view757-fields-text.json",
+      "seconds": 34.19564151763916
+    },
+    "interior": {
+      "verified": 10,
+      "binding": "records/qwen-evidence/perception-judgment-757/evaluation/view757-interior-selection.json",
+      "plan": "records/qwen-evidence/perception-judgment-757/evaluation/view757-interior.json",
+      "receipt": "records/qwen-evidence/perception-judgment-757/receipts/view757-interior.json",
+      "seconds": 1105.6189632415771
+    }
+  },
+  "execution_seconds": 2926.183299779892,
+  "verified_files": 24,
+  "boot_seconds": 84.28591346740723,
+  "hardware": "NVIDIA L4, 23034 MiB, 580.82.07",
+  "account_at_launch": {
+    "utc": "2026-12-16T06:51:22.017979+00:00",
+    "usage": [
+      "Current balance: 729.66 compute units",
+      "Usage rate: 2.73/hr",
+      "Active assignments: 1"
+    ]
+  },
+  "after_jobs": {
+    "utc": "2026-12-16T08:13:59.005461+00:00",
+    "usage": [
+      "Current balance: 726.03 compute units",
+      "Usage rate: 2.73/hr",
+      "Active assignments: 1"
+    ]
+  },
+  "default_changed": false,
+  "before": {
+    "utc": "2026-12-16T06:18:32.576477+00:00",
+    "usage": [
+      "Current balance: 729.74 compute units",
+      "Usage rate: 0.00/hr",
+      "Active assignments: 0"
+    ]
+  },
+  "released": true,
+  "after_release": {
+    "utc": "2026-12-16T08:15:51.461085+00:00",
+    "usage": [
+      "Current balance: 726.03 compute units",
+      "Usage rate: 0.00/hr",
+      "Active assignments: 0"
+    ]
+  },
+  "attempts": "records/qwen-evidence/perception-judgment-757/evaluation/allocation-attempts.json",
+  "allocation_outcomes": [
+    {
+      "type": "A100",
+      "status": "Service Unavailable",
+      "n": 15
+    },
+    {
+      "type": "L4",
+      "status": "Service Unavailable",
+      "n": 7
+    },
+    {
+      "type": "L4",
+      "status": "allocated",
+      "n": 1
+    }
+  ],
+  "account_delta_cu": 3.71,
+  "notes": "Temporary L4 only. No A100 allocated or released. Billing includes acquisition, holding and transfer, may reflect reporting lag. The original text stage was already complete when TLS failed. The contents download and remote hashes were verified against the same assignment. No GPU rerun. Interior execution settings restored byte-for-byte from the deployment payload after the local timing summary reused the same filename. Timings are stored separately."
+}

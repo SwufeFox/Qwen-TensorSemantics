@@ -1,0 +1,67 @@
+[
+  {
+    "name": "view757-interior-parent",
+    "argv": [
+      "complete.py",
+      "records/qwen-evidence/perception-judgment-757/evaluation/interior/inference.json",
+      "parent",
+      "output/decoder-746/transfer757/interior/parent.json"
+    ],
+    "requires": [
+      "output/decoder-746/transfer757/interior/parent.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "view757-interior-grid_kl",
+    "argv": [
+      "complete.py",
+      "records/qwen-evidence/perception-judgment-757/evaluation/interior/inference.json",
+      "grid_kl",
+      "output/decoder-746/transfer757/interior/grid_kl.json"
+    ],
+    "requires": [
+      "output/decoder-746/transfer757/interior/grid_kl.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "view757-interior-grid_contrast",
+    "argv": [
+      "complete.py",
+      "records/qwen-evidence/perception-judgment-757/evaluation/interior/inference.json",
+      "grid_contrast",
+      "output/decoder-746/transfer757/interior/grid_contrast.json"
+    ],
+    "requires": [
+      "output/decoder-746/transfer757/interior/grid_contrast.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "view757-interior-masked",
+    "argv": [
+      "complete.py",
+      "records/qwen-evidence/perception-judgment-757/evaluation/interior/inference.json",
+      "masked",
+      "output/decoder-746/transfer757/interior/masked.json"
+    ],
+    "requires": [
+      "output/decoder-746/transfer757/interior/masked.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "view757-interior-text",
+    "argv": [
+      "complete.py",
+      "records/qwen-evidence/perception-judgment-757/evaluation/interior/inference.json",
+      "text",
+      "output/decoder-746/transfer757/interior/text.json"
+    ],
+    "requires": [
+      "output/decoder-746/transfer757/interior/text.json"
+    ],
+    "telemetry": true
+  }
+]

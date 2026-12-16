@@ -1,0 +1,40 @@
+{
+  "utc": "2026-12-16T07:49:45.989413+00:00",
+  "rule": {
+    "instruction": "Read each anonymous generated response including its fixed lead-in. Extract the relation actually asserted between the specified first and second subjects for that exact statistic. You do not see the underlying financial data. Return higher for a larger value, wider range, or larger advantage of the first over the second, lower if smaller or narrower. Distinguish biggest daily movement from range, and peak from mean. Explicit means the answer actually states the direction including equivalent descriptions. Implied means it gives both comparable statistics for the two subjects or adequate comparable values permitting an unambiguous direction but does not state it. A number for one subject alone does not imply a direction. If the response changes statistic or subjects, contradicts itself, provides insufficient information, or is unintelligible on the relation, use indeterminate and none. Use equal for an asserted equality. Do not infer from the order of names or the requested comparison. Evidence must be a short quote or concrete explanation. Do not decide if the extracted direction is factually correct. Judge only the specified statistic. If the two numerical claims on that statistic and an explicit directional statement on exactly that statistic disagree, choose indeterminate with none. Do not use a statement about a different statistic as an explicit direction. In the absence of an explicit direction, use implied only if the actual generated numbers unambiguously imply it. Do not assume the measurements are true.",
+    "fields": {
+      "type": "object",
+      "properties": {
+        "direction": {
+          "type": "string",
+          "enum": [
+            "higher",
+            "lower",
+            "equal",
+            "indeterminate"
+          ]
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "explicit",
+            "implied",
+            "none"
+          ]
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 460
+        }
+      },
+      "required": [
+        "direction",
+        "mode",
+        "evidence"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "reason": "Sensitivity analysis after primary, prompted by tension between exact range and other forms of volatility in a few free responses. No source data, alternatives or previous assessments supplied. Does not replace the primary reading."
+}

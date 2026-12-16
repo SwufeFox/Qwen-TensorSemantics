@@ -1,0 +1,56 @@
+{
+  "registered": "2026-12-16T06:22:47.100898+00:00",
+  "title": "Does a next-token choice measure how the model will finish a relation or independently describe a full tensor?",
+  "base": {
+    "base": "Qwen/Qwen3.5-9B",
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "numeric_sha256": "efea32248bbe1077fa71377874722e74253839a184bd0e298850a308aa71b12d",
+    "numeric": "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt"
+  },
+  "data": "records/qwen-evidence/perception-view-756/evaluation/digits/panel",
+  "source_hashes": {
+    "test.cases.jsonl": "00481b2ce287b8b3984b77cc9358df2d0fa70f3d9bfb248e9ddd2cb12e76c9ec",
+    "test.objects.jsonl": "8ea8f5035b40bbb9d6565fc5d57d405d199921826389635e0df6850a03470ee9"
+  },
+  "prompt": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+  "comparisons": "records/qwen-evidence/perception-view-756/evaluation/both-subjects/targets.json",
+  "comparison_hash": "abd96f9f07d285bfe377f5e37348411c87a2d0f78d389875ee821b0ed1434efa",
+  "assignment": "records/qwen-evidence/perception-view-756/evaluation/digits/enrollment.json",
+  "arms": {
+    "parent": {
+      "interface": "place",
+      "language": null
+    },
+    "text": {
+      "interface": "text",
+      "language": null
+    },
+    "grid_kl": {
+      "interface": "place",
+      "language": "records/qwen-evidence/perception-view-756/gpu/fit756/grid_kl/language.pt"
+    },
+    "grid_contrast": {
+      "interface": "place",
+      "language": "records/qwen-evidence/perception-view-756/gpu/fit756/grid_contrast/language.pt"
+    },
+    "masked": {
+      "interface": "place_blank",
+      "language": "records/qwen-evidence/perception-view-756/gpu/fit756/grid_contrast/language.pt"
+    }
+  },
+  "adapters": {
+    "records/qwen-evidence/perception-view-756/gpu/fit756/grid_kl/language.pt": "f3e1e89999b304c93f59fa10ffbb53974d3861ae977e889b95ba632ceedd86b7",
+    "records/qwen-evidence/perception-view-756/gpu/fit756/grid_contrast/language.pt": "5565120a174bcb46688948fe1b9d41a242214944531c2b2f14d35e471c445d0e"
+  },
+  "exposure": "Read all 12 complete digit-matched windows. For the nine that have distinct winners, both assignments x two row orders x two subject orders yield 72 fixed histories per arm. Each full option differs by exactly one BPE token. Compare signed log probabilities of the first different token, the entire sentence and the sentence including EOS. Preserve native scores, signs, and ties. Never use a choice to prompt or rerank an answer.",
+  "prefix": "Finish the shared prefix with unconstrained full-vocabulary greedy decoding on each canonical row display only, both assignments and both subject orders. No suffix after the first difference is supplied. Stop at native EOS or 192 new tokens. Report explicit comparisons, evidence allowing an implied direction, ambiguous text, incorrect secondary claims, wrong numbers and incomplete or unsupported passages separately. Correct direction alone does not earn full support. One masked source per identical pair may be reused when equality has been verified; run both for the canonical prefix as a numerical audit.",
+  "open": "For a separate whole-tensor generation test use all six 1986/1987 nominal windows including the two unchanged-winner cases, both assignments and both orders. Reuse the 48 canonical-world unchanged generations across the four prior arms only after object, prompt, model, cap and seed-independent greedy checks. Run all newly assigned cases, and both input worlds for the text baseline. No entity, answer fragment, operation or statistic requested. Same 384-token cap as 756. Repeat the blind paired and single-source review with fresh anonymous IDs, preserving all mistakes.",
+  "primary": "New open reports must be fully factual, naturally ended and support attribution under the digit-only intervention. Compare strict passage support with informative attribution, and paired agreement at window level. Prefix tests diagnose how much the score changes under different readouts. Analyze a maximum of nine independent windows in this supplemental prefix test and six in the open test, no claims about training or broad ability on this basis.",
+  "language": "Reuse existing 12-question checks of exactly the same language weights. No language training if the prefix effect is not shown to transfer to autonomous generation or if a correction would require introducing true evidence or tasks at inference.",
+  "analysis": "Prefix accuracy uses blind assessment at fixed question and data. Disclose numerical effects from the two suffix forwards and the original no-suffix first divergence separately. Sum of natural log probabilities, signed for the right completion. Report answer-level, paired and strict reversal counts. Keep neutral signs as ties. No new checkpoint promotion based on these diagnostics.",
+  "references": [
+    "https://aclanthology.org/2024.findings-acl.441/",
+    "https://aclanthology.org/2021.blackboxnlp-1.5/"
+  ],
+  "default_changed": false
+}

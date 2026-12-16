@@ -2,6 +2,88 @@
 
 同一份完整对象可以用来提问、自由描述和连续追问。模型看到日期、列名、字段定义、单位、观测值和缺失位置。问题出现在对象之后，编码器接收的输入与所问问题无关。矩阵保留时间与行业两个轴。每周行业收益样本保留当周的全部成员和重复值，组内顺序没有时间含义。空集合、含一个缺失成员的集合和含一个观测零的集合有不同表示。原项目带 `mask` 和 `lengths` 的多字段金融输入可直接用于对话。[实验方案](../records/qwen-evidence/perception-744/protocol.json) · [对象渲染](../scripts/qwen_perception_interface.py) · [对话入口](../scripts/qwen_perception_chat.py)
 
+## 模型在比较词之前想写什么
+
+757 轮把同一批完整输入分别用于候选句打分、让模型接着写和自主说明。问题保持开放。只有前两项提供比较对象和统计量，最后一项完全由模型选题。复用 756 轮末步权重，无新增参数。训练时见过的是其他年份，测试回用了两个开发面板。[初始方案](../records/qwen-evidence/perception-judgment-757/protocol.json) · [运行前的字段勘误](../records/qwen-evidence/perception-judgment-757/evaluation/fields/amendment.json) · [实际执行方案](../records/qwen-evidence/perception-judgment-757/evaluation/inference-plan.json) · [评估方法出处](literature.md#首词分差整句概率与实际续写)
+
+### 候选词与候选句
+
+先核查 756 轮首选词。旧键下的 360 次预测有 262 次首选空格。按原表中每一天的字段定义更正等权收益计算后，主分析使用 8 个有唯一赢家变化的窗口。每份表保持列名、字段定义、单位、缺失和数字格式不变，逐格重新分派实际测量。对每个窗口，两个数值版本、两种行序、两个叙述顺序共 8 次判断。比较对象是两份数据中各自居首的行业，所以这些前缀给了模型很强的选题提示。[错标范围与修正分数](#数字是否真的影响了比较) · [实际可见前缀和真值](../records/qwen-evidence/perception-judgment-757/evaluation/continuations/truth.json)
+
+两个英文句子只相差一个词元，且在该词元之前都已给出两个行业名。例如先写 `Consider Smoke and ElcEq. The best daily return for Smoke was`，再比较 `higher` 与 `lower`，其后都是 `than the best for ElcEq.`。分别计首次分歧词、整句、整句加结束标记的对数概率和。两个完整句子中同一前缀处的候选分数与首选词在 320 次比较中逐项相同。改用只看前缀的旧前向记录，在更正数据后，所有分差的方向一致。平分不算正确。[逐项原始分数](../records/qwen-evidence/perception-judgment-757/gpu/transfer757/) · [复算结果](../records/qwen-evidence/perception-judgment-757/evaluation/continuations/result.json)
+
+| 条件 | 分歧词 / 64 | 整句 / 64 | 加结束标记 / 64 | 按整句两份数值都对 / 32 | 整句八次都对 / 8 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 精确文本 | 46 | 51 | 51 | 19 | 2 |
+| 冻结数位 | 46 | 51 | 52 | 19 | 2 |
+| 四种呈现加 KL | 44 | 46 | 46 | 14 | 1 |
+| 同上加名称对比 | 42 | 45 | 45 | 13 | 1 |
+| 对比权重遮数位 | 31 | 32 | 32 | 0 | 0 |
+
+冻结数位模型按整句计分时，原有 6 次错误变对，另有 1 次正确变错。要求每个窗口八种呈现全部正确，反而由 3 个降至 2 个。分数会随读法变化，整句偏好也不能替代实际生成。
+
+### 给定开头后自然续写
+
+仅对原行序提供共同开头，去掉候选词和之后的全部文字。从原生全词表贪心生成至结束标记，上限 192 个新词元。五组共 160 段全部自然结束，实际首词全部和独立前向一致。107 段先写空格，35 段先写负号，6 段以带负号的区间开头，10 段以 `from` 开头，2 段以 `much` 开头。没有一次直接选到给定的两个方向词。冻结数位组 31/32 以数值或区间开始。按原始表格和日期复算，其中 17 次首个数值或区间完全准确。这个诊断不对四舍五入作宽松处理。[原生续写](../records/qwen-evidence/perception-judgment-757/review/prefix/delivered.jsonl) · [首个数值复算](../records/qwen-evidence/perception-judgment-757/evaluation/continuations/quotes.json)
+
+匿名方向评阅只看输出，区分直接判断、能从回答给出的两边数字推得方向，以及无法确定。另一次评阅看完整表，核查数字、范围、额外推断和双方依据。只有方向正确、给出双方的真实依据、无其他实质性错误且自然结束，才记为整段通过。交换主语或数值分配分别计分。每组 8 个窗口各 4 段。[评阅规则](../records/qwen-evidence/perception-judgment-757/review/prefix/protocol.json) · [分项判断](../records/qwen-evidence/perception-judgment-757/review/prefix/result.json) · [方向复评](../records/qwen-evidence/perception-judgment-757/review/prefix/replicate/result.json)
+
+| 条件 | 明说方向且正确 / 32 | 可由回答推得正确方向 / 32 | 引数错误 / 32 | 整段通过 / 32 | 四次都通过 / 8 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 精确文本 | 12 | 17 | 18 | 4 | 1 |
+| 冻结数位 | 12 | 17 | 18 | 4 | 1 |
+| 四种呈现加 KL | 1 | 27 | 19 | 11 | 2 |
+| 同上加名称对比 | 4 | 22 | 18 | 11 | 2 |
+| 对比权重遮数位 | 0 | 5 | 32 | 0 | 0 |
+
+前两列互斥。方向可以碰巧正确，即使原答给出了错误的数字。冻结数位组的 29 次正确方向中有 17 次存在引数错误。例 `g031` 把等权收益中 Smoke 的峰值写成 1.32%，Meals 写成 2.23%。实际等权峰值分别为 0.58% 和 2.23%，1.32% 是 Smoke 的市值加权峰值。它得出了正确顺序，但混用了两个字段。收紧对自相矛盾说法的判据后独立重读，160 段中有 155 段方向标签一致。两份训练权重四次都通过的窗口恰好是同两份日收益峰值比较，不能据此推断跨字段和跨统计量的普遍改善。
+
+### 完全自主的说明
+
+对 1986 和 1987 年全部六个行业窗口重新评阅，包括没有唯一赢家变化的表。每组有 24 段，仍要求自行选择一条有信息量的关系，并在两句话内说明依据。原表、改数表各有两种行序。数位四组各复用 12 段原表回答，匹配完整对象、提问和权重。新增 48 段改数回答和 24 段文本基线。全部用新候选表匿名判定，保留截断。不同年份中的同组比较对象和输入范围不同，不能直接拿这里的比例与上表相减。[匹配记录](../records/qwen-evidence/perception-judgment-757/evaluation/reuse.json) · [120 段交付回答](../records/qwen-evidence/perception-judgment-757/review/delivered.jsonl) · [评阅明细](../records/qwen-evidence/perception-judgment-757/review/grades.jsonl)
+
+| 条件 | 自然结束 / 24 | 凭关系认对来源 / 24 | 整段严格通过 / 24 | 仅改变行序后有共同真实关系且无冲突 / 12 | 两种行序整段均有据 / 12 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 精确文本 | 24 | 21 | 0 | 4 | 0 |
+| 冻结数位 | 24 | 19 | 1 | 5 | 0 |
+| 四种呈现加 KL | 23 | 16 | 5 | 7 | 0 |
+| 同上加名称对比 | 23 | 17 | 3 | 5 | 0 |
+| 对比权重遮数位 | 24 | 0 | 0 | 0 | 0 |
+
+同一问题只改数位，可见数值的各组 12 对开放说明和 16 对指定开头的续写都改变，遮数位的两种输出则全部逐词元相同。两轮来源选择或弃判的标签一致 113/120，严格通过一致 118/120。对比组在复评时有两段没能通过，严格通过变为 1/24。另有 `o025` 把两周的周末标签描述为区间起止日，第一周的观测实际从 1 月 6 日开始。两轮都接受了这一段，若要求明确周末标签的含义，KL 组仅余 4/24。保留评阅原判，另列日期歧义。窗口数小，模型评审也会漏错。[分窗汇总](../records/qwen-evidence/perception-judgment-757/review/result.json) · [通过原答、另一个行序与源值](../records/qwen-evidence/perception-judgment-757/review/source-checks.json) · [换数的逐项响应](../records/qwen-evidence/perception-judgment-757/evaluation/numerical-dependence.json)
+
+### 比较没有排到首尾的行业
+
+前述 29/32 包含从回答中推得的方向，比较对象又特意取了两份数据各自的赢家。看过首轮结果后增加一项对照。保留同一批 8 个窗口、原始数据、统计量、语序和行序。两个行业在两份数据中都必须严格位于最高和最低之间，且相对顺序翻转。从符合条件的组合中按事先确定的哈希顺序取第一对。未根据模型表现筛选。两批任务的统计量绝对差中位数从 1.48 降至 0.412 个百分点。行业的显著性、名称和数值间距都有变化，不能把差异单独归给其中一项。[选择方案](../records/qwen-evidence/perception-judgment-757/evaluation/interior/protocol.json) · [全部候选数与选择依据](../records/qwen-evidence/perception-judgment-757/evaluation/interior/selection.json) · [原答](../records/qwen-evidence/perception-judgment-757/review/interior/delivered.jsonl)
+
+| 条件 | 明说方向且正确 / 32 | 可由回答推得正确方向 / 32 | 引数错误 / 32 | 整段通过 / 32 | 四次都通过 / 8 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 精确文本 | 10 | 14 | 20 | 4 | 0 |
+| 冻结数位 | 9 | 16 | 20 | 5 | 0 |
+| 四种呈现加 KL | 1 | 25 | 19 | 10 | 0 |
+| 同上加名称对比 | 1 | 26 | 21 | 8 | 0 |
+| 对比权重遮数位 | 1 | 4 | 32 | 0 | 0 |
+
+第二次方向评阅与主评有 159/160 一致。冻结数位组能明确或隐含地传达正确方向的 25 段里仍有 16 段引数错误。按物理窗口翻转配对差，KL 组比冻结数位组多通过 5 段，对应双侧尾部比例为 0.25。两个给定开头的面板合起来，KL 组与对比组的双字段说明各有 16 段，两组均无一段通过严格核验。数位和文本的接近只适用于这组读法与输入。没有证据支持继续放大名称对比项，或只训练第一个关系词。[整段判定](../records/qwen-evidence/perception-judgment-757/review/interior/result.json) · [复评](../records/qwen-evidence/perception-judgment-757/review/interior/replicate/result.json) · [配对分析](../records/qwen-evidence/perception-judgment-757/evaluation/paired-summary.json)
+
+### 成本、局限与复算
+
+本轮没有训练。相同的 756 轮权重在 12 道纯文本指令上的输出与旧记录逐词元一致，各通过 10 道。每组自主说明的完整输入共 44,948 个位置。原值文本和数位接口等长，这个面板没有压缩收益。有开头的首批续写每组另占 54,422 个输入位置。每份候选句独立前向，另做自然续写，分别记录耗时。[逐组消耗](../records/qwen-evidence/perception-judgment-757/evaluation/inference.json) · [补充对照耗时](../records/qwen-evidence/perception-judgment-757/evaluation/interior/timings.json) · [纯语言回归](../records/qwen-evidence/perception-judgment-757/evaluation/language.json)
+
+15 次 A100 申请均返回服务不可用，最终只用一台 L4。8 个远端阶段共 2,926.2 秒，完整生成条件的显存峰值约 17.27 GiB。文本阶段结束后连接中断，从同一实例直接取回文件并比对远端摘要，没有重跑。补充对照的本地计时摘要曾写到输入清单路径，已从实际上传包按签名恢复清单，计时单独保存。24 份远端文件核验完毕后释放 L4，账户由 729.74 降至 726.03 CU，差额包含持有、回传与可能延迟结算的用量。[完整记录](../records/qwen-evidence/perception-judgment-757/resources.json)
+
+下一项有区分度的实验是让模型先自选要表达的关系，再在同一份完整表上独立检查它自己写出的主张。要把能否发现错误、能否改正以及会不会误改正确说法分开测量，同时保留不复核和等生成开销的对照。现有结果不足以据此提升新权重为默认模型。
+
+在仓库根目录运行以下命令。`fields.py` 重建字段定义和参考名称，`replay.py` 合并未受影响的旧分数、修正分数与两批整句打分。`finish.py` 和 `quotes.py` 从逐条记录复算盲评与首个数值，默认对应领先行业，追加 `--interior` 切换到中间名次的行业。
+
+```bash
+W=records/qwen-evidence/perception-judgment-757/evaluation/workers
+python "$W/fields.py"
+python "$W/replay.py"
+python "$W/finish.py"
+python "$W/quotes.py" --interior
+```
+
 ## 换行序和换归属时，解释能否同时跟上
 
 ### 先分清选题和事实
@@ -44,21 +126,23 @@
 
 ### 数字是否真的影响了比较
 
-整行换归属会移动负号和小数位数。最初在六个行业窗口上，遮数位后仍有 3 个窗口在四份输入下都选中正确名称。追加一次更严格的对照，合并本轮和 755 轮的 12 个原始行业窗口，只在相同字段、相同遮数格式的格子间交换原值。无序集合整格移动，字段、日期、标点、符号、位数和缺失信息固定。两种行序下的遮数渲染分别逐位置相同。2,040 格中有 1,944 格变化，3 个窗口的正确名称没变，保留原表和改数表，不再抽样。其余 9 个窗口包括本轮 4 个、前轮 5 个。这是事后加做的诊断。[事前固定的交换规则](../records/qwen-evidence/perception-view-756/evaluation/digits/protocol.json) · [每表变换与真值](../records/qwen-evidence/perception-view-756/evaluation/digits/enrollment.json) · [渲染核对](../records/qwen-evidence/perception-view-756/evaluation/digits/renderer-checks.json)
+**757 轮勘误。** 原先对奇数年的双字段表按列位置计算“等权收益最高”，取了市值加权的 G 列。此前的独立复算也用了同一错误假设。按每份输入的字段说明解析后，1987 年应看 F 列，原表的 Coal 和 Oil 并列最高，均为 2.22 个百分点。按原来的唯一赢家规则，这个窗口不进入名称和衍生的比较统计。1989 年改数表的等权最高值属于 Meals，旧键误写为 Carry。已对所有五种输入条件补测涉及这个替换的 80 项选择。保留 756 轮原文件，以下数字以更正后的复算为准。训练、开放回答和固定前缀分布不使用这套答案键。[勘误方案](../records/qwen-evidence/perception-judgment-757/evaluation/fields/amendment.json) · [原字段、名次与修正目标](../records/qwen-evidence/perception-judgment-757/evaluation/fields/references.json) · [按日期和字段重建](../records/qwen-evidence/perception-judgment-757/evaluation/workers/fields.py)
 
-最初的关系说明有个缺陷。两个候选词在第二个行业名出现之前已经分歧，模型预测时看不到比较对象。比如在 `The best daily return for Smoke was` 后就对 `higher` 和 `lower` 打分，直到后文才出现 ElcEq。这时冻结数位组只有 1/9 个窗口通过全部四份输入，不能把它当成信息完整的比较能力。保留原记录，再在同一批输入上补充 `Consider Smoke and ElcEq.`，并交换主语和比较对象。两种叙述使用同一对候选词，正确方向相反。[补充方案](../records/qwen-evidence/perception-view-756/evaluation/both-subjects/protocol.json) · [实际可见前缀](../records/qwen-evidence/perception-view-756/evaluation/both-subjects/shared-prefixes.json)
+整行换归属会移动负号和小数位数。更正后，在五个有唯一赢家的行业窗口上，遮数位仍有 3 个窗口在四份输入下都选中正确名称。合并本轮和 755 轮的 12 个行业窗口，只在相同字段、相同遮数格式的格子间交换原值。无序集合整格移动，字段、日期、标点、符号、位数和缺失信息固定。两种行序下的遮数渲染分别逐位置相同。2,040 格中有 1,944 格变化，3 个窗口的赢家没变，1 个出现并列。剩余 8 个窗口包括本轮 3 个、前轮 5 个。全部保留原表和改数表，不再抽样。[原交换规则](../records/qwen-evidence/perception-view-756/evaluation/digits/protocol.json) · [渲染核对](../records/qwen-evidence/perception-view-756/evaluation/digits/renderer-checks.json)
 
-| 模型 | 名称四份都对 / 9 | 已知双方，正序四份都对 / 9 | 反序四份都对 / 9 | 两种主语顺序共八份都对 / 9 | 改数后偏好向正确方向移动 / 36 | 改数前后都选对 / 36 |
+最初的两个候选词在第二个行业名出现之前已经分歧。比如在 `The best daily return for Smoke was` 后就对 `higher` 和 `lower` 打分，直到后文才出现 ElcEq。这时冻结数位组只有 1/8 个窗口通过全部四份输入，不能把它当成信息完整的比较能力。随后在同一批输入上补充 `Consider Smoke and ElcEq.`，并交换主语和比较对象。两种叙述使用同一对候选词，正确方向相反。[补充方案](../records/qwen-evidence/perception-view-756/evaluation/both-subjects/protocol.json) · [更正后的前缀与真值](../records/qwen-evidence/perception-judgment-757/evaluation/continuations/truth.json)
+
+| 模型 | 名称四份都对 / 8 | 已知双方，正序四份都对 / 8 | 反序四份都对 / 8 | 两种主语顺序共八份都对 / 8 | 改数后偏好向正确方向移动 / 32 | 改数前后都选对 / 32 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 冻结精确文本 | 6 | 3 | 4 | 3 | 35 | 14 |
-| 冻结数位 | 6 | 3 | 4 | 3 | 35 | 14 |
-| 四种呈现加 KL | 6 | 2 | 3 | 1 | 35 | 11 |
-| 同上加名称对比 | 6 | 1 | 3 | 1 | 35 | 9 |
+| 冻结精确文本 | 5 | 3 | 4 | 3 | 31 | 15 |
+| 冻结数位 | 5 | 3 | 4 | 3 | 31 | 15 |
+| 四种呈现加 KL | 5 | 2 | 3 | 1 | 31 | 12 |
+| 同上加名称对比 | 5 | 1 | 3 | 1 | 31 | 10 |
 | 对比权重遮数位 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-四份输入指两个数值分配与两种行序的组合。最后两列只看关系词，36 对来自 9 个窗口、两种行序和两个主语顺序，独立单位仍是窗口。设两份输入上正确词相对另一词的分差分别为 $a,b$。偏好朝正确方向移动要求 $a+b>0$，两边都选对则要求 $a>0$ 且 $b>0$。平局不计成功。遮数位后，同一前缀下两份表的候选分数与全词表首选都相同。冻结数位组的 35 对正确移动中有 21 对仍未两边都选对。这个差距反映了选择时已有的倾向，无法从中单独确定语言先验、表格线索和上下文各自的贡献。[逐对分差](../records/qwen-evidence/perception-view-756/evaluation/both-subjects/paired-margins.json) · [原生词元与数位对照](../records/qwen-evidence/perception-view-756/evaluation/both-subjects/text-comparison.json) · [全量诊断分数](../records/qwen-evidence/perception-view-756/evaluation/sensitivity/result.json)
+四份输入指两个数值分配与两种行序的组合。最后两列只看关系词，32 对来自 8 个窗口、两种行序和两个主语顺序。设两份输入上正确词相对另一词的分差分别为 $a,b$。偏好朝正确方向移动要求 $a+b>0$，两边都选对则要求 $a>0$ 且 $b>0$。平局不计成功。遮数位后，同一前缀下两份表的候选分数与全词表首选都相同。冻结数位组的 31 对正确移动中有 16 对仍未两边都选对。[更正后的逐对分差及汇总](../records/qwen-evidence/perception-judgment-757/evaluation/continuations/result.json)
 
-冻结精确文本与冻结数位在 72 次关系词比较中有 71 次偏好方向一致。两者都容易在对调主语时保留原先偏爱的词。所有模型在这组已知双方的关系前缀上，正确候选成为全词表第一名均为 0/72。模型也可以先写修饰词或数值。这里测的是两词间的相对偏好，不能把它报成自由作答准确率。现有证据支持数位进入了比较过程，未发现数位接口能单独解释这些失败。两组训练都没有提高严格的双向比较成绩。
+冻结精确文本与冻结数位在 64 次关系词比较中有 63 次偏好方向一致。所有模型在这组前缀上，正确候选成为全词表第一名均为 0/64。这是两词间的相对偏好，模型也可以先写修饰词或数值。现有证据支持数位进入了比较过程，未发现数位接口能单独解释这些失败。两组训练都没有提高严格的双向比较成绩。
 
 ### 分布变平能否解释上一轮的变化
 
@@ -80,7 +164,7 @@
 
 A100 的 14 次分配请求都未成功，最终使用一台临时 L4。上传附加文本对照时客户端丢失了连接记录，按创建事件匹配回同一实例，核对权重后仅继续尚未启动的阶段。11 个阶段共 3,139.4 秒，36 份回传文件核验后关闭 L4。余额由 733.15 变为 729.74 CU，差额包含持有与回传，可能有结算延迟。两份适配器均保留作实验用途，默认模型不变。[分配尝试](../records/qwen-evidence/perception-view-756/evaluation/allocation-attempts.json) · [重连记录](../records/qwen-evidence/perception-view-756/evaluation/reconnect.json) · [资源与回执](../records/qwen-evidence/perception-view-756/resources.json)
 
-在仓库根目录运行 `python records/qwen-evidence/perception-view-756/evaluation/workers/score.py` 可从原始词元分数复算两个诊断和所有窗口分差。把同目录下的 `mentions.py` 与任一轮实验目录作为参数交给 Python，可核查自主说明追踪了哪些完整轨迹。两个脚本都只使用标准库。
+在仓库根目录运行 `python records/qwen-evidence/perception-judgment-757/evaluation/workers/replay.py` 可复算更正后的诊断，包含补测与原始缓存。756 轮的 `score.py` 单独运行只重现旧口径。把 `records/qwen-evidence/perception-view-756/evaluation/workers/mentions.py` 与 755 或 756 轮的实验目录作为参数交给 Python，可核查自主说明追踪了哪些完整轨迹。
 
 ## 同一张量换行序后能否给出一致的解释
 

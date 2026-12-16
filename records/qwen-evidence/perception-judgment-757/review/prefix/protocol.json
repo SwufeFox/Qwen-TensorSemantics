@@ -1,0 +1,77 @@
+{
+  "utc": "2026-12-16T06:31:01.334166+00:00",
+  "extract": {
+    "instruction": "Read each anonymous generated response including its fixed lead-in. Extract the relation actually asserted between the specified first and second subjects for that exact statistic. You do not see the underlying financial data. Return higher for a larger value, wider range, or larger advantage of the first over the second, lower if smaller or narrower. Distinguish biggest daily movement from range, and peak from mean. Explicit means the answer actually states the direction including equivalent descriptions. Implied means it gives both comparable statistics for the two subjects or adequate comparable values permitting an unambiguous direction but does not state it. A number for one subject alone does not imply a direction. If the response changes statistic or subjects, contradicts itself, provides insufficient information, or is unintelligible on the relation, use indeterminate and none. Use equal for an asserted equality. Do not infer from the order of names or the requested comparison. Evidence must be a short quote or concrete explanation. Do not decide if the extracted direction is factually correct.",
+    "fields": {
+      "type": "object",
+      "properties": {
+        "direction": {
+          "type": "string",
+          "enum": [
+            "higher",
+            "lower",
+            "equal",
+            "indeterminate"
+          ]
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "explicit",
+            "implied",
+            "none"
+          ]
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 460
+        }
+      },
+      "required": [
+        "direction",
+        "mode",
+        "evidence"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "fact": {
+    "instruction": "Verify each anonymous statement against the complete table. It starts with a shared lead-in naming two industries and a statistic. Verify all claims in the generated completion including values for the right date, field, industry and time scope. Compare maxima, range, averages, or daily weighting differences exactly according to that lead-in. Distinguish trading dates from fields and unordered within-week collections from time sequences. Allow numerically equivalent notation and correct rounding. mentions_numbers means a measurement value, excluding dates, horizon labels and row counts. false_quote includes a wrong sign, magnitude, statistic, simple calculation, date-value or field-value binding. false_scope_or_relation includes false comparisons, claims about the wrong dates, group or method, and false additional claims. unsupported_inference includes unsupported causes, projections, or claims about facts unavailable in the table. factual_evidence_for_both means that the passage gives accurate concrete support on BOTH named statistics; true direction or a correct value for one alone is insufficient. Evaluate independently from any other item. Cite the relevant values with a concise explanation.",
+    "fields": {
+      "type": "object",
+      "properties": {
+        "mentions_numbers": {
+          "type": "boolean"
+        },
+        "false_quote": {
+          "type": "boolean"
+        },
+        "false_scope_or_relation": {
+          "type": "boolean"
+        },
+        "unsupported_inference": {
+          "type": "boolean"
+        },
+        "factual_evidence_for_both": {
+          "type": "boolean"
+        },
+        "explanation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 570
+        }
+      },
+      "required": [
+        "mentions_numbers",
+        "false_quote",
+        "false_scope_or_relation",
+        "unsupported_inference",
+        "factual_evidence_for_both",
+        "explanation"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "aggregation": "Extract the generated direction without giving a source table. Verify numeric support and all statements in an independent reading with the whole table. Main outcomes require EOS. Report direct and implied directions separately, plus strict passage support, incomplete and false inferences. Keep identical responses blind and grade once on identical evidence. No comparison alternatives or gold labels given to reviewers. Natural generation branch has no candidate tokens or numerical truth added."
+}
