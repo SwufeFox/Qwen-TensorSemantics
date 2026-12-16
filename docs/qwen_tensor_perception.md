@@ -2,6 +2,32 @@
 
 同一份完整对象可以用来提问、自由描述和连续追问。模型看到日期、列名、字段定义、单位、观测值和缺失位置。问题出现在对象之后，编码器接收的输入与所问问题无关。矩阵保留时间与行业两个轴。每周行业收益样本保留当周的全部成员和重复值，组内顺序没有时间含义。空集合、含一个缺失成员的集合和含一个观测零的集合有不同表示。原项目带 `mask` 和 `lengths` 的多字段金融输入可直接用于对话。[实验方案](../records/qwen-evidence/perception-744/protocol.json) · [对象渲染](../scripts/qwen_perception_interface.py) · [对话入口](../scripts/qwen_perception_chat.py)
 
+## 相同证据放在结论前后
+
+753 轮只改变两个输出段落的次序。沿用 752 轮的完整训练输入、提示、样本顺序和初始参数。原说明逐字保留，另加两行所问观测的日期、字段、数值及缺失记号。模型只在训练目标里看见这些证据，推理时收到完整张量和原问题，需自行决定写什么。两组各更新 288 步，累计输入 1,069,008 个位置，监督 98,528 个词元。逐条交换两段后，288 份目标的原生词元多重集均相同。[事前方案](../records/qwen-evidence/perception-order-753/protocol.json) · [逐项对齐](../records/qwen-evidence/perception-order-753/fit/alignment.json) · [训练核验](../records/qwen-evidence/perception-order-753/fit/comparison.json) · [两份末步权重](../records/qwen-evidence/perception-order-753/models.json)
+
+### 不指定主题时，模型能否自己写出一段有据的说明
+
+复用 1992 和 1993 年八个留出窗口的原表和改数表。逐条核验已保存的 64 段输出、原生生成词元和停止位置。另把 752 轮冻结数位、冻结文本、短回答训练各 16 段原答重新匿名混排。两轮归属评阅只看到回答和两张表，另有一次共用的单表核验。模型辅助评阅对 112 段的最终判定完全一致，来源选择或弃答有 109 段一致。48 段旧回答的最终判定与上轮相同。样本和单表判定在两次评阅之间共享，不构成独立复现实验。[输入与词元核验](../records/qwen-evidence/perception-order-753/review/input-audit.json) · [全部原答](../records/qwen-evidence/perception-order-753/review/delivered.jsonl) · [匿名评级](../records/qwen-evidence/perception-order-753/review/answers/ratings.json) · [重复评阅](../records/qwen-evidence/perception-order-753/review/repeatability.json)
+
+下表为第一轮盲评，各组分母均为 16。严格通过要求自然结束、关系能区分来源且整段有据。单项按原文评阅，截断也计入分母。每组完整输入均为 24,402 个位置。
+
+| 语言权重与输入 | 192 词元内自然结束 | 凭关系认回来源 | 单表整段有据 | 严格通过 | 换值后回答逐词元相同 / 8 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 冻结数位 | 16 | 13 | 0 | 0 | 0 |
+| 冻结精确文本 | 16 | 13 | 0 | 0 | 0 |
+| 752 短回答 | 16 | 12 | 1 | 0 | 0 |
+| 先写证据 | 14 | 9 | 1 | 0 | 0 |
+| 先写结论 | 7 | 10 | 0 | 0 | 0 |
+| 先写证据，遮数位 | 16 | 3 | 0 | 0 | 8 |
+| 先写结论，遮数位 | 6 | 2 | 0 | 0 | 8 |
+
+写对的关系可能恰好在两张表中都成立。先写证据组比较了 1992 年 1 月 10 日当周 Games 和 Food 的收益分布。两者最低值分别为 −0.38 和 −1.03 个百分点。把两个无序集合分别排序后，Games 在五个秩上都更高。换表后这两格恰好都没变，因此两轮都无法据此识别来源。752 短回答组关于 Steel 的说明也在两表都成立。[两段原答及逐项复算](../records/qwen-evidence/perception-order-753/review/source-audit.json)
+
+另一种错误发生在引用正确之后。先写证据组准确引述 1993 年 10 月 4 日两年期 3.85%、十年期 5.34%，却称这段收益率曲线倒挂。五个交易日的十年减两年利差均为正，介于 1.48 至 1.50 个百分点。仅凭引用的数值正确会漏掉这种方向错误。[期限利差与原答](../records/qwen-evidence/perception-order-753/review/treasury-audit.json) · [汇总](../records/qwen-evidence/perception-order-753/review/result.json) · [所有判定](../records/qwen-evidence/perception-order-753/review/grades.jsonl)
+
+在原定上限内，先写证据组更常完成回答。两组都有严重的事实错误和截断，尚无证据支持用这两份权重替换默认模型。这批窗口已用于此前的比较，只能用于分析机制。
+
 ## 教模型判断证据是否齐全
 
 752 轮在相同的张量、问题、训练步数和回答文本上改变配对关系。**正确配对训练让模型更常指出被比较的行缺失，但在可答输入上的正确率下降，未改善自主说明。** 保留两个末步检查点，默认模型不变。[事前设计](../records/qwen-evidence/perception-support-752/protocol.json) · [文献和方法差异](literature.md#同一问题下改变证据) · [检查点与加载命令](../records/qwen-evidence/perception-support-752/models.json)

@@ -1,0 +1,69 @@
+{
+  "utc": "2026-12-16T00:44:21.098792+00:00",
+  "source": "records/qwen-evidence/perception-order-753/receipts/closeout.json",
+  "previous": "records/qwen-evidence/perception-support-752/review/delivered.jsonl",
+  "condition_summary": {
+    "evidence": {
+      "source": "records/qwen-evidence/perception-order-753/gpu/order753/open-evidence",
+      "sha256": "82228fdea509847e622df24db9d3cdcae3b81b2ecb7df97561bc2aafa1f20939",
+      "items": 16,
+      "natural": 14,
+      "input_positions": 24402,
+      "output_tokens": 1660,
+      "seconds": 100.5894155040005,
+      "peak_gib": 17.26427698135376,
+      "first_token_checks": [],
+      "batch_fallback": null
+    },
+    "conclusion": {
+      "source": "records/qwen-evidence/perception-order-753/gpu/order753/open-conclusion",
+      "sha256": "82bdfd22624ffdb0bc4c478633dba361a3fd8465424e2bf46b3de8031583d726",
+      "items": 16,
+      "natural": 7,
+      "input_positions": 24402,
+      "output_tokens": 2746,
+      "seconds": 166.53342027300096,
+      "peak_gib": 17.26427698135376,
+      "first_token_checks": [],
+      "batch_fallback": null
+    },
+    "evidence_masked": {
+      "source": "records/qwen-evidence/perception-order-753/gpu/order753/open-evidence_masked",
+      "sha256": "10bece8b915c25f81dc977861fda82fa386685cf0d1aa7a886c69ab9606f3fbf",
+      "items": 16,
+      "natural": 16,
+      "input_positions": 24402,
+      "output_tokens": 1440,
+      "seconds": 88.69558466400122,
+      "peak_gib": 17.26427698135376,
+      "first_token_checks": [],
+      "batch_fallback": null
+    },
+    "conclusion_masked": {
+      "source": "records/qwen-evidence/perception-order-753/gpu/order753/open-conclusion_masked",
+      "sha256": "a73feec5fb694a2ce3df2cddd7d4f9e4a5d04e9158c1279491c428cabafc3589",
+      "items": 16,
+      "natural": 6,
+      "input_positions": 24402,
+      "output_tokens": 2988,
+      "seconds": 178.26093487400067,
+      "peak_gib": 17.26427698135376,
+      "first_token_checks": [],
+      "batch_fallback": null
+    }
+  },
+  "tokenizer": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+  "checkpoints": {
+    "evidence": "bdc293fd147726017f048eef295f866642e258b92c3cd5b31aa8554315746711",
+    "conclusion": "17b8de2273c27413a1d26c8cb3dd9d7a234df5934e22efe66c17f786f4bc7aa2"
+  },
+  "training_evidence_comparison": {
+    "examples": 288,
+    "slots": {
+      "evidence": 3840,
+      "conclusion": 3840
+    },
+    "tokens_with_eos_across_epochs": 98528
+  },
+  "source_equality": "All 64 original new outputs and 48 older outputs were joined to recorded predictions and original questions. Original new outputs round-tripped through the pinned tokenizer, including stop position and EOS. Same anonymized full-table values and sorted set multiplicities as 752. The blind graders did not see model conditions."
+}
