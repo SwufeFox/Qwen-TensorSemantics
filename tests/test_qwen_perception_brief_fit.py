@@ -8,7 +8,8 @@ import pytest
 import torch
 
 from scripts.qwen_perception_brief_fit import (
-    _check_row_views, _first_difference, _offload_lookup, _source_contrast, _source_preference, _training_views, _view_loss,
+    _check_counterparts, _check_row_views, _first_difference, _offload_lookup, _source_contrast,
+    _source_preference, _training_views, _view_loss,
     caption_loss, load_pairs, main, pair_schedule,
 )
 
@@ -48,6 +49,48 @@ def test_view_equivalence_preserves_labels_nulls_bag_lengths_and_time_order():
         _check_row_views(dict(pair, original=ordered), captions)
     with pytest.raises(ValueError, match='shared caption'):
         _check_row_views(pair, {**captions, ('case', 'changed'): 'Different target.'})
+
+
+def test_reassignment_requires_the_same_values_at_both_orders_and_the_same_prompt():
+    a = dict(axes=[{'labels': ['A', 'B']}], values=[[[0, None], []], [[1, 1], [2]]])
+    b = dict(a, values=a['values'][::-1])
+    x = dict(id='x', counterpart='y', prompt='Describe.', original=a, changed=dict(b, axes=[{'labels': ['B', 'A']}]))
+    y = dict(id='y', counterpart='x', prompt='Describe.', original=b, changed=dict(a, axes=x['changed']['axes']))
+    captions = {('x', 'original'): 'Only B.', ('y', 'original'): 'Only A.'}
+    _check_counterparts([x, y], captions)
+    for bad in [dict(y, counterpart='z'), dict(y, prompt='Other.'), dict(y, changed=x['changed']),
+                dict(y, original=dict(b, values=[[[1, 1], [2]], [[0, 0], []]])),
+                dict(y, original=dict(b, axes=x['changed']['axes']))]:
+        with pytest.raises(ValueError, match='counterpart'):
+            _check_counterparts([x, bad], captions)
+
+
+@pytest.mark.parametrize('target,alternative,position,own,rival', [([7, 6], [7, 9, 8], 1, 6, 9),
+                                                                 ([7], [7, 9], 1, 2, 9),
+                                                                 ([7, 6], [7], 1, 6, 2)])
+def test_counterpart_contrast_uses_only_shared_history_and_both_views(target, alternative, position, own, rival):
+    from transformers import LlamaConfig, LlamaForCausalLM
+
+    with torch.random.fork_rng(devices=[]):
+        torch.manual_seed(756)
+        model = LlamaForCausalLM(LlamaConfig(vocab_size=19, hidden_size=8, intermediate_size=16,
+                                            num_hidden_layers=1, num_attention_heads=2)).eval()
+    tok = SimpleNamespace(eos_token_id=2, encode=lambda text, add_special_tokens: text)
+    rows = {'original': [3, 4], 'changed': [4, 3]}
+    prefixes = {k: model.get_input_embeddings()(torch.tensor(ids)).detach() for k, ids in rows.items()}
+    terms = {}
+    actual = _view_loss(model, tok, prefixes, [11], target, 0., alternative=alternative,
+                        contrast_weight=.125, terms=terms)[0]
+    term = terms['contrast']
+    base = _view_loss(model, tok, prefixes, [11], target, 0.)[0]
+    choices = torch.stack([model(input_ids=torch.tensor([[*r, 11, 7]]), use_cache=False).logits[0, -1, [own, rival]]
+                           for r in rows.values()])
+    expected = torch.nn.functional.cross_entropy(choices, torch.zeros(2, dtype=torch.long)) * .125
+    assert (term['position'], term['own'], term['rival']) == (position, own, rival)
+    torch.testing.assert_close(actual - base, expected)
+    parameter = model.get_output_embeddings().weight
+    torch.testing.assert_close(torch.autograd.grad(actual - base, parameter)[0],
+                               torch.autograd.grad(expected, parameter)[0])
 
 
 @pytest.mark.parametrize('weight', [0., 1.])

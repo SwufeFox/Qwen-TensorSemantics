@@ -1,5 +1,11 @@
 # 原始研究核对
 
+## 显示顺序与观测归属
+
+[Qiu 等，PairCFR，ACL 2024](https://aclanthology.org/2024.acl-long.646/) 研究了成对反事实训练中只盯住编辑位置的风险。他们在分类问题中结合反事实线索和整体特征对齐。我们借用成对干预的思路，把每个行业的完整数据同时做两种变换。行业名和数据一起换位时，整段说明应保持有效。数据移到另一行业名下时，原说明中的相关名称也要变。额外损失只比较两份说明在共同前缀后首次分歧的词元。若模型只学会了选对名称，未见过的关系词和自由说明仍可能出错，这两项需要独立检验。
+
+[Sun 等，Logit Standardization in Knowledge Distillation，CVPR 2024](https://openaccess.thecvf.com/content/CVPR2024/html/Sun_Logit_Standardization_in_Knowledge_Distillation_CVPR_2024_paper.html) 研究了教师与学生输出尺度不一致时的蒸馏。我们用它提醒自己区分分布差异和候选词之间的相对关系。除全词表 KL 外，取两个条件各自前 32 个候选的并集，在同一组词元上分别减去均值并归一化，再比较方向。这个诊断对正的整体倍数与平移不敏感。它只覆盖局部候选，也没有验证生成内容的真实性。
+
 ## 同一张量的不同显示顺序
 
 [TAMO，NeurIPS 2025](https://proceedings.neurips.cc/paper_files/paper/2025/file/2a0a3449c661a33ae093b0825705e150-Paper-Conference.pdf) 用结构保持的行列重排检验表格模型。这里仅允许没有内在次序的行业或测站与完整轨迹一起换位。日期、字段定义、单元格内部的无序性以及国债期限顺序都不改变。如果只换轨迹而保留原名，那就是另一个数值对象，应当允许描述改变。

@@ -1,0 +1,99 @@
+{
+  "registered": "2026-12-16T04:35:19.050180+00:00",
+  "disjoint": [
+    {
+      "scene": "unordered-1986-01-06",
+      "examples": {
+        "name": [
+          "Across both weeks, the widest overall range of individual daily portfolio returns belonged to BusEq.",
+          "Across both weeks, the widest overall range of individual daily portfolio returns belonged to Hlth."
+        ],
+        "relation": [
+          "Considering both weeks together, the range of daily returns for Hlth was narrower than for BusEq.",
+          "Considering both weeks together, the range of daily returns for Hlth was wider than for BusEq."
+        ]
+      }
+    },
+    {
+      "scene": "daily-1986-04-07",
+      "examples": {
+        "name": [
+          "The strongest single-day return of the week came from Smoke.",
+          "The strongest single-day return of the week came from Whlsl."
+        ],
+        "relation": [
+          "The best daily return for Whlsl was lower than the best for Smoke.",
+          "The best daily return for Whlsl was higher than the best for Smoke."
+        ]
+      }
+    },
+    {
+      "scene": "two-fields-1986-07-07",
+      "examples": {
+        "name": [
+          "The largest positive daily gap of the equal-weighted return over the market-cap-weighted return occurred in Smoke.",
+          "The largest positive daily gap of the equal-weighted return over the market-cap-weighted return occurred in Food."
+        ],
+        "relation": [
+          "The largest daily advantage of equal weighting over market-cap weighting for Smoke was larger than the corresponding maximum for Food.",
+          "The largest daily advantage of equal weighting over market-cap weighting for Smoke was smaller than the corresponding maximum for Food."
+        ]
+      }
+    },
+    {
+      "scene": "unordered-1987-01-05",
+      "examples": {
+        "name": [
+          "The biggest individual gain in the first weekly collection came from Games.",
+          "The biggest individual gain in the first weekly collection came from Chems."
+        ],
+        "relation": [
+          "Within the first weekly collection the maximum daily return for Games was higher than the maximum for Chems.",
+          "Within the first weekly collection the maximum daily return for Games was lower than the maximum for Chems."
+        ]
+      }
+    },
+    {
+      "scene": "daily-1987-04-06",
+      "examples": {
+        "name": [
+          "The lowest average daily return over the week belonged to Util.",
+          "The lowest average daily return over the week belonged to BusEq."
+        ],
+        "relation": [
+          "The average daily return for BusEq over the week was higher than the average for Util.",
+          "The average daily return for BusEq over the week was lower than the average for Util."
+        ]
+      }
+    },
+    {
+      "scene": "two-fields-1987-07-06",
+      "examples": {
+        "name": [
+          "Across industries and dates, the single highest return in the equal-weighted field came from Steel.",
+          "Across industries and dates, the single highest return in the equal-weighted field came from Fin."
+        ],
+        "relation": [
+          "The largest daily return in the equal-weighted field for Steel was higher than the peak for Fin.",
+          "The largest daily return in the equal-weighted field for Steel was lower than the peak for Fin."
+        ]
+      }
+    }
+  ],
+  "train": [
+    "unordered-2010-04-19/original",
+    "unordered-2005-04-25/original",
+    "unordered-2007-08-06/original",
+    "daily-2002-01-28/original",
+    "daily-2003-10-13/original",
+    "daily-2005-12-05/original",
+    "two-fields-2010-04-05/original",
+    "two-fields-2003-08-04/original",
+    "two-fields-2009-08-03/original",
+    "tr-0143/original",
+    "tr-0379/original",
+    "tr-0415/original"
+  ],
+  "training_selection": "Only original worlds. First three physical ids per layout under SHA256 of 756| plus id.",
+  "method": "Both correct options on original and changed evidence are verified. Score first differing BPE token at shared prefix in each layout, without giving candidates to generation. Two nominal candidates and a separate unseen qualitative predicate comparison on the same trajectories. Last daily mean criterion scores negative means. Neither choice score is task accuracy."
+}

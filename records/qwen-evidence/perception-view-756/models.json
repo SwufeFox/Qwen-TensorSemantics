@@ -1,0 +1,124 @@
+{
+  "utc": "2026-12-16T05:20:47.809003+00:00",
+  "adapters": {
+    "grid_kl": {
+      "path": "records/qwen-evidence/perception-view-756/gpu/fit756/grid_kl/language.pt",
+      "sha256": "f3e1e89999b304c93f59fa10ffbb53974d3861ae977e889b95ba632ceedd86b7",
+      "initial": "40c9466113c564674684baa82115fe10dfe343123ce4788be2404a4a272ea3a3",
+      "steps": 176,
+      "trainable": 1277952,
+      "positions": 591366,
+      "prompts": 564424,
+      "targets": 27294,
+      "peak": 17928344576,
+      "seconds": 539.0341686909994,
+      "clipped": 156,
+      "fields": [
+        "ce",
+        "kl",
+        "paired_penalty",
+        "mean_two_margins",
+        "both_positive_fraction"
+      ],
+      "quarters": [
+        [
+          1.1051487638191744,
+          0.059484483526003634,
+          0.6714685741774734,
+          3.604370104995641,
+          0.75
+        ],
+        [
+          0.7881730236113071,
+          0.044229733969338915,
+          0.48821022431212807,
+          2.4380326785824518,
+          0.6818181818181818
+        ],
+        [
+          0.717436876825311,
+          0.047429095382209525,
+          0.41159561716546933,
+          2.564985790035941,
+          0.75
+        ],
+        [
+          0.6889071623710069,
+          0.04900182662955062,
+          0.4757715711577935,
+          2.393821043047038,
+          0.7045454545454546
+        ]
+      ]
+    },
+    "grid_contrast": {
+      "path": "records/qwen-evidence/perception-view-756/gpu/fit756/grid_contrast/language.pt",
+      "sha256": "5565120a174bcb46688948fe1b9d41a242214944531c2b2f14d35e471c445d0e",
+      "initial": "40c9466113c564674684baa82115fe10dfe343123ce4788be2404a4a272ea3a3",
+      "steps": 176,
+      "trainable": 1277952,
+      "positions": 591366,
+      "prompts": 564424,
+      "targets": 27294,
+      "peak": 17928344576,
+      "seconds": 403.0512613369981,
+      "clipped": 161,
+      "fields": [
+        "ce",
+        "kl",
+        "paired_penalty",
+        "mean_two_margins",
+        "both_positive_fraction"
+      ],
+      "quarters": [
+        [
+          1.1357829536903987,
+          0.0614152782257985,
+          0.6842426075486988,
+          3.7118031111630527,
+          0.7272727272727273
+        ],
+        [
+          0.8253885575316169,
+          0.045812555186619815,
+          0.5010917726467276,
+          2.6704545590010556,
+          0.6818181818181818
+        ],
+        [
+          0.7585690996863625,
+          0.05099668852265247,
+          0.36573932761542544,
+          3.430752844973044,
+          0.7045454545454546
+        ],
+        [
+          0.7239752953702753,
+          0.05333319410089065,
+          0.56041927478041,
+          2.9293323877182873,
+          0.7045454545454546
+        ]
+      ]
+    }
+  },
+  "base": {
+    "base": "Qwen/Qwen3.5-9B",
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "numeric_sha256": "efea32248bbe1077fa71377874722e74253839a184bd0e298850a308aa71b12d",
+    "numeric": "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt"
+  },
+  "controlled": {
+    "identical_steps": 176,
+    "input_assignments": true,
+    "views": true,
+    "labels": true,
+    "native_lr_exact": true,
+    "initial_outputs_identical": true,
+    "independent_local_cosine_max_abs": 1.3552527156068805e-20,
+    "independent_local_cosine_not_bit_equal": 5,
+    "lr_comparison_note": "Independent Windows vs Colab scalar math relative tolerance 1e-14. Actual GPU schedules compared exactly, all 176 steps including both endpoints."
+  },
+  "default_changed": false,
+  "selection": "fixed final step for both, no validation-based selection"
+}

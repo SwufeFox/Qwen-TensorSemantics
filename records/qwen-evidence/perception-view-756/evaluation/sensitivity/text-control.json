@@ -1,0 +1,6 @@
+{
+  "timing": "Added after the training logs and frozen numerical generation lengths were known, before viewing 756 free answer grades or any of the continuation results.",
+  "question": "Does the same unadapted Qwen already choose the correct continuation when the identical full measurement grid is written in its own decimal tokens?",
+  "scope": "Use the 12 preregistered training cases and all six held-out nominal windows, both assignments and both orders, with names and distinct qualitative predicates scored separately. No statements provided during free generation. Reuse the raw numerical predictions. No new optimization, retries chosen by score, or supervised answer selection.",
+  "comparison": "Only the two frozen conditions isolate the input representation. Compare uncalibrated first-difference logit preferences and raw top-1, including ties. A weak native reference limits attribution of failure to the numerical interface. A positive result is local to the supplied histories. This is a supplementary diagnostic, not a main endpoint."
+}

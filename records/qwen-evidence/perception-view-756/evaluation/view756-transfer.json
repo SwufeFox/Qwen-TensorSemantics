@@ -1,0 +1,92 @@
+[
+  {
+    "name": "view756-infer-grid_kl",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-view-756/panel",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "384",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--out",
+      "output/decoder-746/transfer756/grid_kl",
+      "--language",
+      "output/decoder-746/fit756/grid_kl/language.pt"
+    ],
+    "requires": [
+      "output/decoder-746/transfer756/grid_kl/summary.json",
+      "output/decoder-746/transfer756/grid_kl/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "view756-infer-grid_contrast",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-view-756/panel",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "384",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--out",
+      "output/decoder-746/transfer756/grid_contrast",
+      "--language",
+      "output/decoder-746/fit756/grid_contrast/language.pt"
+    ],
+    "requires": [
+      "output/decoder-746/transfer756/grid_contrast/summary.json",
+      "output/decoder-746/transfer756/grid_contrast/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "view756-infer-masked",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-view-756/panel",
+      "--split",
+      "test",
+      "--arm",
+      "place_blank",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "384",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--out",
+      "output/decoder-746/transfer756/masked",
+      "--language",
+      "output/decoder-746/fit756/grid_contrast/language.pt"
+    ],
+    "requires": [
+      "output/decoder-746/transfer756/masked/summary.json",
+      "output/decoder-746/transfer756/masked/predictions.jsonl"
+    ],
+    "telemetry": true
+  }
+]

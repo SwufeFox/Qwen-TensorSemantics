@@ -1,5 +1,6 @@
 """Align a Qwen language block or its compact numerical input to source-matched or decorrelated captions."""
 import argparse
+from collections import Counter
 from contextlib import nullcontext
 import hashlib
 import json
@@ -129,8 +130,29 @@ def _check_row_views(pair, captions):
         raise ValueError('row permutation changed measurements or metadata')
 
 
-def _view_loss(lm, tokenizer, prefixes, suffix, caption, weight):
+def _check_counterparts(pairs, captions):
+    """The negative must be another assignment of these same complete rows."""
+    index = {p['id']: p for p in pairs}
+    for pair in pairs:
+        other = index.get(pair.get('counterpart'))
+        if (other is None or other.get('counterpart') != pair['id'] or not pair.get('prompt')
+                or pair['prompt'] != other.get('prompt')
+                or captions[pair['id'], 'original'] == captions[other['id'], 'original']):
+            raise ValueError('expected reciprocal counterparts with one prompt and distinct captions')
+        for w in WORLDS:
+            a, b = pair[w], other[w]
+            if (a['values'] == b['values'] or dict(a, values=b['values']) != b
+                    or Counter(map(json.dumps, a['values'])) != Counter(map(json.dumps, b['values']))):
+                raise ValueError('counterpart must reassign complete rows at fixed axes')
+
+
+def _view_loss(lm, tokenizer, prefixes, suffix, caption, weight, *, alternative=None, contrast_weight=0., terms=None):
     ids = tokenizer.encode(caption, add_special_tokens=False)
+    if alternative is not None:
+        other = tokenizer.encode(alternative, add_special_tokens=False)
+        position = _first_difference(ids, other)
+        own = ids[position] if position < len(ids) else tokenizer.eos_token_id
+        rival = other[position] if position < len(other) else tokenizer.eos_token_id
     distributions = []
     losses = []
     for world in WORLDS:
@@ -138,11 +160,19 @@ def _view_loss(lm, tokenizer, prefixes, suffix, caption, weight):
         log_probs = F.log_softmax(logits, dim=-1)
         del logits
         losses.append(F.nll_loss(log_probs, labels))
-        distributions.append(log_probs if weight else log_probs.detach())
+        distributions.append(log_probs if weight or contrast_weight else log_probs.detach())
     # Half the sum of the two directed KLs, averaged over aligned positions including EOS.
     p, q = distributions
     divergence = ((p.exp() - q.exp()) * (p - q)).sum() / (2 * labels.numel())
     objective = (losses[0] + losses[1]) / 2 + weight * divergence
+    if alternative is not None:
+        # Histories are identical up to this position. Normalization cancels in log odds.
+        odds = torch.stack([d[position, rival] - d[position, own] for d in distributions])
+        penalty = F.softplus(odds).mean()
+        objective = objective + contrast_weight * penalty
+        if terms is not None:
+            terms['contrast'] = dict(position=position, own=own, rival=rival, penalty=penalty.item(),
+                                     margins=(-odds).detach().tolist())
     return objective, losses, divergence, labels.numel()
 
 
@@ -213,6 +243,11 @@ def run(args):
         raise ValueError('contrastive training requires two captions per object pair')
     pairs, captions = load_pairs(args.objects, args.captions, published_captions)
     view_kl = getattr(args, 'view_kl', None)
+    contrast_weight = getattr(args, 'counterpart_weight', None)
+    if contrast_weight is not None:
+        if view_kl is None or not math.isfinite(contrast_weight) or contrast_weight < 0:
+            raise ValueError('counterpart weight requires view KL and a finite nonnegative weight')
+        _check_counterparts(pairs, captions)
     recompute = getattr(args, 'recompute_language', False)
     offload = getattr(args, 'offload_embeddings', False)
     if offload and args.arm != 'place':
@@ -238,6 +273,9 @@ def run(args):
         config['offload_embeddings'] = True
     if view_kl is not None:
         config.update(view_kl=view_kl, objective='equal-view caption CE plus symmetric KL including EOS')
+        if contrast_weight is not None:
+            config.update(counterpart_weight=contrast_weight)
+            config['objective'] += ' plus paired first-divergence logit contrast'
     if first_difference:
         config.update(first_difference=True, objective='full-vocabulary CE at the first different caption token')
     layer = getattr(args, 'language_layer', MARKET_LAYERS[-1])
@@ -365,8 +403,12 @@ def run(args):
                     p.requires_grad_(True)
             terms = {}
             if view_kl is not None:
+                alternative = captions[pair['counterpart'], 'original'] if contrast_weight is not None else None
                 objective, losses, divergence, tokens = _view_loss(
-                    lm, tokenizer, prefixes, suffix, captions[pair['id'], 'original'], view_kl)
+                    lm, tokenizer, prefixes, suffix, captions[pair['id'], 'original'], view_kl,
+                    alternative=alternative, contrast_weight=contrast_weight or 0., terms=terms)
+                if alternative is not None:
+                    terms['contrast']['counterpart'] = pair['counterpart']
                 objective.backward()
                 terms.update(view_divergence=divergence.item(), loss=objective.item())
                 for world, loss in zip(WORLDS, losses, strict=True):
@@ -457,6 +499,8 @@ def main():
                        help='predict only the first token that differs after the common caption prefix')
     modes.add_argument('--view-kl', type=float, metavar='WEIGHT',
                        help='require identical captions on nominal row permutations and add symmetric KL')
+    parser.add_argument('--counterpart-weight', type=float, metavar='WEIGHT',
+                        help='with --view-kl, contrast the first different token of row-reassignment counterparts')
     parser.add_argument('--recompute-language', action='store_true',
                         help='recompute decoder blocks from the adapted layer during backward')
     parser.add_argument('--offload-embeddings', action='store_true',

@@ -1,0 +1,123 @@
+{
+  "receipts": {
+    "base": {
+      "verified": 3,
+      "binding": "records/qwen-evidence/perception-view-756/evaluation/view756-base-selection.json",
+      "plan": "records/qwen-evidence/perception-view-756/evaluation/view756-base.json",
+      "receipt": "records/qwen-evidence/perception-view-756/receipts/view756-base.json",
+      "seconds": 287.198029756546
+    },
+    "grid_kl": {
+      "verified": 5,
+      "binding": "records/qwen-evidence/perception-view-756/evaluation/view756-grid_kl-selection.json",
+      "plan": "records/qwen-evidence/perception-view-756/evaluation/view756-grid_kl.json",
+      "receipt": "records/qwen-evidence/perception-view-756/receipts/view756-grid_kl.json",
+      "seconds": 560.2408695220947
+    },
+    "grid_contrast": {
+      "verified": 5,
+      "binding": "records/qwen-evidence/perception-view-756/evaluation/view756-grid_contrast-selection.json",
+      "plan": "records/qwen-evidence/perception-view-756/evaluation/view756-grid_contrast.json",
+      "receipt": "records/qwen-evidence/perception-view-756/receipts/view756-grid_contrast.json",
+      "seconds": 424.23691606521606
+    },
+    "transfer": {
+      "verified": 9,
+      "binding": "records/qwen-evidence/perception-view-756/evaluation/view756-transfer-selection.json",
+      "plan": "records/qwen-evidence/perception-view-756/evaluation/view756-transfer.json",
+      "receipt": "records/qwen-evidence/perception-view-756/receipts/view756-transfer.json",
+      "seconds": 641.3981375694275
+    },
+    "continuations": {
+      "verified": 2,
+      "binding": "records/qwen-evidence/perception-view-756/evaluation/view756-continuations-selection.json",
+      "plan": "records/qwen-evidence/perception-view-756/evaluation/view756-continuations.json",
+      "receipt": "records/qwen-evidence/perception-view-756/receipts/view756-continuations.json",
+      "seconds": 278.1872580051422
+    },
+    "history": {
+      "verified": 2,
+      "binding": "records/qwen-evidence/perception-view-756/evaluation/view756-history-selection.json",
+      "plan": "records/qwen-evidence/perception-view-756/evaluation/view756-history.json",
+      "receipt": "records/qwen-evidence/perception-view-756/receipts/view756-history.json",
+      "seconds": 287.2520935535431
+    },
+    "text": {
+      "verified": 2,
+      "binding": "records/qwen-evidence/perception-view-756/evaluation/view756-text-selection.json",
+      "plan": "records/qwen-evidence/perception-view-756/evaluation/view756-text.json",
+      "receipt": "records/qwen-evidence/perception-view-756/receipts/view756-text.json",
+      "seconds": 83.16450643539429
+    },
+    "digits": {
+      "verified": 2,
+      "binding": "records/qwen-evidence/perception-view-756/evaluation/view756-digits-selection.json",
+      "plan": "records/qwen-evidence/perception-view-756/evaluation/view756-digits.json",
+      "receipt": "records/qwen-evidence/perception-view-756/receipts/view756-digits.json",
+      "seconds": 220.18970608711243
+    },
+    "digits-text": {
+      "verified": 2,
+      "binding": "records/qwen-evidence/perception-view-756/evaluation/view756-digits-text-selection.json",
+      "plan": "records/qwen-evidence/perception-view-756/evaluation/view756-digits-text.json",
+      "receipt": "records/qwen-evidence/perception-view-756/receipts/view756-digits-text.json",
+      "seconds": 68.17029166221619
+    },
+    "both": {
+      "verified": 2,
+      "binding": "records/qwen-evidence/perception-view-756/evaluation/view756-both-selection.json",
+      "plan": "records/qwen-evidence/perception-view-756/evaluation/view756-both.json",
+      "receipt": "records/qwen-evidence/perception-view-756/receipts/view756-both.json",
+      "seconds": 220.21351289749146
+    },
+    "both-text": {
+      "verified": 2,
+      "binding": "records/qwen-evidence/perception-view-756/evaluation/view756-both-text-selection.json",
+      "plan": "records/qwen-evidence/perception-view-756/evaluation/view756-both-text.json",
+      "receipt": "records/qwen-evidence/perception-view-756/receipts/view756-both-text.json",
+      "seconds": 69.17414450645447
+    }
+  },
+  "execution_seconds": 3139.4254660606384,
+  "verified_files": 36,
+  "boot_seconds": 83.51964235305786,
+  "hardware": "NVIDIA L4, 23034 MiB, 580.82.07",
+  "account_at_launch": {
+    "utc": "2026-12-16T04:55:40.118020+00:00",
+    "usage": [
+      "Current balance: 733.15 compute units",
+      "Usage rate: 2.73/hr",
+      "Active assignments: 1"
+    ]
+  },
+  "after_jobs": {
+    "utc": "2026-12-16T06:11:51.051602+00:00",
+    "usage": [
+      "Current balance: 729.74 compute units",
+      "Usage rate: 2.73/hr",
+      "Active assignments: 1"
+    ]
+  },
+  "default_changed": false,
+  "interruption": "records/qwen-evidence/perception-view-756/evaluation/reconnect.json",
+  "requests": "records/qwen-evidence/perception-view-756/evaluation/allocation-attempts.json",
+  "account_before": {
+    "utc": "2026-12-16T04:23:11.034853+00:00",
+    "usage": [
+      "Current balance: 733.15 compute units",
+      "Usage rate: 0.00/hr",
+      "Active assignments: 0"
+    ]
+  },
+  "released": true,
+  "after_release": {
+    "utc": "2026-12-16T06:12:37.961259+00:00",
+    "usage": [
+      "Current balance: 729.74 compute units",
+      "Usage rate: 0.00/hr",
+      "Active assignments: 0"
+    ]
+  },
+  "account_delta_cu": 3.41,
+  "notes": "Account delta includes boot, waiting and recovery. Colab may settle usage later. Hardware was a temporary L4 after A100 requests failed. One session handle recovered via the CLI library after the client pruned it; no replacement allocation or training retry. No A100 was released."
+}

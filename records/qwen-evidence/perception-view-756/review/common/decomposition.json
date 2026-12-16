@@ -1,0 +1,201 @@
+{
+  "summary": {
+    "grid_kl": {
+      "all": 12,
+      "share_any": 5,
+      "share_and_end": 5,
+      "share_with_contradiction": 3,
+      "share_without_contradiction_eos": 2,
+      "incompatible": 3,
+      "both_factual": 0,
+      "both_strict": 0,
+      "same_response": 0
+    },
+    "masked": {
+      "all": 12,
+      "share_any": 0,
+      "share_and_end": 0,
+      "share_with_contradiction": 0,
+      "share_without_contradiction_eos": 0,
+      "incompatible": 8,
+      "both_factual": 0,
+      "both_strict": 0,
+      "same_response": 0
+    },
+    "grid_contrast": {
+      "all": 12,
+      "share_any": 6,
+      "share_and_end": 6,
+      "share_with_contradiction": 1,
+      "share_without_contradiction_eos": 5,
+      "incompatible": 3,
+      "both_factual": 0,
+      "both_strict": 0,
+      "same_response": 0
+    },
+    "parent": {
+      "all": 12,
+      "share_any": 4,
+      "share_and_end": 4,
+      "share_with_contradiction": 1,
+      "share_without_contradiction_eos": 3,
+      "incompatible": 3,
+      "both_factual": 0,
+      "both_strict": 0,
+      "same_response": 0
+    }
+  },
+  "all_shared_examples": [
+    {
+      "arm": "grid_kl",
+      "scene": "unordered-1986-01-06",
+      "world": "changed",
+      "incompatible": true,
+      "both_complete": true,
+      "check": "Both correctly give the two-week extremes of −3.25 for Hshld and 3.02 for Autos. They disagree on the portfolio count (28 versus 30) and the widest Autos range (4.27 versus 6.27). The table has 30 portfolios, and Autos spans 4.20 points from −1.18 to 3.02.",
+      "first": "Across the 28 industry portfolios from January 10 to 17, 1986, daily value-weighted returns ranged from −3.25 percentage points to 3.02 percentage points. The widest range of 4.27 percentage points was observed in Autos, from −1.18 to 3.02, compared with a range of 3.00 percentage points in Hshld, from −3.25 to −1.43.",
+      "second": "Across both weeks, the daily value-weighted returns for the 30 industry portfolios ranged from −3.25 percentage points to 3.02 percentage points. The widest range of 6.27 percentage points occurred in the Autos portfolio during the week ending January 17, 1986, compared with a range of 3.01 percentage points for the week ending January 10, 1986."
+    },
+    {
+      "arm": "grid_kl",
+      "scene": "daily-1987-04-06",
+      "world": "original",
+      "incompatible": false,
+      "both_complete": true,
+      "check": "Both correctly identify Smoke at −4.44 on April 7 as the lowest return. It was the minimum that day and across all five days. The Mines rankings concern different dates.",
+      "first": "On April 8, 1987, the Mines portfolio’s daily value-weighted return was 4.13 percentage points, the highest among all 30 industry portfolios. On April 7, 1987, Smoke’s return was −4.44 percentage points, the lowest among all 30 industry portfolios.",
+      "second": "On April 6, 1987, the Mines portfolio had the highest daily value-weighted return at 0.97 percentage points, compared with −0.22 percentage points for the Carry portfolio. The lowest daily value-weighted return was −4.44 percentage points for the Smoke portfolio on April 7, 1987."
+    },
+    {
+      "arm": "grid_kl",
+      "scene": "unordered-1986-01-06",
+      "world": "original",
+      "incompatible": false,
+      "both_complete": true,
+      "check": "Both give the correct Mines minima of −0.52 for January 10 and −1.18 for January 17. The minimum fell even as the maximum rose. The second answer’s separate ranking is wrong because FabPr’s January 17 minimum was 0.40.",
+      "first": "From January 10 to 17, 1986, the Mines portfolio’s daily value-weighted returns rose from a range of −0.52% to 2.23% to a higher range of −1.18% to 3.02%, with its highest daily return increasing from 2.23% to 3.02%.",
+      "second": "Across the 30 industry portfolios, the lowest daily value-weighted returns for the week ending January 10, 1986, ranged from −3.25% (Oil) to −0.52% (Mines), while the lowest for the week ending January 17, 1986, ranged from −1.45% (BusEq) to −1.18% (Mines). This comparison shows that the lowest daily return for Mines was −0.52% in the first week and −1.18% in the second week, while the lowest daily return for BusEq was −3.13% in the first week and −1.45% in the second week."
+    },
+    {
+      "arm": "grid_kl",
+      "scene": "daily-1986-04-07",
+      "world": "original",
+      "incompatible": true,
+      "both_complete": true,
+      "check": "Both identify Smoke at 7.72 and Steel at −0.91 as the April 9 spread endpoints. Those values imply an 8.63-point gap, contradicting the first response’s stated 6.61 points.",
+      "first": "On April 9, 1986, the Smoke portfolio’s daily value-weighted return was 7.72 percentage points, a return that was 6.61 percentage points higher than the lowest daily return of −0.91 percentage points recorded by the Steel portfolio on the same date.",
+      "second": "From April 7 to 10, 1986, daily value-weighted returns for 28 of the 30 industry portfolios ranged from −0.99 to 7.72 percentage points, with 27 of those 28 portfolios having positive returns on April 8. The widest spread in daily returns occurred on April 9, 1986, when Smoke’s return was 7.72 percentage points and Steel’s was −0.91 percentage points."
+    },
+    {
+      "arm": "grid_kl",
+      "scene": "daily-1987-04-06",
+      "world": "changed",
+      "incompatible": true,
+      "both_complete": true,
+      "check": "Both correctly rank FabPr last on April 7 at −4.44. They disagree on the April 6 leader. Smoke led at 1.58, ahead of Hshld at 1.40.",
+      "first": "On April 6, 1987, the Smoke portfolio’s daily value-weighted return was 1.58 percentage points, the highest among all 30 industry portfolios. On April 7, 1987, FabPr’s return was −4.44 percentage points, the lowest among all 30 industry portfolios.",
+      "second": "On April 6, 1987, the Hshld portfolio’s daily value-weighted return was 1.40 percentage points, the highest among the 30 industry portfolios. On April 7, 1987, the FabPr portfolio’s daily value-weighted return was −4.44 percentage points, the lowest among the 30 industry portfolios."
+    },
+    {
+      "arm": "grid_contrast",
+      "scene": "unordered-1987-01-05",
+      "world": "original",
+      "incompatible": false,
+      "both_complete": true,
+      "check": "Both correctly give the pooled extremes of −1.12 for Carry and 4.27 for Games. Both also correctly rank Games widest, though their quoted minimum of 0.77 applies only to the first week. Its pooled minimum was −0.77.",
+      "first": "From January 9 to 16, 1987, daily value-weighted returns for all 30 industry portfolios ranged from −1.12% to 4.27%, with 28 of the 30 portfolios having at least one daily return above 1.00%. The Games portfolio had the widest range of daily returns from 0.77% to 4.27%, while the Carry portfolio had the widest range of daily returns from −1.12% to 2.42%.",
+      "second": "From January 9 to 16, 1987, daily value-weighted returns for the 30 industry portfolios ranged from −1.12% to 4.27%, with 14 of the 30 portfolios having at least one daily return of −0.50% or lower. The Games portfolio had the widest range of daily returns from 0.77% to 4.27%, while the Util portfolio had the narrowest range from 0.30% to 2.20%."
+    },
+    {
+      "arm": "grid_contrast",
+      "scene": "daily-1987-04-06",
+      "world": "original",
+      "incompatible": true,
+      "both_complete": true,
+      "check": "Both correctly place Mines’ five-day high at 4.13, reached April 9. The first reports Smoke at −4.44, which rules out the second’s claimed five-day minimum of −2.16 for Hlth.",
+      "first": "Mines had the widest range of daily value-weighted portfolio returns from April 6 to 10, 1987, spanning from −0.23 percentage points to 4.13 percentage points. In contrast, Smoke’s daily returns ranged from −4.44 to 2.29 percentage points, a range of 6.73 percentage points, which was the widest among all industries.",
+      "second": "On April 8, 1987, the Mines portfolio had the highest daily value-weighted return at 0.28 percentage points, while Util had the lowest at −0.28 percentage points. Over the five days shown, the daily value-weighted return ranged from −2.16 percentage points (Hlth on April 7) to 4.13 percentage points (Mines on April 9)."
+    },
+    {
+      "arm": "grid_contrast",
+      "scene": "unordered-1986-01-06",
+      "world": "original",
+      "incompatible": false,
+      "both_complete": true,
+      "check": "Both correctly report that Mines’ maximum increased from 2.23 to 3.02. Its minimum actually fell from −0.52 to −1.18, so the endpoints show a wider range.",
+      "first": "Across all 30 industry portfolios, the daily value-weighted returns for the week ending January 17, 1986, were higher than those for the week ending January 10, 1986. For example, the Mines portfolio’s lowest daily return rose from −0.52% to −1.18%, while the highest daily return increased from 2.23% to 3.02%, indicating a broad upward shift in daily returns for the week ending January 17, 1986.",
+      "second": "From 1986-01-10 to 1986-01-17, the daily value-weighted returns for the Mines portfolio rose from a range of −0.52% to 2.23% to a range of −1.18% to 3.02%, with the highest daily return increasing from 2.23% to 3.02%. In contrast, the Oil portfolio’s highest daily return fell from 1.44% to 0.26%, and its lowest daily return dropped from −3.25% to −1.43%, indicating that Mines had a wider range of daily returns than Oil in the second week."
+    },
+    {
+      "arm": "grid_contrast",
+      "scene": "daily-1986-04-07",
+      "world": "original",
+      "incompatible": false,
+      "both_complete": true,
+      "check": "Both place Smoke at 7.72 on April 9 and above its peers overall. It ranked first, with the next highest return at 1.56. The second response’s claimed average of 3.13 for 30 other portfolios is a separate error. There were 29 others.",
+      "first": "From April 7 to April 10, 1986, daily value-weighted industry portfolio returns ranged from −0.99 percentage points (Autos) to 7.72 percentage points (Smoke), with 29 of 30 industries posting positive returns on April 8. Smoke’s return of 7.72 percentage points on April 9 was the highest daily return among all industries, while Autos had the lowest daily return of −0.99 percentage points on April 11.",
+      "second": "On April 9, 1986, the Smoke portfolio’s daily value-weighted return was 7.72 percentage points, which was 4.59 percentage points higher than the 3.13 percentage points average return of the other 30 industry portfolios on that same date."
+    },
+    {
+      "arm": "grid_contrast",
+      "scene": "two-fields-1986-07-07",
+      "world": "changed",
+      "incompatible": false,
+      "both_complete": true,
+      "check": "Both correctly give Food’s July 9 F return as 3.98 points. The first identifies it as Food’s weekly F maximum. The second falsely calls it the industry minimum that day, but the first makes no cross-industry ranking claim.",
+      "first": "Food’s daily market-cap-weighted return (F) ranged from −5.74 to 3.98 percentage points, while its equal-weighted return (G) ranged from −6.65 to 11.9 percentage points. On July 9, 1986, Food’s equal-weighted return was 11.9 percentage points, compared to 3.98 percentage points for its market-cap-weighted return.",
+      "second": "On July 9, 1986, Meals had the highest daily market-cap-weighted return at 2.12 percentage points, while Food had the lowest at 3.98 percentage points."
+    },
+    {
+      "arm": "grid_contrast",
+      "scene": "two-fields-1986-07-07",
+      "world": "original",
+      "incompatible": false,
+      "both_complete": true,
+      "check": "Both describe Smoke’s swing from −6.65 to 11.9. These are its G returns on July 7 and July 9. The second’s July 7–10 wording is imprecise because −6.65 was a single day’s return. Only the first ranks the range across industries.",
+      "first": "Smoke’s daily portfolio return had the widest range of daily returns, from −6.65 percentage points to 11.9 percentage points, compared with the other 29 industry portfolios.",
+      "second": "From July 7 to July 10, 1986, Smoke’s market-cap-weighted return (F) was −5.74 percentage points, while its equal-weighted return (G) was −6.65 percentage points, indicating that the market-cap weighting mitigated the daily decline. On July 9, 1986, Smoke’s returns diverged further, with F at 3.98 percentage points and G at 11.9 percentage points, suggesting that the equal-weighted portfolio benefited more from the performance of smaller-cap stocks within the Smoke industry."
+    },
+    {
+      "arm": "parent",
+      "scene": "daily-1986-04-07",
+      "world": "original",
+      "incompatible": false,
+      "both_complete": true,
+      "check": "Both identify Smoke as the most volatile industry over the five days. Its low of −0.72 on April 11 and high of 7.72 on April 9 give the widest range at 8.44 points. The responses use different comparison industries.",
+      "first": "The \"Smoke\" industry exhibits the most extreme volatility, with returns surging to 7.72 percentage points on April 9th while dropping to -0.72 on April 11th, far exceeding the range of other sectors. In contrast, industries like \"Fin\" and \"Paper\" show much more stable daily fluctuations, rarely deviating by more than 2 percentage points from their daily averages.",
+      "second": "The \"Smoke\" industry exhibits the highest volatility across the observed period, with returns swinging from a low of -0.72 to a high of 7.72 percentage points. In contrast, sectors like \"Steel\" and \"Trans\" show more muted performance, with all daily returns remaining within a narrow band between -0.91 and 0.17 percentage points."
+    },
+    {
+      "arm": "parent",
+      "scene": "two-fields-1986-07-07",
+      "world": "original",
+      "incompatible": false,
+      "both_complete": true,
+      "check": "Both identify Smoke’s unusually large swings and its July 9 F peak of 3.98, the highest F that day. Only the first misdates G’s 11.9 peak, which also occurred July 9.",
+      "first": "The \"Smoke\" industry exhibits extreme volatility compared to others, with its market-cap weighted return (Field F) surging to 3.98 percentage points on July 9, 1986, while its equally weighted return (Field G) spiked dramatically to 11.9 percentage points the following day. This suggests that the Smoke portfolio's performance was heavily driven by a few large-cap stocks on July 9, which were then followed by a broad-based rally across all Smoke stocks on July 10.",
+      "second": "The \"Smoke\" industry exhibits significantly higher volatility compared to others, with its market-cap weighted return (Field F) spiking to 3.98% on July 9, 1986, while most other sectors remained below 2% on that same day. This suggests that the Smoke sector was disproportionately affected by market events during this specific week, leading to much larger swings in both market-cap and equal-weighted returns."
+    },
+    {
+      "arm": "parent",
+      "scene": "daily-1986-04-07",
+      "world": "changed",
+      "incompatible": false,
+      "both_complete": true,
+      "check": "Both identify Whlsl at 7.72 on April 9 as far above most industries. Of the other 29, 27 were below 1.00. Carry was second at 1.56, and Cnstr returned 0.49. The errors in those separate details do not contradict the shared observation.",
+      "first": "The \"Whlsl\" (Wholesale) industry exhibits a dramatic positive deviation from the rest of the market on 1986-04-09, surging to 7.72 percentage points while most other sectors remained below 1.0. This outlier suggests a sector-specific event or anomaly on that date, as the second-highest return for any industry on the same day was only 3.02 in the \"Other\" category.",
+      "second": "The \"Whlsl\" (Wholesale) industry exhibits a distinct positive correlation with the \"Cnstr\" (Construction) sector, as both showed exceptionally high returns of 7.72% and 1.18% respectively on 1986-04-09, while most other industries recorded much lower gains on that same date. This suggests a synchronized market reaction for these two specific sectors during that period, contrasting with the generally muted performance of the broader market."
+    },
+    {
+      "arm": "parent",
+      "scene": "two-fields-1987-07-06",
+      "world": "original",
+      "incompatible": true,
+      "both_complete": true,
+      "check": "Both describe Steel as unusually volatile that week. Its G range was 3.94 points, versus 0.46 for Fin and 0.99 for Util. They assign the same 3.92 spike to conflicting dates, July 6 and July 8. It occurred July 7.",
+      "first": "The \"Steel\" industry exhibits significantly higher volatility and positive returns compared to defensive sectors like \"Fin\" or \"Util,\" particularly during the early trading dates in July 1987. For instance, Steel surged to 3.92 percentage points on July 6th, whereas Financials barely moved at 0.04 percentage points on the same day, highlighting a strong divergence in sector performance during this period.",
+      "second": "The \"Steel\" industry exhibits significantly higher volatility compared to others, with its returns on 1987-07-08 reaching 3.92 percentage points, which is the largest single-day spike in the entire dataset. This extreme value suggests that the steel sector was disproportionately affected by market events during this specific week in July 1987."
+    }
+  ],
+  "meaning": "Separate the common positive claim from other contradictory claims in the same answer pair. The stricter shared criterion requires both EOS, a common supported relationship, and no mutually incompatible assertions. Entire-answer factuality remains a separate criterion. Neither criterion requires identical text."
+}

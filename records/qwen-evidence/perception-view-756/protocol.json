@@ -1,0 +1,43 @@
+{
+  "utc": "2026-12-16T04:30:01.813708+00:00",
+  "objective": "Can supervision on changed evidence increase the reliability and data specificity of open descriptions without making them depend on nominal row order? General next-token training only; no classification head, data selection by query, task label or inferred answer at inference.",
+  "prior": "records/qwen-evidence/perception-view-755/protocol.json",
+  "frozen": {
+    "base": "Qwen/Qwen3.5-9B",
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "numeric_sha256": "efea32248bbe1077fa71377874722e74253839a184bd0e298850a308aa71b12d",
+    "numeric": "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt"
+  },
+  "source": {
+    "records/qwen-evidence/perception-view-755/fit/pairs.jsonl": "ae4056c9c707817fcbee8c7552110eaf007d8ceedf73a451224acea3f9e63dd3",
+    "records/qwen-evidence/perception-view-755/fit/captions.jsonl": "1ea70e3ac8241edb67b21c9f7ba2b069da5f6969d64f1a6d3babe1cb5b807e89"
+  },
+  "design": "All 88 complete objects in 755, two nominal row orders per object. Also reassign each full trajectory including its mask and bag lengths under a fixed-point-free cycle of nominal labels and update all label mentions in the checked training caption. Resolve full-form industry aliases to the existing short labels identically on both sides. No other changes to targets. This changes which named row carries the evidence without changing the measured series, units or dates.",
+  "training": {
+    "arms": [
+      "grid_kl",
+      "grid_contrast"
+    ],
+    "seed": 756,
+    "epochs": 1,
+    "steps": 176,
+    "block": 23,
+    "lr": 0.0001,
+    "view_kl": 1,
+    "weight": [
+      0,
+      0.125
+    ],
+    "loss": "Both arms use equal mean caption cross entropy plus symmetric full-vocabulary KL between the two equivalent row orders including EOS. Both see exactly the same four corners and corrected targets, in the same order. Also compute the two-way softplus of alternative minus own token logit, averaged across layouts, at the first differing native target position under the exact shared prefix. The alternative is the paired reassignment caption. Only the second arm optimizes this term. The unsupervised model is a third reference. Last step, no tuning on test results."
+  },
+  "primary": "Freeze 1986 and 1987 first full weeks in Jan (two), Apr, Jul, Oct. Three nominal layouts per year times two row orders and two numerical assignments, plus two ordered Treasury windows without order changes, giving 28 responses per arm. No date shared with the language fit or 755. Evaluate four-corner strict factual support and correct source identification, paired consistency and contradictions, failures and raw outputs with the 755 rules. Count international language controls separately. Compare masked numerical digits for the contrast model. Six independent nominal windows, no preference claims from small differences.",
+  "prompt": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+  "cap": 384,
+  "diagnostic": "At a fixed prefix, separate disagreement under changes of numerical evidence vs changes of display order. Reuse all 24 reports from the frozen model in 755. Measure distribution entropy, unscaled KL, top-1 changes, data and order margins for numerical digits, row-name spans and remaining tokens. Include a local scale-invariant comparison on the union of each distribution’s top 32 logits. Same assessments on previous two weights. These are behavior probes, not truths. Also check discrimination of true versus counterfactual entity continuations at the same prefix, on train and on independently derived held-out reference descriptions.",
+  "limits": "Prompt is genuinely open. Competing names are not exhaustive correct answers. Even centered changes at a shared token prefix can reflect spelling, label frequency or position. Check natural transfer separately. For short-token discrimination use exact labeled rows rather than a numerical threshold. Never use this comparison to select among free generations.",
+  "references": [
+    "https://aclanthology.org/2024.acl-long.646/",
+    "https://openaccess.thecvf.com/content/CVPR2024/html/Sun_Logit_Standardization_in_Knowledge_Distillation_CVPR_2024_paper.html"
+  ],
+  "default_changed": false
+}

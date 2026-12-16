@@ -1,0 +1,52 @@
+{
+  "registered": "2026-12-16T05:41:31.965872+00:00",
+  "trigger": "After inspecting live nominal row swaps, three of six held-out name grids passed even with masked digits. This additional diagnostic isolates digit content. No additional tuning, epochs or free-generation scoring.",
+  "inputs": "All six nominal source windows of 756 plus the six previous 755 nominal windows, reported separately. Original spreadsheets, same question and layouts. For each source use a single data-independent random cycle of cells within each field and every exact digit-masked native spelling, seed 756271. Bags move as intact unordered cells of the same shape after canonical sorting. Fix dates, field meanings, signs, punctuation, precision, digit count, all missing and presence markers. Verify the full masked input matches for every pair and both orders. No cropping, added observations or repetition until an answer changes.",
+  "references": "Use exactly the six previous qualitative predicates for 756 and the same layout by year parity on 755. Use the unique winning name before and after change as options, and a corresponding fixed-subject predicate contrast. No resampling. If no unique change, report the case as ineligible for a binary flip and preserve both full inputs. Count all eligibility reasons. Check both assignment directions and both row orders. No target list in the model prompt. No training cases in this additional audit.",
+  "review": "Run the unadapted exact text and numerical 9B, both 756 weights, and the contrast model with masked digits. Masked logits must coincide between numerical assignments on the same layout and prefix. Use ties as nonwins. No claim of general capability from forced continuations.",
+  "seed": 756271,
+  "case_templates": [
+    [
+      "Across both weeks, the widest overall range of individual daily portfolio returns belonged to ",
+      "Considering both weeks together, the range of daily returns for {x} was ",
+      " than for {y}.",
+      "wider",
+      "narrower"
+    ],
+    [
+      "The strongest single-day return of the week came from ",
+      "The best daily return for {x} was ",
+      " than the best for {y}.",
+      "higher",
+      "lower"
+    ],
+    [
+      "The largest positive daily gap of the equal-weighted return over the market-cap-weighted return occurred in ",
+      "The largest daily advantage of equal weighting over market-cap weighting for {x} was ",
+      " than the corresponding maximum for {y}.",
+      "larger",
+      "smaller"
+    ],
+    [
+      "The biggest individual gain in the first weekly collection came from ",
+      "Within the first weekly collection the maximum daily return for {x} was ",
+      " than the maximum for {y}.",
+      "higher",
+      "lower"
+    ],
+    [
+      "The lowest average daily return over the week belonged to ",
+      "The average daily return for {x} over the week was ",
+      " than the average for {y}.",
+      "lower",
+      "higher"
+    ],
+    [
+      "Across industries and dates, the single highest return in the equal-weighted field came from ",
+      "The largest daily return in the equal-weighted field for {x} was ",
+      " than the peak for {y}.",
+      "higher",
+      "lower"
+    ]
+  ]
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "name": "view756-fit-grid_contrast",
+    "argv": [
+      "-c",
+      "import os,runpy,torch;os.environ['CUBLAS_WORKSPACE_CONFIG']=':4096:8';torch.use_deterministic_algorithms(True);runpy.run_module('scripts.qwen_perception_brief_fit',run_name='__main__')",
+      "--base9",
+      "base",
+      "--arm",
+      "place",
+      "--adapter",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--objects",
+      "records/qwen-evidence/perception-view-756/fit/pairs.jsonl",
+      "--captions",
+      "records/qwen-evidence/perception-view-756/fit/captions.jsonl",
+      "--alignment",
+      "matched",
+      "--language-layer",
+      "23",
+      "--epochs",
+      "1",
+      "--seed",
+      "756",
+      "--recompute-language",
+      "--view-kl",
+      "1",
+      "--out",
+      "output/decoder-746/fit756/grid_contrast",
+      "--offload-embeddings",
+      "--counterpart-weight",
+      "0.125"
+    ],
+    "requires": [
+      "output/decoder-746/fit756/grid_contrast/config.json",
+      "output/decoder-746/fit756/grid_contrast/summary.json",
+      "output/decoder-746/fit756/grid_contrast/train.jsonl",
+      "output/decoder-746/fit756/grid_contrast/language.pt"
+    ],
+    "telemetry": true
+  }
+]
