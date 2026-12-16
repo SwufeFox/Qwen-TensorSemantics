@@ -1,0 +1,184 @@
+{
+  "utc": "2026-12-16T09:02:27.006159+00:00",
+  "method": "Independent decimal replay of all four draft positives. Extrema use every one of the 30 rows, daily coordinates use explicit dates and weekly sets remain unordered. Both assignments checked before revision outputs.",
+  "examples": [
+    {
+      "uid": "o031",
+      "scene": "permuted-daily-1986-04-07",
+      "origin": "changed",
+      "draft": "ElcEq had the widest range of daily value-weighted portfolio returns from April 7 to 11, 1986, spanning from −0.15 percentage points to 7.72 percentage points. In contrast, Steel’s returns ranged from −0.69 to 0.28 percentage points, a span of 0.97 percentage points.",
+      "sources": [
+        {
+          "world": "original",
+          "unit": "percentage points",
+          "leading_range": [
+            "Smoke"
+          ],
+          "quoted_rows": {
+            "ElcEq": [
+              "-0.58",
+              "2.91",
+              "3.49"
+            ],
+            "Steel": [
+              "-0.91",
+              "1.79",
+              "2.70"
+            ]
+          },
+          "kind": "Full five-day range across all displayed observations including both fields when present",
+          "full_truth": false
+        },
+        {
+          "world": "changed",
+          "unit": "percentage points",
+          "leading_range": [
+            "ElcEq"
+          ],
+          "quoted_rows": {
+            "ElcEq": [
+              "-0.15",
+              "7.72",
+              "7.87"
+            ],
+            "Steel": [
+              "-0.69",
+              "0.28",
+              "0.97"
+            ]
+          },
+          "kind": "Full five-day range across all displayed observations including both fields when present",
+          "full_truth": true
+        }
+      ]
+    },
+    {
+      "uid": "o034",
+      "scene": "permuted-two-fields-1986-07-07",
+      "origin": "original",
+      "draft": "Smoke’s daily portfolio return had the widest range of daily returns, from −6.65 percentage points to 11.9 percentage points.",
+      "sources": [
+        {
+          "world": "original",
+          "unit": "percentage points",
+          "leading_range": [
+            "Smoke"
+          ],
+          "quoted_rows": {
+            "Smoke": [
+              "-6.65",
+              "11.9",
+              "18.55"
+            ]
+          },
+          "kind": "Full five-day range across all displayed observations including both fields when present",
+          "full_truth": true
+        },
+        {
+          "world": "changed",
+          "unit": "percentage points",
+          "leading_range": [
+            "Smoke"
+          ],
+          "quoted_rows": {
+            "Smoke": [
+              "-4.45",
+              "11.9",
+              "16.35"
+            ]
+          },
+          "kind": "Full five-day range across all displayed observations including both fields when present",
+          "full_truth": false
+        }
+      ]
+    },
+    {
+      "uid": "o037",
+      "scene": "unordered-1987-01-05",
+      "origin": "changed",
+      "draft": "Across the two weeks, the daily value-weighted returns for the 30 industry portfolios ranged from −1.12 percentage points (Txtls) to 4.27 percentage points (Games). The range of daily returns was wider in the week ending January 9, 1987, than in the week ending January 16, 1987.",
+      "sources": [
+        {
+          "world": "original",
+          "unit": "percentage points",
+          "leading_range": [
+            "Games"
+          ],
+          "low": [
+            "Carry"
+          ],
+          "minimum": "-1.12",
+          "high": [
+            "Games"
+          ],
+          "maximum": "4.27",
+          "week_spans": [
+            "5.26",
+            "4.50"
+          ],
+          "week_ends": [
+            "1987-01-09",
+            "1987-01-16"
+          ],
+          "full_truth": false
+        },
+        {
+          "world": "changed",
+          "unit": "percentage points",
+          "leading_range": [
+            "Games"
+          ],
+          "low": [
+            "Txtls"
+          ],
+          "minimum": "-1.12",
+          "high": [
+            "Games"
+          ],
+          "maximum": "4.27",
+          "week_spans": [
+            "4.84",
+            "4.50"
+          ],
+          "week_ends": [
+            "1987-01-09",
+            "1987-01-16"
+          ],
+          "full_truth": true
+        }
+      ]
+    },
+    {
+      "uid": "o043",
+      "scene": "permuted-daily-1987-04-06",
+      "origin": "changed",
+      "draft": "On April 8, 1987, the Food portfolio’s daily value-weighted return was 4.13 percentage points, the highest among all 30 industry portfolios. On April 9, 1987, the Rtail portfolio’s return was −4.44 percentage points, the lowest among all 30 industry portfolios.",
+      "sources": [
+        {
+          "world": "original",
+          "unit": "percentage points",
+          "leading_range": [
+            "Smoke"
+          ],
+          "april8_food": "0.93",
+          "april9_rtail": "-1.54",
+          "april8_max": "3.38",
+          "april9_min": "-2.06",
+          "full_truth": false
+        },
+        {
+          "world": "changed",
+          "unit": "percentage points",
+          "leading_range": [
+            "Rtail"
+          ],
+          "april8_food": "4.13",
+          "april9_rtail": "-4.44",
+          "april8_max": "4.13",
+          "april9_min": "-4.44",
+          "full_truth": true
+        }
+      ]
+    }
+  ]
+}

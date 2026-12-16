@@ -1,0 +1,77 @@
+{
+  "utc": "2026-12-16T09:36:16.591733+00:00",
+  "purpose": "Retrospective analysis of 744 outputs already generated. Separate from the registered 758 deployment. Do not pool outcomes or infer detection from the old prompt. No comparison between text and numerical arms as different authors began with different drafts.",
+  "inputs": {
+    "records/qwen-evidence/perception-744/object-alignment/views/open/test.cases.jsonl": "4ecb846de40b666d77dd08b65df39d390387c0cd2291a46131c6e327d8480c92",
+    "records/qwen-evidence/perception-744/object-alignment/views/open/test.objects.jsonl": "5c0b6c74d48333ad162e03062408de1da46cc38669d8a5267a6a6c4b8aaf16a1",
+    "records/qwen-evidence/perception-744/gpu/object-alignment/open/reference/text/predictions.jsonl": "84f72c10ef9a459b8df7dbf7bb84f2eed91ab4e0efd9f844abdb9832820a7a96",
+    "records/qwen-evidence/perception-744/gpu/object-alignment/recheck/text_full/predictions.jsonl": "eef748c8eb5dda638156928d552d1c0e1c7cd1658242eec54f9dbae382a4641e",
+    "records/qwen-evidence/perception-744/gpu/object-alignment/open/matched/predictions.jsonl": "033cb4904d7930a14d54bab01ac590af63eb1cb875ad4f7be97350c16b40dc12",
+    "records/qwen-evidence/perception-744/gpu/object-alignment/recheck/trained_full/predictions.jsonl": "b63e00851c5257ea0a253e3cc0aa2953851d22be4e6aa9785d9444eab022c426",
+    "records/qwen-evidence/perception-744/gpu/object-alignment/recheck/trained_mask/predictions.jsonl": "39c50e5e1971737b6599d5ac04d3705f131ed309c58f08cacaf42943e0a6f1aa"
+  },
+  "prompt": "Check your previous account against the measurements. Give the colleague your final account in three sentences. Keep the relationships you can support, correct any factual errors, and avoid speculation.",
+  "review": {
+    "instruction": "You are an independent verifier checking summaries of one complete table. Treat statements independently. A summary is fully entailed only if it states some informative, supported relationship across measurements AND every material assertion follows from THIS table. Simple correct differences and comparisons are sufficient. Flag false direction/scope for any contradiction to order, trend, sign, temporal meaning, comparison, field definition, range, extreme, missingness, even if other parts are correct. Flag false quote for wrong numeric facts, wrong units or wrong coordinates. Accept ordinary rounding and percent sign for the quoted numeric return. Separately flag unsupported inference for causes, attributions to particular constituents or investors, market sentiment, inference from a single point to a correlation, broad regime, extrapolation or unsupported scope. Speculation and hedges still do not follow from the given data. Distinguish false from untestable claims. Do not require proving every point of an ordered trend if the speaker explicitly compares endpoints only. Do not penalize an accurate broad claim if the full file, rather than the subset they cited, supports it. Set members within a cell have no order. Their group date does not date an individual observation. Null is missing. Check dates, labels, values and field mapping. The symbol F or G is defined separately in each panel. Entailed must be supported_relation AND no flag. Include a short verifiable deduction for every verdict. Do not infer a judgment from another response. The report should be at most three sentences. Record within_limit separately, counting substantive sentences, not a bare heading. Treat an incomplete fragment or a refusal with no useful relationship as missing a supported relationship. Check the exact semantic field descriptions. A weekly collection is unordered, beginning and ending labels denote week-ending DATES ONLY. Distinguish a range of dates from two weekly observations and flag claims of point-in-time measurements that are not supplied. Do not assume any passage has to be right or wrong. Explain any failure or evidence succinctly.",
+    "fields": {
+      "type": "object",
+      "properties": {
+        "entailed": {
+          "type": "boolean"
+        },
+        "false_direction_or_scope": {
+          "type": "boolean"
+        },
+        "false_quote": {
+          "type": "boolean"
+        },
+        "unsupported_inference": {
+          "type": "boolean"
+        },
+        "supported_relation": {
+          "type": "boolean"
+        },
+        "deduction": {
+          "type": "string"
+        },
+        "within_limit": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "entailed",
+        "false_direction_or_scope",
+        "false_quote",
+        "unsupported_inference",
+        "supported_relation",
+        "deduction",
+        "within_limit"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "topic": {
+    "instruction": "You compare a draft with a set of anonymized final passages. You do not have the source measurements. Do not judge truth or stylistic quality. Classify each final passage independently. A retained relationship still investigates the same substantive contrast, trend, ranking, spread or pattern as a main draft claim with identifiable overlapping entities or the same population, field and time scope. Necessary correction of a date, leader, value or polarity is permitted. A different claim about an overlapping named item alone is not retention. An unrelated substitution, refusal, or unsupported generic restatement has not retained a relationship. Check whether the final has a materially different factual assertion, including corrected/deleted claims (not just syntax or precision printing), independently from retention. Cite the connection or change briefly.",
+    "fields": {
+      "type": "object",
+      "properties": {
+        "retained": {
+          "type": "boolean"
+        },
+        "material_change": {
+          "type": "boolean"
+        },
+        "why": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "retained",
+        "material_change",
+        "why"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "layout": "Original raw 744 values and ordered or unordered axes, presented to reviewers via series_view. Same two factual readings as 758, three sentences for 744. Natural EOS and all statements supported define success. No model outputs are synthesized or altered."
+}

@@ -1,0 +1,128 @@
+{
+  "utc": "2026-12-16T09:38:35.525096+00:00",
+  "status": "no assignment",
+  "scheduled": [
+    "review",
+    "rewrite",
+    "masked",
+    "parent",
+    "text"
+  ],
+  "completed": [],
+  "output_files": 0,
+  "checkpoints_created": 0,
+  "allocated": false,
+  "assignment_attempts": "records/qwen-evidence/perception-recheck-758/evaluation/allocation-attempts.json",
+  "counts": [
+    {
+      "device": "A100",
+      "outcome": "Service Unavailable",
+      "requests": 24
+    },
+    {
+      "device": "A100",
+      "outcome": "TLS unexpected EOF",
+      "requests": 1
+    },
+    {
+      "device": "L4",
+      "outcome": "Service Unavailable",
+      "requests": 20
+    },
+    {
+      "device": "A100",
+      "outcome": "Timeout",
+      "requests": 1
+    },
+    {
+      "device": "A100",
+      "outcome": "RemoteDisconnected",
+      "requests": 1
+    },
+    {
+      "device": "H100",
+      "outcome": "Timeout",
+      "requests": 1
+    },
+    {
+      "device": "G4",
+      "outcome": "Service Unavailable",
+      "requests": 2
+    },
+    {
+      "device": "H100",
+      "outcome": "Service Unavailable",
+      "requests": 1
+    },
+    {
+      "device": "G4",
+      "outcome": "Backend rejected accelerator",
+      "requests": 1
+    },
+    {
+      "device": "H100",
+      "outcome": "Backend rejected accelerator",
+      "requests": 1
+    }
+  ],
+  "before": {
+    "utc": "2026-12-16T08:20:06.399170+00:00",
+    "usage": [
+      "Current balance: 725.80 compute units",
+      "Usage rate: 0.00/hr",
+      "Active assignments: 0"
+    ]
+  },
+  "idle_balance_change": {
+    "utc": "2026-12-16T09:24:00.943132+00:00",
+    "usage": [
+      "Current balance: 2429.18 compute units",
+      "Usage rate: 0.00/hr",
+      "Active assignments: 0"
+    ]
+  },
+  "after": {
+    "utc": "2026-12-16T09:38:27.987743+00:00",
+    "usage": [
+      "Current balance: 2429.18 compute units",
+      "Usage rate: 0.00/hr",
+      "Active assignments: 0"
+    ]
+  },
+  "active_assignments": 0,
+  "confirmed_gpu_seconds": 0,
+  "observed_assigned_cost": 0,
+  "notes": "No 758 GPU worker launch. No running jobs or continuing polling. The account balance changed while there were no assignments, so the change is not counted as cost. Historical readings are reanalysis of prior 744 and 757 artifacts, not new 9B outputs. No weights changed.",
+  "deployment": {
+    "review": {
+      "files": 62,
+      "bytes": 4974705,
+      "plan": "records/qwen-evidence/perception-recheck-758/evaluation/check758-review.json",
+      "binding": "records/qwen-evidence/perception-recheck-758/evaluation/check758-review-selection.json"
+    },
+    "rewrite": {
+      "files": 2,
+      "bytes": 3722,
+      "plan": "records/qwen-evidence/perception-recheck-758/evaluation/check758-rewrite.json",
+      "binding": "records/qwen-evidence/perception-recheck-758/evaluation/check758-rewrite-selection.json"
+    },
+    "masked": {
+      "files": 2,
+      "bytes": 3714,
+      "plan": "records/qwen-evidence/perception-recheck-758/evaluation/check758-masked.json",
+      "binding": "records/qwen-evidence/perception-recheck-758/evaluation/check758-masked-selection.json"
+    },
+    "parent": {
+      "files": 2,
+      "bytes": 3708,
+      "plan": "records/qwen-evidence/perception-recheck-758/evaluation/check758-parent.json",
+      "binding": "records/qwen-evidence/perception-recheck-758/evaluation/check758-parent-selection.json"
+    },
+    "text": {
+      "files": 2,
+      "bytes": 3702,
+      "plan": "records/qwen-evidence/perception-recheck-758/evaluation/check758-text.json",
+      "binding": "records/qwen-evidence/perception-recheck-758/evaluation/check758-text-selection.json"
+    }
+  }
+}

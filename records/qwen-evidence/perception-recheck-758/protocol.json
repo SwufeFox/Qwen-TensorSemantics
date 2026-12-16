@@ -1,0 +1,65 @@
+{
+  "utc": "2026-12-16T08:23:19.512511+00:00",
+  "question": "Does the same Qwen with a full measurement grid catch and repair its own freely chosen claims without a field selector, new task labels or an external verifier at inference?",
+  "prior": "Study 744 rechecked four windows. The new comparison crosses every actual draft with the other numerical world, separates detection from faithful correction, retains incomplete drafts and includes an equal-input rewrite with matched token cap.",
+  "base": {
+    "base": "Qwen/Qwen3.5-9B",
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "numeric_sha256": "efea32248bbe1077fa71377874722e74253839a184bd0e298850a308aa71b12d",
+    "numeric": "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt"
+  },
+  "source": "records/qwen-evidence/perception-view-756/evaluation/digits/panel",
+  "hashes": {
+    "test.cases.jsonl": "00481b2ce287b8b3984b77cc9358df2d0fa70f3d9bfb248e9ddd2cb12e76c9ec",
+    "test.objects.jsonl": "8ea8f5035b40bbb9d6565fc5d57d405d199921826389635e0df6850a03470ee9"
+  },
+  "first_prompt": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+  "drafts": "records/qwen-evidence/perception-recheck-758/inputs/drafts.jsonl",
+  "drafts_sha": "2523721639a4e676edc230dc8a6715cd5d6304cd6edfde57085031117e2c5a4b",
+  "bindings": "records/qwen-evidence/perception-recheck-758/inputs/bindings.jsonl",
+  "bindings_sha": "b65b547d23b94130141c65a451aae2d5f862d75b11e7a26cc4417d76a58e1678",
+  "language": "records/qwen-evidence/perception-view-756/gpu/fit756/grid_kl/language.pt",
+  "language_sha": "f3e1e89999b304c93f59fa10ffbb53974d3861ae977e889b95ba632ceedd86b7",
+  "enrollment": "All 24 grid_kl drafts (one truncated) from study 757. This checkpoint had the most single-table approvals in the retrospective dev test, so this selection is exploratory. Keep natural and truncated drafts exactly as delivered in the assistant turn. The next user turn sees no truth labels, no hints about changed evidence. The crossed cases are replay experiments, not actual prior responses to the alternate source.",
+  "conditions": {
+    "review": {
+      "arm": "place",
+      "adapter": true,
+      "prompt": "Check the draft against the measurements. On the first line write KEEP if all the claims are supported and the draft is complete, or REVISE if any claim needs fixing. On the next line give the final account in at most two sentences. Keep the same subject and relationship where possible. Include concrete evidence for the conclusion. Do not mention the review."
+    },
+    "rewrite": {
+      "arm": "place",
+      "adapter": true,
+      "prompt": "Write another account of the measurements using the draft as background. On the first line write FRESH. On the next line give the final account in at most two sentences. Keep the same subject and relationship where possible. Include concrete evidence for the conclusion. Do not mention the draft. Give the colleague a complete and independent response. Use only these measurements."
+    },
+    "masked": {
+      "arm": "place_blank",
+      "adapter": true,
+      "prompt": "Check the draft against the measurements. On the first line write KEEP if all the claims are supported and the draft is complete, or REVISE if any claim needs fixing. On the next line give the final account in at most two sentences. Keep the same subject and relationship where possible. Include concrete evidence for the conclusion. Do not mention the review."
+    },
+    "parent": {
+      "arm": "place",
+      "adapter": false,
+      "prompt": "Check the draft against the measurements. On the first line write KEEP if all the claims are supported and the draft is complete, or REVISE if any claim needs fixing. On the next line give the final account in at most two sentences. Keep the same subject and relationship where possible. Include concrete evidence for the conclusion. Do not mention the review."
+    },
+    "text": {
+      "arm": "text",
+      "adapter": false,
+      "prompt": "Check the draft against the measurements. On the first line write KEEP if all the claims are supported and the draft is complete, or REVISE if any claim needs fixing. On the next line give the final account in at most two sentences. Keep the same subject and relationship where possible. Include concrete evidence for the conclusion. Do not mention the review."
+    }
+  },
+  "budget": "One second answer with the same 384-token budget in every arm. Both second-turn instructions are 70 BPE tokens. Count model input positions and actual generated tokens, not just the cap. Frozen models review exactly the same adapted drafts, not their own answers. Both numerical worlds tested, even for identical masks. No priority to short or uncontroversial drafts. Each comparison uses six independent source windows only.",
+  "max_new_tokens": 384,
+  "targets": "Freeze independent source-only truth judgments on the drafts before viewing model revisions. Also show the previously published single-source grades for the original source. Assessment by two blinded readings of each draft with each source. Use primary supported informative relationship and no error, with natural finish. Keep raw disagreements, use consensus subset as sensitivity.",
+  "outcomes": "Parse only a standalone KEEP/REVISE or FRESH initial line (plain or Markdown emphasis), remaining model-written answer is scored. Grade all delivered statements in a separate single-table pass, blinded to arm, draft and detection. Score informative relation, measurements, scope or direction, unsupported inferences, natural termination and adherence to the requested length. A missing marker cannot earn decision credit. Do not restore an answer on behalf of a KEEP. Use separate blind topic/claim comparison on draft and new passage to detect abandonment. Count faithful same-topic repairs of faulty drafts and corruption of valid drafts, direct draft detection and switch under changed measurements. Distinguish shared passages, unparseable decisions and failed endings.",
+  "training": "No model or gate training from any development answer. Evidence for a future adaptation experiment must include genuine repairs beyond fresh rewriting without indiscriminate editing or loss of initially correct statements.",
+  "prior_analyses": [
+    "records/qwen-evidence/perception-judgment-757/review/result.json",
+    "records/qwen-evidence/perception-744/object-alignment/recheck/protocol.json"
+  ],
+  "sources": [
+    "https://proceedings.iclr.cc/paper_files/paper/2024/file/8b4add8b0aa8749d80a34ca5d941c355-Paper-Conference.pdf",
+    "https://doi.org/10.1162/tacl_a_00713"
+  ],
+  "default_changed": false
+}

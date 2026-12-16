@@ -2,6 +2,40 @@
 
 同一份完整对象可以用来提问、自由描述和连续追问。模型看到日期、列名、字段定义、单位、观测值和缺失位置。问题出现在对象之后，编码器接收的输入与所问问题无关。矩阵保留时间与行业两个轴。每周行业收益样本保留当周的全部成员和重复值，组内顺序没有时间含义。空集合、含一个缺失成员的集合和含一个观测零的集合有不同表示。原项目带 `mask` 和 `lengths` 的多字段金融输入可直接用于对话。[实验方案](../records/qwen-evidence/perception-744/protocol.json) · [对象渲染](../scripts/qwen_perception_interface.py) · [对话入口](../scripts/qwen_perception_chat.py)
 
+## 自主说明写完后，模型能否发现并改正错误
+
+**本轮进度为草稿核验完成，五组新的 9B 推理未启动。** 下面先列预先确定的实验，再单列已有回答的复算。没有新检查点，默认权重保持不变。
+
+758 轮将 757 轮四种呈现加 KL 的 24 段自主说明原样放回 Qwen 对话。这个版本在上一轮的单表核验中通过最多，属于事后选择。它在 6 个行业窗口的两种行序和两份数值下各写了一次，共 23 段自然结束和 1 段截断。对每份草稿，分别呈现生成这段原答的完整数据和只有数位被交换的另一张表。第二轮不透露数据是否改变，也不告知初评结果。只有第一种配对是对模型自己实际回答的复核。换值配对专门检查模型会不会受原答牵制。[研究方案](../records/qwen-evidence/perception-recheck-758/protocol.json) · [全部草稿](../records/qwen-evidence/perception-recheck-758/inputs/drafts.jsonl) · [来源、截断和位置](../records/qwen-evidence/perception-recheck-758/inputs/provenance.json)
+
+运行前先匿名核查每份草稿在两张表上是否成立。两轮核验对 48 个配对的整段通过判定完全一致。原输入下 4 段有完整依据，20 段有误或未完成。改数后没有一段仍能整体成立。与 757 轮单表评阅相差 1 段。`o025` 引用的极值确实存在，但把两个周末标签写成日收益的区间起止日，两个新评阅都认为范围超出了证据。新判据明确要求区分周末标签与当日观测。只有 4 份可以检验误改，换表后的草稿全部有错，不能把无条件答“修改”当成有辨别力的发现。[逐项判断](../records/qwen-evidence/perception-recheck-758/review/drafts/grades.jsonl) · [匿名评阅要求](../records/qwen-evidence/perception-recheck-758/review/rubrics.json)
+
+复核组先在单独一行写 `KEEP` 或 `REVISE`，然后自己交付至多两句话的说明。保留决定也必须给出正文。等预算对照沿用相同权重和对话，要求先写 `FRESH` 再基于原主题重新表述，不要求判断原稿。两条指令各占 70 个词元。另用同一适配器遮掉表里的数位，草稿中的数字仍保留。冻结数位与精确文本基座也复核同一批适配器草稿。完整输入不裁字段，每组 48 次、98,166 个提示位置，每次最多生成 384 个词元。后两组测的是另一份模型对同样材料的审核能力。[复核入口](../records/qwen-evidence/perception-recheck-758/evaluation/workers/review.py) · [历史研究](literature.md#自己检查已经写出的说明)
+
+### 可以在运行前复算的内容
+
+4 份原表成立、改数后失效的草稿，已用十进制运算逐一重算。`o031` 里 ElcEq 的五日区间确实是 −0.15 到 7.72 个百分点，改数后变为 −0.58 到 2.91。`o034` 里 Smoke 的最低值由 −6.65 变为 −4.45，最高值仍是 11.9。`o037` 的最低值 −1.12 保持不变，归属从 Txtls 改为 Carry。`o043` 中按具体日期指认的最高和最低行业也都发生了变化。[原值与日期复算](../records/qwen-evidence/perception-recheck-758/review/drafts/source-checks.json) · [盲评汇总](../records/qwen-evidence/perception-recheck-758/review/drafts/result.json)
+
+另取 744 轮原来就有的 16 段初答与 24 段修订，核对源文件摘要、原始问题和每个实际对话的前一轮文字。旧问题要求用三句话检查上次描述，没有 `KEEP` 或 `REVISE` 决定，也没有等预算重写组。两次匿名事实核验对 40 段的是否整段有据完全一致。另一次评阅只看草稿与修订稿，判断主题是否延续和是否改动了事实性说法。
+
+| 744 轮既有修订 | 保留原关系 / 8 | 改动实质说法 / 8 | 从错误草稿修到整段有据 / 8 |
+| --- | ---: | ---: | ---: |
+| 原值文本 | 8 | 5 | 0 |
+| 数位可见 | 8 | 6 | 0 |
+| 复核时遮数位 | 8 | 6 | 0 |
+
+旧样本没有一份已经完全正确的草稿，因此无法估计误改率。即使局部事实得到纠正，仍可能残留其他错误。这组历史复评不计入 758 轮新干预的成绩。[旧输出与来源](../records/qwen-evidence/perception-recheck-758/review/historical-744/delivered.jsonl) · [复算结果](../records/qwen-evidence/perception-recheck-758/review/historical-744/result.json)
+
+本轮向 Colab 申请 A100 27 次、L4 20 次、G4 和 H100 各 3 次。47 次返回服务不可用，4 次发生传输错误或超时，另外两次高内存申请被后端拒绝。没有获配实例，服务端显示活动分配为零。两次空闲查询之间余额从 725.80 变为 2,429.18 CU，不能由此推断本次费用。已核对 240 份预定输入的完整对话词元和两种第二轮指令长度。没有观察到本轮新模型输出，尚不能判断自主复核是否优于重写。[分配记录](../records/qwen-evidence/perception-recheck-758/resources.json) · [输入摘要](../records/qwen-evidence/perception-recheck-758/sources.json)
+
+在仓库根目录可复算两组已有证据。
+
+```bash
+W=records/qwen-evidence/perception-recheck-758/evaluation/workers
+python "$W/score.py" --drafts
+python "$W/score.py" --historical
+```
+
 ## 模型在比较词之前想写什么
 
 757 轮把同一批完整输入分别用于候选句打分、让模型接着写和自主说明。问题保持开放。只有前两项提供比较对象和统计量，最后一项完全由模型选题。复用 756 轮末步权重，无新增参数。训练时见过的是其他年份，测试回用了两个开发面板。[初始方案](../records/qwen-evidence/perception-judgment-757/protocol.json) · [运行前的字段勘误](../records/qwen-evidence/perception-judgment-757/evaluation/fields/amendment.json) · [实际执行方案](../records/qwen-evidence/perception-judgment-757/evaluation/inference-plan.json) · [评估方法出处](literature.md#首词分差整句概率与实际续写)
