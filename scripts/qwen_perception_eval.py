@@ -1,4 +1,4 @@
-"""Evaluate native greedy Qwen responses on frozen perception cases.
+"""Evaluate Qwen responses on frozen perception cases with native thinking by default.
 
 GPU: python -m scripts.qwen_perception_eval --base9 PATH --data DATA --split test
      --arms facts,text,blank,soft --adapter PATH --out OUT
@@ -26,7 +26,9 @@ from tensor_semantics.protocol import panel_axis_labels
 
 ARMS = ('facts', 'text', 'blank', 'soft', 'place', 'coefficients', 'place_blank')
 BOOL_TOKENS = 24
-OPEN_TOKENS = 96
+# General-task thinking settings from the pinned Qwen3.5-9B model card.
+THINKING_SAMPLING = dict(temperature=1.0, top_k=20, top_p=0.95, min_p=0.0,
+                         presence_penalty=1.5, repetition_penalty=1.0)
 BOOL_INSTRUCTION = '\nAnswer with true or false.'
 EVIDENCE_TOKENS = 224
 EVIDENCE_INSTRUCTION = ('\nBriefly identify the observations that bear on the question, then reason from them. '
@@ -304,22 +306,59 @@ def _prefill(lm, prefix, suffix_ids, use_cache):
     return lm.model(inputs_embeds=prompt[None], use_cache=use_cache)
 
 
-def _decode(lm, output, tails, cap, eos, *, on_first=None):
+def generation_budget(lm, used, requested=None):
+    """Count the complete prompt, including inserted tensor positions and chat markup."""
+    room = lm.config.max_position_embeddings - used
+    if room <= 0:
+        raise ValueError('no native context remains after the complete prompt')
+    if requested is not None and requested <= 0:
+        raise ValueError('requested generation budget must be positive')
+    return room if requested is None else min(room, requested)
+
+
+def _sample_next(logits, penalties):
+    import torch
+    scores = logits.float() - penalties
+    # Temperature 1, min_p 0 and repetition penalty 1 require no transformations.
+    top, indices = scores.topk(min(THINKING_SAMPLING['top_k'], scores.size(-1)), dim=-1)
+    probabilities = top.softmax(dim=-1)
+    outside = probabilities.cumsum(dim=-1) - probabilities >= THINKING_SAMPLING['top_p']
+    selected = torch.multinomial(probabilities.masked_fill_(outside, 0), 1)
+    ids = indices.gather(1, selected)
+    penalties.scatter_(1, ids, THINKING_SAMPLING['presence_penalty'])
+    return ids[:, 0]
+
+
+def _decode(lm, output, tails, cap, eos, *, on_first=None, sample=False):
     import torch
     state, hidden = output.past_key_values, output.last_hidden_state[:, -1]
     head = lm.get_output_embeddings()
     generated = [[] for _ in tails]
     done = [False] * len(tails)
+    if sample and (len(tails) != 1 or tails[0]):
+        raise ValueError('native sampling requires one complete prompt per cache')
+    penalties = None
+    if cap is None:
+        used = state.get_seq_length()
+        limits = [generation_budget(lm, used + len(tail)) for tail in tails]
+    else:
+        limits = [cap] * len(tails)
     # Longer branches consume their remaining suffix before recording an answer.
-    for step in range(max(map(len, tails)) + cap):
+    for step in range(max(len(tail) + limit for tail, limit in zip(tails, limits, strict=True))):
         active = [i for i, tail in enumerate(tails) if step >= len(tail) and not done[i]]
         if active:
             logits = head(hidden if len(active) == len(tails) else hidden[active])
             if step == 0 and on_first is not None:
                 on_first(logits)
-            for i, token in zip(active, logits.argmax(dim=-1).tolist(), strict=True):
+            if sample:
+                if penalties is None:
+                    penalties = torch.zeros_like(logits, dtype=torch.float32)
+                tokens = _sample_next(logits, penalties)
+            else:
+                tokens = logits.argmax(dim=-1)
+            for i, token in zip(active, tokens.tolist(), strict=True):
                 generated[i].append(token)
-                done[i] = token in eos or len(generated[i]) == cap
+                done[i] = token in eos or len(generated[i]) == limits[i]
         if all(done):
             break
         inputs = [tail[step] if step < len(tail) else generated[i][-1] for i, tail in enumerate(tails)]
@@ -329,7 +368,7 @@ def _decode(lm, output, tails, cap, eos, *, on_first=None):
     return generated
 
 
-def greedy(lm, prefix, suffix_ids=(), *, eos_token_ids=None, max_new_tokens=OPEN_TOKENS):
+def greedy(lm, prefix, suffix_ids=(), *, eos_token_ids=None, max_new_tokens=None):
     """Native greedy IDs including EOS. Prefix is [tokens, hidden] on the LM device.
 
     A complete conversation prompt may be supplied entirely in prefix. Otherwise
@@ -338,10 +377,9 @@ def greedy(lm, prefix, suffix_ids=(), *, eos_token_ids=None, max_new_tokens=OPEN
     import torch
     if prefix.ndim != 2 or not (len(prefix) or len(suffix_ids)):
         raise ValueError('expected a 2-D prefix and at least one input token')
-    if max_new_tokens < 0:
-        raise ValueError('max_new_tokens must be nonnegative')
     if max_new_tokens == 0:
         return []
+    max_new_tokens = generation_budget(lm, len(prefix) + len(suffix_ids), max_new_tokens)
     eos = (_end_tokens(lm.config.eos_token_id, lm.generation_config.eos_token_id) if eos_token_ids is None
            else _end_tokens(eos_token_ids))
     with torch.inference_mode():
@@ -363,24 +401,19 @@ def decoder_context(lm, language, numeric_checkpoint):
 
 
 class _Runner:
-    def __init__(self, lm, tok, device, batch_size, answer_style, open_tokens, *, open_thinking=False,
+    def __init__(self, lm, tok, device, batch_size, answer_style, open_tokens, *, thinking=True,
                  record_first_tokens=()):
         import torch
         from tensor_semantics.qwen import chat_frame
         self.torch = torch
         self.lm, self.tok, self.device, self.batch_size = lm, tok, device, batch_size
         self.answer_style = answer_style
-        self.bool_tokens = EVIDENCE_TOKENS if answer_style == 'evidence' else BOOL_TOKENS
+        self.bool_tokens = None if thinking else (EVIDENCE_TOKENS if answer_style == 'evidence' else BOOL_TOKENS)
         self.open_tokens = open_tokens
         self.embedding = lm.get_input_embeddings()
         self.head = lm.get_output_embeddings()
-        self.before, self.after = chat_frame(tok)
-        self.open_thinking = open_thinking
-        self.open_after = self.after
-        if open_thinking:
-            before, self.open_after = chat_frame(tok, thinking=True)
-            if before != self.before:
-                raise ValueError('native reasoning changed the whole-object prefix')
+        self.thinking = thinking
+        self.before, self.after = chat_frame(tok, thinking=thinking)
         self.encode = lru_cache(maxsize=8192)(lambda text: tok.encode(text, add_special_tokens=False))
         self.eos = generation_end_ids(lm, tok)
         self.first_tokens = {}
@@ -392,8 +425,7 @@ class _Runner:
 
     def suffix(self, case):
         is_open = case['gold'] is None
-        after = self.open_after if is_open else self.after
-        return self.encode(question_suffix(case['question'], is_open, after, self.answer_style))
+        return self.encode(question_suffix(case['question'], is_open, self.after, self.answer_style))
 
     def ids(self, values):
         return self.torch.tensor(values, device=self.device, dtype=self.torch.long)
@@ -452,11 +484,13 @@ class _Runner:
 
         for suffix, case in zip(suffixes, cases, strict=True):
             began = self.now()
+            requested = self.open_tokens if case['gold'] is None else self.bool_tokens
+            cap = generation_budget(self.lm, len(prefix) + len(suffix), requested)
             out = _prefill(self.lm, prefix, suffix, use_cache=True)
             started_decode = self.now()
             timings['input_seconds'] += started_decode - began
-            cap = self.open_tokens if case['gold'] is None else self.bool_tokens
-            answers.extend(_decode(self.lm, out, [[]], cap, self.eos, on_first=record if self.first_tokens else None))
+            answers.extend(_decode(self.lm, out, [[]], cap, self.eos, sample=self.thinking,
+                                   on_first=record if self.first_tokens else None))
             timings['generation_seconds'] += self.now() - started_decode
             del out
         return answers, scores
@@ -489,7 +523,7 @@ class _Runner:
         suffixes = [self.suffix(c) for c in cases]
         timings['input_seconds'] += self.now() - began
         answers = scores = None
-        if not self.first_tokens and len(prefix) >= 2048 and len(cases) > 1 and report['cache_fallback'] is None:
+        if not self.thinking and not self.first_tokens and len(prefix) >= 2048 and len(cases) > 1 and report['cache_fallback'] is None:
             try:
                 answers = self.cached(prefix, suffixes, cases, timings)
                 # Spread checks across short, long and open requests when present.
@@ -507,7 +541,7 @@ class _Runner:
                 timings['cache_check_seconds'] += self.now() - began
             except (_CacheUnavailable, self.torch.cuda.OutOfMemoryError) as e:
                 report['cache_fallback'] = f'{type(e).__name__}: {e}'
-        if not self.first_tokens and len(prefix) < 2048 and self.answer_style == 'evidence' and len(cases) > 1:
+        if not self.thinking and not self.first_tokens and len(prefix) < 2048 and self.answer_style == 'evidence' and len(cases) > 1:
             answers = self.compact_batch(prefix, suffixes, cases, timings)
             cache_mode = 'native_batched_prefill'
         elif answers is None or report['cache_fallback'] is not None:
@@ -532,7 +566,7 @@ class _Runner:
         raw = decode(ids)
         body = ids[:-1] if stopped else ids
         extra = {}
-        if self.open_thinking and case['gold'] is None:
+        if self.thinking:
             offset = thinking_final_start(self.tok, body)
             extra['thinking_final_start'] = offset
             response = '' if offset is None else decode(body[offset:])
@@ -552,7 +586,7 @@ class _Runner:
             began = self.now()
             prefix = self.prefix(objects[key], arm, adapter)
             timings['input_seconds'] += self.now() - began
-            if len(prefix) >= 2048:
+            if self.thinking or len(prefix) >= 2048:
                 yield key, self.object_rows(objects[key], cases, arm, adapter, report, prefix)
                 continue
             for case in cases:
@@ -656,8 +690,10 @@ def run_gpu(args):
         raise ValueError('--arm place requires --codec')
     if args.scalar_only and arms != ['soft']:
         raise ValueError('--scalar-only requires the single soft arm')
-    if min(args.batch_size, args.open_tokens) <= 0:
+    if args.batch_size <= 0 or (args.open_tokens is not None and args.open_tokens <= 0):
         raise ValueError('batch-size and open-tokens must be positive')
+    if args.thinking and (args.finish_incomplete or args.replay):
+        raise ValueError('historical forced finalization requires --no-thinking')
     if (args.finish_incomplete or args.replay) and args.answer_style != 'evidence':
         raise ValueError('native finalization requires evidence-first answers')
     if args.record_first_token and (args.batch_objects or args.replay):
@@ -677,7 +713,7 @@ def run_gpu(args):
     decoder = decoder_context(lm, args.language, language_parent)
     language_sha = _digest(args.language) if args.language is not None else None
     runner = _Runner(lm, tok, device, args.batch_size, args.answer_style, args.open_tokens,
-                     open_thinking=getattr(args, 'open_thinking', False), record_first_tokens=args.record_first_token)
+                     thinking=args.thinking, record_first_tokens=args.record_first_token)
     identity = dict(model=MODEL_9B, requested_revision=revision, local_source=str(source),
                     loader_commit=getattr(lm.config, '_commit_hash', None), torch=torch.__version__,
                     transformers=transformers.__version__, gpu=torch.cuda.get_device_name(device),
@@ -690,6 +726,7 @@ def run_gpu(args):
     with torch.inference_mode(), decoder:
         for arm in arms:
             target = args.out / arm if args.arms else args.out
+            torch.manual_seed(args.seed)
             target.mkdir(parents=True, exist_ok=True)
             torch.cuda.reset_peak_memory_stats(device)
             began = runner.now()
@@ -713,12 +750,14 @@ def run_gpu(args):
             report = dict(arm=arm, split=args.split, limit_scenes=args.limit_scenes, data_sha256=hashes,
                           pretrained=identity, adapter_sha256=adapter_sha, adapter_path=str(adapter_path) if adapter_path else None,
                           language_sha256=language_sha,
-                          scalar_only=args.scalar_only, open_thinking=runner.open_thinking,
+                          scalar_only=args.scalar_only, open_thinking=runner.thinking, seed=args.seed,
+                          context_length=lm.config.max_position_embeddings,
                           shared_model_setup_seconds=setup_seconds, cache_checks=[], cache_fallback=None, independent_objects=0,
                           batch_objects=args.batch_objects, batch_checks=[], batch_fallback=None,
                           answer_style=args.answer_style, max_new_tokens=dict(boolean=runner.bool_tokens, open=runner.open_tokens),
                           eos_token_ids=sorted(runner.eos),
-                          decoding='native full-vocabulary greedy until EOS or length', batch_size=args.batch_size,
+                          decoding=THINKING_SAMPLING if runner.thinking else 'greedy',
+                          batch_size=1 if runner.thinking else args.batch_size,
                           timings=dict(input_seconds=0., generation_seconds=0., cache_check_seconds=0.,
                                        suffix_tokens_interleaved_with_generation=0))
             if runner.first_tokens:
@@ -801,10 +840,12 @@ def main(argv=None):
         parser.add_argument('--scalar-only', action='store_true', help='ablate the trained object-context residual')
         parser.add_argument('--codec', type=Path, help='learned fixed-point digit embedding checkpoint')
         parser.add_argument('--answer-style', choices=('direct', 'evidence'), default='direct')
-        parser.add_argument('--open-tokens', type=int, default=OPEN_TOKENS)
+        parser.add_argument('--open-tokens', type=int, help='explicit diagnostic cap, otherwise all remaining context')
+        parser.add_argument('--seed', type=int, default=760)
         parser.add_argument('--record-first-token', action='append', default=[],
                             help='record a single token’s log probability before native decoding, repeatable')
-        parser.add_argument('--open-thinking', action='store_true', help='use native reasoning for open questions and expose the delivered final answer')
+        parser.add_argument('--thinking', action=argparse.BooleanOptionalAction, default=True,
+                            help='native reasoning for every answer, disable only for direct baselines')
         parser.add_argument('--language', type=Path, help='optional grounded decoder LoRA checkpoint')
         parser.add_argument('--finish-incomplete', action='store_true', help='ask for a native final token after unparseable rationale')
         parser.add_argument('--replay', type=Path, help='reuse first-pass generations and only complete unparseable rationales')

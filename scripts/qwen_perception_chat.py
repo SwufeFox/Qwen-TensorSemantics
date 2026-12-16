@@ -4,7 +4,8 @@ import json
 from pathlib import Path
 from time import perf_counter
 
-from scripts.qwen_perception_eval import decoder_context, generation_end_ids, greedy, thinking_final_start
+from scripts.qwen_perception_eval import (_decode, _prefill, decoder_context, generation_budget,
+                                          generation_end_ids, thinking_final_start)
 from scripts.qwen_perception_interface import load_adapter, render_object
 from tensor_semantics.qwen import MODEL_9B, REVISIONS, chat_frame, load_qwen, model_source
 
@@ -25,7 +26,7 @@ def turn_suffix(tokenizer, before, questions, answers, *, thinking=False):
     return native[len(before + MARKER):]
 
 
-def converse(lm, tokenizer, obj, questions, arm, adapter, max_tokens, *, thinking=False):
+def converse(lm, tokenizer, obj, questions, arm, adapter, max_tokens=None, *, thinking=True):
     import torch
     before, _ = chat_frame(tokenizer, thinking=thinking)
     embedding = lm.get_input_embeddings()
@@ -36,9 +37,12 @@ def converse(lm, tokenizer, obj, questions, arm, adapter, max_tokens, *, thinkin
         past_questions.append(question)
         tail = turn_suffix(tokenizer, before, past_questions, answers, thinking=thinking)
         suffix_ids = tokenizer.encode(tail, add_special_tokens=False)
+        budget = generation_budget(lm, len(prefix) + len(suffix_ids), max_tokens)
         torch.cuda.synchronize(embedding.weight.device)
         started = perf_counter()
-        generated = greedy(lm, prefix, suffix_ids, eos_token_ids=eos, max_new_tokens=max_tokens)
+        state = _prefill(lm, prefix, suffix_ids, use_cache=True)
+        generated = _decode(lm, state, [[]], budget, eos, sample=thinking)[0]
+        del state
         torch.cuda.synchronize(embedding.weight.device)
         visible = generated
         extra = {}
@@ -49,7 +53,7 @@ def converse(lm, tokenizer, obj, questions, arm, adapter, max_tokens, *, thinkin
         answer = tokenizer.decode(visible, skip_special_tokens=True, clean_up_tokenization_spaces=False)
         answers.append(answer)
         yield dict(question=question, answer=answer, input_positions=len(prefix) + len(suffix_ids),
-                   object_positions=len(prefix), output_ids=generated,
+                   object_positions=len(prefix), output_ids=generated, generation_budget=budget,
                    stop='eos' if generated[-1] in eos else 'length',
                    seconds=perf_counter() - started, **extra)
         if thinking and not answer.strip():
@@ -69,10 +73,12 @@ def main():
     cli.add_argument('--adapter', type=Path, help='override the selected tensor-perception checkpoint for the soft arm')
     cli.add_argument('--language', type=Path, help='optional grounded decoder LoRA checkpoint')
     cli.add_argument('--codec', type=Path, help='digit embedding checkpoint, also selects its notation for a digit mask')
-    cli.add_argument('--max-new-tokens', type=int, default=192)
-    cli.add_argument('--thinking', action='store_true', help='use native reasoning and carry the delivered final answers into subsequent turns')
+    cli.add_argument('--max-new-tokens', type=int, help='explicit diagnostic cap, otherwise all remaining context')
+    cli.add_argument('--thinking', action=argparse.BooleanOptionalAction, default=True,
+                     help='use native reasoning and carry only final answers into subsequent turns')
+    cli.add_argument('--seed', type=int, default=760)
     args = cli.parse_args()
-    if args.max_new_tokens <= 0:
+    if args.max_new_tokens is not None and args.max_new_tokens <= 0:
         cli.error('--max-new-tokens must be positive')
     if args.adapter and args.arm != 'soft':
         cli.error('--adapter requires --arm soft')
@@ -90,6 +96,7 @@ def main():
         from scripts.qwen_perception_places import load_places
         adapter = load_places(args.codec, device)
     language_parent = args.codec if args.arm in ('place', 'place_blank') else numeric_path
+    torch.manual_seed(args.seed)
     with torch.inference_mode(), decoder_context(lm, args.language, language_parent):
         for row in converse(lm, tok, obj, args.question, args.arm, adapter, args.max_new_tokens, thinking=args.thinking):
             print(json.dumps(row, ensure_ascii=False, allow_nan=False), flush=True)

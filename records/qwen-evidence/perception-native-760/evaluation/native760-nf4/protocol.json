@@ -1,0 +1,99 @@
+{
+  "utc": "2026-12-16T10:45:03.205982+00:00",
+  "base": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "weights": {
+    "soft": {
+      "path": "records/qwen-evidence/perception-744/gpu/fit/adapter.pt",
+      "sha256": "24cbb209b25de5d8a5248d7c714d340e8262c9a8201a8b1c38def6f6f1bf24e8"
+    },
+    "digits": {
+      "path": "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "sha256": "efea32248bbe1077fa71377874722e74253839a184bd0e298850a308aa71b12d"
+    },
+    "language": {
+      "path": "records/qwen-evidence/perception-view-756/gpu/fit756/grid_kl/language.pt",
+      "sha256": "f3e1e89999b304c93f59fa10ffbb53974d3861ae977e889b95ba632ceedd86b7"
+    }
+  },
+  "source": "records/qwen-evidence/perception-view-756/evaluation/digits/panel",
+  "hashes": {
+    "test.cases.jsonl": "00481b2ce287b8b3984b77cc9358df2d0fa70f3d9bfb248e9ddd2cb12e76c9ec",
+    "test.objects.jsonl": "8ea8f5035b40bbb9d6565fc5d57d405d199921826389635e0df6850a03470ee9"
+  },
+  "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+  "context": 262144,
+  "seed": 760,
+  "sampling": {
+    "temperature": 1.0,
+    "top_k": 20,
+    "top_p": 0.95,
+    "min_p": 0.0,
+    "presence_penalty": 1.5,
+    "repetition_penalty": 1.0
+  },
+  "conditions": [
+    [
+      "text",
+      "text",
+      false,
+      true
+    ],
+    [
+      "digits",
+      "place",
+      false,
+      true
+    ],
+    [
+      "trained",
+      "place",
+      true,
+      true
+    ],
+    [
+      "masked",
+      "place_blank",
+      true,
+      true
+    ],
+    [
+      "parent_masked",
+      "place_blank",
+      false,
+      true
+    ],
+    [
+      "continuous",
+      "soft",
+      false,
+      true
+    ],
+    [
+      "direct_text",
+      "text",
+      false,
+      false
+    ],
+    [
+      "direct_digits",
+      "place",
+      false,
+      false
+    ],
+    [
+      "direct_trained",
+      "place",
+      true,
+      false
+    ]
+  ],
+  "budget": "Native positions minus actual question, chat frame and complete tensor. Natural EOS or real context exhaustion. Report hardware or runtime failures separately. No forced answer, no shortened prompts. Same general-task sampler for direct no-thinking diagnostic, changing the template switch alone.",
+  "selection": "Full 1987 dual-field matrix with swapped F/G relative to 1986 and the original signed digit intervention, both worlds. Chosen for the field-binding challenge after 759 scores are known. Additional independent daily matrix if native BF16 available. One coupled sampling seed. No selection using 760 outcomes. No training.",
+  "checks": "For each frozen tensor compare all nearest actual digit embeddings with native decimal tokens, non-digit prefix and digit-mask identity. Preserve all positions and original axes. Share the identical masked request with matched weights and seed. No specialized feature or precomputed outputs. Report separately from the continuous two-slot model. The renderer audit has no role in generation.",
+  "grading": "Blind both worlds, grade against both source assignments independently. Reuse existing 759 maximum DeepSeek responses at exactly these inputs, plus previous frozen 757 direct Qwen text. Review-only arithmetic checks as in 759. Cautious inference with a small paired panel.",
+  "precision": "nf4",
+  "scenes": [
+    "two-fields-1987-07-06"
+  ]
+}

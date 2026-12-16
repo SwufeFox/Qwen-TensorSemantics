@@ -120,6 +120,44 @@ def test_cpu_cli_rescores_raw_text_and_retains_open_and_absent_rows(tmp_path):
     assert summary['by_shape']['set:1x1']['accuracy'] == 0
 
 
+def test_full_generation_budget_tracks_the_actual_prompt_and_context_boundary():
+    from types import SimpleNamespace
+    from scripts.qwen_perception_eval import generation_budget
+
+    lm = SimpleNamespace(config=SimpleNamespace(max_position_embeddings=262144))
+    assert generation_budget(lm, 2278 + 35) == 259831
+    assert generation_budget(lm, 262143, 384) == 1
+    with pytest.raises(ValueError, match='no native context'):
+        generation_budget(lm, 262144)
+
+
+def test_presence_sampling_and_a_natural_end_past_the_old_limit():
+    torch = pytest.importorskip('torch')
+    from scripts.qwen_perception_eval import _sample_next, _decode, _prefill, generation_budget
+    from transformers import LlamaConfig, LlamaForCausalLM
+
+    with torch.random.fork_rng(devices=[]), torch.inference_mode():
+        torch.manual_seed(1)
+        # A deterministic chain longer than the old 384-token answer ceiling.
+        size = 392
+        lm = LlamaForCausalLM(LlamaConfig(vocab_size=size, hidden_size=size, intermediate_size=8,
+                              num_hidden_layers=1, num_attention_heads=1, max_position_embeddings=size,
+                              eos_token_id=390, tie_word_embeddings=False)).eval()
+        for p in lm.parameters():
+            p.zero_()
+        lm.model.norm.weight.fill_(1)
+        lm.get_input_embeddings().weight.copy_(torch.eye(size))
+        lm.get_output_embeddings().weight.copy_(torch.eye(size).roll(1, 0) * 10)
+        start = lm.get_input_embeddings()(torch.tensor([0]))
+        first = _prefill(lm, start, [], True)
+        assert _decode(lm, first, [[]], generation_budget(lm, 1), {390}, sample=True)[0] == list(range(1, 391))
+        # Presence is binary. A repeated token receives the same penalty on each visit.
+        penalty = torch.zeros(1, 2)
+        for _ in range(3):
+            _sample_next(torch.tensor([[100., 0.]]), penalty)
+        assert penalty.tolist() == [[1.5, 0.]]
+
+
 def test_native_greedy_uses_full_vocabulary_and_ends_each_ragged_branch_at_eos():
     torch = pytest.importorskip('torch')
     pytest.importorskip('transformers')
@@ -151,7 +189,7 @@ def test_native_greedy_uses_full_vocabulary_and_ends_each_ragged_branch_at_eos()
         runner = _Runner.__new__(_Runner)
         runner.lm, runner.tok, runner.eos = lm, tokenizer, eos
         runner.open_tokens, runner.batch_size, runner.answer_style, runner.after = 3, 2, 'direct', ''
-        runner.open_after, runner.open_thinking = '', False
+        runner.thinking = False
         runner.prefix = lambda *_: prefix
         runner.encode = lambda _: []
         runner.now = lambda: 0.
@@ -199,7 +237,7 @@ def test_only_delivered_native_final_is_scored(ids, expected_start, expected_ans
     tok = SimpleNamespace(unk_token_id=None, convert_tokens_to_ids=lambda text: {'</think>': 5}[text],
                           decode=lambda tokens, **kwargs: ''.join(map(str, tokens)))
     runner = _Runner.__new__(_Runner)
-    runner.tok, runner.eos, runner.open_thinking, runner.answer_style = tok, {6}, True, 'direct'
+    runner.tok, runner.eos, runner.thinking, runner.answer_style = tok, {6}, True, 'direct'
     row = runner.prediction({'id': 'open', 'gold': None}, 'soft', ids, 10, 4, 'independent')
     assert (row['thinking_final_start'], row['response'], row['token_ids']) == (expected_start, expected_answer, ids)
     verify_tokens(tok, row, {6})
@@ -209,8 +247,8 @@ def test_only_delivered_native_final_is_scored(ids, expected_start, expected_ans
         with pytest.raises(ValueError, match='response'):
             verify_tokens(tok, {**row, 'response': row['raw_text']}, {6})
     boolean = runner.prediction({'id': 'closed', 'gold': True}, 'soft', ids, 10, 4, 'independent')
-    assert 'thinking_final_start' not in boolean
-    assert boolean['response'] == tok.decode(ids[:-1] if ids[-1] == 6 else ids)
+    assert (boolean['thinking_final_start'], boolean['response']) == (expected_start, expected_answer)
+    verify_tokens(tok, boolean, {6})
 
 
 @pytest.mark.parametrize('ids,offset,answer,expected', [

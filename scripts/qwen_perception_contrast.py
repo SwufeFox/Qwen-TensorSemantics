@@ -53,7 +53,7 @@ def run(args):
     revision = REVISIONS[MODEL_9B]
     tok = AutoTokenizer.from_pretrained(source, revision=revision, use_fast=True)
     lm = load_qwen(source, revision, device, MARKET_LAYERS, False, attention_lora=True).requires_grad_(False).eval()
-    runner = _Runner(lm, tok, device, 1, 'direct', args.open_tokens)
+    runner = _Runner(lm, tok, device, 1, 'direct', args.open_tokens, thinking=False)
     codec = load_places(args.codec, device)
     # Preserve the exact correction histogram at any given prefix, breaking its token assignment.
     perm = torch.randperm(runner.head.weight.shape[0], generator=torch.Generator().manual_seed(args.seed))

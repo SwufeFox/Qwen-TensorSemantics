@@ -4,6 +4,10 @@
 
 ## 当前实验
 
+主线先测基座在完整输入和原生思考下能做什么。Qwen3.5-9B 的对话与面板评估默认使用模型自带的思考模板，留出完整提示之后全部可用的 262,144 位置上下文。回答要求限制的是交付形式，内部推理不设短上限。先比较精确文本、冻结数值通路、既有适配器与相同权重的遮数输入。算力受限时减少成组窗口，保留每次推理自然结束的机会。现有短预算结果按原协议解释，暂缓新增训练。[原生思考与输入保真](docs/qwen_tensor_perception.md#原生思考与输入保真)
+
+## 强文本参照
+
 未在本项目做适配的 DeepSeek V4.1 Flash 1214 读取完整原值文本，自选一条关系并举证。24 份输入来自 6 个独立窗口。关闭思考、上限 384 词元时两轮盲评分别通过 8 和 9 份。开启 `max` 并放宽上限后，两轮均通过 21 份，其中 18 份只在作答所见的那份数据上成立。`max` 仍限 384 时全部截断，没有正文。这个对照说明，考察数值接口之前，应先确认基座能在适当的思考预算下用精确文本完成任务。[思考预算、干预和成本](docs/qwen_tensor_perception.md#完整数值文本与思考预算) · [逐次响应](records/qwen-evidence/perception-deepseek-759/responses.jsonl)
 
 ## 自主复核实验
@@ -72,6 +76,8 @@ Qwen3.5-9B 可以在看到问题前读入整份金融张量，保留数值、坐
 
 在支持原生 BF16 的 CUDA 环境中，`QWEN9` 指向固定版本 `c202236235762e1c871ad0ccb60c8ee5ba337b9a` 的 `Qwen/Qwen3.5-9B` 快照。对话程序默认加载上面的数值检查点，`--adapter` 可指定其他已训练权重。以下命令读取原有的多字段金融输入，第二个问题会带上第一轮回答。[快照清单](records/qwen-evidence/full-matrix-qa/9b-a100-seed741/download.json) · [输入示例](records/qwen-evidence/perception-744/serving/fields.json)
 
+对话入口和 `scripts.qwen_perception_eval` 默认使用官方通用思考采样参数。`--seed` 指定采样种子，`--no-thinking` 用于复现直接贪心基线。只有显式传入对话的 `--max-new-tokens` 或评估的 `--open-tokens` 才为相应回答设置额外诊断上限。历史强制收尾工具仅用于旧结果复算。模型未结束思考时不会把中间内容算作最终答案。
+
 ```bash
 python -m scripts.qwen_perception_chat --base9 "$QWEN9" \
   --object records/qwen-evidence/perception-744/serving/fields.json \
@@ -86,7 +92,7 @@ R=records/qwen-evidence/perception-verdict-749
 python -m scripts.qwen_perception_chat --base9 "$QWEN9" --arm place \
   --codec records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt \
   --language "$R/gpu/verdictfit/matched/language.pt" \
-  --object "$R/axis/weekly-display.json" --max-new-tokens 1024 \
+  --object "$R/axis/weekly-display.json" \
   --question '请分别判断这两个说法，先引用相关观测，再逐项说明依据。第一，第一周 Coal 的收益在周内从低到高一路上涨。第二，从第一周到第二周，Coal 的最高单日收益下降了。'
 ```
 

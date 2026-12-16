@@ -92,7 +92,7 @@ def run(args):
     start = perf_counter()
     tok = AutoTokenizer.from_pretrained(source, revision=revision, use_fast=True)
     lm = load_qwen(source, revision, device, MARKET_LAYERS, False, attention_lora=True).requires_grad_(False).eval()
-    runner = _Runner(lm, tok, device, args.batch_size, 'direct', args.open_tokens)
+    runner = _Runner(lm, tok, device, args.batch_size, 'direct', args.open_tokens, thinking=False)
     codec = load_places(args.codec, device) if args.codec else None
     identity = dict(model=MODEL_9B, requested_revision=revision, config_digests={
         n: digest(Path(source) / n) for n in ('config.json', 'model.safetensors.index.json',

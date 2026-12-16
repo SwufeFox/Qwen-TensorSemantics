@@ -63,7 +63,7 @@ def run(args):
     revision = REVISIONS[MODEL_9B]
     tokenizer = AutoTokenizer.from_pretrained(source, revision=revision, use_fast=True)
     lm = load_qwen(source, revision, device, MARKET_LAYERS, False, attention_lora=True).requires_grad_(False).eval()
-    runner = _Runner(lm, tokenizer, device, 1, 'direct', args.open_tokens)
+    runner = _Runner(lm, tokenizer, device, 1, 'direct', args.open_tokens, thinking=False)
     parent, calibrated = (load_places(p, device) for p in (args.parent, args.calibrated))
     args.out.mkdir(parents=True, exist_ok=True)
     output = args.out/'predictions.jsonl'

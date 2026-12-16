@@ -1,0 +1,154 @@
+{
+  "current": "continuous/two-fields-1987-07-06/original/open",
+  "plan": "220d9659b953fda50c78dec07f8e172ac91d8a9c52f015a75eb2a1e7c46c2a2e",
+  "base": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "hashes": {
+    "test.cases.jsonl": "00481b2ce287b8b3984b77cc9358df2d0fa70f3d9bfb248e9ddd2cb12e76c9ec",
+    "test.objects.jsonl": "8ea8f5035b40bbb9d6565fc5d57d405d199921826389635e0df6850a03470ee9"
+  },
+  "precision": "nf4",
+  "config": "d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05",
+  "context": 262144,
+  "gpu": "Tesla T4",
+  "gpu_bytes": 15637086208,
+  "eos": [
+    248044,
+    248046
+  ],
+  "suffixes": {
+    "True": [
+      198,
+      3710,
+      1000,
+      488,
+      3184,
+      264,
+      35143,
+      883,
+      1439,
+      20934,
+      30,
+      21513,
+      799,
+      36953,
+      4864,
+      321,
+      1761,
+      424,
+      440,
+      5721,
+      303,
+      506,
+      1379,
+      1330,
+      22157,
+      13,
+      248046,
+      198,
+      248045,
+      74455,
+      198,
+      248068,
+      198
+    ],
+    "False": [
+      198,
+      3710,
+      1000,
+      488,
+      3184,
+      264,
+      35143,
+      883,
+      1439,
+      20934,
+      30,
+      21513,
+      799,
+      36953,
+      4864,
+      321,
+      1761,
+      424,
+      440,
+      5721,
+      303,
+      506,
+      1379,
+      1330,
+      22157,
+      13,
+      248046,
+      198,
+      248045,
+      74455,
+      198,
+      248068,
+      271,
+      248069,
+      271
+    ]
+  },
+  "sampling": {
+    "temperature": 1.0,
+    "top_k": 20,
+    "top_p": 0.95,
+    "min_p": 0.0,
+    "presence_penalty": 1.5,
+    "repetition_penalty": 1.0
+  },
+  "setup_seconds": 83.41331638800011,
+  "checks": {
+    "two-fields-1987-07-06/original/open": {
+      "digit_positions": 875,
+      "nearest_digit_errors": 0,
+      "changed_embeddings": 213,
+      "non_digit_positions": 1215,
+      "observed": 300,
+      "missing": 0,
+      "positions": {
+        "text": 2090,
+        "soft": 1421,
+        "place": 2090,
+        "place_blank": 2090
+      },
+      "embedding_sha256": {
+        "text": "5bd6c83302ec28aeb1f2c419e7167378905e6344958046bc09a05775fec5ed96",
+        "soft": "c25d82e64933bcb8e538ef219d643cfeb305429714abd0171a1de60eac6d1926",
+        "place": "1df7e9029ced620b167151b713d248550e76cc593abe2bbaaf8839209b5eb2f1",
+        "place_blank": "ed927cb6a91d2c30bd7ac59d0f6066f8d05c7c75510bddc0bf5a1d97e7e66f50"
+      }
+    },
+    "two-fields-1987-07-06/changed/open": {
+      "digit_positions": 875,
+      "nearest_digit_errors": 0,
+      "changed_embeddings": 213,
+      "non_digit_positions": 1215,
+      "observed": 300,
+      "missing": 0,
+      "positions": {
+        "text": 2090,
+        "soft": 1421,
+        "place": 2090,
+        "place_blank": 2090
+      },
+      "embedding_sha256": {
+        "text": "d5a1c0336f7dbc6433fae3becec6da70d21bb1eba87119518bd3d441a3f9142b",
+        "soft": "6d778da73ba4b42cad806a044a6a97b3858a704266fe44973d90e77679563a14",
+        "place": "571e6161b77b1c85ccf1c8f0072ae29d12d35f849408fc284dd9ea4fc4d26346",
+        "place_blank": "ed927cb6a91d2c30bd7ac59d0f6066f8d05c7c75510bddc0bf5a1d97e7e66f50"
+      }
+    }
+  },
+  "completed": [
+    "text/two-fields-1987-07-06/original/open",
+    "text/two-fields-1987-07-06/changed/open",
+    "digits/two-fields-1987-07-06/original/open",
+    "digits/two-fields-1987-07-06/changed/open",
+    "trained/two-fields-1987-07-06/original/open",
+    "trained/two-fields-1987-07-06/changed/open",
+    "masked/two-fields-1987-07-06/original/open",
+    "parent_masked/two-fields-1987-07-06/original/open"
+  ]
+}
