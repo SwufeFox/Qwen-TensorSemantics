@@ -2,6 +2,72 @@
 
 同一份完整对象可以用来提问、自由描述和连续追问。模型看到日期、列名、字段定义、单位、观测值和缺失位置。问题出现在对象之后，编码器接收的输入与所问问题无关。矩阵保留时间与行业两个轴。每周行业收益样本保留当周的全部成员和重复值，组内顺序没有时间含义。空集合、含一个缺失成员的集合和含一个观测零的集合有不同表示。原项目带 `mask` 和 `lengths` 的多字段金融输入可直接用于对话。[实验方案](../records/qwen-evidence/perception-744/protocol.json) · [对象渲染](../scripts/qwen_perception_interface.py) · [对话入口](../scripts/qwen_perception_chat.py)
 
+## 同一张量换行序后能否给出一致的解释
+
+755 轮比较两份 Qwen3.5-9B 语言适配器。两组都见过原表和另一种显示顺序，行业或测站的名称、完整观测和缺失位置一起移动。日期和期限的顺序保持不动。两个视图表示同一份数据，监督回答完全相同。另在测试时固定名称，把完整轨迹分配到别的名称下，检验模型能否区分语义变化和显示顺序变化。没有为具体任务训练分类器，测试问题不指定比较对象或运算。[方案](../records/qwen-evidence/perception-view-755/protocol.json) · [方法依据](literature.md#同一张量的不同显示顺序)
+
+### 两组实际学习的内容
+
+沿用 750 轮的全部 88 份原始和改数输入及相应修订稿，包括后来对单个集合日期解释产生分歧的样本。每个输入单独构成一对等价视图。数据文件中的 `original` 和 `changed` 在这个训练集里只表示两个行序，物理来源由 `id` 标明。两组都学习给定答案的交叉熵，按视图等权平均。第二组额外计算相同答案前缀下两个全词表分布之间的双向 KL 散度，取两个方向的平均，再对全部回答位置含 EOS 平均，权重为 1。原始输入与改数输入之间不施加一致性约束。[每行对应关系](../records/qwen-evidence/perception-view-755/fit/permutations.json) · [输入](../records/qwen-evidence/perception-view-755/fit/pairs.jsonl) · [全部监督文本](../records/qwen-evidence/perception-view-755/fit/captions.jsonl)
+
+两组使用相同的原单位数位权重，均从未做过这些语言适配的基座开始，种子 755，只更新第 23 层的 1,277,952 个 LoRA 参数。各 88 步、282,212 个输入位置、13,744 个监督词元。逐步核验初始值、样本和目标词元数、提示、学习率及损失分解。只取末步权重。最后 22 步的平均双向 KL 分别为 0.06438 和 0.05356。这里给出了历史正确回答前缀，无法据此断言自由说明更好。[训练记录](../records/qwen-evidence/perception-view-755/fit/audit.json) · [最终权重和对话命令](../records/qwen-evidence/perception-view-755/models.json)
+
+### 在 L4 上完成两次训练
+
+首次检查中，启用和关闭激活重算时损失相同，梯度相对差 0.00418，未通过预设的 0.001 检查。普通反向传播自身重复两次的相对差为 0.00360，重算路径重复为 0.00448。启用确定性算法后，两条路径在同一个短样本上的损失与全部可训练参数的梯度差均为零。[首次失败](../records/qwen-evidence/perception-view-755/evaluation/initial-preflight.json) · [重复计算](../records/qwen-evidence/perception-view-755/gpu/transfer755/gradients.json)
+
+只重算中间激活时，第二个训练输入的前缀有 2,272 个位置，显存不足。该次尝试只完成了一步，权重未进入任何后续组。将冻结且与输出头不共享权重的输入嵌入表留在 CPU，只传输当前所需行，保留 GPU 上的数位计算、全词表损失和 BF16 模型。再次对同一个短样本核对输入向量、损失和梯度，均完全一致。两组同种子重新开始训练，均处理了最长 2,325 个位置的前缀，实测训练显存峰值各 16.70 GiB。[失败回执](../records/qwen-evidence/perception-view-755/evaluation/out-of-memory.json) · [数值一致性](../records/qwen-evidence/perception-view-755/gpu/transfer755/offload-gradients.json)
+
+复用本地固定版本的 9B 快照，在两条命令中分别指定 `--view-kl 0` 和 `--view-kl 1`。完整命令和实际加载的校验值见[训练来源](../records/qwen-evidence/perception-view-755/sources.json)。
+
+```bash
+R=records/qwen-evidence/perception-view-755
+for weight in 0 1; do
+  CUBLAS_WORKSPACE_CONFIG=:4096:8 python -c \
+    'import runpy, torch; torch.use_deterministic_algorithms(True); runpy.run_module("scripts.qwen_perception_brief_fit", run_name="__main__")' \
+    --base9 "$QWEN9" --arm place \
+    --adapter records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt \
+    --objects "$R/fit/pairs.jsonl" --captions "$R/fit/captions.jsonl" \
+    --alignment matched --language-layer 23 --epochs 1 --seed 755 \
+    --recompute-language --offload-embeddings --view-kl "$weight" --out "runs/view-755-$weight"
+done
+```
+
+### 自主说明能否跨行序成立
+
+独立取 1988 和 1989 年的 8 个窗口，共 50 个日期，原始输入含 1,590 个观测、20 个缺失和 14 个真实零值。6 个行业窗口各有原表和整行数值重新分配后的表，每张再给出一种不同的行业行序，行业名随整行一起移动。每对展示的全部带标签观测完全相同。2 个国债窗口也有换值对照，因期限有内在顺序，不做行序检验。每组共 28 段回答，统一上限 384 词元。遮数位只移除具体数字，保留符号、格式和缺失。没有在答案开头预填任何内容。[窗口与置换](../records/qwen-evidence/perception-view-755/panel/enrollment.json) · [逐表核对](../records/qwen-evidence/perception-view-755/panel/input-audit.json) · [全部 112 段原答](../records/qwen-evidence/perception-view-755/review/delivered.jsonl)
+
+先让两轮模型辅助评阅仅依据每段回答和该行序下的两份候选表判断来源，再单独用一张真实表核验整段。两轮来源选择或弃答有 105/112 一致，严格通过判定 112/112 一致，共享一次单表核验。另一份匿名评阅把相同数据不同显示次序的两段回答交给同一评阅者，单独检查它们是否共享一条真实关系，有没有互相冲突的结论。模型可以自由选择不同的主题，选题不同本身不算事实错误。[单段判据](../records/qwen-evidence/perception-view-755/review/protocol.json) · [跨行序判据](../records/qwen-evidence/perception-view-755/review/common/rules.json) · [逐段判断](../records/qwen-evidence/perception-view-755/review/grades.jsonl)
+
+| 方法 | 28 段中凭关系认回来源 | 行业整段有据 / 24 | 国债整段有据 / 4 | 共享一条真实关系 / 12 | 共享、无冲突且均结束 / 12 | 两段整篇都有据 / 12 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 冻结数位基座 | 22 | 3 | 1 | 5 | 5 | 0 |
+| 双视图交叉熵 | 23 | 1 | 0 | 5 | 2 | 0 |
+| 双视图加 KL | 18 | 2 | 1 | 4 | 1 | 0 |
+| 加 KL 后遮数位 | 8 | 0 | 0 | 3 | 0 | 0 |
+
+第一列采用第一轮归属评阅。最后三列只针对 12 对行业表。双视图交叉熵组和遮数位组各有一段截断。增加 KL 的组有 4 对回答提到共同且真实的关系，但 3 对还出现了相互矛盾的判断。没有一组在任一行业窗口的两种数值分配、两种行序下同时写出四段有据的解释。样本只有六个行业窗口，不能据这些差值给不同方法排出可靠的优劣顺序。[全量结果](../records/qwen-evidence/perception-view-755/review/result.json) · [共有关系与冲突拆分](../records/qwen-evidence/perception-view-755/review/common/decomposition.json)
+
+例如 1988 年 4 月 6 日，Paper 的 3.60 个百分点和 Mines 的 0.38 个百分点分别为当天最高和最低，差 3.22 个百分点。增加 KL 的模型给出了这个正确比较。只把同一批行业连同行名换位后，它转而根据多日上涨行业的个数断言各行业高度正相关。上涨行业多不能确定行业收益序列之间的相关性。[全部严格通过原答和另一行序的对应输出](../records/qwen-evidence/perception-view-755/review/examples.json) · [独立复算](../records/qwen-evidence/perception-view-755/review/source-checks.json)
+
+### 同一回答前缀下，变化缩小在哪里
+
+在得知盲评结果后追加一次诊断。冻结基座在 24 个行业输入上生成的全部回答都保留。依次把完全相同的已生成词元前缀交给三个模型，分别比较原输入、同一数据换行序、行序不变但轨迹重新分配时的下一词分布。每次只改变一个因素，按全词表计算双向 KL 的平均值，先在单段内按位置平均，再对各段等权平均。基座的原答可能有错，这个诊断不要求模型模仿原答，也不把原答当作真值。[追加方案](../records/qwen-evidence/perception-view-755/evaluation/distribution/protocol.json) · [72 个逐段比较](../records/qwen-evidence/perception-view-755/gpu/transfer755/distributions.json)
+
+| 条件 | 只改变行序的平均 KL | 重新分配轨迹的平均 KL |
+| --- | ---: | ---: |
+| 冻结数位基座 | 0.07262 | 0.47536 |
+| 双视图交叉熵 | 0.05345 | 0.32077 |
+| 双视图加 KL | 0.04595 | 0.28454 |
+
+与相同训练数据的交叉熵组相比，增加 KL 后，六个行业窗口的两个指标都下降。按物理窗口分别翻转差值，两个双侧尾部比例均为 0.03125。这是看过生成结果后追加的比较，只有一个种子，两个指标共享数据。固定前缀下的行序敏感度确实降低，但对数值证据变化的响应也在减弱。降低分布差异不足以带来真实、稳定的自主解释。现有结果不支持继续单纯加大一致性权重。[窗口级差异和词元偏好](../records/qwen-evidence/perception-view-755/evaluation/distribution/result.json)
+
+### 语言保留和成本
+
+另用 12 道中英文纯文本题检查普通指令执行，完全不输入张量。三组每道题的生成词元都相同，全部自然结束，无额外 `</think>`，各答对 10 题。两道共同失误分别是中文次序判断、把“繁體中文”转为简体字时改写了意思。这只能排查这些样本上的回归，不能证明一般语言能力没有退化。[题目与格式](../records/qwen-evidence/perception-view-755/evaluation/language-prompts.json) · [逐题结果](../records/qwen-evidence/perception-view-755/evaluation/language-results.json)
+
+本次 A100 多次请求失败，在同一台 L4 上完成两组训练和评估。成功阶段共 1,619.6 秒，另有环境准备及上文两次失败尝试，其等待时间可能重叠。两组实际更新分别约 203.9 和 203.4 秒。每个张量评估条件输入 46,218 个位置。成功阶段的 30 份文件按远端摘要核验后释放 L4，账户余额从 735.43 降至 733.15 CU。差值包含持有和回传，也可能有计费滞后。两份训练权重均作实验用途，不更换默认权重。[资源回执](../records/qwen-evidence/perception-view-755/resources.json) · [评估脚本摘要](../records/qwen-evidence/perception-view-755/evaluation/workers/manifest.json)
+
 ## 把完整轨迹换到别的名称下
 
 753 轮有两段真实说明恰好在原表和换值表里都成立。754 轮在不同年份重新给出同一条开放请求。模型需要自己挑出值得向同事说明的关系，最多两句，并给出证据。没有指定行业、期限、日期或运算。**在这批资料上，先举证训练没有显示出稳定的自主说明优势。** 不新增训练或选择检查点，保留默认模型。[事前方案](../records/qwen-evidence/perception-transfer-754/protocol.json) · [复用的 9B 权重](../records/qwen-evidence/perception-order-753/models.json)

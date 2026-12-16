@@ -3,6 +3,7 @@ import argparse
 from contextlib import nullcontext
 import hashlib
 import json
+import math
 from pathlib import Path
 from random import Random
 from time import perf_counter
@@ -85,7 +86,7 @@ def _first_difference(left, right):
     return min(len(left), len(right))  # The shorter continuation should end here.
 
 
-def caption_loss(lm, tokenizer, prefix, suffix_ids, text, *, position=None):
+def _caption_logits(lm, tokenizer, prefix, suffix_ids, text, *, position=None):
     device = prefix.device
     ids = tokenizer.encode(text, add_special_tokens=False) if isinstance(text, str) else text
     if position is None:
@@ -96,13 +97,68 @@ def caption_loss(lm, tokenizer, prefix, suffix_ids, text, *, position=None):
         labels = [ids[position] if position < len(ids) else tokenizer.eos_token_id]
         ids = ids[:position]
     with torch.no_grad():
-        suffix = torch.tensor(suffix_ids + ids, device=device, dtype=torch.long)
-        suffix_embeddings = lm.get_input_embeddings()(suffix)
+        embedding = lm.get_input_embeddings()
+        suffix = torch.tensor(suffix_ids + ids, device=embedding.weight.device, dtype=torch.long)
+        suffix_embeddings = embedding(suffix).to(device)
     inputs = torch.cat((prefix, suffix_embeddings))[None]
     gold = torch.tensor(labels, device=device, dtype=torch.long)
     hidden = lm.model(inputs_embeds=inputs, use_cache=False).last_hidden_state
     logits = lm.get_output_embeddings()(hidden[0, -gold.numel():]).float()
+    return logits, gold
+
+
+def caption_loss(lm, tokenizer, prefix, suffix_ids, text, *, position=None):
+    logits, gold = _caption_logits(lm, tokenizer, prefix, suffix_ids, text, position=position)
     return F.cross_entropy(logits, gold), gold.numel()
+
+
+def _check_row_views(pair, captions):
+    """Only nominal row presentation may differ, never evidence or the target."""
+    first, second = (pair[w] for w in WORLDS)
+    if captions[pair['id'], 'original'] != captions[pair['id'], 'changed']:
+        raise ValueError('row views require a shared caption')
+    rows, columns = first['axes']
+    labels = rows['labels']
+    other = second['axes'][0]['labels']
+    if (rows['type'] != 'nominal' or labels == other or len(set(labels)) != len(labels)
+            or sorted(labels) != sorted(other)):
+        raise ValueError('expected a nontrivial permutation of unique nominal rows')
+    by_name = dict(zip(labels, first['values'], strict=True))
+    expected = dict(first, axes=[dict(rows, labels=other), columns], values=[by_name[k] for k in other])
+    if expected != second:
+        raise ValueError('row permutation changed measurements or metadata')
+
+
+def _view_loss(lm, tokenizer, prefixes, suffix, caption, weight):
+    ids = tokenizer.encode(caption, add_special_tokens=False)
+    distributions = []
+    losses = []
+    for world in WORLDS:
+        logits, labels = _caption_logits(lm, tokenizer, prefixes[world], suffix, ids)
+        log_probs = F.log_softmax(logits, dim=-1)
+        del logits
+        losses.append(F.nll_loss(log_probs, labels))
+        distributions.append(log_probs if weight else log_probs.detach())
+    # Half the sum of the two directed KLs, averaged over aligned positions including EOS.
+    p, q = distributions
+    divergence = ((p.exp() - q.exp()) * (p - q)).sum() / (2 * labels.numel())
+    objective = (losses[0] + losses[1]) / 2 + weight * divergence
+    return objective, losses, divergence, labels.numel()
+
+
+def _offload_lookup(lm):
+    embedding = lm.get_input_embeddings()
+    if embedding.weight.requires_grad or embedding.weight is lm.get_output_embeddings().weight:
+        raise ValueError('offload requires a frozen, untied input embedding')
+    embedding.cpu()
+
+
+def _recompute_blocks(lm, first):
+    # load_qwen enables non-reentrant checkpointing. Keep dropout and all children in eval.
+    for block in lm.model.layers[first:]:
+        if not block.gradient_checkpointing:
+            raise ValueError('block recomputation requires gradient checkpointing')
+        block.training = True
 
 
 def _source_contrast(losses, polarity, *, within_object=False):
@@ -156,6 +212,18 @@ def run(args):
     if source_contrast and published_captions:
         raise ValueError('contrastive training requires two captions per object pair')
     pairs, captions = load_pairs(args.objects, args.captions, published_captions)
+    view_kl = getattr(args, 'view_kl', None)
+    recompute = getattr(args, 'recompute_language', False)
+    offload = getattr(args, 'offload_embeddings', False)
+    if offload and args.arm != 'place':
+        raise ValueError('input embedding offload requires the frozen decimal interface')
+    if recompute and train_numeric:
+        raise ValueError('language recomputation requires a language fit')
+    if view_kl is not None:
+        if not math.isfinite(view_kl) or view_kl < 0 or train_numeric or args.alignment != 'matched':
+            raise ValueError('view KL requires a nonnegative finite weight and a matched language fit')
+        for pair in pairs:
+            _check_row_views(pair, captions)
     steps = args.epochs * len(pairs)
     schedule = list(pair_schedule(len(pairs), args.epochs, args.seed, args.alignment))
     revision = REVISIONS[MODEL_9B]
@@ -164,6 +232,12 @@ def run(args):
                   arm=args.arm, alignment=args.alignment, objects_sha256=digest(args.objects), captions_sha256=digest(args.captions),
                   numeric_adapter_sha256=numeric_sha, peak_lr=0.0001, published_captions=published_captions,
                   objective='published caption CE including EOS' if published_captions else 'equal-view caption CE including EOS')
+    if recompute:
+        config['recompute_language'] = True
+    if offload:
+        config['offload_embeddings'] = True
+    if view_kl is not None:
+        config.update(view_kl=view_kl, objective='equal-view caption CE plus symmetric KL including EOS')
     if first_difference:
         config.update(first_difference=True, objective='full-vocabulary CE at the first different caption token')
     layer = getattr(args, 'language_layer', MARKET_LAYERS[-1])
@@ -199,18 +273,20 @@ def run(args):
     tokenizer = AutoTokenizer.from_pretrained(source, revision=revision, use_fast=True)
     before, after = chat_frame(tokenizer)
     lm = load_qwen(source, revision, device, MARKET_LAYERS, False, attention_lora=True).requires_grad_(False).eval()
+    if offload:
+        _offload_lookup(lm)
     adapter = load_places(args.adapter, device) if args.arm == 'place' else load_adapter(args.adapter, device)
     if train_numeric:
         if not isinstance(adapter, ObjectAdapter):
             raise ValueError('expected a complete trained numerical ObjectAdapter')
-        for block in lm.model.layers:
-            # Enable HF block recomputation while the frozen children keep eval behavior.
-            block.training = True
+        _recompute_blocks(lm, 0)
         params = dict(adapter.named_parameters())
         init_key, output_name = 'initial_numeric_parameters_sha256', 'adapter'
     else:
         params = _start_language(lm, layer, numeric_sha, initial_language)
         init_key, output_name = 'initial_lora_sha256', 'language'
+        if recompute:
+            _recompute_blocks(lm, layer)
     initial = hashlib.sha256()
     for name, p in sorted(params.items()):
         reference = name.replace(f'model.layers.{layer}.', f'model.layers.{MARKET_LAYERS[-1]}.', 1)
@@ -287,22 +363,31 @@ def run(args):
                 # Re-enable just the requested LoRA block after the reference forward.
                 for p in params.values():
                     p.requires_grad_(True)
-            for world, target in training_views:
-                prefix = prefixes[world]
-                caption = targets[target] if source_contrast or first_difference else captions[pair['id'], target]
-                loss, tokens = caption_loss(lm, tokenizer, prefix, suffix, caption, position=position)
-                if source_contrast:
-                    losses.append(loss)
-                else:
-                    (loss / len(training_views)).backward()
-                views.append(dict(input_world=world, caption_world=target, object_positions=len(prefix),
-                                  suffix_tokens=len(suffix), target_tokens=tokens, ce=loss.item()))
-                if first_difference:
-                    views[-1].update(shared_caption_tokens=position, suffix_tokens=len(suffix) + position,
-                                     target_id=caption[position] if position < len(caption) else tokenizer.eos_token_id)
-                if published_captions:
-                    views[-1]['caption_id'] = pair['id']
             terms = {}
+            if view_kl is not None:
+                objective, losses, divergence, tokens = _view_loss(
+                    lm, tokenizer, prefixes, suffix, captions[pair['id'], 'original'], view_kl)
+                objective.backward()
+                terms.update(view_divergence=divergence.item(), loss=objective.item())
+                for world, loss in zip(WORLDS, losses, strict=True):
+                    views.append(dict(input_world=world, caption_world=world, object_positions=len(prefixes[world]),
+                                      suffix_tokens=len(suffix), target_tokens=tokens, ce=loss.item()))
+            else:
+                for world, target in training_views:
+                    prefix = prefixes[world]
+                    caption = targets[target] if source_contrast or first_difference else captions[pair['id'], target]
+                    loss, tokens = caption_loss(lm, tokenizer, prefix, suffix, caption, position=position)
+                    if source_contrast:
+                        losses.append(loss)
+                    else:
+                        (loss / len(training_views)).backward()
+                    views.append(dict(input_world=world, caption_world=target, object_positions=len(prefix),
+                                      suffix_tokens=len(suffix), target_tokens=tokens, ce=loss.item()))
+                    if first_difference:
+                        views[-1].update(shared_caption_tokens=position, suffix_tokens=len(suffix) + position,
+                                         target_id=caption[position] if position < len(caption) else tokenizer.eos_token_id)
+                    if published_captions:
+                        views[-1]['caption_id'] = pair['id']
             if source_contrast:
                 polarity = -1 if swap else 1
                 if preference:
@@ -370,6 +455,12 @@ def main():
                        help='learn the change in true source preference versus the frozen decoder, without caption CE')
     modes.add_argument('--first-difference', action='store_true',
                        help='predict only the first token that differs after the common caption prefix')
+    modes.add_argument('--view-kl', type=float, metavar='WEIGHT',
+                       help='require identical captions on nominal row permutations and add symmetric KL')
+    parser.add_argument('--recompute-language', action='store_true',
+                        help='recompute decoder blocks from the adapted layer during backward')
+    parser.add_argument('--offload-embeddings', action='store_true',
+                        help='keep the frozen untied input table on CPU and transfer only looked-up rows')
     parser.add_argument('--initial-language', type=Path,
                         help='start a fresh optimizer from a language export on the same numerical interface and block')
     parser.add_argument('--epochs', type=int, default=4)

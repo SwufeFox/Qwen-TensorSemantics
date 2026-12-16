@@ -1,0 +1,108 @@
+[
+  {
+    "name": "view755-language",
+    "argv": [
+      "check_views.py",
+      "language",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "output/decoder-746/transfer755/language.json",
+      "records/qwen-evidence/perception-view-755/evaluation/language-prompts.json",
+      "output/decoder-746/fit755/paired_ce/language.pt",
+      "output/decoder-746/fit755/view_kl/language.pt"
+    ],
+    "requires": [
+      "output/decoder-746/transfer755/language.json"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "view755-infer-paired_ce",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-view-755/panel",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "384",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--out",
+      "output/decoder-746/transfer755/paired_ce",
+      "--language",
+      "output/decoder-746/fit755/paired_ce/language.pt"
+    ],
+    "requires": [
+      "output/decoder-746/transfer755/paired_ce/summary.json",
+      "output/decoder-746/transfer755/paired_ce/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "view755-infer-view_kl",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-view-755/panel",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "384",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--out",
+      "output/decoder-746/transfer755/view_kl",
+      "--language",
+      "output/decoder-746/fit755/view_kl/language.pt"
+    ],
+    "requires": [
+      "output/decoder-746/transfer755/view_kl/summary.json",
+      "output/decoder-746/transfer755/view_kl/predictions.jsonl"
+    ],
+    "telemetry": true
+  },
+  {
+    "name": "view755-infer-masked",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-view-755/panel",
+      "--split",
+      "test",
+      "--arm",
+      "place_blank",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "384",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--out",
+      "output/decoder-746/transfer755/masked",
+      "--language",
+      "output/decoder-746/fit755/view_kl/language.pt"
+    ],
+    "requires": [
+      "output/decoder-746/transfer755/masked/summary.json",
+      "output/decoder-746/transfer755/masked/predictions.jsonl"
+    ],
+    "telemetry": true
+  }
+]

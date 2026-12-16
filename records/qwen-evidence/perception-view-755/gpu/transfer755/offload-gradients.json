@@ -1,0 +1,44 @@
+{
+  "base": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "numeric": "efea32248bbe1077fa71377874722e74253839a184bd0e298850a308aa71b12d",
+  "mode": "gradients",
+  "prefix_equal": true,
+  "pair": "tr-0143/changed",
+  "trials": [
+    {
+      "recompute": false,
+      "loss": 1.2875306606292725,
+      "kl": 0.05125840753316879,
+      "ce": [
+        1.202210783958435,
+        1.2703336477279663
+      ],
+      "target_tokens": 45,
+      "parameters": 1277952,
+      "grad_norm": 0.4016321003437042,
+      "peak_bytes": 22042374656
+    },
+    {
+      "recompute": true,
+      "loss": 1.2875306606292725,
+      "kl": 0.05125840753316879,
+      "ce": [
+        1.202210783958435,
+        1.2703336477279663
+      ],
+      "target_tokens": 45,
+      "parameters": 1277952,
+      "grad_norm": 0.4016321003437042,
+      "peak_bytes": 16424985088
+    }
+  ],
+  "deterministic_indices": [
+    0,
+    1
+  ],
+  "relative_gradient_error": 0.0,
+  "abs_loss_error": 0.0,
+  "seconds": 14.907936138999958,
+  "peak_bytes": 16424985088
+}

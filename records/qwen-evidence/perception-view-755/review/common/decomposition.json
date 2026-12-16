@@ -1,0 +1,221 @@
+{
+  "summary": {
+    "parent": {
+      "all": 12,
+      "share_any": 5,
+      "share_and_end": 5,
+      "share_with_contradiction": 0,
+      "share_without_contradiction_eos": 5,
+      "incompatible": 4,
+      "both_factual": 0,
+      "both_strict": 0,
+      "same_response": 0
+    },
+    "paired_ce": {
+      "all": 12,
+      "share_any": 5,
+      "share_and_end": 4,
+      "share_with_contradiction": 3,
+      "share_without_contradiction_eos": 2,
+      "incompatible": 5,
+      "both_factual": 0,
+      "both_strict": 0,
+      "same_response": 0
+    },
+    "view_kl": {
+      "all": 12,
+      "share_any": 4,
+      "share_and_end": 4,
+      "share_with_contradiction": 3,
+      "share_without_contradiction_eos": 1,
+      "incompatible": 4,
+      "both_factual": 0,
+      "both_strict": 0,
+      "same_response": 0
+    },
+    "masked": {
+      "all": 12,
+      "share_any": 3,
+      "share_and_end": 3,
+      "share_with_contradiction": 3,
+      "share_without_contradiction_eos": 0,
+      "incompatible": 7,
+      "both_factual": 0,
+      "both_strict": 0,
+      "same_response": 0
+    }
+  },
+  "all_shared_examples": [
+    {
+      "arm": "parent",
+      "scene": "two-fields-1989-07-10",
+      "world": "changed",
+      "incompatible": false,
+      "both_complete": true,
+      "check": "Both correctly report the widest pooled range for Clths (−1.16 to 2.23) and a narrower range for Util (−0.63 to 1.13). Only the first calls Util the most stable, which Food’s narrower range of 0.06 to 0.66 disproves.",
+      "first": "The \"Clths\" (Clothing) industry exhibits the highest volatility among all sectors, with returns ranging from -1.16 to 2.23 percentage points across the observed dates. In contrast, the \"Util\" (Utilities) sector shows the most stable performance, with values tightly clustered between -0.63 and 1.13, suggesting a lower risk profile compared to consumer discretionary sectors like clothing.",
+      "second": "The \"Clths\" (Clothing) industry exhibits the highest volatility in daily returns across both equal-weighted and market-cap-weighted portfolios, with values ranging from -1.16 to 2.23 percentage points. In contrast, the \"Util\" (Utilities) sector shows significantly more stability, with returns consistently staying within a narrow band between -0.63 and 1.13 percentage points."
+    },
+    {
+      "arm": "parent",
+      "scene": "daily-1988-04-04",
+      "world": "original",
+      "incompatible": false,
+      "both_complete": true,
+      "check": "Both say every industry had a higher return on April 6 than on April 4. All April 4 returns were negative and all April 6 returns were positive. The second answer's broader claim fails for Mines, which rose from 0.38 on April 6 to 1.57 on April 7.",
+      "first": "Across all industries, returns on April 6, 1988, were consistently and significantly higher than on April 4, 1988, with the latter day showing uniformly negative or near-zero values while the former day recorded positive gains for every sector. This suggests a strong positive relationship between the specific date of April 6 and elevated industry performance, as no industry failed to post a gain on that day compared to the widespread losses on April 4.",
+      "second": "Across all industries, returns on April 6, 1988, were consistently and significantly higher than on the other four days, with values ranging from 0.38 to 3.60 compared to a range of -1.68 to 1.42 on the remaining dates. This suggests a strong temporal pattern where the market-wide industry performance peaked specifically on that single day."
+    },
+    {
+      "arm": "parent",
+      "scene": "unordered-1989-01-09",
+      "world": "original",
+      "incompatible": false,
+      "both_complete": true,
+      "check": "Both single out Mines for the greatest spread across the two weeks and a second-week peak of 3.80. Its combined range from −0.63 to 3.80 was 4.43 points, the widest of any industry. The 3.80 was an individual daily observation.",
+      "first": "The \"Mines\" industry exhibits the most extreme volatility across the two weeks, with its highest single-week return reaching 3.8 percentage points on 1989-01-20, far exceeding the next highest outlier in the entire dataset. This suggests that the mining sector experienced a unique, high-magnitude positive event during the second week that was not observed in other industries like \"Steel\" or \"Oil,\" which showed strong but more moderate peaks.",
+      "second": "The \"Mines\" industry exhibits the most extreme volatility across the two weeks, with a single observation reaching 3.8 percentage points in the second week compared to a maximum of 1.16 in the first. This suggests that mining returns are highly sensitive to weekly market fluctuations, displaying a wider range of outcomes than more stable sectors like \"Util\" or \"Telcm.\""
+    },
+    {
+      "arm": "parent",
+      "scene": "two-fields-1988-07-11",
+      "world": "original",
+      "incompatible": false,
+      "both_complete": true,
+      "check": "Both identify Util as relatively stable. Its F range was 0.77 points, smaller than Smoke’s 2.12 and Steel’s 2.96. The volatility rankings use different scopes. The first pools F and G, while the second cites Steel’s F swing from July 12 to 15.",
+      "first": "The \"Smoke\" industry exhibits the highest volatility across both market-cap-weighted (F) and equal-weighted (G) portfolios, with daily returns ranging from -1.14 to 4.31 percentage points. In contrast, the \"Util\" sector shows the most stability, with all observed returns confined to a narrow band between -0.49 and 0.28 percentage points.",
+      "second": "The \"Steel\" industry exhibits the highest volatility among all sectors, with its market-cap weighted returns (Field F) swinging dramatically from -1.04% to 1.92% between July 12 and July 15, 1988. This extreme fluctuation suggests that capitalization-weighted portfolios in heavy industry are particularly sensitive to short-term market shocks compared to more stable sectors like \"Util\" or \"Whlsl.\""
+    },
+    {
+      "arm": "parent",
+      "scene": "two-fields-1989-07-10",
+      "world": "original",
+      "incompatible": false,
+      "both_complete": true,
+      "check": "Both identify Smoke’s wider return range compared with Util across July 10–14. Across both fields, Smoke ranged from −1.16 to 2.23 and Util from 0.08 to 0.81. The second answer’s qualified description allows occasional values above 0.6.",
+      "first": "The \"Smoke\" industry exhibits the highest volatility across the observed dates, with daily returns ranging from -1.16 to 2.23 percentage points, significantly wider than the more stable \"Util\" sector which fluctuates between 0.08 and 0.81. This suggests that the smoke portfolio is substantially more sensitive to short-term market shocks compared to utility stocks during this period.",
+      "second": "The \"Smoke\" industry exhibits significantly higher volatility compared to most other sectors, with daily returns ranging from -1.16 to 2.23 percentage points across the observed dates. In contrast, industries like \"Util\" and \"Fin\" show much tighter clustering around zero, with daily fluctuations generally staying within a ±0.6 range, indicating more stable performance during this period."
+    },
+    {
+      "arm": "paired_ce",
+      "scene": "unordered-1989-01-09",
+      "world": "changed",
+      "incompatible": false,
+      "both_complete": true,
+      "check": "Both identify 1.96 as Games’ highest daily return for the week ending January 20. The table confirms that peak but gives no exact trading day. The first answer’s gap error and the second’s minimum error are separate from the shared claim.",
+      "first": "On January 20, 1989, Telcm’s daily value-weighted portfolio return was 3.8 percentage points, the highest single-day return across all industries and dates in the dataset. This was 2.96 percentage points higher than the next highest daily return of 1.96 percentage points, which was recorded for Games on the same date.",
+      "second": "From 1989-01-13 to 1989-01-20, the Games portfolio’s daily value-weighted returns increased from a range of 0.28–0.90 to 0.18–1.96, with its maximum daily return nearly doubling from 0.90 to 1.96. This suggests that the Games portfolio had a higher upside potential in the second week, despite a slight drop in its lowest daily return."
+    },
+    {
+      "arm": "paired_ce",
+      "scene": "unordered-1989-01-09",
+      "world": "original",
+      "incompatible": false,
+      "both_complete": true,
+      "check": "Both identify Mines as having the widest range in the week ending January 20. Its range was 3.80 − (−0.23) = 4.03 points. The first answer alone understates Steel’s range, which was 2.09 points.",
+      "first": "On January 20, 1989, Mines had the widest range of daily value-weighted portfolio returns, spanning from −0.23% to 3.80%, which was more than double the range of 1.96% observed in Steel on the same date. This suggests that Mines had the highest daily volatility among all industries during the week ending January 20, 1989.",
+      "second": "From 1989-01-13 to 1989-01-20, Mines had the widest range of daily value-weighted portfolio returns, expanding from 1.79 percentage points to 4.03 percentage points. This suggests that the Mines portfolio was the most volatile among the 30 industries during the second week of January 1989."
+    },
+    {
+      "arm": "paired_ce",
+      "scene": "daily-1989-04-03",
+      "world": "original",
+      "incompatible": true,
+      "both_complete": true,
+      "check": "Both correctly rank Games first on April 3 at 2.37. They give conflicting lows of Cnstr at 0.04 and Mines at −0.57. Clths was lowest at −0.87.",
+      "first": "On April 3, 1989, the Games portfolio had the highest daily value-weighted return at 2.37 percentage points, while Cnstr had the lowest at 0.04 percentage points. Over the five-day period, the Autos portfolio had the widest range of returns, from −1.56 percentage points on April 5 to 1.47 percentage points on April 7.",
+      "second": "On April 3, 1989, the Games portfolio had the highest daily value-weighted return at 2.37 percentage points, while Mines had the lowest at −0.57 percentage points. Over the five-day period, the Games portfolio’s return ranged from −0.56 to 2.37 percentage points, whereas Mines ranged from −0.92 to 0.68 percentage points."
+    },
+    {
+      "arm": "paired_ce",
+      "scene": "unordered-1988-01-04",
+      "world": "changed",
+      "incompatible": true,
+      "both_complete": false,
+      "check": "Both identify Meals at −8.07 as the low for the week ending January 8, which the table confirms. The first also identifies Beer at 4.70 as the high, contradicting the second’s upper bound of −2.50 for that week. The table cannot establish returns for January 8 alone.",
+      "first": "Across all industries and weeks, the daily value-weighted portfolio returns consistently span a range of approximately 9 percentage points, from a low of −8.07% (Meals, 1988-01-08) to a high of 4.70% (Beer, 1988-01-08). This suggests that while the median daily return for each portfolio is positive, the daily value-weighted portfolio returns grouped by week and industry; date is the last trading date of the week\". Unit: \"percentage points\". Each cell is an unordered multiset. Repeated members count. [] is empty. null means missing. ? means the evidence was withheld. Row axis: \"industry\" (nominal). Column axis: \"date\" (temporal). Columns follow the displayed label order.\n\"industry\" | \"1988-01-08\" | \"1988-01-15\" |\n\"Mines\" |  [-6.13, 0.05, 0.72, 1.49, 2.85] |[-0.65, 0.03, 0.31, 0.34, 2.63] |\n\"Rtail\" |  [-5.68, 0.4, 0.73, 3.45, 3.59] |[-1.28, -0.08, 0.11, 0.68, 2.05] |\n\"Coal\" |  [-5.14, 1.26, 1.37, 2.32, 3.72] |[0.11, 0",
+      "second": "Across all industries, the daily value-weighted portfolio returns on January 8, 1988, were almost entirely negative, ranging from −2.50% (Steel) to −8.07% (Meals). In contrast, the returns for the week ending January 15, 1988, were generally positive, with 19 of the 30 industries recording at least one positive daily return."
+    },
+    {
+      "arm": "paired_ce",
+      "scene": "two-fields-1989-07-10",
+      "world": "original",
+      "incompatible": true,
+      "both_complete": true,
+      "check": "Both correctly report that Smoke’s July 10 F of 0.72 exceeded G of 0.52. They give conflicting explanations, crediting smaller stocks and large-cap stocks respectively. The table cannot identify which stocks drove the return.",
+      "first": "On July 10, 1989, the daily return for the Smoke industry portfolio was 0.72 percentage points under equal weighting (F) and 0.52 percentage points under market-cap weighting (G), indicating that market-cap weighting reduced the daily return for that day. This suggests that the Smoke portfolio’s equal-weighted return was driven by a few high-performing stocks with smaller market capitalizations, as the market-cap weighted return was lower.",
+      "second": "On July 10, 1989, the daily return for the Smoke portfolio was 0.72 percentage points under equal weighting (Field F) and 0.52 percentage points under market-cap weighting (Field G), indicating that market-cap weighting reduced the portfolio’s return on that day. This suggests that the Smoke portfolio’s daily return was driven by a few large-cap stocks, as the equal-weighted return was higher than the market-cap-weighted return."
+    },
+    {
+      "arm": "view_kl",
+      "scene": "daily-1988-04-04",
+      "world": "changed",
+      "incompatible": true,
+      "both_complete": true,
+      "check": "Both correctly identify Coal as the April 6 leader at 3.60. Their lower endpoints conflict. The first names Servs at 2.56 and the second names Mines at 0.02. All 30 returns were positive, with Books lowest at 0.38.",
+      "first": "On April 6, 1988, the Coal portfolio’s daily value-weighted return of 3.60 percentage points was the highest among all industries, while the Servs portfolio’s return of 2.56 percentage points was the lowest.",
+      "second": "From April 4 to April 6, 1988, daily value-weighted industry portfolio returns were strongly positively correlated, as 28 of the 30 industries rose on April 6 following declines or gains on April 4 and 5. For instance, on April 6, 1988, 28 of the 30 industries had positive returns, ranging from 0.02 percentage points (Mines) to 3.60 percentage points (Coal), indicating a broad market rally across sectors."
+    },
+    {
+      "arm": "view_kl",
+      "scene": "unordered-1989-01-09",
+      "world": "original",
+      "incompatible": false,
+      "both_complete": true,
+      "check": "Both identify 3.80 as Mines’ peak in the January 20 group. The table confirms that weekly maximum. Only the first explicitly places it on the last trading day, which the unordered observations cannot establish. The second’s claim that Mines’ range more than doubled Coal’s is also incorrect (4.03 versus 2.64).",
+      "first": "From 1989-01-13 to 1989-01-20, the Mines portfolio’s daily value-weighted returns increased by 3.58 percentage points, driven by a daily return of 3.8 percentage points on the last trading date. This daily return of 3.8 percentage points on 1989-01-20 was the highest daily return across all portfolios on that date.",
+      "second": "On January 20, 1989, the Mines portfolio had the widest range of daily value-weighted returns, spanning from −0.23% to 3.80%, which was more than double the range of the Coal portfolio. This suggests that the Mines portfolio had the highest daily volatility among all industries on that date."
+    },
+    {
+      "arm": "view_kl",
+      "scene": "daily-1989-04-03",
+      "world": "original",
+      "incompatible": true,
+      "both_complete": true,
+      "check": "Both correctly rank Games first on April 3 at 2.37. They disagree on the lowest industry, naming Mines and Steel respectively. Clths was lowest at −0.87.",
+      "first": "On April 3, 1989, the Games portfolio had the highest daily value-weighted return at 2.37 percentage points, while Mines had the lowest at −0.57 percentage points. Over the five-day period, the Games portfolio’s return ranged from −0.56 to 2.37 percentage points, whereas Mines ranged from −0.92 to 0.68 percentage points.",
+      "second": "On April 3, 1989, the Games portfolio had the highest daily value-weighted return at 2.37 percentage points, while the Steel portfolio had the lowest at 0.01 percentage points. This 2.36 percentage point spread on that day was the widest among the five days shown, highlighting the volatility of the Games portfolio compared to Steel."
+    },
+    {
+      "arm": "view_kl",
+      "scene": "two-fields-1989-07-10",
+      "world": "original",
+      "incompatible": true,
+      "both_complete": true,
+      "check": "Both correctly show Smoke’s July 10 F exceeding G by 0.20 points (0.72 versus 0.52). Their interpretations conflict over whether large stocks drove the gain or lagged the average. The portfolio returns alone cannot establish how the largest stocks performed individually.",
+      "first": "On July 10, 1989, the daily return for the Smoke industry portfolio was 0.72 percentage points under equal weighting (F) and 0.52 percentage points under market-cap weighting (G), indicating that market-cap weighting reduced the daily return for that day. This suggests that the Smoke portfolio’s return was driven by a few large-cap stocks, as the equal-weighted return was higher than the market-cap-weighted return.",
+      "second": "On July 10, 1989, the daily return for the Smoke portfolio was 0.72 percentage points under equal weighting (Field F) and 0.52 percentage points under market-cap weighting (Field G), indicating that the portfolio’s largest-cap stocks performed worse than the average stock on that day."
+    },
+    {
+      "arm": "masked",
+      "scene": "daily-1989-04-03",
+      "world": "changed",
+      "incompatible": true,
+      "both_complete": true,
+      "check": "Both place Games below zero on April 3, which the observed −0.57 confirms. Their magnitudes conflict because the first assigns Games −8.63, outside the second’s stated range of −8.30 to −6.30 for a group that includes Games.",
+      "first": "On April 3, 1989, the daily value-weighted portfolio returns for the 30 industries ranged from −8.63 percentage points (Games) to 6.93 percentage points (Steel), indicating a wide spread of 15.56 percentage points. This suggests that on that day, the market was highly volatile and that the performance of the daily value-weighted portfolio return was not uniform across industries.",
+      "second": "On April 3, 1989, the daily value-weighted portfolio returns for the Autos, Games, and Whlsl industries were all negative, ranging from −8.30 to −6.30 percentage points, while the majority of other industries had positive returns. This suggests that on that specific day, the market experienced a broad decline in the daily value-weighted portfolio returns for the Autos, Games, and Whlsl industries, while the majority of other industries had positive returns."
+    },
+    {
+      "arm": "masked",
+      "scene": "daily-1988-04-04",
+      "world": "original",
+      "incompatible": true,
+      "both_complete": true,
+      "check": "Both describe a broad reversal from losses on April 4 to gains on April 5. The table shows 30 negative returns followed by 29 positive returns, with Mines at −0.30. The answers conflict on both counts, giving 28 versus 30 negatives and 29 versus 30 positives.",
+      "first": "From April 4 to April 8, 1988, daily value-weighted industry portfolio returns were strongly negatively correlated on April 4 and positively correlated on April 5–8, with most industries ranging from −9 to +9 percentage points. For example, on April 4, 28 of the 30 industries had negative returns, while on April 5, 29 of the 30 had positive returns, indicating a sharp market-wide reversal from one day to the next.",
+      "second": "On April 4, 1988, all 30 industry portfolios recorded negative daily value-weighted returns, ranging from −3.00 percentage points (Food) to −9.50 percentage points (Mines). However, on April 5, 1988, every single portfolio posted a positive return, ranging from 3.00 percentage points (Food) to 6.00 percentage points (Mines), indicating a synchronized daily reversal in market sentiment."
+    },
+    {
+      "arm": "masked",
+      "scene": "daily-1988-04-04",
+      "world": "changed",
+      "incompatible": true,
+      "both_complete": true,
+      "check": "Both describe a broad April 4 decline followed by an April 5 rebound. All 30 returns were negative on April 4 and 29 were positive on April 5. Their April 5 magnitudes conflict because a uniform 6 cannot coexist with 4–5 for most industries. The actual maximum was 1.42.",
+      "first": "On April 4, 1988, all 30 industry portfolios recorded negative daily value-weighted returns, ranging from −10.00 percentage points (Cnstr) to −6.00 percentage points (Cnstr), indicating a broad market decline on that day. In contrast, April 5, 1988, saw a uniform positive return of 6.00 percentage points across all industries, suggesting a synchronized market rebound.",
+      "second": "From April 4 to April 8, 1988, daily value-weighted industry portfolio returns were highly correlated, as most sectors followed a consistent pattern of a −9% drop on April 4 followed by a 4–5% rise on April 5. This synchronized movement suggests that daily returns were driven by common market-wide factors rather than industry-specific news during this period."
+    }
+  ],
+  "meaning": "Separate the common positive claim from other contradictory claims in the same answer pair. The stricter shared criterion requires both EOS, a common supported relationship, and no mutually incompatible assertions. Entire-answer factuality remains a separate criterion. Neither criterion requires identical text."
+}

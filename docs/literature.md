@@ -1,5 +1,11 @@
 # 原始研究核对
 
+## 同一张量的不同显示顺序
+
+[TAMO，NeurIPS 2025](https://proceedings.neurips.cc/paper_files/paper/2025/file/2a0a3449c661a33ae093b0825705e150-Paper-Conference.pdf) 用结构保持的行列重排检验表格模型。这里仅允许没有内在次序的行业或测站与完整轨迹一起换位。日期、字段定义、单元格内部的无序性以及国债期限顺序都不改变。如果只换轨迹而保留原名，那就是另一个数值对象，应当允许描述改变。
+
+[R-Drop，NeurIPS 2021](https://proceedings.neurips.cc/paper/2021/hash/5a66b9200f29ac3fa0ae244cc2a51b39-Abstract.html) 在两次随机丢弃得到的子模型之间约束双向 KL 散度。755 轮借用这一训练目标，在相同的已知答案前缀下比较两种完整布局上的下一词分布。固定模型随机性，两组都学习原布局和重排布局下的同一份纠正稿。比较增加一致性损失前后的自由说明、证据归属和纯文本表现。总给同一个空泛答案也可能降低散度，所以要另查回答是否仍随数据变化。[事前方案](../records/qwen-evidence/perception-view-755/protocol.json)
+
 ## 举证和结论的顺序
 
 [Wadhwa 等，EMNLP 2024](https://aclanthology.org/2024.emnlp-main.349.pdf) 发现，在他们的蒸馏实验里，把理由放在标签后面仍能提高下游表现，有些设置还优于理由在前。因而不能仅凭增加理由后得分上升，就判断模型在作答时利用了先前生成的依据。746 轮交换过简短证据句和判断句。753 轮检验 752 轮新发现的缺失处理与比较能力之间的冲突，要求模型学习写出被比较行的观测、日期及空缺，再比较相同内容的两种顺序。每份目标的原生词元多重集完全相同，保留每次曝光的全部标签。[方案](../records/qwen-evidence/perception-order-753/protocol.json) · [逐表核对](../records/qwen-evidence/perception-order-753/fit/alignment.json)

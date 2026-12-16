@@ -1,0 +1,107 @@
+{
+  "receipts": {
+    "base": {
+      "verified": 3,
+      "binding": "records/qwen-evidence/perception-view-755/evaluation/view755-base-selection.json",
+      "plan": "records/qwen-evidence/perception-view-755/evaluation/view755-base.json",
+      "receipt": "records/qwen-evidence/perception-view-755/receipts/view755-base.json",
+      "seconds": 227.20886540412903
+    },
+    "gradient-repeat": {
+      "verified": 2,
+      "binding": "records/qwen-evidence/perception-view-755/evaluation/view755-gradient-repeat-selection.json",
+      "plan": "records/qwen-evidence/perception-view-755/evaluation/view755-gradient-repeat.json",
+      "receipt": "records/qwen-evidence/perception-view-755/receipts/view755-gradient-repeat.json",
+      "seconds": 26.145281076431274
+    },
+    "gradient-offload": {
+      "verified": 2,
+      "binding": "records/qwen-evidence/perception-view-755/evaluation/view755-gradient-offload-selection.json",
+      "plan": "records/qwen-evidence/perception-view-755/evaluation/view755-gradient-offload.json",
+      "receipt": "records/qwen-evidence/perception-view-755/receipts/view755-gradient-offload.json",
+      "seconds": 24.154985427856445
+    },
+    "fit-paired_ce": {
+      "verified": 5,
+      "binding": "records/qwen-evidence/perception-view-755/evaluation/view755-offload-paired_ce-selection.json",
+      "plan": "records/qwen-evidence/perception-view-755/evaluation/view755-offload-paired_ce.json",
+      "receipt": "records/qwen-evidence/perception-view-755/receipts/view755-offload-paired_ce.json",
+      "seconds": 225.16995072364807
+    },
+    "fit-view_kl": {
+      "verified": 5,
+      "binding": "records/qwen-evidence/perception-view-755/evaluation/view755-offload-view_kl-selection.json",
+      "plan": "records/qwen-evidence/perception-view-755/evaluation/view755-offload-view_kl.json",
+      "receipt": "records/qwen-evidence/perception-view-755/receipts/view755-offload-view_kl.json",
+      "seconds": 225.16197991371155
+    },
+    "transfer": {
+      "verified": 11,
+      "binding": "records/qwen-evidence/perception-view-755/evaluation/view755-transfer-selection.json",
+      "plan": "records/qwen-evidence/perception-view-755/evaluation/view755-transfer.json",
+      "receipt": "records/qwen-evidence/perception-view-755/receipts/view755-transfer.json",
+      "seconds": 711.5298612117767
+    },
+    "distribution": {
+      "verified": 2,
+      "binding": "records/qwen-evidence/perception-view-755/evaluation/view755-distribution-selection.json",
+      "plan": "records/qwen-evidence/perception-view-755/evaluation/view755-distribution.json",
+      "receipt": "records/qwen-evidence/perception-view-755/receipts/view755-distribution.json",
+      "seconds": 180.2113561630249
+    }
+  },
+  "execution_seconds": 1619.582279920578,
+  "verified_files": 30,
+  "boot_seconds": 83.8004240989685,
+  "hardware": "NVIDIA L4, 23034 MiB, 580.82.07",
+  "account_at_launch": {
+    "utc": "2026-12-16T03:25:58.164993+00:00",
+    "usage": [
+      "Current balance: 735.43 compute units",
+      "Usage rate: 2.73/hr",
+      "Active assignments: 1"
+    ]
+  },
+  "after_jobs": {
+    "utc": "2026-12-16T04:16:32.208506+00:00",
+    "usage": [
+      "Current balance: 733.15 compute units",
+      "Usage rate: 2.73/hr",
+      "Active assignments: 1"
+    ]
+  },
+  "default_changed": false,
+  "failed_attempts": [
+    {
+      "stage": "initial gradient test",
+      "elapsed": 234.18142914772034,
+      "reason": "ordinary nondeterminism",
+      "report": "records/qwen-evidence/perception-view-755/evaluation/initial-preflight.json"
+    },
+    {
+      "stage": "first fit, one update only",
+      "elapsed": 25.154664516448975,
+      "reason": "device OOM before CPU input lookup",
+      "report": "records/qwen-evidence/perception-view-755/evaluation/out-of-memory.json"
+    }
+  ],
+  "before_release": {
+    "utc": "2026-12-16T04:17:04.343764+00:00",
+    "usage": [
+      "Current balance: 733.15 compute units",
+      "Usage rate: 2.73/hr",
+      "Active assignments: 1"
+    ]
+  },
+  "after_release": {
+    "utc": "2026-12-16T04:17:19.099282+00:00",
+    "usage": [
+      "Current balance: 733.15 compute units",
+      "Usage rate: 0.00/hr",
+      "Active assignments: 0"
+    ]
+  },
+  "released": true,
+  "account_delta_cu": 2.28,
+  "notes": "Successful phase wall times exclude controller wait. Failed attempt elapsed includes start-up waits and may overlap the bootstrap. Do not sum the three categories for billing. The balance delta is an account snapshot difference including verification and transport; billing can lag."
+}

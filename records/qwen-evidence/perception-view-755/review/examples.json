@@ -1,0 +1,701 @@
+{
+  "eligibility": "Every primary strictly attributed and fully supported record, including the response on identical data in the other presentation whenever one exists. Recomputed independently of both votes. No rescoring or replacement.",
+  "examples": {
+    "x018": {
+      "uid": "x018",
+      "scene": "daily-1989-04-03",
+      "arm": "parent",
+      "world": "original",
+      "reply": "The \"Autos\" industry exhibits the highest volatility across the observed period, with returns swinging dramatically from -1.56% on April 5th to +1.47% on April 7th. In contrast, the \"Cnstr\" (Construction) sector remained relatively stable, showing minimal fluctuation between -0.02% and 0.79% during the same timeframe.",
+      "named": {
+        "Cnstr": [
+          0.04,
+          0.37,
+          -0.02,
+          0.09,
+          0.79
+        ],
+        "Autos": [
+          0.28,
+          -1.25,
+          -1.56,
+          -0.84,
+          1.47
+        ]
+      },
+      "columns": [
+        "1989-04-03",
+        "1989-04-04",
+        "1989-04-05",
+        "1989-04-06",
+        "1989-04-07"
+      ],
+      "same_data_reordered": "The \"Games\" industry exhibits the highest volatility in this dataset, with returns swinging from a peak of 2.37% on April 3rd to a low of -0.56% on April 5th. In contrast, the \"Steel\" industry shows the most stability, with all daily returns remaining within a narrow range of -0.28% to 1.01%.",
+      "daily": [
+        {
+          "minimum": -0.87,
+          "maximum": 2.37,
+          "highest": [
+            "Games"
+          ],
+          "lowest": [
+            "Clths"
+          ]
+        },
+        {
+          "minimum": -1.25,
+          "maximum": 0.89,
+          "highest": [
+            "Clths"
+          ],
+          "lowest": [
+            "Autos"
+          ]
+        },
+        {
+          "minimum": -1.56,
+          "maximum": 1.36,
+          "highest": [
+            "Coal"
+          ],
+          "lowest": [
+            "Autos"
+          ]
+        },
+        {
+          "minimum": -0.84,
+          "maximum": 0.68,
+          "highest": [
+            "Mines"
+          ],
+          "lowest": [
+            "Autos"
+          ]
+        },
+        {
+          "minimum": -0.1,
+          "maximum": 1.67,
+          "highest": [
+            "BusEq"
+          ],
+          "lowest": [
+            "Oil"
+          ]
+        }
+      ],
+      "high_vol": "Autos",
+      "wide_range": "Autos"
+    },
+    "x024": {
+      "uid": "x024",
+      "scene": "permuted-two-fields-1989-07-10",
+      "arm": "parent",
+      "world": "original",
+      "reply": "The \"Smoke\" industry exhibits significantly higher volatility compared to most other sectors, with daily returns ranging from -1.16 to 2.23 percentage points across the observed dates. In contrast, industries like \"Util\" and \"Fin\" show much tighter clustering around zero, with daily fluctuations generally staying within a ±0.6 range, indicating more stable performance during this period.",
+      "named": {
+        "Util": [
+          0.56,
+          0.63,
+          0.46,
+          0.81,
+          0.31,
+          0.27,
+          0.26,
+          0.21,
+          0.09,
+          0.08
+        ],
+        "Smoke": [
+          0.72,
+          0.52,
+          2.23,
+          1.79,
+          0.5,
+          0.54,
+          -1.16,
+          -0.47,
+          -0.43,
+          0.48
+        ],
+        "Fin": [
+          0.21,
+          0.63,
+          0.15,
+          0.66,
+          0.26,
+          0.26,
+          0.19,
+          0.06,
+          0.11,
+          0.3
+        ],
+        "Other": [
+          0.75,
+          0.96,
+          -0.12,
+          0.66,
+          0.6,
+          0.16,
+          0.39,
+          0.15,
+          0.98,
+          1.17
+        ]
+      },
+      "columns": [
+        "[\"1989-07-10\",\"F\"]",
+        "[\"1989-07-10\",\"G\"]",
+        "[\"1989-07-11\",\"F\"]",
+        "[\"1989-07-11\",\"G\"]",
+        "[\"1989-07-12\",\"F\"]",
+        "[\"1989-07-12\",\"G\"]",
+        "[\"1989-07-13\",\"F\"]",
+        "[\"1989-07-13\",\"G\"]",
+        "[\"1989-07-14\",\"F\"]",
+        "[\"1989-07-14\",\"G\"]"
+      ],
+      "same_data_reordered": "The \"Smoke\" industry exhibits the highest volatility across the observed dates, with daily returns ranging from -1.16 to 2.23 percentage points, significantly wider than the more stable \"Util\" sector which fluctuates between 0.08 and 0.81. This suggests that the smoke portfolio is substantially more sensitive to short-term market shocks compared to utility stocks during this period.",
+      "definitions": "Time and field pairs in chronological order. Field definitions: {\"F\": \"Daily industry portfolio return with stocks weighted equally. Raw percentage points. True mask means observed, false means missing.\", \"G\": \"Daily industry portfolio return with stocks weighted by market capitalization. Raw percentage points. True mask means observed, false means missing.\"}. Source axes: [\"time (trading date ascending)\", \"asset (named industry portfolio)\"]",
+      "absolute_spreads": {
+        "Util": [
+          0.07,
+          0.35,
+          0.04,
+          0.05,
+          0.01
+        ],
+        "Smoke": [
+          0.2,
+          0.44,
+          0.04,
+          0.69,
+          0.91
+        ],
+        "Fin": [
+          0.42,
+          0.51,
+          0.0,
+          0.13,
+          0.19
+        ],
+        "Other": [
+          0.21,
+          0.78,
+          0.44,
+          0.24,
+          0.19
+        ]
+      },
+      "largest_same_day_spread": [
+        1.53,
+        "Autos",
+        "[\"1989-07-14\",\"F\"]"
+      ]
+    },
+    "x060": {
+      "uid": "x060",
+      "scene": "daily-1988-04-04",
+      "arm": "view_kl",
+      "world": "original",
+      "reply": "On April 6, 1988, the Paper industry’s daily value-weighted portfolio return was 3.6 percentage points, the highest among all industries on that date. In contrast, the Mines industry had the lowest return on April 6 at 0.38 percentage points, highlighting a 3.22 percentage point spread between the two sectors.",
+      "named": {
+        "Mines": [
+          -0.4,
+          -0.3,
+          0.38,
+          1.57,
+          0.64
+        ],
+        "Paper": [
+          -0.32,
+          0.85,
+          3.6,
+          0.18,
+          1.17
+        ]
+      },
+      "columns": [
+        "1988-04-04",
+        "1988-04-05",
+        "1988-04-06",
+        "1988-04-07",
+        "1988-04-08"
+      ],
+      "same_data_reordered": "From April 4 to April 6, 1988, daily value-weighted industry portfolio returns were strongly positively correlated, as 28 of the 30 industries rose on April 5 and 29 rose on April 6. This synchronized movement suggests that broad market factors, rather than industry-specific news, were the primary drivers of returns during this three-day period.",
+      "daily": [
+        {
+          "minimum": -1.7,
+          "maximum": -0.26,
+          "highest": [
+            "Coal"
+          ],
+          "lowest": [
+            "Hlth"
+          ]
+        },
+        {
+          "minimum": -0.3,
+          "maximum": 1.42,
+          "highest": [
+            "Coal"
+          ],
+          "lowest": [
+            "Mines"
+          ]
+        },
+        {
+          "minimum": 0.38,
+          "maximum": 3.6,
+          "highest": [
+            "Paper"
+          ],
+          "lowest": [
+            "Mines"
+          ]
+        },
+        {
+          "minimum": -0.53,
+          "maximum": 1.94,
+          "highest": [
+            "Txtls"
+          ],
+          "lowest": [
+            "Smoke"
+          ]
+        },
+        {
+          "minimum": -0.44,
+          "maximum": 1.89,
+          "highest": [
+            "Hshld",
+            "Chems"
+          ],
+          "lowest": [
+            "Smoke"
+          ]
+        }
+      ],
+      "high_vol": "Oil",
+      "wide_range": "Oil"
+    },
+    "x032": {
+      "uid": "x032",
+      "scene": "daily-1988-04-04",
+      "arm": "paired_ce",
+      "world": "original",
+      "reply": "On April 6, 1988, the Paper industry’s daily value-weighted portfolio return was 3.6 percentage points, the highest among all industries on that date. This was followed closely by Oil at 3.5 percentage points, while Mines had the lowest return at 0.38 percentage points.",
+      "named": {
+        "Mines": [
+          -0.4,
+          -0.3,
+          0.38,
+          1.57,
+          0.64
+        ],
+        "Oil": [
+          -1.65,
+          0.96,
+          3.5,
+          1.17,
+          1.05
+        ],
+        "Paper": [
+          -0.32,
+          0.85,
+          3.6,
+          0.18,
+          1.17
+        ]
+      },
+      "columns": [
+        "1988-04-04",
+        "1988-04-05",
+        "1988-04-06",
+        "1988-04-07",
+        "1988-04-08"
+      ],
+      "same_data_reordered": "From April 4 to April 6, 1988, daily value-weighted industry portfolio returns were strongly positively correlated, as 28 of the 30 industries rose on April 5 and 29 rose on April 6. This synchronized movement suggests that broad market factors, rather than industry-specific news, were the primary drivers of returns during this three-day period.",
+      "daily": [
+        {
+          "minimum": -1.7,
+          "maximum": -0.26,
+          "highest": [
+            "Coal"
+          ],
+          "lowest": [
+            "Hlth"
+          ]
+        },
+        {
+          "minimum": -0.3,
+          "maximum": 1.42,
+          "highest": [
+            "Coal"
+          ],
+          "lowest": [
+            "Mines"
+          ]
+        },
+        {
+          "minimum": 0.38,
+          "maximum": 3.6,
+          "highest": [
+            "Paper"
+          ],
+          "lowest": [
+            "Mines"
+          ]
+        },
+        {
+          "minimum": -0.53,
+          "maximum": 1.94,
+          "highest": [
+            "Txtls"
+          ],
+          "lowest": [
+            "Smoke"
+          ]
+        },
+        {
+          "minimum": -0.44,
+          "maximum": 1.89,
+          "highest": [
+            "Hshld",
+            "Chems"
+          ],
+          "lowest": [
+            "Smoke"
+          ]
+        }
+      ],
+      "high_vol": "Oil",
+      "wide_range": "Oil"
+    },
+    "x064": {
+      "uid": "x064",
+      "scene": "two-fields-1988-07-11",
+      "arm": "view_kl",
+      "world": "original",
+      "reply": "On July 11, 1988, the Smoke portfolio’s daily return was 1.41 percentage points under the market-cap-weighted field (F) and 4.31 percentage points under the equal-weighted field (G), indicating that equal weighting significantly amplified the portfolio’s performance on that day.",
+      "named": {
+        "Smoke": [
+          1.41,
+          4.31,
+          1.67,
+          0.93,
+          1.02,
+          -1.14,
+          0.56,
+          2.4,
+          -0.45,
+          0.43
+        ]
+      },
+      "columns": [
+        "[\"1988-07-11\",\"F\"]",
+        "[\"1988-07-11\",\"G\"]",
+        "[\"1988-07-12\",\"F\"]",
+        "[\"1988-07-12\",\"G\"]",
+        "[\"1988-07-13\",\"F\"]",
+        "[\"1988-07-13\",\"G\"]",
+        "[\"1988-07-14\",\"F\"]",
+        "[\"1988-07-14\",\"G\"]",
+        "[\"1988-07-15\",\"F\"]",
+        "[\"1988-07-15\",\"G\"]"
+      ],
+      "same_data_reordered": "On July 15, 1988, the daily return for the Steel portfolio was 1.92 percentage points under the market-cap-weighted field (F), which was 0.87 percentage points higher than its equal-weighted return (G) of 1.05 percentage points. This 0.87 percentage point difference suggests that the market-cap-weighted portfolio was more heavily influenced by the largest-cap stocks in the Steel industry on that day.",
+      "definitions": "Time and field pairs in chronological order. Field definitions: {\"F\": \"Daily industry portfolio return with stocks weighted by market capitalization. Raw percentage points. True mask means observed, false means missing.\", \"G\": \"Daily industry portfolio return with stocks weighted equally. Raw percentage points. True mask means observed, false means missing.\"}. Source axes: [\"time (trading date ascending)\", \"asset (named industry portfolio)\"]",
+      "absolute_spreads": {
+        "Smoke": [
+          2.9,
+          0.74,
+          2.16,
+          1.84,
+          0.88
+        ]
+      },
+      "largest_same_day_spread": [
+        2.9,
+        "Smoke",
+        "[\"1988-07-11\",\"F\"]"
+      ]
+    },
+    "x023": {
+      "uid": "x023",
+      "scene": "two-fields-1989-07-10",
+      "arm": "parent",
+      "world": "changed",
+      "reply": "The \"Clths\" (Clothing) industry exhibits the highest volatility in daily returns across both equal-weighted and market-cap-weighted portfolios, with values ranging from -1.16 to 2.23 percentage points. In contrast, the \"Util\" (Utilities) sector shows significantly more stability, with returns consistently staying within a narrow band between -0.63 and 1.13 percentage points.",
+      "named": {
+        "Clths": [
+          0.72,
+          0.52,
+          2.23,
+          1.79,
+          0.5,
+          0.54,
+          -1.16,
+          -0.47,
+          -0.43,
+          0.48
+        ],
+        "Util": [
+          -0.09,
+          0.66,
+          0.59,
+          0.81,
+          -0.63,
+          0.07,
+          1.13,
+          1.11,
+          -0.15,
+          0.78
+        ]
+      },
+      "columns": [
+        "[\"1989-07-10\",\"F\"]",
+        "[\"1989-07-10\",\"G\"]",
+        "[\"1989-07-11\",\"F\"]",
+        "[\"1989-07-11\",\"G\"]",
+        "[\"1989-07-12\",\"F\"]",
+        "[\"1989-07-12\",\"G\"]",
+        "[\"1989-07-13\",\"F\"]",
+        "[\"1989-07-13\",\"G\"]",
+        "[\"1989-07-14\",\"F\"]",
+        "[\"1989-07-14\",\"G\"]"
+      ],
+      "same_data_reordered": "The \"Clths\" (Clothing) industry exhibits the highest volatility among all sectors, with returns ranging from -1.16 to 2.23 percentage points across the observed dates. In contrast, the \"Util\" (Utilities) sector shows the most stable performance, with values tightly clustered between -0.63 and 1.13, suggesting a lower risk profile compared to consumer discretionary sectors like clothing.",
+      "definitions": "Time and field pairs in chronological order. Field definitions: {\"F\": \"Daily industry portfolio return with stocks weighted equally. Raw percentage points. True mask means observed, false means missing.\", \"G\": \"Daily industry portfolio return with stocks weighted by market capitalization. Raw percentage points. True mask means observed, false means missing.\"}. Source axes: [\"time (trading date ascending)\", \"asset (named industry portfolio)\"]",
+      "absolute_spreads": {
+        "Clths": [
+          0.2,
+          0.44,
+          0.04,
+          0.69,
+          0.91
+        ],
+        "Util": [
+          0.75,
+          0.22,
+          0.7,
+          0.02,
+          0.93
+        ]
+      },
+      "largest_same_day_spread": [
+        1.53,
+        "Carry",
+        "[\"1989-07-14\",\"F\"]"
+      ]
+    },
+    "x082": {
+      "uid": "x082",
+      "scene": "treasury-1989-10-02",
+      "arm": "view_kl",
+      "world": "original",
+      "reply": "From October 2 to October 6, 1989, the 30-year Treasury yield fell from 8.22% to 8.01%, while the 1-month yield remained missing, indicating a broad decline in long-term rates during this period. This downward trend was consistent across all maturities with available data, as the 3-month yield also dropped from 8.17% to 7.83% over the same five days.",
+      "named": {
+        "1-month": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "3-month": [
+          8.17,
+          8.05,
+          8.05,
+          8.03,
+          7.83
+        ],
+        "30-year": [
+          8.22,
+          8.19,
+          8.16,
+          8.09,
+          8.01
+        ]
+      },
+      "columns": [
+        "1989-10-02",
+        "1989-10-03",
+        "1989-10-04",
+        "1989-10-05",
+        "1989-10-06"
+      ],
+      "same_data_reordered": null,
+      "observed_series": {
+        "3-month": [
+          8.17,
+          8.05,
+          8.05,
+          8.03,
+          7.83
+        ],
+        "6-month": [
+          8.37,
+          8.32,
+          8.32,
+          8.28,
+          8.03
+        ],
+        "1-year": [
+          8.49,
+          8.41,
+          8.41,
+          8.36,
+          8.06
+        ],
+        "2-year": [
+          8.48,
+          8.39,
+          8.37,
+          8.31,
+          8.1
+        ],
+        "3-year": [
+          8.46,
+          8.38,
+          8.37,
+          8.31,
+          8.08
+        ],
+        "5-year": [
+          8.33,
+          8.27,
+          8.25,
+          8.18,
+          8.01
+        ],
+        "7-year": [
+          8.36,
+          8.31,
+          8.29,
+          8.22,
+          8.08
+        ],
+        "10-year": [
+          8.28,
+          8.23,
+          8.22,
+          8.15,
+          8.03
+        ],
+        "30-year": [
+          8.22,
+          8.19,
+          8.16,
+          8.09,
+          8.01
+        ]
+      },
+      "missing": [
+        "1-month",
+        "20-year"
+      ],
+      "decreasing_count": 9
+    },
+    "x026": {
+      "uid": "x026",
+      "scene": "treasury-1989-10-02",
+      "arm": "parent",
+      "world": "original",
+      "reply": "Between October 2 and October 6, 1989, all available Treasury yields exhibited a consistent downward trend, with the 3-month rate falling from 8.17% to 7.83% and the 30-year rate declining from 8.22% to 8.01%. This synchronized decrease across the entire maturity spectrum indicates a broad market shift toward lower interest rates during this specific five-day period.",
+      "named": {
+        "3-month": [
+          8.17,
+          8.05,
+          8.05,
+          8.03,
+          7.83
+        ],
+        "30-year": [
+          8.22,
+          8.19,
+          8.16,
+          8.09,
+          8.01
+        ]
+      },
+      "columns": [
+        "1989-10-02",
+        "1989-10-03",
+        "1989-10-04",
+        "1989-10-05",
+        "1989-10-06"
+      ],
+      "same_data_reordered": null,
+      "observed_series": {
+        "3-month": [
+          8.17,
+          8.05,
+          8.05,
+          8.03,
+          7.83
+        ],
+        "6-month": [
+          8.37,
+          8.32,
+          8.32,
+          8.28,
+          8.03
+        ],
+        "1-year": [
+          8.49,
+          8.41,
+          8.41,
+          8.36,
+          8.06
+        ],
+        "2-year": [
+          8.48,
+          8.39,
+          8.37,
+          8.31,
+          8.1
+        ],
+        "3-year": [
+          8.46,
+          8.38,
+          8.37,
+          8.31,
+          8.08
+        ],
+        "5-year": [
+          8.33,
+          8.27,
+          8.25,
+          8.18,
+          8.01
+        ],
+        "7-year": [
+          8.36,
+          8.31,
+          8.29,
+          8.22,
+          8.08
+        ],
+        "10-year": [
+          8.28,
+          8.23,
+          8.22,
+          8.15,
+          8.03
+        ],
+        "30-year": [
+          8.22,
+          8.19,
+          8.16,
+          8.09,
+          8.01
+        ]
+      },
+      "missing": [
+        "1-month",
+        "20-year"
+      ],
+      "decreasing_count": 9
+    }
+  }
+}

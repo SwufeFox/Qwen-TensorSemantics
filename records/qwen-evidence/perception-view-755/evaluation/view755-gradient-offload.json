@@ -1,0 +1,17 @@
+[
+  {
+    "name": "view755-gradient-offload",
+    "argv": [
+      "check_views.py",
+      "gradients",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "output/decoder-746/transfer755/offload-gradients.json",
+      "records/qwen-evidence/perception-view-755/fit/pairs.jsonl",
+      "records/qwen-evidence/perception-view-755/fit/captions.jsonl"
+    ],
+    "requires": [
+      "output/decoder-746/transfer755/offload-gradients.json"
+    ],
+    "telemetry": true
+  }
+]

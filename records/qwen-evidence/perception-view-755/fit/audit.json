@@ -1,0 +1,42 @@
+{
+  "models": {
+    "paired_ce": {
+      "path": "records/qwen-evidence/perception-view-755/gpu/fit755/paired_ce/language.pt",
+      "sha256": "57485a5e04c4295630ad87bf89e1051ae944b9942357efa58bc05feeaa85c523",
+      "initial": "f24586b116fb02d5909e34cfb29d86c2182713405510e6b1cceebfea1f9a0b01",
+      "params": 1277952,
+      "updates": 88,
+      "weight": 0.0,
+      "target_tokens": 13744,
+      "input_positions": 282212,
+      "early_ce": 1.2975897016850384,
+      "late_ce": 0.8082283491438086,
+      "early_divergence": 0.06589786742221225,
+      "late_divergence": 0.0643771223046563,
+      "updates_clipped": 63,
+      "seconds": 203.9150646229998,
+      "peak_gib": 16.69707202911377
+    },
+    "view_kl": {
+      "path": "records/qwen-evidence/perception-view-755/gpu/fit755/view_kl/language.pt",
+      "sha256": "6b42e8135ef6d2aab9ed80687d0964c52fc671b3daf0c2a77ec7077d37d2b8be",
+      "initial": "f24586b116fb02d5909e34cfb29d86c2182713405510e6b1cceebfea1f9a0b01",
+      "params": 1277952,
+      "updates": 88,
+      "weight": 1.0,
+      "target_tokens": 13744,
+      "input_positions": 282212,
+      "early_ce": 1.2982997352426702,
+      "late_ce": 0.813182610002431,
+      "early_divergence": 0.0656070498410951,
+      "late_divergence": 0.05355527429756793,
+      "updates_clipped": 65,
+      "seconds": 203.35593885799972,
+      "peak_gib": 16.69707202911377
+    }
+  },
+  "matched_steps": true,
+  "identical_teacher_forced_targets": true,
+  "decoding_not_selected": true,
+  "quarters": "First and last 22 updates. KL on the target history is a training diagnostic, not open-response transfer."
+}

@@ -1,0 +1,37 @@
+{
+  "utc": "2026-12-16T02:58:25.683739+00:00",
+  "objective": "Develop transferable tensor understanding through equivalent nominal row presentations while keeping the model responsive when the data change. Corrected free descriptions only. No row selection or named operation is supplied as a hint.",
+  "frozen": {
+    "base": "Qwen/Qwen3.5-9B",
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "numeric_sha256": "efea32248bbe1077fa71377874722e74253839a184bd0e298850a308aa71b12d",
+    "numeric": "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt"
+  },
+  "target_source": {
+    "records/qwen-evidence/perception-revision-750/fit/pairs.jsonl": "8f04cf7873ee2811f52582a8ad70a5cfa3bce593e5814c32e45d5ab304067b82",
+    "records/qwen-evidence/perception-revision-750/fit/corrected.jsonl": "19feedb6c9c0014ee3a4bdbce9c2305b89dbd024d7464400482003dade1c4fb6"
+  },
+  "input": "All 88 held training objects from 44 original and changed pairs in 750. Each is paired with an equivalent version that permutes nominal rows and their entire measured series together, one fixed nonidentity cycle per physical window, identical in both worlds. Column order, original units, missing data and duplicate members are retained. Exact same corrected supervision for both presentations. Previously disputed 750 training label retained. No new task-specific labels.",
+  "training": {
+    "arms": [
+      "paired_ce",
+      "view_kl"
+    ],
+    "seed": 755,
+    "block": 23,
+    "updates": 88,
+    "epochs": 1,
+    "lr": 0.0001,
+    "gradient_checkpointing": "Recompute language blocks at and above the selected layer. All stochastic submodules remain in eval. Verify against ordinary backward on a small held input before full fitting.",
+    "objective": "Mean completion CE across both presentations including EOS. view_kl adds mean bidirectional full-vocabulary KL at every aligned teacher-forced answer token including EOS with coefficient 1 and temperature 1. paired_ce has coefficient 0. No cross-world KL and no masked targets. Same end step, captions, initial parameters, prompt lengths, and optimizer schedule. Compare only the two 755 arms causally."
+  },
+  "test": "Freeze first eligible full weeks in 1988, 1989, four historical windows per year. Use three nominal industry layouts per year for true row order perturbation. For each of six windows, original and reassigned complete trajectories plus reordered versions of both, giving 24 new cases per condition. Two Treasury windows have ordered maturities; never permute their axis. Use original and trajectory counterfactual for each of those windows separately. 28 total cases per arm. Identical open question, no specified entity or operation. Four conditions: frozen parent, paired_ce, view_kl, and view_kl with blank digits. A fresh independent review of whole-answer factual support, paired attribution and correct persistence before and after row reordering. Stable generic text without true distinguishing evidence is not success. Two new Treasury windows are reported separately. No selection based on prior scores.",
+  "open_prompt": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+  "limit": 384,
+  "language_control": "Separate text-only instruction checks on the same three adapters (no numerical input). Inspect answer correctness, EOS, repeated assistant markers and length. No claim of general ability from these examples.",
+  "sources": [
+    "https://proceedings.neurips.cc/paper/2021/hash/5a66b9200f29ac3fa0ae244cc2a51b39-Abstract.html",
+    "https://proceedings.neurips.cc/paper_files/paper/2025/file/2a0a3449c661a33ae093b0825705e150-Paper-Conference.pdf"
+  ],
+  "default_changed": false
+}

@@ -1,0 +1,39 @@
+[
+  {
+    "name": "view755-fit-paired_ce",
+    "argv": [
+      "-c",
+      "import os,runpy,torch;os.environ['CUBLAS_WORKSPACE_CONFIG']=':4096:8';torch.use_deterministic_algorithms(True);runpy.run_module('scripts.qwen_perception_brief_fit',run_name='__main__')",
+      "--base9",
+      "base",
+      "--arm",
+      "place",
+      "--adapter",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--objects",
+      "records/qwen-evidence/perception-view-755/fit/pairs.jsonl",
+      "--captions",
+      "records/qwen-evidence/perception-view-755/fit/captions.jsonl",
+      "--alignment",
+      "matched",
+      "--language-layer",
+      "23",
+      "--epochs",
+      "1",
+      "--seed",
+      "755",
+      "--recompute-language",
+      "--view-kl",
+      "0",
+      "--out",
+      "output/decoder-746/fit755/paired_ce"
+    ],
+    "requires": [
+      "output/decoder-746/fit755/paired_ce/config.json",
+      "output/decoder-746/fit755/paired_ce/summary.json",
+      "output/decoder-746/fit755/paired_ce/train.jsonl",
+      "output/decoder-746/fit755/paired_ce/language.pt"
+    ],
+    "telemetry": true
+  }
+]

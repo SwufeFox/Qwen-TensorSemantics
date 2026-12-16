@@ -184,15 +184,16 @@ def render_places(obj, tokenizer, arm, *, adapter, embedding, before):
         return ids
 
     layout = object_layout(mapped, tokenizer, 'text', header, number_tokens=number_tokens)
-    device = embedding.weight.device
-    native = embedding(torch.tensor(layout.ids, device=device, dtype=torch.long))
+    lookup_device = embedding.weight.device
+    device = adapter.linear.weight.device if arm == 'place' else lookup_device
+    native = embedding(torch.tensor(layout.ids, device=lookup_device, dtype=torch.long)).to(device)
     if not positions:
         return native
     codebook = [encode(digit) for digit in '0123456789']
     if any(len(ids) != 1 for ids in codebook) or len({ids[0] for ids in codebook}) != 10:
         raise ValueError('Qwen decimal anchoring requires ten distinct single-token digits')
-    digit_ids = torch.tensor([ids[0] for ids in codebook], device=device)
-    digits = embedding(digit_ids).detach()
+    digit_ids = torch.tensor([ids[0] for ids in codebook], device=lookup_device)
+    digits = embedding(digit_ids).detach().to(device)
     if digits.dtype in (torch.float16, torch.bfloat16):
         digits = digits.float()
     if arm == 'place_blank':

@@ -8,8 +8,75 @@ import pytest
 import torch
 
 from scripts.qwen_perception_brief_fit import (
-    _first_difference, _source_contrast, _source_preference, _training_views, caption_loss, load_pairs, main, pair_schedule,
+    _check_row_views, _first_difference, _offload_lookup, _source_contrast, _source_preference, _training_views, _view_loss,
+    caption_loss, load_pairs, main, pair_schedule,
 )
+
+
+@pytest.mark.parametrize('tied', [True, False])
+def test_offload_rejects_shared_or_trainable_input_weights(tied):
+    from transformers import LlamaConfig, LlamaForCausalLM
+
+    with torch.random.fork_rng(devices=[]):
+        model = LlamaForCausalLM(LlamaConfig(vocab_size=16, hidden_size=8, intermediate_size=16,
+                                             num_hidden_layers=1, num_attention_heads=2,
+                                             tie_word_embeddings=tied))
+    if tied:
+        model.requires_grad_(False)
+    with pytest.raises(ValueError, match='frozen, untied'):
+        _offload_lookup(model)
+
+
+def test_view_equivalence_preserves_labels_nulls_bag_lengths_and_time_order():
+    names = dict(name='station', type='nominal', labels=['A', 'B'])
+    dates = dict(name='date', type='temporal', labels=['Mon', 'Tue'])
+    original = dict(kind='set', unit='pp', field='errors', axes=[names, dates],
+                    values=[[[0, None], []], [[1, 1], [2]]])
+    new_names = dict(names, labels=['B', 'A'])
+    changed = dict(original, axes=[new_names, dates], values=original['values'][::-1])
+    pair = dict(id='case', original=original, changed=changed)
+    captions = {('case', w): 'Only B has observations on Tuesday.' for w in ('original', 'changed')}
+    _check_row_views(pair, captions)
+    for bad in [dict(changed, unit='bp'), dict(changed, values=original['values']),
+                dict(changed, values=[[[1], [2]], [[0, None], []]]),
+                dict(changed, values=[[[1, 1], [2]], [[0, 0], []]]),
+                dict(changed, axes=[new_names, dict(dates, labels=['Tue', 'Mon'])])]:
+        with pytest.raises(ValueError, match='measurements or metadata'):
+            _check_row_views(dict(pair, changed=bad), captions)
+    ordered = dict(original, axes=[dict(names, type='temporal'), dates])
+    with pytest.raises(ValueError, match='nominal'):
+        _check_row_views(dict(pair, original=ordered), captions)
+    with pytest.raises(ValueError, match='shared caption'):
+        _check_row_views(pair, {**captions, ('case', 'changed'): 'Different target.'})
+
+
+@pytest.mark.parametrize('weight', [0., 1.])
+def test_cross_view_loss_matches_native_ce_and_both_kl_gradients_including_eos(weight):
+    from transformers import LlamaConfig, LlamaForCausalLM
+
+    with torch.random.fork_rng(devices=[]):
+        torch.manual_seed(755)
+        lm = LlamaForCausalLM(LlamaConfig(vocab_size=23, hidden_size=8, intermediate_size=16,
+                                         num_hidden_layers=1, num_attention_heads=2)).eval()
+    tok = SimpleNamespace(eos_token_id=2, encode=lambda text, add_special_tokens: [7, 6])
+    rows = {'original': [3, 4, 5], 'changed': [5, 3, 4]}
+    prefixes = {k: lm.get_input_embeddings()(torch.tensor(ids)).detach() for k, ids in rows.items()}
+    loss, _, divergence, count = _view_loss(lm, tok, prefixes, [11], 'example', weight)
+    assert count == 3
+    logits = [lm(input_ids=torch.tensor([[*ids, 11, 7, 6]]), use_cache=False).logits[0, -3:]
+              for ids in rows.values()]
+    labels = torch.tensor([7, 6, 2])
+    native = sum(torch.nn.functional.cross_entropy(x, labels) for x in logits) / 2
+    p, q = [torch.distributions.Categorical(logits=x) for x in logits]
+    kl = torch.distributions.kl_divergence
+    regularizer = (kl(p, q) + kl(q, p)).mean() / 2
+    expected = native + weight * regularizer
+    torch.testing.assert_close(loss, expected)
+    torch.testing.assert_close(divergence, regularizer, atol=1e-7, rtol=1e-4)
+    parameter = lm.get_output_embeddings().weight
+    actual_grad, = torch.autograd.grad(loss, parameter)
+    reference_grad, = torch.autograd.grad(expected, parameter)
+    torch.testing.assert_close(actual_grad, reference_grad)
 
 
 def test_caption_control_has_equal_conditional_exposure_for_each_input():

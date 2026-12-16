@@ -1,0 +1,30 @@
+[
+  {
+    "name": "view755-infer-parent",
+    "argv": [
+      "-m",
+      "scripts.qwen_perception_eval",
+      "--base9",
+      "base",
+      "--data",
+      "records/qwen-evidence/perception-view-755/panel",
+      "--split",
+      "test",
+      "--arm",
+      "place",
+      "--batch-size",
+      "1",
+      "--open-tokens",
+      "384",
+      "--codec",
+      "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+      "--out",
+      "output/decoder-746/transfer755/parent"
+    ],
+    "requires": [
+      "output/decoder-746/transfer755/parent/summary.json",
+      "output/decoder-746/transfer755/parent/predictions.jsonl"
+    ],
+    "telemetry": true
+  }
+]

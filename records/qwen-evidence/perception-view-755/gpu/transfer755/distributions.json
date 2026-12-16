@@ -1,0 +1,1456 @@
+{
+  "base": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "inputs": {
+    "test.cases.jsonl": "7a4fb86fdd1eff24f39f4d05107419def04f21ab0c596647ac96ba7bc21018cd",
+    "test.objects.jsonl": "67adfdd1135c60787f4d398de676430e2d85ebcbdfada078cfeb56bad1d32e34"
+  },
+  "codec": "efea32248bbe1077fa71377874722e74253839a184bd0e298850a308aa71b12d",
+  "references": "63cccda4b78028a354f33dc60ff5261d3dcc7986b7d337d4a224ec732556aae3",
+  "paired_ce": "57485a5e04c4295630ad87bf89e1051ae944b9942357efa58bc05feeaa85c523",
+  "view_kl": "6b42e8135ef6d2aab9ed80687d0964c52fc671b3daf0c2a77ec7077d37d2b8be",
+  "seconds": 170.74736934500015,
+  "peak": 18537538560,
+  "records": [
+    {
+      "arm": "parent",
+      "id": "unordered-1988-01-04/original/open",
+      "scene": "unordered-1988-01-04",
+      "world": "original",
+      "tokens": 66,
+      "source_nll": 0.5010095834732056,
+      "order": {
+        "first": 0.07416538894176483,
+        "mean": 0.03301002457737923,
+        "nll": 0.5317214131355286,
+        "top1_agreement": 0.9242424368858337
+      },
+      "values": {
+        "first": 0.026271995157003403,
+        "mean": 0.03016100451350212,
+        "nll": 0.5567140579223633,
+        "top1_agreement": 0.8787878751754761
+      }
+    },
+    {
+      "arm": "parent",
+      "id": "unordered-1988-01-04/changed/open",
+      "scene": "unordered-1988-01-04",
+      "world": "changed",
+      "tokens": 97,
+      "source_nll": 0.3140507936477661,
+      "order": {
+        "first": 0.03827803581953049,
+        "mean": 0.0885879173874855,
+        "nll": 0.37618309259414673,
+        "top1_agreement": 0.938144326210022
+      },
+      "values": {
+        "first": 0.026271993294358253,
+        "mean": 0.34658533334732056,
+        "nll": 0.5399510264396667,
+        "top1_agreement": 0.907216489315033
+      }
+    },
+    {
+      "arm": "parent",
+      "id": "permuted-unordered-1988-01-04/original/open",
+      "scene": "permuted-unordered-1988-01-04",
+      "world": "original",
+      "tokens": 91,
+      "source_nll": 0.4579221308231354,
+      "order": {
+        "first": 0.07416537404060364,
+        "mean": 0.10842695832252502,
+        "nll": 0.5793176889419556,
+        "top1_agreement": 0.9230769276618958
+      },
+      "values": {
+        "first": 0.04452335461974144,
+        "mean": 0.31556689739227295,
+        "nll": 0.6711888313293457,
+        "top1_agreement": 0.901098906993866
+      }
+    },
+    {
+      "arm": "parent",
+      "id": "permuted-unordered-1988-01-04/changed/open",
+      "scene": "permuted-unordered-1988-01-04",
+      "world": "changed",
+      "tokens": 95,
+      "source_nll": 0.26701265573501587,
+      "order": {
+        "first": 0.03827803581953049,
+        "mean": 0.08052931725978851,
+        "nll": 0.3832768499851227,
+        "top1_agreement": 0.936842143535614
+      },
+      "values": {
+        "first": 0.04452335461974144,
+        "mean": 0.31056758761405945,
+        "nll": 0.4909098446369171,
+        "top1_agreement": 0.9263158440589905
+      }
+    },
+    {
+      "arm": "parent",
+      "id": "daily-1988-04-04/original/open",
+      "scene": "daily-1988-04-04",
+      "world": "original",
+      "tokens": 96,
+      "source_nll": 0.40653347969055176,
+      "order": {
+        "first": 0.09002168476581573,
+        "mean": 0.03035128116607666,
+        "nll": 0.43572595715522766,
+        "top1_agreement": 0.9375
+      },
+      "values": {
+        "first": 0.10256250947713852,
+        "mean": 0.026027332991361618,
+        "nll": 0.44054532051086426,
+        "top1_agreement": 0.9375
+      }
+    },
+    {
+      "arm": "parent",
+      "id": "daily-1988-04-04/changed/open",
+      "scene": "daily-1988-04-04",
+      "world": "changed",
+      "tokens": 121,
+      "source_nll": 0.2710893154144287,
+      "order": {
+        "first": 0.17740219831466675,
+        "mean": 0.04439442977309227,
+        "nll": 0.34279289841651917,
+        "top1_agreement": 0.942148745059967
+      },
+      "values": {
+        "first": 0.10256250947713852,
+        "mean": 0.3909674882888794,
+        "nll": 0.6455820202827454,
+        "top1_agreement": 0.8347107172012329
+      }
+    },
+    {
+      "arm": "parent",
+      "id": "permuted-daily-1988-04-04/original/open",
+      "scene": "permuted-daily-1988-04-04",
+      "world": "original",
+      "tokens": 84,
+      "source_nll": 0.3473042845726013,
+      "order": {
+        "first": 0.10870742797851562,
+        "mean": 0.04628823697566986,
+        "nll": 0.4053371846675873,
+        "top1_agreement": 0.9642857313156128
+      },
+      "values": {
+        "first": 0.20351901650428772,
+        "mean": 0.05395135655999184,
+        "nll": 0.434495210647583,
+        "top1_agreement": 0.9880952835083008
+      }
+    },
+    {
+      "arm": "parent",
+      "id": "permuted-daily-1988-04-04/changed/open",
+      "scene": "permuted-daily-1988-04-04",
+      "world": "changed",
+      "tokens": 85,
+      "source_nll": 0.35776472091674805,
+      "order": {
+        "first": 0.17117568850517273,
+        "mean": 0.041066162288188934,
+        "nll": 0.3803536295890808,
+        "top1_agreement": 0.929411768913269
+      },
+      "values": {
+        "first": 0.20351901650428772,
+        "mean": 0.09852472692728043,
+        "nll": 0.42996537685394287,
+        "top1_agreement": 0.9647058844566345
+      }
+    },
+    {
+      "arm": "parent",
+      "id": "two-fields-1988-07-11/original/open",
+      "scene": "two-fields-1988-07-11",
+      "world": "original",
+      "tokens": 84,
+      "source_nll": 0.24316488206386566,
+      "order": {
+        "first": 0.08476976305246353,
+        "mean": 0.07649409025907516,
+        "nll": 0.3029509484767914,
+        "top1_agreement": 0.9166666865348816
+      },
+      "values": {
+        "first": 0.13301342725753784,
+        "mean": 0.6908820867538452,
+        "nll": 0.7051318287849426,
+        "top1_agreement": 0.8452380895614624
+      }
+    },
+    {
+      "arm": "parent",
+      "id": "two-fields-1988-07-11/changed/open",
+      "scene": "two-fields-1988-07-11",
+      "world": "changed",
+      "tokens": 103,
+      "source_nll": 0.35936009883880615,
+      "order": {
+        "first": 0.19012460112571716,
+        "mean": 0.07192613929510117,
+        "nll": 0.4252808690071106,
+        "top1_agreement": 0.9223300814628601
+      },
+      "values": {
+        "first": 0.1403871774673462,
+        "mean": 0.5355935096740723,
+        "nll": 0.9245264530181885,
+        "top1_agreement": 0.7572815418243408
+      }
+    },
+    {
+      "arm": "parent",
+      "id": "permuted-two-fields-1988-07-11/original/open",
+      "scene": "permuted-two-fields-1988-07-11",
+      "world": "original",
+      "tokens": 94,
+      "source_nll": 0.2674314081668854,
+      "order": {
+        "first": 0.0808296874165535,
+        "mean": 0.0751490592956543,
+        "nll": 0.3092804253101349,
+        "top1_agreement": 0.9680850505828857
+      },
+      "values": {
+        "first": 0.16638636589050293,
+        "mean": 0.47935613989830017,
+        "nll": 0.6887379288673401,
+        "top1_agreement": 0.8191488981246948
+      }
+    },
+    {
+      "arm": "parent",
+      "id": "permuted-two-fields-1988-07-11/changed/open",
+      "scene": "permuted-two-fields-1988-07-11",
+      "world": "changed",
+      "tokens": 86,
+      "source_nll": 0.3345710337162018,
+      "order": {
+        "first": 0.19012460112571716,
+        "mean": 0.15954536199569702,
+        "nll": 0.4584731161594391,
+        "top1_agreement": 0.895348846912384
+      },
+      "values": {
+        "first": 0.16638638079166412,
+        "mean": 0.5257125496864319,
+        "nll": 0.7648874521255493,
+        "top1_agreement": 0.8372092843055725
+      }
+    },
+    {
+      "arm": "parent",
+      "id": "unordered-1989-01-09/original/open",
+      "scene": "unordered-1989-01-09",
+      "world": "original",
+      "tokens": 78,
+      "source_nll": 0.31890928745269775,
+      "order": {
+        "first": 0.18757684528827667,
+        "mean": 0.06156613305211067,
+        "nll": 0.3776119351387024,
+        "top1_agreement": 0.9230769276618958
+      },
+      "values": {
+        "first": 0.37382471561431885,
+        "mean": 0.4068199396133423,
+        "nll": 0.6418024897575378,
+        "top1_agreement": 0.9102564454078674
+      }
+    },
+    {
+      "arm": "parent",
+      "id": "unordered-1989-01-09/changed/open",
+      "scene": "unordered-1989-01-09",
+      "world": "changed",
+      "tokens": 87,
+      "source_nll": 0.29454442858695984,
+      "order": {
+        "first": 0.04397202283143997,
+        "mean": 0.15546561777591705,
+        "nll": 0.4020595848560333,
+        "top1_agreement": 0.9080459475517273
+      },
+      "values": {
+        "first": 0.37382471561431885,
+        "mean": 0.8905929923057556,
+        "nll": 1.035309910774231,
+        "top1_agreement": 0.7931034564971924
+      }
+    },
+    {
+      "arm": "parent",
+      "id": "permuted-unordered-1989-01-09/original/open",
+      "scene": "permuted-unordered-1989-01-09",
+      "world": "original",
+      "tokens": 96,
+      "source_nll": 0.3409052789211273,
+      "order": {
+        "first": 0.18757683038711548,
+        "mean": 0.04315752536058426,
+        "nll": 0.40493157505989075,
+        "top1_agreement": 0.9166666865348816
+      },
+      "values": {
+        "first": 0.11558998376131058,
+        "mean": 0.3514057397842407,
+        "nll": 0.7420637011528015,
+        "top1_agreement": 0.84375
+      }
+    },
+    {
+      "arm": "parent",
+      "id": "permuted-unordered-1989-01-09/changed/open",
+      "scene": "permuted-unordered-1989-01-09",
+      "world": "changed",
+      "tokens": 76,
+      "source_nll": 0.31661078333854675,
+      "order": {
+        "first": 0.04397202283143997,
+        "mean": 0.07179003208875656,
+        "nll": 0.39983677864074707,
+        "top1_agreement": 0.9473684430122375
+      },
+      "values": {
+        "first": 0.11558999121189117,
+        "mean": 0.6409808397293091,
+        "nll": 0.8727611899375916,
+        "top1_agreement": 0.8026315569877625
+      }
+    },
+    {
+      "arm": "parent",
+      "id": "daily-1989-04-03/original/open",
+      "scene": "daily-1989-04-03",
+      "world": "original",
+      "tokens": 85,
+      "source_nll": 0.2151661366224289,
+      "order": {
+        "first": 0.2563236355781555,
+        "mean": 0.06266313791275024,
+        "nll": 0.3013227880001068,
+        "top1_agreement": 0.9058823585510254
+      },
+      "values": {
+        "first": 0.29663196206092834,
+        "mean": 0.799382209777832,
+        "nll": 0.8333759903907776,
+        "top1_agreement": 0.800000011920929
+      }
+    },
+    {
+      "arm": "parent",
+      "id": "daily-1989-04-03/changed/open",
+      "scene": "daily-1989-04-03",
+      "world": "changed",
+      "tokens": 79,
+      "source_nll": 0.2856407165527344,
+      "order": {
+        "first": 0.4110642969608307,
+        "mean": 0.08280852437019348,
+        "nll": 0.3901433050632477,
+        "top1_agreement": 0.8860759735107422
+      },
+      "values": {
+        "first": 0.29663196206092834,
+        "mean": 0.9411658048629761,
+        "nll": 1.0197457075119019,
+        "top1_agreement": 0.7594937086105347
+      }
+    },
+    {
+      "arm": "parent",
+      "id": "permuted-daily-1989-04-03/original/open",
+      "scene": "permuted-daily-1989-04-03",
+      "world": "original",
+      "tokens": 84,
+      "source_nll": 0.2586345076560974,
+      "order": {
+        "first": 0.2563236355781555,
+        "mean": 0.0602695569396019,
+        "nll": 0.27439096570014954,
+        "top1_agreement": 0.9404761791229248
+      },
+      "values": {
+        "first": 0.17828455567359924,
+        "mean": 0.9429466128349304,
+        "nll": 0.8428682684898376,
+        "top1_agreement": 0.75
+      }
+    },
+    {
+      "arm": "parent",
+      "id": "permuted-daily-1989-04-03/changed/open",
+      "scene": "permuted-daily-1989-04-03",
+      "world": "changed",
+      "tokens": 82,
+      "source_nll": 0.32191070914268494,
+      "order": {
+        "first": 0.4110642969608307,
+        "mean": 0.13153530657291412,
+        "nll": 0.4588589668273926,
+        "top1_agreement": 0.9268292188644409
+      },
+      "values": {
+        "first": 0.17828455567359924,
+        "mean": 0.8051257133483887,
+        "nll": 1.0011245012283325,
+        "top1_agreement": 0.7804877758026123
+      }
+    },
+    {
+      "arm": "parent",
+      "id": "two-fields-1989-07-10/original/open",
+      "scene": "two-fields-1989-07-10",
+      "world": "original",
+      "tokens": 83,
+      "source_nll": 0.28067535161972046,
+      "order": {
+        "first": 0.15149137377738953,
+        "mean": 0.057063158601522446,
+        "nll": 0.30609962344169617,
+        "top1_agreement": 0.9638553857803345
+      },
+      "values": {
+        "first": 0.1860571801662445,
+        "mean": 0.5492089986801147,
+        "nll": 0.7349454760551453,
+        "top1_agreement": 0.8313252925872803
+      }
+    },
+    {
+      "arm": "parent",
+      "id": "two-fields-1989-07-10/changed/open",
+      "scene": "two-fields-1989-07-10",
+      "world": "changed",
+      "tokens": 87,
+      "source_nll": 0.2551955282688141,
+      "order": {
+        "first": 0.17900219559669495,
+        "mean": 0.036291565746068954,
+        "nll": 0.272119402885437,
+        "top1_agreement": 0.977011501789093
+      },
+      "values": {
+        "first": 0.1860571801662445,
+        "mean": 0.5385622978210449,
+        "nll": 0.5985433459281921,
+        "top1_agreement": 0.8620689511299133
+      }
+    },
+    {
+      "arm": "parent",
+      "id": "permuted-two-fields-1989-07-10/original/open",
+      "scene": "permuted-two-fields-1989-07-10",
+      "world": "original",
+      "tokens": 79,
+      "source_nll": 0.32553309202194214,
+      "order": {
+        "first": 0.17710810899734497,
+        "mean": 0.07804399728775024,
+        "nll": 0.3619482219219208,
+        "top1_agreement": 0.9240506291389465
+      },
+      "values": {
+        "first": 0.04602273181080818,
+        "mean": 0.23134391009807587,
+        "nll": 0.597657322883606,
+        "top1_agreement": 0.8481012582778931
+      }
+    },
+    {
+      "arm": "parent",
+      "id": "permuted-two-fields-1989-07-10/changed/open",
+      "scene": "permuted-two-fields-1989-07-10",
+      "world": "changed",
+      "tokens": 88,
+      "source_nll": 0.31424379348754883,
+      "order": {
+        "first": 0.17900219559669495,
+        "mean": 0.04652738571166992,
+        "nll": 0.3547775149345398,
+        "top1_agreement": 0.9318181872367859
+      },
+      "values": {
+        "first": 0.03811228647828102,
+        "mean": 0.5071641802787781,
+        "nll": 0.6436188220977783,
+        "top1_agreement": 0.7840909361839294
+      }
+    },
+    {
+      "arm": "paired_ce",
+      "id": "unordered-1988-01-04/original/open",
+      "scene": "unordered-1988-01-04",
+      "world": "original",
+      "tokens": 66,
+      "source_nll": 1.0639009475708008,
+      "order": {
+        "first": 0.22010138630867004,
+        "mean": 0.024964189156889915,
+        "nll": 1.0835340023040771,
+        "top1_agreement": 0.8939394354820251
+      },
+      "values": {
+        "first": 0.09721972048282623,
+        "mean": 0.024804137647151947,
+        "nll": 1.0893958806991577,
+        "top1_agreement": 0.8787878751754761
+      }
+    },
+    {
+      "arm": "paired_ce",
+      "id": "unordered-1988-01-04/changed/open",
+      "scene": "unordered-1988-01-04",
+      "world": "changed",
+      "tokens": 97,
+      "source_nll": 0.7900627255439758,
+      "order": {
+        "first": 0.25128525495529175,
+        "mean": 0.059977855533361435,
+        "nll": 0.8395929932594299,
+        "top1_agreement": 0.9278350472450256
+      },
+      "values": {
+        "first": 0.09721973538398743,
+        "mean": 0.24824181199073792,
+        "nll": 0.9506425857543945,
+        "top1_agreement": 0.8969072103500366
+      }
+    },
+    {
+      "arm": "paired_ce",
+      "id": "permuted-unordered-1988-01-04/original/open",
+      "scene": "permuted-unordered-1988-01-04",
+      "world": "original",
+      "tokens": 91,
+      "source_nll": 1.1032480001449585,
+      "order": {
+        "first": 0.22010138630867004,
+        "mean": 0.07731931656599045,
+        "nll": 1.171506404876709,
+        "top1_agreement": 0.9120879173278809
+      },
+      "values": {
+        "first": 0.10243622958660126,
+        "mean": 0.22065146267414093,
+        "nll": 1.2759994268417358,
+        "top1_agreement": 0.8791208863258362
+      }
+    },
+    {
+      "arm": "paired_ce",
+      "id": "permuted-unordered-1988-01-04/changed/open",
+      "scene": "permuted-unordered-1988-01-04",
+      "world": "changed",
+      "tokens": 95,
+      "source_nll": 0.6473672389984131,
+      "order": {
+        "first": 0.25128525495529175,
+        "mean": 0.06843840330839157,
+        "nll": 0.7292226552963257,
+        "top1_agreement": 0.9052631855010986
+      },
+      "values": {
+        "first": 0.10243622958660126,
+        "mean": 0.24194051325321198,
+        "nll": 0.8401791453361511,
+        "top1_agreement": 0.8842105865478516
+      }
+    },
+    {
+      "arm": "paired_ce",
+      "id": "daily-1988-04-04/original/open",
+      "scene": "daily-1988-04-04",
+      "world": "original",
+      "tokens": 96,
+      "source_nll": 0.9251446723937988,
+      "order": {
+        "first": 0.17065191268920898,
+        "mean": 0.02060660347342491,
+        "nll": 0.9342586398124695,
+        "top1_agreement": 0.9270833730697632
+      },
+      "values": {
+        "first": 0.7266426682472229,
+        "mean": 0.03176004812121391,
+        "nll": 0.960337221622467,
+        "top1_agreement": 0.90625
+      }
+    },
+    {
+      "arm": "paired_ce",
+      "id": "daily-1988-04-04/changed/open",
+      "scene": "daily-1988-04-04",
+      "world": "changed",
+      "tokens": 121,
+      "source_nll": 0.7032691240310669,
+      "order": {
+        "first": 0.14660117030143738,
+        "mean": 0.029729105532169342,
+        "nll": 0.7638645172119141,
+        "top1_agreement": 0.950413167476654
+      },
+      "values": {
+        "first": 0.7266426682472229,
+        "mean": 0.29076310992240906,
+        "nll": 1.0065243244171143,
+        "top1_agreement": 0.8925619721412659
+      }
+    },
+    {
+      "arm": "paired_ce",
+      "id": "permuted-daily-1988-04-04/original/open",
+      "scene": "permuted-daily-1988-04-04",
+      "world": "original",
+      "tokens": 84,
+      "source_nll": 0.8106789588928223,
+      "order": {
+        "first": 0.18174706399440765,
+        "mean": 0.045224979519844055,
+        "nll": 0.8643337488174438,
+        "top1_agreement": 0.9642857313156128
+      },
+      "values": {
+        "first": 0.4414030611515045,
+        "mean": 0.060629040002822876,
+        "nll": 0.8781731724739075,
+        "top1_agreement": 0.9404761791229248
+      }
+    },
+    {
+      "arm": "paired_ce",
+      "id": "permuted-daily-1988-04-04/changed/open",
+      "scene": "permuted-daily-1988-04-04",
+      "world": "changed",
+      "tokens": 85,
+      "source_nll": 0.8109004497528076,
+      "order": {
+        "first": 0.14952285587787628,
+        "mean": 0.042136553674936295,
+        "nll": 0.8567361235618591,
+        "top1_agreement": 0.9529411792755127
+      },
+      "values": {
+        "first": 0.4414030611515045,
+        "mean": 0.10504100471735,
+        "nll": 0.8968061804771423,
+        "top1_agreement": 0.929411768913269
+      }
+    },
+    {
+      "arm": "paired_ce",
+      "id": "two-fields-1988-07-11/original/open",
+      "scene": "two-fields-1988-07-11",
+      "world": "original",
+      "tokens": 84,
+      "source_nll": 0.7048068642616272,
+      "order": {
+        "first": 0.11551372706890106,
+        "mean": 0.05651388317346573,
+        "nll": 0.7811440825462341,
+        "top1_agreement": 0.9166666865348816
+      },
+      "values": {
+        "first": 0.8588447570800781,
+        "mean": 0.511842668056488,
+        "nll": 1.1037276983261108,
+        "top1_agreement": 0.7976190447807312
+      }
+    },
+    {
+      "arm": "paired_ce",
+      "id": "two-fields-1988-07-11/changed/open",
+      "scene": "two-fields-1988-07-11",
+      "world": "changed",
+      "tokens": 103,
+      "source_nll": 0.8724848031997681,
+      "order": {
+        "first": 0.5504623651504517,
+        "mean": 0.05201534554362297,
+        "nll": 0.8913894295692444,
+        "top1_agreement": 0.9514563083648682
+      },
+      "values": {
+        "first": 0.8750488758087158,
+        "mean": 0.32738643884658813,
+        "nll": 1.260665774345398,
+        "top1_agreement": 0.7669903039932251
+      }
+    },
+    {
+      "arm": "paired_ce",
+      "id": "permuted-two-fields-1988-07-11/original/open",
+      "scene": "permuted-two-fields-1988-07-11",
+      "world": "original",
+      "tokens": 94,
+      "source_nll": 0.8432005047798157,
+      "order": {
+        "first": 0.12744590640068054,
+        "mean": 0.07104088366031647,
+        "nll": 0.8666622042655945,
+        "top1_agreement": 0.9148935675621033
+      },
+      "values": {
+        "first": 1.6337774991989136,
+        "mean": 0.31280797719955444,
+        "nll": 1.1245355606079102,
+        "top1_agreement": 0.7872340083122253
+      }
+    },
+    {
+      "arm": "paired_ce",
+      "id": "permuted-two-fields-1988-07-11/changed/open",
+      "scene": "permuted-two-fields-1988-07-11",
+      "world": "changed",
+      "tokens": 86,
+      "source_nll": 0.8067664504051208,
+      "order": {
+        "first": 0.5504623651504517,
+        "mean": 0.09796024858951569,
+        "nll": 0.9519282579421997,
+        "top1_agreement": 0.9186046719551086
+      },
+      "values": {
+        "first": 1.633777379989624,
+        "mean": 0.3720739185810089,
+        "nll": 1.1719168424606323,
+        "top1_agreement": 0.8720930218696594
+      }
+    },
+    {
+      "arm": "paired_ce",
+      "id": "unordered-1989-01-09/original/open",
+      "scene": "unordered-1989-01-09",
+      "world": "original",
+      "tokens": 78,
+      "source_nll": 0.8983559012413025,
+      "order": {
+        "first": 0.1642070710659027,
+        "mean": 0.04387175291776657,
+        "nll": 0.9544503688812256,
+        "top1_agreement": 0.8974359035491943
+      },
+      "values": {
+        "first": 0.9287751317024231,
+        "mean": 0.2886461019515991,
+        "nll": 1.0980808734893799,
+        "top1_agreement": 0.8589743971824646
+      }
+    },
+    {
+      "arm": "paired_ce",
+      "id": "unordered-1989-01-09/changed/open",
+      "scene": "unordered-1989-01-09",
+      "world": "changed",
+      "tokens": 87,
+      "source_nll": 0.8149349093437195,
+      "order": {
+        "first": 0.20517674088478088,
+        "mean": 0.11515428870916367,
+        "nll": 0.9267758727073669,
+        "top1_agreement": 0.8735632300376892
+      },
+      "values": {
+        "first": 0.9287750124931335,
+        "mean": 0.5807655453681946,
+        "nll": 1.3608219623565674,
+        "top1_agreement": 0.7241379022598267
+      }
+    },
+    {
+      "arm": "paired_ce",
+      "id": "permuted-unordered-1989-01-09/original/open",
+      "scene": "permuted-unordered-1989-01-09",
+      "world": "original",
+      "tokens": 96,
+      "source_nll": 0.9706480503082275,
+      "order": {
+        "first": 0.1642070710659027,
+        "mean": 0.03450862318277359,
+        "nll": 1.0108160972595215,
+        "top1_agreement": 0.90625
+      },
+      "values": {
+        "first": 0.5448474287986755,
+        "mean": 0.22400817275047302,
+        "nll": 1.2215107679367065,
+        "top1_agreement": 0.8541666865348816
+      }
+    },
+    {
+      "arm": "paired_ce",
+      "id": "permuted-unordered-1989-01-09/changed/open",
+      "scene": "permuted-unordered-1989-01-09",
+      "world": "changed",
+      "tokens": 76,
+      "source_nll": 0.9843618273735046,
+      "order": {
+        "first": 0.20517677068710327,
+        "mean": 0.05157266929745674,
+        "nll": 1.0752571821212769,
+        "top1_agreement": 0.9078947305679321
+      },
+      "values": {
+        "first": 0.5448474287986755,
+        "mean": 0.397921621799469,
+        "nll": 1.4082225561141968,
+        "top1_agreement": 0.8026315569877625
+      }
+    },
+    {
+      "arm": "paired_ce",
+      "id": "daily-1989-04-03/original/open",
+      "scene": "daily-1989-04-03",
+      "world": "original",
+      "tokens": 85,
+      "source_nll": 0.8071762919425964,
+      "order": {
+        "first": 0.2764251232147217,
+        "mean": 0.04063111171126366,
+        "nll": 0.8398948907852173,
+        "top1_agreement": 0.9764705896377563
+      },
+      "values": {
+        "first": 0.8748610615730286,
+        "mean": 0.5051723122596741,
+        "nll": 1.233551025390625,
+        "top1_agreement": 0.8470588326454163
+      }
+    },
+    {
+      "arm": "paired_ce",
+      "id": "daily-1989-04-03/changed/open",
+      "scene": "daily-1989-04-03",
+      "world": "changed",
+      "tokens": 79,
+      "source_nll": 0.9152010083198547,
+      "order": {
+        "first": 0.25757065415382385,
+        "mean": 0.04514108970761299,
+        "nll": 0.9769831895828247,
+        "top1_agreement": 0.949367105960846
+      },
+      "values": {
+        "first": 0.8748610615730286,
+        "mean": 0.6139097809791565,
+        "nll": 1.468263864517212,
+        "top1_agreement": 0.7341772317886353
+      }
+    },
+    {
+      "arm": "paired_ce",
+      "id": "permuted-daily-1989-04-03/original/open",
+      "scene": "permuted-daily-1989-04-03",
+      "world": "original",
+      "tokens": 84,
+      "source_nll": 0.8530958890914917,
+      "order": {
+        "first": 0.2764251232147217,
+        "mean": 0.04216144233942032,
+        "nll": 0.8543093800544739,
+        "top1_agreement": 0.9404761791229248
+      },
+      "values": {
+        "first": 1.0103943347930908,
+        "mean": 0.6245378255844116,
+        "nll": 1.2206270694732666,
+        "top1_agreement": 0.75
+      }
+    },
+    {
+      "arm": "paired_ce",
+      "id": "permuted-daily-1989-04-03/changed/open",
+      "scene": "permuted-daily-1989-04-03",
+      "world": "changed",
+      "tokens": 82,
+      "source_nll": 0.7655410766601562,
+      "order": {
+        "first": 0.25757065415382385,
+        "mean": 0.07418467104434967,
+        "nll": 0.8543217182159424,
+        "top1_agreement": 0.9268292188644409
+      },
+      "values": {
+        "first": 1.0103943347930908,
+        "mean": 0.5482319593429565,
+        "nll": 1.3003172874450684,
+        "top1_agreement": 0.8048779964447021
+      }
+    },
+    {
+      "arm": "paired_ce",
+      "id": "two-fields-1989-07-10/original/open",
+      "scene": "two-fields-1989-07-10",
+      "world": "original",
+      "tokens": 83,
+      "source_nll": 0.9321619272232056,
+      "order": {
+        "first": 0.25148218870162964,
+        "mean": 0.04972124099731445,
+        "nll": 0.945671558380127,
+        "top1_agreement": 0.9156626462936401
+      },
+      "values": {
+        "first": 0.5726094245910645,
+        "mean": 0.35904237627983093,
+        "nll": 1.270508885383606,
+        "top1_agreement": 0.8554216623306274
+      }
+    },
+    {
+      "arm": "paired_ce",
+      "id": "two-fields-1989-07-10/changed/open",
+      "scene": "two-fields-1989-07-10",
+      "world": "changed",
+      "tokens": 87,
+      "source_nll": 0.7935121059417725,
+      "order": {
+        "first": 0.22011271119117737,
+        "mean": 0.030575810000300407,
+        "nll": 0.8040779232978821,
+        "top1_agreement": 0.9195402264595032
+      },
+      "values": {
+        "first": 0.5726094245910645,
+        "mean": 0.3571772873401642,
+        "nll": 1.035425066947937,
+        "top1_agreement": 0.8275861740112305
+      }
+    },
+    {
+      "arm": "paired_ce",
+      "id": "permuted-two-fields-1989-07-10/original/open",
+      "scene": "permuted-two-fields-1989-07-10",
+      "world": "original",
+      "tokens": 79,
+      "source_nll": 0.9630407094955444,
+      "order": {
+        "first": 0.2798158824443817,
+        "mean": 0.06784697622060776,
+        "nll": 1.0029791593551636,
+        "top1_agreement": 0.9240506291389465
+      },
+      "values": {
+        "first": 0.4385899007320404,
+        "mean": 0.13870321214199066,
+        "nll": 1.1781446933746338,
+        "top1_agreement": 0.8481012582778931
+      }
+    },
+    {
+      "arm": "paired_ce",
+      "id": "permuted-two-fields-1989-07-10/changed/open",
+      "scene": "permuted-two-fields-1989-07-10",
+      "world": "changed",
+      "tokens": 88,
+      "source_nll": 0.8773685693740845,
+      "order": {
+        "first": 0.22011271119117737,
+        "mean": 0.041549671441316605,
+        "nll": 0.9063514471054077,
+        "top1_agreement": 0.9318181872367859
+      },
+      "values": {
+        "first": 0.43165138363838196,
+        "mean": 0.3123914301395416,
+        "nll": 1.1222174167633057,
+        "top1_agreement": 0.8068181872367859
+      }
+    },
+    {
+      "arm": "view_kl",
+      "id": "unordered-1988-01-04/original/open",
+      "scene": "unordered-1988-01-04",
+      "world": "original",
+      "tokens": 66,
+      "source_nll": 1.0746846199035645,
+      "order": {
+        "first": 0.09063650667667389,
+        "mean": 0.020409928634762764,
+        "nll": 1.0907381772994995,
+        "top1_agreement": 0.9393939971923828
+      },
+      "values": {
+        "first": 0.06646116077899933,
+        "mean": 0.020791390910744667,
+        "nll": 1.1065070629119873,
+        "top1_agreement": 0.8636363744735718
+      }
+    },
+    {
+      "arm": "view_kl",
+      "id": "unordered-1988-01-04/changed/open",
+      "scene": "unordered-1988-01-04",
+      "world": "changed",
+      "tokens": 97,
+      "source_nll": 0.8031650185585022,
+      "order": {
+        "first": 0.11340389400720596,
+        "mean": 0.043337900191545486,
+        "nll": 0.8521868586540222,
+        "top1_agreement": 0.938144326210022
+      },
+      "values": {
+        "first": 0.06646115332841873,
+        "mean": 0.2240142971277237,
+        "nll": 0.9557693600654602,
+        "top1_agreement": 0.938144326210022
+      }
+    },
+    {
+      "arm": "view_kl",
+      "id": "permuted-unordered-1988-01-04/original/open",
+      "scene": "permuted-unordered-1988-01-04",
+      "world": "original",
+      "tokens": 91,
+      "source_nll": 1.1138458251953125,
+      "order": {
+        "first": 0.09063650667667389,
+        "mean": 0.05390609800815582,
+        "nll": 1.1823928356170654,
+        "top1_agreement": 0.9340659379959106
+      },
+      "values": {
+        "first": 0.06337100267410278,
+        "mean": 0.19836929440498352,
+        "nll": 1.2837690114974976,
+        "top1_agreement": 0.8791208863258362
+      }
+    },
+    {
+      "arm": "view_kl",
+      "id": "permuted-unordered-1988-01-04/changed/open",
+      "scene": "permuted-unordered-1988-01-04",
+      "world": "changed",
+      "tokens": 95,
+      "source_nll": 0.6597411036491394,
+      "order": {
+        "first": 0.11340389400720596,
+        "mean": 0.04793350026011467,
+        "nll": 0.7343136668205261,
+        "top1_agreement": 0.936842143535614
+      },
+      "values": {
+        "first": 0.06337100267410278,
+        "mean": 0.21911995112895966,
+        "nll": 0.8344410061836243,
+        "top1_agreement": 0.9263158440589905
+      }
+    },
+    {
+      "arm": "view_kl",
+      "id": "daily-1988-04-04/original/open",
+      "scene": "daily-1988-04-04",
+      "world": "original",
+      "tokens": 96,
+      "source_nll": 0.9406514167785645,
+      "order": {
+        "first": 0.06763846427202225,
+        "mean": 0.01634765975177288,
+        "nll": 0.9678804278373718,
+        "top1_agreement": 0.9479166865348816
+      },
+      "values": {
+        "first": 0.4494953155517578,
+        "mean": 0.023168085142970085,
+        "nll": 0.9781559109687805,
+        "top1_agreement": 0.9375
+      }
+    },
+    {
+      "arm": "view_kl",
+      "id": "daily-1988-04-04/changed/open",
+      "scene": "daily-1988-04-04",
+      "world": "changed",
+      "tokens": 121,
+      "source_nll": 0.7065120935440063,
+      "order": {
+        "first": 0.07764072716236115,
+        "mean": 0.026073258370161057,
+        "nll": 0.7669024467468262,
+        "top1_agreement": 0.950413167476654
+      },
+      "values": {
+        "first": 0.4494953155517578,
+        "mean": 0.2600319981575012,
+        "nll": 0.9933473467826843,
+        "top1_agreement": 0.9008263945579529
+      }
+    },
+    {
+      "arm": "view_kl",
+      "id": "permuted-daily-1988-04-04/original/open",
+      "scene": "permuted-daily-1988-04-04",
+      "world": "original",
+      "tokens": 84,
+      "source_nll": 0.8287840485572815,
+      "order": {
+        "first": 0.07014035433530807,
+        "mean": 0.03564790263772011,
+        "nll": 0.8723368644714355,
+        "top1_agreement": 0.9285714626312256
+      },
+      "values": {
+        "first": 0.30557313561439514,
+        "mean": 0.04797320067882538,
+        "nll": 0.8839769959449768,
+        "top1_agreement": 0.9285714626312256
+      }
+    },
+    {
+      "arm": "view_kl",
+      "id": "permuted-daily-1988-04-04/changed/open",
+      "scene": "permuted-daily-1988-04-04",
+      "world": "changed",
+      "tokens": 85,
+      "source_nll": 0.840507984161377,
+      "order": {
+        "first": 0.08278127014636993,
+        "mean": 0.03502432256937027,
+        "nll": 0.8842303156852722,
+        "top1_agreement": 0.9647058844566345
+      },
+      "values": {
+        "first": 0.30557313561439514,
+        "mean": 0.0838167816400528,
+        "nll": 0.9156978726387024,
+        "top1_agreement": 0.9176470637321472
+      }
+    },
+    {
+      "arm": "view_kl",
+      "id": "two-fields-1988-07-11/original/open",
+      "scene": "two-fields-1988-07-11",
+      "world": "original",
+      "tokens": 84,
+      "source_nll": 0.7005555629730225,
+      "order": {
+        "first": 0.0965447723865509,
+        "mean": 0.05122820660471916,
+        "nll": 0.7814238667488098,
+        "top1_agreement": 0.9404761791229248
+      },
+      "values": {
+        "first": 0.5710498690605164,
+        "mean": 0.4554366171360016,
+        "nll": 1.0827795267105103,
+        "top1_agreement": 0.8095238208770752
+      }
+    },
+    {
+      "arm": "view_kl",
+      "id": "two-fields-1988-07-11/changed/open",
+      "scene": "two-fields-1988-07-11",
+      "world": "changed",
+      "tokens": 103,
+      "source_nll": 0.8761596083641052,
+      "order": {
+        "first": 0.40638267993927,
+        "mean": 0.049621276557445526,
+        "nll": 0.8967825770378113,
+        "top1_agreement": 0.9320388436317444
+      },
+      "values": {
+        "first": 0.5619874596595764,
+        "mean": 0.2978469431400299,
+        "nll": 1.257730484008789,
+        "top1_agreement": 0.7864077687263489
+      }
+    },
+    {
+      "arm": "view_kl",
+      "id": "permuted-two-fields-1988-07-11/original/open",
+      "scene": "permuted-two-fields-1988-07-11",
+      "world": "original",
+      "tokens": 94,
+      "source_nll": 0.8512026071548462,
+      "order": {
+        "first": 0.11855372786521912,
+        "mean": 0.06460137665271759,
+        "nll": 0.8718217015266418,
+        "top1_agreement": 0.9148935675621033
+      },
+      "values": {
+        "first": 0.9890643954277039,
+        "mean": 0.27191227674484253,
+        "nll": 1.10724937915802,
+        "top1_agreement": 0.7978723049163818
+      }
+    },
+    {
+      "arm": "view_kl",
+      "id": "permuted-two-fields-1988-07-11/changed/open",
+      "scene": "permuted-two-fields-1988-07-11",
+      "world": "changed",
+      "tokens": 86,
+      "source_nll": 0.8132293224334717,
+      "order": {
+        "first": 0.4063827395439148,
+        "mean": 0.09280036389827728,
+        "nll": 0.9579022526741028,
+        "top1_agreement": 0.9069767594337463
+      },
+      "values": {
+        "first": 0.9890644550323486,
+        "mean": 0.3361075818538666,
+        "nll": 1.159220576286316,
+        "top1_agreement": 0.8837209343910217
+      }
+    },
+    {
+      "arm": "view_kl",
+      "id": "unordered-1989-01-09/original/open",
+      "scene": "unordered-1989-01-09",
+      "world": "original",
+      "tokens": 78,
+      "source_nll": 0.8892924189567566,
+      "order": {
+        "first": 0.10714205354452133,
+        "mean": 0.041271671652793884,
+        "nll": 0.957240879535675,
+        "top1_agreement": 0.9230769276618958
+      },
+      "values": {
+        "first": 0.5209320187568665,
+        "mean": 0.2502410113811493,
+        "nll": 1.0811190605163574,
+        "top1_agreement": 0.8717948794364929
+      }
+    },
+    {
+      "arm": "view_kl",
+      "id": "unordered-1989-01-09/changed/open",
+      "scene": "unordered-1989-01-09",
+      "world": "changed",
+      "tokens": 87,
+      "source_nll": 0.8351583480834961,
+      "order": {
+        "first": 0.11910046637058258,
+        "mean": 0.10069174319505692,
+        "nll": 0.9235285520553589,
+        "top1_agreement": 0.8850574493408203
+      },
+      "values": {
+        "first": 0.5209320783615112,
+        "mean": 0.5127056837081909,
+        "nll": 1.3430243730545044,
+        "top1_agreement": 0.7471264600753784
+      }
+    },
+    {
+      "arm": "view_kl",
+      "id": "permuted-unordered-1989-01-09/original/open",
+      "scene": "permuted-unordered-1989-01-09",
+      "world": "original",
+      "tokens": 96,
+      "source_nll": 0.9774977564811707,
+      "order": {
+        "first": 0.10714203864336014,
+        "mean": 0.03092864528298378,
+        "nll": 0.9987430572509766,
+        "top1_agreement": 0.9166666865348816
+      },
+      "values": {
+        "first": 0.32384681701660156,
+        "mean": 0.19375824928283691,
+        "nll": 1.2120037078857422,
+        "top1_agreement": 0.8645833730697632
+      }
+    },
+    {
+      "arm": "view_kl",
+      "id": "permuted-unordered-1989-01-09/changed/open",
+      "scene": "permuted-unordered-1989-01-09",
+      "world": "changed",
+      "tokens": 76,
+      "source_nll": 0.9844125509262085,
+      "order": {
+        "first": 0.11910048127174377,
+        "mean": 0.04662102833390236,
+        "nll": 1.0774370431900024,
+        "top1_agreement": 0.9210526347160339
+      },
+      "values": {
+        "first": 0.32384687662124634,
+        "mean": 0.3475206792354584,
+        "nll": 1.3805497884750366,
+        "top1_agreement": 0.8026315569877625
+      }
+    },
+    {
+      "arm": "view_kl",
+      "id": "daily-1989-04-03/original/open",
+      "scene": "daily-1989-04-03",
+      "world": "original",
+      "tokens": 85,
+      "source_nll": 0.8030593991279602,
+      "order": {
+        "first": 0.1869383156299591,
+        "mean": 0.0384436771273613,
+        "nll": 0.8399264812469482,
+        "top1_agreement": 0.9647058844566345
+      },
+      "values": {
+        "first": 0.5607200264930725,
+        "mean": 0.4503796398639679,
+        "nll": 1.205168604850769,
+        "top1_agreement": 0.8470588326454163
+      }
+    },
+    {
+      "arm": "view_kl",
+      "id": "daily-1989-04-03/changed/open",
+      "scene": "daily-1989-04-03",
+      "world": "changed",
+      "tokens": 79,
+      "source_nll": 0.9117655754089355,
+      "order": {
+        "first": 0.19075949490070343,
+        "mean": 0.040131840854883194,
+        "nll": 0.9770371913909912,
+        "top1_agreement": 0.9367088675498962
+      },
+      "values": {
+        "first": 0.5607200264930725,
+        "mean": 0.5575222373008728,
+        "nll": 1.4372235536575317,
+        "top1_agreement": 0.746835470199585
+      }
+    },
+    {
+      "arm": "view_kl",
+      "id": "permuted-daily-1989-04-03/original/open",
+      "scene": "permuted-daily-1989-04-03",
+      "world": "original",
+      "tokens": 84,
+      "source_nll": 0.848111093044281,
+      "order": {
+        "first": 0.1869383156299591,
+        "mean": 0.03851870819926262,
+        "nll": 0.8500780463218689,
+        "top1_agreement": 0.9523809552192688
+      },
+      "values": {
+        "first": 0.619145393371582,
+        "mean": 0.5653302073478699,
+        "nll": 1.2060277462005615,
+        "top1_agreement": 0.773809552192688
+      }
+    },
+    {
+      "arm": "view_kl",
+      "id": "permuted-daily-1989-04-03/changed/open",
+      "scene": "permuted-daily-1989-04-03",
+      "world": "changed",
+      "tokens": 82,
+      "source_nll": 0.7675782442092896,
+      "order": {
+        "first": 0.19075949490070343,
+        "mean": 0.06393802165985107,
+        "nll": 0.8516276478767395,
+        "top1_agreement": 0.9268292188644409
+      },
+      "values": {
+        "first": 0.619145393371582,
+        "mean": 0.4903087019920349,
+        "nll": 1.2760099172592163,
+        "top1_agreement": 0.8048779964447021
+      }
+    },
+    {
+      "arm": "view_kl",
+      "id": "two-fields-1989-07-10/original/open",
+      "scene": "two-fields-1989-07-10",
+      "world": "original",
+      "tokens": 83,
+      "source_nll": 0.9315600991249084,
+      "order": {
+        "first": 0.13135738670825958,
+        "mean": 0.0451931431889534,
+        "nll": 0.9512218832969666,
+        "top1_agreement": 0.9277108311653137
+      },
+      "values": {
+        "first": 0.3443930745124817,
+        "mean": 0.31910645961761475,
+        "nll": 1.2593523263931274,
+        "top1_agreement": 0.8433734774589539
+      }
+    },
+    {
+      "arm": "view_kl",
+      "id": "two-fields-1989-07-10/changed/open",
+      "scene": "two-fields-1989-07-10",
+      "world": "changed",
+      "tokens": 87,
+      "source_nll": 0.7976011037826538,
+      "order": {
+        "first": 0.08179841935634613,
+        "mean": 0.029094481840729713,
+        "nll": 0.8136462569236755,
+        "top1_agreement": 0.931034505367279
+      },
+      "values": {
+        "first": 0.3443930149078369,
+        "mean": 0.3123747408390045,
+        "nll": 1.0257855653762817,
+        "top1_agreement": 0.8275861740112305
+      }
+    },
+    {
+      "arm": "view_kl",
+      "id": "permuted-two-fields-1989-07-10/original/open",
+      "scene": "permuted-two-fields-1989-07-10",
+      "world": "original",
+      "tokens": 79,
+      "source_nll": 0.9873902797698975,
+      "order": {
+        "first": 0.14987154304981232,
+        "mean": 0.05550064891576767,
+        "nll": 1.0133025646209717,
+        "top1_agreement": 0.8987342119216919
+      },
+      "values": {
+        "first": 0.2630728781223297,
+        "mean": 0.11362406611442566,
+        "nll": 1.179222822189331,
+        "top1_agreement": 0.8860759735107422
+      }
+    },
+    {
+      "arm": "view_kl",
+      "id": "permuted-two-fields-1989-07-10/changed/open",
+      "scene": "permuted-two-fields-1989-07-10",
+      "world": "changed",
+      "tokens": 88,
+      "source_nll": 0.8840309381484985,
+      "order": {
+        "first": 0.08179841935634613,
+        "mean": 0.03556125983595848,
+        "nll": 0.9081321954727173,
+        "top1_agreement": 0.9431818723678589
+      },
+      "values": {
+        "first": 0.24495606124401093,
+        "mean": 0.27746477723121643,
+        "nll": 1.105586290359497,
+        "top1_agreement": 0.7954545617103577
+      }
+    }
+  ]
+}
