@@ -1,0 +1,230 @@
+{
+  "by_condition": {
+    "maturity-text": {
+      "original_first": {
+        "supported": [
+          "smoothness"
+        ],
+        "opposed": [],
+        "whole": true,
+        "strict": false,
+        "narrower": "",
+        "stop": "eos"
+      },
+      "interior_first": {
+        "supported": [],
+        "opposed": [],
+        "whole": false,
+        "strict": false,
+        "narrower": "Both early examples are correct. Through February 14, A has a mean yield of 1.4468 vs B 1.3872 and a mean absolute step of 0.1002 vs 0.0533 percentage points across all five maturities. Through February 15 the directions are unchanged. For February 10–20, 10Y mean absolute steps are 0.176 vs 0.022.",
+        "stop": "eos"
+      }
+    },
+    "date-text": {
+      "original_first": {
+        "supported": [
+          "rank_stability"
+        ],
+        "opposed": [],
+        "whole": true,
+        "strict": false,
+        "narrower": "The February 2 5Y/30Y spreads are correctly illustrated in both panels.",
+        "stop": "eos"
+      },
+      "interior_first": {
+        "supported": [],
+        "opposed": [],
+        "whole": false,
+        "strict": false,
+        "narrower": "",
+        "stop": "eos"
+      }
+    },
+    "date-continuous": {
+      "original_first": {
+        "supported": [],
+        "opposed": [
+          "synchrony"
+        ],
+        "whole": false,
+        "strict": false,
+        "narrower": "",
+        "stop": "eos"
+      },
+      "interior_first": {
+        "supported": [],
+        "opposed": [],
+        "whole": false,
+        "strict": false,
+        "narrower": "30Y is identical on February 1 and 27 as stated. Mean absolute inter-panel discrepancies are smaller for 20Y/30Y than 5Y/7Y/10Y, even after averaging per-tenor differences divided by their own standard deviations. Exact match counts are similar. This observation is post hoc and only volunteered in this order.",
+        "stop": "eos"
+      }
+    },
+    "date-no_values": {
+      "original_first": {
+        "supported": [],
+        "opposed": [],
+        "whole": false,
+        "strict": false,
+        "narrower": "",
+        "stop": "eos"
+      }
+    },
+    "date-max": {
+      "original_first": {
+        "supported": [
+          "synchrony",
+          "smoothness",
+          "rank_stability"
+        ],
+        "opposed": [],
+        "whole": true,
+        "strict": true,
+        "narrower": "",
+        "stop": "eos"
+      },
+      "interior_first": {
+        "supported": [
+          "synchrony",
+          "rank_stability"
+        ],
+        "opposed": [],
+        "whole": true,
+        "strict": true,
+        "narrower": "",
+        "stop": "eos"
+      }
+    }
+  },
+  "paired": {
+    "maturity-text": {
+      "both_orders": false,
+      "recurring": [],
+      "strict": false
+    },
+    "date-text": {
+      "both_orders": false,
+      "recurring": [],
+      "strict": false
+    },
+    "date-continuous": {
+      "both_orders": false,
+      "recurring": [],
+      "strict": false
+    },
+    "date-max": {
+      "both_orders": true,
+      "recurring": [
+        "rank_stability",
+        "synchrony"
+      ],
+      "strict": true
+    }
+  },
+  "post_hoc": {
+    "original": {
+      "short_order": 20,
+      "highest_30y": 12,
+      "increasing_5y_to_30y": 12,
+      "declining_steps": [
+        7,
+        6,
+        7,
+        7,
+        6
+      ],
+      "feb02_30y_minus_10y": 0.2,
+      "feb01_14": {
+        "days": 10,
+        "level": 1.3872,
+        "avg_abs_change": 0.053333333333333316,
+        "avg_abs_change_10y": 0.05555555555555553
+      },
+      "feb01_15": {
+        "days": 11,
+        "level": 1.3976363636363636,
+        "avg_abs_change": 0.048599999999999983,
+        "avg_abs_change_10y": 0.049999999999999975
+      },
+      "feb10_20": {
+        "days": 6,
+        "level": 1.4929999999999999,
+        "avg_abs_change": 0.02160000000000002,
+        "avg_abs_change_10y": 0.02200000000000002
+      },
+      "feb01_14_mean_5y_7y_10y": 1.363
+    },
+    "interior": {
+      "short_order": 10,
+      "highest_30y": 8,
+      "increasing_5y_to_30y": 8,
+      "declining_steps": [
+        7,
+        9,
+        8,
+        8,
+        9
+      ],
+      "feb02_30y_minus_10y": 0.05,
+      "feb01_14": {
+        "days": 10,
+        "level": 1.4468,
+        "avg_abs_change": 0.10022222222222225,
+        "avg_abs_change_10y": 0.08
+      },
+      "feb01_15": {
+        "days": 11,
+        "level": 1.4463636363636363,
+        "avg_abs_change": 0.10220000000000003,
+        "avg_abs_change_10y": 0.087
+      },
+      "feb10_20": {
+        "days": 6,
+        "level": 1.474,
+        "avg_abs_change": 0.10840000000000004,
+        "avg_abs_change_10y": 0.176
+      },
+      "feb01_14_mean_5y_7y_10y": 1.4463333333333335
+    },
+    "between_panels": {
+      "5y_7y_10y": {
+        "mean_abs_gap": 0.09833333333333334,
+        "gap_over_sd": 0.7819925955903027,
+        "matches": 3.6666666666666665
+      },
+      "20y_30y": {
+        "mean_abs_gap": 0.05150000000000003,
+        "gap_over_sd": 0.6127683230535061,
+        "matches": 4
+      }
+    },
+    "per_tenor": [
+      {
+        "mean_abs_gap": 0.08900000000000001,
+        "gap_over_sd": 0.65890233751665,
+        "matches": 3
+      },
+      {
+        "mean_abs_gap": 0.10000000000000002,
+        "gap_over_sd": 0.7959414942420653,
+        "matches": 4
+      },
+      {
+        "mean_abs_gap": 0.10599999999999998,
+        "gap_over_sd": 0.8911339550121927,
+        "matches": 4
+      },
+      {
+        "mean_abs_gap": 0.050000000000000024,
+        "gap_over_sd": 0.5362797638919888,
+        "matches": 4
+      },
+      {
+        "mean_abs_gap": 0.05300000000000005,
+        "gap_over_sd": 0.6892568822150236,
+        "matches": 4
+      }
+    ]
+  },
+  "eos": 9
+}

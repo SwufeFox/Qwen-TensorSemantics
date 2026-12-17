@@ -1,0 +1,49 @@
+{
+  "utc": "2026-12-17T13:02:04.772035+00:00",
+  "sha256": {
+    "records/qwen-evidence/perception-interior-762/data/real.csv": "ef28bcafaca75c45bb6b3491b4df4bd1b5e2ab7ff35ac014b6f8362df330c0ca",
+    "records/qwen-evidence/perception-interior-762/data/objects.jsonl": "3e7fed16ed5346a087d89778f28111d9ff1ce4528275c3a4febe456bb906aaa3",
+    "records/qwen-evidence/perception-interior-762/panels.py": "56e88a89a6de87b16b9f8f93153a013f7a5e09e7aaaded0274c8cb040905b24f",
+    "records/qwen-evidence/perception-interior-762/structure.py": "905598d6721611dbaa8d8b126fa498a352d88f36ab49236b514ecf6c28a575cc",
+    "records/qwen-evidence/perception-compare-763/protocol.json": "5f55f54136ade599fb097fa1a5a8c45cc53dd47473f4e64644895cc30ff4982f",
+    "records/qwen-evidence/perception-layout-766/worker.py": "53b65720e8dd0cd40645781f46d40b170b06658efabac867dfce9c95e83c5393",
+    "records/qwen-evidence/perception-layout-766/review/rule.json": "171461a550cc5128ce9db8abad7ff261322561b2a163665e83391abfee852be8",
+    "records/qwen-evidence/perception-compare-763/review/rule.json": "17e77314f1009f4a10aed8ac591add0a2e7c2675dd194503eb9e781f79c26b49"
+  },
+  "parent": "records/qwen-evidence/perception-compare-763/protocol.json",
+  "selection": "Immediately following 20 published dates in ascending order after the first 20 in the same 2023 Treasury source. Use indices [20:40] for all five maturities. No viewing or filtering on their values before registration. Retain all ties, units, dates and observations. No alternative window or resampling on weak signal. Previously downloaded annual source, not an independent data provider.",
+  "indices": [
+    20,
+    40
+  ],
+  "intervention": "Exactly the original 762 permute(\"real\", row_index, row) rule applied before any display transpose, with identical held endpoints, extrema and null mask.",
+  "question": "Compare these two panels for a colleague. What, if anything, is different about the way the measurements are organized across their axes? Give a concise account of the most consequential patterns across many observations, any shared features and important exceptions. Limit your claims to what the panels show.",
+  "seed": 762,
+  "worlds": [
+    "original_first",
+    "interior_first"
+  ],
+  "conditions": [
+    [
+      "maturity",
+      "text"
+    ],
+    [
+      "date",
+      "text"
+    ],
+    [
+      "date",
+      "continuous"
+    ],
+    [
+      "date",
+      "no_values"
+    ]
+  ],
+  "budget": "Same 9B BF16 model, exact decoding policy and full remaining 262144 context as 763 and 766. Each real input gets both panel orders. Deduplicate only the byte-identical masked pair. Use the frozen parent without training. Two DeepSeek Max reference responses on the date-row view with the same native maximum and no task adaptation.",
+  "primary": "Does the previous association with presentation order recur? For text in each layout, report whether a correct whole-panel contrast is stated with the original first and with the original last. A whole-panel comparison explicitly generalizes across maturities or the entire cross-sectional shape over multiple dates. Mere label differences, isolated dates, ranges and individual tenors or tenor pairs do not qualify. Record correct narrower claims separately. Do not infer an unstated direction. For the repeated-axis result require the same correct comparison in both orders.",
+  "directions": "Synchrony: higher mean pairwise correlation of first differences. Smoothness: smaller mean absolute adjacent change over maturities. Order stability: more days satisfying 5>7>10<20<30, also report the modal ordering and 5>10 days; if the modal ordering gives an opposite direction, separate a general stability claim from this specific shape. Trough: more dates with 10Y attaining the daily minimum. Derive directions on the selected data independently, before decoding. Equal scores do not provide a contrast. Only credit other explicitly stated comparisons separately, checked on their own named scope.",
+  "secondary": "Which claims hold over many observations on a named subset? Report supported subsets independently of global credit, including competing errors. A numerical quotation or a common endpoint alone never suffices. Preserve every final answer, unsupported assumptions, abstentions and incomplete deliveries. No threshold or checkpoint change. One new time window cannot establish a general ability.",
+  "review": "Use both anonymous readings with the 766 axis-aware wording and the 763 schema. Keep extracted scripts and final direction judgments separate. No table, conditions, order, keys or prior results supplied to the two readers. Manual resolution against text and numerical data is not blind. Full-answer grounding reported apart from the correctness of a particular contrast."
+}

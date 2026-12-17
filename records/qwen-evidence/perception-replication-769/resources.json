@@ -1,0 +1,112 @@
+{
+  "utc": "2026-12-17T13:23:31.894445+00:00",
+  "same_lease": "records/qwen-evidence/perception-native-761/resources.json",
+  "latest_account": {
+    "utc": "2026-12-17T13:23:08.200151+00:00",
+    "usage": [
+      "Current balance: 2409.97 compute units",
+      "Usage rate: 3.43/hr",
+      "Active assignments: 1"
+    ]
+  },
+  "worker": {
+    "measured_runtime_seconds": 1090.3866679719995,
+    "snapshot_at": 1797513757.6996243,
+    "device": "TPU v5 lite",
+    "peak_bytes": 16471673856,
+    "physical_requests": 7,
+    "natural": 7,
+    "thought_over4096": 6,
+    "input_positions": 11823,
+    "output_tokens": 44230,
+    "reasoning_tokens": 41269,
+    "visible_tokens": 2947,
+    "seconds": 1079.8336794589995
+  },
+  "reference": {
+    "receipts": 2,
+    "complete": 2,
+    "reported_cost": 0,
+    "list_cost": 0.0229821,
+    "prompt_tokens": 2994,
+    "output_tokens": 37555,
+    "reasoning_tokens": 36464,
+    "summed_request_seconds": 395.0167034999995
+  },
+  "source_sha256": {
+    "records/qwen-evidence/perception-replication-769/protocol.json": "94611793d180741d41da742d53eae44b50fa5bcc38561d86ef40971a25223b26",
+    "records/qwen-evidence/perception-replication-769/worker.py": "5cefe98bc5993b417a852b9b31b91ed98b64e9989a5b94e081e540fbc893fe3b",
+    "records/qwen-evidence/perception-replication-769/output/calibration.json": "51c5729cf7283dc7d8f71a8b41a802ee17c9c4ec60fa7fa07593b2b358a7843e",
+    "records/qwen-evidence/perception-replication-769/output/deepseek.jsonl": "5dc114bb512b4cba04f4866683f2761c0c286178b5fcf855fd05c6ba86506958",
+    "records/qwen-evidence/perception-replication-769/output/predictions.jsonl": "b74b14fa6fe5064efea20df014c4fbcfb8f4adb108b8f671c9da3f66cb48e7a8",
+    "records/qwen-evidence/perception-replication-769/output/receipt.json": "b3fd22c8a74c6f63b757b9d6cdd32b2ca2346556235309ae35df3b52398b9bb8",
+    "records/qwen-evidence/perception-replication-769/output/summary.json": "e8eb3cb9a71bbacbc50b576100f7179d9397f95e17ce477a2857940b5aa0854b"
+  },
+  "notes": "One TPU v5e-1 retained across studies. Cumulative account readings overlap; do not add them. No newly trained weights. DeepSeek reference usage includes returned responses only; list_cost is not an invoice. Autograder calls excluded. All final records preserve natural token use. Generation timing includes prefill and any initial compilation. No inference scratch text stored.",
+  "cumulative": {
+    "studies": [
+      "records/qwen-evidence/perception-native-761/resources.json",
+      "records/qwen-evidence/perception-interior-762/resources.json",
+      "records/qwen-evidence/perception-compare-763/resources.json",
+      "records/qwen-evidence/perception-transfer-764/resources.json",
+      "records/qwen-evidence/perception-layout-766/resources.json"
+    ],
+    "this_run_included": true,
+    "physical_only": true,
+    "native": {
+      "generations": 78,
+      "thinking": 72,
+      "natural": 78,
+      "reasoning_over_4096": 64,
+      "peak_bytes": 16475373568,
+      "input_positions": 152315,
+      "reasoning_tokens": 447870,
+      "output_tokens": 466765,
+      "visible_tokens": 18745,
+      "seconds": 11415.404654056994
+    },
+    "initial": {
+      "utc": "2026-12-17T09:20:05.452244+00:00",
+      "usage": [
+        "Current balance: 2423.37 compute units",
+        "Usage rate: 0.00/hr",
+        "Active assignments: 0"
+      ]
+    },
+    "latest": {
+      "utc": "2026-12-17T13:23:08.200151+00:00",
+      "usage": [
+        "Current balance: 2409.97 compute units",
+        "Usage rate: 3.43/hr",
+        "Active assignments: 1"
+      ]
+    },
+    "observed_change_cu": 13.4,
+    "status": {
+      "utc": "2026-12-17T13:22:52.932111+00:00",
+      "owned": true,
+      "has_a100": false,
+      "has_v5e": true,
+      "type_in_unaliased_client": true
+    },
+    "remote": {
+      "utc": 1797513849.042905,
+      "live": [],
+      "responses": {
+        "output764": "a3dbca750456e46d178e243f0bea24ae2a7b240383d15ce259bfb91ff8f9aa40",
+        "output766": "bbb4aea1e7d2631a270e41e2fa0f1b4042145112fc8a8ee5fb4305393084e9b1",
+        "output769": "b74b14fa6fe5064efea20df014c4fbcfb8f4adb108b8f671c9da3f66cb48e7a8"
+      },
+      "available": true
+    },
+    "retained": true,
+    "explanation": "Snapshot covers the single Colab assignment, setup, transfers, retries, inference, and idle intervals. Do not add overlapping snapshots. Host-side review and separate API calls are excluded. No claim that the provider will retain an idle runtime indefinitely."
+  },
+  "source_selection_sha256": "a7427ffbc10a46978532d2a897e243835284766c08f70e9a4d60a69c2d80df3c",
+  "review": {
+    "claims.json": "e7d19c42a011971f0f13e0ebc82af87f135ac47ee51e5b1ef988e199c611c22b",
+    "codings.json": "c1b7a79722d9f1cddbdaf5caf8c5c9453bc335451cdb27e452228b41492a9e25",
+    "rule.json": "56690e790d43d9eae32c23deca576b92565d378825035a835154b34b61eb864b"
+  },
+  "reference_plan_sha256": "a2036360325eb9438635de1a8bf7a23656dca23d93ee4f7ae6f3c3ace4510240"
+}

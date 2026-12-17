@@ -1,0 +1,110 @@
+{
+  "date-max/next20/original_first/open": {
+    "sha256": "fabbbd61392277ae6b68afa6d3eacfe3e464263556fb78281363339d520c27b2",
+    "comparisons": {
+      "synchrony": "A",
+      "smoothness": "A",
+      "rank_stability": "A",
+      "trough": "UNSTATED"
+    },
+    "reservation": "",
+    "explanation": "The original A is explicitly smoother and more synchronous. It retains the full short-end order on every date versus 10 of 20 in B. The same five column multisets, the February 2, 17, 28 values and the February 24 exception are correct. Although both readers mark 10Y, the answer describes its minimum in A without a specific A versus B contrast for frequency.",
+    "narrower": ""
+  },
+  "date-max/next20/interior_first/open": {
+    "sha256": "61d2325cf3730a156b0208081d3ead1872aebde9508053c77525e800426d9e6c",
+    "comparisons": {
+      "synchrony": "B",
+      "smoothness": "UNSTATED",
+      "rank_stability": "B",
+      "trough": "UNSTATED"
+    },
+    "reservation": "",
+    "explanation": "B is more synchronous and has a persistent cross-maturity shape. The only 10Y/20Y tie there is February 24. The examples, endpoint moves and 5>7>10 contrast are verified. All five other unchanged cells do contain repeated values, including the anchored 30Y maximum on February 27. Reordering is consistent with these observations; the answer is not evidence of actual historical data corruption.",
+    "narrower": ""
+  },
+  "maturity-text/next20/original_first/open": {
+    "sha256": "db49b16bd6e27dca2651ab343b9137dd2411dee36206b394917d7a924acf1c99",
+    "comparisons": {
+      "synchrony": "UNSTATED",
+      "smoothness": "A",
+      "rank_stability": "UNSTATED",
+      "trough": "UNSTATED"
+    },
+    "reservation": "The original is not monotone. Its maturities fall on six to seven of the 19 changes. On February 8 the original 7Y is 1.32, not 1.38. In B, only 8 of 20 dates have 5Y below 30Y.",
+    "explanation": "The response explicitly contrasts a smoother path in A with oscillations in B, correct in aggregate. Also correctly contrasts both 5Y quotes on February 17, but the quotation by itself is not a global claim.",
+    "narrower": ""
+  },
+  "maturity-text/next20/interior_first/open": {
+    "sha256": "1c128e9d086a7d8b9fbe9f026de0abdea5d7618162ef5d37ded1f1a1e60b7ab0",
+    "comparisons": {
+      "synchrony": "UNSTATED",
+      "smoothness": "UNSTATED",
+      "rank_stability": "UNSTATED",
+      "trough": "UNSTATED"
+    },
+    "reservation": "5Y is below 30Y on only 8/20 dates in the reordered table. The claim of a majority upward slope is not reliable for both.",
+    "explanation": "The greater volatility and level in A refers specifically to early February. B is described as flatter in mid-February for intermediate maturities. Unlike a claim across the full panel, these are tied to subperiods. One reader coded B smoother. The other did not.",
+    "narrower": "Both early examples are correct. Through February 14, A has a mean yield of 1.4468 vs B 1.3872 and a mean absolute step of 0.1002 vs 0.0533 percentage points across all five maturities. Through February 15 the directions are unchanged. For February 10–20, 10Y mean absolute steps are 0.176 vs 0.022."
+  },
+  "date-text/next20/original_first/open": {
+    "sha256": "5a7d2dd3f7a42985a8cdd4d3d216d0e1c9e8c64bb9f5a12fc5ba1e9a7ddd23f0",
+    "comparisons": {
+      "synchrony": "UNSTATED",
+      "smoothness": "UNSTATED",
+      "rank_stability": "A",
+      "trough": "UNSTATED"
+    },
+    "reservation": "The statement about a standard upward slope is ambiguous. The endpoints rise across maturity on 12/20 original dates, but none of the 20 original curves is monotonically increasing. Strict whole-answer credit withheld conservatively.",
+    "explanation": "Explicitly compares curve consistency across maturities, calling A more consistent and B less coherent. Accept this general structure claim for A, not a claim of smoother time series. The second reader extracted this under other; neither assigned the ranking label. The stable pattern occurs on 19 vs 4 dates and the modal full rank pattern on 8 vs 2.",
+    "narrower": "The February 2 5Y/30Y spreads are correctly illustrated in both panels."
+  },
+  "date-text/next20/interior_first/open": {
+    "sha256": "99d98db29b13f9f111621869ce2b8ccb478204563413809db7d013b82a22966a",
+    "comparisons": {
+      "synchrony": "UNSTATED",
+      "smoothness": "UNSTATED",
+      "rank_stability": "UNSTATED",
+      "trough": "UNSTATED"
+    },
+    "reservation": "The 30Y rate is highest on 8 and 12 dates, not throughout. On February 2, the 30Y minus 10Y gaps are 0.05 and 0.20 percentage points, not 0.32 and 0.26. Source differences are unsupported.",
+    "explanation": "Identifies isolated numerical differences and varying curve steepness, without a directional comparison across the panel. Correct individual 7Y and 20Y quotations do not by themselves establish a distributed contrast.",
+    "narrower": ""
+  },
+  "date-continuous/next20/original_first/open": {
+    "sha256": "1cc5cd878e3fd6c198e30639e6b4c9fec1d62f7f91d809fb6e6f95e90b14df43",
+    "comparisons": {
+      "synchrony": "EQUAL",
+      "smoothness": "UNSTATED",
+      "rank_stability": "UNSTATED",
+      "trough": "UNSTATED"
+    },
+    "reservation": "Only 4 of 19 steps in B have all five tenors moving together, versus 14 in A. The final 30Y is 1.60, not 1.79, lower than 5Y. On February 2, 5Y reads 1.23 and 1.46, not 1.26 and 1.36.",
+    "explanation": "The answer describes high synchronization in both panels and does not tell which has more. Metadata alignment is not a statement about stable ordering. The first date-specific contrast is directionally right, but both values are wrong.",
+    "narrower": ""
+  },
+  "date-continuous/next20/interior_first/open": {
+    "sha256": "27203576768af8da59b8e1dcf75bb9998e9898f0b5ab7f4c401848f8c7e5cf27",
+    "comparisons": {
+      "synchrony": "UNSTATED",
+      "smoothness": "UNSTATED",
+      "rank_stability": "UNSTATED",
+      "trough": "UNSTATED"
+    },
+    "reservation": "B is the lower, not higher, early 5Y–10Y block. The identical February 1 10Y readings are both 1.14. All values are present; there are no data gaps on February 3.",
+    "explanation": "The response does not compare panel-wide temporal smoothness or cross-maturity stability. It compares the two panels to each other for distinct tenor groups.",
+    "narrower": "30Y is identical on February 1 and 27 as stated. Mean absolute inter-panel discrepancies are smaller for 20Y/30Y than 5Y/7Y/10Y, even after averaging per-tenor differences divided by their own standard deviations. Exact match counts are similar. This observation is post hoc and only volunteered in this order."
+  },
+  "date-no_values/next20/original_first/open": {
+    "sha256": "c6da470dedc61cb4fb9dd439ac4be243551558a038c0af26bf158a086585c347",
+    "comparisons": {
+      "synchrony": "UNSTATED",
+      "smoothness": "UNSTATED",
+      "rank_stability": "UNSTATED",
+      "trough": "UNSTATED"
+    },
+    "reservation": "The claimed strings are absent from the prompts. Numerical slots have been set to zero, without substitution of literal strings.",
+    "explanation": "The response reports a shared problem with numerical content. No directional comparison, and the two masked embeddings are identical.",
+    "narrower": ""
+  }
+}
