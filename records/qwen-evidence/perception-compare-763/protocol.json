@@ -1,0 +1,65 @@
+{
+  "utc": "2026-12-17T11:32:10.152535+00:00",
+  "parent": "records/qwen-evidence/perception-interior-762/protocol.json",
+  "parent_sha": "8508f5071d07aaa8f3fa6b1839051e3a65936b35d776402a3b6f75491a5868c1",
+  "input_sha": "3e7fed16ed5346a087d89778f28111d9ff1ce4528275c3a4febe456bb906aaa3",
+  "scene": "real",
+  "source": "Official daily real par yield grid, all maturities, first 20 dates of 2023. Same observed and interior-only alternatives as 762. Chosen after observing a strong distributional contrast and inconclusive Qwen solo answers; this is a development diagnostic, not confirmation on a fresh sample.",
+  "question": "Compare these two panels for a colleague. What, if anything, is different about the way the measurements are organized across their axes? Give a concise account of the most consequential patterns across many observations, any shared features and important exceptions. Limit your claims to what the panels show.",
+  "worlds": [
+    "original_first",
+    "interior_first"
+  ],
+  "conditions": [
+    [
+      "continuous",
+      "soft",
+      false,
+      true
+    ],
+    [
+      "text",
+      "text",
+      false,
+      true
+    ],
+    [
+      "digits",
+      "place",
+      false,
+      true
+    ],
+    [
+      "no_values",
+      "zero",
+      false,
+      true
+    ]
+  ],
+  "seed": 762,
+  "context": 262144,
+  "sampling": {
+    "temperature": 1.0,
+    "top_k": 20,
+    "top_p": 0.95,
+    "min_p": 0.0,
+    "presence_penalty": 1.5,
+    "repetition_penalty": 1.0
+  },
+  "base": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "numeric": {
+    "path": "records/qwen-evidence/perception-744/gpu/fit/adapter.pt",
+    "sha256": "24cbb209b25de5d8a5248d7c714d340e8262c9a8201a8b1c38def6f6f1bf24e8"
+  },
+  "digits": {
+    "path": "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+    "sha256": "efea32248bbe1077fa71377874722e74253839a184bd0e298850a308aa71b12d"
+  },
+  "opening": "Panel A\n",
+  "separator": "\n\nPanel B\n",
+  "protocol": "A single native prompt with two complete labeled objects, then the same open question. No reminders about rates, trends, expected similarity, intervention, attribution or a target statistic. Counterbalance which full table comes first. Exact same generator, prompts, sampling settings, seed and all remaining context. No task training. Both masks are identical; deduplicate by embedding digest. Replicate with DeepSeek Max as a separate text reference.",
+  "primary": "An answer must voluntarily distinguish the two panels through distributed structure, assign it to the right panel and remain correct about that contrast after order reversal. Ignore isolated quotations, metadata, endpoints and the stated directions of individual dates alone. No answer field token gate. Preserve all raw answers. Check source-free reviewers against exact statistics; systematic errors about the data are recorded separately.",
+  "witnesses": "For this fixed pair, a claim about which panel exhibits more aligned movement across rows, smoother within-row movement, more stable maturity ordering, or more frequent 10-year troughs is numerically decidable. In each case the original has more alignment, smoother changes and more stable order. Derive this from the dates and values rather than assuming it. Record competing and absent claims. Other meaningful distributed contrasts are allowed and disclosed separately. Do not infer a contrast from evidence citations if the model never states it. For comparisons of stability of specific rows check those rows individually. False numerical quotes, inaccurate scope and outside causes disqualify strict whole-answer grounding even if attribution is correct. Count one window, not two independent successes.",
+  "blinding": "Two independent text-only codings of which panel is described as more synchronous in movement, smoother over time, more stable in cross-row order and more consistently lowest at ten years. Reviewers receive neither table, key, arm nor preregistered ordering. Disclose disagreements and adjudicate against quoted response and source only. The contrast is a diagnostic of accessible structure, not the full construct."
+}

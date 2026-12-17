@@ -1,0 +1,51 @@
+{
+  "overrides": {
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    }
+  },
+  "worker_sha": "51636f6ea55ae30af908fa177043dbf85679ffcd5d917979974fe93ebba28b3f",
+  "missing": [
+    {
+      "request": "1854d739108660db2f6c19f16245ad756199e0c73dc96f68ebde51a66f3c2cbd",
+      "scene": "real",
+      "world": "original",
+      "outcome": "No response before the non-streaming socket timed out after 600 seconds. No content or usage received. Actual upstream cost unknown.",
+      "recovery": "same prompt, same budget, receive response in increments without retaining reasoning",
+      "requeued": "2026-12-17T11:20:24.451483+00:00"
+    },
+    {
+      "request": "250b512fb65f70db083d25cde33500f5ba61fd0eedfcf4d262f8e0af96a5350c",
+      "scene": "real",
+      "world": "interior",
+      "outcome": "No response before the non-streaming socket timed out after 600 seconds. No content or usage received. Actual upstream cost unknown.",
+      "recovery": "same prompt, same budget, receive response in increments without retaining reasoning",
+      "requeued": "2026-12-17T11:20:24.451568+00:00"
+    },
+    {
+      "request": "f7de37df218519ce82476e7754f7f6edf81fcb542384beecf6cf0a90edd2e5ad",
+      "scene": "industry",
+      "world": "original",
+      "outcome": "No response before the non-streaming socket timed out after 600 seconds. No content or usage received. Actual upstream cost unknown.",
+      "recovery": "same prompt, same budget, receive response in increments without retaining reasoning",
+      "requeued": "2026-12-17T11:29:29.794683+00:00"
+    },
+    {
+      "request": "d83b69baa35449659289eaf5daad63c44266cd3ec4e645ec5daf154ccff69757",
+      "scene": "industry",
+      "world": "interior",
+      "outcome": "No response before the non-streaming socket timed out after 600 seconds. No content or usage received. Actual upstream cost unknown.",
+      "recovery": "same prompt, same budget, receive response in increments without retaining reasoning",
+      "requeued": "2026-12-17T11:33:10.516802+00:00"
+    },
+    {
+      "scene": "industry",
+      "world": "interior",
+      "request": "d83b69baa35449659289eaf5daad63c44266cd3ec4e645ec5daf154ccff69757",
+      "outcome": "Streaming connection ended without any answer, EOS or usage receipt. Upstream cost unknown.",
+      "recovery": "unchanged generation parameters and request digest, 1800s socket timeout",
+      "requeued": "2026-12-17T11:34:43.712778+00:00"
+    }
+  ]
+}

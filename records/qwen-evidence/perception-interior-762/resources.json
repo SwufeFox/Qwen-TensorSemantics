@@ -1,0 +1,57 @@
+{
+  "utc": "2026-12-17T12:10:06.124135+00:00",
+  "same_lease": "records/qwen-evidence/perception-native-761/resources.json",
+  "latest_account": {
+    "utc": "2026-12-17T12:09:07.867622+00:00",
+    "usage": [
+      "Current balance: 2414.26 compute units",
+      "Usage rate: 3.43/hr",
+      "Active assignments: 1"
+    ]
+  },
+  "worker": {
+    "measured_runtime_seconds": 2074.881077896999,
+    "snapshot_at": 1797507731.0441465,
+    "device": "TPU v5 lite",
+    "peak_bytes": 16471673856,
+    "physical_requests": 15,
+    "natural": 15,
+    "thought_over4096": 11,
+    "input_positions": 43316,
+    "output_tokens": 83694,
+    "reasoning_tokens": 79211,
+    "visible_tokens": 4453,
+    "seconds": 2063.1901100879995
+  },
+  "reference": {
+    "receipts": 6,
+    "complete": 6,
+    "reported_cost": 0,
+    "list_cost": 0.0514414,
+    "prompt_tokens": 17138,
+    "output_tokens": 85183,
+    "reasoning_tokens": 81695,
+    "summed_request_seconds": 1432.3497076999993
+  },
+  "source_sha256": {
+    "records/qwen-evidence/perception-interior-762/protocol.json": "8508f5071d07aaa8f3fa6b1839051e3a65936b35d776402a3b6f75491a5868c1",
+    "records/qwen-evidence/perception-interior-762/worker.py": "49f6ccc54bfba3e58c82b2d2f14e13b1b67e5abac51172f15ec3bf0027e52c82",
+    "records/qwen-evidence/perception-interior-762/output/calibration.json": "51c5729cf7283dc7d8f71a8b41a802ee17c9c4ec60fa7fa07593b2b358a7843e",
+    "records/qwen-evidence/perception-interior-762/output/deepseek.jsonl": "aa12e0d5c8fea8a4a2577ac891df8f277a638e2806d1b876ac5446cd88cc029c",
+    "records/qwen-evidence/perception-interior-762/output/predictions.jsonl": "8a817222773279cf591041fd0ddeed1a992521c0d9b809e430a6744191e30efd",
+    "records/qwen-evidence/perception-interior-762/output/receipt.json": "d5decb888563cc67bf6bf4cb04aa344d6a0f1edeef2da01aa68194708a8eef50",
+    "records/qwen-evidence/perception-interior-762/output/summary.json": "e7fd313fff8831f8dff92ccc7f0a1da8ebcd4fec8cf2b7c09ef447c9fee09f65"
+  },
+  "notes": "One TPU v5e-1 retained across studies. Cumulative account readings overlap; do not add them. No newly trained weights. DeepSeek reference usage includes returned responses only; list_cost is not an invoice. Autograder calls excluded. All final records preserve natural token use. Generation timing includes prefill and any initial compilation. No inference scratch text stored.",
+  "transport": "records/qwen-evidence/perception-interior-762/evaluation/transport.json",
+  "failed_requests_without_usage": 5,
+  "setup_failure_without_predictions": "records/qwen-evidence/perception-interior-762/evaluation/setup-original.json",
+  "start_account": {
+    "utc": "2026-12-17T11:05:01.294852+00:00",
+    "usage": [
+      "Current balance: 2417.98 compute units",
+      "Usage rate: 3.43/hr",
+      "Active assignments: 1"
+    ]
+  }
+}

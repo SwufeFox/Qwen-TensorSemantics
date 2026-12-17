@@ -1,0 +1,48 @@
+{
+  "utc": "2026-12-17T12:10:06.129935+00:00",
+  "same_lease": "records/qwen-evidence/perception-native-761/resources.json",
+  "latest_account": {
+    "utc": "2026-12-17T12:09:07.867622+00:00",
+    "usage": [
+      "Current balance: 2414.26 compute units",
+      "Usage rate: 3.43/hr",
+      "Active assignments: 1"
+    ]
+  },
+  "worker": {
+    "measured_runtime_seconds": 1269.9272315920007,
+    "snapshot_at": 1797509021.196592,
+    "device": "TPU v5 lite",
+    "peak_bytes": 16471673856,
+    "physical_requests": 7,
+    "natural": 7,
+    "thought_over4096": 7,
+    "input_positions": 11549,
+    "output_tokens": 51811,
+    "reasoning_tokens": 49086,
+    "visible_tokens": 2711,
+    "seconds": 1259.2189004199972
+  },
+  "reference": {
+    "receipts": 2,
+    "complete": 2,
+    "reported_cost": 0,
+    "list_cost": 0.0245715,
+    "prompt_tokens": 2938,
+    "output_tokens": 40218,
+    "reasoning_tokens": 39373,
+    "summed_request_seconds": 469.60216089999994
+  },
+  "source_sha256": {
+    "records/qwen-evidence/perception-compare-763/protocol.json": "5f55f54136ade599fb097fa1a5a8c45cc53dd47473f4e64644895cc30ff4982f",
+    "records/qwen-evidence/perception-compare-763/worker.py": "c25250be092d876636525691c25e1ae86199f6dd1b7baf733c2f30f0d0882f90",
+    "records/qwen-evidence/perception-compare-763/output/calibration.json": "51c5729cf7283dc7d8f71a8b41a802ee17c9c4ec60fa7fa07593b2b358a7843e",
+    "records/qwen-evidence/perception-compare-763/output/deepseek.jsonl": "607febe6246dbf8b7afb3e7b6799c52342339bfc245aaeed3025f0af84a5a6e9",
+    "records/qwen-evidence/perception-compare-763/output/predictions.jsonl": "f49d6da60dd098abbde6c70e74a6acc05c9dbe669000393510e195cf79b2bd79",
+    "records/qwen-evidence/perception-compare-763/output/receipt.json": "48ec9931841aaa1fc17a53e1822f42894629cc72c57b6c460b6ef6210515ecff",
+    "records/qwen-evidence/perception-compare-763/output/summary.json": "9a42dafe4814f8852ec44633e0b9fb3e1fb0a310268a0b80a4174cfa7eed76ea"
+  },
+  "notes": "One TPU v5e-1 retained across studies. Cumulative account readings overlap; do not add them. No newly trained weights. DeepSeek reference usage includes returned responses only; list_cost is not an invoice. Autograder calls excluded. All final records preserve natural token use. Generation timing includes prefill and any initial compilation. No inference scratch text stored.",
+  "authentication": "Local endpoint model metadata from the same invocation, handler streamed only final content and aggregate usage.",
+  "strong_transcriber_restart": "The two DeepSeek statement codings were recomputed from their archived final answers after the local monitoring kernel exited. The teacher did not regenerate. Only the recovered anonymous codings entered the archived comparison."
+}

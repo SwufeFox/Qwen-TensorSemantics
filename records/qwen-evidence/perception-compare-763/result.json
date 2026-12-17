@@ -1,0 +1,232 @@
+{
+  "signals": {
+    "original": {
+      "synchrony": 0.95123,
+      "unanimous": 15,
+      "mixed": 2,
+      "mean_absolute_change": 0.053368,
+      "rank_stability": 20,
+      "trough": 20,
+      "early_5_7_variance": [
+        0.013088888888888883,
+        0.010661728395061732
+      ],
+      "early_7_10_mean_step": [
+        0.07125000000000004,
+        0.07000000000000003
+      ],
+      "early_5_above_30": 7
+    },
+    "interior": {
+      "synchrony": 0.16773,
+      "unanimous": 2,
+      "mixed": 16,
+      "mean_absolute_change": 0.111684,
+      "rank_stability": 8,
+      "trough": 11,
+      "early_5_7_variance": [
+        0.018387654320987646,
+        0.015377777777777782
+      ],
+      "early_7_10_mean_step": [
+        0.15250000000000005,
+        0.08375000000000005
+      ],
+      "early_5_above_30": 4
+    }
+  },
+  "by_condition": {
+    "continuous": {
+      "original_first": {
+        "comparisons": {
+          "synchrony": "UNSTATED",
+          "smoothness": "UNSTATED",
+          "rank_stability": "UNSTATED",
+          "trough": "UNSTATED"
+        },
+        "expected": "A",
+        "distributed": false,
+        "any_supported": true,
+        "strict": false,
+        "seconds": 138.93114464999962,
+        "input_positions": 1427,
+        "reasoning": 5228,
+        "visible": 437,
+        "stop": "eos"
+      },
+      "interior_first": {
+        "comparisons": {
+          "synchrony": "UNSTATED",
+          "smoothness": "UNSTATED",
+          "rank_stability": "UNSTATED",
+          "trough": "UNSTATED"
+        },
+        "expected": "B",
+        "distributed": false,
+        "any_supported": false,
+        "strict": false,
+        "seconds": 210.11779720399863,
+        "input_positions": 1427,
+        "reasoning": 8268,
+        "visible": 367,
+        "stop": "eos"
+      }
+    },
+    "text": {
+      "original_first": {
+        "comparisons": {
+          "synchrony": "UNSTATED",
+          "smoothness": "A",
+          "rank_stability": "A",
+          "trough": "UNSTATED"
+        },
+        "expected": "A",
+        "distributed": true,
+        "any_supported": true,
+        "strict": false,
+        "seconds": 283.9732539529996,
+        "input_positions": 1817,
+        "reasoning": 11244,
+        "visible": 404,
+        "stop": "eos"
+      },
+      "interior_first": {
+        "comparisons": {
+          "synchrony": "UNSTATED",
+          "smoothness": "UNSTATED",
+          "rank_stability": "UNSTATED",
+          "trough": "UNSTATED"
+        },
+        "expected": "B",
+        "distributed": false,
+        "any_supported": false,
+        "strict": false,
+        "seconds": 134.58383213900015,
+        "input_positions": 1817,
+        "reasoning": 5060,
+        "visible": 499,
+        "stop": "eos"
+      }
+    },
+    "digits": {
+      "original_first": {
+        "comparisons": {
+          "synchrony": "UNSTATED",
+          "smoothness": "A",
+          "rank_stability": "UNSTATED",
+          "trough": "UNSTATED"
+        },
+        "expected": "A",
+        "distributed": true,
+        "any_supported": true,
+        "strict": false,
+        "seconds": 153.1973101349995,
+        "input_positions": 1817,
+        "reasoning": 5956,
+        "visible": 379,
+        "stop": "eos"
+      },
+      "interior_first": {
+        "comparisons": {
+          "synchrony": "UNSTATED",
+          "smoothness": "UNSTATED",
+          "rank_stability": "UNSTATED",
+          "trough": "UNSTATED"
+        },
+        "expected": "B",
+        "distributed": false,
+        "any_supported": true,
+        "strict": false,
+        "seconds": 132.9951965579985,
+        "input_positions": 1817,
+        "reasoning": 5046,
+        "visible": 446,
+        "stop": "eos"
+      }
+    },
+    "no_values": {
+      "original_first": {
+        "comparisons": {
+          "synchrony": "UNSTATED",
+          "smoothness": "UNSTATED",
+          "rank_stability": "UNSTATED",
+          "trough": "UNSTATED"
+        },
+        "expected": null,
+        "distributed": false,
+        "any_supported": false,
+        "strict": false,
+        "seconds": 205.42036578100124,
+        "input_positions": 1427,
+        "reasoning": 8284,
+        "visible": 179,
+        "stop": "eos"
+      }
+    },
+    "max": {
+      "original_first": {
+        "comparisons": {
+          "synchrony": "A",
+          "smoothness": "UNSTATED",
+          "rank_stability": "A",
+          "trough": "UNSTATED"
+        },
+        "expected": "A",
+        "distributed": true,
+        "any_supported": true,
+        "strict": false,
+        "seconds": 221.33069160000014,
+        "input_positions": 1469,
+        "reasoning": 18497,
+        "visible": 422,
+        "stop": "eos"
+      },
+      "interior_first": {
+        "comparisons": {
+          "synchrony": "B",
+          "smoothness": "UNSTATED",
+          "rank_stability": "B",
+          "trough": "B"
+        },
+        "expected": "B",
+        "distributed": true,
+        "any_supported": true,
+        "strict": true,
+        "seconds": 248.2714692999998,
+        "input_positions": 1469,
+        "reasoning": 20876,
+        "visible": 423,
+        "stop": "eos"
+      }
+    }
+  },
+  "both_orders": {
+    "continuous": {
+      "distributed": false,
+      "any_supported": false,
+      "strict": false,
+      "shared_axes": []
+    },
+    "text": {
+      "distributed": false,
+      "any_supported": false,
+      "strict": false,
+      "shared_axes": []
+    },
+    "digits": {
+      "distributed": false,
+      "any_supported": true,
+      "strict": false,
+      "shared_axes": []
+    },
+    "max": {
+      "distributed": true,
+      "any_supported": true,
+      "strict": false,
+      "shared_axes": [
+        "synchrony",
+        "rank_stability"
+      ]
+    }
+  }
+}

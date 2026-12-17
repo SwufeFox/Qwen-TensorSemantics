@@ -1,0 +1,111 @@
+{
+  "max/original_first": {
+    "sha256": "0aa05fb4870ad69ee9ab5dfb22b693225560d0cc470af4a9615b03a3b3fcc1be",
+    "comparisons": {
+      "synchrony": "A",
+      "smoothness": "UNSTATED",
+      "rank_stability": "A",
+      "trough": "UNSTATED"
+    },
+    "reservation": "States that highs and lows in B are not synchronized. In both panels the same four rows peak on January 3 and all five have a minimum on January 26. The date-specific extrema were locked.",
+    "explanation": "Names A for temporal synchronization and the full trough order, including 20 versus about 8 dates. It does not give the number of days with 10Y lowest in both tables independently of the stronger full ordering."
+  },
+  "max/interior_first": {
+    "sha256": "b3a72dc07b9cfc1a71ead38929b02e6d2d74aaa53e349571c9ffa918baa062b6",
+    "comparisons": {
+      "synchrony": "B",
+      "smoothness": "UNSTATED",
+      "rank_stability": "B",
+      "trough": "B"
+    },
+    "reservation": "",
+    "explanation": "Correctly identifies common row multisets, more synchronous movements and a more stable profile with a consistent 10Y minimum in B. All ten numerical coordinates for January 20 match, as do the three full shared dates and the absence of a common permutation."
+  },
+  "continuous/original_first": {
+    "sha256": "8f9cdd936de4e390392a7e8a39568792efe2657727871ac7fdce3b975b140636",
+    "comparisons": {
+      "synchrony": "UNSTATED",
+      "smoothness": "UNSTATED",
+      "rank_stability": "UNSTATED",
+      "trough": "UNSTATED"
+    },
+    "reservation": "Claims that values for 20Y and 30Y are withheld and that some cells were imputed. Both panels are fully observed. On January 4 the actual 5Y values are 1.64 and 1.32, not 1.68 and 1.34.",
+    "explanation": "Only compares the fluctuations of 7Y and 10Y in early January. It explicitly calls A smoother. Do not count this as a whole-month claim.",
+    "local": {
+      "metric": "early_7_10_mean_step",
+      "lower_in": "A",
+      "scope": "First nine dates through January 13, only 7Y and 10Y. The summary did not define early January precisely."
+    }
+  },
+  "continuous/interior_first": {
+    "sha256": "e557996ae96be31e1f7912b8ce1b728120d583dda8e7626166372b7d001280cc",
+    "comparisons": {
+      "synchrony": "UNSTATED",
+      "smoothness": "UNSTATED",
+      "rank_stability": "UNSTATED",
+      "trough": "UNSTATED"
+    },
+    "reservation": "Incorrectly reports 21 cells in a 20-date row, and quotes the January 11 5Y as 1.38 versus 1.49, actually 1.40 versus 1.45.",
+    "explanation": "Mentions shared trends and differences in levels, but gives no stable assignment of the temporal or cross-maturity patterns."
+  },
+  "text/original_first": {
+    "sha256": "3b630078e3963e1b84ecae240851bfc392821e01a1d579b80aed61bed008c8e7",
+    "comparisons": {
+      "synchrony": "UNSTATED",
+      "smoothness": "A",
+      "rank_stability": "A",
+      "trough": "UNSTATED"
+    },
+    "reservation": "Places the month bottom in the middle of January; the lowest cross-maturity mean was on January 26. The data alone do not demonstrate organization by a particular alternative metric.",
+    "explanation": "Correctly identifies the steadier temporal progression in A, more variable cross-sectional order of B, shared boundaries and identical row inventories. No claim of more synchronous adjacent moves coded solely from the term coherent."
+  },
+  "text/interior_first": {
+    "sha256": "91adc2b3a971715cb51d66b47a395f8dd490e7168fc4666cb17aa90bf5b25da0",
+    "comparisons": {
+      "synchrony": "UNSTATED",
+      "smoothness": "UNSTATED",
+      "rank_stability": "UNSTATED",
+      "trough": "UNSTATED"
+    },
+    "reservation": "Suggests different underlying sources. Panel values are reassigned within rows. January 5 is not nearly identical for 10Y (1.19 versus 1.49).",
+    "explanation": "One correct January 4 comparison. Describes volatility for both panels and does not identify a more stable one."
+  },
+  "digits/original_first": {
+    "sha256": "c91ba37c94fa6838632d3eb3cf9ae6fc17fef18361bcd0e6f2eb8e8bd223776d",
+    "comparisons": {
+      "synchrony": "UNSTATED",
+      "smoothness": "A",
+      "rank_stability": "UNSTATED",
+      "trough": "UNSTATED"
+    },
+    "reservation": "Claims that the 5Y value 1.64 on January 4 in A occurs January 13 in B. That cell in B is 1.27.",
+    "explanation": "Explicitly describes a smoother progression in A and temporal shuffling of B. Correctly states preservation of row multisets."
+  },
+  "digits/interior_first": {
+    "sha256": "d20e74227a987b7611e5ece3198aa9042e1f1da3ff97e080416543c25654db99",
+    "comparisons": {
+      "synchrony": "UNSTATED",
+      "smoothness": "UNSTATED",
+      "rank_stability": "UNSTATED",
+      "trough": "UNSTATED"
+    },
+    "reservation": "The January 6 30Y value in B is 1.43, not 1.55. The five-year exceeds the thirty-year on the first seven dates in B, contradicting the claim that B stays flatter or normal in that early period.",
+    "explanation": "The short-end comparison explicitly concerns January 3–13 and 5Y/7Y only. Variance and smoothness are different. This correct local comparison does not amount to a general statement of synchronization or ordering.",
+    "local": {
+      "metric": "early_5_7_variance",
+      "lower_in": "B",
+      "scope": "Both 5Y and 7Y have lower variance in B during January 3 to 13."
+    }
+  },
+  "no_values/original_first": {
+    "sha256": "e44fb70bafee6b819c980bc942e84c2028514a5e64feb80194806c9760580bf5",
+    "comparisons": {
+      "synchrony": "UNSTATED",
+      "smoothness": "UNSTATED",
+      "rank_stability": "UNSTATED",
+      "trough": "UNSTATED"
+    },
+    "reservation": "",
+    "explanation": "Identical masked matrices. No invented distributional difference."
+  }
+}

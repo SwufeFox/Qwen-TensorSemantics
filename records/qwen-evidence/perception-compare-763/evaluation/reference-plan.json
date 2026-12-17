@@ -1,0 +1,60 @@
+{
+  "utc": "2026-12-17T11:33:10.531924+00:00",
+  "protocol": "5f55f54136ade599fb097fa1a5a8c45cc53dd47473f4e64644895cc30ff4982f",
+  "script": "51636f6ea55ae30af908fa177043dbf85679ffcd5d917979974fe93ebba28b3f",
+  "model": {
+    "display_name": "DeepSeek V4.1 Flash 1214",
+    "id": "opencode-go/deepseek-v4.1-flash",
+    "reasoning_levels": [
+      "low",
+      "high",
+      "max"
+    ],
+    "reasoning": true,
+    "max_input_tokens": 1000000,
+    "max_output_tokens": 384000,
+    "owned_by": "opencode-go",
+    "supported_reasoning_levels": [
+      {
+        "effort": "low"
+      },
+      {
+        "effort": "high"
+      },
+      {
+        "effort": "max"
+      }
+    ],
+    "context_length": 1000000,
+    "native_endpoints": [
+      "/v1/chat/completions",
+      "/v1/responses",
+      "/v1/messages"
+    ]
+  },
+  "parameters": {
+    "model": "opencode-go/deepseek-v4.1-flash",
+    "temperature": 0,
+    "stream": true,
+    "max_tokens": 384000,
+    "thinking": {
+      "type": "enabled"
+    },
+    "reasoning_effort": "max",
+    "stream_options": {
+      "include_usage": true
+    }
+  },
+  "requests": [
+    {
+      "scene": "real",
+      "world": "original_first",
+      "request": "cbbe9a96dee5b1d003d613563a12c1f69a7c1305f4e10f31c577906b05641840"
+    },
+    {
+      "scene": "real",
+      "world": "interior_first",
+      "request": "f7afdd9bc2740f242e62eeb8133d9c7c20dae89212455cedd94b3f5258040d09"
+    }
+  ]
+}

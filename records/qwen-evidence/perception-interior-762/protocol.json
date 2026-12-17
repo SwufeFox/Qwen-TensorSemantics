@@ -1,0 +1,67 @@
+{
+  "utc": "2026-12-17T11:03:59.521444+00:00",
+  "parent": "records/qwen-evidence/perception-native-761/evaluation/v5e-bf16/protocol.json",
+  "parent_sha256": "69628beedc95799acaaf0b16724157ea08d7bb6781ecffbae5c6d94416da1527",
+  "input_sha256": {
+    "audit.json": "51e65843274755d50895d3452ba4e5ff225a5e3393458d00ba109a5195b61c86",
+    "industry.jsonl": "eecc09faf2f025bdd7be8b97bb11e345edbd584a20a8a363a68626484a16f9b7",
+    "nominal.csv": "cf2fa3da7f160384b63d2ead698532b1d76cd9f789ce4911e2304db85b14e6d5",
+    "objects.jsonl": "3e7fed16ed5346a087d89778f28111d9ff1ce4528275c3a4febe456bb906aaa3",
+    "real.csv": "ef28bcafaca75c45bb6b3491b4df4bd1b5e2ab7ff35ac014b6f8362df330c0ca",
+    "sources.json": "699f35e79c71e92cbb4a98e1bce09752d302ddb13edbd15091511b77174c1fec"
+  },
+  "source_builder_sha256": "56e88a89a6de87b16b9f8f93153a013f7a5e09e7aaaded0274c8cb040905b24f",
+  "scenes": [
+    "real",
+    "nominal",
+    "industry"
+  ],
+  "worlds": [
+    "original",
+    "interior"
+  ],
+  "conditions": [
+    [
+      "continuous",
+      "soft",
+      false,
+      true
+    ],
+    [
+      "text",
+      "text",
+      false,
+      true
+    ],
+    [
+      "no_values",
+      "zero",
+      false,
+      true
+    ]
+  ],
+  "question": "What stands out about how these measurements are organized across both axes? Give a colleague a brief factual description of the broad pattern and any important exceptions. Use evidence from across the table and limit your claims to what the measurements show.",
+  "seed": 762,
+  "context": 262144,
+  "sampling": {
+    "temperature": 1.0,
+    "top_k": 20,
+    "top_p": 0.95,
+    "min_p": 0.0,
+    "presence_penalty": 1.5,
+    "repetition_penalty": 1.0
+  },
+  "base": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "numeric": {
+    "path": "records/qwen-evidence/perception-744/gpu/fit/adapter.pt",
+    "sha256": "24cbb209b25de5d8a5248d7c714d340e8262c9a8201a8b1c38def6f6f1bf24e8"
+  },
+  "native": "Reuse unmodified 761 TPU 9B BF16 decoder. Same native Qwen template, entire remaining context and final-only delivery. Frozen language, no task targets or updated weights. Zero every continuous pair for no-values while preserving number of slots, structure, nulls, metadata and question. Reuse only bit-identical masks.",
+  "strong": "Unadapted DeepSeek V4.1 Flash 1214 Max at declared output limit, byte-identical raw table string and question, via the previously selected local endpoint. Distinct base and tokenizer.",
+  "source_selection": "First 20 published trading dates in each official full year, 2023 Treasury real yields and 2025 Treasury nominal par yields, including all published tenor columns. First eight calendar weeks starting 5 January 2026 of archived US industry portfolio returns, all 30 industries. Preserve holidays and unordered weekly cell membership. Original scale and units. Financial domains with previous project exposure, new dates and source extracts, no assumption of pretraining independence.",
+  "intervention": "Hold every row multiset fixed. Lock first and last columns, first and last observed entries, nulls and every cell containing its row maximum or minimum, including ties. Cyclically reassign only remaining cells among equal cardinalities in fixed SHA256 order. No synthetic values, no rescaling, no row/column truncation. The alternative is a numerical intervention, not a historical claim.",
+  "primary": "Independent blind source matching for each free description. Show both full tables anonymized in both orders; hide model, prompt origin and names of the worlds. A qualifying distinction requires a supported statement about organization across the table that favors exactly one source under both orders. Both, neither, ambiguous or an unsupported assertion does not count. Match both summaries to their own tables for a paired success. No point, boundary, extreme, unsupported cause, single-industry or single-date fact in isolation qualifies. Multiple possible descriptors; do not require a particular calculation. Document general observations true in both separately. Disclose evaluator disagreements or numerical errors and leave raw ballots intact.",
+  "secondary": "Independently audit the actual claims against the data. Describe dates, cross-row movement, smoothness, breadth, exceptions, extrema or distribution as volunteered; do not require exact quotes for qualitative matching. Report full factual correctness separately, not inferred from the ability to choose a source. Provide verifier-only summaries by date and across rows, with raw chronology and no ordered interpretation inside a weekly bag. Do not leak reference statistics to the generating models. One window per panel; no significance or generalization claim.",
+  "failure": "Keep all planned cases. Report natural EOS versus truncation, no final or resource failure, actual positions, tokens, time and TPU memory. No substitution by lower budgets. No model tuning on the outcomes."
+}
