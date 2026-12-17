@@ -1,0 +1,51 @@
+{
+  "utc": "2026-12-17T14:41:09.661099+00:00",
+  "first_account": {
+    "utc": "2026-12-17T14:11:54.652106+00:00",
+    "usage": [
+      "Current balance: 2407.11 compute units",
+      "Usage rate: 13.02/hr",
+      "Active assignments: 2"
+    ]
+  },
+  "latest_account": {
+    "utc": "2026-12-17T14:40:51.904980+00:00",
+    "usage": [
+      "Current balance: 2401.72 compute units",
+      "Usage rate: 13.02/hr",
+      "Active assignments: 2"
+    ]
+  },
+  "allocation": "records/qwen-evidence/perception-qwen27-771/evaluation/hardware.json",
+  "same_lease": "A100-SXM4-40GB; held while TPU is also assigned. Snapshots overlap and include both devices; do not add.",
+  "observations": 2,
+  "natural": 2,
+  "context": 262144,
+  "worker_seconds": 255.94859302100008,
+  "prefill_and_generation_seconds": 246.22722275499996,
+  "aggregate_tokens": {
+    "input_positions": 3742,
+    "output_tokens": 8828,
+    "reasoning_tokens": 7927,
+    "visible_tokens": 897
+  },
+  "device_mib_sampled": 36538,
+  "sample_note": "nvidia-smi total memory in use after prefill/decode operations, not a high-water mark. All layers offloaded; the host-mapped vocabulary is on the Colab machine. No trimmed prompts. No private reasoning stored.",
+  "posthoc_review": {
+    "claims.json": "912bd4bcf3bd137ee48360875df9435aa0c9d3f66b0d69c1cc30c425b1f3933b",
+    "codings.json": "300697134db7eccf7dcd5ad6d4720fe2dc95893e12740aad97379ee567f25225",
+    "rule.json": "55ca94bb7820d057ba43bb0d055f02a577263fedd1f0cd31b81f229fcec937c5"
+  },
+  "source_sha256": {
+    "records/qwen-evidence/perception-qwen27-labels-773/protocol.json": "99adcc2e424cebcc33c8c603b2712fbdb5a09c6f209afc3a6c0368415f66b806",
+    "records/qwen-evidence/perception-qwen27-labels-773/output/build.json": "077c42e3d1415ebcd858f2d7a31830135711578cefaece052524ebf29fea8ee2",
+    "records/qwen-evidence/perception-qwen27-labels-773/output/calibration.json": "5642c35328b99681bcf39ae655365023fd6ec4c13b267676d23a1895e63663fe",
+    "records/qwen-evidence/perception-qwen27-labels-773/output/current.json": "ce51129318ef86c876adcf97aef7f5d6cacb4535cad341d1bfbd6889861b68b3",
+    "records/qwen-evidence/perception-qwen27-labels-773/output/predictions.jsonl": "120d05c0af29b38eee276e4e435f3804a37e57b164635d5b362c83124730af36",
+    "records/qwen-evidence/perception-qwen27-labels-773/output/receipt.json": "1887f31fafcdbed41a8db2c09456f9756bc087aeef67d3142abf1765f4cba688",
+    "records/qwen-evidence/perception-qwen27-labels-773/output/summary.json": "1452401b851287f2773fd69658269d227e886e94be07ecd0256789f308ec3fca"
+  },
+  "label_match": "Reuse 771 AB pair. Same engine, Qwen27 weight bytes, both BA prompts exported by 772; shader and sampler unchanged.",
+  "charge_intervals": "The shared Colab account includes both assignments; use cumulative measurements.",
+  "previous": "records/qwen-evidence/perception-qwen27-771/resources.json"
+}

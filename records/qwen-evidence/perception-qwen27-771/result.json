@@ -1,0 +1,78 @@
+{
+  "records": {
+    "next20/interior_first/AB": {
+      "original_label": "B",
+      "whole": true,
+      "strict": false,
+      "supported": [
+        "smoothness"
+      ],
+      "opposed": [],
+      "narrower": "Four of five observations match on February 24. 20Y reads 1.52 in A against 1.57 in B. The three quoted 5Y values occur on February 17, 24 and 28.",
+      "stop": "eos"
+    },
+    "next20/original_first/AB": {
+      "original_label": "A",
+      "whole": true,
+      "strict": false,
+      "supported": [
+        "smoothness",
+        "rank_stability"
+      ],
+      "opposed": [],
+      "narrower": "The 5Y levels in B on February 2 and 17 are 1.46 and 1.23 as claimed.",
+      "stop": "eos"
+    },
+    "january/interior_first/AB": {
+      "original_label": "B",
+      "whole": true,
+      "strict": false,
+      "supported": [
+        "smoothness"
+      ],
+      "opposed": [],
+      "narrower": "Correct A 5Y values on January 20 (1.64) and January 26 (1.26). January 4 is substantially lower than January 3 in A and much closer in B.",
+      "stop": "eos"
+    },
+    "january/original_first/AB": {
+      "original_label": "A",
+      "whole": true,
+      "strict": false,
+      "supported": [
+        "smoothness",
+        "rank_stability",
+        "trough"
+      ],
+      "opposed": [],
+      "narrower": "Correctly names all three coincident dates, both endpoints, a 7Y/10Y reversal in B and a 5Y matched value on January 4 vs January 12. The within-row reordering suggestion is compatible with the observations.",
+      "stop": "eos"
+    },
+    "next20/hidden/AB": {
+      "original_label": null,
+      "whole": false,
+      "strict": false,
+      "supported": [],
+      "opposed": [],
+      "narrower": "",
+      "stop": "eos"
+    }
+  },
+  "paired": {
+    "next20": {
+      "both_orders": true,
+      "strict": false,
+      "recurring": [
+        "smoothness"
+      ]
+    },
+    "january": {
+      "both_orders": true,
+      "strict": false,
+      "recurring": [
+        "smoothness"
+      ]
+    }
+  },
+  "eos": 5,
+  "generation_seconds": 480.88417804499977
+}

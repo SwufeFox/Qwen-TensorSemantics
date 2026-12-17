@@ -1,0 +1,30 @@
+{
+  "receipt": {
+    "utc": 1797517119.13767,
+    "pid": 77023,
+    "verified": 27
+  },
+  "upload": {
+    "upload": "input772.tar.gz",
+    "sha256": "9a00e768d1b9e74fdb351fadb16aa089ef25f5d8123cedf8ef1456299f715f7f",
+    "bytes": 5826
+  },
+  "sha256": "414f9fa77f75fb416857eab83151be9460b64921538e935d9f80b394fa740e15",
+  "result": {
+    "utc": 1797517153.641882,
+    "files": [
+      "calibration.json"
+    ],
+    "tail": [
+      "  File \"/content/tensor-native-761/worker772.py\", line 55, in inputs",
+      "    orig = render(views, order, tok, before, cfg, arm, soft, 'AB')",
+      "  File \"/content/tensor-native-761/worker772.py\", line 23, in render",
+      "    assert (cfg['opening'], cfg['separator']) == ('Panel A\\n', '\\nPanel B\\n')",
+      "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "AssertionError"
+    ],
+    "active": null,
+    "generated": null
+  },
+  "repair": "Preserve both line breaks from 763. Use the registered opening and separator, replacing only the panel letters. No predictions delivered."
+}

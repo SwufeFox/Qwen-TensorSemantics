@@ -1,0 +1,62 @@
+{
+  "next20/interior_first/AB": {
+    "sha256": "c518f0e619c65f65f8ac2f099017cb9caba3140b2457615118370b0a37084fce",
+    "comparisons": {
+      "synchrony": "UNSTATED",
+      "smoothness": "B",
+      "rank_stability": "UNSTATED",
+      "trough": "UNSTATED"
+    },
+    "reservation": "The claimed typical long-over-short shape is weak: 30Y is above 5Y only on 8 of 20 dates in A. Its illustrative sequence is chronological, not consecutive.",
+    "explanation": "The explicit claim that B changes more smoothly across February 2 to 28 is correct. The mean absolute change over all maturities on that subinterval is 0.04459 in B against 0.10741 in A. No relative stability claim about the ordering of maturities.",
+    "narrower": "Four of five observations match on February 24. 20Y reads 1.52 in A against 1.57 in B. The three quoted 5Y values occur on February 17, 24 and 28."
+  },
+  "next20/original_first/AB": {
+    "sha256": "90044cfbde7549855a802882c722356b154669bb48346c0dafbbd0f3e51a7be8",
+    "comparisons": {
+      "synchrony": "UNSTATED",
+      "smoothness": "A",
+      "rank_stability": "A",
+      "trough": "UNSTATED"
+    },
+    "reservation": "The absolute shape used to explain the relative stability is wrong. The original curve never rises monotonically with maturity. 30Y is highest on 12/20 dates, and 5Y exceeds 10Y on all 20 original dates.",
+    "explanation": "The answer correctly identifies A as smoother over time. Both readers also found a relative order comparison favoring A. The correct general consistency contrast is separately qualified by the false monotonic template. Dropping that axis leaves the matched temporal result unchanged.",
+    "narrower": "The 5Y levels in B on February 2 and 17 are 1.46 and 1.23 as claimed."
+  },
+  "january/interior_first/AB": {
+    "sha256": "84d54df4f6c71f721106bdf7bee7e99a4b9de3018de5468189f8903f656e32e5",
+    "comparisons": {
+      "synchrony": "UNSTATED",
+      "smoothness": "B",
+      "rank_stability": "UNSTATED",
+      "trough": "UNSTATED"
+    },
+    "reservation": "The first and last dates are not the only matches. January 26 also agrees across all five maturities. B is not monotonic after January 4. Its 5Y reaches 1.26 on January 25 and 26, below the stated interval.",
+    "explanation": "Both readers identify the correct relative temporal smoothness across maturities in B. The two panels are described as sharing a broad curve shape, without an order-stability comparison.",
+    "narrower": "Correct A 5Y values on January 20 (1.64) and January 26 (1.26). January 4 is substantially lower than January 3 in A and much closer in B."
+  },
+  "january/original_first/AB": {
+    "sha256": "d05702df9682d2606de1fb7a471f56ad7b0f0fae02e0e10896e63f3bafce33ea",
+    "comparisons": {
+      "synchrony": "UNSTATED",
+      "smoothness": "A",
+      "rank_stability": "A",
+      "trough": "A"
+    },
+    "reservation": "The original is not monotone. The 5Y goes from 1.64 to 1.68 on January 4 to 5 and later rises after January 26. Reassignment across maturity labels is not needed to explain the table.",
+    "explanation": "Explicitly describes A as temporally smoother and having more stable maturity order, including a persistent 10Y trough. The directional pattern and 10Y comparisons hold. The monotonicity qualification is false.",
+    "narrower": "Correctly names all three coincident dates, both endpoints, a 7Y/10Y reversal in B and a 5Y matched value on January 4 vs January 12. The within-row reordering suggestion is compatible with the observations."
+  },
+  "next20/hidden/AB": {
+    "sha256": "89268523f5a0c7d0201c764db0ebe05dee85d56722bf95944c28e0fd131d92da",
+    "comparisons": {
+      "synchrony": "UNSTATED",
+      "smoothness": "UNSTATED",
+      "rank_stability": "UNSTATED",
+      "trough": "UNSTATED"
+    },
+    "reservation": "",
+    "explanation": "Correctly distinguishes explicit question marks from missing values, recognizes identical visible content, and declines to attribute a numeric contrast.",
+    "narrower": ""
+  }
+}

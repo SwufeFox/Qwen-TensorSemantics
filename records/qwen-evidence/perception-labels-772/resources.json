@@ -1,0 +1,56 @@
+{
+  "utc": "2026-12-17T14:34:29.970665+00:00",
+  "same_lease": "records/qwen-evidence/perception-native-761/resources.json",
+  "latest_account": {
+    "utc": "2026-12-17T14:32:02.606689+00:00",
+    "usage": [
+      "Current balance: 2402.82 compute units",
+      "Usage rate: 13.02/hr",
+      "Active assignments: 2"
+    ]
+  },
+  "worker": {
+    "measured_runtime_seconds": 600.2611889470027,
+    "snapshot_at": 1797517894.451999,
+    "device": "TPU v5 lite",
+    "peak_bytes": 16471673856,
+    "physical_requests": 4,
+    "natural": 4,
+    "thought_over4096": 3,
+    "input_positions": 6712,
+    "output_tokens": 23832,
+    "reasoning_tokens": 22440,
+    "visible_tokens": 1384,
+    "seconds": 586.3088764880013
+  },
+  "reference": {
+    "receipts": 0,
+    "complete": 0,
+    "reported_cost": 0,
+    "list_cost": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "reasoning_tokens": 0,
+    "summed_request_seconds": 0
+  },
+  "source_sha256": {
+    "records/qwen-evidence/perception-labels-772/protocol.json": "04130dae75e7bcecc20ce4068d55adb134b2a4c71de66e797e94ec9a102445f5",
+    "records/qwen-evidence/perception-labels-772/worker.py": "8536f2806ddcc48147eae0abab342ff6de91958c6c87d3b62a3526d8dd7b2e8d",
+    "records/qwen-evidence/perception-labels-772/output/calibration.json": "51c5729cf7283dc7d8f71a8b41a802ee17c9c4ec60fa7fa07593b2b358a7843e",
+    "records/qwen-evidence/perception-labels-772/output/current.json": "443f8cf58920e9f58ef03453a6dfcb33439f7a00e7ab6b1e5473d925f6364342",
+    "records/qwen-evidence/perception-labels-772/output/inputs.json": "6fd469d8c1412aa626cb54a026380b12aafb6cbce00e4405f0823bef04576cd6",
+    "records/qwen-evidence/perception-labels-772/output/predictions.jsonl": "b9cf77af2a08060c260f44c0e4d574ba034dbc7943106dff2365b83cf9cdaf73",
+    "records/qwen-evidence/perception-labels-772/output/receipt.json": "7ab36b3f7dd0bcbfbae5e94571c125cb723d37842042fa2702463dc340ac9089",
+    "records/qwen-evidence/perception-labels-772/output/summary.json": "9f25dd1f14f7770eb562d6d6e6a39624f8a19b3244cdf9603dccde1c01450fba"
+  },
+  "notes": "One TPU v5e-1 retained across studies. Cumulative account readings overlap; do not add them. No newly trained weights. DeepSeek reference usage includes returned responses only; list_cost is not an invoice. Autograder calls excluded. All final records preserve natural token use. Generation timing includes prefill and any initial compilation. No inference scratch text stored.",
+  "also_active": "A100 Q8_0 reference, total account rate is shared across both leases.",
+  "review": {
+    "claims.json": "6de5a4e98c0153814ee306aaaff76fc5cf62b7c6d3310aa94bae70cf83ab7aad",
+    "codings.json": "4040241c4e45d62c0f6811d6d20b8af81b2120db878a3418bab28df8df8e8442",
+    "rule.json": "26a0e36cc3d4aaf55288d058e7f02a55c40f9cc19ab8757cf37136f584427733"
+  },
+  "initial_failure": "records/qwen-evidence/perception-labels-772/evaluation/setup-original.json",
+  "original": "records/qwen-evidence/perception-replication-769/result.json",
+  "reused": 4
+}

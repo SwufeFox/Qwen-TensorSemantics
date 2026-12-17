@@ -1,0 +1,20 @@
+{
+  "utc": "2026-12-17T14:15:07.935789+00:00",
+  "parent": "records/qwen-evidence/perception-replication-769/protocol.json",
+  "parent_sha256": "94611793d180741d41da742d53eae44b50fa5bcc38561d86ef40971a25223b26",
+  "source": "records/qwen-evidence/perception-qwen27-771/protocol.json",
+  "source_sha256": "4cfdc288ea825ffdac629e9fde962ad1782f20d05eec3ba529b8f748f3e88805",
+  "condition": "Use both exact date-major 769 prompts and seed 762. Exchange only the labels A and B in the two panel headers. Preserve the original question and every axis, value and date. No system prompt or table summary. Reuse AB text and continuous from 769 and run BA text and continuous in both orders. Report that these are repeats on development data.",
+  "primary": "Cross physical first/second and A/B name of the more synchronized panel. Use 769 criteria, distinguishing direct directional judgments, abstention, quotation errors and narrower patterns. A correct statement only on original first across both titles is compatible with an order effect. A correct statement only on original named A across both physical positions is compatible with a label effect. Mixed results cannot isolate either mechanism. Do not assert that failure to mention a comparison means a vote for the other panel.",
+  "review": "Two anonymous extraction passes without the order key, then explicit audit with exact facts. Keep wrong details, narrower claims and omissions. No model sees directions, witnesses or grader instructions. No training.",
+  "worlds": [
+    "original_first",
+    "interior_first"
+  ],
+  "seed": 762,
+  "arms": [
+    "text",
+    "continuous"
+  ],
+  "budget": "Native opening think tag, no reasoning quota, both native EOS IDs, full context left after all tokens. No replacement of failed or weak answers. Report any non-termination, engine failures and missing final segments."
+}

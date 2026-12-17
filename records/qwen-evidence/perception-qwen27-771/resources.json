@@ -1,0 +1,83 @@
+{
+  "utc": "2026-12-17T14:40:35.119221+00:00",
+  "first_account": {
+    "utc": "2026-12-17T14:11:54.652106+00:00",
+    "usage": [
+      "Current balance: 2407.11 compute units",
+      "Usage rate: 13.02/hr",
+      "Active assignments: 2"
+    ]
+  },
+  "latest_account": {
+    "utc": "2026-12-17T14:37:03.172204+00:00",
+    "usage": [
+      "Current balance: 2401.72 compute units",
+      "Usage rate: 13.02/hr",
+      "Active assignments: 2"
+    ]
+  },
+  "allocation": "records/qwen-evidence/perception-qwen27-771/evaluation/hardware.json",
+  "same_lease": "A100-SXM4-40GB; held while TPU is also assigned. Snapshots overlap and include both devices; do not add.",
+  "observations": 5,
+  "natural": 5,
+  "context": 262144,
+  "worker_seconds": 492.69597134800006,
+  "prefill_and_generation_seconds": 480.88417804499977,
+  "aggregate_tokens": {
+    "input_positions": 8777,
+    "output_tokens": 17297,
+    "reasoning_tokens": 15468,
+    "visible_tokens": 1819
+  },
+  "device_mib_sampled": 36538,
+  "sample_note": "nvidia-smi total memory in use after prefill/decode operations, not a high-water mark. All layers offloaded; the host-mapped vocabulary is on the Colab machine. No trimmed prompts. No private reasoning stored.",
+  "posthoc_review": {
+    "claims.json": "2edc015c265e35758fbab8760c445c49d716ab1a4d2b2224dbdec04d00721f31",
+    "codings.json": "228ae9cf9a2d7e69cdfc80cde3e5c2d1511eef1b8b2e6f721cc10f9185d77f03",
+    "rule.json": "55ca94bb7820d057ba43bb0d055f02a577263fedd1f0cd31b81f229fcec937c5"
+  },
+  "source_sha256": {
+    "records/qwen-evidence/perception-qwen27-771/protocol.json": "4cfdc288ea825ffdac629e9fde962ad1782f20d05eec3ba529b8f748f3e88805",
+    "records/qwen-evidence/perception-qwen27-771/output/build.json": "077c42e3d1415ebcd858f2d7a31830135711578cefaece052524ebf29fea8ee2",
+    "records/qwen-evidence/perception-qwen27-771/output/calibration.json": "5642c35328b99681bcf39ae655365023fd6ec4c13b267676d23a1895e63663fe",
+    "records/qwen-evidence/perception-qwen27-771/output/current.json": "6a3054ced233ef55196357f29d5f3f542745183b036ef896f21a2531d310964a",
+    "records/qwen-evidence/perception-qwen27-771/output/predictions.jsonl": "53a8a008ee42328c5645fdeee89b90d41f09785356db05daa13bc2ac7db71547",
+    "records/qwen-evidence/perception-qwen27-771/output/receipt.json": "ccaa159636859186682ddf5354c4bfe1ceae9486f8785162fe1ed2a88619917c",
+    "records/qwen-evidence/perception-qwen27-771/output/summary.json": "8c22e923ea48fc0db63c53ff39cdca5fdcf9bbf90ef7d9f29ff6984ea96948e5"
+  },
+  "matched_request": "records/qwen-evidence/perception-qwen27-771/evaluation/prompts.json",
+  "download": {
+    "sha256": "6b0a101b0a86697fe11eabcc1a7db72699a9f3d4b18b6a1ac75ea3fb2c26c450",
+    "bytes": 28595763104,
+    "seconds": 199.6310088634491,
+    "utc": 1797516995.991873
+  },
+  "build": {
+    "commit": "7b923e60af99239b876f33c192b736623ab573cf",
+    "sha256": "f9de435f3b356d0be32198a3db551c100dcf2f6a4c85afb9c0f69a986a422fc0",
+    "options": [
+      "cmake",
+      "-S",
+      "llama.cpp-7b923e60af99239b876f33c192b736623ab573cf",
+      "-B",
+      "build",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DGGML_CUDA=ON",
+      "-DCMAKE_CUDA_ARCHITECTURES=80",
+      "-DGGML_NATIVE=ON",
+      "-DGGML_CUDA_FA=ON",
+      "-DBUILD_SHARED_LIBS=ON",
+      "-DLLAMA_BUILD_TESTS=OFF",
+      "-DLLAMA_BUILD_EXAMPLES=OFF",
+      "-DLLAMA_BUILD_TOOLS=OFF",
+      "-DLLAMA_BUILD_SERVER=OFF",
+      "-DLLAMA_BUILD_COMMON=OFF",
+      "-DGGML_CCACHE=OFF"
+    ],
+    "seconds": 793.360467672348,
+    "utc": 1797517635.2956567,
+    "nvcc": "Cuda compilation tools, release 13.0, V13.0.88"
+  },
+  "note": "Calibration compares a split 41+1 token prefill with one 42-token prefill in the same quantized runtime, not with BF16. Three observer timeouts, no restarted model generation. The exact 9B token ids were generated and their embeddings verified remotely under the 772 control.",
+  "staging": "The TPU-side speculative artifact download in 770 was stopped on user request before inference. Only the independent A100 download verified here was used."
+}

@@ -1,0 +1,68 @@
+{
+  "utc": "2026-12-17T14:34:11.319409+00:00",
+  "base_model": "Qwen/Qwen3.5-27B",
+  "tokenizer_revision": "81a287ca484a5e71148f5beb7f367bb5286d70f9",
+  "tokenizer_files": {
+    "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+    "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+    "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8"
+  },
+  "weights": {
+    "repo": "unsloth/Qwen3.5-27B-GGUF",
+    "revision": "3221f178a6b842d04f1fb42f1c413534adcc0a6a",
+    "name": "Qwen3.5-27B-Q8_0.gguf",
+    "sha256": "6b0a101b0a86697fe11eabcc1a7db72699a9f3d4b18b6a1ac75ea3fb2c26c450",
+    "size": 28595763104,
+    "base": "Qwen/Qwen3.5-27B"
+  },
+  "engine": {
+    "name": "llama.cpp",
+    "revision": "7b923e60af99239b876f33c192b736623ab573cf",
+    "offload": "all GPU layers",
+    "cache": "Q8_0 K and V with Flash Attention",
+    "context": 262144
+  },
+  "selection": "The planned 771 conditional title swap was triggered: the one accepted 9B raw global comparison under AB was not expressed under BA with identical physical evidence. Cross both 27B presentations under BA. No reseeding, hinting or training. Same token IDs verified by 772 and same decoder. The two generations are a paired sensitivity check with no new independent tables.",
+  "questions": [
+    {
+      "scene": "next20",
+      "world": "interior_first",
+      "mask": false,
+      "titles": "BA"
+    },
+    {
+      "scene": "next20",
+      "world": "original_first",
+      "mask": false,
+      "titles": "BA"
+    }
+  ],
+  "sha256": {
+    "records/qwen-evidence/perception-compare-763/protocol.json": "5f55f54136ade599fb097fa1a5a8c45cc53dd47473f4e64644895cc30ff4982f",
+    "records/qwen-evidence/perception-layout-766/protocol.json": "2f2996bcb4fef46a46dfd0c381c1a0f541b6bf5e21d913f17bed672086bf5a0d",
+    "records/qwen-evidence/perception-replication-769/protocol.json": "94611793d180741d41da742d53eae44b50fa5bcc38561d86ef40971a25223b26",
+    "records/qwen-evidence/perception-replication-769/objects.json": "01b1ef9ec5e34737dca5f8906511ca6b474b6f0d04800553034c61cff41ccd9a",
+    "records/qwen-evidence/perception-interior-762/data/objects.jsonl": "3e7fed16ed5346a087d89778f28111d9ff1ce4528275c3a4febe456bb906aaa3",
+    "records/qwen-evidence/perception-layout-766/output/summary.json": "b3adab3166f8e87b333067c811eb12bdd377396a09884f9e98cf56a5edcf0475",
+    "records/qwen-evidence/perception-replication-769/output/summary.json": "e8eb3cb9a71bbacbc50b576100f7179d9397f95e17ce477a2857940b5aa0854b",
+    "records/qwen-evidence/perception-replication-769/review/rule.json": "56690e790d43d9eae32c23deca576b92565d378825035a835154b34b61eb864b",
+    "records/qwen-evidence/perception-compare-763/review/rule.json": "17e77314f1009f4a10aed8ac591add0a2e7c2675dd194503eb9e781f79c26b49",
+    "records/qwen-evidence/perception-native-761/run.py": "6a3ced9a1505bc148a3e3971242423645116882d9324921705f87bd2f334a9f3"
+  },
+  "question": "Compare these two panels for a colleague. What, if anything, is different about the way the measurements are organized across their axes? Give a concise account of the most consequential patterns across many observations, any shared features and important exceptions. Limit your claims to what the panels show.",
+  "seed": 762,
+  "sampling": {
+    "temperature": 1.0,
+    "top_k": 20,
+    "top_p": 0.95,
+    "min_p": 0.0,
+    "presence_penalty": 1.5,
+    "repetition_penalty": 1.0
+  },
+  "context": 262144,
+  "budget": "Native opening think tag, no reasoning quota, both native EOS IDs, full context left after all tokens. No replacement of failed or weak answers. Report any non-termination, engine failures and missing final segments.",
+  "primary": "Apply 769 whole-panel and named-subset rubric to both windows and compare orders within each model. Same prompt ids and sampler; changing the Qwen size also changes model revision, quantization, CUDA vs TPU, and numerical implementation. Never attribute this difference to scale alone. Explicit question marks for withheld 27B numbers; not a text-identical substitute for the 9B zero-slot arm.",
+  "review": "Two anonymous extraction passes without the order key, then explicit audit with exact facts. Keep wrong details, narrower claims and omissions. No model sees directions, witnesses or grader instructions. No training.",
+  "trigger_sha256": "acbe7693d9a0f195690ee4d15852184eece980d8e376ec1307bcafead9848934",
+  "parent_sha256": "4cfdc288ea825ffdac629e9fde962ad1782f20d05eec3ba529b8f748f3e88805"
+}

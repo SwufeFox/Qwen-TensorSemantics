@@ -1,0 +1,154 @@
+{
+  "previous_gpu_requests": [
+    {
+      "start": "2026-12-17T13:29:15.655814+00:00",
+      "end": "2026-12-17T13:29:51.821167+00:00",
+      "device": "A100",
+      "high_ram": true,
+      "outcome": "Service Unavailable",
+      "owned": false,
+      "has_a100": false,
+      "tpu_visible": true,
+      "after": {
+        "utc": "2026-12-17T13:29:58.203677+00:00",
+        "usage": [
+          "Current balance: 2409.68 compute units",
+          "Usage rate: 3.43/hr",
+          "Active assignments: 1"
+        ]
+      }
+    },
+    {
+      "start": "2026-12-17T13:30:59.013200+00:00",
+      "end": "2026-12-17T13:31:36.594029+00:00",
+      "device": "G4",
+      "high_ram": false,
+      "outcome": "Service Unavailable",
+      "owned": false,
+      "has_device": false,
+      "tpu_visible": true,
+      "after": {
+        "utc": "2026-12-17T13:31:43.037829+00:00",
+        "usage": [
+          "Current balance: 2409.39 compute units",
+          "Usage rate: 3.43/hr",
+          "Active assignments: 1"
+        ]
+      }
+    },
+    {
+      "start": "2026-12-17T13:32:30.024137+00:00",
+      "end": "2026-12-17T13:33:06.182114+00:00",
+      "device": "H100",
+      "high_ram": false,
+      "outcome": "Service Unavailable",
+      "owned": false,
+      "has_device": false,
+      "tpu_visible": true,
+      "after": {
+        "utc": "2026-12-17T13:33:11.281121+00:00",
+        "usage": [
+          "Current balance: 2409.39 compute units",
+          "Usage rate: 3.43/hr",
+          "Active assignments: 1"
+        ]
+      }
+    }
+  ],
+  "remote_candidate_fetch": {
+    "verified": false,
+    "stopped": true,
+    "live": false,
+    "utc": 1797514577.67958
+  },
+  "poll_events": [
+    {
+      "utc": "2026-12-17T13:38:04.733179+00:00",
+      "event": "WATCHING",
+      "name": "tensor-a100-wait",
+      "interval_seconds": 300
+    },
+    {
+      "utc": "2026-12-17T13:38:09.592872+00:00",
+      "event": "REQUEST",
+      "high_ram": true,
+      "existing": 1
+    },
+    {
+      "utc": "2026-12-17T13:38:10.829002+00:00",
+      "event": "WAITING",
+      "status": "ConnectionError",
+      "next_seconds": 300
+    },
+    {
+      "utc": "2026-12-17T13:43:14.389987+00:00",
+      "event": "REQUEST",
+      "high_ram": true,
+      "existing": 1
+    },
+    {
+      "utc": "2026-12-17T13:43:45.639461+00:00",
+      "event": "WAITING",
+      "status": "HTTP_503",
+      "next_seconds": 300
+    },
+    {
+      "utc": "2026-12-17T13:49:05.925870+00:00",
+      "event": "WAITING",
+      "status": "ConnectionError",
+      "next_seconds": 300
+    },
+    {
+      "utc": "2026-12-17T13:54:12.834698+00:00",
+      "event": "REQUEST",
+      "high_ram": false,
+      "existing": 1
+    },
+    {
+      "utc": "2026-12-17T13:54:44.314673+00:00",
+      "event": "WAITING",
+      "status": "HTTP_503",
+      "next_seconds": 300
+    },
+    {
+      "utc": "2026-12-17T13:59:51.351674+00:00",
+      "event": "REQUEST",
+      "high_ram": true,
+      "existing": 1
+    },
+    {
+      "utc": "2026-12-17T14:00:22.628209+00:00",
+      "event": "WAITING",
+      "status": "HTTP_503",
+      "next_seconds": 300
+    },
+    {
+      "utc": "2026-12-17T14:05:42.939031+00:00",
+      "event": "WAITING",
+      "status": "ConnectionError",
+      "next_seconds": 300
+    },
+    {
+      "utc": "2026-12-17T14:10:46.242062+00:00",
+      "event": "REQUEST",
+      "high_ram": false,
+      "existing": 1
+    },
+    {
+      "utc": "2026-12-17T14:11:27.379087+00:00",
+      "event": "A100_READY",
+      "name": "tensor-a100-wait",
+      "hardware": "NVIDIA A100-SXM4-40GB, 40960",
+      "session_saved": true
+    }
+  ],
+  "result": {
+    "utc": "2026-12-17T14:11:27.379087+00:00",
+    "event": "A100_READY",
+    "name": "tensor-a100-wait",
+    "hardware": "NVIDIA A100-SXM4-40GB, 40960",
+    "session_saved": true
+  },
+  "inference_count_before_wake": 0,
+  "note": "Only the download process on the original TPU host was canceled. All model loading and generation for the 27B reference happened on the subsequent A100 runtime. Pre-existing TPU retained. The file transport during GPU compilation timed out, but the completed device receipts were recovered without resampling."
+}

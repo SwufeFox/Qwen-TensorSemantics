@@ -2,6 +2,31 @@
 
 同一份完整对象可以用来提问、自由描述和连续追问。模型看到日期、列名、字段定义、单位、观测值和缺失位置。问题出现在对象之后，编码器接收的输入与所问问题无关。矩阵保留时间与行业两个轴。每周行业收益样本保留当周的全部成员和重复值，组内顺序没有时间含义。空集合、含一个缺失成员的集合和含一个观测零的集合有不同表示。原项目带 `mask` 和 `lengths` 的多字段金融输入可直接用于对话。[实验方案](../records/qwen-evidence/perception-744/protocol.json) · [对象渲染](../scripts/qwen_perception_interface.py) · [对话入口](../scripts/qwen_perception_chat.py)
 
+## 换表名后还能认出同一种关系吗
+
+**27B 用完整文本能在换序和改名后重复指出时间平滑性，但对曲线形状的解释仍会出错。** 这组比较用的是 [Qwen3.5-27B](https://huggingface.co/Qwen/Qwen3.5-27B/tree/81a287ca484a5e71148f5beb7f367bb5286d70f9) 的 [Q8_0 权重](https://huggingface.co/unsloth/Qwen3.5-27B-GGUF/tree/3221f178a6b842d04f1fb42f1c413534adcc0a6a)。A100 实机为 40 GiB。原生 BF16 权重约 51.7 GiB，单卡不足。采用固定版本的 [llama.cpp](https://github.com/ggml-org/llama.cpp/tree/7b923e60af99239b876f33c192b736623ab573cf)，保留完整 262,144 词元上下文，键值缓存也为 Q8_0。与单片 TPU 上的 9B BF16 相比，模型、数值精度和运行时都变了。这个对照衡量可获得的实际能力，无法单独识别参数规模的因果作用。
+
+### 复用原输入，交叉表名和表序
+
+第 771 轮用 1 月和 2 月的实际收益率表，每表 20 天、5 个期限，日期为行。题目未告知哪张表是历史记录，也没有提供关注的统计量。沿用第 769 轮的开放问题和判法。复用固定分词器、原生思考开头、种子 762 和第 761 轮的采样函数。27B 实收的原值文本词元编号在 9B 上逐项还原了原来的嵌入，两个端点之外的例子也由完整表生成。27B 的所有实际输入词元都与目标词表拼写相符。把同一 42 词元输入一次送入或拆成 41 加 1，末位输出分布的总变差为 0.00539，前十名词元集合相同。这只验证同一量化运行时的两种前向方式。[协议](../records/qwen-evidence/perception-qwen27-771/protocol.json) · [实际输入](../records/qwen-evidence/perception-qwen27-771/evaluation/prompts.json) · [校准](../records/qwen-evidence/perception-qwen27-771/output/calibration.json)
+
+第 772、773 轮在 2 月窗口只互换两张表的 A、B 标题，保留所有观测和问题。原值文本共 1,871 个输入位置，其中只改了两个位置。9B 双槽为 1,485 个位置，也只改两处。表中记有依据的整体判断，不要求整段无误。缺少判断和说反方向分别复核。第一次预检少保留了一个换行，程序在生成前拦截。按原始协议读取分隔符后，核对了两个输入位置之外的所有词元和双槽输入的原始摘要。[预检与改正](../records/qwen-evidence/perception-labels-772/evaluation/setup-original.json) · [改名位置](../records/qwen-evidence/perception-labels-772/evaluation/verified-inputs.json)
+
+| 历史原表的位置与名字 | 9B 原值文本 | 9B 双槽 | 27B 原值文本 |
+| --- | --- | --- | --- |
+| 第一张，A | 曲线形状更稳定 | 未给出正确的整体比较 | 时间更平滑，期限排序更稳定 |
+| 第二张，B | 未给出整体比较 | 只比较部分期限 | 时间更平滑 |
+| 第一张，B | 未给出整体比较 | 只比较部分日期 | 时间更平滑，期限关系更稳定 |
+| 第二张，A | 未给出整体比较 | 未给出正确的整体比较 | 时间更平滑 |
+
+9B 只有原表既放在前面又叫 A 时给出符合判据的整体说明。这个现象削弱了单凭位置解释上一轮表现的理由，也不能据此确定是字母偏好。双槽仍能给出局部有据的比较，例如 2 月 2 日重排表五个期限的报价全部更高，模型概括为高出约 0.2 个百分点，实际均值差为 0.216。反序后又报告了不存在的缺失。原值文本反序时还能认出 2 月 24 日只有 20 年期不同，实际是 1.57 和 1.52。不能把没有自主提到整表关系算成读不到数值。[9B 回答](../records/qwen-evidence/perception-labels-772/output/predictions.jsonl) · [改名前后](../records/qwen-evidence/perception-labels-772/result.json) · [逐句核查](../records/qwen-evidence/perception-labels-772/review/claims.json)
+
+27B 在 2 月四种组合下都主动指出原表逐日变化更平滑，1 月原标签的两种表序也都说对这一点。2 月仅一份回答未查出明确事实错误，1 月两份都有错误。例如，它将原表描述成期限越长收益率越高，2 月没有一天满足五个期限单调递增。它还把首尾期限报价恰好相同的曲线称为完全平坦，实际另外三个期限报价各不相同于端点，整行极差为 0.20 个百分点。隐藏全部报价后，两表可见内容相同，27B 正确说明无法比较数值。[原始回答和遮数对照](../records/qwen-evidence/perception-qwen27-771/output/predictions.jsonl) · [两窗口判据](../records/qwen-evidence/perception-qwen27-771/result.json) · [改名回答](../records/qwen-evidence/perception-qwen27-labels-773/output/predictions.jsonl) · [改名复算](../records/qwen-evidence/perception-qwen27-labels-773/result.json)
+
+**评分边界。** 2 月两张表的逐日绝对变化均值分别为 0.0456 和 0.1172 个百分点，五个期限分别比较也都支持同一方向。自动读者有时漏掉“另一张表波动更大”所表达的同一比较。对两种说法按相同的方向判读，并保留原始提取和人工裁定。即使去掉涉及形状的判断，27B 的时间平滑度比较仍然成立。两个月窗口有相同来源，多次展示同一证据不增加独立样本数。27B 也尚未像强文本参照那样稳定描述跨期限同步和数值集合守恒。[原标签提取](../records/qwen-evidence/perception-qwen27-771/review/codings.json) · [原标签裁定](../records/qwen-evidence/perception-qwen27-771/review/claims.json) · [改名提取](../records/qwen-evidence/perception-qwen27-labels-773/review/codings.json) · [改名裁定](../records/qwen-evidence/perception-qwen27-labels-773/review/claims.json)
+
+第 771、773 轮合计 7 次 27B 生成均自然结束。第 771 轮模型下载校验 199.6 秒，CUDA 构建 793.4 秒，两项并行。生成过程中采样到整卡占用 36,538 MiB，含其他运行时开销，不是连续采集的峰值。第 772 轮新增 4 次 9B，均自然结束，共生成 23,832 词元，推理 586.3 秒。每轮的 `score.py` 可在仓库根目录离线复算。两台设备同时分配，余额快照相互重叠。[分配记录](../records/qwen-evidence/perception-ceiling-770/evaluation/allocation.json) · [27B 原标签成本](../records/qwen-evidence/perception-qwen27-771/resources.json) · [9B 改名成本](../records/qwen-evidence/perception-labels-772/resources.json) · [27B 改名成本](../records/qwen-evidence/perception-qwen27-labels-773/resources.json)
+
 ## 按日期复验整体判断与表序
 
 **原值文本也对表序敏感。** 之前的实际收益率窗口是看到结果后选的。第 769 轮先固定选择规则，取同一份美国财政部 2023 年原始文件中接下来的 20 个发布日期，即 2 月 1 日至 3 月 1 日。没有根据差异大小再挑选。这个窗口与 1 月不重叠，但来自同一年度、同一来源，不能视为跨来源验证。[事前协议](../records/qwen-evidence/perception-replication-769/protocol.json) · [财政部原始 CSV](../records/qwen-evidence/perception-interior-762/data/real.csv) · [两份完整矩阵](../records/qwen-evidence/perception-replication-769/objects.json)
