@@ -1,0 +1,65 @@
+{
+  "purpose": "Check availability for a stronger Qwen dense text-only reference while running transfer on the existing TPU. No larger model was run.",
+  "attempts": [
+    {
+      "before": {
+        "utc": "2026-12-17T12:08:14.852154+00:00",
+        "usage": [
+          "Current balance: 2414.26 compute units",
+          "Usage rate: 3.43/hr",
+          "Active assignments: 1"
+        ]
+      },
+      "start": "2026-12-17T12:08:27.397506+00:00",
+      "end": "2026-12-17T12:09:03.141800+00:00",
+      "device": "A100",
+      "high_ram": true,
+      "outcome": "Service Unavailable",
+      "owned": false,
+      "has_a100": false,
+      "tpu_visible": true,
+      "after": {
+        "utc": "2026-12-17T12:09:07.867622+00:00",
+        "usage": [
+          "Current balance: 2414.26 compute units",
+          "Usage rate: 3.43/hr",
+          "Active assignments: 1"
+        ]
+      }
+    },
+    {
+      "before": {
+        "utc": "2026-12-17T12:30:08.466981+00:00",
+        "usage": [
+          "Current balance: 2413.11 compute units",
+          "Usage rate: 3.43/hr",
+          "Active assignments: 1"
+        ]
+      },
+      "start": "2026-12-17T12:30:22.524566+00:00",
+      "end": "2026-12-17T12:31:00.047660+00:00",
+      "device": "A100",
+      "high_ram": false,
+      "outcome": "Service Unavailable",
+      "owned": false,
+      "has_a100": false,
+      "tpu_visible": false,
+      "after": {
+        "utc": "2026-12-17T12:31:07.061270+00:00",
+        "usage": [
+          "Current balance: 2413.11 compute units",
+          "Usage rate: 3.43/hr",
+          "Active assignments: 1"
+        ]
+      }
+    }
+  ],
+  "reconciliation": {
+    "utc": "2026-12-17T12:31:33.111796+00:00",
+    "owned": true,
+    "has_a100": false,
+    "has_v5e": true,
+    "type_in_unaliased_client": true
+  },
+  "note": "The high-memory request identified the active TPU by model. The standard request looked for its client-local name with a different local registry, so tpu_visible is false there. The owning registry confirms the v5e device and the other registry exposes its model. Both attempts returned Service Unavailable. Only one active assignment."
+}

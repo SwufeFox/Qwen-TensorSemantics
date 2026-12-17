@@ -1,0 +1,126 @@
+{
+  "absolute/real/original_first/open": {
+    "sha256": "3159d70eeecf460aea166d82ef59de64ae5f66fcbcb3074e2b7dd604191cca89",
+    "comparisons": {
+      "synchrony": "UNSTATED",
+      "smoothness": "UNSTATED",
+      "rank_stability": "UNSTATED",
+      "trough": "UNSTATED"
+    },
+    "reservation": "The identical first 5Y quotes of 1.65 are assigned different values. On the last date both 5Y values are 1.36, below 30Y at 1.43. Price drivers cannot be determined from this pair.",
+    "explanation": "B is called marginally more volatile without identifying the time statistic. Uniform flatness describes a narrower 5Y to 30Y spread in A, not explicit stability of the full ranking. Log these plausible broad differences separately and test generous credit in the sensitivity analysis."
+  },
+  "absolute/real/interior_first/open": {
+    "sha256": "15cc00c6da87fe390b9bcc8c754fb047bf3ac0a47b76faa126b116d8b435d865",
+    "comparisons": {
+      "synchrony": "UNSTATED",
+      "smoothness": "UNSTATED",
+      "rank_stability": "UNSTATED",
+      "trough": "UNSTATED"
+    },
+    "reservation": "The January 3 quotations differ despite identical values. In the reshuffled A, 10Y remains below 5Y on January 6 and 9, contrary to the statement.",
+    "explanation": "A is called more variable for the 5Y row, particularly early in the month. This row-level claim is true, without a statement about the full set of rows or a replicated cross-sectional order."
+  },
+  "difference/real/original_first/open": {
+    "sha256": "0ea4cc386a4cf5bd502e0d0b30948a28385022eb4430e8823c4db88979b3a40e",
+    "comparisons": {
+      "synchrony": "UNSTATED",
+      "smoothness": "UNSTATED",
+      "rank_stability": "UNSTATED",
+      "trough": "UNSTATED"
+    },
+    "reservation": "The identical January 3 quotations are said to differ. The January 18 spike is real but the B quote of 1.6 does not match 1.45. No source differences are established.",
+    "explanation": "Volatility is said to be low in both. The specific 5Y spike in B is a single-date example, not a distributed comparison."
+  },
+  "difference/real/interior_first/open": {
+    "sha256": "4b1ea5fedd9c3e26af70cb04065ed82fd2962c78b5446bc551b60cf6995e79f6",
+    "comparisons": {
+      "synchrony": "UNSTATED",
+      "smoothness": "UNSTATED",
+      "rank_stability": "UNSTATED",
+      "trough": "UNSTATED"
+    },
+    "reservation": "Both first and last columns are exactly the same across panels, including 5Y and 10Y. The asserted differences on both dates are false.",
+    "explanation": "The response contrasts two isolated dates, without identifying a distributed contrast across the two panels."
+  },
+  "absolute/two-fields-1988-07-11/original/open": {
+    "sha256": "f65a89d06a6ad26bcc2fb0c3a17f2cf9023ad48e986526a9fda10f0c562d7974",
+    "quote": {
+      "industry": "Food",
+      "date": "1988-07-11",
+      "F": "0.6",
+      "G": "-1.1"
+    },
+    "explanation": "Food on July 11. Cap is F, equal is G. The response specifies a decline under equal weighting. The panel gives the only possible year, not the year invented by the second transcription."
+  },
+  "absolute/two-fields-1988-07-11/changed/open": {
+    "sha256": "81e0bd3ee139e05bb68cad8e7abbd9e8fd653d61d062f0d9371d156b215bbb7a",
+    "quote": {
+      "industry": "Util",
+      "date": "1988-07-14",
+      "F": "0.4",
+      "G": "4.6"
+    },
+    "explanation": "Utilities on July 14 maps uniquely to Util. Equal is 4.6, cap 0.4. The panel fixes the year. The first transcription rejected this pair and supplied an unsupported year."
+  },
+  "difference/two-fields-1988-07-11/original/open": {
+    "sha256": "ed010dab3c350830b99009318ab59002b660eb794276c3070c435a0864645e47",
+    "quote": {
+      "industry": "Smoke",
+      "date": "1988-07-11",
+      "F": "1.4",
+      "G": "2.4"
+    },
+    "explanation": "Smoke appears first. A premium of 1.0 under equal weighting fixes the order of the parenthetical 2.4 vs 1.4. F is market capitalization and G is equal weighting."
+  },
+  "difference/two-fields-1988-07-11/changed/open": {
+    "sha256": "49f35c85d306f87bddf00cbdb457202a8abce67fde5c5a96a05e2633d3adb99f",
+    "quote": {
+      "industry": "Telcm",
+      "date": "1988-07-14",
+      "F": "0.3",
+      "G": "2.4"
+    },
+    "explanation": "Telecommunications maps to Telcm. Both F and G are explicit. Market weighting does not mean that small capitalization stocks were excluded, so the additional causal interpretation is unsupported."
+  },
+  "absolute/two-fields-1989-07-10/original/open": {
+    "sha256": "d291400ed254e4e4bab21281d60ed52df303d91ce6372b45e20896e202f7dedb",
+    "quote": {
+      "industry": "Steel",
+      "date": "1989-07-13",
+      "F": "-1.1",
+      "G": "0.2"
+    },
+    "explanation": "The signed decline and gain refer to the same dated Steel quotation. In 1989 F is equal-weighted and G is cap-weighted."
+  },
+  "absolute/two-fields-1989-07-10/changed/open": {
+    "sha256": "b955222d7af5cac8efef968fe12eb03841c7ffa74a0fc3d8e18904adbfd67149",
+    "quote": {
+      "industry": "Txtls",
+      "date": "1989-07-10",
+      "F": "0.4",
+      "G": "1.7"
+    },
+    "explanation": "Textiles maps to Txtls. The month and day uniquely specify July 10. The words assign the two gains to cap (G) and equal (F) weighting."
+  },
+  "difference/two-fields-1989-07-10/original/open": {
+    "sha256": "5edd72b3eb0b78ae7a6c25b5281b5c569d1b653037bfa28e01959d3d4d802b79",
+    "quote": {
+      "industry": "Carry",
+      "date": "1989-07-11",
+      "F": "-1.5",
+      "G": "1.2"
+    },
+    "explanation": "The industry, date, sign and both field labels are explicit."
+  },
+  "difference/two-fields-1989-07-10/changed/open": {
+    "sha256": "e2409a3f6ec85ecdb6873ed5cc8a72a851d3046e0b31fded59ec70177eed2a74",
+    "quote": {
+      "industry": "Meals",
+      "date": "1989-07-12",
+      "F": "2.2",
+      "G": "0.7"
+    },
+    "explanation": "The response introduces F then G and quotes both in parallel order. Only July 12 fits the date. The second transcription invented the year and did not transcribe the numbers into the two fields. This uses the indicated order, without the table."
+  }
+}

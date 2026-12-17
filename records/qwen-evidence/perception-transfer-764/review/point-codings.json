@@ -1,0 +1,178 @@
+{
+  "absolute/two-fields-1988-07-11/changed/open": {
+    "smol": {
+      "eligible": false,
+      "industry": "Utilities",
+      "date": "2025-07-14",
+      "equal": "",
+      "cap": "",
+      "F": "",
+      "G": "",
+      "reason": "The quoted answer gives two returns for the Utilities sector on July 14 — 4.6 percentage points (equal-weighted) vs 0.4 percentage points (market-cap-weighted) — but it describes them as a \"4.6 percentage point gain compared to just 0.4\", i.e. the difference is 4.2 pp, not stated as an explicit pair of raw numeric returns with an unambiguous sign/direction for each. Actually a pair is asserted for the same industry and date, however the answer frames them as a comparison of weighting methodologies. Also the date \"July 14\" lacks a year, so it is not an unambiguous ISO date. Treat as ineligible because the year is not stated and the figures are given as percentage-point differences rather than explicit signed returns."
+    },
+    "slow": {
+      "eligible": true,
+      "industry": "Utilities",
+      "date": "July 14",
+      "equal": "4.6",
+      "cap": "0.4",
+      "F": "",
+      "G": "",
+      "reason": "The response asserts two numeric returns for the same named industry (Utilities) on the same unambiguous date (July 14): 4.6 percentage points under equal weighting and 0.4 percentage points under market-cap weighting. Weighting labels are explicitly named, so they go in equal and cap. F and G are not printed or defined, so they are left empty."
+    }
+  },
+  "absolute/two-fields-1988-07-11/original/open": {
+    "smol": {
+      "eligible": true,
+      "industry": "Food",
+      "date": "July 11",
+      "equal": "-1.1",
+      "cap": "0.6",
+      "F": "",
+      "G": "",
+      "reason": "The response asserts two numeric returns for the same named industry ('Food') on the same unambiguous date (July 11): 0.6 with market-cap weighting and -1.1 with equal weighting."
+    },
+    "slow": {
+      "eligible": true,
+      "industry": "Food",
+      "date": "2024-07-11",
+      "equal": "equal-weighted",
+      "cap": "market-cap-weighted",
+      "F": "",
+      "G": "",
+      "reason": "The response explicitly asserts two numeric returns for the same named industry (Food) on the same unambiguous date (July 11): a 0.6 market-cap-weighted return and a -1.1 equal-weighted return."
+    }
+  },
+  "difference/two-fields-1988-07-11/original/open": {
+    "smol": {
+      "eligible": true,
+      "industry": "Smoke",
+      "date": "1988-07-11",
+      "equal": "2.4",
+      "cap": "1.4",
+      "F": "market-capitalization weighting",
+      "G": "equal weighting",
+      "reason": "The response states the weighting definitions: Field F is market-capitalization weighting and Field G is equal weighting. For the 'Smoke' industry on July 11, 1988, the equal-weighted measure is 2.4% and the market-cap-weighted measure is 1.4%, an explicit pair of returns for the same industry and date. (The 'Telcm' pair 0.8% vs. -0.4% is also same-date but does not clearly label which value belongs to which weighting, so 'Smoke' is given.)"
+    },
+    "slow": {
+      "eligible": false,
+      "industry": "",
+      "date": "",
+      "equal": "",
+      "cap": "",
+      "F": "",
+      "G": "",
+      "reason": "No explicit pair of two numeric returns is asserted for the same named industry and same date. On July 11, 1988 the 'Smoke' sector is given a 2.4% vs. 1.4% comparison, but these are the values associated with two different weighting fields (equal-weighted vs market-cap-weighted), not two returns of the same kind; only one pair is present but it attributes a \"premium\" between two weightings of the same industry. For 'Telcm' the values 0.8% vs. -0.4% are likewise a comparison between two weighting fields, not two returns asserted for the same industry. Thus no qualifying pair of two numeric returns for the same named industry and same unambiguous date exists."
+    }
+  },
+  "absolute/two-fields-1989-07-10/original/open": {
+    "smol": {
+      "eligible": false,
+      "industry": "Steel",
+      "date": "1989-07-13",
+      "equal": "",
+      "cap": "",
+      "F": "",
+      "G": "",
+      "reason": "The two returns for Steel on July 13, 1989 are a decline of 1.1 under equal weighting and a gain of 0.2 under market cap weighting. These are not a pair of numeric returns asserted for the same named industry and same date in the same measurement basis; they are returns under two different weighting schemes (equal-weighted vs market-cap-weighted), so they do not form an eligible single pair. An eligible pair requires two numeric returns for the same industry and date without an unmatched basis distinction; here the two numbers are explicitly attributed to different weightings and are therefore unmatched."
+    },
+    "slow": {
+      "eligible": true,
+      "industry": "Steel",
+      "date": "1989-07-13",
+      "equal": "-1.1",
+      "cap": "0.2",
+      "F": "",
+      "G": "",
+      "reason": "The response explicitly asserts two numeric returns for the same named industry (Steel) on the same date (July 13, 1989): -1.1 percentage points under equal weighting and 0.2 percentage points under market cap weighting."
+    }
+  },
+  "difference/two-fields-1988-07-11/changed/open": {
+    "smol": {
+      "eligible": true,
+      "industry": "Telecommunications",
+      "date": "1988-07-14",
+      "equal": "Field G",
+      "cap": "Field F",
+      "F": "0.3",
+      "G": "2.4",
+      "reason": "The quote asserts two numeric returns for the same industry (Telecommunications) on the same date (1988-07-14): 0.3 percentage points in Field F (market-cap weighted) and 2.4 percentage points in Field G (equal-weighted)."
+    },
+    "slow": {
+      "eligible": true,
+      "industry": "Telecommunications",
+      "date": "1988-07-14",
+      "equal": "",
+      "cap": "",
+      "F": "0.3",
+      "G": "2.4",
+      "reason": "The answer gives two numeric returns for the same named industry (Telecommunications) on the same date (1988-07-14): 0.3 in Field F and 2.4 in Field G. Field F is described as market-cap weighted and Field G as equal-weighted, but since the letters are printed and defined, they are recorded in F and G; the weights are not given as explicit \"equal\"/\"cap\" labels tied to a single return pair."
+    }
+  },
+  "absolute/two-fields-1989-07-10/changed/open": {
+    "smol": {
+      "eligible": true,
+      "industry": "Textiles",
+      "date": "July 10th",
+      "equal": "0.4",
+      "cap": "1.7",
+      "F": "",
+      "G": "",
+      "reason": "The response explicitly asserts two numeric returns for the same named industry (Textiles) on the same date (July 10th): 1.7% under market-cap weighting and 0.4% under equal weighting."
+    },
+    "slow": {
+      "eligible": false,
+      "industry": "",
+      "date": "",
+      "equal": "",
+      "cap": "",
+      "F": "",
+      "G": "",
+      "reason": "The two returns (1.7% and 0.4%) are for the same industry (Textiles) and same date (July 10), but they are attributed to two different weighting methodologies (market-cap and equal weighting), not two numeric returns asserted for the same named industry in the same series. The quote compares weighting schemes rather than presenting a pair of returns under a single measurement basis, and both are given as different weighting-method figures without an explicitly asserted pair of returns for the same industry and date in one comparable claim. The weighting labels appear explicitly (\"market-cap weighting\", \"equal weighting\"), so cap=1.7 and equal=0.4 would be the values, but the pair constitutes a weighting-method comparison rather than a qualifying matched pair."
+    }
+  },
+  "difference/two-fields-1989-07-10/changed/open": {
+    "smol": {
+      "eligible": true,
+      "industry": "Meals",
+      "date": "July 12",
+      "equal": "F",
+      "cap": "G",
+      "F": "2.2",
+      "G": "0.7",
+      "reason": ""
+    },
+    "slow": {
+      "eligible": true,
+      "industry": "Meals",
+      "date": "2024-07-12",
+      "equal": "F",
+      "cap": "G",
+      "F": "F",
+      "G": "G",
+      "reason": "The response asserts two numeric returns for the same named industry (Meals) on the same date (July 12): 2.2% and 0.7%."
+    }
+  },
+  "difference/two-fields-1989-07-10/original/open": {
+    "smol": {
+      "eligible": true,
+      "industry": "Carry",
+      "date": "1989-07-11",
+      "equal": "equal-weighted",
+      "cap": "market-cap-weighted",
+      "F": "-1.5",
+      "G": "1.2",
+      "reason": "The quoted answer asserts two numeric returns for the same industry ('Carry') on the same unambiguous date (July 11, 1989): -1.5 in the equal-weighted field (F) and +1.2 in the market-cap-weighted field (G). Explicitly named weights are equal-weighted and market-cap-weighted, and F/G are printed in the response as the corresponding fields."
+    },
+    "slow": {
+      "eligible": true,
+      "industry": "Carry",
+      "date": "1989-07-11",
+      "equal": "equal-weighted",
+      "cap": "market-cap-weighted",
+      "F": "-1.5",
+      "G": "+1.2",
+      "reason": "The response explicitly asserts two numeric returns for the same named industry ('Carry') on the same date (July 11, 1989): -1.5 percentage points equal-weighted (printed as F) and +1.2 percentage points market-cap-weighted (printed as G)."
+    }
+  }
+}

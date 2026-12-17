@@ -1,0 +1,103 @@
+{
+  "utc": "2026-12-17T12:35:12.696488+00:00",
+  "same_lease": "records/qwen-evidence/perception-native-761/resources.json",
+  "latest_account": {
+    "utc": "2026-12-17T12:34:17.446755+00:00",
+    "usage": [
+      "Current balance: 2412.83 compute units",
+      "Usage rate: 3.43/hr",
+      "Active assignments: 1"
+    ]
+  },
+  "worker": {
+    "measured_runtime_seconds": 1727.3279915370003,
+    "snapshot_at": 1797510839.4736714,
+    "device": "TPU v5 lite",
+    "peak_bytes": 16471673856,
+    "physical_requests": 12,
+    "natural": 12,
+    "thought_over4096": 10,
+    "input_positions": 17340,
+    "output_tokens": 70638,
+    "reasoning_tokens": 68145,
+    "visible_tokens": 2469,
+    "seconds": 1716.296670372998
+  },
+  "reference": {
+    "receipts": 0,
+    "complete": 0,
+    "reported_cost": 0,
+    "list_cost": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "reasoning_tokens": 0,
+    "summed_request_seconds": 0
+  },
+  "source_sha256": {
+    "records/qwen-evidence/perception-transfer-764/protocol.json": "420001d9ed18a875ac4a2abd01030d6dc117e1ab3205d30258bc0f82bb57e2b9",
+    "records/qwen-evidence/perception-transfer-764/worker.py": "f5885b5e30cafcb151accbfcc40648f12ec58ce21d317e0f5eedef9bd1eb49bd",
+    "records/qwen-evidence/perception-transfer-764/output/calibration.json": "51c5729cf7283dc7d8f71a8b41a802ee17c9c4ec60fa7fa07593b2b358a7843e",
+    "records/qwen-evidence/perception-transfer-764/output/predictions.jsonl": "a3dbca750456e46d178e243f0bea24ae2a7b240383d15ce259bfb91ff8f9aa40",
+    "records/qwen-evidence/perception-transfer-764/output/receipt.json": "9602356f43b44d40f5f6504e8a09bb9900c67ab44189e487182c6a9bc3cb1899",
+    "records/qwen-evidence/perception-transfer-764/output/summary.json": "cd06d28602d957be8756e67d7c7804cd30a4305022f20d4f29c4da065256bb89"
+  },
+  "notes": "One TPU v5e-1 retained across studies. Cumulative account readings overlap; do not add them. No newly trained weights. DeepSeek reference usage includes returned responses only; list_cost is not an invoice. Autograder calls excluded. All final records preserve natural token use. Generation timing includes prefill and any initial compilation. No inference scratch text stored.",
+  "prior_snapshot": {
+    "utc": "2026-12-17T12:09:07.867622+00:00",
+    "usage": [
+      "Current balance: 2414.26 compute units",
+      "Usage rate: 3.43/hr",
+      "Active assignments: 1"
+    ]
+  },
+  "original_lease": {
+    "utc": "2026-12-17T09:20:05.452244+00:00",
+    "usage": [
+      "Current balance: 2423.37 compute units",
+      "Usage rate: 0.00/hr",
+      "Active assignments: 0"
+    ]
+  },
+  "retained": true,
+  "attempts": "records/qwen-evidence/perception-transfer-764/evaluation/accelerators.json",
+  "unmodified_checkpoints": {
+    "comparison": {
+      "path": "records/qwen-evidence/perception-compare-763/protocol.json",
+      "sha256": "5f55f54136ade599fb097fa1a5a8c45cc53dd47473f4e64644895cc30ff4982f"
+    },
+    "recovery": {
+      "path": "records/qwen-evidence/perception-native-761/replication/protocol.json",
+      "sha256": "e825e9287b02a79b1a5f1694f0bdcdf29d9e5ffd4d0a19fc42a09cc6029148d2"
+    },
+    "training": {
+      "path": "records/qwen-evidence/perception-confirm-745/state-transfer/protocol.json",
+      "sha256": "5f5bfcc0c577edbdf534f63d28087d306cfccc7f943bf70fe2e3f19c528c5034"
+    },
+    "training_audit": {
+      "path": "records/qwen-evidence/perception-confirm-745/state-transfer/training-audit.json",
+      "sha256": "4f6bfe762608b7def750b8b565cbea3ab3a1b0f23de899ec2a4a833c1b0a7af6"
+    },
+    "absolute": {
+      "path": "records/qwen-evidence/perception-confirm-745/state-transfer/gpu/fit/absolute.pt",
+      "sha256": "70cb3ecb4abdae37cf5fd53f34db1e3002f9897b4bb49ea2b1a8ca52c79de07f"
+    },
+    "difference": {
+      "path": "records/qwen-evidence/perception-confirm-745/state-transfer/gpu/fit/difference.pt",
+      "sha256": "601107da473b4b0004951a37a2883bede9914b3b1e1258e1a115ba4cea10ff08"
+    }
+  },
+  "prior_controls": "Reused two 763 and four 761 continuous outputs, excluded from the 12 new inferences.",
+  "review": {
+    "before_scoring_utc": "2026-12-17T12:34:49.004321+00:00",
+    "sha256": {
+      "claims.json": "3c052016ff92770ded0a4bcf3f18169cd16bda4e4bf032bd14a3dcaabd7f247d",
+      "comparison-codings.json": "50098444a731cb6ea6c5cd37120bac76b9e1723f0a7748041bd762b66ff54bb7",
+      "point-codings.json": "75c1432cc4186334abff35d25d840372d18828395fc2ded4637321babe796411",
+      "protocol.json": "87674b57d00f2df0cb0daa056cd3d1a68b0bfceb5133e681b13a99c3aaf5c179"
+    }
+  },
+  "archive_before_layout": {
+    "launch": 1797510870.4214916,
+    "completed": 1797510839.4736714
+  }
+}

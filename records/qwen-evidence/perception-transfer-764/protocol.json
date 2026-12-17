@@ -1,0 +1,50 @@
+{
+  "utc": "2026-12-17T11:55:02.232090+00:00",
+  "seed_control": "Use exactly the original scene seed, complete prompts, headers, BF16 language weights, native decoding policy and full remaining context from each study. The single shared 744 parent has already run on the same chip. Reuse its signed outputs. No new training, fine tuning, retraining, classifier or specialized scalar routing.",
+  "arms": [
+    "absolute",
+    "difference"
+  ],
+  "inputs": {
+    "comparison": {
+      "path": "records/qwen-evidence/perception-compare-763/protocol.json",
+      "sha256": "5f55f54136ade599fb097fa1a5a8c45cc53dd47473f4e64644895cc30ff4982f"
+    },
+    "recovery": {
+      "path": "records/qwen-evidence/perception-native-761/replication/protocol.json",
+      "sha256": "e825e9287b02a79b1a5f1694f0bdcdf29d9e5ffd4d0a19fc42a09cc6029148d2"
+    },
+    "training": {
+      "path": "records/qwen-evidence/perception-confirm-745/state-transfer/protocol.json",
+      "sha256": "5f5bfcc0c577edbdf534f63d28087d306cfccc7f943bf70fe2e3f19c528c5034"
+    },
+    "training_audit": {
+      "path": "records/qwen-evidence/perception-confirm-745/state-transfer/training-audit.json",
+      "sha256": "4f6bfe762608b7def750b8b565cbea3ab3a1b0f23de899ec2a4a833c1b0a7af6"
+    },
+    "absolute": {
+      "path": "records/qwen-evidence/perception-confirm-745/state-transfer/gpu/fit/absolute.pt",
+      "sha256": "70cb3ecb4abdae37cf5fd53f34db1e3002f9897b4bb49ea2b1a8ca52c79de07f"
+    },
+    "difference": {
+      "path": "records/qwen-evidence/perception-confirm-745/state-transfer/gpu/fit/difference.pt",
+      "sha256": "601107da473b4b0004951a37a2883bede9914b3b1e1258e1a115ba4cea10ff08"
+    }
+  },
+  "comparisons": [
+    "original_first",
+    "interior_first"
+  ],
+  "replication_scenes": [
+    "two-fields-1988-07-11",
+    "two-fields-1989-07-10"
+  ],
+  "replication_worlds": [
+    "original",
+    "changed"
+  ],
+  "sources": "Original 1988 and 1989 two-field industry panels and both counterfactual variants from the 761 precommitted replication. One U.S. Treasury real-rate window with both panel orders from 763. Windows previously inspected on some other arms, no claims of independent confirmation. No substitutions or samples dropped after enrollment.",
+  "primary": "Does difference-aware alignment, compared to absolute-only alignment and the same 744 parent, carry a globally correct distributed contrast through both input orders? Apply the same 763 claim extraction to each. Exclude numerical quotes alone, report the exact support of those statements separately.",
+  "secondary": "Does that treatment preserve or improve open self-selected F/G evidence? Use the first explicitly attributed pair following the 761 preregistration. Count four physical opportunities per checkpoint, even when no such claim is made. Report orientation, exactness, unique nearest pair among all 150 within-view coordinates and proximity against the opposing assignment, plus quote transcription provenance. Do not merge the two kinds of evidence into one score.",
+  "decision": "No promotion on a single noisy comparison, and no update motivated solely by matching these panels. If the raw text model also fails where a text reference succeeds, do not transfer the deficit into the encoder. If raw text wins but all compact paths fail on an informative distinction, prioritize alignment over task training. Never infer lack of information solely from a generated answer. No resampling of bad results."
+}
