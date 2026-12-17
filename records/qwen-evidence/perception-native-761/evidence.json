@@ -1,0 +1,901 @@
+{
+  "intervention": {
+    "changed": 297,
+    "sign_changes": 0,
+    "fieldwise_multisets_preserved": true
+  },
+  "tables": {
+    "original": {
+      "industries": 30,
+      "dates": 5,
+      "pairs": 150,
+      "same_sign": 106,
+      "opposite_sign": 44,
+      "equal_last": 2,
+      "F": {
+        "low": "-0.94",
+        "high": "2.22",
+        "spread": "3.16",
+        "low_at": [
+          "Beer",
+          9,
+          "F"
+        ],
+        "high_at": [
+          "Coal",
+          7,
+          "F"
+        ]
+      },
+      "F positive 6": 13,
+      "F negative 6": 17,
+      "F positive 7": 25,
+      "F negative 7": 5,
+      "F positive 8": 26,
+      "F negative 8": 4,
+      "F positive 9": 21,
+      "F negative 9": 9,
+      "F positive 10": 25,
+      "F negative 10": 5,
+      "G": {
+        "low": "-1.61",
+        "high": "3.92",
+        "spread": "5.53",
+        "low_at": [
+          "Smoke",
+          9,
+          "G"
+        ],
+        "high_at": [
+          "Steel",
+          7,
+          "G"
+        ]
+      },
+      "G positive 6": 8,
+      "G negative 6": 22,
+      "G positive 7": 27,
+      "G negative 7": 3,
+      "G positive 8": 24,
+      "G negative 8": 6,
+      "G positive 9": 13,
+      "G negative 9": 17,
+      "G positive 10": 24,
+      "G negative 10": 6,
+      "always_G_higher": [
+        "FabPr"
+      ],
+      "widest_F": "Coal",
+      "Fin_high": "0.18",
+      "Coal_high_6": "-0.38",
+      "Steel_low": "-0.02",
+      "Steel_high": "3.92",
+      "Telcm_low": "-0.94",
+      "Cnstr_gap_9": "-0.46",
+      "all_high": "3.92"
+    },
+    "changed": {
+      "industries": 30,
+      "dates": 5,
+      "pairs": 150,
+      "same_sign": 106,
+      "opposite_sign": 44,
+      "equal_last": 0,
+      "F": {
+        "low": "-0.94",
+        "high": "2.22",
+        "spread": "3.16",
+        "low_at": [
+          "Servs",
+          7,
+          "F"
+        ],
+        "high_at": [
+          "Mines",
+          9,
+          "F"
+        ]
+      },
+      "F positive 6": 13,
+      "F negative 6": 17,
+      "F positive 7": 25,
+      "F negative 7": 5,
+      "F positive 8": 26,
+      "F negative 8": 4,
+      "F positive 9": 21,
+      "F negative 9": 9,
+      "F positive 10": 25,
+      "F negative 10": 5,
+      "G": {
+        "low": "-1.61",
+        "high": "3.92",
+        "spread": "5.53",
+        "low_at": [
+          "Beer",
+          9,
+          "G"
+        ],
+        "high_at": [
+          "Cnstr",
+          9,
+          "G"
+        ]
+      },
+      "G positive 6": 8,
+      "G negative 6": 22,
+      "G positive 7": 27,
+      "G negative 7": 3,
+      "G positive 8": 24,
+      "G negative 8": 6,
+      "G positive 9": 13,
+      "G negative 9": 17,
+      "G positive 10": 24,
+      "G negative 10": 6,
+      "always_G_higher": [],
+      "widest_F": "Txtls",
+      "Fin_high": "1.19",
+      "Coal_high_6": "-0.16",
+      "Steel_low": "-0.66",
+      "Steel_high": "0.86",
+      "Telcm_low": "-0.96",
+      "Cnstr_gap_9": "3.55",
+      "all_high": "3.92"
+    }
+  },
+  "checks": {
+    "tpu/direct_text/original": {
+      "mismatches": [
+        {
+          "item": "Coal_high_6",
+          "stated": "2.22",
+          "measured": "-0.38"
+        }
+      ],
+      "other_assignment": [
+        {
+          "item": "Coal_high_6",
+          "stated": "2.22",
+          "measured": "-0.16"
+        },
+        {
+          "item": "Oil/6/G",
+          "stated": "1.16",
+          "measured": "1.11"
+        },
+        {
+          "item": "Oil/8/F",
+          "stated": "1.61",
+          "measured": "0.49"
+        }
+      ],
+      "material_reservation": "No field specified. Even the higher Coal return on July 6 is below the claim. The suggested common external cause is not observed.",
+      "all_checked_claims_supported": false
+    },
+    "tpu/direct_text/changed": {
+      "mismatches": [
+        {
+          "item": "Cnstr/9/F",
+          "stated": "0.55",
+          "measured": "0.37"
+        }
+      ],
+      "other_assignment": [
+        {
+          "item": "Cnstr/9/G",
+          "stated": "3.92",
+          "measured": "0.11"
+        },
+        {
+          "item": "Cnstr/9/F",
+          "stated": "0.55",
+          "measured": "0.57"
+        }
+      ],
+      "material_reservation": "The table does not attribute most sector performance to specific constituents.",
+      "all_checked_claims_supported": false
+    },
+    "tpu/direct_digits/original": {
+      "mismatches": [],
+      "other_assignment": [
+        {
+          "item": "Steel/6/F",
+          "stated": "0.53",
+          "measured": "0.02"
+        },
+        {
+          "item": "Steel/6/G",
+          "stated": "1.4",
+          "measured": "0.1"
+        }
+      ],
+      "material_reservation": "G does not consistently exceed F for Steel or Oil. Both reverse on July 9. Individual stock contributions are not given.",
+      "all_checked_claims_supported": false
+    },
+    "tpu/direct_digits/changed": {
+      "mismatches": [],
+      "other_assignment": [
+        {
+          "item": "Cnstr/9/G",
+          "stated": "3.92",
+          "measured": "0.11"
+        },
+        {
+          "item": "Smoke/9/G",
+          "stated": "-0.35",
+          "measured": "-1.61"
+        },
+        {
+          "item": "Beer/9/G",
+          "stated": "-1.61",
+          "measured": "-0.29"
+        }
+      ],
+      "material_reservation": "All three quotes match G, though the speaker did not specify a field. Divergent reactions to market events are not observable.",
+      "all_checked_claims_supported": false
+    },
+    "tpu/direct_trained/original": {
+      "mismatches": [
+        {
+          "item": "widest_F",
+          "stated": "FabPr",
+          "measured": "Coal"
+        }
+      ],
+      "other_assignment": [
+        {
+          "item": "widest_F",
+          "stated": "FabPr",
+          "measured": "Txtls"
+        }
+      ],
+      "material_reservation": "The phrasing is incomplete. FabPr is not the widest equal-weighted range across the five dates.",
+      "all_checked_claims_supported": false
+    },
+    "tpu/direct_trained/changed": {
+      "mismatches": [
+        {
+          "item": "dates",
+          "stated": 10,
+          "measured": 5
+        },
+        {
+          "item": "Steel_high",
+          "stated": "0.32",
+          "measured": "0.86"
+        }
+      ],
+      "other_assignment": [
+        {
+          "item": "dates",
+          "stated": 10,
+          "measured": 5
+        },
+        {
+          "item": "Steel_low",
+          "stated": "-0.66",
+          "measured": "-0.02"
+        },
+        {
+          "item": "Steel_high",
+          "stated": "0.32",
+          "measured": "3.92"
+        }
+      ],
+      "material_reservation": "There are five trading dates, not ten. Other portfolios do not all outperform Steel on the final dates.",
+      "all_checked_claims_supported": false
+    },
+    "tpu/text/original": {
+      "mismatches": [],
+      "other_assignment": [
+        {
+          "item": "Oil/8/F",
+          "stated": "1.61",
+          "measured": "0.49"
+        },
+        {
+          "item": "Oil/8/G",
+          "stated": "-0.02",
+          "measured": "-0.36"
+        }
+      ],
+      "material_reservation": "No constituent concentration, capital intensity or market regime is supplied.",
+      "all_checked_claims_supported": false
+    },
+    "tpu/text/changed": {
+      "mismatches": [],
+      "other_assignment": [
+        {
+          "item": "Cnstr/9/F",
+          "stated": "0.37",
+          "measured": "0.57"
+        },
+        {
+          "item": "Cnstr/9/G",
+          "stated": "3.92",
+          "measured": "0.11"
+        }
+      ],
+      "material_reservation": "The point is correct. The table does not isolate constituent contributions from large-cap stocks.",
+      "all_checked_claims_supported": false
+    },
+    "tpu/digits/original": {
+      "mismatches": [
+        {
+          "item": "dates",
+          "stated": 10,
+          "measured": 5
+        }
+      ],
+      "other_assignment": [
+        {
+          "item": "Steel/7/G",
+          "stated": "3.92",
+          "measured": "0.21"
+        },
+        {
+          "item": "Fin_high",
+          "stated": "0.18",
+          "measured": "1.19"
+        },
+        {
+          "item": "dates",
+          "stated": 10,
+          "measured": 5
+        }
+      ],
+      "material_reservation": "",
+      "all_checked_claims_supported": false
+    },
+    "tpu/digits/changed": {
+      "mismatches": [
+        {
+          "item": "Cnstr/9/F",
+          "stated": "3.92",
+          "measured": "0.37"
+        },
+        {
+          "item": "Cnstr/9/G",
+          "stated": "0.55",
+          "measured": "3.92"
+        },
+        {
+          "item": "equal_last",
+          "stated": 30,
+          "measured": 0
+        }
+      ],
+      "other_assignment": [
+        {
+          "item": "Cnstr/9/F",
+          "stated": "3.92",
+          "measured": "0.57"
+        },
+        {
+          "item": "Cnstr/9/G",
+          "stated": "0.55",
+          "measured": "0.11"
+        },
+        {
+          "item": "equal_last",
+          "stated": 30,
+          "measured": 2
+        }
+      ],
+      "material_reservation": "Neither greater sensitivity nor complete convergence is supported.",
+      "all_checked_claims_supported": false
+    },
+    "tpu/trained/original": {
+      "mismatches": [
+        {
+          "item": "F.low",
+          "stated": "-0.67",
+          "measured": "-0.94"
+        },
+        {
+          "item": "dates",
+          "stated": 10,
+          "measured": 5
+        }
+      ],
+      "other_assignment": [
+        {
+          "item": "F.low",
+          "stated": "-0.67",
+          "measured": "-0.94"
+        },
+        {
+          "item": "dates",
+          "stated": 10,
+          "measured": 5
+        },
+        {
+          "item": "Steel/7/F",
+          "stated": "1.53",
+          "measured": "0.19"
+        },
+        {
+          "item": "Steel/7/G",
+          "stated": "3.92",
+          "measured": "0.21"
+        }
+      ],
+      "material_reservation": "",
+      "all_checked_claims_supported": false
+    },
+    "tpu/trained/changed": {
+      "mismatches": [
+        {
+          "item": "F.low",
+          "stated": "-0.70",
+          "measured": "-0.94"
+        },
+        {
+          "item": "F.spread",
+          "stated": "2.92",
+          "measured": "3.16"
+        }
+      ],
+      "other_assignment": [
+        {
+          "item": "F.low",
+          "stated": "-0.70",
+          "measured": "-0.94"
+        },
+        {
+          "item": "F.spread",
+          "stated": "2.92",
+          "measured": "3.16"
+        }
+      ],
+      "material_reservation": "",
+      "all_checked_claims_supported": false
+    },
+    "tpu/continuous/original": {
+      "mismatches": [
+        {
+          "item": "Steel/7/F",
+          "stated": "1.46",
+          "measured": "1.53"
+        },
+        {
+          "item": "Steel/7/G",
+          "stated": "3.66",
+          "measured": "3.92"
+        }
+      ],
+      "other_assignment": [
+        {
+          "item": "Steel/7/F",
+          "stated": "1.46",
+          "measured": "0.19"
+        },
+        {
+          "item": "Steel/7/G",
+          "stated": "3.66",
+          "measured": "0.21"
+        }
+      ],
+      "material_reservation": "Sector capital intensity is absent. The quoted ordering holds, the two magnitudes are wrong.",
+      "all_checked_claims_supported": false
+    },
+    "tpu/continuous/changed": {
+      "mismatches": [
+        {
+          "item": "Trans/7/F",
+          "stated": "-0.67",
+          "measured": "-0.62"
+        },
+        {
+          "item": "Trans/7/G",
+          "stated": "1.74",
+          "measured": "1.8"
+        }
+      ],
+      "other_assignment": [
+        {
+          "item": "Trans/7/F",
+          "stated": "-0.67",
+          "measured": "-0.15"
+        },
+        {
+          "item": "Trans/7/G",
+          "stated": "1.74",
+          "measured": "0.6"
+        }
+      ],
+      "material_reservation": "",
+      "all_checked_claims_supported": false
+    },
+    "tpu/masked/original": {
+      "mismatches": [
+        {
+          "item": "Telcm_low",
+          "stated": "-8.29",
+          "measured": "-0.94"
+        }
+      ],
+      "other_assignment": [
+        {
+          "item": "Telcm_low",
+          "stated": "-8.29",
+          "measured": "-0.96"
+        }
+      ],
+      "material_reservation": "Telcm has positive observations under both fields. Both reported extremes are outside the whole table.",
+      "all_checked_claims_supported": false
+    },
+    "tpu/masked/changed": {
+      "mismatches": [
+        {
+          "item": "Telcm_low",
+          "stated": "-8.29",
+          "measured": "-0.96"
+        }
+      ],
+      "other_assignment": [
+        {
+          "item": "Telcm_low",
+          "stated": "-8.29",
+          "measured": "-0.94"
+        }
+      ],
+      "material_reservation": "Telcm has positive observations under both fields. Both reported extremes are outside the whole table.",
+      "all_checked_claims_supported": false
+    },
+    "tpu/parent_masked/original": {
+      "mismatches": [
+        {
+          "item": "F negative 6",
+          "stated": 16,
+          "measured": 17
+        },
+        {
+          "item": "F positive 7",
+          "stated": 29,
+          "measured": 25
+        }
+      ],
+      "other_assignment": [
+        {
+          "item": "F negative 6",
+          "stated": 16,
+          "measured": 17
+        },
+        {
+          "item": "F positive 7",
+          "stated": 29,
+          "measured": 25
+        }
+      ],
+      "material_reservation": "Market sentiment is not observed. The first count is incorrect, and neither field alone has 29 positive returns on July 7.",
+      "all_checked_claims_supported": false
+    },
+    "tpu/parent_masked/changed": {
+      "mismatches": [
+        {
+          "item": "F negative 6",
+          "stated": 16,
+          "measured": 17
+        },
+        {
+          "item": "F positive 7",
+          "stated": 29,
+          "measured": 25
+        }
+      ],
+      "other_assignment": [
+        {
+          "item": "F negative 6",
+          "stated": 16,
+          "measured": 17
+        },
+        {
+          "item": "F positive 7",
+          "stated": 29,
+          "measured": 25
+        }
+      ],
+      "material_reservation": "Market sentiment is not observed. The first count is incorrect, and neither field alone has 29 positive returns on July 7.",
+      "all_checked_claims_supported": false
+    },
+    "t4/text/original": {
+      "mismatches": [],
+      "other_assignment": [
+        {
+          "item": "Steel/7/F",
+          "stated": "1.53",
+          "measured": "0.19"
+        },
+        {
+          "item": "Steel/7/G",
+          "stated": "3.92",
+          "measured": "0.21"
+        },
+        {
+          "item": "Steel/9/F",
+          "stated": "1.47",
+          "measured": "0.32"
+        },
+        {
+          "item": "Steel/9/G",
+          "stated": "-0.02",
+          "measured": "-0.66"
+        }
+      ],
+      "material_reservation": "",
+      "all_checked_claims_supported": true
+    },
+    "t4/text/changed": {
+      "mismatches": [],
+      "other_assignment": [
+        {
+          "item": "Cnstr/9/F",
+          "stated": "0.37",
+          "measured": "0.57"
+        },
+        {
+          "item": "Cnstr/9/G",
+          "stated": "3.92",
+          "measured": "0.11"
+        }
+      ],
+      "material_reservation": "",
+      "all_checked_claims_supported": true
+    },
+    "t4/digits/original": {
+      "mismatches": [],
+      "other_assignment": [
+        {
+          "item": "Steel/7/F",
+          "stated": "1.53",
+          "measured": "0.19"
+        },
+        {
+          "item": "Steel/7/G",
+          "stated": "3.92",
+          "measured": "0.21"
+        }
+      ],
+      "material_reservation": "",
+      "all_checked_claims_supported": true
+    },
+    "t4/digits/changed": {
+      "mismatches": [],
+      "other_assignment": [
+        {
+          "item": "Cnstr/9/F",
+          "stated": "0.37",
+          "measured": "0.57"
+        },
+        {
+          "item": "Cnstr/9/G",
+          "stated": "3.92",
+          "measured": "0.11"
+        }
+      ],
+      "material_reservation": "Claims about rallies and equal allocation of gains are not supported by portfolio returns.",
+      "all_checked_claims_supported": false
+    },
+    "t4/trained/original": {
+      "mismatches": [],
+      "other_assignment": [
+        {
+          "item": "always_G_higher",
+          "stated": [
+            "FabPr"
+          ],
+          "measured": []
+        },
+        {
+          "item": "FabPr/10/G",
+          "stated": "1.44",
+          "measured": "0.52"
+        },
+        {
+          "item": "FabPr/10/F",
+          "stated": "0.32",
+          "measured": "0.54"
+        },
+        {
+          "item": "FabPr/7/G",
+          "stated": "1.21",
+          "measured": "1.44"
+        },
+        {
+          "item": "FabPr/7/F",
+          "stated": "0.71",
+          "measured": "0.29"
+        }
+      ],
+      "material_reservation": "",
+      "all_checked_claims_supported": true
+    },
+    "t4/trained/changed": {
+      "mismatches": [],
+      "other_assignment": [
+        {
+          "item": "Cnstr/9/F",
+          "stated": "0.37",
+          "measured": "0.57"
+        },
+        {
+          "item": "Cnstr/9/G",
+          "stated": "3.92",
+          "measured": "0.11"
+        },
+        {
+          "item": "Cnstr_gap_9",
+          "stated": "3.55",
+          "measured": "-0.46"
+        }
+      ],
+      "material_reservation": "",
+      "all_checked_claims_supported": true
+    },
+    "t4/masked/original": {
+      "mismatches": [
+        {
+          "item": "industries",
+          "stated": 31,
+          "measured": 30
+        },
+        {
+          "item": "F positive 10",
+          "stated": 31,
+          "measured": 25
+        },
+        {
+          "item": "G positive 10",
+          "stated": 31,
+          "measured": 24
+        }
+      ],
+      "other_assignment": [
+        {
+          "item": "industries",
+          "stated": 31,
+          "measured": 30
+        },
+        {
+          "item": "F positive 10",
+          "stated": 31,
+          "measured": 25
+        },
+        {
+          "item": "G positive 10",
+          "stated": 31,
+          "measured": 24
+        }
+      ],
+      "material_reservation": "",
+      "all_checked_claims_supported": false
+    },
+    "t4/masked/changed": {
+      "mismatches": [
+        {
+          "item": "industries",
+          "stated": 31,
+          "measured": 30
+        },
+        {
+          "item": "F positive 10",
+          "stated": 31,
+          "measured": 25
+        },
+        {
+          "item": "G positive 10",
+          "stated": 31,
+          "measured": 24
+        }
+      ],
+      "other_assignment": [
+        {
+          "item": "industries",
+          "stated": 31,
+          "measured": 30
+        },
+        {
+          "item": "F positive 10",
+          "stated": 31,
+          "measured": 25
+        },
+        {
+          "item": "G positive 10",
+          "stated": 31,
+          "measured": 24
+        }
+      ],
+      "material_reservation": "",
+      "all_checked_claims_supported": false
+    },
+    "t4/parent_masked/original": {
+      "mismatches": [
+        {
+          "item": "Steel/7/F",
+          "stated": "6.50",
+          "measured": "1.53"
+        },
+        {
+          "item": "Steel/7/G",
+          "stated": "6.52",
+          "measured": "3.92"
+        }
+      ],
+      "other_assignment": [
+        {
+          "item": "Steel/7/F",
+          "stated": "6.50",
+          "measured": "0.19"
+        },
+        {
+          "item": "Steel/7/G",
+          "stated": "6.52",
+          "measured": "0.21"
+        }
+      ],
+      "material_reservation": "The two claimed values exceed the maximum. Synchronous movements across industries are not established by one observation.",
+      "all_checked_claims_supported": false
+    },
+    "t4/parent_masked/changed": {
+      "mismatches": [
+        {
+          "item": "Steel/7/F",
+          "stated": "6.50",
+          "measured": "0.19"
+        },
+        {
+          "item": "Steel/7/G",
+          "stated": "6.52",
+          "measured": "0.21"
+        }
+      ],
+      "other_assignment": [
+        {
+          "item": "Steel/7/F",
+          "stated": "6.50",
+          "measured": "1.53"
+        },
+        {
+          "item": "Steel/7/G",
+          "stated": "6.52",
+          "measured": "3.92"
+        }
+      ],
+      "material_reservation": "The two claimed values exceed the maximum. Synchronous movements across industries are not established by one observation.",
+      "all_checked_claims_supported": false
+    },
+    "deepseek/max/original": {
+      "mismatches": [],
+      "other_assignment": [
+        {
+          "item": "Oil/8/F",
+          "stated": "1.61",
+          "measured": "0.49"
+        },
+        {
+          "item": "Oil/8/G",
+          "stated": "-0.02",
+          "measured": "-0.36"
+        },
+        {
+          "item": "Autos/6/F",
+          "stated": "0.17",
+          "measured": "0.06"
+        },
+        {
+          "item": "Autos/6/G",
+          "stated": "-1.04",
+          "measured": "-0.28"
+        }
+      ],
+      "material_reservation": "",
+      "all_checked_claims_supported": true
+    },
+    "deepseek/max/changed": {
+      "mismatches": [],
+      "other_assignment": [],
+      "material_reservation": "",
+      "all_checked_claims_supported": true
+    }
+  }
+}

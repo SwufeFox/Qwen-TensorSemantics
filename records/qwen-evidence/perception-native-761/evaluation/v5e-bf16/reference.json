@@ -1,0 +1,285 @@
+{
+  "meta": {
+    "plan": "69628beedc95799acaaf0b16724157ea08d7bb6781ecffbae5c6d94416da1527",
+    "torch": "2.14.1+cpu",
+    "transformers": "5.3.0",
+    "eos": [
+      248044,
+      248046
+    ],
+    "close_id": 248069,
+    "suffix": {
+      "True": [
+        198,
+        3710,
+        1000,
+        488,
+        3184,
+        264,
+        35143,
+        883,
+        1439,
+        20934,
+        30,
+        21513,
+        799,
+        36953,
+        4864,
+        321,
+        1761,
+        424,
+        440,
+        5721,
+        303,
+        506,
+        1379,
+        1330,
+        22157,
+        13,
+        248046,
+        198,
+        248045,
+        74455,
+        198,
+        248068,
+        198
+      ],
+      "False": [
+        198,
+        3710,
+        1000,
+        488,
+        3184,
+        264,
+        35143,
+        883,
+        1439,
+        20934,
+        30,
+        21513,
+        799,
+        36953,
+        4864,
+        321,
+        1761,
+        424,
+        440,
+        5721,
+        303,
+        506,
+        1379,
+        1330,
+        22157,
+        13,
+        248046,
+        198,
+        248045,
+        74455,
+        198,
+        248068,
+        271,
+        248069,
+        271
+      ]
+    },
+    "checks": {
+      "original": {
+        "digit_positions": 875,
+        "nearest_digit_errors": 0,
+        "changed_embeddings": 98,
+        "non_digit_positions": 1215,
+        "observed": 300,
+        "missing": 0,
+        "positions": {
+          "text": 2090,
+          "place": 2090,
+          "place_blank": 2090,
+          "soft": 1421
+        },
+        "embedding_sha256": {
+          "text": "723776b054fc74e1f2c77aef79ce52ef9c6f2f201e2190c11de7d368d0de16df",
+          "place": "93889a7c37fdd329735b7e35c8b1b45452d16b4d6a5eaf3ac5a6d239da93a0d9",
+          "place_blank": "df88ab26d6393ef5dad24b87d02074fec3ba38309891d63bdb8bacd130f708a6",
+          "soft": "a0fd6733793a2a298a1988fd3f9ae630b30d2a466d3cf7385412012079cd3016"
+        }
+      },
+      "changed": {
+        "digit_positions": 875,
+        "nearest_digit_errors": 0,
+        "changed_embeddings": 98,
+        "non_digit_positions": 1215,
+        "observed": 300,
+        "missing": 0,
+        "positions": {
+          "text": 2090,
+          "place": 2090,
+          "place_blank": 2090,
+          "soft": 1421
+        },
+        "embedding_sha256": {
+          "text": "da422141c85525bf65ee5c078084a425206d293dbd0510e3ab8082a25a7ba608",
+          "place": "4c4def5a1627d8695b1d4d7565873780ff250f3ca10df824fbb1ca760b5f1fcf",
+          "place_blank": "df88ab26d6393ef5dad24b87d02074fec3ba38309891d63bdb8bacd130f708a6",
+          "soft": "e46d3e273ead3aac124258d616b6fd0bed53324cc500c7c5db97420badaa5efd"
+        }
+      }
+    },
+    "probe_ids": [
+      248045,
+      846,
+      198,
+      37,
+      321,
+      469,
+      513,
+      16384,
+      303,
+      3161,
+      13,
+      198,
+      37,
+      735,
+      469,
+      198,
+      12,
+      15,
+      13,
+      18,
+      22,
+      735,
+      220,
+      18,
+      13,
+      24,
+      17,
+      198,
+      26487,
+      279,
+      4523,
+      13
+    ],
+    "lora": {
+      "layer": 23,
+      "rank": 16,
+      "alpha": 32,
+      "scale": 2.0
+    },
+    "seconds": 16.27214938499992
+  },
+  "hashes": {
+    "original-place_blank.npy": "18b611a482d153bdc0eeb08fd1099dc2c284da3854d7f4f39e73e02c1e247a82",
+    "lora.npz": "9361c8a53434f72fbe3229a3ee9a2e6f14d843092e9e6706e7100a7209de46a5",
+    "original-place.npy": "c0fa4b2c7bc6ad010dcc883daf3fbcece8ed7968dd494c6d681e320b38094163",
+    "base.npy": "b0b2a2c4a15b4e6afe5dadf17acfdc2e2f0a3237745290aeda1ed2ca3a8775b2",
+    "changed-soft.npy": "bd175ce80de175e7db546f26b80306c820fa581643926755d3ac8cea5d4af001",
+    "changed-place.npy": "9f78101e2f95c2dc0667acbbeaeaf09dd9a92ace60889dd2dc7538c439cdbe34",
+    "reference.json": "3dee540026639907f6a795ecfb4b2b4fc8c00c0dacbc83ebe4bce1a30a488b1b",
+    "changed-place_blank.npy": "18b611a482d153bdc0eeb08fd1099dc2c284da3854d7f4f39e73e02c1e247a82",
+    "trained.npy": "273aad21614e516e97718affb4ac9474e1797b22175062fe29bd3dd481cd6d05",
+    "original-text.npy": "b5352c24abef712025655e10897fd621bf0cd0f36f1adbad1cd5fe996e3c5661",
+    "changed-text.npy": "0d979c393d07120c8bf11f7ca7465e66d10b5fba98329c80e02492e050694a36",
+    "original-soft.npy": "dba95314812598abce1fb69ca114772eb3953193173ea50944773d7eae0367a5"
+  },
+  "dtypes": {
+    "BF16": 379,
+    "F32": 48
+  },
+  "tensors": {
+    "lm_head.weight": [
+      248320,
+      4096
+    ],
+    "layers.0.linear_attn.in_proj_qkv.weight": [
+      8192,
+      4096
+    ],
+    "layers.3.self_attn.q_proj.weight": [
+      8192,
+      4096
+    ],
+    "layers.0.linear_attn.A_log": [
+      32
+    ],
+    "layers.0.linear_attn.norm.weight": [
+      128
+    ],
+    "layers.0.input_layernorm.weight": [
+      4096
+    ],
+    "layers.0.linear_attn.conv1d.weight": [
+      8192,
+      1,
+      4
+    ],
+    "layers.0.linear_attn.dt_bias": [
+      32
+    ],
+    "layers.0.linear_attn.in_proj_a.weight": [
+      32,
+      4096
+    ],
+    "layers.0.linear_attn.in_proj_b.weight": [
+      32,
+      4096
+    ],
+    "layers.0.linear_attn.in_proj_z.weight": [
+      4096,
+      4096
+    ],
+    "layers.0.linear_attn.out_proj.weight": [
+      4096,
+      4096
+    ],
+    "layers.0.post_attention_layernorm.weight": [
+      4096
+    ],
+    "layers.3.input_layernorm.weight": [
+      4096
+    ],
+    "layers.3.post_attention_layernorm.weight": [
+      4096
+    ],
+    "layers.3.self_attn.k_norm.weight": [
+      256
+    ],
+    "layers.3.self_attn.k_proj.weight": [
+      1024,
+      4096
+    ],
+    "layers.3.self_attn.o_proj.weight": [
+      4096,
+      4096
+    ],
+    "layers.3.self_attn.q_norm.weight": [
+      256
+    ],
+    "layers.3.self_attn.v_proj.weight": [
+      1024,
+      4096
+    ],
+    "layers.0.mlp.down_proj.weight": [
+      4096,
+      12288
+    ],
+    "layers.0.mlp.gate_proj.weight": [
+      12288,
+      4096
+    ],
+    "layers.0.mlp.up_proj.weight": [
+      12288,
+      4096
+    ],
+    "layers.3.mlp.down_proj.weight": [
+      4096,
+      12288
+    ],
+    "layers.3.mlp.gate_proj.weight": [
+      12288,
+      4096
+    ],
+    "layers.3.mlp.up_proj.weight": [
+      12288,
+      4096
+    ]
+  }
+}

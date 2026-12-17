@@ -1,0 +1,68 @@
+{
+  "initial": {
+    "utc": "2026-12-17T09:20:05.452244+00:00",
+    "usage": [
+      "Current balance: 2423.37 compute units",
+      "Usage rate: 0.00/hr",
+      "Active assignments: 0"
+    ]
+  },
+  "attempts": [
+    {
+      "device": "A100",
+      "utc": "2026-12-17T09:20:05.465090+00:00",
+      "returned": "2026-12-17T09:20:41.142159+00:00",
+      "outcome": "Service Unavailable"
+    },
+    {
+      "device": "V6E1",
+      "utc": "2026-12-17T09:21:08.888398+00:00",
+      "returned": "2026-12-17T09:22:42.020250+00:00",
+      "outcome": "Timeout"
+    },
+    {
+      "device": "A100+",
+      "utc": "2026-12-17T09:23:10.582449+00:00",
+      "returned": "2026-12-17T09:23:46.276695+00:00",
+      "outcome": "Service Unavailable"
+    },
+    {
+      "device": "V5E1",
+      "utc": "2026-12-17T09:24:13.404857+00:00",
+      "returned": "2026-12-17T09:25:45.240641+00:00",
+      "outcome": "Timeout"
+    }
+  ],
+  "reconciliation": {
+    "account": {
+      "utc": "2026-12-17T09:26:06.604702+00:00",
+      "usage": [
+        "Current balance: 2423.37 compute units",
+        "Usage rate: 0.00/hr",
+        "Active assignments: 0"
+      ]
+    },
+    "status": {
+      "utc": "2026-12-17T09:26:16.615997+00:00",
+      "idle": true,
+      "owned": false,
+      "local": false
+    }
+  },
+  "resolution": {
+    "utc": "2026-12-17T09:28:42.925769+00:00",
+    "accelerator": "V5E1",
+    "variant": "TPU",
+    "shape": "STANDARD",
+    "session": "tensor-native-761",
+    "reason": "Late registration after the single matching accelerator request timed out. Local CLI session created for this existing assignment only."
+  },
+  "usage": {
+    "utc": "2026-12-17T09:26:06.604702+00:00",
+    "usage": [
+      "Current balance: 2423.37 compute units",
+      "Usage rate: 0.00/hr",
+      "Active assignments: 0"
+    ]
+  }
+}

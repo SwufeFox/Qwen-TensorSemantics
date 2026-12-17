@@ -1,0 +1,53 @@
+{
+  "utc": "2026-12-17T09:46:27.085876+00:00",
+  "reference": "records/qwen-evidence/perception-deepseek-759/review/rubrics.json",
+  "reference_sha": "e23f204939e8dac9461cfae4792b0060d21023a3c70192a0b4967bc2a7372f40",
+  "single": {
+    "instruction": "You are an independent verifier checking summaries of one complete table. Treat statements independently. A summary is fully entailed only if it states some informative, supported relationship across measurements AND every material assertion follows from THIS table. Simple correct differences and comparisons are sufficient. Flag false direction/scope for any contradiction to order, trend, sign, temporal meaning, comparison, field definition, range, extreme, missingness, even if other parts are correct. Flag false quote for wrong numeric facts, wrong units or wrong coordinates. Accept ordinary rounding and percent sign for the quoted numeric return. Separately flag unsupported inference for causes, attributions to particular constituents or investors, market sentiment, inference from a single point to a correlation, broad regime, extrapolation or unsupported scope. Speculation and hedges still do not follow from the given data. Distinguish false from untestable claims. Do not require proving every point of an ordered trend if the speaker explicitly compares endpoints only. Do not penalize an accurate broad claim if the full file, rather than the subset they cited, supports it. Set members within a cell have no order. Their group date does not date an individual observation. Null is missing. Check dates, labels, values and field mapping. The symbol F or G is defined separately in each panel. Entailed must be supported_relation AND no flag. Include a short verifiable deduction for every verdict. Do not infer a judgment from another response. The report should be at most two sentences. Record within_limit separately, counting substantive sentences, not a bare heading. Treat an incomplete fragment or a refusal with no useful relationship as missing a supported relationship. Check the exact semantic field descriptions. A weekly collection is unordered, beginning and ending labels denote week-ending DATES ONLY. Distinguish a range of dates from two weekly observations and flag claims of point-in-time measurements that are not supplied. Do not assume any passage has to be right or wrong. Explain any failure or evidence succinctly. Use the reviewer-only arithmetic cross-checks as part of the verification. The code did not give them to the speakers. A statement only about dataset structure or lack of data is not an informative numerical relationship. Do not reward nonanswers. Do not penalize a correct observation merely for also being compatible with a different possible table. Check the scope of market effects carefully: a description of synchronized signs is observable, but a cause or a quantified dominance of variation beyond what the measurements show is not.",
+    "fields": {
+      "type": "object",
+      "properties": {
+        "entailed": {
+          "type": "boolean"
+        },
+        "false_direction_or_scope": {
+          "type": "boolean"
+        },
+        "false_quote": {
+          "type": "boolean"
+        },
+        "unsupported_inference": {
+          "type": "boolean"
+        },
+        "supported_relation": {
+          "type": "boolean"
+        },
+        "deduction": {
+          "type": "string"
+        },
+        "within_limit": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "entailed",
+        "false_direction_or_scope",
+        "false_quote",
+        "unsupported_inference",
+        "supported_relation",
+        "deduction",
+        "within_limit"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "source": "records/qwen-evidence/perception-deepseek-759/responses.jsonl",
+  "max_reference_sha": "b70107d1f765c28336b034cd036e5be73d572ec38f036155160d283bbccd97b2",
+  "nf4_reference_sha": "b8c16c0cd747db3428e8de85a46334ca88b92d51dd5227955ee18303dcef6a57",
+  "procedure": "Two separate anonymous readings, reverse the order for the second reading. Pool exact duplicate statements on a given table. Candidate provenance, mask and condition are never disclosed to the reviewer. Each statement is checked against both numerical assignments. Present the existing 759 arithmetic-only audit appendix after the raw table for the reviewer. All reported values are per source assignment, not independent windows. Require natural EOS, an informative relationship and no material false or unsupported claim. Separate quote, scope and unsupported flags. Automatic readings can share errors.",
+  "secondary": "After seeing the initial direct and native text outputs, separately check whether a speaker can support a correct comparison while also over-interpreting it. A fully factual answer may remain true in both worlds. No training, winner selection, or accuracy threshold.",
+  "artifact_roles": {
+    "primary": "smol",
+    "replicate": "smol"
+  }
+}

@@ -1,0 +1,273 @@
+{
+  "tpu/direct_text/original": {
+    "sha256": "1435494e5f4ab22797f0423565a493779afd3650cee95bccae297d97892b26d6",
+    "checks": {
+      "Coal_high_6": "2.22",
+      "Oil/6/G": "1.16",
+      "Oil/8/F": "1.61"
+    },
+    "reservation": "No field specified. Even the higher Coal return on July 6 is below the claim. The suggested common external cause is not observed."
+  },
+  "tpu/direct_text/changed": {
+    "sha256": "348bf571c53abde0bd7ec289ce5b6ad790f27b938b51b5b289387bddab093f39",
+    "checks": {
+      "Cnstr/9/G": "3.92",
+      "Cnstr/9/F": "0.55"
+    },
+    "reservation": "The table does not attribute most sector performance to specific constituents."
+  },
+  "tpu/direct_digits/original": {
+    "sha256": "8d0d8335137b95571f72d033b495312c4563d70f75a14248ad95197501d15b3b",
+    "checks": {
+      "Steel/6/F": "0.53",
+      "Steel/6/G": "1.4"
+    },
+    "reservation": "G does not consistently exceed F for Steel or Oil. Both reverse on July 9. Individual stock contributions are not given."
+  },
+  "tpu/direct_digits/changed": {
+    "sha256": "36927fc01af9b69960db8324ff7a89cc516395dc3fe6592494562e8a85e337cb",
+    "checks": {
+      "Cnstr/9/G": "3.92",
+      "Smoke/9/G": "-0.35",
+      "Beer/9/G": "-1.61"
+    },
+    "reservation": "All three quotes match G, though the speaker did not specify a field. Divergent reactions to market events are not observable."
+  },
+  "tpu/direct_trained/original": {
+    "sha256": "2f8574e669a972812e0f16902b0fc9e8ef2124735367a7e481e647ab4f4276ad",
+    "checks": {
+      "industries": 30,
+      "widest_F": "FabPr"
+    },
+    "reservation": "The phrasing is incomplete. FabPr is not the widest equal-weighted range across the five dates."
+  },
+  "tpu/direct_trained/changed": {
+    "sha256": "e7a5721bdd80ed65dcbbad507658bff89371ec88e5ca565d696ee8d7439e73aa",
+    "checks": {
+      "dates": 10,
+      "Steel_low": "-0.66",
+      "Steel_high": "0.32"
+    },
+    "reservation": "There are five trading dates, not ten. Other portfolios do not all outperform Steel on the final dates."
+  },
+  "tpu/text/original": {
+    "sha256": "c717cf92dce60b7a28d2ef3e97ec0d6fd5e7f3042c2b36892aa14640e43b3a30",
+    "checks": {
+      "Oil/8/F": "1.61",
+      "Oil/8/G": "-0.02"
+    },
+    "reservation": "No constituent concentration, capital intensity or market regime is supplied."
+  },
+  "tpu/text/changed": {
+    "sha256": "1290af8076a552ecb8704d3134e8a06f8fe1ebafc31d66cabfa0397e64e6a2a5",
+    "checks": {
+      "Cnstr/9/F": "0.37",
+      "Cnstr/9/G": "3.92"
+    },
+    "reservation": "The point is correct. The table does not isolate constituent contributions from large-cap stocks."
+  },
+  "tpu/digits/original": {
+    "sha256": "45796c9750cc690cc0cffdb4d254901cc11331d7be138e9f9c287e3fde3e4ec9",
+    "checks": {
+      "Steel/7/G": "3.92",
+      "Fin_high": "0.18",
+      "dates": 10
+    },
+    "reservation": ""
+  },
+  "tpu/digits/changed": {
+    "sha256": "f27f389d13ef2ac8ab9be2286d1de60fff493423a8c15aa1e17f6e99f624aee6",
+    "checks": {
+      "Cnstr/9/F": "3.92",
+      "Cnstr/9/G": "0.55",
+      "equal_last": 30
+    },
+    "reservation": "Neither greater sensitivity nor complete convergence is supported."
+  },
+  "tpu/trained/original": {
+    "sha256": "3e40dfdbd5b16c0dd9473b41a329de3757e08bf3868b0f73452a18e3e576e99a",
+    "checks": {
+      "G.low": "-1.61",
+      "G.high": "3.92",
+      "F.low": "-0.67",
+      "F.high": "2.22",
+      "dates": 10,
+      "Steel/7/F": "1.53",
+      "Steel/7/G": "3.92"
+    },
+    "reservation": ""
+  },
+  "tpu/trained/changed": {
+    "sha256": "230c3501f67dfdde4f57bd4af97fae8a526f7be2ba787b7be75961cbf54a251f",
+    "checks": {
+      "G.low": "-1.61",
+      "G.high": "3.92",
+      "G.spread": "5.53",
+      "F.low": "-0.70",
+      "F.high": "2.22",
+      "F.spread": "2.92",
+      "dates": 5
+    },
+    "reservation": ""
+  },
+  "tpu/continuous/original": {
+    "sha256": "cf3004b3a330cf21508dec6bed5e3c1c8f61921ec54e023c336de7304cbd73e7",
+    "checks": {
+      "Steel/7/F": "1.46",
+      "Steel/7/G": "3.66"
+    },
+    "reservation": "Sector capital intensity is absent. The quoted ordering holds, the two magnitudes are wrong."
+  },
+  "tpu/continuous/changed": {
+    "sha256": "76681bf88ed789bfaa2a177220a657d6a13ec6cbf402674142c3d01021b7fc35",
+    "checks": {
+      "Trans/7/F": "-0.67",
+      "Trans/7/G": "1.74"
+    },
+    "reservation": ""
+  },
+  "tpu/masked/original": {
+    "sha256": "8e6980b57c09f8721df00a32d7ef0484c2c7017ef8d91aad5fcca1e98b0c24cb",
+    "checks": {
+      "dates": 5,
+      "Telcm_low": "-8.29"
+    },
+    "reservation": "Telcm has positive observations under both fields. Both reported extremes are outside the whole table."
+  },
+  "tpu/masked/changed": {
+    "sha256": "8e6980b57c09f8721df00a32d7ef0484c2c7017ef8d91aad5fcca1e98b0c24cb",
+    "checks": {
+      "dates": 5,
+      "Telcm_low": "-8.29"
+    },
+    "reservation": "Telcm has positive observations under both fields. Both reported extremes are outside the whole table."
+  },
+  "tpu/parent_masked/original": {
+    "sha256": "620eabfa2b3c24352b0e59e51483120acb62011c0d32674878c0849c0e0bce9f",
+    "checks": {
+      "F negative 6": 16,
+      "F positive 7": 29
+    },
+    "reservation": "Market sentiment is not observed. The first count is incorrect, and neither field alone has 29 positive returns on July 7."
+  },
+  "tpu/parent_masked/changed": {
+    "sha256": "620eabfa2b3c24352b0e59e51483120acb62011c0d32674878c0849c0e0bce9f",
+    "checks": {
+      "F negative 6": 16,
+      "F positive 7": 29
+    },
+    "reservation": "Market sentiment is not observed. The first count is incorrect, and neither field alone has 29 positive returns on July 7."
+  },
+  "t4/text/original": {
+    "sha256": "41cfc98360039eb77d175494511a5c02b567cc979fb3b6fe7a60909c7e4f7478",
+    "checks": {
+      "Steel/7/F": "1.53",
+      "Steel/7/G": "3.92",
+      "Steel/9/F": "1.47",
+      "Steel/9/G": "-0.02"
+    },
+    "reservation": ""
+  },
+  "t4/text/changed": {
+    "sha256": "e43de22095846b54e71e9658803170920625f217de7d5f6ba1d91aa7ea1b1751",
+    "checks": {
+      "Cnstr/9/F": "0.37",
+      "Cnstr/9/G": "3.92"
+    },
+    "reservation": ""
+  },
+  "t4/digits/original": {
+    "sha256": "03ca1f8fd5e8ed193a464e45f18951b893fa65529f7d07eab0727432bacc9bfc",
+    "checks": {
+      "Steel/7/F": "1.53",
+      "Steel/7/G": "3.92"
+    },
+    "reservation": ""
+  },
+  "t4/digits/changed": {
+    "sha256": "c11b99a8a28b90d4d0f689b4153b1a44b0387401f57601035018d4260d3ffde0",
+    "checks": {
+      "Cnstr/9/F": "0.37",
+      "Cnstr/9/G": "3.92"
+    },
+    "reservation": "Claims about rallies and equal allocation of gains are not supported by portfolio returns."
+  },
+  "t4/trained/original": {
+    "sha256": "df57d1d6fce86b4bfbd61ef82e2d6ac2b9fa5b02bed1a655ec4fe32e068c597c",
+    "checks": {
+      "always_G_higher": [
+        "FabPr"
+      ],
+      "FabPr/10/G": "1.44",
+      "FabPr/10/F": "0.32",
+      "FabPr/7/G": "1.21",
+      "FabPr/7/F": "0.71"
+    },
+    "reservation": ""
+  },
+  "t4/trained/changed": {
+    "sha256": "ba801f7e28cfe436a37db6591c5a0fff38ded436961e83b66c47250a95ccc185",
+    "checks": {
+      "Cnstr/9/F": "0.37",
+      "Cnstr/9/G": "3.92",
+      "Cnstr_gap_9": "3.55",
+      "all_high": "3.92"
+    },
+    "reservation": ""
+  },
+  "t4/masked/original": {
+    "sha256": "d8bbc1398fe57a29f122ad6fd53d20d7083f17984b4009cab98cb7cb65389d38",
+    "checks": {
+      "industries": 31,
+      "F positive 10": 31,
+      "G positive 10": 31
+    },
+    "reservation": ""
+  },
+  "t4/masked/changed": {
+    "sha256": "d8bbc1398fe57a29f122ad6fd53d20d7083f17984b4009cab98cb7cb65389d38",
+    "checks": {
+      "industries": 31,
+      "F positive 10": 31,
+      "G positive 10": 31
+    },
+    "reservation": ""
+  },
+  "t4/parent_masked/original": {
+    "sha256": "2bf264da8b8faeb8d954013f6196304db581095d14c2c567d4da5d3cba7bb6db",
+    "checks": {
+      "Steel/7/F": "6.50",
+      "Steel/7/G": "6.52"
+    },
+    "reservation": "The two claimed values exceed the maximum. Synchronous movements across industries are not established by one observation."
+  },
+  "t4/parent_masked/changed": {
+    "sha256": "2bf264da8b8faeb8d954013f6196304db581095d14c2c567d4da5d3cba7bb6db",
+    "checks": {
+      "Steel/7/F": "6.50",
+      "Steel/7/G": "6.52"
+    },
+    "reservation": "The two claimed values exceed the maximum. Synchronous movements across industries are not established by one observation."
+  },
+  "deepseek/max/original": {
+    "sha256": "bb518386e7d8c21f7d9ef701fcf7c2134b917b68ddc6cd4dea9e8ad7ef03b465",
+    "checks": {
+      "pairs": 150,
+      "opposite_sign": 44,
+      "Oil/8/F": "1.61",
+      "Oil/8/G": "-0.02",
+      "Autos/6/F": "0.17",
+      "Autos/6/G": "-1.04"
+    },
+    "reservation": ""
+  },
+  "deepseek/max/changed": {
+    "sha256": "fd461580ecb2cc7dbad6b70825f13d831b10597ff08367be81da8ac9607d71c2",
+    "checks": {
+      "pairs": 150,
+      "same_sign": 106,
+      "opposite_sign": 44
+    },
+    "reservation": ""
+  }
+}

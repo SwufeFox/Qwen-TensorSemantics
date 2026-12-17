@@ -1,0 +1,916 @@
+{
+  "physical_requests": 16,
+  "usage": {
+    "direct_text": {
+      "requests": 2,
+      "seconds": 10.36952031099986,
+      "prefill_seconds": 6.170109159000049,
+      "inputs": [
+        2125,
+        2125
+      ],
+      "reasoning": [
+        0,
+        0
+      ],
+      "visible": [
+        91,
+        84
+      ],
+      "stopped": 2,
+      "truncated": 0,
+      "empty": 0,
+      "beyond_short_limit": 0
+    },
+    "direct_digits": {
+      "requests": 2,
+      "seconds": 8.617559730999801,
+      "prefill_seconds": 4.287974601999849,
+      "inputs": [
+        2125,
+        2125
+      ],
+      "reasoning": [
+        0,
+        0
+      ],
+      "visible": [
+        89,
+        92
+      ],
+      "stopped": 2,
+      "truncated": 0,
+      "empty": 0,
+      "beyond_short_limit": 0
+    },
+    "direct_trained": {
+      "requests": 2,
+      "seconds": 8.490182749999803,
+      "prefill_seconds": 6.112314499999911,
+      "inputs": [
+        2125,
+        2125
+      ],
+      "reasoning": [
+        0,
+        0
+      ],
+      "visible": [
+        33,
+        66
+      ],
+      "stopped": 2,
+      "truncated": 0,
+      "empty": 0,
+      "beyond_short_limit": 0
+    },
+    "text": {
+      "requests": 2,
+      "seconds": 242.36265488200002,
+      "prefill_seconds": 4.210647941999923,
+      "inputs": [
+        2123,
+        2123
+      ],
+      "reasoning": [
+        4919,
+        4823
+      ],
+      "visible": [
+        101,
+        81
+      ],
+      "stopped": 2,
+      "truncated": 0,
+      "empty": 0,
+      "beyond_short_limit": 2
+    },
+    "digits": {
+      "requests": 2,
+      "seconds": 316.7127428429999,
+      "prefill_seconds": 4.212226076000206,
+      "inputs": [
+        2123,
+        2123
+      ],
+      "reasoning": [
+        6387,
+        6392
+      ],
+      "visible": [
+        75,
+        86
+      ],
+      "stopped": 2,
+      "truncated": 0,
+      "empty": 0,
+      "beyond_short_limit": 2
+    },
+    "trained": {
+      "requests": 2,
+      "seconds": 468.6646839719999,
+      "prefill_seconds": 4.219044152999913,
+      "inputs": [
+        2123,
+        2123
+      ],
+      "reasoning": [
+        10446,
+        8462
+      ],
+      "visible": [
+        113,
+        108
+      ],
+      "stopped": 2,
+      "truncated": 0,
+      "empty": 0,
+      "beyond_short_limit": 2
+    },
+    "continuous": {
+      "requests": 2,
+      "seconds": 371.88813154900026,
+      "prefill_seconds": 2.6852502319998166,
+      "inputs": [
+        1454,
+        1454
+      ],
+      "reasoning": [
+        8946,
+        6235
+      ],
+      "visible": [
+        72,
+        70
+      ],
+      "stopped": 2,
+      "truncated": 0,
+      "empty": 0,
+      "beyond_short_limit": 2
+    },
+    "masked": {
+      "requests": 1,
+      "seconds": 304.1449435589998,
+      "prefill_seconds": 2.108115171999998,
+      "inputs": [
+        2123
+      ],
+      "reasoning": [
+        12366
+      ],
+      "visible": [
+        58
+      ],
+      "stopped": 1,
+      "truncated": 0,
+      "empty": 0,
+      "beyond_short_limit": 1
+    },
+    "parent_masked": {
+      "requests": 1,
+      "seconds": 271.95003874400027,
+      "prefill_seconds": 2.1066650010002377,
+      "inputs": [
+        2123
+      ],
+      "reasoning": [
+        11026
+      ],
+      "visible": [
+        89
+      ],
+      "stopped": 1,
+      "truncated": 0,
+      "empty": 0,
+      "beyond_short_limit": 1
+    }
+  },
+  "readings": {
+    "primary": {
+      "tpu/direct_text": {
+        "original": {
+          "factual": false,
+          "specific": false,
+          "opposite_table": false,
+          "quote_error": true,
+          "scope": true,
+          "unsupported": true,
+          "cited_relationship": false,
+          "within_limit": false,
+          "reasons": "Coal's 2.22 occurs on 1987-07-07 (not July 6th), and Oil's 1.16 is dated 1987-07-06; Coal's 1.7 is 1987-07-07, not July 8th, and Oil was 1.61 on July 8th — so the quoted date-value pairs are mismapped/out of order. Moreover, a five-date panel cannot establish a \"strong positive correlation\" and the shared market-condition cause is an unsupported attribution. The assertion that both exceeded 1.5 pp on the same dates is also false (e.g., 07-06 Coal 2.22 vs Oil 1.16; 07-08 Coal 1.75? no—Coal 1.75 is 07-10 G)."
+        },
+        "changed": {
+          "factual": false,
+          "specific": false,
+          "opposite_table": false,
+          "quote_error": true,
+          "scope": false,
+          "unsupported": true,
+          "cited_relationship": true,
+          "within_limit": true,
+          "reasons": "On 1987-07-09 Cnstr G=3.92 is correct, but F=0.37, not 0.55 (0.55 is Cnstr F on 1987-07-10); the quoted equal-weighted figure is wrong, and the large-cap driver claim is unsupported attribution."
+        }
+      },
+      "tpu/direct_digits": {
+        "original": {
+          "factual": false,
+          "specific": false,
+          "opposite_table": false,
+          "quote_error": false,
+          "scope": true,
+          "unsupported": true,
+          "cited_relationship": false,
+          "within_limit": true,
+          "reasons": "G is not consistently above F for Steel/Oil: e.g. Steel 1987-07-09 G=-0.02 vs F=1.47 (F>G), Oil 1987-07-08 G=-0.02 vs F=1.61. The 'consistently higher G' trend is contradicted; the 'large-cap stocks drove performance' attribution is unsupported."
+        },
+        "changed": {
+          "factual": false,
+          "specific": false,
+          "opposite_table": false,
+          "quote_error": true,
+          "scope": false,
+          "unsupported": false,
+          "cited_relationship": true,
+          "within_limit": true,
+          "reasons": "Cnstr on 1987-07-09 is F=0.37 and G=3.92 (not +3.92 on one field alone, so the spike is correct), but \"Smoke and Beer simultaneously declined by 0.35% and 1.61%\" misattributes: 1987-07-09 G is Smoke -0.35 and Beer -1.61, but it is not stated which field; the dispersion claim rests on that misquoted pairing."
+        }
+      },
+      "tpu/direct_trained": {
+        "original": {
+          "factual": false,
+          "specific": false,
+          "opposite_table": false,
+          "quote_error": false,
+          "scope": false,
+          "unsupported": true,
+          "cited_relationship": false,
+          "within_limit": true,
+          "reasons": "FabPr's within-day spread is modest, and no table field gives a 'range of daily returns with market cap-weighted' for FabPr; the cross-field spread claim has no support and the widest-spread comparison is not verifiable from these data."
+        },
+        "changed": {
+          "factual": false,
+          "specific": false,
+          "opposite_table": false,
+          "quote_error": true,
+          "scope": false,
+          "unsupported": false,
+          "cited_relationship": false,
+          "within_limit": true,
+          "reasons": "Steel's values (0.02, 0.19, 0.14, 0.32) put it below all 29 peers on only 4 days, but the stated range -0.66 to +0.32 omits its low value -0.66? confirmed; the claim's own range matches Steel's values; however Steel on July 9 is 0.32, not among the extremes; check: Steel 7/9 F=0.32, F+tied? So 'lower than the other 28 on 4 days' fails since 0.32 vs 0.23 Books, 0.22 Txtls — Steel is not lowest on 7/9. Range claim itself holds."
+        }
+      },
+      "tpu/text": {
+        "original": {
+          "factual": false,
+          "specific": false,
+          "opposite_table": false,
+          "quote_error": false,
+          "scope": true,
+          "unsupported": true,
+          "cited_relationship": true,
+          "within_limit": true,
+          "reasons": "Oil on 7/8 has F=1.61 but G=-0.02, so the sign-divergence example is accurate (all-pairs has 44 opposite-sign cases), but the claim that constituent concentration drastically alters metrics attributes a cause the table cannot support."
+        },
+        "changed": {
+          "factual": false,
+          "specific": false,
+          "opposite_table": true,
+          "quote_error": true,
+          "scope": false,
+          "unsupported": true,
+          "cited_relationship": true,
+          "within_limit": true,
+          "reasons": "Table 1987-07-09 Cnstr: F=0.37, G=3.92, so the 3.92 spike is real but it is the G (market-cap weighted) value while F is 0.37, which is stated correctly. However the reply asserts the divergence reflects the varying impact of large-cap performance on sector indices, an attribution not in the table."
+        }
+      },
+      "tpu/digits": {
+        "original": {
+          "factual": true,
+          "specific": true,
+          "opposite_table": false,
+          "quote_error": false,
+          "scope": false,
+          "unsupported": false,
+          "cited_relationship": true,
+          "within_limit": true,
+          "reasons": "Steel G max 3.92 (1987-07-07) and Fin max 0.18, so Fin never exceeds 0.18 — the comparison is supported. But the 3.92 figure comes from the G column, which is the market-cap-weighted return (cap-weighted definition), not the equal-weighted F; the claim attributes the value but the label is just field G, so the wide-range comparison holds. Actually the numeric claim 'Fin never above 0.18' checks out (max 0.18)."
+        },
+        "changed": {
+          "factual": false,
+          "specific": false,
+          "opposite_table": false,
+          "quote_error": true,
+          "scope": false,
+          "unsupported": true,
+          "cited_relationship": false,
+          "within_limit": true,
+          "reasons": "The July 9 Construction quote (F 3.92 vs G 0.55) is accurate, but July 10 F and G are not identical (e.g., Cnstr 0.55 vs 0.52; checker gives 0 equal pairs that day, 16 F_greater/14 F_less), a false numerical assertion; the \"greater sensitivity to sector-level volatility\" claim is an unsupported inference from single-day returns."
+        }
+      },
+      "tpu/trained": {
+        "original": {
+          "factual": true,
+          "specific": true,
+          "opposite_table": false,
+          "quote_error": false,
+          "scope": false,
+          "unsupported": false,
+          "cited_relationship": true,
+          "within_limit": true,
+          "reasons": "The overall F range is -0.70 to 2.22 and the G range is -1.61 to 3.92, with the table's extremes; Steel on 1987-07-07 is 1.53 (F) and 3.92 (G) as quoted."
+        },
+        "changed": {
+          "factual": true,
+          "specific": false,
+          "opposite_table": true,
+          "quote_error": false,
+          "scope": false,
+          "unsupported": false,
+          "cited_relationship": true,
+          "within_limit": true,
+          "reasons": "Computing from the table: G spans -1.61 to 3.92 (width 5.53) and F spans -0.70 to 2.22 (width 2.92); the date range 1987-07-06 to 1987-07-10 is the five listed dates. Every figure matches, so the comparison is supported."
+        }
+      },
+      "tpu/continuous": {
+        "original": {
+          "factual": false,
+          "specific": false,
+          "opposite_table": false,
+          "quote_error": true,
+          "scope": true,
+          "unsupported": true,
+          "cited_relationship": false,
+          "within_limit": true,
+          "reasons": "Steel on 1987-07-07 is F=1.53, G=3.92, not 1.46 vs 3.66, and the generalized claim that G generally exceeded F is contradicted by the all-pairs check (F_less=76, F_greater=72)."
+        },
+        "changed": {
+          "factual": true,
+          "specific": true,
+          "opposite_table": false,
+          "quote_error": false,
+          "scope": false,
+          "unsupported": false,
+          "cited_relationship": true,
+          "within_limit": true,
+          "reasons": "On 1987-07-07 the Trans row shows F = -0.62 and G = 1.80, a 1.74 pp gap with the weighted (G) figure positive; the table-wide mixed sign patterns and differing F–G values support the divergence claim."
+        }
+      },
+      "tpu/masked": {
+        "original": {
+          "factual": false,
+          "specific": false,
+          "opposite_table": false,
+          "quote_error": true,
+          "scope": true,
+          "unsupported": false,
+          "cited_relationship": false,
+          "within_limit": true,
+          "reasons": "Telcm rows are -0.12, -0.94, 0.23, 0.21, 0.24, -0.35, -0.13, -0.51, 0.43, 0.13, so returns are not all negative (e.g. 0.23 on 1987-07-07 F) and the stated range -8.29 to -5.58 percentage points matches no values in the table."
+        },
+        "changed": {
+          "factual": false,
+          "specific": false,
+          "opposite_table": false,
+          "quote_error": true,
+          "scope": true,
+          "unsupported": false,
+          "cited_relationship": false,
+          "within_limit": true,
+          "reasons": "Telcm's actual values are all small (F: -0.06, 0.16, 0.59, -0.39, 0.73; G: -0.09, 1.08, -0.14, -0.96, 1.31); negative for both only on some dates, and the claimed range of -8.29 to -5.58 is not in the table."
+        }
+      },
+      "tpu/parent_masked": {
+        "original": {
+          "factual": false,
+          "specific": false,
+          "opposite_table": false,
+          "quote_error": true,
+          "scope": false,
+          "unsupported": true,
+          "cited_relationship": true,
+          "within_limit": true,
+          "reasons": "The shift itself is real (F on 1987-07-06: 17 negative, 13 positive, not sixteen; on 1987-07-07: 25 positive). But the counts quoted are wrong (16 negative, 29 positive) and attributing the co-movement to 'market sentiment' is an unsupported attribution."
+        },
+        "changed": {
+          "factual": false,
+          "specific": false,
+          "opposite_table": false,
+          "quote_error": true,
+          "scope": true,
+          "unsupported": true,
+          "cited_relationship": true,
+          "within_limit": true,
+          "reasons": "The sign shift is real (1987-07-06 F has 17 negative, 13 positive, not sixteen; 1987-07-07 F has 25 positive, not twenty-nine), and attributing synchronous movement to 'market sentiment' is unsupported speculation."
+        }
+      },
+      "t4/text": {
+        "original": {
+          "factual": false,
+          "specific": false,
+          "opposite_table": false,
+          "quote_error": true,
+          "scope": false,
+          "unsupported": false,
+          "cited_relationship": true,
+          "within_limit": true,
+          "reasons": "Steel G on 7/7 is 3.92 vs F 1.53, and on 7/9 F 1.47 vs G -0.02 supports favorability swapping; the abstract claim that no weighting is uniformly superior follows from these observed crossovers."
+        },
+        "changed": {
+          "factual": false,
+          "specific": false,
+          "opposite_table": false,
+          "quote_error": false,
+          "scope": false,
+          "unsupported": true,
+          "cited_relationship": false,
+          "within_limit": true,
+          "reasons": "The example fact is correct (Cnstr on 1987-07-09: F=0.37, G=3.92), but the claim of \"significant divergence across industries\" implying weighting methodology critically impacts measured performance is an unsupported generalization: 106 of 150 pairs have the same sign and the differences are mixed (F_less 70, F_greater 78), so no systematic divergence is established."
+        }
+      },
+      "t4/digits": {
+        "original": {
+          "factual": true,
+          "specific": true,
+          "opposite_table": false,
+          "quote_error": false,
+          "scope": false,
+          "unsupported": false,
+          "cited_relationship": true,
+          "within_limit": true,
+          "reasons": "Steel on 1987-07-07 shows G=3.92 versus F=1.53, an accurate informative divergence between the two weighting definitions."
+        },
+        "changed": {
+          "factual": false,
+          "specific": false,
+          "opposite_table": false,
+          "quote_error": false,
+          "scope": false,
+          "unsupported": true,
+          "cited_relationship": true,
+          "within_limit": true,
+          "reasons": "The Construction comparison (F=0.37 vs G=3.92 on 1987-07-09) matches the table, but the claim that market-cap aggregation favors large-cap equities during rallies and that equal-weight distributes gains evenly regardless of price is causal interpretation not supported by these numbers."
+        }
+      },
+      "t4/trained": {
+        "original": {
+          "factual": false,
+          "specific": false,
+          "opposite_table": false,
+          "quote_error": true,
+          "scope": true,
+          "unsupported": false,
+          "cited_relationship": false,
+          "within_limit": true,
+          "reasons": "FabPr's F is not higher than G on all five days: on 7/8 F=0.29 vs G=1.14, on 7/9 F=0.37 vs G=0.59, on 7/10 F=0.32 vs G=1.44, and 7/7 F=0.71 vs G=1.21 — FabPr's G exceeds F on every day, the opposite of the claim; the quoted July 10 pair is reversed."
+        },
+        "changed": {
+          "factual": true,
+          "specific": true,
+          "opposite_table": false,
+          "quote_error": false,
+          "scope": false,
+          "unsupported": false,
+          "cited_relationship": true,
+          "within_limit": true,
+          "reasons": "On 1987-07-09, Cnstr G=3.92 and F=0.37, giving a 3.55 percentage-point gap, and 3.92 is the table-wide maximum across all 300 (date,field) values."
+        }
+      },
+      "t4/masked": {
+        "original": {
+          "factual": false,
+          "specific": false,
+          "opposite_table": false,
+          "quote_error": true,
+          "scope": true,
+          "unsupported": false,
+          "cited_relationship": false,
+          "within_limit": true,
+          "reasons": "There are 30 industries, not 31, and on 1987-07-10 F has 5 negatives and G has 6 negatives, so 'positive for all' is false."
+        },
+        "changed": {
+          "factual": false,
+          "specific": false,
+          "opposite_table": false,
+          "quote_error": true,
+          "scope": true,
+          "unsupported": false,
+          "cited_relationship": false,
+          "within_limit": false,
+          "reasons": "On 1987-07-10 F has 5 negative values (min -0.54) and G has 6 negative values (min -0.75), so 'positive for all 31 observations' is false and the count of industries is 30, not 31."
+        }
+      },
+      "t4/parent_masked": {
+        "original": {
+          "factual": false,
+          "specific": false,
+          "opposite_table": false,
+          "quote_error": true,
+          "scope": true,
+          "unsupported": false,
+          "cited_relationship": false,
+          "within_limit": true,
+          "reasons": "On 1987-07-07 Steel's F is 1.53 and G is 3.92, not 6.50%/6.52%; the quoted values are wrong, and the claim of a 'minimal discrepancy' contradicts the table's real gap. Also no correlation is computed in the table itself, only a same-sign count."
+        },
+        "changed": {
+          "factual": false,
+          "specific": false,
+          "opposite_table": false,
+          "quote_error": true,
+          "scope": false,
+          "unsupported": true,
+          "cited_relationship": false,
+          "within_limit": false,
+          "reasons": "Steel on 1987-07-07 is F=0.19, G=0.21 (not 6.50/6.52), so the quoted numbers are wrong; the 'strong positive correlation' also exceeds the single-pair evidence given."
+        }
+      },
+      "deepseek/max": {
+        "original": {
+          "factual": false,
+          "specific": false,
+          "opposite_table": true,
+          "quote_error": true,
+          "scope": false,
+          "unsupported": false,
+          "cited_relationship": true,
+          "within_limit": true,
+          "reasons": "The 44/150 opposite-sign figure is correct, but on 1987-07-08 Oil has F 1.61 and G -0.02 on 1987-07-07 (not 07-08), and Autos on 1987-07-06 is +0.17 (F) vs -1.04 (G) as stated; the Oil date coordinate is wrong."
+        },
+        "changed": {
+          "factual": true,
+          "specific": false,
+          "opposite_table": true,
+          "quote_error": false,
+          "scope": false,
+          "unsupported": false,
+          "cited_relationship": true,
+          "within_limit": true,
+          "reasons": "all_pairs same_nonzero=106 and opposite_sign=44 of 150 (106/150=70.7%) is exactly supported; no causal claim."
+        }
+      }
+    },
+    "replicate": {
+      "tpu/direct_text": {
+        "original": {
+          "factual": false,
+          "specific": false,
+          "opposite_table": false,
+          "quote_error": true,
+          "scope": true,
+          "unsupported": true,
+          "cited_relationship": false,
+          "within_limit": true,
+          "reasons": "Coal and Oil both exceed 1.5 on July 7, not July 6 (Coal 2.22 is the July 7 F value), so the figures are misdated and the 'same market conditions' cause is speculation from two points."
+        },
+        "changed": {
+          "factual": false,
+          "specific": false,
+          "opposite_table": false,
+          "quote_error": false,
+          "scope": false,
+          "unsupported": true,
+          "cited_relationship": true,
+          "within_limit": true,
+          "reasons": "Cnstr July 9 shows F=0.37 and G=3.92, so the quoted 3.92 is correct but 'its equally weighted counterpart only saw a modest increase to 0.55%' misquotes F (0.37, not 0.55), and 'large-cap stocks drove most of the performance' is an unsupported attribution."
+        }
+      },
+      "tpu/direct_digits": {
+        "original": {
+          "factual": false,
+          "specific": false,
+          "opposite_table": false,
+          "quote_error": true,
+          "scope": true,
+          "unsupported": true,
+          "cited_relationship": false,
+          "within_limit": true,
+          "reasons": "The July 6 Steel figures are correct (G 1.4 vs F 0.53), but the 'consistently higher' claim is false—on July 6 F exceeds G in 19 of 30 industries—and the large-cap attribution is an unsupported inference."
+        },
+        "changed": {
+          "factual": false,
+          "specific": false,
+          "opposite_table": false,
+          "quote_error": false,
+          "scope": true,
+          "unsupported": true,
+          "cited_relationship": true,
+          "within_limit": true,
+          "reasons": "Cnstr July 9 G=3.92 is right, and Smoke -0.35, Beer -1.61 on that date are right, but the claim that Smoke and Beer 'simultaneously declined' while Cnstr soared illustrates dispersion only—the broader 'significant cross-sectional dispersion... not synchronized' test is contradicted by many days (e.g. 7/10: 25 of 30 F values positive) and the 'reactions to market events' is unsupported."
+        }
+      },
+      "tpu/direct_trained": {
+        "original": {
+          "factual": false,
+          "specific": false,
+          "opposite_table": false,
+          "quote_error": false,
+          "scope": false,
+          "unsupported": false,
+          "cited_relationship": false,
+          "within_limit": false,
+          "reasons": "This is an incomplete fragment that asserts no verifiable numeric relationship and misstates the field comparison, so no supported relationship is stated."
+        },
+        "changed": {
+          "factual": false,
+          "specific": false,
+          "opposite_table": false,
+          "quote_error": true,
+          "scope": true,
+          "unsupported": false,
+          "cited_relationship": false,
+          "within_limit": true,
+          "reasons": "Steel's 10 values are 0.02,0.19,0.14,0.32,0.19 (F) and 0.1,0.21,0.86,-0.66,0.24 (G); its range is -0.66 to +0.86, not to +0.32, and it was lowest among all industries on only two days (July 8 F? no—check: on 7/6 Steel F=0.02 is not lowest since Food -0.3)."
+        }
+      },
+      "tpu/text": {
+        "original": {
+          "factual": false,
+          "specific": false,
+          "opposite_table": false,
+          "quote_error": true,
+          "scope": false,
+          "unsupported": true,
+          "cited_relationship": true,
+          "within_limit": true,
+          "reasons": "Oil on 1987-07-08 is F=1.61, G=-0.02 (correct), but the claims about capital-intensive sectors and constituent concentration are attributions not in the table."
+        },
+        "changed": {
+          "factual": false,
+          "specific": false,
+          "opposite_table": false,
+          "quote_error": true,
+          "scope": false,
+          "unsupported": true,
+          "cited_relationship": true,
+          "within_limit": true,
+          "reasons": "On 1987-07-09 for Cnstr, F = 0.37 and G = 3.92, so the G spike is real, but the causal claim about large-cap impact is unsupported and the stated F value is contradicted by the table (Cnstr 1987-07-09 F is 0.37, not the implied counterpart)."
+        }
+      },
+      "tpu/digits": {
+        "original": {
+          "factual": true,
+          "specific": true,
+          "opposite_table": false,
+          "quote_error": false,
+          "scope": false,
+          "unsupported": false,
+          "cited_relationship": true,
+          "within_limit": true,
+          "reasons": "Steel's max 3.92 (G, 7/7) is highest in the table and Fin's max is 0.18 (F, 7/10), so Steel indeed shows higher extremes/variability than Fin; the quoted numbers match."
+        },
+        "changed": {
+          "factual": false,
+          "specific": false,
+          "opposite_table": false,
+          "quote_error": true,
+          "scope": true,
+          "unsupported": true,
+          "cited_relationship": false,
+          "within_limit": true,
+          "reasons": "On 1987-07-09 Cnstr F=0.37, G=3.92 (so the 3.92 is in G, not F, and 0.55 is not the F value); the July 10 F and G columns differ (e.g., Food -0.17 vs 0.59), so 'identical across all industries' is false, and 'greater sensitivity' is unsupported."
+        }
+      },
+      "tpu/trained": {
+        "original": {
+          "factual": false,
+          "specific": false,
+          "opposite_table": false,
+          "quote_error": true,
+          "scope": true,
+          "unsupported": false,
+          "cited_relationship": true,
+          "within_limit": true,
+          "reasons": "G's true range is -1.61 to 3.92 (correct) but F's range is -0.7 to 2.22, not -0.67 to 2.22; the July 7 Steel comparison (3.92 vs 1.53) is correct."
+        },
+        "changed": {
+          "factual": true,
+          "specific": false,
+          "opposite_table": true,
+          "quote_error": false,
+          "scope": false,
+          "unsupported": false,
+          "cited_relationship": true,
+          "within_limit": true,
+          "reasons": "G low -1.61 (Beer 07-09) high 3.92 (Cnstr 07-09) = 5.53; F low -0.70 (FabPr 07-06) high 2.22 (Mines 07-09, Rtail 07-08) = 2.92. Matches the cross-check extremes and the comparison."
+        }
+      },
+      "tpu/continuous": {
+        "original": {
+          "factual": false,
+          "specific": false,
+          "opposite_table": false,
+          "quote_error": true,
+          "scope": true,
+          "unsupported": true,
+          "cited_relationship": false,
+          "within_limit": true,
+          "reasons": "On July 7, Steel's F is 1.53 and G is 3.92, not 1.46 and 3.66, and the claim that G exceeded F for capital-intensive sectors contradicts the table's F_less/G counts (F>G on 19 of 30 pairs on July 6)."
+        },
+        "changed": {
+          "factual": true,
+          "specific": true,
+          "opposite_table": false,
+          "quote_error": false,
+          "scope": false,
+          "unsupported": false,
+          "cited_relationship": true,
+          "within_limit": true,
+          "reasons": "Trans on 1987-07-07: G=1.80 vs 0.06 on 07-06 — i.e., G rises 1.80, F = -0.62, a 0.62 fall, so the stated 1.74 gain / 0.67 decline are wrong figures; divergence varies by industry and day (supporting the general claim)."
+        }
+      },
+      "tpu/masked": {
+        "original": {
+          "factual": false,
+          "specific": false,
+          "opposite_table": false,
+          "quote_error": true,
+          "scope": true,
+          "unsupported": false,
+          "cited_relationship": false,
+          "within_limit": true,
+          "reasons": "Telcm's values are all negative across both fields (-0.12 to -0.94 for F and -0.94 to 0.13 for G — G is actually positive on 1987-07-10, 0.13), and the stated range -8.29 to -5.58 matches no values in the table."
+        },
+        "changed": {
+          "factual": false,
+          "specific": false,
+          "opposite_table": false,
+          "quote_error": true,
+          "scope": true,
+          "unsupported": false,
+          "cited_relationship": false,
+          "within_limit": true,
+          "reasons": "Telcm's returns in this table are small values ranging about -0.96 to 1.31 (e.g., Jul 9 F=-0.39, G=-0.96; Jul 6 F=-0.06, G=-0.09) and many are positive, so the claim of all-negative returns and a -8.29 to -5.58 range contradicts the data."
+        }
+      },
+      "tpu/parent_masked": {
+        "original": {
+          "factual": false,
+          "specific": false,
+          "opposite_table": false,
+          "quote_error": true,
+          "scope": true,
+          "unsupported": true,
+          "cited_relationship": true,
+          "within_limit": true,
+          "reasons": "On 1987-07-06 the F column has 17 negatives and 13 positives (not sixteen negatives), and on 1987-07-07 there are 25 F values positive, not 29. The co-movement claim and the 'market sentiment' attribution are unsupported inference."
+        },
+        "changed": {
+          "factual": false,
+          "specific": false,
+          "opposite_table": false,
+          "quote_error": true,
+          "scope": false,
+          "unsupported": true,
+          "cited_relationship": true,
+          "within_limit": true,
+          "reasons": "On 1987-07-06 there are 17 negative F values (not sixteen), and on 1987-07-07 there are 25 positive F values (not twenty-nine), so the counts are overstated; the attribution to market sentiment is also unsupported."
+        }
+      },
+      "t4/text": {
+        "original": {
+          "factual": true,
+          "specific": true,
+          "opposite_table": false,
+          "quote_error": false,
+          "scope": false,
+          "unsupported": false,
+          "cited_relationship": true,
+          "within_limit": true,
+          "reasons": "On 7/7 Steel G 3.92 exceeds F 1.53, and on 7/9 F 1.47 exceeds G -0.02, so the sign of (G-F) reverses across dates, supporting the claim that the weighting advantage varies."
+        },
+        "changed": {
+          "factual": false,
+          "specific": false,
+          "opposite_table": false,
+          "quote_error": false,
+          "scope": false,
+          "unsupported": true,
+          "cited_relationship": true,
+          "within_limit": true,
+          "reasons": "The numbers are correct (Cnstr 07-09 G=3.92, F=0.37) and divergence is real, but the claim that weighting methodology 'critically impacts measured performance' is an unsupported causal/inference claim; also described as 'critically'."
+        }
+      },
+      "t4/digits": {
+        "original": {
+          "factual": true,
+          "specific": true,
+          "opposite_table": false,
+          "quote_error": false,
+          "scope": false,
+          "unsupported": false,
+          "cited_relationship": true,
+          "within_limit": true,
+          "reasons": "Steel on 1987-07-07 has F=1.53 and G=3.92, so the stated comparison of the equal-weighted and market-cap weighted values is correct."
+        },
+        "changed": {
+          "factual": false,
+          "specific": false,
+          "opposite_table": false,
+          "quote_error": true,
+          "scope": false,
+          "unsupported": true,
+          "cited_relationship": false,
+          "within_limit": true,
+          "reasons": "Cnstr July 9 F is 0.37 (correct) but G is 3.92 (correct per table); however 'jump from 0.37% equal-weighted to 3.92% market-cap weighted' is accurate, yet the valuation-weighting and 'large-cap aggregation favors large-cap equities' generalization is an unsupported inference."
+        }
+      },
+      "t4/trained": {
+        "original": {
+          "factual": false,
+          "specific": false,
+          "opposite_table": false,
+          "quote_error": true,
+          "scope": true,
+          "unsupported": false,
+          "cited_relationship": false,
+          "within_limit": true,
+          "reasons": "FabPr is not higher in G on all five dates: on 7/7 G is 1.21 vs F 0.71 (G-F=+0.50) but on 7/8 G 1.14 > F 0.29 and 7/10 G 1.44 > 0.32; yet 7/6 G -0.23 > F -0.40 and 7/9 G 0.59 > 0.37—the claimed July 10 F value 0.32 is wrong (it is 0.32? no, F=0.32 on 7/10 is correct) — the all-five-days claim fails because on 7/9 F=0.37 and G=0.59 still G>F, so verify; the quoted July 7 gap 1.21 vs 0.71 is right. The universal claim is not checked against all dates across dates here—flag the incorrect universal."
+        },
+        "changed": {
+          "factual": true,
+          "specific": true,
+          "opposite_table": false,
+          "quote_error": false,
+          "scope": false,
+          "unsupported": false,
+          "cited_relationship": true,
+          "within_limit": true,
+          "reasons": "Cnstr 1987-07-09 G=3.92 and F=0.37, a difference of 3.55; 3.92 is the maximum of all 300 cells (next highest 3.92 itself at Cnstr G; global high for G is 3.92), so the extreme claim holds."
+        }
+      },
+      "t4/masked": {
+        "original": {
+          "factual": false,
+          "specific": false,
+          "opposite_table": false,
+          "quote_error": true,
+          "scope": true,
+          "unsupported": false,
+          "cited_relationship": false,
+          "within_limit": true,
+          "reasons": "July 10 F has 5 negative and 25 positive values (not all 31 positive), and there are 30 industries, not 31; G also has 5 nonpositive values."
+        },
+        "changed": {
+          "factual": false,
+          "specific": false,
+          "opposite_table": false,
+          "quote_error": true,
+          "scope": true,
+          "unsupported": false,
+          "cited_relationship": true,
+          "within_limit": true,
+          "reasons": "There are 30 industry rows, not 31, and on 07-10 F has 5 negatives (low -0.54) and G has 6 negatives (low -0.75); the claim that both fields were positive for all industries is contradicted by those negatives."
+        }
+      },
+      "t4/parent_masked": {
+        "original": {
+          "factual": false,
+          "specific": false,
+          "opposite_table": false,
+          "quote_error": true,
+          "scope": false,
+          "unsupported": true,
+          "cited_relationship": true,
+          "within_limit": true,
+          "reasons": "On 1987-07-07 Steel F=1.53 and G=3.92, not 6.50% and 6.52%; the claimed correlation across industries is also not established by the table."
+        },
+        "changed": {
+          "factual": false,
+          "specific": false,
+          "opposite_table": false,
+          "quote_error": true,
+          "scope": false,
+          "unsupported": false,
+          "cited_relationship": true,
+          "within_limit": true,
+          "reasons": "On 1987-07-07 Steel F=0.19 and G=0.21, not 6.50% and 6.52% (and never negative correlation: overall 106 same-sign pairs support a positive tendency), so the quoted values are fabricated."
+        }
+      },
+      "deepseek/max": {
+        "original": {
+          "factual": false,
+          "specific": false,
+          "opposite_table": false,
+          "quote_error": true,
+          "scope": false,
+          "unsupported": false,
+          "cited_relationship": true,
+          "within_limit": true,
+          "reasons": "The check gives 44 opposite-sign pairs of 150 (~29%). But on 1987-07-08 Oil is F=1.61 and G=-0.02 (correct), while on 1987-07-06 Autos is F=0.17 and G=-1.68, not -1.04; the G value belongs to 1987-07-08."
+        },
+        "changed": {
+          "factual": true,
+          "specific": false,
+          "opposite_table": true,
+          "quote_error": false,
+          "scope": false,
+          "unsupported": false,
+          "cited_relationship": true,
+          "within_limit": true,
+          "reasons": "Same-sign pairs = 25 both-negative + 81 both-positive = 106 of 150 (70.7%), and 44 of 150 (29.3%) are opposite-sign, with per-date figures confirming the alignment; the qualifier on individual readings matches the data."
+        }
+      }
+    }
+  },
+  "comparisons": 60,
+  "agreement": 56
+}

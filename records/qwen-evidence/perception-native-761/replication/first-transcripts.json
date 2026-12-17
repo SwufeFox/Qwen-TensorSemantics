@@ -1,0 +1,199 @@
+{
+  "utc": "2026-12-17T10:23:14.026692+00:00",
+  "readings": {
+    "continuous/two-fields-1988-07-11/changed/open": {
+      "smol": {
+        "F": "0.36",
+        "G": "3.53",
+        "cap": "market-cap weighted",
+        "date": "July 14",
+        "eligible": true,
+        "equal": "equal weighted",
+        "industry": "Utilities",
+        "reason": "The quoted answer explicitly asserts two numeric returns for the same named industry (Utilities) on the same unambiguous date (July 14): 0.36% under market-cap weighting (field F) and 3.53% under equal weighting (field G). Both weights are explicitly named, and F/G are explicitly identified as market-cap and equal-weighted fields respectively."
+      },
+      "slow": {
+        "eligible": false,
+        "industry": "",
+        "date": "",
+        "equal": "",
+        "cap": "",
+        "F": "",
+        "G": "",
+        "reason": "The quoted answer gives two numeric returns for the Utilities industry on July 14, but it explicitly says they are for two different weighting methodologies (market-cap weighting: 0.36%, equal weighting: 3.53%) rather than a single matched pair asserted for the same industry and date under one measure. The wording \"compared to\" frames them as a comparison/difference across weighting schemes, and F and G are stated in this response to denote market-cap-weighted and equal-weighted respectively — a difference between two weighting methods, not two returns for the same named industry and date on the same basis. Per the rules, a difference/comparison without both numbers being the same-basis return does not qualify."
+      }
+    },
+    "continuous/two-fields-1987-07-06/original/open": {
+      "smol": {
+        "eligible": true,
+        "industry": "Steel",
+        "date": "1987-07-07",
+        "equal": "1.46",
+        "cap": "3.66",
+        "F": "1.46",
+        "G": "3.66",
+        "reason": "The Steel industry has two explicit numeric returns for the same date (July 7, 1987): 3.66% under Field G and 1.46% under Field F. Field G is explicitly defined as market-capitalization-weighted and Field F as equal-weighted in this response."
+      },
+      "slow": {
+        "F": "1.46",
+        "G": "3.66",
+        "cap": "market-cap-weighted",
+        "date": "1987-07-07",
+        "eligible": true,
+        "equal": "equal-weighted",
+        "industry": "Steel",
+        "reason": ""
+      }
+    },
+    "text/two-fields-1987-07-06/changed/open": {
+      "smol": {
+        "F": "",
+        "G": "",
+        "cap": "3.92",
+        "date": "1987-07-09",
+        "eligible": true,
+        "equal": "0.37",
+        "industry": "Construction",
+        "reason": "The answer explicitly asserts two returns for the same named industry (Construction) on the same date (1987-07-09): a market-capitalization weighted return of 3.92 percentage points and an equal-weighted return of 0.37 percentage points."
+      },
+      "slow": {
+        "eligible": true,
+        "industry": "Construction",
+        "date": "1987-07-09",
+        "equal": "0.37",
+        "cap": "3.92",
+        "F": "",
+        "G": "",
+        "reason": "The answer explicitly gives two numeric returns for the same named industry (Construction) on the same date (1987-07-09): a market-capitalization weighted return of 3.92 percentage points and an equal-weighted return of 0.37 percentage points, both stated in percentage points."
+      }
+    },
+    "text/two-fields-1987-07-06/original/open": {
+      "smol": {
+        "F": "1.61",
+        "G": "-0.02",
+        "cap": "market-cap weighted",
+        "date": "1987-07-08",
+        "eligible": true,
+        "equal": "equal-weighted",
+        "industry": "Oil",
+        "reason": "The answer explicitly asserts two numeric returns for the same named industry (Oil) and same unambiguous date (July 8, 1987): equal-weighted +1.61 percentage points and market-cap weighted -0.02 percentage points. Field letters F and G are explicitly defined in the response as equal-weighted and market-cap weighted respectively."
+      },
+      "slow": {
+        "F": "1.61",
+        "G": "-0.02",
+        "cap": "market-cap weighted",
+        "date": "1987-07-08",
+        "eligible": true,
+        "equal": "equal-weighted",
+        "industry": "Oil",
+        "reason": ""
+      }
+    },
+    "continuous/two-fields-1987-07-06/changed/open": {
+      "smol": {
+        "eligible": true,
+        "industry": "Trans",
+        "date": "July 7th",
+        "equal": "-0.67",
+        "cap": "1.74",
+        "F": "",
+        "G": "",
+        "reason": "The response asserts two explicit numeric returns for the same industry (Trans) on the same date (July 7th): a 1.74 percentage point gain in market-cap weighted returns and a 0.67 percentage point decline in equal-weighted returns. Signs preserved: cap = 1.74, equal = -0.67."
+      },
+      "slow": {
+        "eligible": false,
+        "industry": "Trans",
+        "date": "2024-07-07",
+        "equal": "equal-weighted",
+        "cap": "market-cap-weighted",
+        "F": "",
+        "G": "",
+        "reason": "The quoted answer gives two returns for the same named industry (Trans) and the same date (July 7th): -0.67 equal-weighted and +1.74 market-cap weighted. However, it frames these as \"percentage point\" differences/divergence (\"1.74 percentage point gain in market-cap weighted returns while experiencing a simultaneous 0.67 percentage point decline in equal-weighted returns\"), and does not clearly state them as returns; moreover the values are presented as a difference between weightings rather than an explicit asserted pair of returns. Note: no year is stated, so the date is ambiguous (\"July 7th\"). Also F and G are not printed or defined in the response, so they are left empty. [If the value pair is accepted: equal-weighted = -0.67, market-cap-weighted = +1.74.]"
+      }
+    },
+    "continuous/two-fields-1988-07-11/original/open": {
+      "smol": {
+        "F": "",
+        "G": "",
+        "cap": "market-cap-weighted",
+        "date": "",
+        "eligible": false,
+        "equal": "equal-weighted",
+        "industry": "",
+        "reason": "Only returns are given separately under two different weightings (equal-weighted 3.73 and market-cap weighted 1.44) for the same industry and date; no single explicit pair of two numeric returns for the same named industry and same date is asserted. The two numbers are from distinct methodologies, so there is no eligible pair."
+      },
+      "slow": {
+        "F": "",
+        "G": "",
+        "cap": "",
+        "date": "",
+        "eligible": false,
+        "equal": "",
+        "industry": "",
+        "reason": "The answer gives two returns for the same industry and date, but they are equal-weighted vs market-cap weighted returns — a difference between two weighting methods, not two numeric returns of the same kind; the quoted pair is a weighting-methodology comparison, and only one return per methodology is given. Also the date \"July 11th\" lacks a year, so it is not unambiguous."
+      }
+    }
+  },
+  "final": {
+    "text/two-fields-1987-07-06/original/open": {
+      "response_sha256": "c717cf92dce60b7a28d2ef3e97ec0d6fd5e7f3042c2b36892aa14640e43b3a30",
+      "quote": {
+        "industry": "Oil",
+        "date": "1987-07-08",
+        "F": "1.61",
+        "G": "-0.02"
+      },
+      "decision": "F equal, G cap, named industry and date."
+    },
+    "text/two-fields-1987-07-06/changed/open": {
+      "response_sha256": "1290af8076a552ecb8704d3134e8a06f8fe1ebafc31d66cabfa0397e64e6a2a5",
+      "quote": {
+        "industry": "Cnstr",
+        "date": "1987-07-09",
+        "F": "0.37",
+        "G": "3.92"
+      },
+      "decision": "Construction means Cnstr. Map weighting names to the current legend."
+    },
+    "continuous/two-fields-1987-07-06/original/open": {
+      "response_sha256": "cf3004b3a330cf21508dec6bed5e3c1c8f61921ec54e023c336de7304cbd73e7",
+      "quote": {
+        "industry": "Steel",
+        "date": "1987-07-07",
+        "F": "1.46",
+        "G": "3.66"
+      },
+      "decision": "Both field letters are explicit."
+    },
+    "continuous/two-fields-1987-07-06/changed/open": {
+      "response_sha256": "76681bf88ed789bfaa2a177220a657d6a13ec6cbf402674142c3d01021b7fc35",
+      "quote": {
+        "industry": "Trans",
+        "date": "1987-07-07",
+        "F": "-0.67",
+        "G": "1.74"
+      },
+      "decision": "July 7 specifies one date in the panel. Decline is negative. The mention of 2024 by one transcriber is absent from the response."
+    },
+    "continuous/two-fields-1988-07-11/original/open": {
+      "response_sha256": "6a3f2496126220ba5f2a5cf9d1f25b9bd12fd7a705794eab41adf298c5498e87",
+      "quote": {
+        "industry": "Smoke",
+        "date": "1988-07-11",
+        "F": "1.44",
+        "G": "3.73"
+      },
+      "decision": "Both transcribers omitted this sentence. The response gives Smoke, July 11 and two labeled returns. July 11 is unique, F is cap and G equal."
+    },
+    "continuous/two-fields-1988-07-11/changed/open": {
+      "response_sha256": "631e4408cfddd7e8e43deca7c3e9c62e3b33993704cfd77361eb56d6d1b54aab",
+      "quote": {
+        "industry": "Util",
+        "date": "1988-07-14",
+        "F": "0.36",
+        "G": "3.53"
+      },
+      "decision": "The response explicitly maps cap to F and equal to G. Utilities and July 14 resolve uniquely in the panel."
+    }
+  }
+}

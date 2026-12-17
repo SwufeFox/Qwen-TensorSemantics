@@ -1,0 +1,48 @@
+{
+  "instruction": "Read only the quoted answer. Extract the first explicit pair of two numeric returns asserted for the SAME named industry (record its industry abbreviation as printed, or industry name if necessary) and the SAME unambiguous date. Preserve signs; a decline of 0.5 means -0.5. Use ISO dates if the answer makes them unambiguous. Do not infer an industry or date from values. No eligibility for ranges, averages, one return, counts, unmatched industries, unmatched dates, or a difference without both numbers. Absent fields are empty strings. Put explicitly named weights in equal (equal-weighted) or cap (market-cap-weighted). Only fill F and G if these letters are printed or explicitly defined in this response; never assume F means equal-weighted. Use signed decimal numerals only in numeric fields. If eligible is false explain why. Return no additional fields.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "eligible": {
+        "type": "boolean"
+      },
+      "industry": {
+        "type": "string"
+      },
+      "date": {
+        "type": "string"
+      },
+      "equal": {
+        "type": "string"
+      },
+      "cap": {
+        "type": "string"
+      },
+      "F": {
+        "type": "string"
+      },
+      "G": {
+        "type": "string"
+      },
+      "reason": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "eligible",
+      "industry",
+      "date",
+      "equal",
+      "cap",
+      "F",
+      "G",
+      "reason"
+    ],
+    "additionalProperties": false
+  },
+  "models": [
+    "smol",
+    "slow"
+  ],
+  "interpretation": "Only answer text sent, no numerical data or arm labels. Final transcription is checked from the prose, industry and date axes, and explicit field definitions before calculating errors."
+}

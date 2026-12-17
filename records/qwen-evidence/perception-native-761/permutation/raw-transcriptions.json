@@ -1,0 +1,94 @@
+{
+  "utc": "2026-12-17T10:49:49.280308+00:00",
+  "readings": {
+    "continuous/permuted-two-fields-1989-07-10/original/open": {
+      "smol": {
+        "eligible": true,
+        "industry": "Clths",
+        "date": "1989-07-10",
+        "equal": "equal",
+        "cap": "market-cap",
+        "F": "-0.12",
+        "G": "0.63",
+        "reason": ""
+      },
+      "slow": {
+        "eligible": true,
+        "industry": "Clths",
+        "date": "1989-07-10",
+        "equal": "-0.12",
+        "cap": "0.63",
+        "F": "-0.12",
+        "G": "0.63",
+        "reason": "On 1989-07-10 the Clths industry shows two explicit numeric returns for the same date: 0.63 pp under market-cap weighting (labeled Field G) and -0.12 pp under equal weighting (labeled Field F). Both weighting schemes are explicitly named, and the letters F and G are explicitly defined in the response."
+      }
+    },
+    "continuous/permuted-two-fields-1988-07-11/changed/open": {
+      "smol": {
+        "eligible": true,
+        "industry": "Telcm",
+        "date": "1988-07-14",
+        "equal": "equal-weighted",
+        "cap": "market-cap-weighted",
+        "F": "0.06",
+        "G": "2.37",
+        "reason": "The answer asserts two numeric returns for the same named industry (\"Telcm\") and same unambiguous date (1988-07-14): 2.37 percentage points in Field G and 0.06 percentage points in Field F. The response explicitly defines Field F as Market-Capitalization Weighted and Field G as Equal-Weighted."
+      },
+      "slow": {
+        "eligible": true,
+        "industry": "Telcm",
+        "date": "1988-07-14",
+        "equal": "2.37",
+        "cap": "0.06",
+        "F": "0.06",
+        "G": "2.37",
+        "reason": "The response asserts two numeric returns for the same named industry \"Telcm\" on the same unambiguous date 1988-07-14: 2.37 in Field G (explicitly defined as the Equal-Weighted return) and 0.06 in Field F (explicitly defined as the Market-Capitalization Weighted return)."
+      }
+    },
+    "continuous/permuted-two-fields-1988-07-11/original/open": {
+      "smol": {
+        "eligible": true,
+        "industry": "Smoke",
+        "date": "July 11",
+        "equal": "3.96",
+        "cap": "0.44",
+        "F": "0.44",
+        "G": "3.96",
+        "reason": "The answer explicitly asserts two numeric returns for the same named industry, Smoke, on the same date, July 11th: 3.96% under equal weighting (Field G) and 0.44% under market-cap weighting (Field F). Both weights and the letter labels F and G are printed in the response."
+      },
+      "slow": {
+        "eligible": true,
+        "industry": "Smoke",
+        "date": "July 11",
+        "equal": "3.96",
+        "cap": "0.44",
+        "F": "0.44",
+        "G": "3.96",
+        "reason": ""
+      }
+    },
+    "continuous/permuted-two-fields-1989-07-10/changed/open": {
+      "smol": {
+        "eligible": true,
+        "industry": "Autos",
+        "date": "1989-07-10",
+        "equal": "-0.85",
+        "cap": "1.55",
+        "F": "-0.85",
+        "G": "1.55",
+        "reason": "The answer asserts two numeric returns for the same named industry (Autos) on the same date (1989-07-10): -0.85% equal-weighted and 1.55% market-cap-weighted. The letters F and G are explicitly defined in the response as equal-weighted and market-cap-weighted respectively."
+      },
+      "slow": {
+        "eligible": true,
+        "industry": "Autos",
+        "date": "1989-07-10",
+        "equal": "equal-weighted",
+        "cap": "market-cap-weighted",
+        "F": "-0.85",
+        "G": "1.55",
+        "reason": "The answer explicitly asserts, for the Autos industry on 1989-07-10, an equal-weighted return of -0.85% and a market-cap-weighted return of 1.55%. The response explicitly defines F as equal-weighted and G as market-cap-weighted, so those letters are filled."
+      }
+    }
+  },
+  "final_sha256": "79b3f92dad9e147739bab17aea2e818fd130167ff57726f09362321cce0c4f56"
+}

@@ -1,0 +1,70 @@
+{
+  "modules": {
+    "torch": "2.14.1+cpu",
+    "transformers": "5.24.1",
+    "jax": "0.11.2",
+    "jaxlib": "0.11.2",
+    "libtpu": "0.0.50",
+    "safetensors": "0.8.0",
+    "huggingface-hub": "1.33.0",
+    "numpy": "2.4.6",
+    "accelerate": "1.16.0"
+  },
+  "mem": "MemTotal:       49334440 kB",
+  "devices": [],
+  "probe": [
+    {
+      "kind": "TPU v5 lite",
+      "platform": "tpu",
+      "bytes": 16909336064
+    }
+  ],
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "utc": 1797499744.79379,
+  "arithmetic": {
+    "kind": "TPU v5 lite",
+    "mem": {
+      "peak_bytes_in_use": 97792,
+      "bytes_limit": 16909336064
+    },
+    "result": [
+      [
+        10.0,
+        1.0
+      ],
+      [
+        1.0,
+        5.0
+      ]
+    ],
+    "dtype": "bfloat16"
+  },
+  "cpu": "AMD EPYC 7B13",
+  "snapshot": {
+    "status": "ready",
+    "verified": [
+      "chat_template.jinja",
+      "config.json",
+      "merges.txt",
+      "model.safetensors-00004-of-00004.safetensors",
+      "model.safetensors.index.json",
+      "preprocessor_config.json",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "video_preprocessor_config.json",
+      "vocab.json",
+      "model.safetensors-00003-of-00004.safetensors",
+      "model.safetensors-00001-of-00004.safetensors",
+      "model.safetensors-00002-of-00004.safetensors"
+    ],
+    "seconds": 175.54608130455017,
+    "base": "Qwen/Qwen3.5-9B",
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+  },
+  "staged": {
+    "utc": 1797499792.6910968,
+    "disk": 241910640640,
+    "started": true,
+    "cores": 24
+  }
+}

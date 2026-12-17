@@ -1,0 +1,64 @@
+{
+  "completed": [
+    "direct_text/two-fields-1987-07-06/original/open",
+    "direct_text/two-fields-1987-07-06/changed/open",
+    "direct_digits/two-fields-1987-07-06/original/open",
+    "direct_digits/two-fields-1987-07-06/changed/open",
+    "direct_trained/two-fields-1987-07-06/original/open",
+    "direct_trained/two-fields-1987-07-06/changed/open",
+    "text/two-fields-1987-07-06/original/open",
+    "text/two-fields-1987-07-06/changed/open",
+    "digits/two-fields-1987-07-06/original/open",
+    "digits/two-fields-1987-07-06/changed/open",
+    "trained/two-fields-1987-07-06/original/open",
+    "trained/two-fields-1987-07-06/changed/open",
+    "continuous/two-fields-1987-07-06/original/open",
+    "continuous/two-fields-1987-07-06/changed/open",
+    "masked/two-fields-1987-07-06/original/open",
+    "parent_masked/two-fields-1987-07-06/original/open"
+  ],
+  "predictions": "aca53b69252dd68b26b37c45430b5a1ab3260be5be7a4153acfdad2241483f4c",
+  "seconds": 2014.73933248,
+  "stats": {
+    "bytes_in_use": 16471004160,
+    "peak_bytes_in_use": 16475373568,
+    "bytes_limit": 16909336064
+  },
+  "device": "TPU v5 lite",
+  "jax": "0.11.2",
+  "plan": "69628beedc95799acaaf0b16724157ea08d7bb6781ecffbae5c6d94416da1527",
+  "checks": {
+    "base": [
+      {
+        "cosine": 0.9999516606330872,
+        "total_variation": 0.009726407937705517,
+        "top_tpu": 314,
+        "top_reference": 314,
+        "top10_shared": 10
+      },
+      {
+        "cosine": 0.9999734163284302,
+        "total_variation": 0.0017838366329669952,
+        "top_tpu": 248046,
+        "top_reference": 248046,
+        "top10_shared": 10
+      }
+    ],
+    "trained": [
+      {
+        "cosine": 0.9999290108680725,
+        "total_variation": 0.012067539617419243,
+        "top_tpu": 314,
+        "top_reference": 314,
+        "top10_shared": 10
+      },
+      {
+        "cosine": 0.9999721646308899,
+        "total_variation": 0.0013320782454684377,
+        "top_tpu": 248046,
+        "top_reference": 248046,
+        "top10_shared": 10
+      }
+    ]
+  }
+}

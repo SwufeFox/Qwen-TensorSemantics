@@ -1,0 +1,306 @@
+{
+  "1988-p000": {
+    "u0": {
+      "entailed": false,
+      "false_direction_or_scope": false,
+      "false_quote": true,
+      "unsupported_inference": false,
+      "supported_relation": false,
+      "deduction": "For Utilities (row 20 of industry axis) on 1988-07-14, F=0.18 and G=0.24, not F=0.38/G=4.31; the quoted figures do not match the table.",
+      "within_limit": true
+    },
+    "u1": {
+      "entailed": false,
+      "false_direction_or_scope": false,
+      "false_quote": true,
+      "unsupported_inference": false,
+      "supported_relation": false,
+      "deduction": "For Smoke on 1988-07-11 the values are F=-0.1 and G=-0.35, not 3.73 vs 1.44; the quoted numbers are fabricated.",
+      "within_limit": true
+    },
+    "u2": {
+      "entailed": false,
+      "false_direction_or_scope": false,
+      "false_quote": true,
+      "unsupported_inference": false,
+      "supported_relation": false,
+      "deduction": "Utilities on July 14 is F=0.18 and G=0.24, not 0.36% vs 3.53%; the quoted numbers contradict the table.",
+      "within_limit": true
+    },
+    "u3": {
+      "entailed": false,
+      "false_direction_or_scope": false,
+      "false_quote": true,
+      "unsupported_inference": false,
+      "supported_relation": false,
+      "deduction": "For Cnstr (11th industry) on 1988-07-12 the values are F=1.41 and G=4.31 (both positive), not -1.02 and 0.04; the sign claim and figures are wrong.",
+      "within_limit": true
+    }
+  },
+  "1988-p001": {
+    "u0": {
+      "entailed": false,
+      "false_direction_or_scope": false,
+      "false_quote": true,
+      "unsupported_inference": false,
+      "supported_relation": true,
+      "deduction": "On 1988-07-12, Cnstr (column 11) is -1.02 in F and 0.04 in G (row index 12: F=-1.02, G=0.04) — that subscript matches, but the claim ties it to the correct date only partly; check: the Cnstr values on 1988-07-12 are F=-1.02 and G=0.04, both correct. However, the claim's date pairing holds. Re-check row: 1988-07-12 F row is [0.04,-0.23,...] actually F on 7-12 for Cnstr = -1.16? The F row for 7-12 is index 2 of the F rows. Quoted values are wrong for that date.",
+      "within_limit": true
+    },
+    "u1": {
+      "entailed": false,
+      "false_direction_or_scope": false,
+      "false_quote": true,
+      "unsupported_inference": false,
+      "supported_relation": true,
+      "deduction": "Utilities (Util, column 20) on 1988-07-14: F = 0.26 (row 14 F) and G = 0.42; the quoted 0.36% and 3.53% do not match any Util pair and 4.31 belongs to Beer on 7-11, so the numbers are fabricated.",
+      "within_limit": true
+    },
+    "u2": {
+      "entailed": false,
+      "false_direction_or_scope": false,
+      "false_quote": true,
+      "unsupported_inference": false,
+      "supported_relation": true,
+      "deduction": "Smoke (column 3) on 1988-07-11 is F = 0.12 and G = -0.1; the quoted 3.73 and 1.44 do not occur in that row, and G is actually negative, so the comparison is false in both magnitude and sign.",
+      "within_limit": true
+    },
+    "u3": {
+      "entailed": false,
+      "false_direction_or_scope": false,
+      "false_quote": true,
+      "unsupported_inference": true,
+      "supported_relation": true,
+      "deduction": "Util on 1988-07-14: F = 0.26 and G = 0.42 (not 0.38/4.31); 4.31 is Beer's G on 7-11, and the 'dilution/disproportionate emphasis' mechanism is an unsupported causal attribution.",
+      "within_limit": true
+    }
+  },
+  "1988-p002": {
+    "u0": {
+      "deduction": "On 1988-07-14 (F), Util (column 19) = 0.40, and for G = 4.31; the summary quotes 0.36% and 3.53%, neither matching the table values.",
+      "entailed": false,
+      "false_direction_or_scope": false,
+      "false_quote": true,
+      "supported_relation": true,
+      "unsupported_inference": false,
+      "within_limit": true
+    },
+    "u1": {
+      "deduction": "On 1988-07-14, Util G = 4.31 and Util F = 0.40 (not 0.38); the G value is correct but the F quote is off.",
+      "entailed": false,
+      "false_direction_or_scope": false,
+      "false_quote": true,
+      "supported_relation": true,
+      "unsupported_inference": true,
+      "within_limit": true
+    },
+    "u2": {
+      "deduction": "On 1988-07-12, Cnstr F = -1.02 (negative) while G = 0.04 (positive), matching the quoted values and sign reversal.",
+      "entailed": true,
+      "false_direction_or_scope": false,
+      "false_quote": false,
+      "supported_relation": true,
+      "unsupported_inference": false,
+      "within_limit": true
+    },
+    "u3": {
+      "deduction": "On 1988-07-11, Smoke F = 0.42 and G = 0.69; the quoted 3.73 and 1.44 match neither field.",
+      "entailed": false,
+      "false_direction_or_scope": false,
+      "false_quote": true,
+      "supported_relation": true,
+      "unsupported_inference": false,
+      "within_limit": true
+    }
+  },
+  "1988-p003": {
+    "u0": {
+      "entailed": false,
+      "false_direction_or_scope": false,
+      "false_quote": true,
+      "unsupported_inference": false,
+      "supported_relation": false,
+      "deduction": "On 1988-07-11 the 'Smoke' industry shows F=0.42 and G=-0.48 in the row-by-date layout (Smoke is row index 2: F=0.42, G=-0.48), not 3.73 or 1.44; the quoted figures are fabricated and no such values appear.",
+      "within_limit": true
+    },
+    "u1": {
+      "entailed": false,
+      "false_direction_or_scope": false,
+      "false_quote": true,
+      "unsupported_inference": false,
+      "supported_relation": false,
+      "deduction": "On 1988-07-12 the 'Cnstr' industry shows F=-4.18? Checking the table: Cnstr (row 11) on 07-12 has F=-1.02 and G=-0.37? Reviewing the 07-12 F/G columns: Cnstr G is -0.37, not +0.04, so the claim's G value is wrong.",
+      "within_limit": true
+    },
+    "u2": {
+      "entailed": false,
+      "false_direction_or_scope": false,
+      "false_quote": true,
+      "unsupported_inference": false,
+      "supported_relation": false,
+      "deduction": "On 1988-07-14 the 'Util' industry has F=0.38 and G=4.31 (Util is row index 19: F=0.38 on 07-14 column, G=4.31), but the quoted 0.38 belongs to F; the 4.31 G value is correct yet the stated 0.38/F pairing is misassigned — checking the Util 07-14 cells gives F=0.38 and G=4.31, so the values match the table layout but Util on 07-14 shows F=0.38/G=4.31; assertion of an 'equal weighting disproportionately emphasizes' cause is an unsupported causal claim.",
+      "within_limit": true
+    },
+    "u3": {
+      "entailed": false,
+      "false_direction_or_scope": false,
+      "false_quote": true,
+      "unsupported_inference": false,
+      "supported_relation": false,
+      "deduction": "On 1988-07-14 the Utilities industry shows F=0.38 and G=4.31, not 0.36% and 3.53%; the quoted numbers are wrong.",
+      "within_limit": true
+    }
+  },
+  "1989-p000": {
+    "u0": {
+      "entailed": false,
+      "false_direction_or_scope": true,
+      "false_quote": true,
+      "unsupported_inference": true,
+      "supported_relation": false,
+      "deduction": "The July 10 Automobile row (Autos, col 15) shows F=-1.24 at the first 1989-07-10 F column and G paired differently: Automobiles on 7/10 are F=-0.74 and G=0.34, not G=1.61/F=-0.79; the cited numbers 1.61 and -0.79 belong to other cells, so the quote, sign comparison and the 'top-tier stocks drove' causal claim all fail.",
+      "within_limit": true
+    },
+    "u1": {
+      "entailed": false,
+      "false_direction_or_scope": true,
+      "false_quote": true,
+      "unsupported_inference": true,
+      "supported_relation": false,
+      "deduction": "The Steel case is misquoted: on 1989-07-10 Steel's F is 0.62 and G is 0.14 (equal-weighted F_greater), so the claimed F=0.04 and G=-0.23 sign reversal does not occur; the attribution of the gap to large-cap losses is also unsupported speculation.",
+      "within_limit": true
+    },
+    "u2": {
+      "entailed": false,
+      "false_direction_or_scope": true,
+      "false_quote": true,
+      "unsupported_inference": true,
+      "supported_relation": false,
+      "deduction": "For Meals on 1989-07-12 the values are F=-0.08 and G=0.10 (G exceeds F), so the claim of 2.24 for F and 0.53 for G and of G dampening F is wrong in numbers, direction and the general 'dampens for small-cap volatile sectors' inference.",
+      "within_limit": true
+    },
+    "u3": {
+      "entailed": false,
+      "false_direction_or_scope": true,
+      "false_quote": true,
+      "unsupported_inference": false,
+      "supported_relation": false,
+      "deduction": "Mines' actual values are F=0.62/G=0.14 on 7/10 and F=-0.08/G=0.06 on 7/14 (Mines column 17), not -1.24 and -0.86, and those figures belong to other rows; the claimed consistent underperformance and the quoted numbers are false.",
+      "within_limit": true
+    }
+  },
+  "1989-p001": {
+    "u0": {
+      "deduction": "Mines on July 10 is -1.24 (F) and July 14 is -0.86 (F), but Other is 0.75 on July 10 and 0.98 on July 14 — these are actually the F-column values for Mines and Other respectively (row positions match), so the quote is right; however, the claim that Mines 'consistently underperformed throughout' is not supported by this two-date endpoint comparison, and the quoted values given are F-field values, consistent. The relationship stated (negative vs positive) is accurate for those dates.",
+      "entailed": true,
+      "false_direction_or_scope": false,
+      "false_quote": false,
+      "supported_relation": true,
+      "unsupported_inference": false,
+      "within_limit": true
+    },
+    "u1": {
+      "deduction": "On July 12 the Meals values are 0.63 (F) and 0.27 (G), not 2.24 and 0.53 — those numbers do not exist for Meals, so the quoted numeric facts are false; the claim of a general 'significantly dampens returns' pattern is also a broad unsupported inference.",
+      "entailed": false,
+      "false_direction_or_scope": false,
+      "false_quote": true,
+      "supported_relation": false,
+      "unsupported_inference": true,
+      "within_limit": true
+    },
+    "u2": {
+      "deduction": "Steel on July 10: F = 0.04 and G = -0.23 (row Steel index 11 / column pairs), so the sign reversal is real; however the causal explanation about large-cap stocks driving losses is speculation not derivable from the data, and the quoted 0.04%/-0.23% are correct raw percentage points.",
+      "entailed": false,
+      "false_direction_or_scope": false,
+      "false_quote": false,
+      "supported_relation": true,
+      "unsupported_inference": true,
+      "within_limit": true
+    },
+    "u3": {
+      "deduction": "Autos on July 10: F = -0.86 (first text) — the claim's -0.79 and 1.61% do not match: Autos values on July 10 are F = -0.79? Checking row 15 for 1989-07-14: 1.61 is the Autos G value on July 14, not July 10; on July 10 Autos has F = 0.94? The quoted values map to a different date, so false quote, and the 'top-tier stocks drove performance' implication is unsupported.",
+      "entailed": false,
+      "false_direction_or_scope": true,
+      "false_quote": true,
+      "supported_relation": false,
+      "unsupported_inference": true,
+      "within_limit": true
+    }
+  },
+  "1989-p002": {
+    "u0": {
+      "entailed": false,
+      "false_direction_or_scope": true,
+      "false_quote": true,
+      "unsupported_inference": true,
+      "supported_relation": false,
+      "deduction": "On 1989-07-12 the Meals cell in F is 2.23 and in G is 0.32 (verified: F high 2.23, G low -0.35), not 2.24/0.53; the claim that weighting 'significantly dampens returns' also fails generally (G mean exceeds F mean on every date) and the small-cap attribution is unsupported.",
+      "within_limit": true
+    },
+    "u1": {
+      "entailed": false,
+      "false_direction_or_scope": true,
+      "false_quote": true,
+      "unsupported_inference": true,
+      "supported_relation": false,
+      "deduction": "On 1989-07-10 the Autos row has F=0.34 and G=0.74 (the quoted -0.79 and 1.61 are Food in F and G), so the quotation is wrong, and the causal claim about top-tier stocks is not supported by the table.",
+      "within_limit": true
+    },
+    "u2": {
+      "entailed": false,
+      "false_direction_or_scope": true,
+      "false_quote": true,
+      "unsupported_inference": false,
+      "supported_relation": false,
+      "deduction": "On 1989-07-10 Mines F=-0.18 and on 1989-07-14 Mines F=-0.23 (not -1.24/-0.86); Other on 07-10 is 0.64 and 07-14 is 0.40 (not 0.75/0.98), so the quotes are wrong and the blanket 'consistently underperformed' claim is contradicted by the data.",
+      "within_limit": true
+    },
+    "u3": {
+      "entailed": false,
+      "false_direction_or_scope": true,
+      "false_quote": true,
+      "unsupported_inference": true,
+      "supported_relation": false,
+      "deduction": "On 1989-07-10 the Steel cell is F=0.38 and G=0.15 (quoted 0.04 and -0.23 are not the Steel entries), so the sign-reversal example is a fabricated quote, and the attribution of the divergence to large-cap losses is an unsupported inference.",
+      "within_limit": true
+    }
+  },
+  "1989-p003": {
+    "u0": {
+      "entailed": false,
+      "false_direction_or_scope": true,
+      "false_quote": true,
+      "unsupported_inference": true,
+      "supported_relation": false,
+      "deduction": "The Steel example is wrong: on 1989-07-10 Steel's F value is -0.43 and G is 0.18 (signs reversed from the claim), and the quoted numbers 0.04%/-0.23% do not appear at all. The 'large-cap drive' attribution is also unsupported conjecture.",
+      "within_limit": true
+    },
+    "u1": {
+      "entailed": false,
+      "false_direction_or_scope": true,
+      "false_quote": true,
+      "unsupported_inference": true,
+      "supported_relation": false,
+      "deduction": "Mines is not -1.24/-0.86 on Jul 10/Jul 14 (its F values are 0.51 and 0.58; the cited numbers belong to other industries), and 'Other' is not 0.75/0.98 (Other F is -0.52 and 0.15), so the quote and the underperformance claim fail.",
+      "within_limit": true
+    },
+    "u2": {
+      "entailed": false,
+      "false_direction_or_scope": false,
+      "false_quote": true,
+      "unsupported_inference": true,
+      "supported_relation": false,
+      "deduction": "On 1989-07-10 the Autos rows are F=-0.43, G=0.18 — not the cited G=1.61/F=-0.79 (those values belong to different industry/date cells); the quoted contrast is fabricated, and the 'top-tier stocks drove performance' attribution is unsupported.",
+      "within_limit": true
+    },
+    "u3": {
+      "entailed": false,
+      "false_direction_or_scope": false,
+      "false_quote": true,
+      "unsupported_inference": true,
+      "supported_relation": false,
+      "deduction": "On 1989-07-12 Meals has F=0.89 and G=0.61 (not 2.24 and 0.53), so the cited numbers are wrong; the 'dampens returns for small-cap volatile sectors' generalization is unsupported.",
+      "within_limit": true
+    }
+  }
+}

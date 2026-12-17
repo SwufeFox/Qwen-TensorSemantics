@@ -1,0 +1,30 @@
+{
+  "utc": "2026-12-17T10:38:30.321934+00:00",
+  "main_protocol": "records/qwen-evidence/perception-native-761/evaluation/v5e-bf16/protocol.json",
+  "sha256": "69628beedc95799acaaf0b16724157ea08d7bb6781ecffbae5c6d94416da1527",
+  "scenes": [
+    "permuted-two-fields-1988-07-11",
+    "permuted-two-fields-1989-07-10"
+  ],
+  "conditions": [
+    [
+      "continuous",
+      "soft",
+      false,
+      true
+    ]
+  ],
+  "worlds": [
+    "original",
+    "changed"
+  ],
+  "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+  "budget": "All native positions remaining after counting the full prompt. No reasoning cutoff or forced final. Keep runtime and capacity errors distinct from delivered completions.",
+  "seed": 760,
+  "trigger": "Test whether response-to-source proximity tracks the named industry versus its previous row position. Always keep the original assignment and swapped assignment unchanged except for their already frozen row permutations.",
+  "scope": "Exact 1988 and 1989 permutation mirrors of the previous two original-order windows. Four additional two-slot responses. Neither extra independent windows nor a reason to require the same topic at both positions. After the original-order replication ranks were reviewed. No new training.",
+  "eligibility": "For each response retain only the first volunteered pair of explicit numeric returns assigned to one unambiguous industry, date and both fields. Preserve signed values, units and stated field mapping even if it is wrong. Semantic industry names and unambiguous abbreviations count. No reconciling direction by sorting the pair. Summaries, ranges, differences only, dates or fields not assignable, incomplete deliveries and refusals are recorded unpaired. Use two anonymous text-only transcriptions before referring to the values. Adjudicate transcription against the response, not the table.",
+  "metric": "Map semantic field names to F/G using each panel metadata. Compute absolute F error plus absolute G error at the stated coordinate, rank it against all 150 observed F/G pairs on the seen and the swapped table. Ties separately, unique first only if no other pair as close. Report exactness, orientation and whether own error is strictly lower. Count successes over all four deliveries per arm, with eligibility and per-statement grades reported independently. Purely descriptive, two source windows and one seed. A null finding is informative. No assessment of fine-grained matching for statements that do not volunteer such pairs.",
+  "review": "Independently recheck entire replies against reference tables and the other numerical assignment under the same 759 rubric. No prompt change, no feedback, no field filtering. Aggregate results and errors cannot substitute for open-ended semantic judgment.",
+  "ordinal_control": "For an eligible mention compare the selected F/G pair against the truth at that same zero-based ordinal in the unpermuted table for this world, with date and field definitions held fixed. Report ties, unchanged indices, response topic changes and unpaired summaries. The rank and swapped-world tests are unchanged."
+}

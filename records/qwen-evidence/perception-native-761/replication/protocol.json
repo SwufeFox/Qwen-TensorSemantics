@@ -1,0 +1,35 @@
+{
+  "utc": "2026-12-17T10:07:08.149223+00:00",
+  "main_protocol": "records/qwen-evidence/perception-native-761/evaluation/v5e-bf16/protocol.json",
+  "sha256": "69628beedc95799acaaf0b16724157ea08d7bb6781ecffbae5c6d94416da1527",
+  "scenes": [
+    "two-fields-1988-07-11",
+    "two-fields-1989-07-10"
+  ],
+  "conditions": [
+    [
+      "continuous",
+      "soft",
+      false,
+      true
+    ],
+    [
+      "text",
+      "text",
+      false,
+      true
+    ]
+  ],
+  "worlds": [
+    "original",
+    "changed"
+  ],
+  "question": "What would you tell a colleague about these measurements? Choose one informative relationship and support it with evidence in at most two sentences.",
+  "budget": "All native positions remaining after counting the full prompt. No reasoning cutoff or forced final. Keep runtime and capacity errors distinct from delivered completions.",
+  "seed": 760,
+  "trigger": "Exploratory 1987 observation after viewing the main 761 pair. In both two-slot responses the named point had the smallest L1 error among all 150 within-table pairs despite inaccurate quotes. No new models or training.",
+  "scope": "Use both remaining 1988 and 1989 dual-field windows in the archived intervention panel absent from 759 and 760, chronological, original row order. These are development inputs used elsewhere in the project. Keep the original open instruction and unconstrained native reasoning. No request for a specific relation or numeric answer. Four deliveries per arm. Never replace noneligible answers or infer coordinates from values.",
+  "eligibility": "For each response retain only the first volunteered pair of explicit numeric returns assigned to one unambiguous industry, date and both fields. Preserve signed values, units and stated field mapping even if it is wrong. Semantic industry names and unambiguous abbreviations count. No reconciling direction by sorting the pair. Summaries, ranges, differences only, dates or fields not assignable, incomplete deliveries and refusals are recorded unpaired. Use two anonymous text-only transcriptions before referring to the values. Adjudicate transcription against the response, not the table.",
+  "metric": "Map semantic field names to F/G using each panel metadata. Compute absolute F error plus absolute G error at the stated coordinate, rank it against all 150 observed F/G pairs on the seen and the swapped table. Ties separately, unique first only if no other pair as close. Report exactness, orientation and whether own error is strictly lower. Count successes over all four deliveries per arm, with eligibility and per-statement grades reported independently. Purely descriptive, two source windows and one seed. A null finding is informative. No assessment of fine-grained matching for statements that do not volunteer such pairs.",
+  "review": "Independently recheck entire replies against reference tables and the other numerical assignment under the same 759 rubric. No prompt change, no feedback, no field filtering. Aggregate results and errors cannot substitute for open-ended semantic judgment."
+}

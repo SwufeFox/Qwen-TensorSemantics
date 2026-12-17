@@ -1,0 +1,81 @@
+{
+  "utc": "2026-12-17T10:52:38.859473+00:00",
+  "status": "measurements complete, TPU assigned at handover",
+  "initial": {
+    "utc": "2026-12-17T09:20:05.452244+00:00",
+    "usage": [
+      "Current balance: 2423.37 compute units",
+      "Usage rate: 0.00/hr",
+      "Active assignments: 0"
+    ]
+  },
+  "at_handover": {
+    "utc": "2026-12-17T10:52:05.875914+00:00",
+    "usage": [
+      "Current balance: 2418.55 compute units",
+      "Usage rate: 3.43/hr",
+      "Active assignments: 1"
+    ]
+  },
+  "assignment": {
+    "utc": "2026-12-17T10:52:16.323628+00:00",
+    "idle": false,
+    "owned": true,
+    "local": true
+  },
+  "session": "tensor-native-761",
+  "observed_change_cu": 4.82,
+  "assignment_log": "records/qwen-evidence/perception-native-761/evaluation/v5e-bf16/allocation.json",
+  "verified": {
+    "archives": {
+      "output761": {
+        "predictions.jsonl": "aca53b69252dd68b26b37c45430b5a1ab3260be5be7a4153acfdad2241483f4c",
+        "summary.json": "195478867f2a62b7f02cd4856fe091a44c7d2df1842424615aa213034cbdf5c9",
+        "calibration.json": "51c5729cf7283dc7d8f71a8b41a802ee17c9c4ec60fa7fa07593b2b358a7843e"
+      },
+      "repeat761": {
+        "predictions.jsonl": "c545cac46084363f6b069ac6b5604f6b14a90295851dd47888d2c297cee153c8",
+        "summary.json": "75bd844e2bec5baff441f10ade4380f028c195fb15e791ac20b9bf67e9155fc7",
+        "calibration.json": "51c5729cf7283dc7d8f71a8b41a802ee17c9c4ec60fa7fa07593b2b358a7843e"
+      },
+      "permutation761/repeat761": {
+        "predictions.jsonl": "51f752ef4e75de3a35702d9994e8c1000109620a6a2e5822216e5fa3654b089a",
+        "summary.json": "231bbcda4845a1200588e33351f743a3f09c035737f09de086434cad1df817b5",
+        "calibration.json": "51c5729cf7283dc7d8f71a8b41a802ee17c9c4ec60fa7fa07593b2b358a7843e"
+      }
+    },
+    "live_study_processes": [],
+    "programs": {
+      "prepare.py": "5cf0f3fa83791fde2b5db5b27a6061e2df135f7b0d28224982ca59f6d22773af",
+      "decoder.py": "3841ef239652175f8fc92409403073399809bfce0e8d67d80e4a617a94efcbbe",
+      "run.py": "6a3ced9a1505bc148a3e3971242423645116882d9324921705f87bd2f334a9f3",
+      "replicate.py": "94ab584da948640658cdcf06ba70cc416f8850ff931c539240aa5af37bf3a99a",
+      "vectors.py": "04f3dba74c0b63e175748936424d98922bd9c6208c94312a176dc7cead8add9f"
+    },
+    "utc": 1797504727.6229596,
+    "cached_shards": 4
+  },
+  "totals": {
+    "generations": 28,
+    "thinking": 22,
+    "first_answer_after_4096": 21,
+    "eos": 28,
+    "context_limit": 0,
+    "max_peak_bytes": 16475373568,
+    "input_positions": 52698,
+    "output_tokens": 159334,
+    "reasoning_tokens": 156958,
+    "visible_tokens": 2326,
+    "seconds": 3904.0870436039986
+  },
+  "training": false,
+  "weights_changed": false,
+  "notes": "All observed model jobs ended. No new accelerator admissions or model training scheduled. The lease remains under manual control and can continue billing after this handover. CU is a balance difference at the account snapshots, not an invoice. Does not include independent evaluation service costs. Runtimes for individual requests include prompt processing and any first compilation; the sum excludes setup, archival and idle time.",
+  "run_order": [
+    "prepare.py",
+    "run.py",
+    "vectors.py (post-input only)",
+    "replicate.py with replication/protocol.json",
+    "replicate.py with permutation/protocol.json in an isolated working directory"
+  ]
+}
