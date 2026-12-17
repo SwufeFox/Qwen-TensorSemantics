@@ -1,0 +1,95 @@
+{
+  "utc": "2026-12-17T13:01:19.966599+00:00",
+  "same_lease": "records/qwen-evidence/perception-native-761/resources.json",
+  "latest_account": {
+    "utc": "2026-12-17T13:00:15.140687+00:00",
+    "usage": [
+      "Current balance: 2411.40 compute units",
+      "Usage rate: 3.43/hr",
+      "Active assignments: 1"
+    ]
+  },
+  "worker": {
+    "measured_runtime_seconds": 1403.818695046999,
+    "snapshot_at": 1797512304.0119536,
+    "device": "TPU v5 lite",
+    "peak_bytes": 16471673856,
+    "physical_requests": 9,
+    "natural": 9,
+    "thought_over4096": 9,
+    "input_positions": 15589,
+    "output_tokens": 57058,
+    "reasoning_tokens": 53201,
+    "visible_tokens": 3839,
+    "seconds": 1392.7782501130005
+  },
+  "reference": {
+    "receipts": 0,
+    "complete": 0,
+    "reported_cost": 0,
+    "list_cost": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "reasoning_tokens": 0,
+    "summed_request_seconds": 0
+  },
+  "source_sha256": {
+    "records/qwen-evidence/perception-layout-766/protocol.json": "2f2996bcb4fef46a46dfd0c381c1a0f541b6bf5e21d913f17bed672086bf5a0d",
+    "records/qwen-evidence/perception-layout-766/worker.py": "53b65720e8dd0cd40645781f46d40b170b06658efabac867dfce9c95e83c5393",
+    "records/qwen-evidence/perception-layout-766/output/calibration.json": "51c5729cf7283dc7d8f71a8b41a802ee17c9c4ec60fa7fa07593b2b358a7843e",
+    "records/qwen-evidence/perception-layout-766/output/predictions.jsonl": "bbb4aea1e7d2631a270e41e2fa0f1b4042145112fc8a8ee5fb4305393084e9b1",
+    "records/qwen-evidence/perception-layout-766/output/receipt.json": "c9924f0ccce23b312af8c4d3da6883e29b4e0420cb2923068f101ad719d44b1a",
+    "records/qwen-evidence/perception-layout-766/output/summary.json": "b3adab3166f8e87b333067c811eb12bdd377396a09884f9e98cf56a5edcf0475"
+  },
+  "notes": "One TPU v5e-1 retained across studies. Cumulative account readings overlap; do not add them. No newly trained weights. DeepSeek reference usage includes returned responses only; list_cost is not an invoice. Autograder calls excluded. All final records preserve natural token use. Generation timing includes prefill and any initial compilation. No inference scratch text stored.",
+  "first_account": {
+    "utc": "2026-12-17T12:34:17.446755+00:00",
+    "usage": [
+      "Current balance: 2412.83 compute units",
+      "Usage rate: 3.43/hr",
+      "Active assignments: 1"
+    ]
+  },
+  "after_last_answer": {
+    "utc": "2026-12-17T12:58:46.751066+00:00",
+    "usage": [
+      "Current balance: 2411.40 compute units",
+      "Usage rate: 3.43/hr",
+      "Active assignments: 1"
+    ]
+  },
+  "post_measurement_a100": {
+    "before": {
+      "utc": "2026-12-17T12:59:19.868004+00:00",
+      "usage": [
+        "Current balance: 2411.40 compute units",
+        "Usage rate: 3.43/hr",
+        "Active assignments: 1"
+      ]
+    },
+    "start": "2026-12-17T12:59:32.397542+00:00",
+    "end": "2026-12-17T13:00:09.232011+00:00",
+    "device": "A100",
+    "high_ram": true,
+    "outcome": "Service Unavailable",
+    "owned": false,
+    "has_a100": false,
+    "tpu_visible": true,
+    "after": {
+      "utc": "2026-12-17T13:00:15.140687+00:00",
+      "usage": [
+        "Current balance: 2411.40 compute units",
+        "Usage rate: 3.43/hr",
+        "Active assignments: 1"
+      ]
+    }
+  },
+  "same_model_comparison": "Qwen3.5-27B BF16 could not be run on this 15.75 GiB TPU. The latest A100 request also returned Service Unavailable; no additional assignment was created.",
+  "retained": true,
+  "prior_controls": "Reused 5 byte-verified outputs from 763. Timing and usage in this file cover only the 9 physical generations.",
+  "review": {
+    "claims.json": "92a1d3e0f395adab33cef097a24b60f29df0e953450f32b3839fe1ef055b8b67",
+    "codings.json": "47bcc86e1af4d3b23fb64110093ac01bd1fb1cf158a29bd94d9dbf8c64618881",
+    "rule.json": "171461a550cc5128ce9db8abad7ff261322561b2a163665e83391abfee852be8"
+  }
+}

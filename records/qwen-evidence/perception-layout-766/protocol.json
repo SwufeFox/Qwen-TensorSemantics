@@ -1,0 +1,59 @@
+{
+  "utc": "2026-12-17T12:23:02.850027+00:00",
+  "source": "records/qwen-evidence/perception-compare-763/protocol.json",
+  "source_sha256": "5f55f54136ade599fb097fa1a5a8c45cc53dd47473f4e64644895cc30ff4982f",
+  "baseline": "records/qwen-evidence/perception-compare-763/output/summary.json",
+  "baseline_sha256": "9a42dafe4814f8852ec44633e0b9fb3e1fb0a310268a0b80a4174cfa7eed76ea",
+  "rule": "records/qwen-evidence/perception-compare-763/review/rule.json",
+  "rule_sha256": "17e77314f1009f4a10aed8ac591add0a2e7c2675dd194503eb9e781f79c26b49",
+  "question": "Compare these two panels for a colleague. What, if anything, is different about the way the measurements are organized across their axes? Give a concise account of the most consequential patterns across many observations, any shared features and important exceptions. Limit your claims to what the panels show.",
+  "selection": "Development diagnostic, after the 763 order effect. Same two 100-cell tables, labels and units. No new sample or question. Attribution may change with a generation seed even on an unchanged prompt. Use two seeds crossed with the two exact text layouts; pair the original continuous parent at the original seed. No checkpoint or sample selection on these results.",
+  "treatments": [
+    [
+      "as_shown",
+      "text",
+      766
+    ],
+    [
+      "transposed",
+      "text",
+      762
+    ],
+    [
+      "transposed",
+      "text",
+      766
+    ],
+    [
+      "transposed",
+      "continuous",
+      762
+    ],
+    [
+      "transposed",
+      "no_values",
+      762
+    ]
+  ],
+  "reuse": [
+    [
+      "as_shown",
+      "text",
+      762
+    ],
+    [
+      "as_shown",
+      "continuous",
+      762
+    ],
+    [
+      "as_shown",
+      "no_values",
+      762
+    ]
+  ],
+  "intervention": "Exchange both axis descriptors with their labels and transpose all cells, preserving values and missingness. Check the involution and the two orders. The canonical text seed repeat must reuse the byte-identical 763 prefix and suffix. Duplicate no-value prompts once per layout only. No answer hint, additional role, statistics, scratchpad, early stop or task fitting.",
+  "primary": "As in 763, score a correct distributed contrast in both orders with separate whole-answer reservations. Also report which identical semantic contrasts actually recur across orders, seeds and layouts. A within-maturity temporal claim always concerns dates; a cross-sectional order always concerns maturities. Use axes by meaning even after transposition. Additional observations stay separate. No treating a missed claim as its opposite.",
+  "interpretation": "Any divergent result at the same presentation but a different seed rules out attributing that individual failure solely to ordering. A robust layout gain requires repeated support on both seeds. A replicated text advantage over the compact input can motivate, but cannot isolate, alignment. The compact model also computes row and column residuals, so a transpose changes more than token ordering. Masked inputs must be independent of order. Never promote a model from this single development window.",
+  "review": "Only anonymous final responses and the semantic axis meanings. Keep both readings and audit against exact numerical directions; distinguish local rows, broad structure, and extraneous errors. Graders never see order key, training, representation or numeric source."
+}
