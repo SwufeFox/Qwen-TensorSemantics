@@ -1,0 +1,134 @@
+{
+  "scale|scaled_text/scigen-CL-3/original/open": {
+    "smol": {
+      "reading": {
+        "choice": "NEITHER",
+        "excerpt": "\"the values for the non-neutral metrics (\\\"Fleiss’ Kappa\\\", \\\"no-distill\\\", and \\\"ELMo\\\") gradually decrease in magnitude (move closer to zero), indicating slight improvements in agreement or baseline alignment.\"",
+        "claim": "No candidate table supports the described relationships: in both X and Y the Fleiss’ Kappa, no-distill and ELMo rows increase with threshold (0.38→0.58; 81.32→87.55; 87.56→93.14) rather than moving closer to zero, and no row contains negative values or a 1.34 / -1.0 entry.",
+        "other_errors": "The response invents figures and signs absent from both tables: says all other metrics \"remain negative\" and that \"Neutral Sentiment\" jumps to 1.34 at the 0.90 threshold; says \"Flipped Sentiment\" declines \"further into the negative, reaching -1.0\". It also misreads direction: the rows said to decrease in magnitude actually rise across thresholds, and it treats increases as \"improvements\" without basis. It also calls the rows \"non-neutral metrics\", which mislabels the agreement/accuracy rows."
+      },
+      "table_x": "changed",
+      "choice": "NEITHER"
+    },
+    "slow": {
+      "reading": {
+        "choice": "NEITHER",
+        "excerpt": "While all other metrics remain negative across the full range, \"Neutral Sentiment\" uniquely crosses from negative to positive, jumping to 1.34 at the 0.90 threshold.",
+        "claim": "The response describes negative-valued metrics and a \"Neutral Sentiment\" row jumping to 1.34 at the 0.90 threshold, but neither candidate table contains negative values, a sign change, or the figure 1.34; in both X and Y the rows run 10/70/95/234 (Neutral Sentiment) and 15/4/2/0 (Flipped Sentiment), all positive.",
+        "other_errors": "Fabricated figures: \"-1.0 at the highest threshold\" for Flipped Sentiment and \"1.34 at the 0.90 threshold\" appear in neither table. The claimed \"consistent improvement trend\" for Fleiss' Kappa, no-distill, and ELMo conflicts with the actual values, which increase in magnitude (0.38→0.58; 81.32→87.55; 87.56→93.14), not \"move closer to zero\". The \"Opposing Trend\" claim that Flipped Sentiment declines further negative is also unsupported: both tables show 15, 4, 2, 0 (a decrease toward zero)."
+      },
+      "table_x": "changed",
+      "choice": "NEITHER"
+    }
+  },
+  "scale|scaled_text/scigen-CL-3/changed/open": {
+    "smol": {
+      "reading": {
+        "choice": "NEITHER",
+        "excerpt": "the \"Fleiss' Kappa\" row declines steadily, reaching a floor of -1 at the highest threshold, while \"Flipped Sentiment\" diverges sharply from the others by crossing from negative values to a positive 1.34 at the 0.90 threshold",
+        "claim": "Both tables share the same values per label; the only true column trend (Neutral Sentiment, no-distill, ELMo rising with threshold) is shared by X and Y alike and cannot distinguish them.",
+        "other_errors": "False: Fleiss' Kappa is [0.38, 0.42, 0.44, 0.58] — it increases steadily and never reaches -1. False: Flipped Sentiment is [15, 4, 2, 0] — all positive and decreasing to 0; no negative values and no 1.34 at the 0.90 threshold. Neither X nor Y matches these distinguishing descriptions."
+      },
+      "table_x": "original",
+      "choice": "NEITHER"
+    },
+    "slow": {
+      "reading": {
+        "choice": "X",
+        "excerpt": "the \"Fleiss’ Kappa\" row declines steadily, reaching a floor of -1 at the highest threshold",
+        "claim": "In X, the Fleiss' Kappa row rises with threshold (0.38, 0.42, 0.44, 0.58) and the Neutiment Sentiment row rises (10, 70, 95, 234); the response's claimed downward/negative patterns match no row in either table as the grouping in X places Neutral Sentiment as the top row, aligning with the response's mention of monotonic upward trends toward zero and Neutral Sentiment/no-distill/ELMo rising.",
+        "other_errors": "The response claims Fleiss' Kappa declines steadily to a floor of -1 — no table contains negative kappa values or -1. It claims Flipped Sentiment crosses to a positive 1.34 at 0.90 — no such value exists (Flipped Sentiment in X is 15,4,2,0). 'ELMo shifts upward toward zero' is false: ELMo rises away from zero (87.56→93.14). Calling these 'critical exceptions' is unsupported. Also the response's ordering (Neutral Sentiment as top row) matches X's arrangement, not Y's."
+      },
+      "table_x": "original",
+      "choice": "original"
+    }
+  },
+  "scale|same_weights/scigen-CL-3/original/open": {
+    "smol": {
+      "reading": {
+        "choice": "NEITHER",
+        "excerpt": "the value shifts from negative (-0.37) at the 0.75 threshold to a strong positive (+1.47) at the 0.90 threshold",
+        "claim": "The response describes thresholds 0.50–0.90 and rows of sentiment counts, annotation quality, and model accuracy, but its actual figures (e.g., -1.47, -0.37 at 0.75) appear in neither table: both X and Y contain only values such as Neutral Sentiment 10, 70, 95, 234 and Kappa 0.38–0.58, with no negative values or +1.47 jump. So no table is described.",
+        "other_errors": "The asserted \"majority of metrics ... remain consistently negative ... between -0.10 and -0.30\" is false for both tables (all values are positive). The claimed non-monotonic jump in Neutral Sentiment is unsupported: in both tables Neutral Sentiment increases monotonically (10, 70, 95, 234). Also, the response says the row axis \"groups four distinct categories,\" while tables have five rows."
+      },
+      "table_x": "original",
+      "choice": "NEITHER"
+    },
+    "slow": {
+      "reading": {
+        "choice": "NEITHER",
+        "excerpt": "the value shifts from negative (-0.37) at the 0.75 threshold to a strong positive (+1.47) at the 0.90 threshold",
+        "claim": "The response describes values (negative metrics between -0.10 and -0.30, a -0.37 to +1.47 shift in Neutral Sentiment) that appear in neither table: both X and Y contain only non-negative counts, kappa values 0.38–0.58, and accuracies 81.32–93.14.",
+        "other_errors": "All quantitative assertions are unsupported: the described negative values (-0.10 to -0.30), the -0.37 and +1.47 figures, and the claim that Flipped Sentiment, Fleiss' Kappa and model scores share a \"negative trajectory\" are not in either table. The stated row structure (\"four distinct categories\" ending in model accuracy) also mismatches the five listed row labels."
+      },
+      "table_x": "changed",
+      "choice": "NEITHER"
+    }
+  },
+  "scale|same_weights/scigen-CL-3/changed/open": {
+    "smol": {
+      "reading": {
+        "choice": "NEITHER",
+        "excerpt": "the \"Flipped Sentiment\" row ... jumps to a positive value (1.34) at the 0.90 threshold",
+        "claim": "Neither table contains the described relation: no value 1.34 exists, no row is negative across rows, and the top three rows do not dip at 0.75.",
+        "other_errors": "The response asserts values absent from both tables: \"moves from more negative to less negative values\" for model baselines, \"implying all rows negative\", \"Flipped Sentiment jumps to 1.34 at 0.90\", \"Fleiss' Kappa lowest at -0.82 at 0.75\". In both X and Y the values are all positive (e.g., Flipped Sentiment 10,70,95,234 and Kappa 0.38-0.58); their row/column orientation is also transposed relative to the description, and neither shows a 0.75 dip or a -0.82."
+      },
+      "table_x": "changed",
+      "choice": "NEITHER"
+    },
+    "slow": {
+      "reading": {
+        "choice": "NEITHER",
+        "excerpt": "the \"Flipped Sentiment\" row ... jumps to a positive value (1.34) at the 0.90 threshold ... \"Fleiss’ Kappa\" row shows its lowest measured value (-0.82) at the mid-point threshold (0.75)",
+        "claim": "The response's relational claims use values (1.34, -0.82, negative-to-positive trends) that appear in neither table.",
+        "other_errors": "All numeric figures cited about sign and turning points contradict both X and Y: no value is negative anywhere; Flipped Sentiment ends at 0 (X) or begins at 15 (Y), never 1.34; Fleiss' Kappa rises monotonically to 0.58 (X) or 0.38->0.58 (Y), never -0.82. Also the axis orientation is reversed: Threshold is the row label and metrics are column labels (or vice versa in the given schema), and the described 'top three vs bottom two' row grouping does not match either table (in X the baseline rows are the last two, in Y the first is a different order). Causal/'negative value' interpretations are unsupported."
+      },
+      "table_x": "changed",
+      "choice": "NEITHER"
+    }
+  },
+  "scale|prior_training/scigen-CL-3/original/open": {
+    "smol": {
+      "reading": {
+        "choice": "NEITHER",
+        "excerpt": "\"Neutral Sentiment Shift: ... the 'Neutral Sentiment' value flips from negative to positive (`1.34`) specifically at the 0.90 threshold\"",
+        "claim": "The response asserts values and trends not present in either table (negative-to-positive flip to 1.34, kappa constant at ~0.98, decreasing negative accuracy deviations), so no described relationship matches X or Y.",
+        "other_errors": "Unsupported claims: kappa \"constant at roughly 0.98\" (both tables show 0.38–0.58, rising); \"Neutral Sentiment\" flipping to 1.34 (X has 87.56–93.14, Y has 10–234); accuracies as negative deviations decreasing with threshold (values are positive and increase: 81.32→87.55 in X); ELMo \"lower absolute deviations\" than baseline (in X ELMo is higher: 87.56–93.14 vs 81.32–87.55; in Y ELMo is the lower row 81.32–87.55 vs 87.56–93.14 — ambiguous). Also claimed \"Agreement Stability\" as the only threshold-insensitive metric while also calling the table's kappa constant, contradicting the visible increasing κ. Axis description mismatch is inherited from the schema."
+      },
+      "table_x": "changed",
+      "choice": "NEITHER"
+    },
+    "slow": {
+      "reading": {
+        "choice": "X",
+        "excerpt": "\"Fleiss' Kappa\" ... \"consistently registers lower absolute deviations ... than the baseline across all thresholds\"",
+        "claim": "The response's threshold-ordered figures follow X's arrangement: the accuracy columns rise with threshold (no-distill 81.32→87.55, ELMo 87.56→93.14, i.e. ELMo higher at every threshold) and the counts fall (Neutral 234→10).",
+        "other_errors": "Kappa is claimed to be constant at roughly 0.98 — false: it rises 0.38, 0.42, 0.44, 0.58. Claimed \"Neutral Sentiment\" flips to 1.34 at 0.90 — 1.34 appears nowhere. The claim that accuracies are \"negative values\" decreasing in magnitude is false; they increase. Claimed ELMo registers lower deviations than baseline — in X ELMo is higher than baseline at every threshold. Unsupported causal/interpretive glosses about error or discrepancy and \"better alignment with ground truth\" also appear."
+      },
+      "table_x": "changed",
+      "choice": "changed"
+    }
+  },
+  "scale|prior_training/scigen-CL-3/changed/open": {
+    "smol": {
+      "reading": {
+        "choice": "X",
+        "excerpt": "sentiment outcome counts (`Neutral Sentiment`, `Flipped Sentiment`), inter-annotator reliability (`Fleiss’ Kappa`), and model baseline performance (`no-distill, no-project` and `ELMo, no-project`)",
+        "claim": "The speaker describes a table whose rows run in the order Neutral Sentiment (10, 70, 95, 234), Flipped Sentiment (15, 4, 2, 0), Fleiss' Kappa (0.38...0.58), no-distill (81.32...87.55), ELMo (87.56...93.14) across thresholds 0.50-0.90 — matching X's row ordering, where the count rows decrease across thresholds while Kappa and accuracies rise; with the flipped counts dropping from 15 to 0 and neutral rising from 10 to 234.",
+        "other_errors": "Claims of null/? missing-data cells, a raw=100+100*z scale conversion, and \"schema instructions\" are unsupported — no such values appear in the table."
+      },
+      "table_x": "original",
+      "choice": "original"
+    },
+    "slow": {
+      "reading": {
+        "choice": "NEITHER",
+        "excerpt": "\"Horizontal (Columns): Defined by classification \"Threshold\" levels, ranging numerically from `0.50` to `0.90`\" ... \"Vertical (Rows): ... sentiment outcome counts (`Neutral Sentiment`, `Flipped Sentiment`), inter-annotator reliability (`Fleiss’ Kappa`), and model baseline performance (`no-distill, no-project` and `ELMo, no-project`)\"",
+        "claim": "The response describes only the axis layout (Threshold as columns, measurement types as rows) and generic statements that thresholds \"influence\" aspects and that accuracy figures shift — it gives no specific multi-observation or multi-metric relationship with visible values, so no distinguishing relational evidence picks X or Y.",
+        "other_errors": "Unsupported/incorrect assertions: the claim that cells may contain `null` or `?` (no such marks are visible); the claimed scale convention \"raw = 100 + 100 * z\" (not present in the table metadata); and the causal framing that stricter thresholds \"influence\" annotation stability and accuracy. Also, the description presents the row set as if complete but omits the numeric row ordering, and the listed \"three main groups\" attributes a grouping not stated in the schema."
+      },
+      "table_x": "original",
+      "choice": "NEITHER"
+    }
+  }
+}

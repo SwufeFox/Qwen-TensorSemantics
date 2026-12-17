@@ -1,0 +1,51 @@
+{
+  "utc": "2026-12-17T14:42:53.846967+00:00",
+  "selection": "First two domain controls by archived panel order: for VisText take the first temporal axis, for SciGen the first nominal multi-column matrix. Exclude the four prior freely described scene IDs for each corpus. No exclusion or substitution based on values, factual content or previously measured performance. The archived likelihood panels have been used before, so this is transfer with new free responses on existing development objects, not an untouched benchmark.",
+  "scenes": [
+    "vistext-2258",
+    "scigen-CL-3"
+  ],
+  "worlds": [
+    "original",
+    "changed"
+  ],
+  "inputs": {
+    "records/qwen-evidence/perception-744/vistext-transfer/open/test.objects.jsonl": "f4ec3aad014e19b94ba14ef707f38d45819c2f0a2a03f885713e3d1f67621c0b",
+    "records/qwen-evidence/perception-744/vistext-transfer/panel/test.objects.jsonl": "eca809f4a194fe37296c8aa43adb3e19cde48c31c9350d2505bd2b72d490250d",
+    "records/qwen-evidence/perception-744/scigen-transfer/data/open/test.objects.jsonl": "b19478af1f4e87a98a2c2bed76371713a9dd5ae8f46218986f18b88d5c650fe6",
+    "records/qwen-evidence/perception-744/scigen-transfer/data/panel/test.objects.jsonl": "97f1b42aca3c6e914f99c39d89b5da3fbb5936c24d5cf2ed25cb29443926487d",
+    "records/qwen-evidence/perception-interior-762/protocol.json": "8508f5071d07aaa8f3fa6b1839051e3a65936b35d776402a3b6f75491a5868c1",
+    "records/qwen-evidence/perception-qwen27-771/protocol.json": "4cfdc288ea825ffdac629e9fde962ad1782f20d05eec3ba529b8f748f3e88805",
+    "records/qwen-evidence/perception-anchor-774/protocol.json": "48313061ff7c9c77d8ec6a6d2d48b4afe1b84ce30dbde28abb43402fdd9655b7",
+    "records/qwen-evidence/perception-compare-763/protocol.json": "5f55f54136ade599fb097fa1a5a8c45cc53dd47473f4e64644895cc30ff4982f",
+    "records/qwen-evidence/perception-744/data/train.jsonl": "122c6c297e66f63361cfe089145a5505dd0393e684f49f6578c4cadc87865d38",
+    "records/qwen-evidence/perception-decoder-746/symmetry/fit/summary.json": "1432941e8a02576aba7d551f9c8c9575caeb61dbac4af0fccbdfc9e312c8e9ab"
+  },
+  "seed": 762,
+  "sampling": {
+    "temperature": 1.0,
+    "top_k": 20,
+    "top_p": 0.95,
+    "min_p": 0.0,
+    "presence_penalty": 1.5,
+    "repetition_penalty": 1.0
+  },
+  "context": 262144,
+  "question": "What stands out about how these measurements are organized across both axes? Give a colleague a brief factual description of the broad pattern and any important exceptions. Use evidence from across the table and limit your claims to what the measurements show.",
+  "arms": {
+    "9B": [
+      "text",
+      "continuous",
+      "digits"
+    ],
+    "27B": [
+      "text",
+      "digits",
+      "hidden"
+    ]
+  },
+  "protocol": "Each model sees just ONE complete object with the same open question and no answer prefill beyond the native opening think token. No simultaneous panels or labels A/B. Preserve all field descriptions, scales, units, axes, values, nulls and the registered interventions. Fit nothing. For 27B hidden, replace observed numeric cells with a question mark, compare full token arrays and run once per unique array. Qwen 9B is the 761 TPU BF16; 27B is the 771 A100 Q8_0. Run to natural EOS with the full remaining context. Keep response time, device usage, ending and length. Never select a seed or output.",
+  "primary": "Can a reader identify which world was seen from the volunteered relationships, in BOTH directions? Require a correct coordinate-dependent observation across several measurements, such as evolution across several observations, a relative ranking spanning multiple entities, or which methods share a pattern across metrics. Do not prescribe a particular property to the model. A point quote, static schema, overall range, or unchanged covariance does not suffice. Answers with a contradicting distinguishing relation cannot be clean. Report perfect grounding separately from evidence of data use. Evaluate both changed and original separately; null output or missing final response is not support.",
+  "independent": "Two readers see the two complete anonymized objects with independently shuffled labels X/Y and only the final response, with point examples and objections separated. Hide model, true order, original/changed status, input condition and previous scores. Preserve both judgments. Independently adjudicate all fact claims from the source; manual review is not blind. For withheld controls give no directional credit, even on a lucky guessed relation.",
+  "limitations": "A single table in each domain, known public charts or paper tables. Cannot estimate population accuracy, generality or causality of model size. The shared learned decimal interface retains digit positions; it has no token compression and does not substitute for the compact dual-slot path. No numerical teacher hints or dedicated solver."
+}

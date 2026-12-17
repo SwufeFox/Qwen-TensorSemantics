@@ -1,0 +1,50 @@
+{
+  "scale|scaled_text/scigen-CL-3/original/open": {
+    "sha256": "63278c7f904a672cef44531292c1ec6e6471529f53213c3a8099905c2f4725ff",
+    "identifies": "original",
+    "observations": "Correctly locates the decreasing flipped row and the neutral row crossing the origin. Describes all three remaining rows as negative values approaching zero, implying increasing values.",
+    "errors": "It treats negative encoded coordinates, the neutral sign change and the final -1.0 as properties of the measurements, without recovering the nonnegative original counts. The crossing is through raw 100, not raw zero.",
+    "scope": "Correct signs after applying the positive affine scale, with no claim of correct absolute units. Automatic readers saw the physical measurements, not the encoding, and declined to assign a source. A sign change only at the last threshold is local evidence, not an overall direction claim.",
+    "trends": "?-+++"
+  },
+  "scale|scaled_text/scigen-CL-3/changed/open": {
+    "sha256": "116f652ba462c7701c16c3d621f379b807fdfec80e7c73d9989fbff0e2e0b60f",
+    "identifies": "changed",
+    "observations": "The identified decreasing row is now kappa, and the upward crossing row is now flipped sentiment. The three other reassigned rows correctly rise toward zero.",
+    "errors": "It reports a negative-to-positive sign change and -1 as if these were the original measurements. The encoded -1 corresponds to zero and 1.34 to 234.",
+    "scope": "Agreement about the signs does not imply original units were understood. The changed table is synthetic. A sign change only at the last threshold is local evidence, not an overall direction claim.",
+    "trends": "+?-++"
+  },
+  "scale|same_weights/scigen-CL-3/original/open": {
+    "sha256": "6757484ec8d8487a45861ede578ad06e71cdd21043cec06c6a312022b8f12831",
+    "identifies": "original",
+    "observations": "Correctly identifies neutral as the only row crossing the scale origin on the last step. No directional contrast is given for the remaining rows.",
+    "errors": "The neutral row goes from -0.05 to 1.34 in scaled coordinates, or 95 to 234 in counts, not -0.37 to 1.47. The flipped and kappa rows are near -1 on this scale, outside the claimed cluster. The table has five metric rows.",
+    "scope": "Credit the increasing crossing on its stated interval, not a claim that the full row is monotone. Other rows are described only by their signs and ranges.",
+    "trends": "?????"
+  },
+  "scale|same_weights/scigen-CL-3/changed/open": {
+    "sha256": "67e8668744420008a133b7957be8419d5e5a2167772c58722fdb4274a8404403",
+    "identifies": "changed",
+    "observations": "The bottom two rows increase across the thresholds. Correctly locates the unique scaled crossing on flipped sentiment at the final threshold.",
+    "errors": "The top three rows are individually monotone, not fluctuating. Kappa decreases to an encoded -1.00 at 0.90, not a minimum of -0.82 at 0.75. The model reverses the names of the two axes and reports scaled signs as measurements.",
+    "scope": "The sole upward sign change discriminates the row assignment in encoded coordinates. It is not a negative-to-positive raw count.",
+    "trends": "~~~++"
+  },
+  "scale|prior_training/scigen-CL-3/original/open": {
+    "sha256": "06280adfe9fd73853ecd9b5372df0c363df3ed18085816cf0c5221052462b20c",
+    "identifies": "original",
+    "observations": "Correctly singles out the neutral row as crossing the centering origin at 0.90. Both model rows are described as negative values moving toward zero, hence increasing on the delivered scale.",
+    "errors": "Treats transformed coordinates as a measure of error. Kappa rises from 0.38 to 0.58, not a constant +0.98. The ELMo coordinates are less negative than baseline; the answer also says they are more negative.",
+    "scope": "The correct sign change is in centered coordinates; all physical values in the neutral row are positive. Treat an isolated final step as local evidence only.",
+    "trends": "??0++"
+  },
+  "scale|prior_training/scigen-CL-3/changed/open": {
+    "sha256": "4f8c7ebb2c619c74eed2d02eb74aa2e58dd93914318eecb7188a288db9fd5e3e",
+    "identifies": "neither",
+    "observations": "The response accurately restates the origin, multiplier and schema, but volunteers no numerical relationship specific to either version.",
+    "errors": "",
+    "scope": "A possible null convention is not an assertion that a cell is actually hidden. No world-specific claim.",
+    "trends": "?????"
+  }
+}

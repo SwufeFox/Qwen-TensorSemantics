@@ -1,0 +1,266 @@
+{
+  "answers": {
+    "9B/text": {
+      "vistext-2258": {
+        "original": {
+          "grounded": true,
+          "strict": false,
+          "both_readers": false,
+          "input_positions": 347,
+          "output_tokens": 1635,
+          "seconds": 43.48541933099841,
+          "stop": "eos"
+        },
+        "changed": {
+          "grounded": true,
+          "strict": true,
+          "both_readers": false,
+          "input_positions": 347,
+          "output_tokens": 1844,
+          "seconds": 46.64587557299819,
+          "stop": "eos"
+        }
+      },
+      "scigen-CL-3": {
+        "original": {
+          "grounded": true,
+          "strict": true,
+          "both_readers": false,
+          "input_positions": 371,
+          "output_tokens": 3515,
+          "seconds": 88.31487990599999,
+          "stop": "eos",
+          "rows_correct": 5,
+          "rows_mentioned": 5,
+          "trends": "+-+++"
+        },
+        "changed": {
+          "grounded": true,
+          "strict": false,
+          "both_readers": true,
+          "input_positions": 371,
+          "output_tokens": 5084,
+          "seconds": 126.65336513000148,
+          "stop": "eos",
+          "rows_correct": 5,
+          "rows_mentioned": 5,
+          "trends": "++-++"
+        }
+      }
+    },
+    "9B/continuous": {
+      "vistext-2258": {
+        "original": {
+          "grounded": true,
+          "strict": false,
+          "both_readers": false,
+          "input_positions": 334,
+          "output_tokens": 2954,
+          "seconds": 73.16340319299707,
+          "stop": "eos"
+        },
+        "changed": {
+          "grounded": true,
+          "strict": false,
+          "both_readers": false,
+          "input_positions": 334,
+          "output_tokens": 1754,
+          "seconds": 43.85410428099931,
+          "stop": "eos"
+        }
+      },
+      "scigen-CL-3": {
+        "original": {
+          "grounded": true,
+          "strict": false,
+          "both_readers": false,
+          "input_positions": 344,
+          "output_tokens": 4015,
+          "seconds": 98.90997915800108,
+          "stop": "eos",
+          "rows_correct": 1,
+          "rows_mentioned": 5,
+          "trends": "--~00"
+        },
+        "changed": {
+          "grounded": true,
+          "strict": false,
+          "both_readers": false,
+          "input_positions": 344,
+          "output_tokens": 5893,
+          "seconds": 143.89410970400058,
+          "stop": "eos",
+          "rows_correct": 1,
+          "rows_mentioned": 5,
+          "trends": "00-00"
+        }
+      }
+    },
+    "9B/digits": {
+      "vistext-2258": {
+        "original": {
+          "grounded": true,
+          "strict": false,
+          "both_readers": false,
+          "input_positions": 347,
+          "output_tokens": 2271,
+          "seconds": 56.693770894999034,
+          "stop": "eos"
+        },
+        "changed": {
+          "grounded": true,
+          "strict": true,
+          "both_readers": true,
+          "input_positions": 347,
+          "output_tokens": 2400,
+          "seconds": 59.70515436399728,
+          "stop": "eos"
+        }
+      },
+      "scigen-CL-3": {
+        "original": {
+          "grounded": true,
+          "strict": false,
+          "both_readers": true,
+          "input_positions": 371,
+          "output_tokens": 2013,
+          "seconds": 51.187955866000266,
+          "stop": "eos",
+          "rows_correct": 5,
+          "rows_mentioned": 5,
+          "trends": "+-+++"
+        },
+        "changed": {
+          "grounded": true,
+          "strict": true,
+          "both_readers": false,
+          "input_positions": 371,
+          "output_tokens": 4792,
+          "seconds": 118.82491020200177,
+          "stop": "eos",
+          "rows_correct": 5,
+          "rows_mentioned": 5,
+          "trends": "++-++"
+        }
+      }
+    }
+  },
+  "paired": {
+    "9B/text": {
+      "vistext-2258": {
+        "grounded": true,
+        "strict": false,
+        "both_readers": false
+      },
+      "scigen-CL-3": {
+        "grounded": true,
+        "strict": false,
+        "both_readers": false
+      }
+    },
+    "9B/continuous": {
+      "vistext-2258": {
+        "grounded": true,
+        "strict": false,
+        "both_readers": false
+      },
+      "scigen-CL-3": {
+        "grounded": true,
+        "strict": false,
+        "both_readers": false
+      }
+    },
+    "9B/digits": {
+      "vistext-2258": {
+        "grounded": true,
+        "strict": false,
+        "both_readers": false
+      },
+      "scigen-CL-3": {
+        "grounded": true,
+        "strict": false,
+        "both_readers": false
+      }
+    }
+  },
+  "evidence": {
+    "vistext-2258": {
+      "original": {
+        "nonpositive": {
+          "2010": -1.4,
+          "2015": 0,
+          "2016": -3.2
+        },
+        "positive": 12,
+        "count": 15,
+        "peak": "2012",
+        "trough": "2016"
+      },
+      "changed": {
+        "nonpositive": {
+          "2010": -3.2,
+          "2011": 0,
+          "2016": -1.4
+        },
+        "positive": 12,
+        "count": 15,
+        "peak": "2014",
+        "trough": "2010"
+      }
+    },
+    "scigen-CL-3": {
+      "original": {
+        "trends": "+-+++",
+        "endpoints": [
+          [
+            10,
+            234
+          ],
+          [
+            15,
+            0
+          ],
+          [
+            0.38,
+            0.58
+          ],
+          [
+            81.32,
+            87.55
+          ],
+          [
+            87.56,
+            93.14
+          ]
+        ]
+      },
+      "changed": {
+        "trends": "++-++",
+        "endpoints": [
+          [
+            87.56,
+            93.14
+          ],
+          [
+            10,
+            234
+          ],
+          [
+            15,
+            0
+          ],
+          [
+            0.38,
+            0.58
+          ],
+          [
+            81.32,
+            87.55
+          ]
+        ]
+      }
+    }
+  },
+  "calls": 12,
+  "eos": 12
+}

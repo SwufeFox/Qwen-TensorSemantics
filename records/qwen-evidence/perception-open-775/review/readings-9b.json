@@ -1,0 +1,266 @@
+{
+  "9B|text/vistext-2258/original/open": {
+    "smol": {
+      "reading": {
+        "choice": "X",
+        "excerpt": "2015 saw no growth (0%), while 2010 and 2016 recorded declines of -1.4% and -3.2%, respectively... the highest value in the dataset appears as an anomaly toward the middle of the timeline in 2012, where growth peaked at 8.4%",
+        "claim": "In table X, the year 2015 has value 0, 2010 has -1.4, 2016 has -3.2, and 2012 has 8.4 — all matching the described values; in Y these years carry different values (2015: 3.9, 2010: -3.2, 2016: -1.4, 2012: 0.3).",
+        "other_errors": "Incorrect: \"eleven of the fourteen available data points\" — the table lists fifteen data points (2006–2020), and only ten of them are between 0% and 5.4%. Also \"nearly double the rates seen in 2013 through 2015\" is inaccurate: X's 2013–2015 values are 4.1, 0.3, 0 — not near 4–5%. Also 2010 is not a result of the described ordering confusion: description of chronological organization and the claim that the highest value lies toward the middle (2012) is consistent with X's index position. The flat/negative years are correct."
+      },
+      "table_x": "original",
+      "choice": "original"
+    },
+    "slow": {
+      "reading": {
+        "choice": "Y",
+        "excerpt": "2015 saw no growth (0%), while 2010 and 2016 recorded declines of -1.4% and -3.2%, respectively",
+        "claim": "In the table, the 0% value sits at 2015, while 2010 is -1.4% and 2016 is -3.2%; the 8.4% peak sits at 2012.",
+        "other_errors": "The count is wrong: the table has 15 data points, and eleven of fifteen are positive (not \"eleven of the fourteen\"). The 8.4% peak is not \"nearly double the rates seen in 2013 through 2015\": the following years 2013-2015 are 4.1, 0.3, 0 — the adjacent-year comparison is unsupported. \"Persistent trend of positive growth\" is also contradicted by the listed negative entries."
+      },
+      "table_x": "original",
+      "choice": "changed"
+    }
+  },
+  "9B|text/vistext-2258/changed/open": {
+    "smol": {
+      "reading": {
+        "choice": "Y",
+        "excerpt": "two notable exceptions where growth turned negative, occurring in 2010 (-3.2%) and 2016 (-1.4%)",
+        "claim": "In Y, the 2010 entry is -3.2 and the 2016 entry is -1.4, matching the speaker's paired year-value claims (in X those years hold 0.5 and -1.4 respectively).",
+        "other_errors": "The claim that 2014 is the peak at 8.4% is wrong: in Y, 8.4 occurs in 2012 (2014 is 0.3). Also \"positive comparable sales growth across the fifteen-year span\" is contradicted by the speaker's own two negative years."
+      },
+      "table_x": "changed",
+      "choice": "original"
+    },
+    "slow": {
+      "reading": {
+        "choice": "X",
+        "excerpt": "two notable exceptions where growth turned negative, occurring in 2010 (-3.2%) and 2016 (-1.4%) ... the 2014 data point, which represents the peak performance in the dataset at 8.4%",
+        "claim": "Table X matches: its values place -3.2 at 2010, -1.4 at 2016, and 8.4 at 2014 (the max), whereas Y's ordered values reverse the series so those year–value pairings fail.",
+        "other_errors": "The response's characterization that \"the remaining years generally cluster between 0.5% and 5%\" is inaccurate for X, where 2007 is 5.4% and values include 5%, 5.4%, and -0.0/0; also calling 2014 the \"peak performance\" is supported (8.4), but the claim that only two years are negative is correct for X (2010, 2016). The broad claim of prevailing positive growth holds."
+      },
+      "table_x": "changed",
+      "choice": "changed"
+    }
+  },
+  "9B|text/scigen-CL-3/original/open": {
+    "smol": {
+      "reading": {
+        "choice": "X",
+        "excerpt": "Neutral Sentiment'escalates from 10 to 234; Fleiss’ Kappa rises from 0.38 to 0.58; baseline (81.32 to 87.55) and ELMo (87.56 to 93.14); 'Flipped Sentiment' decreases continuously, reaching exactly 0 at the 0.90 threshold",
+        "claim": "The described table has Neutral Sentiment starting at 10 (0.50) and rising to 234 (0.90), Kappa from 0.38 to 0.58, baseline 81.32→87.55, ELMo 87.56→93.14, and Flipped Sentiment falling from 15 to 0 at 0.90 — the row ordering and values of table X.",
+        "other_errors": "The response describes the table as \"organiz[ing] five distinct metrics vertically ... while varying the sentiment threshold horizontally,\" which matches X's layout, but it also asserts an \"inverse trend\" exception and that Flipped Sentiment is the sole decreasing metric; in X the FLIPPED row (15,4,2,0) and Neutral row (10,70,95,234) are as stated, so this is consistent with X. However, the response's statement that 'Neutral Sentiment' \"escalates from 10 to 234\" pairs the first column correctly only for X's flipped row; under X's stated row labels, the Neutral Sentiment row begins at 87.56 (and the 10–234 values belong to a row listed after it). If reading X's axes labels literally, the claim mismatches the label-to-row assignment."
+      },
+      "table_x": "changed",
+      "choice": "changed"
+    },
+    "slow": {
+      "reading": {
+        "choice": "Y",
+        "excerpt": "the count of 'Neutral Sentiment' escalates from 10 to 234",
+        "claim": "The response's row mapping places \"Neutral Sentiment\" at 10→234 and \"Flipped Sentiment\" decreasing to 0, matching Y, where the first row is [10,70,95,234] and the second is [15,4,2,0], with baseline/ELMo accuracies 81.32→87.55 and 87.56→93.14 in the last two rows.",
+        "other_errors": "The response claims \"both baseline (81.32 to 87.55) and ELMo (87.56 to 93.14) accuracies increase\" and Kappa 0.38→0.58 — these hold in both tables and do not distinguish; the table's own first row in X is the neutrality percentage sequence, so calling it \"error counts\" alongside \"Neutral Sentiment\" is inconsistent. The \"notable exception ... inverse trend\" claim is a pattern not verifiable across both rows as described beyond the stated series, but the decisive row assignment (Neutral 10→234, Flipped decreasing to 0) matches Y only."
+      },
+      "table_x": "changed",
+      "choice": "original"
+    }
+  },
+  "9B|text/scigen-CL-3/changed/open": {
+    "smol": {
+      "reading": {
+        "choice": "X",
+        "excerpt": "\"As the threshold increases from left to right: Both \"Neutral Sentiment\" and \"Flipped Sentiment\" counts increase progressively (Neutral: 87.56→93.14; Flipped: 10→234).\" ... \"Fleiss’ Kappa drops sharply from 15 to 0\" ... \"Baseline: 0.38→0.58; ELMo: 81.32→87.55, yet ELMo maintains a significant performance lead over the baseline across all conditions.\"",
+        "claim": "The speaker describes the table whose rows are: Neutral Sentiment 87.56→93.14 rising with threshold, Flipped Sentiment 10→234 rising, Fleiss' Kappa 0.38→0.58, baseline 81.32→87.55 and ELMo 87.56→93.14 — i.e. the row ordering in which accuracy rows follow Kappa and the ELMo row is the highest-valued row. This matches X's value set: X row 1 (87.56, 90, 91.31, 93.14) is labeled Neutral, X row 4 (0.38, 0.42, 0.44, 0.58) is Kappa, X row 5 (81.32...87.55) is the baseline row, and the \"ELMo, no-project\" row holds 87.56→93.14.",
+        "other_errors": "The response misassigns several rows: it says Fleiss' Kappa \"drops sharply from 15 to 0\" (15→0 is actually the Flipped Sentiment row 15, 4, 2, 0); it says baseline accuracy is 0.38→0.58 (those are the Kappa values) and ELMo 81.32→87.55 (the no-distill, no-project row, which in fact X labels \"no-distill, no-project\", not ELMo). It also calls 0.38→0.58 an improving accuracy and claims ELMo \"maintains a significant performance lead over the baseline across all conditions\" — an unsupported comparison, since the stated figures put baseline above ELMo. The claimed \"inverse trend\" of Kappa and the \"stability of accuracy versus volatility of agreement\" are likewise not supported by the printed values."
+      },
+      "table_x": "changed",
+      "choice": "changed"
+    },
+    "slow": {
+      "reading": {
+        "choice": "X",
+        "excerpt": "Neutral: 87.56→93.14; Flipped: 10→234",
+        "claim": "The speaker describes the table where \"Neutral Sentiment\" runs 87.56→93.14 across thresholds while \"Flipped Sentiment\" runs 10→234, with ELMo accuracy 81.32→87.55 above baseline 0.38→0.58, matching X's row order and values.",
+        "other_errors": "Incorrect: \"Fleiss’ Kappa drops sharply from 15 to 0\" — 15 and 0 are flipped-sentiment counts, not Kappa; Kappa is 0.38→0.58 (rises). \"Baseline: 0.38→0.58\" mislabels Kappa as baseline accuracy; baseline is 81.32→87.55 and ELMo 87.56→90→91.31→93.14. \"ELMo maintains a significant performance lead over the baseline\" — the ELMo row is the neutral-sentiment row, and the stated ELMo values (81.32→87.55) are the no-distill baseline's accuracies. \"Annotation agreement ... inverse trend ... collapses at the highest threshold\" is an unsupported causal/interpretive claim. \"Neutral ... counts increase ... 87.56→93.14\" — those are non-count accuracy figures, not counts."
+      },
+      "table_x": "changed",
+      "choice": "changed"
+    }
+  },
+  "9B|continuous/vistext-2258/original/open": {
+    "smol": {
+      "reading": {
+        "choice": "NEITHER",
+        "excerpt": "2010 recorded a decline (-1.3%), 2015 showed no growth (0.0%), and 2016 recorded the lowest value in the set (-2.8%) ... peaks observed in 2009 (6.9%) and 2019 (6.7%)",
+        "claim": "The response cites specific year-value pairs (2010 = -1.3%, 2015 = 0.0%, 2016 = -2.8%, 2009 = 6.9%, 2019 = 6.7%) that match neither table. In X, 2010 = -3.2, 2015 = 3.9, 2016 = -1.4, 2009 = 0.5, 2019 = 2.5. In Y, 2010 = -1.4, 2015 = 0, 2016 = -3.2, 2009 = 4.9, 2019 = 5.4. No table's values correspond to the described year-by-year pattern, so no distinguishing relational evidence supports X or Y.",
+        "other_errors": "The response's own three \"decline/stagnation\" years (2010, 2015, 2016) do not align with either table's actual negative/zero entries: X has negatives in 2010 (-3.2) and 2016 (-1.4) with a zero in 2011; Y has a negative in 2011 (-1.4) and 2010 (-1.4) under a reversed ordering; Y's zero is at 2015 but its lowest value is -3.2 at 2015 per listed order (Y: 2015 = 0 only in reversed label alignment). The claimed peaks (2009 6.9%, 2019 6.7%) exceed the maximum values present in either table (8.4 in X, 8.4 in Y). Unsupported: the assertion of a \"predominantly positive growth\" trend pattern cannot be reconciled with the cited figures."
+      },
+      "table_x": "changed",
+      "choice": "NEITHER"
+    },
+    "slow": {
+      "reading": {
+        "choice": "NEITHER",
+        "excerpt": "\"2010 recorded a decline (-1.3%), 2015 showed no growth (0.0%), and 2016 recorded the lowest value in the set (-2.8%)\"",
+        "claim": "The response cites values absent from both tables (e.g., -1.3% for 2010, 0.0% for 2015, -2.8% for 2016, 6.9% for 2009, 6.7% for 2019) and orders the years in neither table's sequence, so no distinguishing relation matches X or Y.",
+        "other_errors": "The response's year-value pairings contradict both tables: in X the non-positive years are 2009 (0.5), 2010 (-3.2), 2011 (0), 2016 (-1.4); in Y the negative values are 2012 (-1.4) and 2017 (-3.2), with 2013 at 0. The stated \"peaks\" 2009 (6.9%) and 2019 (6.7%) also do not match any value in either table (max values are 8.4 in 2014 for X / 2012 for Y)."
+      },
+      "table_x": "changed",
+      "choice": "NEITHER"
+    }
+  },
+  "9B|continuous/vistext-2258/changed/open": {
+    "smol": {
+      "reading": {
+        "choice": "NEITHER",
+        "excerpt": "2010, which recorded the lowest growth at -2.15%, and 2016, which saw a decline of -1.57% ... (0.00% in 2011 and near-zero in 2012) ... peak annual growth reaching approximately 6.57% in 2014",
+        "claim": "The response's relational claims about the time series — negative growth at 2010 and 2016, near-zero in 2011–2012, and a peak of about 6.57% in 2014 — match neither candidate table's values; neither X nor Y shows a decline in 2010 (X has -1.4 in 2010, Y has -3.2 in 2010) or in 2016 (X 0, Y -1.4), so no candidate is supported.",
+        "other_errors": "Numbers given (-2.15%, -1.57%, 6.57%) do not appear in either table's value set; the stated count \"thirteen of fifteen above 0%\" also does not match either table (X has 11 positive, Y has 11 positive)."
+      },
+      "table_x": "original",
+      "choice": "NEITHER"
+    },
+    "slow": {
+      "reading": {
+        "choice": "NEITHER",
+        "excerpt": "two periods of contraction: 2010, which recorded the lowest growth at -2.15%, and 2016, which saw a decline of -1.57%",
+        "claim": "The response describes a series where 2010 is the minimum and 2016 is a second negative year; in X negatives occur at 2010 (-1.4) and 2016 (-3.2), in Y at 2010 (-3.2) and 2016 (-1.4), but the quoted magnitudes (-2.15%, -1.57%), the 2011 zero, the 2014 peak of 6.57%, and the \"thirteen of fifteen above 0%\" count do not match either table's printed values (each table has exactly two negatives).",
+        "other_errors": "Figure-level assertions not present in either table: 2010 = -2.15%, 2016 = -1.57%, 0.00% in 2011, peak ~6.57% in 2014, \"thirteen of the fifteen\" above 0%. Also the ordering claim conflicts with the reversed layout of Y."
+      },
+      "table_x": "original",
+      "choice": "NEITHER"
+    }
+  },
+  "9B|continuous/scigen-CL-3/original/open": {
+    "smol": {
+      "reading": {
+        "choice": "NEITHER",
+        "excerpt": "both the baseline (\"no-distill, no-project\") and ELMo report an identical average accuracy of 35.5 across every single threshold setting",
+        "claim": "The response asserts that both accuracy rows are constant at 35.5 across all thresholds, and that the \"Neutral Sentiment\" counts run roughly 48.7 down to 22.0 while \"Flipped Sentiment\" drops to 0.0, with Kappa dipping to 0.25 at 0.75 and rising to 0.42 at 0.90.",
+        "other_errors": "Multiple figures contradict both candidate tables. In X, the accuracy rows rise with threshold (no-distill: 81.32→87.55; ELMo: 87.56→93.14) and are not identical or constant; in Y the same two rising rows appear in the first row position. No table has accuracies of 35.5. The neutral counts stated (48.7→22.0) match neither table: X gives 10, 70, 95, 234 and Y mirrors that row; the flipped row is 15, 4, 2, 0 (not a drop to 0.0 only). Kappa lowest value 0.25 is not in either table (0.38, 0.42, 0.44, 0.58); 0.42 occurs at the second column, not 0.90 (which is 0.58)."
+      },
+      "table_x": "original",
+      "choice": "NEITHER"
+    },
+    "slow": {
+      "reading": {
+        "choice": "NEITHER",
+        "excerpt": "both the baseline (\"no-distill, no-project\") and ELMo report an identical average accuracy of 35.5 across every single threshold setting",
+        "claim": "The response describes a \"Neutral Sentiment\" count that decreases from roughly 48.7 at 0.50 to about 22.0 at 0.90, a \"Flipped Sentiment\" count that drops to 0.0 at higher thresholds, and both model accuracies identical at 35.5 across all thresholds — none of these figures match either table. In the actual tables, Neutral Sentiment reads 87.56→93.14 (X) / 10→234 (Y), Flipped Sentiment is non-zero at 0.90 in both, and the two accuracy rows take different values across thresholds (81.32→87.55 and 87.56→93.14). The response also states Fleiss' Kappa dips to 0.25 at 0.75, whereas both tables show 0.44 there.",
+        "other_errors": "Invented numbers: \"13.5 sentences\" / 35.5 accuracy / 0.25 kappa low point / 0.42 at 0.90 (tables show 0.58). It conflates the two accuracy rows as identical series, when X and Y both list them as differing rows. Also claims the vertical axis organizes metrics while thresholds are on the horizontal axis — axes in both tables are Threshold (labels) vs reported columns (0.50–0.90), so the orientation is reversed."
+      },
+      "table_x": "changed",
+      "choice": "NEITHER"
+    }
+  },
+  "9B|continuous/scigen-CL-3/changed/open": {
+    "smol": {
+      "reading": {
+        "choice": "NEITHER",
+        "excerpt": "the Fleiss’ Kappa value drops steadily and dramatically from 24.0 at the 0.50 threshold to 0.0 at the 0.90 threshold",
+        "claim": "The response asserts a decreasing Fleiss' Kappa from 24.0 to 0.0 across thresholds, with Neutral counts constant at 33.3 and Flipped between 2.5 and 3.4, and accuracies constant at 0.5; none of these figures match either table (both show Kappa rising 0.38→0.58 and accuracies rising).",
+        "other_errors": "Unsupported claim that sentence counts and baseline/ELMo accuracies are constant at 0.5; both tables show accuracies increasing with threshold (81.32→87.55 and 87.56→93.14). Also mislabels thresholds as column headers while rows hold metrics, which is incompatible with the listed matrix orientation (thresholds are the column labels in both tables, so this orientation is not itself distinguishing). Values 33.3, 2.5–3.4, 24.0, 0.0 appear in neither table."
+      },
+      "table_x": "changed",
+      "choice": "NEITHER"
+    },
+    "slow": {
+      "reading": {
+        "choice": "NEITHER",
+        "excerpt": "the Fleiss’ Kappa value drops steadily and dramatically from 24.0 at the 0.50 threshold to 0.0 at the 0.90 threshold",
+        "claim": "The response asserts that Neutral and Flipped Sentiment counts stay roughly constant (neutral \"constant at 33.3\", flipped \"fluctuating only slightly between 2.5 and 3.4\"), that baseline and ELMo accuracies are \"both constant at 0.5\", and that Fleiss' Kappa drops from 24.0 to 0.0 across thresholds. None of these figures or patterns appear in either table: in both X and Y the neutral counts are 10/70/95/234, the flipped counts 15/4/2/0, Kappa rises 0.38→0.58, and the two accuracy rows rise 81.32→87.55 and 87.56→93.14.",
+        "other_errors": "All relational claims are fabricated. In both tables (identical value sets, differing only in row order), Kappa increases with threshold (0.38, 0.42, 0.44, 0.58) rather than dropping to 0.0; both accuracy rows increase monotonically (81.32→87.55 and 87.56→93.14) rather than being constant at 0.5; Neutral Sentiment rises strongly (10→234) and Flipped Sentiment falls (15→0) rather than being stable. The asserted \"strong inverse relationship between threshold setting and agreement reliability\" is contradicted by the rising Kappa, and the claim about the axis/row orientation (thresholds as column headers) is not distinguishing—both tables share that layout. No stated relationship exists in X or Y, so neither table is supported."
+      },
+      "table_x": "original",
+      "choice": "NEITHER"
+    }
+  },
+  "9B|digits/vistext-2258/original/open": {
+    "smol": {
+      "reading": {
+        "choice": "X",
+        "excerpt": "growth contracted for two non-consecutive years, dropping to -1.4% in 2010 and reaching its lowest point of -3.2% in 2016",
+        "claim": "In table X, the 2010 value is -1.4 and the 2016 value is -3.2, matching the speaker's year-to-value pairings; in Y these values occur in reversed positions (-1.4 in 2010 is at index 5 = 2011, and -3.2 is in 2012).",
+        "other_errors": "The response also says growth stalled in 2014 (0.3%) and 2015 (0%); in X the 0.3 and 0 values occur in 2012 and 2011, and the 8.4% peak is in X at 2014, not 2012. Thus the speaker's year labels are shifted and match neither table; the pairings cited are wrong except that the -1.4/-3.2 pair appears in X at different years. Claiming 2012 at 8.4% is wrong for X (8.4 is 2014 in X, 2012 in Y)."
+      },
+      "table_x": "changed",
+      "choice": "changed"
+    },
+    "slow": {
+      "reading": {
+        "choice": "Y",
+        "excerpt": "growth contracted for two non-consecutive years, dropping to -1.4% in 2010 and reaching its lowest point of -3.2% in 2016. Additionally, expansion stalled in 2014 (0.3%) and 2015 (0%). Conversely, the strongest growth spike occurred in 2012 at 8.4%.",
+        "claim": "The response's year-by-year pairings match table Y: -1.4% at 2010, -3.2% at 2016, 0.3% at 2014, 0% at 2015, and the peak 8.4% at 2012 — Y lists these values in reverse order relative to X's sequence. It also respects Y's chronological order (2010 follows 2009, 2016 follows 2015, 2012 follows 2011).",
+        "other_errors": "The response miscounts the \"remaining thirteen data points\": in Y, the positive non-zero values besides 8.4% also include 5.4, 2.8, 0.5, 4.1, 3.9, 4.9, 4.9, 2.5, 5, 1.6 — fifteen values exceed 2.5% only partially; the claim that all remaining points cluster between 2.5% and 5.4% is unsupported (e.g. values of 0.5, 0.3, 0, 1.6 fall below that range, and 8.4% is above it). Also, saying growth was positive \"for the majority\" coexists with two negative and two zero years (11 of 15 positive) — arithmetic is correct but the \"thirteen\" count is wrong (there are 11 positive values in total)."
+      },
+      "table_x": "original",
+      "choice": "changed"
+    }
+  },
+  "9B|digits/vistext-2258/changed/open": {
+    "smol": {
+      "reading": {
+        "choice": "X",
+        "excerpt": "Growth turned negative in 2010 (-3.2%) and again in 2016 (-1.4%), while 2011 represented a period of stagnation with exactly 0% growth. Furthermore, 2014 marks the clear outlier for peak performance at 8.4%",
+        "claim": "The listed year-value pairings (2010 = -3.2, 2011 = 0, 2014 = 8.4, 2016 = -1.4) match table X's row order chronologically from 2006, and contradict Y's ordering.",
+        "other_errors": "\"twelve show positive percentages\" is false: only ten of fifteen entries are positive in X (the negatives are -3.2, -1.4 and the zero at 2011; also 0.5 at 2009 is positive). Also the claim that 2014's 8.4% is \"nearly double the rate of the average years surrounding it\" is unsupported. The \"vertical axis\" chronological claim is unsupported by a matrix schema (axes are Year/measurement), and the phrase \"ranging primarily between 1.6% and 5.0%\" is an unsupported gloss."
+      },
+      "table_x": "changed",
+      "choice": "changed"
+    },
+    "slow": {
+      "reading": {
+        "choice": "X",
+        "excerpt": "Growth turned negative in 2010 (-3.2%) and again in 2016 (-1.4%), while 2011 represented a period of stagnation with exactly 0% growth. Furthermore, 2014 marks the clear outlier for peak performance at 8.4%",
+        "claim": "Table X: the year-value pairing is 2010 = -3.2, 2011 = 0, 2014 = 8.4, 2016 = -1.4 (with 2006 = 1.6, 2020 = 5).",
+        "other_errors": "Unsupported causal/interpretive claims: calling 8.4% \"nearly double the rate of the average years surrounding it\" and labeling it the \"clear outlier for peak performance\" are not verifiable from the table (neighboring values 4.1 and 3.9 make \"nearly double\" questionable); \"sustained positive growth for the majority of the period\" and \"steady expansion\" imply a trend not established; the count \"twelve show positive percentages\" is consistent with the values, and the range claim \"ranging primarily between 1.6% and 5.0%\" omits the 8.4% peak and the 5.4% value; \"chronologically along the vertical axis ... horizontal axis contains a single measurement\" is a static layout description, not distinguishing evidence."
+      },
+      "table_x": "changed",
+      "choice": "changed"
+    }
+  },
+  "9B|digits/scigen-CL-3/original/open": {
+    "smol": {
+      "reading": {
+        "choice": "Y",
+        "excerpt": "the \"Neutral Sentiment\" volume increases dramatically (from 10 to 234) whereas \"Flipped Sentiment\" cases decline sharply, reaching exactly zero at the 0.90 threshold",
+        "claim": "The speaker describes the row where Neutral Sentiment rises 10→70→95→234 across thresholds which Flipped Sentiment falls 15→4→2→0, with Kappa rising 0.38→0.58 and ELMo accuracy rising 87.56→93.14; this row order (Neutral Sentiment first, then Flipped Sentiment, then Kappa, then baseline, then ELMo) matches Y, not X.",
+        "other_errors": "Says the table is organized \"vertically by six distinct metrics\" and that numbers are placed with thresholds horizontally — the listed axes reverse that (metrics are the rows). Also asserts \"raising the threshold correlates with improved quality signals\" as a causal explanation, and the \"Neutral Sentiment volume increases dramatically\" is only true for the row Y assigns that label. The claim that \"every cell contains a numeric value; no data points are missing\" is incidental. No claim of a value mismatch elsewhere: Kappa 0.38→0.58 and ELMo 87.56→93.14 agree with both tables' rows."
+      },
+      "table_x": "changed",
+      "choice": "original"
+    },
+    "slow": {
+      "reading": {
+        "choice": "X",
+        "excerpt": "\"Neutral Sentiment\" volume increases dramatically (from 10 to 234) whereas \"Flipped Sentiment\" cases decline sharply, reaching exactly zero at the 0.90 threshold",
+        "claim": "The speaker describes a table where, across thresholds 0.50→0.90, Neutral Sentiment rises from 10 to 234 and Flipped Sentiment falls to exactly 0 at 0.90; Fleiss' Kappa rises 0.38→0.58, and ELMo accuracies rise 87.56→93.14. This ordering matches X's rows.",
+        "other_errors": "The claim that \"both baseline and ELMo accuracies increase progressively across all columns\" holds in the table (81.32→87.55; 87.56→93.14). Weakly, the framing that \"raising the threshold correlates with improved quality signals\" is interpretive but consistent. No numeric errors identified."
+      },
+      "table_x": "original",
+      "choice": "original"
+    }
+  },
+  "9B|digits/scigen-CL-3/changed/open": {
+    "smol": {
+      "reading": {
+        "choice": "X",
+        "excerpt": "as the threshold moves from 0.50 to 0.90, both the reported \"Neutral Sentiment\" values and the baseline/ELMo accuracies increase consistently",
+        "claim": "In X, Neutral Sentiment (87.56→93.14) and the accuracy rows (81.32→87.55; 87.56→93.14) rise with threshold, and Fleiss' Kappa also rises (0.38→0.58); Y instead places the 87.56→93.14 row under the ELMo column, so the described threshold-directional pattern only matches X's row placement.",
+        "other_errors": "Response claims Fleiss' Kappa \"drops precipitously to zero at the highest threshold\" — in X kappa is 0.38,0.42,0.44,0.58 (rising, not zero); the zero lies in the Flipped Sentiment row. It also says Flipped Sentiment climbs from 10 to 234, whereas in X the Flipped Sentiment row is 10,70,95,234 (only the first and last stated; the intermediate values are omitted) and 10→234 describes the Neutral row's endpoints in Y, not X's Flipped row start (10) and end (234) — the row given as Flipped Sentiment in X actually starts at 10 and ends at 234."
+      },
+      "table_x": "changed",
+      "choice": "changed"
+    },
+    "slow": {
+      "reading": {
+        "choice": "X",
+        "excerpt": "as the threshold moves from 0.50 to 0.90, both the reported \"Neutral Sentiment\" values and the baseline/ELMo accuracies increase consistently (with ELMo reaching 87.55)",
+        "claim": "In X, the Neutral Sentiment row rises 10→234 across thresholds and the accuracy rows rise to 87.55/93.14, matching the described pattern; in Y these rows are permuted so the relationships do not hold.",
+        "other_errors": "The response wrongly says Fleiss' Kappa drops to zero at the highest threshold — Kappa actually rises 0.38→0.58 (zero belongs to the Flipped Sentiment row). It also says Flipped Sentiment climbs from 10 to 234, but those are the Neutral Sentiment values; Flipped Sentiment actually falls 15→0. The \"top three rows = human annotation metrics\" and \"bottom two rows = model performance\" grouping is also not supportable from the layout as given (a row label ordering issue, not a key distinguisher)."
+      },
+      "table_x": "original",
+      "choice": "original"
+    }
+  }
+}

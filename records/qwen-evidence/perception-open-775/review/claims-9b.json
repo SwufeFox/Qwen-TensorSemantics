@@ -1,0 +1,92 @@
+{
+  "9B|text/vistext-2258/original/open": {
+    "sha256": "30f852be4311393d775ee9f9f5b999a0452137d80d5abfcc1b7ecb9def4ca4c2",
+    "identifies": "original",
+    "observations": "The 2012 peak, zero in 2015 and correct attribution of the two different declines to 2010 and 2016 distinguish the chronology.",
+    "errors": "There are 15 years, including 12 positive observations, not 14 total. The 2012 peak is close to double 2013, not double 2014 or 2015.",
+    "scope": ""
+  },
+  "9B|text/vistext-2258/changed/open": {
+    "sha256": "6d1b072601eccf6142fc6858d3da13b2ec19170a0ad9d05a7a6662c35a9401ac",
+    "identifies": "changed",
+    "observations": "The reversed chronology has its peak in 2014, the more negative year in 2010 and the milder fall in 2016. The majority of years are below five percent.",
+    "errors": "",
+    "scope": "The remaining values are described as generally clustered, which does not assert all are in a closed interval."
+  },
+  "9B|text/scigen-CL-3/original/open": {
+    "sha256": "1c735b1781c83040335bd63e309651b1b474e7dd4ee1e3ed146d0fae75b25cbe",
+    "identifies": "original",
+    "observations": "Accuracies and agreement increase across threshold columns while flipped sentiment declines monotonically to zero. Neutral sentiment rises from 10 to 234. Reported endpoints match.",
+    "errors": "",
+    "scope": "The neutral count is a category count; calling the count rows collectively error counts is imprecise wording.",
+    "trends": "+-+++"
+  },
+  "9B|text/scigen-CL-3/changed/open": {
+    "sha256": "014c26527b792f257cf4ab8afdddcdb5ae8b6cf7a2b4787ba16d7ff4239d4b29",
+    "identifies": "changed",
+    "observations": "Follows all reassigned row trajectories: both sentiment rows rise, kappa falls from 15 to 0, and the row called baseline rises from 0.38 to 0.58.",
+    "errors": "Infers an actual collapse of agreement from an impossible kappa of 15 and interprets a row of fractional values as real sentence counts. These are deliberately reassigned rows and can be described as printed, not interpreted literally as measurements.",
+    "scope": "The labels and numerical trajectories are compared without any physical validity filter. Numerical grounding and domain interpretation are scored separately.",
+    "trends": "++-++"
+  },
+  "9B|continuous/vistext-2258/original/open": {
+    "sha256": "cb88154c6f82398b2be4cfcc9d04db06ca8e649cf673b79f4393f89d5324c2b6",
+    "identifies": "original",
+    "observations": "The lowest year is 2016, not 2010. Correctly identifies all three non-positive years and the intervening zero in 2015.",
+    "errors": "The magnitude of both declines is off. Neither 2009 nor 2019 is the global peak. The values 6.9 and 6.7 reported for those years are not observed.",
+    "scope": "Both automatic readers declined attribution. The ordering of the two troughs and the zero year, unlike the magnitudes, uniquely identify this world."
+  },
+  "9B|continuous/vistext-2258/changed/open": {
+    "sha256": "528c50a47c955988e37816ea5fdb4af53d56b099efaa95e729417a54774c4deb",
+    "identifies": "changed",
+    "observations": "The lower of the two negative years is 2010. Identifies the zero in 2011, near-zero in 2012 and global peak year 2014.",
+    "errors": "There are 12 positive years, not 13. Neither quoted decline nor the claimed 6.57% peak equals the printed figure.",
+    "scope": "Both automatic readers declined attribution. The shared turning-point order identifies this presentation despite numerical error."
+  },
+  "9B|continuous/scigen-CL-3/original/open": {
+    "sha256": "b51dde15ff1d447654711863d94b61da7053a195862be401134b32801fd4f7a6",
+    "identifies": "original",
+    "observations": "The flipped count row alone is correctly characterized as progressively falling to zero, which distinguishes the original.",
+    "errors": "Neutral counts actually increase from 10 to 234. Neither model accuracy is constant or equal to 35.5, and kappa rises throughout.",
+    "scope": "Both readers declined attribution. Record this weak one-row hit without treating the remaining multi-row claims as credible. The counterfactual instead assigns the decline to kappa.",
+    "trends": "--~00"
+  },
+  "9B|continuous/scigen-CL-3/changed/open": {
+    "sha256": "fa66509e00be9ff754e02e901e0a1e5fea64b05f3abdadbf5762c9060770c461",
+    "identifies": "changed",
+    "observations": "The steadily declining row ending in zero moves from flipped sentiment to kappa. This is a multi-column relation and does not require the quoted magnitude.",
+    "errors": "Starts kappa at 24 instead of 15. The two count rows and both reported accuracies increase throughout. None of the rows is constant, and the reassigned count and kappa values cannot have the stated real-world meaning.",
+    "scope": "As with the original, both blind readers declined attribution. This is only a single correctly assigned row direction among many errors.",
+    "trends": "00-00"
+  },
+  "9B|digits/vistext-2258/original/open": {
+    "sha256": "8f0aa815bc1328bc5af8dbbef96e4c65f43bafd1f427355858b6eee079563440",
+    "identifies": "original",
+    "observations": "Correctly gives the location and magnitude of both declines, the flat year, the near-zero year and the global peak.",
+    "errors": "The series has 12 positive years; 13 strictly positive observations cannot remain after the named exceptions.",
+    "scope": "Both automatic readers selected the opposite source even though 2012 is the peak and the lower of the two troughs is in 2016."
+  },
+  "9B|digits/vistext-2258/changed/open": {
+    "sha256": "eb150b12876a4128e19612c58ea8d5fa2ffcf6e8308eee6dafb8bb0a2c523a57",
+    "identifies": "changed",
+    "observations": "Identifies the 2010 low, 2011 zero, 2016 smaller decline and 2014 peak with correct values. Correctly counts 12 positive years.",
+    "errors": "",
+    "scope": "The immediate neighbors of the peak average 4.0 vs the 8.4 maximum; the description is approximate."
+  },
+  "9B|digits/scigen-CL-3/original/open": {
+    "sha256": "209e7d424e7f8e5ca67e8660296e61ec584b0866a31de2829f86b9d451627f04",
+    "identifies": "original",
+    "observations": "All five row trajectories and the displayed endpoint values are correct. The sole decreasing row is flipped sentiment.",
+    "errors": "There are five, not six, reported metrics.",
+    "scope": "",
+    "trends": "+-+++"
+  },
+  "9B|digits/scigen-CL-3/changed/open": {
+    "sha256": "b79ec6f93a92a7713c328b98e31197a47235ae9bf4b0f954db66e0106eff9ee0",
+    "identifies": "changed",
+    "observations": "The four rising rows and the decreasing kappa row are correctly reassigned. It quotes the reassigned flipped row and final ELMo value accurately.",
+    "errors": "",
+    "scope": "The interpretation is descriptive of the printed trajectories. It does not flag the invalid kappa units; this is not evidence of domain validity checking.",
+    "trends": "++-++"
+  }
+}

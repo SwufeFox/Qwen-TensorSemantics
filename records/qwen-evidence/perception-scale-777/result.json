@@ -1,0 +1,239 @@
+{
+  "answers": {
+    "scale/scaled_text": {
+      "scigen-CL-3": {
+        "original": {
+          "grounded": true,
+          "strict": false,
+          "both_readers": false,
+          "input_positions": 464,
+          "output_tokens": 6816,
+          "seconds": 169.07999029100029,
+          "stop": "eos",
+          "rows_correct": 4,
+          "rows_mentioned": 4,
+          "trends": "?-+++"
+        },
+        "changed": {
+          "grounded": true,
+          "strict": false,
+          "both_readers": false,
+          "input_positions": 464,
+          "output_tokens": 5256,
+          "seconds": 128.76649100899886,
+          "stop": "eos",
+          "rows_correct": 4,
+          "rows_mentioned": 4,
+          "trends": "+?-++"
+        }
+      }
+    },
+    "scale/same_weights": {
+      "scigen-CL-3": {
+        "original": {
+          "grounded": true,
+          "strict": false,
+          "both_readers": false,
+          "input_positions": 389,
+          "output_tokens": 3492,
+          "seconds": 84.48456047299987,
+          "stop": "eos",
+          "rows_correct": 0,
+          "rows_mentioned": 0,
+          "trends": "?????"
+        },
+        "changed": {
+          "grounded": true,
+          "strict": false,
+          "both_readers": false,
+          "input_positions": 389,
+          "output_tokens": 5309,
+          "seconds": 128.4979619650003,
+          "stop": "eos",
+          "rows_correct": 2,
+          "rows_mentioned": 5,
+          "trends": "~~~++"
+        }
+      }
+    },
+    "scale/prior_training": {
+      "scigen-CL-3": {
+        "original": {
+          "grounded": true,
+          "strict": false,
+          "both_readers": false,
+          "input_positions": 389,
+          "output_tokens": 4343,
+          "seconds": 104.71075140000175,
+          "stop": "eos",
+          "rows_correct": 2,
+          "rows_mentioned": 3,
+          "trends": "??0++"
+        },
+        "changed": {
+          "grounded": false,
+          "strict": false,
+          "both_readers": false,
+          "input_positions": 389,
+          "output_tokens": 8654,
+          "seconds": 210.82521237999754,
+          "stop": "eos",
+          "rows_correct": 0,
+          "rows_mentioned": 0,
+          "trends": "?????"
+        }
+      }
+    }
+  },
+  "paired": {
+    "scale/scaled_text": {
+      "scigen-CL-3": {
+        "grounded": true,
+        "strict": false,
+        "both_readers": false
+      }
+    },
+    "scale/same_weights": {
+      "scigen-CL-3": {
+        "grounded": true,
+        "strict": false,
+        "both_readers": false
+      }
+    },
+    "scale/prior_training": {
+      "scigen-CL-3": {
+        "grounded": false,
+        "strict": false,
+        "both_readers": false
+      }
+    }
+  },
+  "evidence": {
+    "vistext-2258": {
+      "original": {
+        "nonpositive": {
+          "2010": -1.4,
+          "2015": 0,
+          "2016": -3.2
+        },
+        "positive": 12,
+        "count": 15,
+        "peak": "2012",
+        "trough": "2016"
+      },
+      "changed": {
+        "nonpositive": {
+          "2010": -3.2,
+          "2011": 0,
+          "2016": -1.4
+        },
+        "positive": 12,
+        "count": 15,
+        "peak": "2014",
+        "trough": "2010"
+      }
+    },
+    "scigen-CL-3": {
+      "original": {
+        "trends": "+-+++",
+        "endpoints": [
+          [
+            10,
+            234
+          ],
+          [
+            15,
+            0
+          ],
+          [
+            0.38,
+            0.58
+          ],
+          [
+            81.32,
+            87.55
+          ],
+          [
+            87.56,
+            93.14
+          ]
+        ]
+      },
+      "changed": {
+        "trends": "++-++",
+        "endpoints": [
+          [
+            87.56,
+            93.14
+          ],
+          [
+            10,
+            234
+          ],
+          [
+            15,
+            0
+          ],
+          [
+            0.38,
+            0.58
+          ],
+          [
+            81.32,
+            87.55
+          ]
+        ]
+      }
+    }
+  },
+  "calls": 6,
+  "eos": 6,
+  "geometry": {
+    "original": {
+      "raw": {
+        "outside": 11,
+        "unique_pairs": 20,
+        "max_norm": 20.670991897583008,
+        "median_norm": 9.296085834503174,
+        "nearest_cosine_of_accuracy_values": 0.9996068030595779
+      },
+      "same_weights": {
+        "outside": 0,
+        "unique_pairs": 20,
+        "max_norm": 7.380773544311523,
+        "median_norm": 4.774863958358765,
+        "nearest_cosine_of_accuracy_values": 0.9880062267184258
+      },
+      "prior_training": {
+        "outside": 0,
+        "unique_pairs": 20,
+        "max_norm": 11.167584419250488,
+        "median_norm": 8.463622570037842,
+        "nearest_cosine_of_accuracy_values": 0.9936612546443939
+      }
+    },
+    "changed": {
+      "raw": {
+        "outside": 11,
+        "unique_pairs": 20,
+        "max_norm": 20.670991897583008,
+        "median_norm": 9.296085834503174,
+        "nearest_cosine_of_accuracy_values": 0.9996066465973854
+      },
+      "same_weights": {
+        "outside": 0,
+        "unique_pairs": 20,
+        "max_norm": 7.380773544311523,
+        "median_norm": 4.774869680404663,
+        "nearest_cosine_of_accuracy_values": 0.9880060702562332
+      },
+      "prior_training": {
+        "outside": 0,
+        "unique_pairs": 20,
+        "max_norm": 11.167584419250488,
+        "median_norm": 8.463622570037842,
+        "nearest_cosine_of_accuracy_values": 0.9936611950397491
+      }
+    }
+  }
+}

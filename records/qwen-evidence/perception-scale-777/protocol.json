@@ -1,0 +1,45 @@
+{
+  "utc": "2026-12-17T14:57:41.064399+00:00",
+  "inputs": {
+    "records/qwen-evidence/perception-open-775/protocol.json": "d09bdcde6679bc0491d6ea5d44d98fe1f7151b2e78d396161aceb0e919cf8d9b",
+    "records/qwen-evidence/perception-open-775/objects.json": "0953b0f5d9eb30b464c4e190a390be279f3de4fbc7496d9e509af0c6fe89b400",
+    "records/qwen-evidence/perception-open-775/review/rule.json": "abdb35f808026b9db8eafb478086c191e55a1c490d4a4c30e3eb481c9a5e6c58",
+    "records/qwen-evidence/perception-744/gpu/field-frame/fit/adapter.pt": "ae19ee6bbf13d3306db57b1c72ac7bccea04634b2e97ecc401b83cdff001e730",
+    "records/qwen-evidence/perception-744/gpu/field-frame/fit/summary.json": "b8c7252ed0047d54db6b7af9ab76f09d375b9b1be176a4ba9319c08b0854c959",
+    "records/qwen-evidence/perception-744/gpu/fit/adapter.pt": "24cbb209b25de5d8a5248d7c714d340e8262c9a8201a8b1c38def6f6f1bf24e8",
+    "scripts/qwen_perception_frame.py": "e3eb615683d39e89adfecb849b889d618eaf68b3e623d75e329befa950a414b0",
+    "scripts/qwen_perception_interface.py": "788e22161764a3a4e13be02e863ee65fb00576dd1940159ff9dec2e835ef64d1"
+  },
+  "source": "records/qwen-evidence/perception-open-775/protocol.json",
+  "settings": {
+    "base": "Qwen/Qwen3.5-9B",
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "parent": "records/qwen-evidence/perception-744/gpu/fit/adapter.pt",
+    "fit": "records/qwen-evidence/perception-744/gpu/field-frame/fit/adapter.pt"
+  },
+  "reason": "Follow-up on the 775 scientific matrix. The raw continuous response to the original reports both nonconstant accuracy rows as a constant 35.5, while the native text describes their actual changes. The historical raw interpolator extrapolates outside its training knots. This one deliberately selected table evaluates mechanism, not general performance.",
+  "scene": "scigen-CL-3",
+  "worlds": [
+    "original",
+    "changed"
+  ],
+  "conditions": [
+    "scaled_text",
+    "same_weights",
+    "prior_training"
+  ],
+  "question": "What stands out about how these measurements are organized across both axes? Give a colleague a brief factual description of the broad pattern and any important exceptions. Use evidence from across the table and limit your claims to what the measurements show.",
+  "seed": 762,
+  "context": 262144,
+  "sampling": {
+    "temperature": 1.0,
+    "top_k": 20,
+    "top_p": 0.95,
+    "min_p": 0.0,
+    "presence_penalty": 1.5,
+    "repetition_penalty": 1.0
+  },
+  "manipulation": "Reuse original complete source and reassigned row vectors without task-dependent normalization or new weights. All three arms use one shared invertible decimal-center-v1 frame per whole matrix, with the original origin, scale and rounding metadata. Compare exact normalized decimals in those positions, the original 744 parent changing only its field_frame at inference, and the historical 192-step field-frame checkpoint. Verify all original values by exact reconstruction, contextual slot vector norms and affected out-of-knot values. Include unchanged 775 answers as cost-free baselines.",
+  "primary": "Use 775 single-panel evidence directions. Report descriptive accuracy for entire rows, and unsupported physical interpretation apart. Does reversing extrapolation suffice to restore useful multi-row descriptions? Can the text path interpret transformed measurements? Does existing training improve over the same untrained frame? No generalization claim, no extra training from these examples.",
+  "limitations": "The frame makes the table-wide scale explicit and alters prompt length relative to raw. The scaled-text arm still uses variable-length digits. Pre-existing field-frame training includes a raw readback objective. This is an intervention on one observed failure. No gain is assumed."
+}
