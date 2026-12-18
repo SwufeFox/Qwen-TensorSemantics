@@ -1,0 +1,122 @@
+{
+  "claims": {
+    "place/next20/interior_first/AB": {
+      "sha256": "e2f7a3dc308c2358a7c653a249ae067309e60f6518d58461cb7c7dc5330722f2",
+      "comparisons": {
+        "synchrony": "UNSTATED",
+        "smoothness": "B",
+        "rank_stability": "UNSTATED",
+        "trough": "UNSTATED"
+      },
+      "reservation": "The reordered panel does not have a higher overall mean. Both have exactly the same set of observations in each maturity. A exceeds B in 42 cells and is lower in 39.",
+      "explanation": "The response states that A exhibits greater day-to-day volatility. Across the middle 18 dates, the mean absolute change is 0.10741 in A vs 0.04459 in B.",
+      "narrower": "The 5Y quotes on February 2 and the sole 20Y difference on February 24 are correct, as are common boundaries and the lack of hidden values."
+    },
+    "place/next20/original_first/AB": {
+      "sha256": "874ac731e18e51db83621a5ed5b10b34f4d6502ce71b3f132ed3c4c3d17001fe",
+      "comparisons": {
+        "synchrony": "UNSTATED",
+        "smoothness": "A",
+        "rank_stability": "A",
+        "trough": "UNSTATED"
+      },
+      "reservation": "States that 1.46 is below 1.38 on February 2 despite quoting both values correctly. Moreover, 5Y exceeds 30Y on 8/20 original dates. An upward slope is not a stable row-wide template.",
+      "explanation": "Both readers identified more stable maturity relationships in A. The conclusion explicitly describes B as more volatile and A as temporally coherent. The reader assigning smoothness to B has the opposite sign from the prose.",
+      "narrower": "Correct first and final dates, February 2 5Y and 7Y quotes, and the sole February 24 difference on 20Y."
+    }
+  },
+  "readings": {
+    "place/next20/interior_first/AB": {
+      "smol": {
+        "synchrony": {
+          "panel": "UNSTATED",
+          "quote": ""
+        },
+        "smoothness": {
+          "panel": "UNSTATED",
+          "quote": ""
+        },
+        "rank_stability": {
+          "panel": "UNSTATED",
+          "quote": ""
+        },
+        "trough": {
+          "panel": "UNSTATED",
+          "quote": ""
+        },
+        "other": {
+          "panel": "A",
+          "quote": "Panel A generally records higher yields and displays greater day-to-day volatility than Panel B"
+        }
+      },
+      "slow": {
+        "synchrony": {
+          "panel": "UNSTATED",
+          "quote": ""
+        },
+        "smoothness": {
+          "panel": "B",
+          "quote": "Panel A generally records higher yields and displays greater day-to-day volatility than Panel B"
+        },
+        "rank_stability": {
+          "panel": "UNSTATED",
+          "quote": ""
+        },
+        "trough": {
+          "panel": "UNSTATED",
+          "quote": ""
+        },
+        "other": {
+          "panel": "A",
+          "quote": "During this period, Panel A generally records higher yields"
+        }
+      }
+    },
+    "place/next20/original_first/AB": {
+      "smol": {
+        "synchrony": {
+          "panel": "UNSTATED",
+          "quote": ""
+        },
+        "smoothness": {
+          "panel": "UNSTATED",
+          "quote": ""
+        },
+        "rank_stability": {
+          "panel": "A",
+          "quote": "In Panel A, yields generally increase with maturity within each row (e.g., 30 YR > 5 YR), maintaining a stable positive slope. In Panel B, this relationship is frequently inverted or inconsistent"
+        },
+        "trough": {
+          "panel": "UNSTATED",
+          "quote": ""
+        },
+        "other": {
+          "panel": "A",
+          "quote": "Panel A displays a consistent upward trend in yields throughout the period. Panel B shows erratic fluctuations"
+        }
+      },
+      "slow": {
+        "synchrony": {
+          "panel": "UNSTATED",
+          "quote": ""
+        },
+        "smoothness": {
+          "panel": "B",
+          "quote": "Panel B shows erratic fluctuations; for example, 5 YR yields on 2023-02-02 jump to 1.46 in Panel B, whereas they rise more gradually to 1.23 in Panel A."
+        },
+        "rank_stability": {
+          "panel": "A",
+          "quote": "In Panel A, yields generally increase with maturity within each row (e.g., 30 YR > 5 YR), maintaining a stable positive slope. In Panel B, this relationship is frequently inverted or inconsistent"
+        },
+        "trough": {
+          "panel": "UNSTATED",
+          "quote": ""
+        },
+        "other": {
+          "panel": "A",
+          "quote": "Panel A displays a consistent upward trend in yields throughout the period. Panel B shows erratic fluctuations"
+        }
+      }
+    }
+  }
+}

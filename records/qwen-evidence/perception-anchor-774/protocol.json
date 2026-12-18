@@ -1,0 +1,47 @@
+{
+  "utc": "2026-12-17T14:37:03.181656+00:00",
+  "base": "records/qwen-evidence/perception-qwen27-771/protocol.json",
+  "inputs": {
+    "records/qwen-evidence/perception-qwen27-771/protocol.json": "4cfdc288ea825ffdac629e9fde962ad1782f20d05eec3ba529b8f748f3e88805",
+    "records/qwen-evidence/perception-qwen27-771/worker.py": "fa6a7d84b845d87c7ec7c8e0ec2bea56a2b92d8d25bbba64358636ddffb308a4",
+    "records/qwen-evidence/perception-qwen27-771/decode.cpp": "05fdb0729501e0b053f6a458cd7bf6b9b1f812be9cd3ecc1fa72a2aafcad1b9a",
+    "records/qwen-evidence/perception-qwen27-771/evaluation/prompts.json": "a3acf8708d8c4f8cdcc9677febf630dc1f73187877ee48b71985d883ed73a567",
+    "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt": "efea32248bbe1077fa71377874722e74253839a184bd0e298850a308aa71b12d",
+    "records/qwen-evidence/perception-decoder-746/symmetry/fit/summary.json": "1432941e8a02576aba7d551f9c8c9575caeb61dbac4af0fccbdfc9e312c8e9ab",
+    "records/qwen-evidence/perception-replication-769/objects.json": "01b1ef9ec5e34737dca5f8906511ca6b474b6f0d04800553034c61cff41ccd9a",
+    "records/qwen-evidence/perception-compare-763/protocol.json": "5f55f54136ade599fb097fa1a5a8c45cc53dd47473f4e64644895cc30ff4982f",
+    "tensor_semantics/protocol.py": "0ccf0241700d28e6cd0ca35e1f18fe6644761f6b4a308fe73c389dff390cbc20",
+    "tensor_semantics/qwen.py": "3b9aec730d3dc6eab62b3ebe7f70bd12762d5076d7ff4183eaccfe5e7df015d0",
+    "scripts/qwen_perception_places.py": "a6e8f4d57d53012eea0ee222e5b25a0ccc554248391394a6ccf6afc764c2617d",
+    "scripts/qwen_literal_alignment.py": "adb27385f610601b23b6475fa210db6e98096feed80d423c212e454caac65a21",
+    "scripts/qwen_perception_interface.py": "788e22161764a3a4e13be02e863ee65fb00576dd1940159ff9dec2e835ef64d1"
+  },
+  "conditions": [
+    "place",
+    "place_blank"
+  ],
+  "orders": [
+    "interior_first",
+    "original_first"
+  ],
+  "codec": {
+    "path": "records/qwen-evidence/perception-decoder-746/symmetry/fit/codec.pt",
+    "sha256": "efea32248bbe1077fa71377874722e74253839a184bd0e298850a308aa71b12d"
+  },
+  "training": "Frozen original 746 native-place checkpoint. One shared fitted magnitude on decimal phase, no language, financial or question-specific training for this transfer. The Qwen vocabulary and symbol IDs agree. Only the frozen destination model token table supplies the 5120-wide basis.",
+  "criteria": "Use both full next20 769 matrices, native spelling, exact original AB titles, question and source precision. Compare both orders to 771. Inspect correct whole-panel temporal and cross-sectional claims separately from incidental factual errors. Confirm whether the same supported contrast recurs, including altered attribution, not just whether wording changes.",
+  "limits": "This digit anchor is an uncompressed numerical interface. It cannot demonstrate a useful rate-distortion trade-off or equivalence to the 9B continuous two-slot model. Blanks remove the digit identities only; punctuation and 12 differences in precision remain. Run both controls. The prior 771 explicit question-mark arm is a separate no-content check.",
+  "calibration": "Dequantize only the relevant native GGUF embedding rows on the remote machine. First route those exact full-text vectors through the embedding API and compare logits to ordinary token IDs under the same Q8 engine. Abort the transfer for a material mismatch. Verify reconstructed source digits and all unchanged non-digit positions. Report delivered input-vector differences, natural stopping, full costs and any unsupported observations.",
+  "review": "Two anonymous extraction passes without the order key, then explicit audit with exact facts. Keep wrong details, narrower claims and omissions. No model sees directions, witnesses or grader instructions. No training.",
+  "budget": "Native opening think tag, no reasoning quota, both native EOS IDs, full context left after all tokens. No replacement of failed or weak answers. Report any non-termination, engine failures and missing final segments.",
+  "seed": 762,
+  "context": 262144,
+  "sampling": {
+    "temperature": 1.0,
+    "top_k": 20,
+    "top_p": 0.95,
+    "min_p": 0.0,
+    "presence_penalty": 1.5,
+    "repetition_penalty": 1.0
+  }
+}

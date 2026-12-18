@@ -75,12 +75,14 @@ def verify_collection(model, folder, cfg):
         assert read(dest/'calibration.json') == read(ROOT.parent/'perception-labels-772/output/calibration.json')
         assert meta['suffix'] == prompts['suffix']
     else:
-        assert meta['weights'] == read(REF/'evaluation/download.json')
+        weights = read(REF/'protocol.json')['weights']
+        assert meta['weights']['sha256'] == weights['sha256']
+        assert meta['weights']['bytes'] == weights['size']
         assert meta['engine'] == read(REF/'protocol.json')['engine']
         assert all(d['cosine'] > 0.999 and d['total_variation'] < 0.01
                    for d in read(dest/'calibration.json')['native_transfer'].values())
     plan = [(name,scene,w) for name in cfg['arms'][model] for scene in cfg['scenes']
-            for w in (['original'] if name=='hidden' else cfg['worlds'])]
+            for w in (cfg['worlds'][:1] if name=='hidden' else cfg['worlds'])]
     values = {}
     for row, (name,scene,world) in zip(observations, plan, strict=True):
         masked = name == 'hidden'

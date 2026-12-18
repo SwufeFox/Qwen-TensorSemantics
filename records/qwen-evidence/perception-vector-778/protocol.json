@@ -1,0 +1,47 @@
+{
+  "utc": "2026-12-17T15:18:35.546214+00:00",
+  "inputs": {
+    "records/qwen-evidence/perception-interior-762/protocol.json": "8508f5071d07aaa8f3fa6b1839051e3a65936b35d776402a3b6f75491a5868c1",
+    "records/qwen-evidence/perception-interior-762/data/objects.jsonl": "3e7fed16ed5346a087d89778f28111d9ff1ce4528275c3a4febe456bb906aaa3",
+    "records/qwen-evidence/perception-interior-762/data/audit.json": "51e65843274755d50895d3452ba4e5ff225a5e3393458d00ba109a5195b61c86",
+    "records/qwen-evidence/perception-interior-762/review/rubric.json": "da50d54f204a9a22273f789e5e670744c77b2c191f03b856736facc075392732",
+    "records/qwen-evidence/perception-interior-762/evaluation/arithmetic.json": "51ed366d64f31c722be126fc7febf42604ea71aa2debacd3e358d5d8447ca870",
+    "records/qwen-evidence/perception-interior-762/output/predictions.jsonl": "8a817222773279cf591041fd0ddeed1a992521c0d9b809e430a6744191e30efd",
+    "records/qwen-evidence/perception-open-775/tpu.py": "0ac5df796f82c9845e3716ac950cf43c37d5ad19dc3623ca408e44b26d23f064",
+    "records/qwen-evidence/perception-open-775/gpu.py": "3acfb3c994c6399b19be20a5ef8b4e607e93603bf51741c6df525342092d93ef",
+    "records/qwen-evidence/perception-compare-763/protocol.json": "5f55f54136ade599fb097fa1a5a8c45cc53dd47473f4e64644895cc30ff4982f",
+    "records/qwen-evidence/perception-anchor-774/protocol.json": "48313061ff7c9c77d8ec6a6d2d48b4afe1b84ce30dbde28abb43402fdd9655b7",
+    "records/qwen-evidence/perception-qwen27-771/protocol.json": "4cfdc288ea825ffdac629e9fde962ad1782f20d05eec3ba529b8f748f3e88805"
+  },
+  "scenes": [
+    "industry"
+  ],
+  "worlds": [
+    "original",
+    "interior"
+  ],
+  "seed": 762,
+  "sampling": {
+    "temperature": 1.0,
+    "top_k": 20,
+    "top_p": 0.95,
+    "min_p": 0.0,
+    "presence_penalty": 1.5,
+    "repetition_penalty": 1.0
+  },
+  "question": "What stands out about how these measurements are organized across both axes? Give a colleague a brief factual description of the broad pattern and any important exceptions. Use evidence from across the table and limit your claims to what the measurements show.",
+  "context": 262144,
+  "arms": {
+    "9B": [
+      "digits"
+    ],
+    "27B": [
+      "text",
+      "digits",
+      "hidden"
+    ]
+  },
+  "source": "The complete locked 762 industry control, with 30 unordered industries, 8 ordered week-end labels and 1140 observed returns inside 240 unordered bags. No physical changes to either object. Reuse the existing 762 native 9B text, continuous, no-value and external strong answers; do not regenerate them. One independent prompt per full object, no examples, short budget or task adaptation. A previously used development contrast, not a fresh held-out sample.",
+  "condition": "Reuse the 775 single-table workers with these paths, seeds, original scale, member multiplicity, spelling and unknown order. Do not give members invented daily dates. 27B dimensions, Q8_0 memory and calibration unchanged. Its explicit hidden control removes cell contents and counts, preserving titles and axes. Do not equate it with 762 masked slots, which kept counts.",
+  "measurement": "Use the 762 rubric, rejecting isolated examples as evidence of a distribution shift. Show both anonymous whole tables with the same two views in both orders to the readers. Separate supported broad directional statements from a correct feature preserved by both, and independently audit units, repeated values, claimed days and changes in the original. Report whether a statement identifies each side of the pair, not whether stronger wording sounds more fluent. A single panel flip is not a generalization estimate."
+}

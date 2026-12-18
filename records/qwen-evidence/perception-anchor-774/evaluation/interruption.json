@@ -1,0 +1,49 @@
+{
+  "resumed": {
+    "utc": "2026-12-18T02:22:33.796730+00:00",
+    "usage": [
+      "Current balance: 2366.18 compute units",
+      "Usage rate: 0.00/hr",
+      "Active assignments: 0"
+    ],
+    "sessions": "No active sessions found on server."
+  },
+  "last_registered": {
+    "registered": true,
+    "a100": true,
+    "tpu": false,
+    "usage": [
+      "Current balance: 2373.40 compute units",
+      "Usage rate: 9.59/hr",
+      "Active assignments: 1"
+    ],
+    "utc": "2026-12-17T16:56:27.878961+00:00"
+  },
+  "last_snapshot_epoch": 1797528119.5606267,
+  "last_partially_generated": {
+    "scene": "next20",
+    "world": "interior_first",
+    "mask": false,
+    "titles": "AB",
+    "id": "next20/interior_first/AB",
+    "input_positions": 1871,
+    "prompt_uint32_le_sha256": "0ea3e6b439b78678d21469964d00dbbcbab87574b74125b7646c90eaeb0547d9",
+    "generation_budget": 260273,
+    "seed": 762,
+    "thinking": true,
+    "generated": 224256,
+    "elapsed": 9444.867437811
+  },
+  "finalized_before_interruption": "486e9fad1c1d95910f31c0c4e633db51119b38d0a9d01962ced12a7f0295f505",
+  "delivered": [
+    "place/next20/interior_first/AB",
+    "place/next20/original_first/AB"
+  ],
+  "remaining_previous": [
+    "place_blank/next20/interior_first/AB",
+    "place_blank/next20/original_first/AB",
+    "gpu776",
+    "vector779"
+  ],
+  "interpretation": "The active input was the first place_blank sample. The shared monitor prints the unmodified carrier ID before substituting embeddings, not the effective input condition. No conclusion or EOS was delivered. There is no KV or RNG continuation state. The Colab session was absent at reconnection. The 776 and 779 workers were queued with no recoverable output. Exact termination time and any later activity unknown. Reuse the two complete records; restart only incomplete items. Reorder independent jobs to avoid serializing the other cohorts behind the ablation."
+}

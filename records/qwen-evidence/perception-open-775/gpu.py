@@ -41,17 +41,18 @@ def main():
     table = anchor.Rows(model, {i for ids in inputs['ids'].values() for i in ids} | digits | {0})
     codec = anchor.load_places(numeric['codec']['path'], 'cpu')
     parts, checks = {}, {}
+    first, second = cfg['worlds']
     for scene in cfg['scenes']:
         for name in (*cfg['worlds'], 'hidden'):
             key = f'{scene}/{name}/single'
             ids = inputs['ids'][key]
-            obj = source[scene]['original' if name == 'hidden' else name]
+            obj = source[scene][first if name == 'hidden' else name]
             before = tok.decode(ids[:3], skip_special_tokens=False)
             arm = 'blank' if name == 'hidden' else 'text'
             layout = anchor.object_layout(obj, tok, arm, before)
             assert layout.ids + inputs['suffix'] == ids
             if name == 'hidden':
-                other = anchor.object_layout(source[scene]['changed'], tok, 'blank', before)
+                other = anchor.object_layout(source[scene][second], tok, 'blank', before)
                 assert other.ids == layout.ids
                 continue
             text = table(torch.tensor(layout.ids))
@@ -82,7 +83,7 @@ def main():
     lib.forward_vectors.restype = anchor.ct.POINTER(anchor.ct.c_float)
     path = base.OUT / 'predictions.jsonl'
     order = [(arm, scene, w) for arm in cfg['arms']['27B'] for scene in cfg['scenes']
-             for w in (['original'] if arm == 'hidden' else cfg['worlds'])]
+             for w in ([first] if arm == 'hidden' else cfg['worlds'])]
     done = list(map(json.loads, path.read_bytes().splitlines())) if path.exists() else []
     assert [(v['condition'],v['scene'],v['world']) for v in done] == order[:len(done)]
     try:

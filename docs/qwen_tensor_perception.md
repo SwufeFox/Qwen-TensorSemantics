@@ -2,6 +2,22 @@
 
 同一份完整对象可以用来提问、自由描述和连续追问。模型看到日期、列名、字段定义、单位、观测值和缺失位置。问题出现在对象之后，编码器接收的输入与所问问题无关。矩阵保留时间与行业两个轴。每周行业收益样本保留当周的全部成员和重复值，组内顺序没有时间含义。空集合、含一个缺失成员的集合和含一个观测零的集合有不同表示。原项目带 `mask` 和 `lengths` 的多字段金融输入可直接用于对话。[实验方案](../records/qwen-evidence/perception-744/protocol.json) · [对象渲染](../scripts/qwen_perception_interface.py) · [对话入口](../scripts/qwen_perception_chat.py)
 
+## 已回收的数位迁移证据
+
+### 27B 能否直接接收旧数位接口
+
+第 774 轮把第 746 轮学到的十进制位相映射接到 27B 的原生数字向量上。直接输入数值向量，复用第 771 轮的两份完整 2 月双表提示、顺序、种子和问题。没有给模型候选结论。原生词元路径与直接送入相同原生向量的路径，在两种表序的第一个输出位置都得到相同的分布。替换成旧接口后，两种顺序的首步分布总变差分别为 0.01987 和 0.00218。每种表序改变了全部 586 个数字向量，逐个寻找最接近的原生数字时，586 个都能认回原数字。完整输入仍为 1,871 个位置，没有节约上下文。这个结果只验证该窗口的数字身份和输入路径。[权重与实验设计](../records/qwen-evidence/perception-anchor-774/protocol.json) · [输入核验](../records/qwen-evidence/perception-anchor-774/evaluation/input-checks.json) · [首步分布](../records/qwen-evidence/perception-anchor-774/evaluation/prefill-checks.json)
+
+两次回答都自主指出原表随时间变化更平滑，也都说对了 2 月 24 日只有 20 年期不同。原表在后时，模型又说重排表的整体水平更高，但每个期限的观测集合完全相同。原表在前时，它在正确引用 1.46 和 1.38 后把二者的大小说反。**本窗口支持跨基座保留一项整体关系，两份回答都有事实错误。** [逐样本回答](../records/qwen-evidence/perception-anchor-774/evaluation/partial.json) · [原判与复核](../records/qwen-evidence/perception-anchor-774/review/visible-pair.json) · [两份已交付结果](../records/qwen-evidence/perception-anchor-774/evaluation/visible-result.json)
+
+前两次合计生成 7,258 个词元，推理 202.4 秒。第一次遮数用共享均值向量替换数字，保留了小数点、数字个数和精度差异。两表有 12 格的显示长度不同，故遮数输入仍有可区分信息。旧实例失联前最后一份进度为 224,256 个生成词元，耗时至少 9,444.9 秒。没有取回终止状态或正文，不能断言它用尽了上下文，也不能把它计为失败或成功。可独立执行 `python records/qwen-evidence/perception-anchor-774/score.py --visible-only`，该命令不对遮数作答打分。[末次回执及中断边界](../records/qwen-evidence/perception-anchor-774/evaluation/interruption.json)
+
+### 1,140 个无序成员的行业表
+
+第 778 轮复用第 762 轮的全部行业窗口。每个行业跨八个有先后顺序的交易周，周内只保留无序的日收益集合。每个行业保留全部观测及其重数，五个真实零不变。交换部分成员所属的周后，检验模型是否自主说出了只有当前版本才支持的整体关系。复用旧回答前，已逐一核对原值文本和双槽的完整输入向量摘要。[干预与输入轴](../records/qwen-evidence/perception-vector-778/protocol.json) · [原表和重排表](../records/qwen-evidence/perception-vector-778/objects.json)
+
+9B 数位组正确辨认周内无序成员和部分四日周。它指出采矿和煤炭行业波动较大，这一点在两份表里都成立。原表回答将 Games 的 −3.62 归入 2 月 6 日结束的周，实际是 2 月 13 日。重排表回答指认了 2 月 6 日 Books 的五个负值，但该格在两表里完全相同。两个匿名评阅者在两次回答上都无法从陈述中确定所见版本。此前的 9B 原值文本、双槽和 DeepSeek Max 也都没有在两个版本上同时通过这一判据。现有证据不能将失败单独归因于数值接口。两次新增生成均自然结束，每次输入 7,874 个位置，推理合计 206.7 秒。用 `python records/qwen-evidence/perception-vector-778/score.py --tpu-only` 复算。[完整回答](../records/qwen-evidence/perception-vector-778/output/tpu/predictions.jsonl) · [匿名评阅与手工核对](../records/qwen-evidence/perception-vector-778/review/tpu-audit.json) · [配对复算](../records/qwen-evidence/perception-vector-778/evaluation/tpu-result.json) · [资源](../records/qwen-evidence/perception-vector-778/evaluation/tpu-resources.json)
+
 ## 一个完整张量能支持哪些自选结论
 
 第 775 轮去掉并排比较和 A、B 表名。一次只给一份完整数据，要求自由说明整体模式、例外和证据。使用先前归档的公开面板，按原顺序各取首份符合条件且没有进入该批自由描述的表格。此前有过条件似然打分，不算未触碰的独立测试。模型看不到原始说明、反事实类型、候选关系和评分规则。[抽取规则与完整问题](../records/qwen-evidence/perception-open-775/protocol.json) · [两份源表和干预](../records/qwen-evidence/perception-open-775/objects.json)

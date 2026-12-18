@@ -98,8 +98,8 @@ def verify(folder):
     return values
 
 
-def decisions(folder, values):
-    tags = read(folder / 'review/claims.json')
+def decisions(folder, values, *, annotations=None):
+    tags = read(folder / 'review/claims.json') if annotations is None else annotations
     assert set(tags) == {v['id'] for v in values}
     facts = runpy.run_path(str(PREV / 'panels.py'))
     tables = facts['build']()

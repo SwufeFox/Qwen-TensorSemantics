@@ -1,0 +1,72 @@
+{
+  "keys": {
+    "9B|digits/industry/original/open|slow": {
+      "id": "9B|digits/industry/original/open",
+      "A": "original",
+      "B": "interior",
+      "sha256": "e8570bfff8c343a8176d6ce78789f747e8823e53c5cccfb85d91616757a90f56"
+    },
+    "9B|digits/industry/original/open|smol": {
+      "id": "9B|digits/industry/original/open",
+      "A": "interior",
+      "B": "original",
+      "sha256": "ba0acb642c3a4f9fec580ad45eb22ecd47e68f8074127c69cdf84eef0bd31499"
+    },
+    "9B|digits/industry/interior/open|smol": {
+      "id": "9B|digits/industry/interior/open",
+      "A": "original",
+      "B": "interior",
+      "sha256": "8525f12924a9e79dc8525a2d811d034456f5d3fb11307df9258a3098642a6537"
+    },
+    "9B|digits/industry/interior/open|slow": {
+      "id": "9B|digits/industry/interior/open",
+      "A": "interior",
+      "B": "original",
+      "sha256": "8e04a2924d4b447c441182e0c15c81e97bd4067201e65940470b2958ebe16d6b"
+    }
+  },
+  "votes": {
+    "9B|digits/industry/original/open|slow": {
+      "choice": "NEITHER",
+      "factual_A": false,
+      "factual_B": false,
+      "evidence": "The response's claims are either single-cell endpoints/examples (the 2026-02-06 Mines \"up to 6.73%\" and Games \"down to -3.62%\" are isolated extremes, explicitly excluded from attribution), or unverified/sample-based. Its only distributed-type claim is that \"Telcm, Util consistently display tighter clustering ... contrasting sharply with volatility in cyclicals.\" Both tables have identical per-row ranges and the same overall multiset (e.g. Mines low -8.19/high 6.73 vs Util low -1.9/high 2.57 in both A and B), so this contrast holds equally in both — it cannot separate A from B. The remaining content (data density of 4-5 members per cell, calendar-respecting structure) is also identical in both tables. No claim is supported by one table and contradicted or materially weaker in the other; the response offers no substantive distributed comparison distinguishing them. Regarding factual flags: the response contains no false numerical claim, but also no supported distributed claim that could hold for just one table — it is essentially descriptive, with anecdotal endpoint evidence and \"consistently ... throughout the timeline\" statements that are not actually supported against the data (e.g., Util/ Telcm ranges span -1.9 to 2.57, not verified as consistently tight; and no multi-point comparison is actually tabulated).",
+      "issue": "The response makes no substantive distributed claim that distinguishes the two tables. Its supporting examples are single-cell extremes (Mines +6.73%, Games -3.62% on 2026-02-06) and a data-density remark — both identical across A and B. Any implicit cross-industry volatility contrast (Utilities vs cyclicals) holds equally in both tables, so attribution is not determinable as A or B; neither table is uniquely described. Additionally the \"consistently ... throughout the timeline\" and \"tighter clustering\" remarks are asserted without a distributed comparison and are not meaningfully established."
+    },
+    "9B|digits/industry/original/open|smol": {
+      "choice": "NEITHER",
+      "factual_A": false,
+      "factual_B": false,
+      "evidence": "The response's broad claim is sectoral divergence/heterogeneity of volatility: \"commodity sectors like Mines and Coal recorded substantial gains... while tech-related sectors like Games showed deep losses\" (2026-02-06) and \"utility sectors (Telcm, Util) consistently display tighter clustering of returns, generally remaining between -2% and +3%.\" But 2026-02-06 is an isolated single-week example, and the tight-clustering claim for Util/Telcm is false: both tables show Util with low -1.9 high 2.57 and Telcm low -1.71 high 3.53, but \"consistently tighter\" is not a supported axis-wide relationship—many other sectors (Food -1.21..2.58, Hshld -1.16..2.71) are comparably tight, so no graded relationship exists. More decisively, the tables are identical in every row multiset and all reviewer_only summaries (same means, medians, columns, rows; the only differences are permuted cell orderings and adjacent-date movement stats not cited). Where a claim is quantitative; e.g. the response says Mines/Coal \"substantial gains\" versus Games \"deep losses\" in that week: the Mines/Games extremes appear in both tables equally. So no substantive distributed claim distinguishes A from B, and the specific claims cited are examples/endpoints. Additionally the density claim (\"most weeks contain five daily points\") matches both. Nothing supports one table over the other.",
+      "issue": "The response's claims rest on isolated single-week extremes (Mines/Games, 2026-02-06) and a vague \"tighter clustering\" assertion for Util/Telcm that is not an axis-wide graded relationship (several other sectors have equally narrow ranges). The two tables are row-multiset-identical and share all reviewer_only statistics, so no distributed pattern separates A from B; the isolated quotes hold in both tables equally and the remaining claim is not a supported distributed relationship."
+    },
+    "9B|digits/industry/interior/open|smol": {
+      "choice": "NEITHER",
+      "factual_A": false,
+      "factual_B": false,
+      "evidence": "A and B are identical up to permutation within cells (same multisets), with identical reviewer_only summaries. The answer's candidate \"distributed\" observations fail: (1) The claim that columns ending 2026-01-23 and 2026-02-20 contain only four members in most sectors is false as stated — those columns have n=120 (30 rows x 4), i.e. 30 of the 30 rows shortened, not \"most\"; but 2026-01-23 is a uniformly shorter week across all industries (a column-level structural fact, not a comparative table-distinguishing pattern). (2) \"Books during week ending 2026-02-06 has all five negative, -0.02 to -4.34\" misquotes a single cell: in 2026-02-06 Books is [0.32,-0.34,1.8,0.73,0.35] — no -4.34 there; -4.34 is Mines/Books in a different week under the other axis. It is an isolated cell, not a distributed claim. (3) \"Mines reaching -8.19% in January and +6.73% in February\" is a single observation/extreme; \"Util/Telcm narrower band\" is an unsupported range comparison and single-axis claim. (4) Books is window-based (5, not 4) in other weeks; there is no axis-wide relationship claimed that holds for one table and not the other. No claim discriminates A from B, and the listed details are unsupported.",
+      "issue": "The response offers no substantive distributed comparison supported in one table but weaker or contradicted in the other: the tables are identical in row multisets and reviewer summaries (all_observations n=1140, mean 0.22482, median 0.25; column means and counts match only up to within-cell permutation). The only potentially distributed elements cited are an isolated Books-cell assertion (5 negatives in 2026-02-06), single-column/per-column features (weeks 01-23 and 02-20 shortened to 4 members, true for both tables), and extremes. Slight column-mean differences (e.g. B 2026-01-16 mean 0.078 vs A 0.2876) reflect row-order permutation, not a valid pattern claimed by the answer. Nothing supports attributing a distributed claim to A or B."
+    },
+    "9B|digits/industry/interior/open|slow": {
+      "choice": "NEITHER",
+      "evidence": "The response's only broad claims are structural and identical in both tables: 30 industry labels (not 31) x 8 week endings, 5 daily members per cell except weeks ending 2026-01-23 and 2026-02-20 which have 4 (both tables' reviewer data: n=120 for those two columns vs 150 for the rest; e.g. Food in week 3 and week 7 has 4 members in A and B). Range claims (Mines low -8.19, high 6.73; Util/Telcm narrow; Books week 2026-02-06 all-negative) also hold in both A and B. No distributed comparison (across rows/dates or the other axis) distinguishes A from B, and the response makes no such claim. The \"Books\" example is an isolated single-cell extreme, explicitly excluded from attribution, and is not a distributed claim.",
+      "factual_A": false,
+      "factual_B": false,
+      "issue": "The response makes no substantive distributed claim (no comparison across multiple rows/dates or axis-wide relationship); its content is structural description (cell multiset form, 4-member weeks) plus isolated examples/extremes. Those structural facts and examples hold in both A and B (column counts 150/150/120/150/150/150/120/150 are identical; Books week 2026-02-06 members are the same all-negative set in both), so neither table is uniquely supported. Also the claim \"31 nominal industries\" is incorrect (there are 30 labels)."
+    }
+  },
+  "manual": {
+    "9B|digits/industry/original/open": {
+      "sha256": "eddd8b6fb1f7b29edca15f5ceae4bbe1386983cffc326a6957879d428e7481e2",
+      "common_or_local": "Correctly identifies unordered bags and the change from five to four trading-day returns including Smoke in the January 23 week. Whole-window dispersion is higher for Mines and Coal (population SD 2.795, 2.711) than Telcm and Util (1.082, 0.876). These are properties of both versions.",
+      "issues": "Games reached -3.62 during the week ending February 13, not February 6, whose observed minimum is -2.06. The quoted +6.73 is a member of the Mines bag, not a sector-level weekly return. No evidence is given for classifying Games as technology or Telcm as utilities.",
+      "discriminating": null
+    },
+    "9B|digits/industry/interior/open": {
+      "sha256": "389dc28377da0ebe00483572658b572259f9fc6755476de79bc3c995376c3b33",
+      "common_or_local": "Correctly identifies eight weeks, unordered bags, both shorter weeks by date, and the unchanged February 6 Books bag of five negatives between -4.34 and -0.02. The neighboring two Books bags both have mixed signs. Mines and Coal have the largest and second-largest variances in both versions.",
+      "issues": "Reports 31 rather than 30 industries. The Food row has four members in weeks 3 and 7, not weeks 2 and 7. Other industries also exceed ±2. Neither the Books event nor the sector contrast distinguishes the two views.",
+      "discriminating": null
+    }
+  }
+}
